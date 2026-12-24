@@ -12,7 +12,7 @@ namespace GirAncora
         public static void Start(DockItem item, bool asAdmin, Action<string> onError)
         {
             string target = item.ExpandedTarget;
-            if (target.Length == 0) { onError("Für \"" + item.Name + "\" ist kein Ziel eingetragen."); return; }
+            if (target.Length == 0) { onError(L.T("NoTarget", item.Name)); return; }
             string args = Environment.ExpandEnvironmentVariables(item.Arguments ?? "");
             string dir = Environment.ExpandEnvironmentVariables(item.WorkingDirectory ?? "");
             bool admin = asAdmin || item.RunAsAdmin;
@@ -29,7 +29,7 @@ namespace GirAncora
                     using (Process.Start(info)) { }
                 }
                 catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) { /* UAC-Abfrage abgebrochen */ }
-                catch (Exception ex) { onError("\"" + item.Name + "\" konnte nicht gestartet werden.\n\n" + ex.Message); }
+                catch (Exception ex) { onError(L.T("StartFailed", item.Name) + "\n\n" + ex.Message); }
             }) { IsBackground = true };
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();

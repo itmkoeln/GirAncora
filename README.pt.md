@@ -1,0 +1,60 @@
+# GirAncora
+
+[Deutsch](README.md) · [English](README.en.md) · [Italiano](README.it.md) · [Español](README.es.md) · **Português** · [Türkçe](README.tr.md)
+
+Lançador circular de programas para Windows 10, 11 e Windows Server 2016 a 2025.
+
+**[Transferir a versão mais recente](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
+
+O nome junta as palavras italianas *giro* (círculo) e *ancora* (âncora); «gira ancora» significa «continua a girar». A ideia vem do Circle Dock, o código é totalmente novo.
+
+## Utilização
+
+| Ação | Efeito |
+|---|---|
+| Ctrl+Alt+Espaço | Abre ou fecha o dock junto ao ponteiro |
+| Roda do rato, setas | Rodar |
+| Ctrl+roda do rato | Alterar a transparência |
+| Clique | Iniciar um item, abrir um grupo ou pasta |
+| Clique no centro, Esc | Voltar; no nível superior fecha o dock |
+| Escrever e premir Enter | Procurar e iniciar |
+| Ctrl+Shift+Enter | Iniciar como administrador |
+| Tab | Escolher um ícone com o teclado |
+| Arrastar ficheiros, pastas ou ligações | Adicionar |
+| Arrastar um ícone | Reordenar, largar num grupo, no centro = um nível acima |
+| Arrastar o centro ou uma área livre | Mover o dock |
+| Clique com o botão direito | Menu com todas as funções |
+| F2, Delete | Editar, remover |
+
+## Cores e legibilidade
+
+O modo claro/escuro, a cor de destaque e os temas de contraste vêm do Windows. Ao abrir, o dock verifica as cores por trás (só na memória, nada é guardado) e coloca uma base atrás de textos e ícones difíceis de ver. A transparência é regulável de 0 a 100 %.
+
+## Idiomas
+
+Alemão, inglês, italiano, espanhol, português e turco. O GirAncora segue o idioma do Windows; pode alterá-lo em **Definições > Aspeto**. Nos restantes idiomas aparece em inglês.
+
+## Dados
+
+Os itens e as definições ficam em `%APPDATA%\GirAncora`. Se houver uma pasta `Data` junto do EXE, fica tudo aí (portátil).
+
+## Compilar
+
+Abra `GirAncora.slnx` no Visual Studio 2026 (carga de trabalho **Desenvolvimento para desktop com .NET**) e prima F5. É compilado para .NET 10 e, a partir do Visual Studio 18.12, também para .NET 11.
+
+## Publicar uma nova versão
+
+Registe as alterações em `CHANGELOG.md` e envie uma etiqueta. O GitHub compila os ficheiros EXE, testa-os no Windows em todos os idiomas e publica-os em [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). É necessário um segredo `RELEASES_TOKEN` válido.
+
+```
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+## Traduzir
+
+Os textos estão em `GirAncora/Texte/Strings*.resx`. A compilação no GitHub falha se faltar um texto em algum idioma.
+
+## Licença
+
+MIT, ver [LICENSE.txt](LICENSE.txt). Os avisos sobre os componentes incluídos são gerados a partir dos pacotes .NET realmente usados; encontram-se no programa, em **Acerca de e licenças**, e em cada versão como `THIRD-PARTY-NOTICES.txt`.

@@ -1,0 +1,60 @@
+# GirAncora
+
+[Deutsch](README.md) · **English** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md)
+
+Circular app launcher for Windows 10, 11 and Windows Server 2016 to 2025.
+
+**[Download the latest version](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
+
+The name combines the Italian words *giro* (circle) and *ancora* (anchor); “gira ancora” means “keeps turning”. The idea comes from Circle Dock, the code is entirely new.
+
+## Usage
+
+| Action | Effect |
+|---|---|
+| Ctrl+Alt+Space | Open or close the dock at the mouse pointer |
+| Mouse wheel, arrow keys | Rotate |
+| Ctrl+mouse wheel | Change transparency |
+| Click | Start an item, open a group or folder |
+| Click the center, Esc | Go back; closes the dock at the top level |
+| Type, then Enter | Search and start |
+| Ctrl+Shift+Enter | Start as administrator |
+| Tab | Select an icon with the keyboard |
+| Drag in files, folders or links | Add |
+| Drag an icon | Reorder, drop into a group, drop on the center = one level up |
+| Drag the center or an empty area | Move the dock |
+| Right-click | Menu with all functions |
+| F2, Del | Edit, remove |
+
+## Colors and legibility
+
+Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
+
+## Languages
+
+German, English, Italian, Spanish, Portuguese and Turkish. GirAncora follows the Windows language; you can change it under **Settings > Appearance**. All other languages fall back to English.
+
+## Data
+
+Items and settings are stored in `%APPDATA%\GirAncora`. If there is a folder named `Data` next to the EXE, everything stays there (portable).
+
+## Building
+
+Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** workload) and press F5. It builds for .NET 10 and, from Visual Studio 18.12, also for .NET 11.
+
+## Publishing a new version
+
+Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
+
+```
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+## Translating
+
+The texts are in `GirAncora/Texte/Strings*.resx`. The build fails if a text is missing in any language.
+
+## License
+
+MIT, see [LICENSE.txt](LICENSE.txt). The build generates the notices for included components from the .NET packages actually used; you will find them in the app under **About and licenses** and in every release as `THIRD-PARTY-NOTICES.txt`.

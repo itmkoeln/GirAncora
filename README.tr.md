@@ -1,0 +1,60 @@
+# GirAncora
+
+[Deutsch](README.md) · [English](README.en.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Türkçe**
+
+Windows 10, 11 ve Windows Server 2016–2025 için dairesel program başlatıcı.
+
+**[Son sürümü indir](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
+
+Adı İtalyanca *giro* (daire) ve *ancora* (çapa) sözcüklerinden gelir; “gira ancora” “dönmeye devam ediyor” demektir. Fikir Circle Dock'tan gelir, kod tamamen yenidir.
+
+## Kullanım
+
+| İşlem | Etki |
+|---|---|
+| Ctrl+Alt+Boşluk | Dock'u fare imlecinde açar veya kapatır |
+| Fare tekerleği, ok tuşları | Döndürür |
+| Ctrl+fare tekerleği | Saydamlığı değiştirir |
+| Tıklama | Öğeyi başlatır, grubu veya klasörü açar |
+| Ortaya tıklama, Esc | Geri döner; en üst düzeyde dock'u kapatır |
+| Yazıp Enter'a basma | Arar ve başlatır |
+| Ctrl+Shift+Enter | Yönetici olarak başlatır |
+| Tab | Klavyeyle simge seçer |
+| Dosya, klasör veya bağlantı sürükleme | Ekler |
+| Simgeyi sürükleme | Sıralar, gruba bırakır, ortaya bırakma = bir üst düzey |
+| Ortayı veya boş alanı sürükleme | Dock'u taşır |
+| Sağ tıklama | Tüm işlevleri içeren menü |
+| F2, Del | Düzenler, kaldırır |
+
+## Renkler ve okunabilirlik
+
+Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
+
+## Diller
+
+Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce ve Türkçe. GirAncora Windows dilini kullanır; **Ayarlar > Görünüm** bölümünden değiştirebilirsiniz. Diğer tüm dillerde İngilizce gösterilir.
+
+## Veriler
+
+Öğeler ve ayarlar `%APPDATA%\GirAncora` klasöründedir. EXE'nin yanında `Data` adlı bir klasör varsa her şey orada tutulur (taşınabilir).
+
+## Derleme
+
+`GirAncora.slnx` dosyasını Visual Studio 2026'da açın (**.NET masaüstü geliştirme** iş yükü) ve F5'e basın. .NET 10 için, Visual Studio 18.12'den itibaren .NET 11 için de derlenir.
+
+## Yeni sürüm yayımlama
+
+Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
+
+```
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+## Çeviri
+
+Metinler `GirAncora/Texte/Strings*.resx` dosyalarındadır. Bir dilde metin eksikse GitHub'daki derleme başarısız olur.
+
+## Lisans
+
+MIT, bkz. [LICENSE.txt](LICENSE.txt). İçerilen bileşenlerin bildirimleri gerçekten kullanılan .NET paketlerinden oluşturulur; programda **Hakkında ve lisanslar** altında ve her sürümde `THIRD-PARTY-NOTICES.txt` olarak bulunur.

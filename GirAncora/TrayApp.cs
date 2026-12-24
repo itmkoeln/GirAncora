@@ -29,6 +29,7 @@ namespace GirAncora
             _ui = SynchronizationContext.Current;
 
             _config = ConfigStore.Load(out bool firstRun, out string warning);
+            L.Apply(_config.Settings.Language);
             _icons = new IconLoader(_ui);
             _dock = new DockForm(_config, _icons);
             _dock.SettingsRequested += OpenSettings;
@@ -46,7 +47,7 @@ namespace GirAncora
             Autostart.ImportKreisDock();
             if (firstRun) _dock.SaveConfig();
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
-            else if (firstRun) _tray.ShowBalloonTip(8000, "GirAncora läuft", "Öffnen mit " + _config.Settings.HotkeyText + " oder über dieses Symbol.", ToolTipIcon.Info);
+            else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", _config.Settings.HotkeyText), ToolTipIcon.Info);
             if (!startHidden) _ui.Post(_ => _dock.ShowCentered(), null);
         }
 
@@ -62,12 +63,13 @@ namespace GirAncora
         {
             var menu = new ContextMenuStrip();
             ThemedControls.Style(menu);
-            ToolStripItem show = menu.Items.Add("Dock anzeigen", null, (s, e) => _dock.ShowCentered());
+            ToolStripItem show = menu.Items.Add(L.T("ShowDock"), null, (s, e) => _dock.ShowCentered());
             show.Font = new Font(show.Font, FontStyle.Bold);
-            menu.Items.Add("Einstellungen…", null, (s, e) => OpenSettings());
-            menu.Items.Add("Datenordner öffnen", null, (s, e) => Launcher.ShowInExplorer(ConfigStore.DataDir));
+            menu.Items.Add(L.T("SettingsMenu"), null, (s, e) => OpenSettings());
+            menu.Items.Add(L.T("AboutMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(); }));
+            menu.Items.Add(L.T("OpenDataFolder"), null, (s, e) => Launcher.ShowInExplorer(ConfigStore.DataDir));
             menu.Items.Add(new ToolStripSeparator());
-            menu.Items.Add("Beenden", null, (s, e) => ExitThread());
+            menu.Items.Add(L.T("Exit"), null, (s, e) => ExitThread());
             return menu;
         }
 
@@ -77,8 +79,8 @@ namespace GirAncora
             string tip = "GirAncora (" + s.HotkeyText + ")";
             _tray.Text = tip.Length < 64 ? tip : "GirAncora";
             if (!_hotkey.Register(s))
-                _tray.ShowBalloonTip(8000, "Tastenkombination belegt",
-                    s.HotkeyText + " wird schon von einem anderen Programm benutzt. Bitte in den Einstellungen ändern.", ToolTipIcon.Warning);
+                _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"),
+                    L.T("HotkeyTaken", s.HotkeyText), ToolTipIcon.Warning);
 
             _mouse?.Dispose();
             _mouse = s.MiddleMouse == MiddleMouseMode.Off ? null
@@ -101,6 +103,10 @@ namespace GirAncora
                     _config.Settings = form.Result;
                     _dock.PreviewTransparency(null);
                     _dock.SaveConfig();
+                    L.Apply(_config.Settings.Language);
+                    ContextMenuStrip oldMenu = _tray.ContextMenuStrip;
+                    _tray.ContextMenuStrip = BuildMenu();
+                    oldMenu.Dispose();
                     ApplyTriggers();
                     _dock.SettingsChanged();
                 }

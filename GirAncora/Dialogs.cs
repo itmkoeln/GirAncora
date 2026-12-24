@@ -23,8 +23,8 @@ namespace GirAncora
             string file;
             using (var dialog = new OpenFileDialog
             {
-                Title = "Symbol für \"" + item.Name + "\" wählen",
-                Filter = "Symbole, Bilder und Programme|*.png;*.ico;*.jpg;*.jpeg;*.bmp;*.gif;*.exe;*.dll;*.icl|Alle Dateien|*.*"
+                Title = L.T("PickIconTitle", item.Name),
+                Filter = L.T("FilterIcons") + "|*.png;*.ico;*.jpg;*.jpeg;*.bmp;*.gif;*.exe;*.dll;*.icl|" + L.T("FilterAll") + "|*.*"
             })
             {
                 if (dialog.ShowDialog(owner) != DialogResult.OK) return null;
@@ -53,11 +53,11 @@ namespace GirAncora
             return new Label { Text = text, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 6, 12, 6) };
         }
 
-        public static FlowLayoutPanel OkCancel(Form form, string okText = "OK")
+        public static FlowLayoutPanel OkCancel(Form form, string okText = null)
         {
             var panel = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, Dock = DockStyle.Bottom, AutoSize = true, Padding = new Padding(8) };
-            var cancel = new Button { Text = "Abbrechen", DialogResult = DialogResult.Cancel, AutoSize = true, MinimumSize = new Size(90, 28) };
-            var ok = new Button { Text = okText, DialogResult = DialogResult.OK, AutoSize = true, MinimumSize = new Size(90, 28) };
+            var cancel = new Button { Text = L.T("Cancel"), DialogResult = DialogResult.Cancel, AutoSize = true, MinimumSize = new Size(90, 28) };
+            var ok = new Button { Text = okText ?? L.T("Ok"), DialogResult = DialogResult.OK, AutoSize = true, MinimumSize = new Size(90, 28) };
             panel.Controls.Add(cancel);
             panel.Controls.Add(ok);
             form.AcceptButton = ok;
@@ -86,7 +86,7 @@ namespace GirAncora
         private readonly DockItem _item;
         private readonly TextBox _name = new TextBox { Width = 340 }, _target = new TextBox { Width = 340 },
             _args = new TextBox { Width = 340 }, _dir = new TextBox { Width = 340 }, _icon = new TextBox { Width = 340 };
-        private readonly CheckBox _admin = new CheckBox { Text = "Immer als Administrator ausführen", AutoSize = true };
+        private readonly CheckBox _admin = new CheckBox { Text = L.T("AlwaysAdmin"), AutoSize = true };
 
         public ItemForm(DockItem item, string title, IconLoader icons)
         {
@@ -94,21 +94,21 @@ namespace GirAncora
             Dialogs.Setup(this, title);
             SuspendLayout();
             TableLayoutPanel table = Dialogs.Table(3);
-            AddRow(table, "Name", _name, null);
+            AddRow(table, L.T("Name"), _name, null);
             if (item.Kind != ItemKind.Group)
-                AddRow(table, item.Kind == ItemKind.LiveFolder ? "Ordner" : "Ziel", _target, item.IsUrl ? (Action)null : BrowseTarget);
+                AddRow(table, item.Kind == ItemKind.LiveFolder ? L.T("Folder") : L.T("Target"), _target, item.IsUrl ? (Action)null : BrowseTarget);
             if (item.Kind == ItemKind.Shortcut && !item.IsUrl)
             {
-                AddRow(table, "Argumente", _args, null);
-                AddRow(table, "Arbeitsordner", _dir, null);
+                AddRow(table, L.T("Arguments"), _args, null);
+                AddRow(table, L.T("WorkingFolder"), _dir, null);
             }
-            AddRow(table, "Eigenes Symbol", _icon, () => { string icon = Dialogs.PickIcon(this, _item); if (icon != null) _icon.Text = icon; });
+            AddRow(table, L.T("CustomIcon"), _icon, () => { string icon = Dialogs.PickIcon(this, _item); if (icon != null) _icon.Text = icon; });
             if (item.Kind == ItemKind.Shortcut && !item.IsUrl)
             {
                 table.Controls.Add(_admin, 1, table.RowCount);
                 table.RowCount++;
             }
-            table.Controls.Add(new Label { Text = "Ohne eigenes Symbol wird das größte Programmsymbol verwendet.", AutoSize = true, Tag = "hinweis", Margin = new Padding(3, 6, 3, 3) }, 1, table.RowCount);
+            table.Controls.Add(new Label { Text = L.T("IconHint"), AutoSize = true, Tag = "hinweis", Margin = new Padding(3, 6, 3, 3) }, 1, table.RowCount);
 
             _name.Text = item.Name; _target.Text = item.Target; _args.Text = item.Arguments;
             _dir.Text = item.WorkingDirectory; _icon.Text = item.IconPath; _admin.Checked = item.RunAsAdmin;
@@ -141,7 +141,7 @@ namespace GirAncora
                     if (dialog.ShowDialog(this) == DialogResult.OK) _target.Text = dialog.SelectedPath;
                 return;
             }
-            using (var dialog = new OpenFileDialog { Filter = "Alle Dateien|*.*" })
+            using (var dialog = new OpenFileDialog { Filter = L.T("FilterAll") + "|*.*" })
                 if (dialog.ShowDialog(this) == DialogResult.OK) _target.Text = dialog.FileName;
         }
 
@@ -152,12 +152,12 @@ namespace GirAncora
             string target = _target.Text.Trim().Trim('"');
             if (_item.Kind != ItemKind.Group && (target.Length == 0 || target == "https://"))
             {
-                Dialogs.Error(this, "Bitte ein Ziel eingeben.");
+                Dialogs.Error(this, L.T("EnterTarget"));
                 e.Cancel = true;
                 return;
             }
             string name = _name.Text.Trim();
-            if (name.Length == 0) name = DockItem.IsWebAddress(target) ? ItemFactory.FromUrl(target).Name : _item.Kind == ItemKind.Group ? "Gruppe" : Path.GetFileNameWithoutExtension(target);
+            if (name.Length == 0) name = DockItem.IsWebAddress(target) ? ItemFactory.FromUrl(target).Name : _item.Kind == ItemKind.Group ? L.T("Group") : Path.GetFileNameWithoutExtension(target);
             _item.Name = name;
             _item.Target = target.Length == 0 ? null : target;
             _item.Arguments = NullIfEmpty(_args.Text);
@@ -185,7 +185,7 @@ namespace GirAncora
         public AppPickerForm(IconLoader icons)
         {
             _icons = icons;
-            Dialogs.Setup(this, "Installierte App hinzufügen");
+            Dialogs.Setup(this, L.T("AddApp"));
             FormBorderStyle = FormBorderStyle.Sizable;
             ClientSize = new Size(640, 520);
             _apps = ReadApps();
@@ -197,13 +197,13 @@ namespace GirAncora
             _filter.TextChanged += (s, e) => Fill();
             _iconTimer.Tick += (s, e) => UpdateIcons();
 
-            var hint = new Label { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(2, 6, 0, 6), Text = _apps.Count > 0 ? "Suchen, dann eine oder mehrere Apps wählen (Strg+Klick):" : "Windows hat keine App-Liste geliefert. Bitte \"Datei oder Programm hinzufügen\" benutzen." };
+            var hint = new Label { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(2, 6, 0, 6), Text = _apps.Count > 0 ? L.T("AppPickerHint") : L.T("AppPickerEmpty") };
             var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(10, 4, 10, 0) };
             body.Controls.Add(_list);
             body.Controls.Add(_filter);
             body.Controls.Add(hint);
             Controls.Add(body);
-            Controls.Add(Dialogs.OkCancel(this, "Hinzufügen"));
+            Controls.Add(Dialogs.OkCancel(this, L.T("Add")));
             ThemedControls.Apply(this);
             Fill();
             _iconTimer.Start();

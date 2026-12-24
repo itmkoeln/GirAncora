@@ -13,6 +13,13 @@ namespace GirAncora
         [STAThread]
         private static void Main(string[] args)
         {
+            // "--licenses datei": Lizenzhinweise dieser EXE ausgeben (benutzt der Release-Bau)
+            if (args.Length == 2 && args[0] == "--licenses")
+            {
+                System.IO.File.WriteAllText(args[1], Licenses.ReadAll());
+                return;
+            }
+
             using (var mutex = new Mutex(true, MutexName, out bool isFirst))
             using (var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName))
             {
@@ -27,7 +34,7 @@ namespace GirAncora
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-                Application.ThreadException += (s, e) => Dialogs.Error(null, "Unerwarteter Fehler:\n" + e.Exception.Message);
+                Application.ThreadException += (s, e) => Dialogs.Error(null, L.T("UnexpectedError") + "\n" + e.Exception.Message);
 
                 bool startHidden = args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
                 using (var app = new TrayApp(showEvent, startHidden))

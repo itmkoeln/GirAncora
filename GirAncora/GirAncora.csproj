@@ -13,13 +13,34 @@
     <Version>1.0.0</Version>
     <Product>GirAncora</Product>
     <Description>Kreisförmiger Programmstarter für Windows</Description>
-    <NeutralLanguage>de</NeutralLanguage>
-    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+    <NeutralLanguage>en</NeutralLanguage>
+    <!-- Sprachen der App (Englisch steckt in Strings.resx); pt-BR liefert die Texte von Windows Forms. -->
+    <SatelliteResourceLanguages>de;es;it;pt;pt-BR;tr</SatelliteResourceLanguages>
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="GirAncora.ico" LogicalName="GirAncora.ico" />
+    <EmbeddedResource Update="Texte\Strings*.resx" LogicalName="GirAncora.%(Filename).resources" />
+    <EmbeddedResource Include="..\LICENSE.txt" LogicalName="Lizenzen/1-GirAncora" />
+    <EmbeddedResource Include="..\THIRD-PARTY-NOTICES.txt" LogicalName="Lizenzen/2-Third-party components" />
   </ItemGroup>
+
+  <!--
+    Lizenzhinweise: Aus jedem .NET-Paket, das in die eigenständige EXE gepackt wird, kommen die
+    mitgelieferten Lizenztexte automatisch in die App. Wer ein NuGet-Paket hinzufügt, muss dessen
+    Lizenzdatei angeben: <PackageReference Include="X" Version="1.0" Lizenzdatei="lizenzen\X.txt" />
+  -->
+  <Target Name="LizenzhinweiseEinbetten" DependsOnTargets="ResolveFrameworkReferences" BeforeTargets="AssignTargetPaths">
+    <ItemGroup>
+      <_PaketOhneLizenz Include="@(PackageReference)" Condition="'%(PackageReference.Lizenzdatei)' == '' And '%(PackageReference.IsImplicitlyDefined)' != 'true' And '%(PackageReference.PrivateAssets)' != 'all'" />
+      <EmbeddedResource Include="@(PackageReference->'%(Lizenzdatei)')" LogicalName="Lizenzen/3-%(PackageReference.Identity) %(PackageReference.Version)" Condition="'%(PackageReference.Lizenzdatei)' != ''" />
+      <_Laufzeitpaket Include="@(ResolvedRuntimePack->'%(PackageDirectory)')" Titel="%(ResolvedRuntimePack.NuGetPackageId) %(ResolvedRuntimePack.NuGetPackageVersion)" />
+      <_Laufzeitlizenz Include="%(_Laufzeitpaket.Identity)\LICENSE.TXT" Titel="%(_Laufzeitpaket.Titel)" />
+      <_Laufzeitlizenz Include="%(_Laufzeitpaket.Identity)\THIRD-PARTY-NOTICES.TXT" Titel="%(_Laufzeitpaket.Titel)" />
+      <EmbeddedResource Include="@(_Laufzeitlizenz)" Condition="Exists('%(FullPath)')" LogicalName="Lizenzen/4-%(_Laufzeitlizenz.Titel) - %(Filename)" />
+    </ItemGroup>
+    <Error Condition="'@(_PaketOhneLizenz)' != ''" Text="Lizenzhinweis fehlt für: @(_PaketOhneLizenz). Bitte an der PackageReference das Attribut Lizenzdatei setzen." />
+  </Target>
 
 </Project>

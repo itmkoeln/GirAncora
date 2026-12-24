@@ -32,8 +32,13 @@ jobs:
           if ($env:GITHUB_REF_TYPE -eq 'tag') {
             $version = $env:GITHUB_REF_NAME.Substring(1)
             if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$') { throw "Ungültiges Versions-Tag '$env:GITHUB_REF_NAME'. Erwartet wird z. B. v1.0.0 oder v1.1.0-beta." }
+            if (-not (Select-String -Path CHANGELOG.md -Pattern "^## $([regex]::Escape($version))\s*$")) { throw "In CHANGELOG.md fehlt der Abschnitt '## $version'." }
           }
           "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Übersetzungen prüfen
+        shell: pwsh
+        run: ./.github/texte-pruefen.ps1
 
       - name: Solution bauen
         run: dotnet build GirAncora.slnx -c Release
@@ -51,6 +56,14 @@ jobs:
             dotnet publish GirAncora/GirAncora.csproj -c Release -f net10.0-windows -r $ziel.Rid "-p:PublishProfile=$($ziel.Profil)" "-p:Version=$env:VERSION" -o "publish/$($ziel.Profil)"
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
             Copy-Item "publish/$($ziel.Profil)/GirAncora.exe" "ausgabe/$($ziel.Name)"
+          }
+          # Lizenzhinweise der tatsächlich enthaltenen .NET-Pakete, aus der fertigen EXE gelesen
+          $hinweise = "$PWD/ausgabe/THIRD-PARTY-NOTICES.txt"
+          Start-Process ausgabe/GirAncora-x64.exe -ArgumentList '--licenses', "`"$hinweise`"" -Wait
+          foreach ($paket in 'Microsoft.NETCore.App.Runtime.win-x64', 'Microsoft.WindowsDesktop.App.Runtime.win-x64') {
+            $zeile = Select-String -Path $hinweise -SimpleMatch $paket | Select-Object -First 1
+            if (-not $zeile) { throw "Lizenzhinweise für $paket fehlen." }
+            Write-Host "Lizenzhinweise enthalten: $($zeile.Line)"
           }
           Get-ChildItem ausgabe -Filter *.exe | ForEach-Object { "$((Get-FileHash $_.FullName).Hash.ToLower())  $($_.Name)" } | Set-Content ausgabe/SHA256SUMS.txt
           Get-ChildItem ausgabe | Format-Table Name, Length
@@ -76,6 +89,8 @@ jobs:
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           name: GirAncora
@@ -89,11 +104,14 @@ jobs:
           if [ -z "$GH_TOKEN" ]; then echo "::error::Das Secret RELEASES_TOKEN fehlt."; exit 1; fi
           vorab=()
           case "$TAG" in *-*) vorab=(--prerelease) ;; esac
-          cat > text.md <<'TEXT'
-          | Datei | Für |
+          version="${TAG#v}"
+          awk -v t="## $version" '$0==t {an=1; next} /^## / {an=0} an' CHANGELOG.md > text.md
+          cat >> text.md <<'TEXT'
+
+          | Datei / File | Windows |
           |---|---|
-          | **GirAncora-x64.exe** | Windows 10/11 und Windows Server ab 2016. Keine Installation nötig. |
-          | GirAncora-ARM64.exe | Windows auf ARM-Geräten |
-          | GirAncora-x64-klein.exe | Kleine Variante, braucht die .NET Desktop Runtime 10 |
+          | **GirAncora-x64.exe** | 10, 11, Server 2016–2025 |
+          | GirAncora-ARM64.exe | ARM |
+          | GirAncora-x64-klein.exe | x64 + [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0) |
           TEXT
           gh release create "$TAG" ausgabe/* --repo itmkoeln/GirAncora-Releases --title "GirAncora ${TAG#v}" --notes-file text.md "${vorab[@]}"

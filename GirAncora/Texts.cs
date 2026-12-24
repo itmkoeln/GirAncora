@@ -1,0 +1,42 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Resources;
+
+namespace GirAncora
+{
+    /// <summary>
+    /// Übersetzte Texte aus Texte\Strings*.resx. Strings.resx ist Englisch und gilt für alle nicht
+    /// übersetzten Sprachen. Neue Sprache: Strings.xx.resx anlegen, hier und in der Projektdatei eintragen.
+    /// </summary>
+    internal static class L
+    {
+        private static readonly ResourceManager Resources = new ResourceManager("GirAncora.Strings", typeof(L).Assembly);
+        private static readonly CultureInfo WindowsCulture = CultureInfo.CurrentUICulture;
+
+        /// <summary>Kürzel und Eigenname der verfügbaren Sprachen.</summary>
+        public static readonly IReadOnlyList<KeyValuePair<string, string>> Languages = new[]
+        {
+            KeyValuePair.Create("de", "Deutsch"),
+            KeyValuePair.Create("en", "English"),
+            KeyValuePair.Create("es", "Español"),
+            KeyValuePair.Create("it", "Italiano"),
+            KeyValuePair.Create("pt", "Português"),
+            KeyValuePair.Create("tr", "Türkçe")
+        };
+
+        public static bool IsSupported(string language) { return Languages.Any(l => l.Key == language); }
+
+        /// <summary>Stellt die Sprache um; leer = wie Windows.</summary>
+        public static void Apply(string language)
+        {
+            CultureInfo culture = IsSupported(language) ? CultureInfo.GetCultureInfo(language) : WindowsCulture;
+            CultureInfo.CurrentUICulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+        }
+
+        public static string T(string key) { return Resources.GetString(key) ?? key; }
+        public static string T(string key, params object[] args) { return string.Format(T(key), args); }
+    }
+}

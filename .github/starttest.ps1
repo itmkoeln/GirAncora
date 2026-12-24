@@ -1,7 +1,9 @@
-# Startet das Dock auf dem Build-Rechner, öffnet Menü, Einstellungen und App-Liste
-# und schlägt fehl, wenn das Programm dabei abstürzt.
+# Startet das Dock auf dem Build-Rechner, öffnet in jeder Sprache App-Liste, Einstellungen und
+# Lizenzen und schlägt fehl, wenn das Programm abstürzt oder ein Fenster nicht aufgeht.
+# Achtung: löscht %APPDATA%\GirAncora, also nicht auf dem eigenen Rechner ausführen.
 param([Parameter(Mandatory)][string]$Exe, [string]$Bilder = 'starttest')
 $ErrorActionPreference = 'Stop'
+if (-not $env:GITHUB_ACTIONS) { throw 'Nur für GitHub Actions: Der Test löscht %APPDATA%\GirAncora.' }
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type -Namespace Test -Name Maus -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
@@ -55,26 +57,48 @@ function Fenster($titel) {
     if ($f -eq [IntPtr]::Zero -or -not [Test.Maus]::IsWindowVisible($f)) { throw "Das Fenster '$titel' ist nicht aufgegangen." }
     $f
 }
-function Menue($taste) {
+# Menü über der Dockmitte öffnen; $eintrag zählt ab 0, Trennlinien nicht mitgezählt
+function Menue([int]$eintrag = -1) {
     [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep -Milliseconds 400
     [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1
-    if ($taste) { [System.Windows.Forms.SendKeys]::SendWait($taste); Start-Sleep 4 }
+    if ($eintrag -ge 0) {
+        [System.Windows.Forms.SendKeys]::SendWait('{HOME}' + '{DOWN}' * $eintrag); Start-Sleep -Milliseconds 300
+        [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 3
+    }
 }
+function Zu { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1 }
+function Starten {
+    [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null
+    $script:prozess = Start-Process (Resolve-Path $Exe) -PassThru
+    Start-Sleep 8
+}
+function Text($sprache, $name) {
+    $datei = Join-Path $PSScriptRoot "../GirAncora/Texte/Strings$(if ($sprache -ne 'en') { ".$sprache" }).resx"
+    ([xml](Get-Content $datei -Raw -Encoding utf8)).root.data | Where-Object name -eq $name | ForEach-Object { [string]$_.value }
+}
+$daten = Join-Path $env:APPDATA 'GirAncora'
 
-[Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null
-$prozess = Start-Process (Resolve-Path $Exe) -PassThru
-Start-Sleep 12
-Pruefen '1-dock'
+# 1. Erststart mit Standardeinträgen in der Sprache von Windows
+Remove-Item $daten -Recurse -Force -ErrorAction Ignore
+Starten; Start-Sleep 4
+Pruefen 'start-1-dock'
 $vorher = [Test.Maus]::SichtbareFenster($prozess.Id)
 if ($vorher -lt 1) { throw 'Das Dock ist nicht sichtbar.' }
-Menue; Pruefen '2-menue'
+Menue; Pruefen 'start-2-menue'
 if ([Test.Maus]::SichtbareFenster($prozess.Id) -le $vorher) { throw 'Das Kontextmenü ist nicht aufgegangen.' }
-[System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1
-Menue 'e'; Pruefen '3-einstellungen'
-Fenster 'GirAncora – Einstellungen' | Out-Null
-[System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1
-Menue 'i'; Pruefen '4-app-liste'
-$apps = [Test.Maus]::Listeneintraege((Fenster 'Installierte App hinzufügen'))
-Write-Host "Gefundene Apps: $apps"
-if ($apps -lt 1) { throw 'Die Liste der installierten Apps ist leer.' }
-Stop-Process $prozess
+Zu
+Stop-Process $prozess; $prozess.WaitForExit()
+
+# 2. Jede Sprache: App-Liste, Einstellungen, Info und Lizenzen
+foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr') {
+    Set-Content (Join-Path $daten 'GirAncora.xml') "<GirAncora><Settings><Language>$sprache</Language></Settings></GirAncora>" -Encoding utf8
+    Starten
+    Menue 0; Pruefen "$sprache-1-app-liste"
+    $apps = [Test.Maus]::Listeneintraege((Fenster (Text $sprache 'AddApp')))
+    if ($apps -lt 1) { throw 'Die Liste der installierten Apps ist leer.' }
+    Zu
+    Menue 6; Pruefen "$sprache-2-einstellungen"; Fenster (Text $sprache 'SettingsTitle') | Out-Null; Zu
+    Menue 7; Pruefen "$sprache-3-lizenzen"; Fenster (Text $sprache 'AboutTitle') | Out-Null; Zu
+    Stop-Process $prozess; $prozess.WaitForExit()
+}
+Write-Host "Alle Sprachen geprüft, $apps Apps gefunden."

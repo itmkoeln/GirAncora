@@ -216,7 +216,7 @@ namespace GirAncora
             try { ConfigStore.Save(_config); }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
-                RunDialog(() => Dialogs.Error(this, "Die Konfiguration konnte nicht gespeichert werden.\n\n" + ex.Message));
+                RunDialog(() => Dialogs.Error(this, L.T("ConfigSaveFailed") + "\n\n" + ex.Message));
             }
         }
 
@@ -275,7 +275,7 @@ namespace GirAncora
         {
             S.BackOpacity = Math.Max(0, Math.Min(100, S.BackOpacity - delta));
             _opacityChanged = true;
-            _hint = "Transparenz\n" + (100 - S.BackOpacity) + " %";
+            _hint = L.T("Transparency") + "\n" + (100 - S.BackOpacity) + " %";
             _hintUntil = DateTime.UtcNow.AddSeconds(1.5);
             CheckVisibility();
             Render();
@@ -353,7 +353,7 @@ namespace GirAncora
                 if (result.Count > MaxLiveEntries)
                 {
                     result.RemoveRange(MaxLiveEntries - 1, result.Count - MaxLiveEntries + 1);
-                    result.Add(new DockItem { Name = "Alle im Explorer anzeigen", Target = dir.FullName });
+                    result.Add(new DockItem { Name = L.T("ShowAllInExplorer"), Target = dir.FullName });
                 }
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException || ex is NotSupportedException)
@@ -686,9 +686,9 @@ namespace GirAncora
             string text;
             if (_hint != null) text = _hint;
             else if (_search.Length > 0) text = _search;
-            else if (_dragging && deep) text = "Eine Ebene höher";
+            else if (_dragging && deep) text = L.T("OneLevelUp");
             else if (deep) text = Current.Name;
-            else if (_cells.Count == 0) text = "Dateien hierher ziehen";
+            else if (_cells.Count == 0) text = L.T("DropFilesHere");
             else text = null;
 
             if (text == null || (deep && _search.Length == 0 && _hint == null)) DrawHubSymbol(g, r, deep, text != null, text2);
@@ -1055,7 +1055,7 @@ namespace GirAncora
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
                 {
                     // Erst nach dem Drop melden, sonst wartet das Quellprogramm auf den Dialog.
-                    BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(this, "\"" + file + "\" konnte nicht hinzugefügt werden.\n\n" + ex.Message))));
+                    BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(this, L.T("AddFailed", file) + "\n\n" + ex.Message))));
                 }
             }
         }
@@ -1104,33 +1104,34 @@ namespace GirAncora
         {
             string target = item.ExpandedTarget;
             bool isFile = item.Kind == ItemKind.Shortcut && !item.IsUrl;
-            AddEntry("Öffnen", () => Activate(item));
-            if (isFile) AddEntry("Als Administrator ausführen", () => Activate(item, true));
+            AddEntry(L.T("Open"), () => Activate(item));
+            if (isFile) AddEntry(L.T("RunAsAdmin"), () => Activate(item, true));
             if (item.Kind != ItemKind.Group && (File.Exists(target) || Directory.Exists(target)))
-                AddEntry("Im Explorer anzeigen", () => { Launcher.ShowInExplorer(target); if (!_pinned) HideDock(); });
+                AddEntry(L.T("ShowInExplorer"), () => { Launcher.ShowInExplorer(target); if (!_pinned) HideDock(); });
             if (InLiveFolder) return;
             _menu.Items.Add(new ToolStripSeparator());
-            AddEntry("Symbol ändern…", () => ChangeIcon(item));
-            AddEntry("Eigenschaften…", () => Edit(item));
-            AddEntry("Entfernen", () => Remove(item));
+            AddEntry(L.T("ChangeIcon"), () => ChangeIcon(item));
+            AddEntry(L.T("PropertiesMenu"), () => Edit(item));
+            AddEntry(L.T("Remove"), () => Remove(item));
         }
 
         private void AddDockEntries()
         {
             if (!InLiveFolder)
             {
-                AddEntry("Installierte App hinzufügen…", AddInstalledApps);
-                AddEntry("Datei oder Programm hinzufügen…", AddFileDialog);
-                AddEntry("Ordner hinzufügen…", AddFolderDialog);
-                AddEntry("Webadresse hinzufügen…", () => AddNew(new DockItem { Target = "https://" }, "Webadresse hinzufügen"));
-                AddEntry("Neue Gruppe…", () => AddNew(new DockItem { Kind = ItemKind.Group, Name = "Neue Gruppe" }, "Neue Gruppe"));
+                AddEntry(L.T("AddAppMenu"), AddInstalledApps);
+                AddEntry(L.T("AddFileMenu"), AddFileDialog);
+                AddEntry(L.T("AddFolderMenu"), AddFolderDialog);
+                AddEntry(L.T("AddUrlMenu"), () => AddNew(new DockItem { Target = "https://" }, L.T("AddUrl")));
+                AddEntry(L.T("NewGroupMenu"), () => AddNew(new DockItem { Kind = ItemKind.Group, Name = L.T("NewGroup") }, L.T("NewGroup")));
                 _menu.Items.Add(new ToolStripSeparator());
             }
-            AddEntry("Angeheftet lassen", () => { _pinned = !_pinned; Render(); }, _pinned);
-            AddEntry("Einstellungen…", () => SettingsRequested?.Invoke());
+            AddEntry(L.T("KeepOpen"), () => { _pinned = !_pinned; Render(); }, _pinned);
+            AddEntry(L.T("SettingsMenu"), () => SettingsRequested?.Invoke());
+            AddEntry(L.T("AboutMenu"), () => RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(Visible ? this : null); }));
             _menu.Items.Add(new ToolStripSeparator());
-            AddEntry("Ausblenden", HideDock);
-            AddEntry("GirAncora beenden", () => ExitRequested?.Invoke());
+            AddEntry(L.T("Hide"), HideDock);
+            AddEntry(L.T("ExitApp"), () => ExitRequested?.Invoke());
         }
 
         private void AddInstalledApps()
@@ -1149,7 +1150,7 @@ namespace GirAncora
             var items = new List<DockItem>();
             RunDialog(() =>
             {
-                using (var dialog = new OpenFileDialog { Title = "Datei oder Programm hinzufügen", Multiselect = true, DereferenceLinks = false, Filter = "Alle Dateien|*.*|Programme|*.exe;*.lnk;*.bat;*.cmd;*.msc" })
+                using (var dialog = new OpenFileDialog { Title = L.T("AddFile"), Multiselect = true, DereferenceLinks = false, Filter = L.T("FilterAll") + "|*.*|" + L.T("FilterPrograms") + "|*.exe;*.lnk;*.bat;*.cmd;*.msc" })
                     if (dialog.ShowDialog(this) == DialogResult.OK) items = dialog.FileNames.Select(f => new DockItem { Target = f }).ToList();
             });
             var added = new List<DockItem>();
@@ -1162,7 +1163,7 @@ namespace GirAncora
             string path = null;
             RunDialog(() =>
             {
-                using (var dialog = new FolderBrowserDialog { Description = "Der Inhalt dieses Ordners erscheint im Dock und bleibt immer aktuell." })
+                using (var dialog = new FolderBrowserDialog { Description = L.T("LiveFolderHint") })
                     if (dialog.ShowDialog(this) == DialogResult.OK) path = dialog.SelectedPath;
             });
             if (path != null) AddItems(new List<DockItem> { ItemFactory.FromFile(path) });
@@ -1178,7 +1179,7 @@ namespace GirAncora
         private void Edit(DockItem item)
         {
             bool ok = false;
-            RunDialog(() => { using (var form = new ItemForm(item, "Eigenschaften", _icons)) ok = form.ShowDialog(this) == DialogResult.OK; });
+            RunDialog(() => { using (var form = new ItemForm(item, L.T("Properties"), _icons)) ok = form.ShowDialog(this) == DialogResult.OK; });
             if (ok) { SaveConfig(); Rebuild(); }
         }
 
@@ -1196,9 +1197,9 @@ namespace GirAncora
         {
             bool ok = false;
             string question = item.Kind == ItemKind.Group && item.Children.Count > 0
-                ? "Gruppe \"" + item.Name + "\" mit " + item.Children.Count + " Einträgen aus dem Dock entfernen?"
-                : "\"" + item.Name + "\" aus dem Dock entfernen?";
-            RunDialog(() => ok = MessageBox.Show(this, question + "\n\nDateien und Programme selbst bleiben erhalten.", "GirAncora",
+                ? L.T("RemoveGroupQuestion", item.Name, item.Children.Count)
+                : L.T("RemoveQuestion", item.Name);
+            RunDialog(() => ok = MessageBox.Show(this, question + "\n\n" + L.T("RemoveNote"), "GirAncora",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes);
             if (!ok) return;
             Current.Children.Remove(item);

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppRunning" xml:space="preserve"><value>GirAncora è in esecuzione</value></data>
+  <data name="AppRunningText" xml:space="preserve"><value>Aprilo con {0} o con questa icona.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Errore imprevisto:</value></data>
+  <data name="ShowDock" xml:space="preserve"><value>Mostra il dock</value></data>
+  <data name="SettingsMenu" xml:space="preserve"><value>Impostazioni…</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>GirAncora – Impostazioni</value></data>
+  <data name="OpenDataFolder" xml:space="preserve"><value>Apri la cartella dei dati</value></data>
+  <data name="Exit" xml:space="preserve"><value>Esci</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Esci da GirAncora</value></data>
+  <data name="AboutMenu" xml:space="preserve"><value>Informazioni e licenze…</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Informazioni e licenze</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Versione {0}, {1}</value></data>
+  <data name="AboutLicense" xml:space="preserve"><value>Software libero con licenza MIT. Componenti inclusi e relative licenze:</value></data>
+  <data name="Close" xml:space="preserve"><value>Chiudi</value></data>
+  <data name="HotkeyTakenTitle" xml:space="preserve"><value>Scorciatoia già in uso</value></data>
+  <data name="HotkeyTaken" xml:space="preserve"><value>{0} è già usata da un altro programma. Cambiala nelle impostazioni.</value></data>
+  <data name="ConfigFromBackup" xml:space="preserve"><value>Impossibile leggere la configurazione. È stato caricato l'ultimo backup.</value></data>
+  <data name="ConfigReset" xml:space="preserve"><value>Impossibile leggere la configurazione. Il dock si avvia con le voci predefinite; il vecchio file si trova nella cartella dei dati come "{0}".</value></data>
+  <data name="ConfigSaveFailed" xml:space="preserve"><value>Impossibile salvare la configurazione.</value></data>
+  <data name="Transparency" xml:space="preserve"><value>Trasparenza</value></data>
+  <data name="ShowAllInExplorer" xml:space="preserve"><value>Mostra tutto in Esplora file</value></data>
+  <data name="OneLevelUp" xml:space="preserve"><value>Un livello su</value></data>
+  <data name="DropFilesHere" xml:space="preserve"><value>Trascina qui i file</value></data>
+  <data name="AddFailed" xml:space="preserve"><value>Impossibile aggiungere "{0}".</value></data>
+  <data name="Open" xml:space="preserve"><value>Apri</value></data>
+  <data name="RunAsAdmin" xml:space="preserve"><value>Esegui come amministratore</value></data>
+  <data name="ShowInExplorer" xml:space="preserve"><value>Mostra in Esplora file</value></data>
+  <data name="ChangeIcon" xml:space="preserve"><value>Cambia icona…</value></data>
+  <data name="PropertiesMenu" xml:space="preserve"><value>Proprietà…</value></data>
+  <data name="Properties" xml:space="preserve"><value>Proprietà</value></data>
+  <data name="Remove" xml:space="preserve"><value>Rimuovi</value></data>
+  <data name="AddAppMenu" xml:space="preserve"><value>Aggiungi app installata…</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Aggiungi app installata</value></data>
+  <data name="AddFileMenu" xml:space="preserve"><value>Aggiungi file o programma…</value></data>
+  <data name="AddFile" xml:space="preserve"><value>Aggiungi file o programma</value></data>
+  <data name="AddFolderMenu" xml:space="preserve"><value>Aggiungi cartella…</value></data>
+  <data name="AddUrlMenu" xml:space="preserve"><value>Aggiungi indirizzo web…</value></data>
+  <data name="AddUrl" xml:space="preserve"><value>Aggiungi indirizzo web</value></data>
+  <data name="NewGroupMenu" xml:space="preserve"><value>Nuovo gruppo…</value></data>
+  <data name="NewGroup" xml:space="preserve"><value>Nuovo gruppo</value></data>
+  <data name="Group" xml:space="preserve"><value>Gruppo</value></data>
+  <data name="KeepOpen" xml:space="preserve"><value>Mantieni aperto</value></data>
+  <data name="Hide" xml:space="preserve"><value>Nascondi</value></data>
+  <data name="LiveFolderHint" xml:space="preserve"><value>Il contenuto di questa cartella appare nel dock ed è sempre aggiornato.</value></data>
+  <data name="RemoveGroupQuestion" xml:space="preserve"><value>Rimuovere dal dock il gruppo "{0}" (elementi: {1})?</value></data>
+  <data name="RemoveQuestion" xml:space="preserve"><value>Rimuovere "{0}" dal dock?</value></data>
+  <data name="RemoveNote" xml:space="preserve"><value>I file e i programmi non vengono eliminati.</value></data>
+  <data name="NoTarget" xml:space="preserve"><value>Nessuna destinazione impostata per "{0}".</value></data>
+  <data name="StartFailed" xml:space="preserve"><value>Impossibile avviare "{0}".</value></data>
+  <data name="PickIconTitle" xml:space="preserve"><value>Scegli un'icona per "{0}"</value></data>
+  <data name="FilterIcons" xml:space="preserve"><value>Icone, immagini e programmi</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>Tutti i file</value></data>
+  <data name="FilterPrograms" xml:space="preserve"><value>Programmi</value></data>
+  <data name="FilterImages" xml:space="preserve"><value>Immagini</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Add" xml:space="preserve"><value>Aggiungi</value></data>
+  <data name="Name" xml:space="preserve"><value>Nome</value></data>
+  <data name="Folder" xml:space="preserve"><value>Cartella</value></data>
+  <data name="Target" xml:space="preserve"><value>Destinazione</value></data>
+  <data name="Arguments" xml:space="preserve"><value>Argomenti</value></data>
+  <data name="WorkingFolder" xml:space="preserve"><value>Cartella di lavoro</value></data>
+  <data name="CustomIcon" xml:space="preserve"><value>Icona personalizzata</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Esegui sempre come amministratore</value></data>
+  <data name="IconHint" xml:space="preserve"><value>Senza icona personalizzata viene usata la più grande del programma.</value></data>
+  <data name="EnterTarget" xml:space="preserve"><value>Inserisci una destinazione.</value></data>
+  <data name="AppPickerHint" xml:space="preserve"><value>Cerca, poi scegli una o più app (Ctrl+clic):</value></data>
+  <data name="AppPickerEmpty" xml:space="preserve"><value>Windows non ha fornito l'elenco delle app. Usa "Aggiungi file o programma".</value></data>
+  <data name="PageLook" xml:space="preserve"><value>Aspetto</value></data>
+  <data name="PageLayout" xml:space="preserve"><value>Disposizione</value></data>
+  <data name="PageControl" xml:space="preserve"><value>Controlli</value></data>
+  <data name="Language" xml:space="preserve"><value>Lingua</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>Come Windows</value></data>
+  <data name="Shape" xml:space="preserve"><value>Forma</value></data>
+  <data name="ShapeCircle" xml:space="preserve"><value>Cerchio</value></data>
+  <data name="ShapeEllipse" xml:space="preserve"><value>Ovale</value></data>
+  <data name="ShapeSpiral" xml:space="preserve"><value>Spirale</value></data>
+  <data name="IconSize" xml:space="preserve"><value>Dimensione icone (px)</value></data>
+  <data name="InnerRadius" xml:space="preserve"><value>Raggio interno (px)</value></data>
+  <data name="IconSpacing" xml:space="preserve"><value>Spazio tra le icone (px)</value></data>
+  <data name="RingSpacing" xml:space="preserve"><value>Spazio tra gli anelli (px)</value></data>
+  <data name="OvalWidth" xml:space="preserve"><value>Larghezza dell'ovale (%)</value></data>
+  <data name="CounterRotate" xml:space="preserve"><value>Ruota gli anelli alternati in senso opposto</value></data>
+  <data name="Colors" xml:space="preserve"><value>Colori</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Scuro</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Chiaro</value></data>
+  <data name="ThemeCustom" xml:space="preserve"><value>Colori personalizzati</value></data>
+  <data name="CustomBackground" xml:space="preserve"><value>Sfondo personalizzato</value></data>
+  <data name="CustomAccent" xml:space="preserve"><value>Colore principale personalizzato</value></data>
+  <data name="BackgroundImage" xml:space="preserve"><value>Immagine di sfondo</value></data>
+  <data name="Labels" xml:space="preserve"><value>Etichette</value></data>
+  <data name="LabelsHover" xml:space="preserve"><value>Al passaggio del mouse</value></data>
+  <data name="Always" xml:space="preserve"><value>Sempre</value></data>
+  <data name="Never" xml:space="preserve"><value>Mai</value></data>
+  <data name="CheckContrast" xml:space="preserve"><value>Controlla la leggibilità sullo sfondo</value></data>
+  <data name="Animations" xml:space="preserve"><value>Animazioni (sempre disattivate in Desktop remoto)</value></data>
+  <data name="Hotkey" xml:space="preserve"><value>Scorciatoia da tastiera</value></data>
+  <data name="HotkeyKey" xml:space="preserve"><value>con il tasto</value></data>
+  <data name="KeyCtrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="KeyShift" xml:space="preserve"><value>Maiusc</value></data>
+  <data name="KeySpace" xml:space="preserve"><value>Spazio</value></data>
+  <data name="MiddleButton" xml:space="preserve"><value>Tasto centrale del mouse</value></data>
+  <data name="DoNotUse" xml:space="preserve"><value>Non usare</value></data>
+  <data name="OpensDock" xml:space="preserve"><value>Apre il dock</value></data>
+  <data name="CtrlOpensDock" xml:space="preserve"><value>Con Ctrl apre il dock</value></data>
+  <data name="ScreenEdge" xml:space="preserve"><value>Bordo dello schermo</value></data>
+  <data name="EdgeLeft" xml:space="preserve"><value>Sinistra</value></data>
+  <data name="EdgeRight" xml:space="preserve"><value>Destra</value></data>
+  <data name="EdgeTop" xml:space="preserve"><value>In alto</value></data>
+  <data name="EdgeBottom" xml:space="preserve"><value>In basso</value></data>
+  <data name="EdgeAny" xml:space="preserve"><value>Qualsiasi bordo</value></data>
+  <data name="HideAfterLaunch" xml:space="preserve"><value>Nascondi dopo l'avvio di un programma</value></data>
+  <data name="HideOnClickOutside" xml:space="preserve"><value>Nascondi facendo clic all'esterno</value></data>
+  <data name="KeepOnScreen" xml:space="preserve"><value>Mantieni sempre interamente sullo schermo</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Avvia con Windows</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Seleziona almeno Ctrl, Alt, Maiusc o Win. Senza uno di questi sono possibili solo i tasti da F1 a F11.</value></data>
+  <data name="AutostartFailed" xml:space="preserve"><value>Impossibile modificare l'avvio automatico:</value></data>
+  <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
+  <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
+  <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>
+  <data name="ItemTaskManager" xml:space="preserve"><value>Gestione attività</value></data>
+  <data name="ItemCmd" xml:space="preserve"><value>Prompt dei comandi</value></data>
+  <data name="ItemRemoteDesktop" xml:space="preserve"><value>Desktop remoto</value></data>
+  <data name="ItemServerManager" xml:space="preserve"><value>Server Manager</value></data>
+  <data name="ItemAdministration" xml:space="preserve"><value>Amministrazione</value></data>
+  <data name="ItemComputerManagement" xml:space="preserve"><value>Gestione computer</value></data>
+  <data name="ItemServices" xml:space="preserve"><value>Servizi</value></data>
+  <data name="ItemEventViewer" xml:space="preserve"><value>Visualizzatore eventi</value></data>
+  <data name="ItemDeviceManager" xml:space="preserve"><value>Gestione dispositivi</value></data>
+  <data name="ItemDiskManagement" xml:space="preserve"><value>Gestione disco</value></data>
+  <data name="ItemRegistry" xml:space="preserve"><value>Editor del Registro</value></data>
+  <data name="ItemControlPanel" xml:space="preserve"><value>Pannello di controllo</value></data>
+  <data name="ItemDesktop" xml:space="preserve"><value>Desktop</value></data>
+  <data name="ItemDocuments" xml:space="preserve"><value>Documenti</value></data>
+</root>

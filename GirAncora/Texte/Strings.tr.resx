@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppRunning" xml:space="preserve"><value>GirAncora çalışıyor</value></data>
+  <data name="AppRunningText" xml:space="preserve"><value>{0} ile veya bu simgeyle açabilirsiniz.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Beklenmeyen hata:</value></data>
+  <data name="ShowDock" xml:space="preserve"><value>Dock'u göster</value></data>
+  <data name="SettingsMenu" xml:space="preserve"><value>Ayarlar…</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>GirAncora – Ayarlar</value></data>
+  <data name="OpenDataFolder" xml:space="preserve"><value>Veri klasörünü aç</value></data>
+  <data name="Exit" xml:space="preserve"><value>Çıkış</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>GirAncora'dan çık</value></data>
+  <data name="AboutMenu" xml:space="preserve"><value>Hakkında ve lisanslar…</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Hakkında ve lisanslar</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Sürüm {0}, {1}</value></data>
+  <data name="AboutLicense" xml:space="preserve"><value>MIT lisanslı özgür yazılım. İçerdiği bileşenler ve lisansları:</value></data>
+  <data name="Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="HotkeyTakenTitle" xml:space="preserve"><value>Kısayol kullanımda</value></data>
+  <data name="HotkeyTaken" xml:space="preserve"><value>{0} başka bir program tarafından kullanılıyor. Lütfen ayarlardan değiştirin.</value></data>
+  <data name="ConfigFromBackup" xml:space="preserve"><value>Yapılandırma okunamadı. Son yedek yüklendi.</value></data>
+  <data name="ConfigReset" xml:space="preserve"><value>Yapılandırma okunamadı. Dock varsayılan öğelerle başlıyor; eski dosya veri klasöründe "{0}" adıyla duruyor.</value></data>
+  <data name="ConfigSaveFailed" xml:space="preserve"><value>Yapılandırma kaydedilemedi.</value></data>
+  <data name="Transparency" xml:space="preserve"><value>Saydamlık</value></data>
+  <data name="ShowAllInExplorer" xml:space="preserve"><value>Tümünü Gezgin'de göster</value></data>
+  <data name="OneLevelUp" xml:space="preserve"><value>Bir üst düzeye</value></data>
+  <data name="DropFilesHere" xml:space="preserve"><value>Dosyaları buraya sürükleyin</value></data>
+  <data name="AddFailed" xml:space="preserve"><value>"{0}" eklenemedi.</value></data>
+  <data name="Open" xml:space="preserve"><value>Aç</value></data>
+  <data name="RunAsAdmin" xml:space="preserve"><value>Yönetici olarak çalıştır</value></data>
+  <data name="ShowInExplorer" xml:space="preserve"><value>Gezgin'de göster</value></data>
+  <data name="ChangeIcon" xml:space="preserve"><value>Simgeyi değiştir…</value></data>
+  <data name="PropertiesMenu" xml:space="preserve"><value>Özellikler…</value></data>
+  <data name="Properties" xml:space="preserve"><value>Özellikler</value></data>
+  <data name="Remove" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="AddAppMenu" xml:space="preserve"><value>Yüklü uygulama ekle…</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Yüklü uygulama ekle</value></data>
+  <data name="AddFileMenu" xml:space="preserve"><value>Dosya veya program ekle…</value></data>
+  <data name="AddFile" xml:space="preserve"><value>Dosya veya program ekle</value></data>
+  <data name="AddFolderMenu" xml:space="preserve"><value>Klasör ekle…</value></data>
+  <data name="AddUrlMenu" xml:space="preserve"><value>Web adresi ekle…</value></data>
+  <data name="AddUrl" xml:space="preserve"><value>Web adresi ekle</value></data>
+  <data name="NewGroupMenu" xml:space="preserve"><value>Yeni grup…</value></data>
+  <data name="NewGroup" xml:space="preserve"><value>Yeni grup</value></data>
+  <data name="Group" xml:space="preserve"><value>Grup</value></data>
+  <data name="KeepOpen" xml:space="preserve"><value>Açık tut</value></data>
+  <data name="Hide" xml:space="preserve"><value>Gizle</value></data>
+  <data name="LiveFolderHint" xml:space="preserve"><value>Bu klasörün içeriği dock'ta görünür ve her zaman güncel kalır.</value></data>
+  <data name="RemoveGroupQuestion" xml:space="preserve"><value>"{0}" grubu ({1} öğe) dock'tan kaldırılsın mı?</value></data>
+  <data name="RemoveQuestion" xml:space="preserve"><value>"{0}" dock'tan kaldırılsın mı?</value></data>
+  <data name="RemoveNote" xml:space="preserve"><value>Dosyalar ve programlar silinmez.</value></data>
+  <data name="NoTarget" xml:space="preserve"><value>"{0}" için hedef belirtilmemiş.</value></data>
+  <data name="StartFailed" xml:space="preserve"><value>"{0}" başlatılamadı.</value></data>
+  <data name="PickIconTitle" xml:space="preserve"><value>"{0}" için simge seç</value></data>
+  <data name="FilterIcons" xml:space="preserve"><value>Simgeler, resimler ve programlar</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>Tüm dosyalar</value></data>
+  <data name="FilterPrograms" xml:space="preserve"><value>Programlar</value></data>
+  <data name="FilterImages" xml:space="preserve"><value>Resimler</value></data>
+  <data name="Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="Ok" xml:space="preserve"><value>Tamam</value></data>
+  <data name="Add" xml:space="preserve"><value>Ekle</value></data>
+  <data name="Name" xml:space="preserve"><value>Ad</value></data>
+  <data name="Folder" xml:space="preserve"><value>Klasör</value></data>
+  <data name="Target" xml:space="preserve"><value>Hedef</value></data>
+  <data name="Arguments" xml:space="preserve"><value>Bağımsız değişkenler</value></data>
+  <data name="WorkingFolder" xml:space="preserve"><value>Çalışma klasörü</value></data>
+  <data name="CustomIcon" xml:space="preserve"><value>Özel simge</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Her zaman yönetici olarak çalıştır</value></data>
+  <data name="IconHint" xml:space="preserve"><value>Özel simge yoksa programın en büyük simgesi kullanılır.</value></data>
+  <data name="EnterTarget" xml:space="preserve"><value>Lütfen bir hedef girin.</value></data>
+  <data name="AppPickerHint" xml:space="preserve"><value>Arayın, ardından bir veya daha fazla uygulama seçin (Ctrl+tıklama):</value></data>
+  <data name="AppPickerEmpty" xml:space="preserve"><value>Windows uygulama listesi vermedi. Lütfen "Dosya veya program ekle" seçeneğini kullanın.</value></data>
+  <data name="PageLook" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="PageLayout" xml:space="preserve"><value>Yerleşim</value></data>
+  <data name="PageControl" xml:space="preserve"><value>Kullanım</value></data>
+  <data name="Language" xml:space="preserve"><value>Dil</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>Windows ile aynı</value></data>
+  <data name="Shape" xml:space="preserve"><value>Biçim</value></data>
+  <data name="ShapeCircle" xml:space="preserve"><value>Daire</value></data>
+  <data name="ShapeEllipse" xml:space="preserve"><value>Oval</value></data>
+  <data name="ShapeSpiral" xml:space="preserve"><value>Sarmal</value></data>
+  <data name="IconSize" xml:space="preserve"><value>Simge boyutu (px)</value></data>
+  <data name="InnerRadius" xml:space="preserve"><value>İç yarıçap (px)</value></data>
+  <data name="IconSpacing" xml:space="preserve"><value>Simge aralığı (px)</value></data>
+  <data name="RingSpacing" xml:space="preserve"><value>Halka aralığı (px)</value></data>
+  <data name="OvalWidth" xml:space="preserve"><value>Oval genişliği (%)</value></data>
+  <data name="CounterRotate" xml:space="preserve"><value>Halkaları dönüşümlü olarak ters yönde döndür</value></data>
+  <data name="Colors" xml:space="preserve"><value>Renkler</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Koyu</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Açık</value></data>
+  <data name="ThemeCustom" xml:space="preserve"><value>Özel renkler</value></data>
+  <data name="CustomBackground" xml:space="preserve"><value>Özel arka plan</value></data>
+  <data name="CustomAccent" xml:space="preserve"><value>Özel vurgu rengi</value></data>
+  <data name="BackgroundImage" xml:space="preserve"><value>Arka plan resmi</value></data>
+  <data name="Labels" xml:space="preserve"><value>Etiketler</value></data>
+  <data name="LabelsHover" xml:space="preserve"><value>Fareyle üzerine gelince</value></data>
+  <data name="Always" xml:space="preserve"><value>Her zaman</value></data>
+  <data name="Never" xml:space="preserve"><value>Hiçbir zaman</value></data>
+  <data name="CheckContrast" xml:space="preserve"><value>Arka planda okunabilirliği denetle</value></data>
+  <data name="Animations" xml:space="preserve"><value>Animasyonlar (Uzak Masaüstü'nde her zaman kapalı)</value></data>
+  <data name="Hotkey" xml:space="preserve"><value>Klavye kısayolu</value></data>
+  <data name="HotkeyKey" xml:space="preserve"><value>tuş</value></data>
+  <data name="KeyCtrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="KeyShift" xml:space="preserve"><value>Shift</value></data>
+  <data name="KeySpace" xml:space="preserve"><value>Boşluk</value></data>
+  <data name="MiddleButton" xml:space="preserve"><value>Orta fare düğmesi</value></data>
+  <data name="DoNotUse" xml:space="preserve"><value>Kullanma</value></data>
+  <data name="OpensDock" xml:space="preserve"><value>Dock'u açar</value></data>
+  <data name="CtrlOpensDock" xml:space="preserve"><value>Ctrl ile dock'u açar</value></data>
+  <data name="ScreenEdge" xml:space="preserve"><value>Ekran kenarı</value></data>
+  <data name="EdgeLeft" xml:space="preserve"><value>Sol</value></data>
+  <data name="EdgeRight" xml:space="preserve"><value>Sağ</value></data>
+  <data name="EdgeTop" xml:space="preserve"><value>Üst</value></data>
+  <data name="EdgeBottom" xml:space="preserve"><value>Alt</value></data>
+  <data name="EdgeAny" xml:space="preserve"><value>Herhangi bir kenar</value></data>
+  <data name="HideAfterLaunch" xml:space="preserve"><value>Program başlatıldıktan sonra gizle</value></data>
+  <data name="HideOnClickOutside" xml:space="preserve"><value>Dışarı tıklanınca gizle</value></data>
+  <data name="KeepOnScreen" xml:space="preserve"><value>Her zaman tamamı ekranda kalsın</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Windows ile başlat</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Lütfen Ctrl, Alt, Shift veya Win tuşlarından en az birini işaretleyin. Bunlar olmadan yalnızca F1–F11 kullanılabilir.</value></data>
+  <data name="AutostartFailed" xml:space="preserve"><value>Otomatik başlatma değiştirilemedi:</value></data>
+  <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
+  <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
+  <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>
+  <data name="ItemTaskManager" xml:space="preserve"><value>Görev Yöneticisi</value></data>
+  <data name="ItemCmd" xml:space="preserve"><value>Komut İstemi</value></data>
+  <data name="ItemRemoteDesktop" xml:space="preserve"><value>Uzak Masaüstü</value></data>
+  <data name="ItemServerManager" xml:space="preserve"><value>Sunucu Yöneticisi</value></data>
+  <data name="ItemAdministration" xml:space="preserve"><value>Yönetim</value></data>
+  <data name="ItemComputerManagement" xml:space="preserve"><value>Bilgisayar Yönetimi</value></data>
+  <data name="ItemServices" xml:space="preserve"><value>Hizmetler</value></data>
+  <data name="ItemEventViewer" xml:space="preserve"><value>Olay Görüntüleyicisi</value></data>
+  <data name="ItemDeviceManager" xml:space="preserve"><value>Aygıt Yöneticisi</value></data>
+  <data name="ItemDiskManagement" xml:space="preserve"><value>Disk Yönetimi</value></data>
+  <data name="ItemRegistry" xml:space="preserve"><value>Kayıt Defteri</value></data>
+  <data name="ItemControlPanel" xml:space="preserve"><value>Denetim Masası</value></data>
+  <data name="ItemDesktop" xml:space="preserve"><value>Masaüstü</value></data>
+  <data name="ItemDocuments" xml:space="preserve"><value>Belgeler</value></data>
+</root>

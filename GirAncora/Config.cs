@@ -42,6 +42,9 @@ namespace GirAncora
 
     public class Settings
     {
+        /// <summary>Sprachkürzel wie "de"; leer = Sprache von Windows.</summary>
+        public string Language { get; set; } = "";
+
         public DockShape Shape { get; set; } = DockShape.Circle;
         public int IconSize { get; set; } = 56;
         public int InnerRadius { get; set; } = 120;
@@ -76,6 +79,7 @@ namespace GirAncora
         /// <summary>Hält auch von Hand geänderte Werte in brauchbaren Grenzen.</summary>
         public void Normalize()
         {
+            if (!L.IsSupported(Language)) Language = "";
             IconSize = Clamp(IconSize, 24, 160);
             InnerRadius = Clamp(InnerRadius, 60, 500);
             IconSpacing = Clamp(IconSpacing, 0, 100);
@@ -89,9 +93,9 @@ namespace GirAncora
             get
             {
                 var parts = new List<string>();
-                if (HotkeyCtrl) parts.Add("Strg");
+                if (HotkeyCtrl) parts.Add(L.T("KeyCtrl"));
                 if (HotkeyAlt) parts.Add("Alt");
-                if (HotkeyShift) parts.Add("Umschalt");
+                if (HotkeyShift) parts.Add(L.T("KeyShift"));
                 if (HotkeyWin) parts.Add("Win");
                 parts.Add(KeyName(HotkeyKey));
                 return string.Join("+", parts);
@@ -100,7 +104,7 @@ namespace GirAncora
 
         public static string KeyName(Keys key)
         {
-            if (key == Keys.Space) return "Leertaste";
+            if (key == Keys.Space) return L.T("KeySpace");
             if (key == Keys.Oem5) return "^";
             if (key >= Keys.D0 && key <= Keys.D9) return ((int)(key - Keys.D0)).ToString();
             return key.ToString();
@@ -121,7 +125,7 @@ namespace GirAncora
     internal static class ConfigStore
     {
         public static string DataDir { get; } = FindDataDir();
-        public static string LinksDir => Path.Combine(DataDir, "Links");
+        public static string LinksDir => Path.Combine(DataDir, L.T("EdgeLeft"));
         private static string ConfigFile => Path.Combine(DataDir, "GirAncora.xml");
         private static string BackupFile => ConfigFile + ".bak";
 
@@ -154,8 +158,7 @@ namespace GirAncora
                 File.Copy(ConfigFile, ConfigFile + ".defekt", true);
             config = TryRead(BackupFile);
             warning = config != null
-                ? "Die Konfiguration war nicht lesbar. Die letzte Sicherung wurde geladen."
-                : "Die Konfiguration war nicht lesbar. Das Dock startet mit Standardeinträgen; die alte Datei liegt als \"GirAncora.xml.defekt\" im Datenordner.";
+                ? L.T("ConfigFromBackup") : L.T("ConfigReset", "GirAncora.xml.defekt");
             if (config == null)
             {
                 config = new DockConfig();
@@ -174,7 +177,7 @@ namespace GirAncora
             if (!File.Exists(oldFile)) return;
             try
             {
-                string oldLinks = Path.Combine(oldDir, "Links");
+                string oldLinks = Path.Combine(oldDir, L.T("EdgeLeft"));
                 if (oldDir != DataDir && Directory.Exists(oldLinks))
                     foreach (string link in Directory.GetFiles(oldLinks))
                         File.Copy(link, Path.Combine(LinksDir, Path.GetFileName(link)), true);
@@ -224,27 +227,27 @@ namespace GirAncora
     {
         public static void Fill(DockItem root)
         {
-            Add(root, "Explorer", @"%windir%\explorer.exe");
-            Add(root, "Editor", @"%windir%\System32\notepad.exe");
-            Add(root, "Rechner", @"%windir%\System32\calc.exe");
-            Add(root, "Task-Manager", @"%windir%\System32\Taskmgr.exe");
-            Add(root, "Eingabeaufforderung", @"%windir%\System32\cmd.exe");
+            Add(root, L.T("ItemExplorer"), @"%windir%\explorer.exe");
+            Add(root, L.T("ItemNotepad"), @"%windir%\System32\notepad.exe");
+            Add(root, L.T("ItemCalculator"), @"%windir%\System32\calc.exe");
+            Add(root, L.T("ItemTaskManager"), @"%windir%\System32\Taskmgr.exe");
+            Add(root, L.T("ItemCmd"), @"%windir%\System32\cmd.exe");
             Add(root, "PowerShell", @"%windir%\System32\WindowsPowerShell\v1.0\powershell.exe");
-            Add(root, "Remotedesktop", @"%windir%\System32\mstsc.exe");
-            Add(root, "Server-Manager", @"%windir%\System32\ServerManager.exe");
+            Add(root, L.T("ItemRemoteDesktop"), @"%windir%\System32\mstsc.exe");
+            Add(root, L.T("ItemServerManager"), @"%windir%\System32\ServerManager.exe");
 
-            var admin = new DockItem { Kind = ItemKind.Group, Name = "Verwaltung" };
-            Add(admin, "Computerverwaltung", @"%windir%\System32\compmgmt.msc");
-            Add(admin, "Dienste", @"%windir%\System32\services.msc");
-            Add(admin, "Ereignisanzeige", @"%windir%\System32\eventvwr.msc");
-            Add(admin, "Geräte-Manager", @"%windir%\System32\devmgmt.msc");
-            Add(admin, "Datenträgerverwaltung", @"%windir%\System32\diskmgmt.msc");
-            Add(admin, "Registrierung", @"%windir%\regedit.exe");
-            Add(admin, "Systemsteuerung", @"%windir%\System32\control.exe");
+            var admin = new DockItem { Kind = ItemKind.Group, Name = L.T("ItemAdministration") };
+            Add(admin, L.T("ItemComputerManagement"), @"%windir%\System32\compmgmt.msc");
+            Add(admin, L.T("ItemServices"), @"%windir%\System32\services.msc");
+            Add(admin, L.T("ItemEventViewer"), @"%windir%\System32\eventvwr.msc");
+            Add(admin, L.T("ItemDeviceManager"), @"%windir%\System32\devmgmt.msc");
+            Add(admin, L.T("ItemDiskManagement"), @"%windir%\System32\diskmgmt.msc");
+            Add(admin, L.T("ItemRegistry"), @"%windir%\regedit.exe");
+            Add(admin, L.T("ItemControlPanel"), @"%windir%\System32\control.exe");
             if (admin.Children.Count > 0) root.Children.Add(admin);
 
-            AddFolder(root, "Desktop", Environment.SpecialFolder.DesktopDirectory);
-            AddFolder(root, "Dokumente", Environment.SpecialFolder.MyDocuments);
+            AddFolder(root, L.T("ItemDesktop"), Environment.SpecialFolder.DesktopDirectory);
+            AddFolder(root, L.T("ItemDocuments"), Environment.SpecialFolder.MyDocuments);
         }
 
         private static void Add(DockItem parent, string name, string target)
