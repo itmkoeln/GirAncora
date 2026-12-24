@@ -34,6 +34,13 @@ public delegate bool FensterProc(System.IntPtr fenster, System.IntPtr l);
 [DllImport("user32.dll")] public static extern bool EnumChildWindows(System.IntPtr eltern, FensterProc f, System.IntPtr l);
 [DllImport("user32.dll")] public static extern int GetWindowThreadProcessId(System.IntPtr fenster, out int prozess);
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassName(System.IntPtr fenster, System.Text.StringBuilder name, int laenge);
+public static string Fensterliste(int prozess) {
+    var t = new System.Text.StringBuilder();
+    EnumWindows((f, l) => { int p; GetWindowThreadProcessId(f, out p); if (p == prozess) {
+        var n = new System.Text.StringBuilder(200); GetClassName(f, n, 200); RECT r; GetWindowRect(f, out r);
+        t.AppendFormat("[{0} {1} sichtbar={2} minimiert={3} Besitzer={4} ex={5:X} {6},{7},{8},{9}] ", f, n, IsWindowVisible(f), IsIconic(f), GetWindow(f, 4), GetWindowLong(f, -20), r.L, r.T, r.R, r.B); } return true; }, System.IntPtr.Zero);
+    return t.ToString();
+}
 public static int SichtbareFenster(int prozess) {
     int n = 0;
     EnumWindows((f, l) => { int p; GetWindowThreadProcessId(f, out p); if (p == prozess && IsWindowVisible(f)) n++; return true; }, System.IntPtr.Zero);
@@ -209,7 +216,8 @@ DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Start-Sleep 3
 if ((Zeichentabellen).Count -ne 1) { Mangel 'Die Zeichentabelle wurde nicht gestartet.' }
 $eins = (Zeichentabellen)[0]
 [Test.Maus]::ShowWindow($eins.MainWindowHandle, 6) | Out-Null; Start-Sleep 1
-DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Bild 'fenster-1-wechsel'
+Write-Host "Nach dem Minimieren: vorn $((Get-Process -Id (Vorn)).Name), $([Test.Maus]::Fensterliste($eins.Id))"
+DockNachVorn; Tippen 'zeichent'; Write-Host "Vor Eingabe: vorn $((Get-Process -Id (Vorn)).Name)"; Bild 'fenster-1-suche'; Tippen '{ENTER}'; foreach ($i in 1..6) { Write-Host "  +$(2 * $i)s: minimiert $([Test.Maus]::IsIconic($eins.MainWindowHandle)), vorn $((Get-Process -Id (Vorn)).Name)"; Start-Sleep 2 }; Bild 'fenster-1-wechsel'
 Write-Host "Zeichentabellen: $((Zeichentabellen).Count) (alle $(@(Get-Process charmap).Count)), minimiert $([Test.Maus]::IsIconic($eins.MainWindowHandle)), vorn $(Vorn) = $((Get-Process -Id (Vorn)).Name), Fenster $($eins.MainWindowHandle), Besitzer $([Test.Maus]::GetWindow($eins.MainWindowHandle, 4))"
 if ((Zeichentabellen).Count -ne 1 -or [Test.Maus]::IsIconic($eins.MainWindowHandle) -or (Vorn) -ne $eins.Id) { Mangel 'Der Klick auf ein laufendes Programm wechselt nicht zu dessen Fenster.' }
 Start-Process charmap.exe; Start-Sleep 3
