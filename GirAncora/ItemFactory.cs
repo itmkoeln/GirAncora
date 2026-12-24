@@ -41,14 +41,7 @@ namespace GirAncora
 
         private static string CopyLink(string path)
         {
-            Directory.CreateDirectory(ConfigStore.LinksDir);
-            if (IsCopiedLink(path)) return path;
-            string name = Path.GetFileNameWithoutExtension(path), ext = Path.GetExtension(path);
-            string copy = Path.Combine(ConfigStore.LinksDir, name + ext);
-            for (int i = 2; File.Exists(copy); i++) copy = Path.Combine(ConfigStore.LinksDir, name + " (" + i + ")" + ext);
-            File.Copy(path, copy);
-            File.SetAttributes(copy, FileAttributes.Normal);
-            return copy;
+            return IsCopiedLink(path) ? path : ConfigStore.CopyInto(ConfigStore.LinksDir, path);
         }
 
         private static bool IsCopiedLink(string path)

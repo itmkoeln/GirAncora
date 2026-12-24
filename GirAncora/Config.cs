@@ -80,9 +80,11 @@ namespace GirAncora
         public int Revision { get; set; }
 
         public OpenPosition OpenAt { get; set; } = OpenPosition.Last;
-        /// <summary>Zuletzt benutzte Mitte des Docks in Bildschirmpixeln.</summary>
+        /// <summary>Bis 1.4 stand die Position hier; seit 1.5 gilt sie je PC und liegt in LocalState.</summary>
         public int? LastX { get; set; }
         public int? LastY { get; set; }
+        public bool ShouldSerializeLastX() { return false; }
+        public bool ShouldSerializeLastY() { return false; }
         /// <summary>Beim Start mit Windows gleich anzeigen statt nur im Infobereich.</summary>
         public bool ShowAtStartup { get; set; } = true;
 
@@ -128,6 +130,11 @@ namespace GirAncora
     [XmlRoot("GirAncora")]
     public class DockConfig
     {
+        /// <summary>PC und Zeitpunkt (UTC) der letzten Änderung, für die Rückfrage bei Konflikten.</summary>
+        [XmlAttribute] public string SavedBy { get; set; }
+        [XmlAttribute] public string SavedAt { get; set; }
+        [XmlIgnore] public string SavedAtLocal => DateTime.TryParse(SavedAt, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out DateTime t) ? t.ToLocalTime().ToString("g") : "";
+
         public Settings Settings { get; set; } = new Settings();
         public DockItem Root { get; set; } = new DockItem { Kind = ItemKind.Group, Name = "Dock" };
 
@@ -139,123 +146,10 @@ namespace GirAncora
             if (before < 2) Settings.AlwaysOpen = true;
             // 1.3.0: Windows Terminal ergänzen, falls installiert und noch nicht im Dock
             if (before < 3) DefaultItems.AddTerminal(Root);
+            LocalState local = LocalState.Current;
+            if (local.LastX == null && Settings.LastX != null) { local.LastX = Settings.LastX; local.LastY = Settings.LastY; local.Save(); }
             Settings.Revision = 3;
             return before;
-        }
-    }
-
-    /// <summary>Lädt und speichert die Konfiguration.</summary>
-    internal static class ConfigStore
-    {
-        public static string DataDir { get; } = FindDataDir();
-        public static string LinksDir => Path.Combine(DataDir, "Links");
-        private static string ConfigFile => Path.Combine(DataDir, "GirAncora.xml");
-        private static string BackupFile => ConfigFile + ".bak";
-
-        /// <summary>Portabel, sobald neben der EXE ein Ordner "Data" liegt, sonst %APPDATA%\GirAncora.</summary>
-        private static string FindDataDir()
-        {
-            string portable = Path.Combine(AppContext.BaseDirectory, "Data");
-            if (Directory.Exists(portable)) return portable;
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GirAncora");
-        }
-
-        public static DockConfig Load(out bool firstRun, out string warning)
-        {
-            warning = null;
-            Directory.CreateDirectory(LinksDir);
-            ImportKreisDock();
-            firstRun = !File.Exists(ConfigFile) && !File.Exists(BackupFile);
-            if (firstRun)
-            {
-                var fresh = new DockConfig();
-                DefaultItems.Fill(fresh.Root);
-                return fresh;
-            }
-
-            DockConfig config = TryRead(ConfigFile);
-            if (config != null) return config;
-
-            // Beschädigte Datei nie überschreiben, sondern beiseitelegen.
-            if (File.Exists(ConfigFile))
-                File.Copy(ConfigFile, ConfigFile + ".defekt", true);
-            config = TryRead(BackupFile);
-            warning = config != null
-                ? L.T("ConfigFromBackup") : L.T("ConfigReset", "GirAncora.xml.defekt");
-            if (config == null)
-            {
-                config = new DockConfig();
-                DefaultItems.Fill(config.Root);
-            }
-            return config;
-        }
-
-        /// <summary>Übernimmt einmalig die Einträge aus der Zeit, als das Programm noch KreisDock hieß. Das Original bleibt liegen.</summary>
-        private static void ImportKreisDock()
-        {
-            if (File.Exists(ConfigFile) || File.Exists(BackupFile)) return;
-            string oldDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "KreisDock");
-            if (File.Exists(Path.Combine(DataDir, "KreisDock.xml"))) oldDir = DataDir; // portabel
-            string oldFile = Path.Combine(oldDir, "KreisDock.xml");
-            if (!File.Exists(oldFile)) return;
-            try
-            {
-                string oldLinks = Path.Combine(oldDir, "Links");
-                if (oldDir != DataDir && Directory.Exists(oldLinks))
-                    foreach (string link in Directory.GetFiles(oldLinks))
-                        File.Copy(link, Path.Combine(LinksDir, Path.GetFileName(link)), true);
-                string xml = File.ReadAllText(oldFile, Encoding.UTF8)
-                    .Replace("<KreisDock", "<GirAncora").Replace("</KreisDock>", "</GirAncora>")
-                    .Replace(System.Security.SecurityElement.Escape(oldLinks), System.Security.SecurityElement.Escape(LinksDir), StringComparison.OrdinalIgnoreCase);
-                File.WriteAllText(ConfigFile, xml, new UTF8Encoding(false));
-            }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
-            {
-                System.Diagnostics.Debug.WriteLine(ex.Message); // dann eben mit Standardeinträgen starten
-            }
-        }
-
-        private static DockConfig TryRead(string file)
-        {
-            if (!File.Exists(file)) return null;
-            try
-            {
-                using (var reader = new StreamReader(file, Encoding.UTF8))
-                {
-                    var config = (DockConfig)new XmlSerializer(typeof(DockConfig)).Deserialize(reader);
-                    if (config.Settings == null) config.Settings = new Settings();
-                    if (config.Root == null) config.Root = new DockItem { Kind = ItemKind.Group };
-                    config.Settings.Normalize();
-                    if (config.Settings.Revision < 2) ReadOldHotkey(file, config.Settings);
-                    return config;
-                }
-            }
-            catch (InvalidOperationException) { return null; }
-            catch (IOException) { return null; }
-        }
-
-        /// <summary>Tastenkombination aus Dateien der Version 1.0.0.</summary>
-        private static void ReadOldHotkey(string file, Settings settings)
-        {
-            System.Xml.Linq.XElement old = System.Xml.Linq.XDocument.Load(file).Root?.Element("Settings");
-            if (old?.Element("HotkeyKey") == null || !Enum.TryParse(old.Element("HotkeyKey").Value, out Keys key)) return;
-            bool On(string name) => (string)old.Element(name) == "true";
-            if (On("HotkeyCtrl")) key |= Keys.Control;
-            if (On("HotkeyAlt")) key |= Keys.Alt;
-            if (On("HotkeyShift")) key |= Keys.Shift;
-            var map = new ShortcutMap(settings.Shortcuts) { [DockAction.ToggleDock] = new Shortcut(key, On("HotkeyWin")) };
-            settings.Shortcuts = map.ToBindings();
-        }
-
-        public static void Save(DockConfig config)
-        {
-            Directory.CreateDirectory(DataDir);
-            string temp = ConfigFile + ".tmp";
-            using (var writer = new StreamWriter(temp, false, new UTF8Encoding(false)))
-                new XmlSerializer(typeof(DockConfig)).Serialize(writer, config);
-            if (File.Exists(ConfigFile)) File.Copy(ConfigFile, BackupFile, true);
-            File.Copy(temp, ConfigFile, true);
-            File.Delete(temp);
         }
     }
 

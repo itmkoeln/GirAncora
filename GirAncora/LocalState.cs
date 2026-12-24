@@ -1,0 +1,54 @@
+using System;
+using System.IO;
+using System.Text;
+using System.Xml.Serialization;
+
+namespace GirAncora
+{
+    /// <summary>
+    /// Was nur für diesen PC gilt und nie mit anderen geteilt wird: Position, Ordner, Update-Prüfung.
+    /// Liegt in %LOCALAPPDATA%\GirAncora, im portablen Betrieb im Ordner Data.
+    /// </summary>
+    public class LocalState
+    {
+        /// <summary>Selbst gewählter Datenordner (z. B. in OneDrive); leer = Standard.</summary>
+        public string DataFolder { get; set; }
+        /// <summary>Selbst gewählter Ordner für Sicherungen; leer = nur der interne.</summary>
+        public string BackupFolder { get; set; }
+        public int? LastX { get; set; }
+        public int? LastY { get; set; }
+        /// <summary>Prüfsumme des Stands, den dieser PC zuletzt gelesen oder geschrieben hat.</summary>
+        public string KnownHash { get; set; }
+        /// <summary>Änderungen liegen nur im Zwischenspeicher, weil der Datenordner nicht erreichbar war.</summary>
+        public bool Unsaved { get; set; }
+
+        [XmlIgnore] public static bool Portable { get; } = Directory.Exists(Path.Combine(AppContext.BaseDirectory, "Data"));
+        [XmlIgnore] public static string Folder { get; } = Portable ? Path.Combine(AppContext.BaseDirectory, "Data")
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GirAncora");
+        private static string FilePath => Path.Combine(Folder, "Local.xml");
+        public static LocalState Current { get; } = Load();
+
+        private static LocalState Load()
+        {
+            try
+            {
+                if (File.Exists(FilePath))
+                    using (var reader = new StreamReader(FilePath, Encoding.UTF8)) return (LocalState)new XmlSerializer(typeof(LocalState)).Deserialize(reader);
+            }
+            catch (Exception ex) when (ex is IOException || ex is InvalidOperationException || ex is UnauthorizedAccessException) { }
+            return new LocalState();
+        }
+
+        public void Save()
+        {
+            try
+            {
+                Directory.CreateDirectory(Folder);
+                string temp = FilePath + ".tmp";
+                using (var writer = new StreamWriter(temp, false, new UTF8Encoding(false))) new XmlSerializer(typeof(LocalState)).Serialize(writer, this);
+                File.Move(temp, FilePath, true);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { System.Diagnostics.Debug.WriteLine(ex.Message); }
+        }
+    }
+}

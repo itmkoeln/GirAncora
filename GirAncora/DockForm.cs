@@ -105,6 +105,7 @@ namespace GirAncora
         }
 
         private Settings S => _config.Settings;
+        private static LocalState Local => LocalState.Current;
         private DockItem Current => _path[_path.Count - 1];
         private bool InLiveFolder => Current.Kind == ItemKind.LiveFolder;
         private bool Searching => _search.Length > 0;
@@ -204,9 +205,9 @@ namespace GirAncora
         {
             Point mouse = Cursor.Position;
             if (S.OpenAt == OpenPosition.Mouse && atMouse) return mouse;
-            if (S.OpenAt == OpenPosition.Last && S.LastX.HasValue && S.LastY.HasValue)
+            if (S.OpenAt == OpenPosition.Last && Local.LastX.HasValue && Local.LastY.HasValue)
             {
-                var last = new Point(S.LastX.Value, S.LastY.Value);
+                var last = new Point(Local.LastX.Value, Local.LastY.Value);
                 if (Screen.AllScreens.Any(s => s.Bounds.Contains(last))) return last; // Monitor noch da?
             }
             Rectangle r = (S.OpenAt == OpenPosition.Last ? Screen.PrimaryScreen : Screen.FromPoint(mouse)).WorkingArea;
@@ -215,10 +216,10 @@ namespace GirAncora
 
         private void RememberPosition()
         {
-            if (S.LastX == _anchor.X && S.LastY == _anchor.Y) return;
-            S.LastX = _anchor.X;
-            S.LastY = _anchor.Y;
-            SaveConfig();
+            if (Local.LastX == _anchor.X && Local.LastY == _anchor.Y) return;
+            Local.LastX = _anchor.X;
+            Local.LastY = _anchor.Y;
+            Local.Save();
         }
 
         /// <summary>Auflösung, Taskleiste oder Monitore haben sich geändert.</summary>
@@ -354,11 +355,62 @@ namespace GirAncora
 
         public void SaveConfig()
         {
-            try { ConfigStore.Save(_config); }
+            try { if (ConfigStore.Save(_config) == SaveResult.Conflict) _conflict = true; } // Rückfrage kommt über Synchronize
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
-                RunDialog(() => Dialogs.Error(this, L.T("ConfigSaveFailed") + "\n\n" + ex.Message));
+                BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(this, L.T("ConfigSaveFailed") + "\n\n" + ex.Message))));
             }
+        }
+
+        private bool _conflict;
+        private DateTime _askAgain;
+
+        /// <summary>Dock wurde durch ein anderes ersetzt (Import, Ordnerwechsel, anderer PC).</summary>
+        public event Action Replaced;
+
+        public void ReplaceWith(DockConfig other)
+        {
+            other.Upgrade();
+            _config.Settings = other.Settings;
+            _config.Root = other.Root;
+            _path.Clear();
+            _path.Add(_config.Root);
+            _search = "";
+            _offer = null;
+            Replaced?.Invoke();
+        }
+
+        /// <summary>
+        /// Regelmäßiger Abgleich mit dem Datenordner. changed: Dort steht ein Stand, den dieser PC nicht kennt.
+        /// Ohne eigene Änderungen wird er still übernommen, sonst entscheidet der Benutzer; der andere
+        /// Stand landet in der Sicherung.
+        /// </summary>
+        public void Synchronize(bool changed)
+        {
+            if (DialogOpen || _menuOpen || _dragging || DateTime.UtcNow < _askAgain) return;
+            if (!_conflict && changed && Local.Unsaved) { SaveConfig(); if (!_conflict) return; } // offline Geändertes nachtragen
+            if (!_conflict)
+            {
+                if (!changed) return;
+                DockConfig other = ConfigStore.ReadCurrent();
+                if (other != null) ReplaceWith(other);
+                return;
+            }
+
+            byte[] file = ConfigStore.CurrentFile();
+            DockConfig theirs = file == null ? null : ConfigStore.Parse(file);
+            if (theirs == null) return; // wird gerade geschrieben
+            string pc = string.IsNullOrEmpty(theirs.SavedBy) ? "?" : theirs.SavedBy;
+            int answer = -1;
+            RunDialog(() => answer = ChoiceForm.Ask(Visible ? this : null, L.T("ConflictTitle"), L.T("ConflictText", pc, theirs.SavedAtLocal), L.T("ConflictMine", Environment.MachineName), L.T("ConflictTheirs", pc)));
+            if (answer < 0) { _askAgain = DateTime.UtcNow.AddMinutes(5); return; }
+            _conflict = false;
+            try
+            {
+                if (answer == 0) { Backups.Store(file, true); ConfigStore.Save(_config, true); }
+                else { Backups.Store(ConfigStore.Serialize(_config), true); DockConfig other = ConfigStore.ReadCurrent(); if (other != null) ReplaceWith(other); }
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { RunDialog(() => Dialogs.Error(this, ex.Message)); }
         }
 
         public void ThemeChanged()
@@ -1400,10 +1452,11 @@ namespace GirAncora
             S.FullHintAt = count + 6;
             SaveConfig();
             int radius = LargerRadius();
-            var answer = FullDockForm.Answer.Leave;
-            RunDialog(() => { using (var form = new FullDockForm(count, radius > 0)) { form.ShowDialog(this); answer = form.Result; } });
-            if (answer == FullDockForm.Answer.Enlarge) { S.InnerRadius = radius; SaveConfig(); Rebuild(); StartAnimation(); }
-            else if (answer == FullDockForm.Answer.Group) MakeGroup();
+            int answer = -1;
+            string[] choices = radius > 0 ? new[] { L.T("FullGroup"), L.T("FullLeave"), L.T("FullEnlarge") } : new[] { L.T("FullGroup"), L.T("FullLeave") };
+            RunDialog(() => answer = ChoiceForm.Ask(this, L.T("FullTitle"), L.T("FullText", count), choices));
+            if (answer == 2) { S.InnerRadius = radius; SaveConfig(); Rebuild(); StartAnimation(); }
+            else if (answer == 0) MakeGroup();
         }
 
         /// <summary>Kleinster Radius, mit dem ein Ring weniger reicht und noch alles auf den Bildschirm passt; 0 = keiner.</summary>
@@ -1508,6 +1561,7 @@ namespace GirAncora
             AddEntry(L.T("KeepInFront"), () => SetLayer(DockLayer.Front), S.AlwaysOpen && S.Layer == DockLayer.Front);
             AddEntry(L.T("KeepBehind"), () => SetLayer(DockLayer.Desktop), OnDesktop);
             AddEntry(L.T("SettingsMenu"), () => SettingsRequested?.Invoke());
+            AddEntry(L.T("DataMenu"), () => RunDialog(() => { using (var form = new DataForm(_config, ReplaceWith)) form.ShowDialog(this); }));
             AddEntry(L.T("AboutMenu"), () => RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(Visible ? this : null); }));
             _menu.Items.Add(new ToolStripSeparator());
             AddEntry(L.T("Hide"), HideDock);

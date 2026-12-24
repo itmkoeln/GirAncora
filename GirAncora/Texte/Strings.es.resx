@@ -179,6 +179,34 @@
   <data name="FullGroup" xml:space="preserve"><value>Agrupar elementos</value></data>
   <data name="FullEnlarge" xml:space="preserve"><value>Agrandar el círculo</value></data>
   <data name="FullLeave" xml:space="preserve"><value>Dejar así</value></data>
+  <data name="DataMenu" xml:space="preserve"><value>Datos y copia de seguridad…</value></data>
+  <data name="DataTitle" xml:space="preserve"><value>Datos y copia de seguridad</value></data>
+  <data name="DataFolder" xml:space="preserve"><value>Carpeta de datos</value></data>
+  <data name="DataFolderHint" xml:space="preserve"><value>Aquí están los elementos y la configuración. En OneDrive o en una unidad de red, varios PC comparten el mismo dock.</value></data>
+  <data name="DataFolderPortable" xml:space="preserve"><value>Modo portátil: todo está junto al programa.</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Cambiar…</value></data>
+  <data name="Backup" xml:space="preserve"><value>Copia de seguridad automática</value></data>
+  <data name="BackupHint" xml:space="preserve"><value>Después de cada cambio; se conservan las 5 últimas versiones. Mejor una carpeta en otra unidad o en la nube.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>No se pudo hacer la copia: {0} no está disponible. Mientras tanto se guarda en este PC.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Restaurar una copia…</value></data>
+  <data name="NoBackups" xml:space="preserve"><value>Todavía no hay ninguna copia.</value></data>
+  <data name="Transfer" xml:space="preserve"><value>Exportar e importar</value></data>
+  <data name="TransferHint" xml:space="preserve"><value>Un archivo con elementos, iconos y configuración.</value></data>
+  <data name="Export" xml:space="preserve"><value>Exportar…</value></data>
+  <data name="Import" xml:space="preserve"><value>Importar…</value></data>
+  <data name="ImportQuestion" xml:space="preserve"><value>¿Sustituir tu dock por este? Contiene {0} elementos ({1}). Antes se guarda una copia del actual. Importa solo archivos de confianza: los elementos pueden iniciar cualquier programa.</value></data>
+  <data name="ImportYes" xml:space="preserve"><value>Sustituir</value></data>
+  <data name="NotADock" xml:space="preserve"><value>"{0}" no es un archivo legible de GirAncora.</value></data>
+  <data name="FolderNotWritable" xml:space="preserve"><value>No se puede escribir en "{0}".</value></data>
+  <data name="FolderHasDock" xml:space="preserve"><value>En esta carpeta ya hay un dock, por ejemplo de otro PC. ¿Cuál quieres usar?</value></data>
+  <data name="UseThatDock" xml:space="preserve"><value>Usar el dock de la carpeta</value></data>
+  <data name="ReplaceWithMine" xml:space="preserve"><value>Sustituirlo por el mío actual</value></data>
+  <data name="DataOffline" xml:space="preserve"><value>La carpeta de datos {0} no está disponible. GirAncora usa el último estado conocido y sincroniza más tarde.</value></data>
+  <data name="ConflictTitle" xml:space="preserve"><value>Cambiado en dos PC</value></data>
+  <data name="ConflictText" xml:space="preserve"><value>El dock también se cambió en {0} ({1}). ¿Qué versión quieres usar? La otra se guarda como copia.</value></data>
+  <data name="ConflictMine" xml:space="preserve"><value>Mantener este PC ({0})</value></data>
+  <data name="ConflictTheirs" xml:space="preserve"><value>Usar la versión de {0}</value></data>
+  <data name="Close" xml:space="preserve"><value>Cerrar</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

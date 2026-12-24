@@ -179,6 +179,34 @@
   <data name="FullGroup" xml:space="preserve"><value>Einträge gruppieren</value></data>
   <data name="FullEnlarge" xml:space="preserve"><value>Kreis vergrößern</value></data>
   <data name="FullLeave" xml:space="preserve"><value>So lassen</value></data>
+  <data name="DataMenu" xml:space="preserve"><value>Daten und Sicherung…</value></data>
+  <data name="DataTitle" xml:space="preserve"><value>Daten und Sicherung</value></data>
+  <data name="DataFolder" xml:space="preserve"><value>Datenordner</value></data>
+  <data name="DataFolderHint" xml:space="preserve"><value>Hier liegen Einträge und Einstellungen. In OneDrive oder auf einem Netzlaufwerk teilen sich mehrere PCs dasselbe Dock.</value></data>
+  <data name="DataFolderPortable" xml:space="preserve"><value>Portabler Betrieb: Alles liegt neben dem Programm.</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Ändern…</value></data>
+  <data name="Backup" xml:space="preserve"><value>Automatische Sicherung</value></data>
+  <data name="BackupHint" xml:space="preserve"><value>Nach jeder Änderung; die letzten 5 Stände bleiben. Am besten ein Ordner auf einem anderen Laufwerk oder in der Cloud.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Sicherung nicht möglich: {0} ist nicht erreichbar. Bis dahin wird auf diesem PC gesichert.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Sicherung wiederherstellen…</value></data>
+  <data name="NoBackups" xml:space="preserve"><value>Es gibt noch keine Sicherung.</value></data>
+  <data name="Transfer" xml:space="preserve"><value>Export und Import</value></data>
+  <data name="TransferHint" xml:space="preserve"><value>Eine Datei mit Einträgen, Symbolen und Einstellungen.</value></data>
+  <data name="Export" xml:space="preserve"><value>Exportieren…</value></data>
+  <data name="Import" xml:space="preserve"><value>Importieren…</value></data>
+  <data name="ImportQuestion" xml:space="preserve"><value>Dein Dock durch dieses ersetzen? Es enthält {0} Einträge ({1}). Dein jetziges Dock wird vorher gesichert. Importiere nur Dateien, denen du vertraust: Einträge können beliebige Programme starten.</value></data>
+  <data name="ImportYes" xml:space="preserve"><value>Ersetzen</value></data>
+  <data name="NotADock" xml:space="preserve"><value>"{0}" ist keine lesbare GirAncora-Datei.</value></data>
+  <data name="FolderNotWritable" xml:space="preserve"><value>In "{0}" kann nicht geschrieben werden.</value></data>
+  <data name="FolderHasDock" xml:space="preserve"><value>In diesem Ordner liegt schon ein Dock, zum Beispiel von einem anderen PC. Welches soll gelten?</value></data>
+  <data name="UseThatDock" xml:space="preserve"><value>Das Dock im Ordner verwenden</value></data>
+  <data name="ReplaceWithMine" xml:space="preserve"><value>Durch mein jetziges ersetzen</value></data>
+  <data name="DataOffline" xml:space="preserve"><value>Der Datenordner {0} ist nicht erreichbar. GirAncora arbeitet mit dem letzten bekannten Stand und gleicht später ab.</value></data>
+  <data name="ConflictTitle" xml:space="preserve"><value>Auf zwei PCs geändert</value></data>
+  <data name="ConflictText" xml:space="preserve"><value>Das Dock wurde auch auf {0} geändert ({1}). Welcher Stand soll gelten? Der andere kommt in die Sicherung.</value></data>
+  <data name="ConflictMine" xml:space="preserve"><value>Diesen PC behalten ({0})</value></data>
+  <data name="ConflictTheirs" xml:space="preserve"><value>Stand von {0} übernehmen</value></data>
+  <data name="Close" xml:space="preserve"><value>Schließen</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

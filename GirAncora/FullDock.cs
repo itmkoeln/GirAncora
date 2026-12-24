@@ -7,38 +7,6 @@ using System.Windows.Forms;
 
 namespace GirAncora
 {
-    /// <summary>"Dein Dock wird voll": gruppieren, Kreis vergrößern oder so lassen.</summary>
-    internal sealed class FullDockForm : Form
-    {
-        public enum Answer { Leave, Group, Enlarge }
-        public Answer Result { get; private set; } = Answer.Leave;
-
-        public FullDockForm(int count, bool canEnlarge)
-        {
-            Dialogs.Setup(this, L.T("FullTitle"));
-            SuspendLayout();
-            TableLayoutPanel table = Dialogs.Table(1);
-            table.Controls.Add(new Label { Text = L.T("FullText", count), AutoSize = true, MaximumSize = new Size(400, 0), Margin = new Padding(3, 4, 3, 12) });
-            AddChoice(table, L.T("FullGroup"), Answer.Group, true);
-            if (canEnlarge) AddChoice(table, L.T("FullEnlarge"), Answer.Enlarge, false);
-            Button leave = AddChoice(table, L.T("FullLeave"), Answer.Leave, false);
-            CancelButton = leave;
-            Controls.Add(table);
-            AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            ThemedControls.Apply(this);
-            ResumeLayout(true);
-        }
-
-        private Button AddChoice(TableLayoutPanel table, string text, Answer answer, bool primary)
-        {
-            var button = new Button { Text = text, Width = 400, Height = 36, Margin = new Padding(3, 0, 3, 8), DialogResult = primary ? DialogResult.OK : DialogResult.Cancel };
-            button.Click += (s, e) => { Result = answer; Close(); };
-            table.Controls.Add(button);
-            if (primary) AcceptButton = button;
-            return button;
-        }
-    }
-
     /// <summary>Einträge auswählen, die in eine neue Gruppe wandern; zusammengehörige sind schon angekreuzt.</summary>
     internal sealed class GroupForm : Form
     {

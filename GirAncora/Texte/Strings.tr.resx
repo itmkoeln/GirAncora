@@ -179,6 +179,34 @@
   <data name="FullGroup" xml:space="preserve"><value>Öğeleri grupla</value></data>
   <data name="FullEnlarge" xml:space="preserve"><value>Daireyi büyüt</value></data>
   <data name="FullLeave" xml:space="preserve"><value>Böyle kalsın</value></data>
+  <data name="DataMenu" xml:space="preserve"><value>Veriler ve yedekleme…</value></data>
+  <data name="DataTitle" xml:space="preserve"><value>Veriler ve yedekleme</value></data>
+  <data name="DataFolder" xml:space="preserve"><value>Veri klasörü</value></data>
+  <data name="DataFolderHint" xml:space="preserve"><value>Öğeler ve ayarlar burada durur. OneDrive'da veya bir ağ sürücüsünde birden çok bilgisayar aynı dock'u paylaşır.</value></data>
+  <data name="DataFolderPortable" xml:space="preserve"><value>Taşınabilir kullanım: her şey programın yanında durur.</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Değiştir…</value></data>
+  <data name="Backup" xml:space="preserve"><value>Otomatik yedekleme</value></data>
+  <data name="BackupHint" xml:space="preserve"><value>Her değişiklikten sonra; son 5 sürüm saklanır. En iyisi başka bir sürücüde veya bulutta bir klasör.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Yedekleme yapılamadı: {0} erişilemiyor. O zamana kadar bu bilgisayarda yedeklenir.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Yedeği geri yükle…</value></data>
+  <data name="NoBackups" xml:space="preserve"><value>Henüz yedek yok.</value></data>
+  <data name="Transfer" xml:space="preserve"><value>Dışa ve içe aktarma</value></data>
+  <data name="TransferHint" xml:space="preserve"><value>Öğeleri, simgeleri ve ayarları içeren tek dosya.</value></data>
+  <data name="Export" xml:space="preserve"><value>Dışa aktar…</value></data>
+  <data name="Import" xml:space="preserve"><value>İçe aktar…</value></data>
+  <data name="ImportQuestion" xml:space="preserve"><value>Dock'unuz bununla değiştirilsin mi? {0} öğe içeriyor ({1}). Şimdiki dock önce yedeklenir. Yalnızca güvendiğiniz dosyaları içe aktarın: öğeler her programı başlatabilir.</value></data>
+  <data name="ImportYes" xml:space="preserve"><value>Değiştir</value></data>
+  <data name="NotADock" xml:space="preserve"><value>"{0}" okunabilir bir GirAncora dosyası değil.</value></data>
+  <data name="FolderNotWritable" xml:space="preserve"><value>"{0}" klasörüne yazılamıyor.</value></data>
+  <data name="FolderHasDock" xml:space="preserve"><value>Bu klasörde zaten bir dock var, örneğin başka bir bilgisayardan. Hangisi kullanılsın?</value></data>
+  <data name="UseThatDock" xml:space="preserve"><value>Klasördeki dock'u kullan</value></data>
+  <data name="ReplaceWithMine" xml:space="preserve"><value>Şimdiki dock'umla değiştir</value></data>
+  <data name="DataOffline" xml:space="preserve"><value>{0} veri klasörüne erişilemiyor. GirAncora bilinen son durumla çalışır ve daha sonra eşitler.</value></data>
+  <data name="ConflictTitle" xml:space="preserve"><value>İki bilgisayarda değiştirildi</value></data>
+  <data name="ConflictText" xml:space="preserve"><value>Dock {0} üzerinde de değiştirildi ({1}). Hangi sürüm kullanılsın? Diğeri yedeğe alınır.</value></data>
+  <data name="ConflictMine" xml:space="preserve"><value>Bu bilgisayarı koru ({0})</value></data>
+  <data name="ConflictTheirs" xml:space="preserve"><value>{0} sürümünü kullan</value></data>
+  <data name="Close" xml:space="preserve"><value>Kapat</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>
