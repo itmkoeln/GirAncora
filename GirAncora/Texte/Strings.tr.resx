@@ -427,6 +427,60 @@
   <data name="NoteDeleteQuestion" xml:space="preserve"><value>Bu not ve metni silinsin mi?</value></data>
   <data name="ColorCopied" xml:space="preserve"><value>{0} kopyalandı</value></data>
   <data name="RulerTurn" xml:space="preserve"><value>Döndür (Boşluk)</value></data>
+  <data name="PageAgenda" xml:space="preserve"><value>Hava, takvim</value></data>
+  <data name="PageAgendaMenu" xml:space="preserve"><value>Hava ve takvimi ayarla…</value></data>
+  <data name="HelperWeather" xml:space="preserve"><value>Hava durumu</value></data>
+  <data name="HelperCalendar" xml:space="preserve"><value>Takvim</value></data>
+  <data name="WeatherNames" xml:space="preserve"><value>Açık;Az bulutlu;Parçalı bulutlu;Bulutlu;Sis;Yağmur;Sağanak;Karla karışık yağmur;Kar;Fırtına;Hafif yağmur;Şiddetli yağmur</value></data>
+  <data name="WeatherOn" xml:space="preserve"><value>Hava durumunu göster</value></data>
+  <data name="WeatherConsent" xml:space="preserve"><value>Bunu açarak, yaklaşık 1 km'ye yuvarlanan konumun Norveç hava servisi MET Norway'e gönderilmesini kabul edersiniz. Başka bir şey gönderilmez.</value></data>
+  <data name="WeatherPlace" xml:space="preserve"><value>Konum</value></data>
+  <data name="PlaceChoose" xml:space="preserve"><value>Konum seç…</value></data>
+  <data name="PlaceWindows" xml:space="preserve"><value>Windows konumu</value></data>
+  <data name="PlaceTitle" xml:space="preserve"><value>Hava durumu için konum</value></data>
+  <data name="PlaceHint" xml:space="preserve"><value>Bir yer veya 50.94, 6.96 gibi koordinatlar yazın. Arama yalnızca bu bilgisayarda yapılır.</value></data>
+  <data name="HubWeather" xml:space="preserve"><value>Ortada sıcaklık</value></data>
+  <data name="HubEvent" xml:space="preserve"><value>Ortada sonraki etkinlik</value></data>
+  <data name="AgendaRing" xml:space="preserve"><value>Simgeye tıklama</value></data>
+  <data name="AgendaAsRing" xml:space="preserve"><value>Halka olarak göster</value></data>
+  <data name="AgendaAsWindow" xml:space="preserve"><value>Pencere olarak göster</value></data>
+  <data name="WeatherNoData" xml:space="preserve"><value>Henüz tahmin yok. GirAncora internet erişilebilir olunca yeniden dener.</value></data>
+  <data name="WeatherRain" xml:space="preserve"><value>Yağmur</value></data>
+  <data name="RainNone" xml:space="preserve"><value>Önümüzdeki {0} saatte yağmur yok</value></data>
+  <data name="RainSum" xml:space="preserve"><value>Önümüzdeki {1} saatte {0}</value></data>
+  <data name="WeatherFacts" xml:space="preserve"><value>Rüzgâr, güneş, UV</value></data>
+  <data name="WeatherWind" xml:space="preserve"><value>Rüzgâr</value></data>
+  <data name="WeatherHumidity" xml:space="preserve"><value>Nem</value></data>
+  <data name="WeatherUv" xml:space="preserve"><value>Bugün UV</value></data>
+  <data name="Sunrise" xml:space="preserve"><value>Gün doğumu</value></data>
+  <data name="Sunset" xml:space="preserve"><value>Gün batımı</value></data>
+  <data name="WeatherWeek" xml:space="preserve"><value>7 gün</value></data>
+  <data name="WeatherSource" xml:space="preserve"><value>Veriler: MET Norway, yerler: GeoNames (ikisi de CC BY 4.0)</value></data>
+  <data name="Today" xml:space="preserve"><value>Bugün</value></data>
+  <data name="Tomorrow" xml:space="preserve"><value>Yarın</value></data>
+  <data name="AllDay" xml:space="preserve"><value>tüm gün</value></data>
+  <data name="AllDayShort" xml:space="preserve"><value>Gün</value></data>
+  <data name="CalendarHint" xml:space="preserve"><value>Etkinlikler bu bilgisayarda kalır, takvim adresi şifreli saklanır. Başlıklar yalnızca fare üzerine gelince görünür.</value></data>
+  <data name="CalendarAddLink" xml:space="preserve"><value>Takvim bağlantısı…</value></data>
+  <data name="CalendarAddOutlook" xml:space="preserve"><value>Outlook</value></data>
+  <data name="CalendarLinkTitle" xml:space="preserve"><value>Takvim ekle</value></data>
+  <data name="CalendarLinkHint" xml:space="preserve"><value>iCal biçiminde adres; örneğin Google Takvim (“iCal biçimindeki gizli adres”), Outlook.com (“Takvim yayımla”, ICS) veya Nextcloud. Parola gibi saklayın.</value></data>
+  <data name="CalendarAddress" xml:space="preserve"><value>Adres</value></data>
+  <data name="CalendarBadAddress" xml:space="preserve"><value>Bu adres kullanılamaz. https:// veya webcal:// ile başlamalı ya da var olan bir ICS dosyası olmalı.</value></data>
+  <data name="CalendarOtherPc" xml:space="preserve"><value>Lütfen adresi bu bilgisayarda yeniden girin</value></data>
+  <data name="CalendarUnreachable" xml:space="preserve"><value>ulaşılamıyor, son durum gösteriliyor</value></data>
+  <data name="OutlookNotRunning" xml:space="preserve"><value>Outlook çalışmıyor</value></data>
+  <data name="CalendarRefresh" xml:space="preserve"><value>Yenile</value></data>
+  <data name="CalendarEmpty" xml:space="preserve"><value>Bu dönemde etkinlik yok.</value></data>
+  <data name="CalendarJoin" xml:space="preserve"><value>Katıl</value></data>
+  <data name="CalendarDays" xml:space="preserve"><value>Etkinlikleri göster</value></data>
+  <data name="DaysToday" xml:space="preserve"><value>yalnızca bugün</value></data>
+  <data name="DaysTomorrow" xml:space="preserve"><value>bugün ve yarın</value></data>
+  <data name="DaysWeek" xml:space="preserve"><value>önümüzdeki 7 gün</value></data>
+  <data name="ReminderMinutes" xml:space="preserve"><value>Etkinlikleri anımsat</value></data>
+  <data name="MinutesBefore" xml:space="preserve"><value>{0} dk önce</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Etkinlik</value></data>
+  <data name="ReminderText" xml:space="preserve"><value>Etkinlik: {0}</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

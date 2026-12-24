@@ -427,6 +427,60 @@
   <data name="NoteDeleteQuestion" xml:space="preserve"><value>Delete this note and its text?</value></data>
   <data name="ColorCopied" xml:space="preserve"><value>{0} copied</value></data>
   <data name="RulerTurn" xml:space="preserve"><value>Turn (Space)</value></data>
+  <data name="PageAgenda" xml:space="preserve"><value>Weather, calendar</value></data>
+  <data name="PageAgendaMenu" xml:space="preserve"><value>Set up weather and calendar…</value></data>
+  <data name="HelperWeather" xml:space="preserve"><value>Weather</value></data>
+  <data name="HelperCalendar" xml:space="preserve"><value>Calendar</value></data>
+  <data name="WeatherNames" xml:space="preserve"><value>Clear;Fair;Partly cloudy;Cloudy;Fog;Rain;Showers;Sleet;Snow;Thunderstorm;Light rain;Heavy rain</value></data>
+  <data name="WeatherOn" xml:space="preserve"><value>Show weather</value></data>
+  <data name="WeatherConsent" xml:space="preserve"><value>By turning this on you agree that the location, rounded to about 1 km, is sent to MET Norway, the Norwegian weather service. Nothing else is sent.</value></data>
+  <data name="WeatherPlace" xml:space="preserve"><value>Location</value></data>
+  <data name="PlaceChoose" xml:space="preserve"><value>Choose location…</value></data>
+  <data name="PlaceWindows" xml:space="preserve"><value>Windows location</value></data>
+  <data name="PlaceTitle" xml:space="preserve"><value>Location for the weather</value></data>
+  <data name="PlaceHint" xml:space="preserve"><value>Type a place or coordinates such as 50.94, 6.96. The search runs on this PC only.</value></data>
+  <data name="HubWeather" xml:space="preserve"><value>Temperature in the center</value></data>
+  <data name="HubEvent" xml:space="preserve"><value>Next event in the center</value></data>
+  <data name="AgendaRing" xml:space="preserve"><value>Click on the icon</value></data>
+  <data name="AgendaAsRing" xml:space="preserve"><value>Show as ring</value></data>
+  <data name="AgendaAsWindow" xml:space="preserve"><value>Show as window</value></data>
+  <data name="WeatherNoData" xml:space="preserve"><value>No forecast yet. GirAncora keeps trying once the internet is available.</value></data>
+  <data name="WeatherRain" xml:space="preserve"><value>Rain</value></data>
+  <data name="RainNone" xml:space="preserve"><value>No rain in the next {0} hours</value></data>
+  <data name="RainSum" xml:space="preserve"><value>{0} in the next {1} hours</value></data>
+  <data name="WeatherFacts" xml:space="preserve"><value>Wind, sun, UV</value></data>
+  <data name="WeatherWind" xml:space="preserve"><value>Wind</value></data>
+  <data name="WeatherHumidity" xml:space="preserve"><value>Humidity</value></data>
+  <data name="WeatherUv" xml:space="preserve"><value>UV today</value></data>
+  <data name="Sunrise" xml:space="preserve"><value>Sunrise</value></data>
+  <data name="Sunset" xml:space="preserve"><value>Sunset</value></data>
+  <data name="WeatherWeek" xml:space="preserve"><value>7 days</value></data>
+  <data name="WeatherSource" xml:space="preserve"><value>Data: MET Norway, places: GeoNames (both CC BY 4.0)</value></data>
+  <data name="Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+  <data name="AllDay" xml:space="preserve"><value>all day</value></data>
+  <data name="AllDayShort" xml:space="preserve"><value>Day</value></data>
+  <data name="CalendarHint" xml:space="preserve"><value>Events stay on this PC, and the calendar address is stored encrypted. Titles only appear while the mouse points at them.</value></data>
+  <data name="CalendarAddLink" xml:space="preserve"><value>Calendar link…</value></data>
+  <data name="CalendarAddOutlook" xml:space="preserve"><value>Outlook</value></data>
+  <data name="CalendarLinkTitle" xml:space="preserve"><value>Add calendar</value></data>
+  <data name="CalendarLinkHint" xml:space="preserve"><value>Address in iCal format, for example from Google Calendar (“Secret address in iCal format”), Outlook.com (“Publish a calendar”, ICS) or Nextcloud. Treat it like a password.</value></data>
+  <data name="CalendarAddress" xml:space="preserve"><value>Address</value></data>
+  <data name="CalendarBadAddress" xml:space="preserve"><value>This is not a usable address. It must start with https:// or webcal://, or be an existing ICS file.</value></data>
+  <data name="CalendarOtherPc" xml:space="preserve"><value>Please enter the address again on this PC</value></data>
+  <data name="CalendarUnreachable" xml:space="preserve"><value>not reachable, showing the last known state</value></data>
+  <data name="OutlookNotRunning" xml:space="preserve"><value>Outlook is not running</value></data>
+  <data name="CalendarRefresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="CalendarEmpty" xml:space="preserve"><value>No events in this period.</value></data>
+  <data name="CalendarJoin" xml:space="preserve"><value>Join</value></data>
+  <data name="CalendarDays" xml:space="preserve"><value>Show events</value></data>
+  <data name="DaysToday" xml:space="preserve"><value>today only</value></data>
+  <data name="DaysTomorrow" xml:space="preserve"><value>today and tomorrow</value></data>
+  <data name="DaysWeek" xml:space="preserve"><value>the next 7 days</value></data>
+  <data name="ReminderMinutes" xml:space="preserve"><value>Remind of events</value></data>
+  <data name="MinutesBefore" xml:space="preserve"><value>{0} min before</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Event</value></data>
+  <data name="ReminderText" xml:space="preserve"><value>Event at {0}</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

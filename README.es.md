@@ -51,6 +51,10 @@ Cada programa puede abrirse en una posición fija: mitad, cuarto, tercio o medid
 
 En **Añadir > Mini herramientas** hay temporizador y alarma, notas adhesivas, un cuentagotas (clic copia `#RRGGBB`, con Mayús `rgb()`) y una regla de pantalla (Espacio la gira). Los temporizadores y las notas se quedan en este PC. Mientras suena música o un vídeo, el centro muestra el título y botones.
 
+## Tiempo y calendario
+
+Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.
+
 ## Extras
 
 Los puntos muestran qué programas están abiertos. En **Configuración > Extras** puedes activar hora, fecha, batería, red, volumen, vistas previas de ventanas y mando, y en **Control** el gesto con el botón central pulsado. Los números en el icono muestran las ventanas abiertas y los mensajes no leídos, si el programa los indica en el título de la ventana. El tacto, el lápiz y los lectores de pantalla funcionan sin configurar nada.
@@ -69,7 +73,7 @@ Los elementos y la configuración están en `%APPDATA%\GirAncora`. Si junto al E
 
 ## Internet
 
-Solo con tu permiso, GirAncora pregunta a GitHub una vez al día si hay una versión nueva. No instala nada por su cuenta ni envía datos de uso. También solo con tu permiso, descarga una vez al día los tipos de cambio del Banco Central Europeo.
+Solo con tu permiso, GirAncora pregunta a GitHub una vez al día si hay una versión nueva. No instala nada por su cuenta ni envía datos de uso. También solo con tu permiso, descarga una vez al día los tipos de cambio del Banco Central Europeo. Para el tiempo, solo si lo activas, tu ubicación redondeada a 1 km aprox. se envía a MET Norway. Los calendarios se consultan solo en las direcciones que introduces.
 
 ## Para empresas
 
@@ -88,8 +92,8 @@ Abre `GirAncora.slnx` en Visual Studio 2026 (carga de trabajo **Desarrollo de es
 Anota los cambios en `CHANGELOG.md` y envía una etiqueta. GitHub compila los archivos EXE, los prueba en Windows en todos los idiomas y los publica en [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Hace falta un secreto `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.14.0
-git push origin v1.14.0
+git tag v1.15.0
+git push origin v1.15.0
 ```
 
 ## Traducir

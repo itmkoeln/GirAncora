@@ -36,6 +36,7 @@ namespace GirAncora
             AddPage(nav, L.T("PageControl"), FillControl);
             AddPage(nav, L.T("PageAnimation"), FillAnimation);
             AddPage(nav, L.T("PageExtras"), FillExtras);
+            if (Weather.Allowed || Agenda.Allowed) AddPage(nav, L.T("PageAgenda"), FillAgenda);
             AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
             Controls.Add(_managed);
             Controls.Add(Dialogs.OkCancel(this));
@@ -64,6 +65,8 @@ namespace GirAncora
             _nav.Add(button);
             nav.Controls.Add(button);
         }
+
+        public void Open(string page) { int i = _nav.FindIndex(b => b.Text == page); if (i >= 0) ShowPage(i); }
 
         private void ShowPage(int index)
         {
@@ -171,6 +174,71 @@ namespace GirAncora
             Check(t, L.T("AnimateHover"), Result.AnimateHover, v => Result.AnimateHover = v);
             Check(t, L.T("AnimateRoom"), Result.AnimateRoom, v => Result.AnimateRoom = v);
             Check(t, L.T("AnimateGlow"), Result.AnimateGlow, v => Result.AnimateGlow = v);
+        }
+
+        /// <summary>Ort und Kalender gelten nur für diesen PC und werden wie alles andere erst mit OK übernommen.</summary>
+        private void FillAgenda(TableLayoutPanel t)
+        {
+            void Head(string text) => Wide(t, new Label { Text = text, AutoSize = true, Font = new Font(SystemFonts.MessageBoxFont, FontStyle.Bold), Margin = new Padding(3, t.RowCount == 0 ? 2 : 14, 3, 2) });
+            void Hint(string text) => Wide(t, new Label { Text = text, AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(3, 0, 3, 4) });
+            LocalState local = LocalState.Current;
+            if (Weather.Allowed)
+            {
+                Head(L.T("HelperWeather"));
+                WeatherPlace place = local.Place; bool auto = local.WeatherAuto;
+                var on = new CheckBox { Text = L.T("WeatherOn"), AutoSize = true, Checked = local.WeatherOn == true, Margin = new Padding(3, 3, 3, 1) };
+                var choose = new Button { AutoSize = true, MinimumSize = new Size(190, 28), UseMnemonic = false };
+                void Label2() => choose.Text = auto ? L.T("PlaceWindows") : place?.Name ?? L.T("PlaceChoose");
+                Label2();
+                void Pick()
+                {
+                    using (var form = new PlaceForm())
+                    {
+                        if (form.ShowDialog(this) != DialogResult.OK) return;
+                        auto = form.UseWindows;
+                        if (!auto) place = form.Chosen;
+                        on.Checked = true;
+                        Label2();
+                    }
+                }
+                choose.Click += (s, e) => Pick();
+                Wide(t, on);
+                Hint(L.T("WeatherConsent"));
+                Row(t, L.T("WeatherPlace"), choose);
+                Check(t, L.T("HubWeather"), Result.HubWeather, v => Result.HubWeather = v);
+                _apply.Add(() =>
+                {
+                    bool moved = auto != local.WeatherAuto || place?.Name != local.Place?.Name, turned = (local.WeatherOn == true) != on.Checked;
+                    if (!moved && !turned) return;
+                    local.WeatherOn = on.Checked ? true : local.WeatherOn == null ? (bool?)null : false;
+                    local.WeatherAuto = auto; local.Place = place; local.WeatherModified = null;
+                    local.Save();
+                    Weather.Reset();
+                    _ = Weather.Refresh();
+                });
+            }
+            if (Agenda.Allowed)
+            {
+                Head(L.T("HelperCalendar"));
+                Hint(L.T("CalendarHint"));
+                List<CalendarSource> sources = local.Calendars.Select(c => c.Copy()).ToList();
+                bool changed = false;
+                var list = new ListBox { Width = 430, Height = 74, IntegralHeight = false };
+                void Fill() { list.Items.Clear(); foreach (CalendarSource c in sources) list.Items.Add(c.Name + (c.Problem == null ? "" : "  –  " + c.Problem)); }
+                Fill();
+                Wide(t, list);
+                var row = new FlowLayoutPanel { AutoSize = true, WrapContents = true, MaximumSize = new Size(440, 0), Margin = Padding.Empty };
+                Button Small(string text, Action click) { var b = new Button { Text = text, AutoSize = true, MinimumSize = new Size(100, 28), Margin = new Padding(3, 3, 3, 3) }; b.Click += (s, e) => click(); row.Controls.Add(b); return b; }
+                Small(L.T("CalendarAddLink"), () => { using (var form = new CalendarLinkForm()) if (form.ShowDialog(this) == DialogResult.OK) { sources.Add(form.Source); changed = true; Fill(); } });
+                Small(L.T("CalendarAddOutlook"), () => { if (sources.Any(c => c.Kind == CalendarKind.Outlook)) return; sources.Add(new CalendarSource { Kind = CalendarKind.Outlook, Name = "Outlook" }); changed = true; Fill(); }).Enabled = OutlookCalendar.Installed;
+                Small(L.T("Remove"), () => { if (list.SelectedIndex < 0) return; sources.RemoveAt(list.SelectedIndex); changed = true; Fill(); });
+                Wide(t, row);
+                Combo(t, L.T("CalendarDays"), Result.CalendarDays, v => Result.CalendarDays = (int)v, new[] { new Choice { Value = 1, Text = L.T("DaysToday") }, new Choice { Value = 2, Text = L.T("DaysTomorrow") }, new Choice { Value = 7, Text = L.T("DaysWeek") } });
+                Combo(t, L.T("ReminderMinutes"), Result.ReminderMinutes, v => Result.ReminderMinutes = (int)v, new[] { 0, 1, 5, 10, 15, 30 }.Select(m => new Choice { Value = m, Text = m == 0 ? L.T("Never") : L.T("MinutesBefore", m) }).ToArray());
+                Check(t, L.T("HubEvent"), Result.HubEvent, v => Result.HubEvent = v);
+                _apply.Add(() => { if (!changed) return; local.Calendars = sources; local.Save(); _ = Agenda.Refresh(true); });
+            }
+            Combo(t, L.T("AgendaRing"), Result.AgendaRing, v => Result.AgendaRing = (bool)v, new[] { new Choice { Value = true, Text = L.T("AgendaAsRing") }, new Choice { Value = false, Text = L.T("AgendaAsWindow") } });
         }
 
         private void FillExtras(TableLayoutPanel t)

@@ -51,6 +51,10 @@ Every program can open in a fixed position: half, quarter, third or a custom siz
 
 Under **Add > Mini tools** you will find a timer and alarm, sticky notes, a color picker (click copies `#RRGGBB`, with Shift `rgb()`) and a screen ruler (Space turns it). Timers and notes stay on this PC. While music or a video is playing, the center shows the title and buttons.
 
+## Weather and calendar
+
+Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.
+
 ## Extras
 
 Dots show which programs are running. Under **Settings > Extras** you can turn on time, date, battery, network, volume, window previews and gamepad, and under **Controls** the gesture with the middle mouse button held down. Numbers on the icon show open windows and unread messages if the program puts them in the window title. Touch, pen and screen readers work without any setup.
@@ -69,7 +73,7 @@ Items and settings are stored in `%APPDATA%\GirAncora`. If there is a folder nam
 
 ## Internet
 
-Only with your consent, GirAncora asks GitHub once a day whether there is a new version. It installs nothing by itself and sends no usage data. Also only with your consent, it loads the exchange rates of the European Central Bank once a day.
+Only with your consent, GirAncora asks GitHub once a day whether there is a new version. It installs nothing by itself and sends no usage data. Also only with your consent, it loads the exchange rates of the European Central Bank once a day. For the weather, and only if you turn it on, your location rounded to about 1 km is sent to MET Norway. Calendars are only requested from the addresses you enter.
 
 ## For organizations
 
@@ -88,8 +92,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.14.0
-git push origin v1.14.0
+git tag v1.15.0
+git push origin v1.15.0
 ```
 
 ## Translating

@@ -51,6 +51,10 @@ Cada programa pode abrir numa posição fixa: metade, quarto, terço ou medidas 
 
 Em **Adicionar > Mini ferramentas** encontra temporizador e alarme, notas autocolantes, um conta-gotas (clique copia `#RRGGBB`, com Shift `rgb()`) e uma régua de ecrã (Espaço roda-a). Temporizadores e notas ficam neste PC. Enquanto toca música ou um vídeo, o centro mostra o título e botões.
 
+## Tempo e calendário
+
+Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.
+
 ## Extras
 
 Os pontos mostram que programas estão em execução. Em **Definições > Extras** pode ativar hora, data, bateria, rede, volume, pré-visualização de janelas e comando de jogo, e em **Controlos** o gesto com o botão do meio premido. Os números no ícone mostram as janelas abertas e as mensagens não lidas, se o programa as indicar no título da janela. Toque, caneta e leitores de ecrã funcionam sem configuração.
@@ -69,7 +73,7 @@ Os itens e as definições ficam em `%APPDATA%\GirAncora`. Se houver uma pasta `
 
 ## Internet
 
-Só com o seu consentimento, o GirAncora pergunta ao GitHub uma vez por dia se há uma nova versão. Não instala nada sozinho nem envia dados de utilização. Também só com o seu consentimento, descarrega uma vez por dia as taxas de câmbio do Banco Central Europeu.
+Só com o seu consentimento, o GirAncora pergunta ao GitHub uma vez por dia se há uma nova versão. Não instala nada sozinho nem envia dados de utilização. Também só com o seu consentimento, descarrega uma vez por dia as taxas de câmbio do Banco Central Europeu. Para o tempo, só se o ativar, a sua localização arredondada a cerca de 1 km é enviada ao MET Norway. Os calendários são pedidos apenas aos endereços que introduzir.
 
 ## Para empresas
 
@@ -88,8 +92,8 @@ Abra `GirAncora.slnx` no Visual Studio 2026 (carga de trabalho **Desenvolvimento
 Registe as alterações em `CHANGELOG.md` e envie uma etiqueta. O GitHub compila os ficheiros EXE, testa-os no Windows em todos os idiomas e publica-os em [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). É necessário um segredo `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.14.0
-git push origin v1.14.0
+git tag v1.15.0
+git push origin v1.15.0
 ```
 
 ## Traduzir

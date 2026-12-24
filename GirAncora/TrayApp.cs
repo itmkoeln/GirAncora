@@ -43,13 +43,16 @@ namespace GirAncora
             L.Apply(_config.Settings.Language);
             _icons = new IconLoader(_ui);
             _dock = new DockForm(_config, _icons, _ui);
-            _dock.SettingsRequested += OpenSettings;
+            _dock.SettingsRequested += () => OpenSettings(null);
+            _dock.SettingsPageRequested += page => _ui.Post(_ => OpenSettings(page), null);
             _dock.ExitRequested += ExitThread;
             _dock.Replaced += ApplyAll;
             Backups.Failed += folder => _ui.Post(_ => _tray.ShowBalloonTip(8000, "GirAncora", L.T("BackupFailed", folder), ToolTipIcon.Warning), null);
 
             Helpers.Ui = _ui;
             Alarms.Start();
+            Agenda.Start(() => _config.Settings);
+            _ui.Post(async _ => { await Weather.Refresh(); await Agenda.Refresh(true); }, null);
             _ui.Post(_ => NoteStore.Start(), null);
 
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
@@ -192,7 +195,7 @@ namespace GirAncora
             _tray.ShowBalloonTip(10000, L.T("UpdateAvailable", version), L.T("UpdateClick"), ToolTipIcon.Info);
         }
 
-        private void OpenSettings()
+        private void OpenSettings(string page = null)
         {
             if (_dock.DialogOpen) return;
             _hotkey.Unregister(); // sonst ließe sich die aktuelle Kombination nicht erneut eingeben
@@ -207,6 +210,7 @@ namespace GirAncora
                     form.TransparencyChanged += percent => _dock.PreviewTransparency(percent);
                     form.DesignChanged += design => _dock.PreviewDesign(design);
                     _dock.PlaceBeside(form);
+                    if (page != null) form.Open(page);
                     bool ok = form.ShowDialog(_dock.Visible ? _dock : null) == DialogResult.OK;
                     if (!ok) { _dock.PreviewDesign(null); _dock.PreviewTransparency(null); RegisterHotkeys(); return; }
                     if (own != null)

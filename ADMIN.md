@@ -29,7 +29,7 @@ Beginne mit [Beispiel.policy.xml](Richtlinien/Beispiel.policy.xml). Ohne Domäne
 |---|---|
 | `OwnDocks="false"` | Nur die Firmen-Docks erscheinen |
 | `LockedSettings="Hidden"` | Gesperrte Einstellungen fehlen ganz, sonst sind sie grau |
-| `Disable="…"` | Abgeschaltete Funktionen, mit Semikolon getrennt: `Import`, `CustomItems`, `Updates`, `Currency`, `DataFolder`, `System` (alle Systemaktionen) oder einzeln, zum Beispiel `System:Shutdown` |
+| `Disable="…"` | Abgeschaltete Funktionen, mit Semikolon getrennt: `Import`, `CustomItems`, `Updates`, `Currency`, `Weather`, `Calendar`, `DataFolder`, `System` (alle Systemaktionen) oder einzeln, zum Beispiel `System:Shutdown` |
 | `<Setting Name="…" Value="…" />` | Gesperrte Einstellung. Mit `Locked="false"` nur ein Startwert für neue Nutzer |
 | `<StartDock>` | Startbelegung für neue Nutzer, danach frei änderbar |
 | `<Dock Id="…" Groups="…">` | Firmen-Dock. Ohne `Groups` für alle. Nutzer können es nicht ändern |

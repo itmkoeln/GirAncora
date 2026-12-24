@@ -60,6 +60,11 @@ public static string TextIn(System.IntPtr dialog) {
     return t;
 }
 [DllImport("user32.dll", EntryPoint = "SendMessageW", CharSet = CharSet.Unicode)] static extern System.IntPtr SendText(System.IntPtr f, int m, System.IntPtr w, System.Text.StringBuilder l);
+public static string Beschriftungen(System.IntPtr dialog) {
+    string t = "";
+    EnumChildWindows(dialog, (f, l) => { var b = new System.Text.StringBuilder(300); SendText(f, 0xD, new System.IntPtr(300), b); t += b + " | "; return true; }, System.IntPtr.Zero);
+    return t;
+}
 public static int SichtbareFenster(int prozess) {
     int n = 0;
     EnumWindows((f, l) => { int p; GetWindowThreadProcessId(f, out p); if (p == prozess && IsWindowVisible(f)) n++; return true; }, System.IntPtr.Zero);
@@ -339,7 +344,12 @@ Menue 4; Fenster (Text 'it' 'SettingsTitle') | Out-Null; Pruefen 'daten-1-uebern
 Menue
 Set-Content $datei '<GirAncora SavedBy="LAPTOP"><Settings><Revision>3</Revision><Language>es</Language></Settings></GirAncora>' -Encoding utf8
 Tippen ('{HOME}' + '{DOWN}' * 3 + '{ENTER}'); Start-Sleep 8; Bild 'daten-2-konflikt'
-Fenster (Text 'it' 'ConflictTitle') | Out-Null
+foreach ($i in 1..12) { $frage = [Test.Maus]::FindWindow([NullString]::Value, (Text 'it' 'ConflictTitle')); if ($frage -ne [IntPtr]::Zero) { break }; Start-Sleep 1 }
+if ($frage -eq [IntPtr]::Zero) {
+    Bild 'daten-2b'; InsLog 'daten-2-konflikt'; InsLog 'daten-2b'; Write-Host "Datei: $((Get-Content $datei -Raw) -replace '\s+', ' ')"; Write-Host "Lokal: $((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -replace '\s+', ' ')"
+    Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 12 | Write-Host; Write-Host "Fenster: $([Test.Maus]::Fensterliste($prozess.Id))"
+    Mangel 'Die Rückfrage bei zwei geänderten Ständen fehlt.'
+}
 if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { Mangel 'Der fremde Stand wurde ohne Rückfrage überschrieben.' }
 Tippen '{ENTER}'; Pruefen 'daten-3-entschieden'
 $jetzt = Get-Content $datei -Raw
@@ -565,6 +575,42 @@ $h = WartenAuf 'Farbfeld'; Set-Clipboard 'leer'; Druecken 'Pipette'; [Test.Maus]
 [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1; $farbe = Get-Clipboard; Write-Host "Pipette: $farbe"
 if ($farbe -ne '#00FF00') { Mangel "Die Farbpipette kopiert '$farbe' statt #00FF00." } else { Write-Host 'OK: Farbpipette' }
 Pruefen 'helfer-4-danach'; Stop-Process $f -Force; Stop-Process $medien -Force -ErrorAction Ignore; Beenden; Remove-Item (Join-Path $lokal 'Notes.xml*') -Force -ErrorAction Ignore
+
+# Wetter und Kalender
+Add-Type -AssemblyName System.Security
+$ics = Join-Path $env:TEMP 'girancora-test.ics'; $utc = { param($min) (Get-Date).ToUniversalTime().AddMinutes($min).ToString('yyyyMMddTHHmmssZ') }
+Set-Content $ics (@('BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'UID:a', "DTSTART:$(& $utc 8)", "DTEND:$(& $utc 38)", 'SUMMARY:Geheimes Treffen', 'DESCRIPTION:Los: https://teams.microsoft.com/l/meetup-join/abc', 'END:VEVENT', 'BEGIN:VEVENT', 'UID:b', "DTSTART;TZID=Europe/Berlin:$((Get-Date).AddDays(-20).ToString('yyyyMMdd'))T093000", 'DURATION:PT1H', 'RRULE:FREQ=DAILY', 'SUMMARY:Runde', 'END:VEVENT', 'BEGIN:VEVENT', 'UID:c', "DTSTART;VALUE=DATE:$((Get-Date).ToString('yyyyMMdd'))", 'SUMMARY:Feiertag', 'END:VEVENT', 'END:VCALENDAR') -join "`r`n") -Encoding utf8
+$geheim = [Convert]::ToBase64String([Security.Cryptography.ProtectedData]::Protect([Text.Encoding]::UTF8.GetBytes($ics), $null, 'CurrentUser'))
+$agendadock = '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><HubClock>true</HubClock><HubDate>true</HubDate><CalendarDays>7</CalendarDays></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Wetter"><Target>Weather</Target></DockItem><DockItem Kind="System" Name="Kalender"><Target>Calendar</Target></DockItem><DockItem Kind="System" Name="Lineal"><Target>Ruler</Target></DockItem></Children></Root></GirAncora>'
+Lokal ''; Set-Content $datei $agendadock -Encoding utf8
+Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 1
+$ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')); Druecken 'Wetter'
+$titel = Text 'de' 'SettingsTitle'; if ([Test.Maus]::FindWindow([NullString]::Value, $titel) -eq [IntPtr]::Zero) { Mangel 'Ohne Ort öffnet das Wetter nicht die Einstellungen.' }
+Pruefen 'agenda-1-einstellungen'; InsLog 'agenda-1-einstellungen'
+$seite = [Windows.Automation.AutomationElement]::FromHandle((Fenster $titel)); $knopf = $seite.FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, (Text 'de' 'PlaceChoose')))
+if ($knopf) {
+    $r = $knopf.Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + 20), [int]($r.Y + 10)) | Out-Null; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2
+    Tippen 'giessen'; Pruefen 'agenda-2-ort'; InsLog 'agenda-2-ort'; Tippen '{ENTER}'
+    $ok = $seite.FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, (Text 'de' 'Ok'))); $ok.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 6
+    $stand = Get-Content (Join-Path $lokal 'Local.xml') -Raw; Write-Host ([regex]::Match($stand, '<Place [^>]*>').Value)
+    if ($stand -notmatch '<WeatherOn>true' -or $stand -notmatch 'Lat="50\.5[0-9]" Lon="8\.6[0-9]"') { Mangel 'Die Ortswahl wird nicht übernommen.' } else { Write-Host 'OK: Ortswahl' }
+} else { Mangel 'Der Knopf für den Ort fehlt.' }
+Beenden
+Lokal "<WeatherOn>true</WeatherOn><Place Name=`"Köln, Deutschland`" Lat=`"50.93`" Lon=`"6.95`" /><Calendars><CalendarSource Kind=`"Link`" Name=`"Test`" Secret=`"$geheim`" /></Calendars>"
+Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 12
+$ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'))
+$erinnerung = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'ReminderTitle')); Pruefen 'agenda-3-mitte'; InsLog 'agenda-3-mitte'
+if ($erinnerung -ne [IntPtr]::Zero) { $texte = [Test.Maus]::Beschriftungen($erinnerung); Write-Host "Erinnerung: $texte"; if ($texte -match 'Geheimes') { Mangel 'Die Erinnerung verrät den Titel ohne Maus.' } }
+if ($erinnerung -eq [IntPtr]::Zero) { Mangel 'Die Erinnerung an den Termin fehlt.' } else { Write-Host 'OK: Erinnerung'; [Test.Maus]::SendMessage($erinnerung, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
+Druecken 'Kalender'; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 1; $termine = @($ui.FindAll('Children', [Windows.Automation.Condition]::TrueCondition)) | ForEach-Object { $_.Current.Name }; Write-Host "Termine: $($termine -join ' | ')"; Bild 'agenda-4-termine'; InsLog 'agenda-4-termine'
+if ($termine -notcontains 'Geheimes Treffen' -or $termine -notcontains 'Feiertag' -or @($termine -eq 'Runde').Count -lt 6) { Mangel 'Im Kalender-Ring fehlen Termine.' } else { Write-Host 'OK: Kalender' }
+Zu; DockNachVorn; Tippen '{ESC}'
+$wetterdatei = Join-Path $lokal 'Wetter.json'
+if (-not (Test-Path $wetterdatei)) { Write-Host '::warning::MET Norway war vom Build-Rechner aus nicht erreichbar, Wetter ungeprüft.' } else {
+    Druecken 'Wetter'; $tage = @($ui.FindAll('Children', [Windows.Automation.Condition]::TrueCondition)) | ForEach-Object { $_.Current.Name }; Write-Host "Wetter: $($tage -join ' | ')"; Bild 'agenda-5-wetter'; InsLog 'agenda-5-wetter'
+    if ($tage.Count -ne 8) { Mangel 'Der Wetter-Ring zeigt nicht sieben Tage.' } else { Write-Host 'OK: Wetter'; Druecken $tage[2]; Pruefen 'agenda-6-fenster'; InsLog 'agenda-6-fenster' }
+}
+Beenden; Remove-Item $ics, $wetterdatei -Force -ErrorAction Ignore
 
 # Glas: was sich hinter dem Dock ändert, scheint unscharf durch, und das Dock bleibt auf Bildschirmfotos
 function Farbe($x, $y) { $b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($x, $y, 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); $c }
