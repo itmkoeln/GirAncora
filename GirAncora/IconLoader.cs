@@ -47,12 +47,19 @@ namespace GirAncora
             return _plateNeeded[back] = _sample.Count > 0 && VisibleShare(back) < 0.25;
         }
 
+        private static bool Different(Color a, Color b)
+        {
+            int r = a.R - b.R, g = a.G - b.G, l = a.B - b.B;
+            return r * r + g * g + l * l >= 95 * 95;
+        }
+
         /// <summary>Anteil der Symbolfläche, der sich von dieser Farbe abhebt.</summary>
         public double VisibleShare(Color back)
         {
             if (_sample.Count == 0) return 1;
             int visible = 0;
-            foreach (Color c in _sample) if (Contrast.Ratio(c, back) >= 1.8) visible++;
+            // Auch ein kräftiger Farbunterschied zählt: Ein gelber Ordner ist auf hellem Grund gut zu sehen.
+            foreach (Color c in _sample) if (Contrast.Ratio(c, back) >= 1.8 || Different(c, back)) visible++;
             return (double)visible / _sample.Count;
         }
 

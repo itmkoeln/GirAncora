@@ -164,6 +164,7 @@ namespace GirAncora
     {
         private static string[] _names = new string[0];
         private static DateTime _read;
+        private static bool _reported;
         private static volatile bool _stale = true;
 
         static Networks()
@@ -190,7 +191,7 @@ namespace GirAncora
                 IEnumNetworks list = manager.GetNetworks(1); // verbundene
                 while (list.Next(1, out INetwork network, out int got) == 0 && got == 1) names.Add(network.GetName());
             }
-            catch (Exception ex) when (ex is COMException || ex is InvalidCastException || ex is TypeLoadException || ex is UnauthorizedAccessException) { }
+            catch (Exception ex) when (ex is COMException || ex is InvalidCastException || ex is TypeLoadException || ex is UnauthorizedAccessException) { if (!_reported) { _reported = true; ErrorLog.Write(ex); } }
             string domain = IPGlobalProperties.GetIPGlobalProperties().DomainName;
             if (!string.IsNullOrEmpty(domain)) names.Add(domain);
             return names.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();

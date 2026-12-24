@@ -379,17 +379,18 @@ Beenden
 if ($netz) {
     Lokal ''
     Set-Content $datei "<GirAncora><Settings><Revision>3</Revision></Settings><Root Kind=`"Group`" Name=`"Dock`" /><Docks>$(Seite 'netz' 'Netz' '' "<DockRule Kind=`"Network`" Value=`"$netz`" />" $notiz)</Docks></GirAncora>" -Encoding utf8
-    Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 5; DockIst 'netz' "Bedingung Netzwerk '$netz'"; Beenden
+    Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 5; DockIst 'netz' "Bedingung Netzwerk '$netz'"; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 25 | Write-Host; Beenden
 }
 
 # Glas: was sich hinter dem Dock ändert, scheint unscharf durch, und das Dock bleibt auf Bildschirmfotos
 function Farbe($x, $y) { $b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($x, $y, 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); $c }
-function Flaeche($farbe) { Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.StartPosition = 'Manual'; `$f.Bounds = New-Object Drawing.Rectangle 60,20,900,680; `$f.BackColor = '$farbe'; `$f.Text = 'Flaeche'; `$f.Add_Shown({ `$f.Activate() }); `$f.ShowDialog()" }
+function WartenAuf($titel) { foreach ($i in 1..30) { Start-Sleep 1; $f = [Test.Maus]::FindWindow([NullString]::Value, $titel); if ($f -ne [IntPtr]::Zero) { [Test.Maus]::ShowWindow($f, 5) | Out-Null; Write-Host "Fenster $titel nach $i s, sichtbar $([Test.Maus]::IsWindowVisible($f))"; return $f } }; Write-Host "Fenster $titel fehlt" }
+function Flaeche($farbe) { Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.StartPosition = 'Manual'; `$f.SetBounds(60, 20, 900, 680); `$f.BackColor = '$farbe'; `$f.Text = 'Flaeche'; `$f.Add_Shown({ `$f.Activate() }); `$f.ShowDialog()" }
 Lokal ''
 Set-Content $datei "<GirAncora><Settings><Revision>3</Revision><Design>Windows11</Design><Theme>Light</Theme><BackOpacity>40</BackOpacity></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$notiz</Children></Root></GirAncora>" -Encoding utf8
 Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null
-$gruen = Flaeche 'Lime'; Start-Sleep 9; Bild 'glas-1-gruen'; $a = Farbe ($mitteX + 100) ($mitteY + 20)
-Stop-Process $gruen -Force; $rot = Flaeche 'Red'; Start-Sleep 9; Bild 'glas-2-rot'; $b = Farbe ($mitteX + 100) ($mitteY + 20)
+$gruen = Flaeche 'Lime'; $h = WartenAuf 'Flaeche'; Start-Sleep 4; Bild 'glas-1-gruen'; $a = Farbe ($mitteX + 100) ($mitteY + 20)
+Stop-Process $gruen -Force; Start-Sleep 2; $rot = Flaeche 'Red'; $h = WartenAuf 'Flaeche'; Start-Sleep 4; Bild 'glas-2-rot'; $b = Farbe ($mitteX + 100) ($mitteY + 20)
 Stop-Process $rot -Force
 Write-Host "Glas: vor Grün $a, vor Rot $b"
 if ($a.G -le $a.R + 40 -or $b.R -le $b.G + 40) { InsLog 'glas-1-gruen'; InsLog 'glas-2-rot'; Mangel 'Das Glas zeigt nicht, was hinter dem Dock liegt.' }
