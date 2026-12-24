@@ -221,6 +221,7 @@ namespace GirAncora
             ThemedControls.Apply(this);
             ResumeLayout(true);
             _sound.Tick += (s, e) => Sound();
+            Load += (s, e) => Helpers.Place(this);
             Shown += (s, e) => { Native.KeepOnTop(Handle); Sound(); _sound.Start(); };
             FormClosed += (s, e) => { _sound.Dispose(); Dispose(); };
         }
@@ -350,8 +351,8 @@ namespace GirAncora
             var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(10, 4, 10, 14) };
             body.Controls.Add(_text);
             Controls.Add(body); Controls.Add(_head);
-            _head.Controls.Add(HeadButton("+", L.T("NoteNew"), DockStyle.Left, () => NoteStore.Add(_note)));
             _head.Controls.Add(HeadButton("●", L.T("NoteColor"), DockStyle.Left, () => { _note.Color = (_note.Color + 1) % Colors.Length; Paint2(); NoteStore.SaveSoon(); }));
+            _head.Controls.Add(HeadButton("+", L.T("NoteNew"), DockStyle.Left, () => NoteStore.Add(_note)));
             _head.Controls.Add(HeadButton("✕", L.T("NoteDelete"), DockStyle.Right, Delete));
             Paint2();
             ResumeLayout(true);
@@ -360,11 +361,13 @@ namespace GirAncora
         }
 
         private readonly ToolTip _tips = new ToolTip();
-        private Button HeadButton(string text, string tip, DockStyle side, Action click)
+        /// <summary>Beschriftung statt Schaltfläche: Im Dunkelmodus malt Windows Schaltflächen immer dunkel, der Zettel bleibt aber hell.</summary>
+        private Label HeadButton(string text, string tip, DockStyle side, Action click)
         {
-            var b = new Button { Text = text, Dock = side, Width = 32, FlatStyle = FlatStyle.Flat, TabStop = false, Cursor = Cursors.Default, AccessibleName = tip, UseMnemonic = false };
-            b.FlatAppearance.BorderSize = 0;
+            var b = new Label { Text = text, Dock = side, Width = 32, AutoSize = false, TextAlign = ContentAlignment.MiddleCenter, Cursor = Cursors.Hand, AccessibleName = tip, AccessibleRole = AccessibleRole.PushButton, UseMnemonic = false, ForeColor = Color.FromArgb(0x20, 0x20, 0x20) };
             b.Click += (s, e) => click();
+            b.MouseEnter += (s, e) => b.BackColor = Contrast.Mix(_head.BackColor, Color.Black, 0.14f);
+            b.MouseLeave += (s, e) => b.BackColor = _head.BackColor;
             _tips.SetToolTip(b, tip);
             return b;
         }
@@ -375,6 +378,7 @@ namespace GirAncora
             BackColor = Contrast.Mix(c, Color.Black, 0.25f);
             _head.BackColor = Contrast.Mix(c, Color.Black, 0.08f);
             foreach (Control x in Controls) if (x != _head) x.BackColor = c;
+            foreach (Label b in _head.Controls.OfType<Label>()) b.BackColor = _head.BackColor;
             _text.BackColor = c;
             _text.ForeColor = _head.ForeColor = Color.FromArgb(0x20, 0x20, 0x20);
         }

@@ -1621,7 +1621,7 @@ namespace GirAncora
                 _cells[i].Appear = pose.Fan ? Ease(FanAt(i)) : 1;
             }
             MakeRoom();
-            foreach (Cell c in _cells) if (c.Near.Value > 0.01f && !_dragging) DrawGlow(g, c, _layout.Icon * (1 + ZoomMax * c.Zoom));
+            foreach (Cell c in _cells) if (c.Near.Value > 0.01f && !_dragging) InsideDisc(g, () => DrawGlow(g, c, _layout.Icon * (1 + ZoomMax * c.Zoom)));
             foreach (Cell c in _cells) if (c.Zoom <= 0.01f && c.Clicked < 0) DrawCell(g, c, still);
             foreach (Cell c in _cells.Where(c => c.Zoom > 0.01f || c.Clicked >= 0).OrderBy(c => c.Zoom.Value)) DrawCell(g, c, still);
 
@@ -1762,18 +1762,18 @@ namespace GirAncora
         private void DrawCell(Graphics g, Cell c, bool still)
         {
             float size = _layout.Icon * (1 + ZoomMax * c.Zoom);
-            float half = size * 0.66f;
+            float half = size * (c == _hot && _keyboardFocus ? 0.57f : 0.66f); // Fokusrahmen eng ums Symbol, damit er im Kreis bleibt
             var tile = new RectangleF(c.Pos.X - half, c.Pos.Y - half, half * 2, half * 2);
             if (c == _dropTarget || c.Near.Value > 0.1f && (!Glows || c == _hot && (_keyboardFocus || !Magnifies)))
                 using (GraphicsPath path = RoundRect(tile, size * 0.18f))
                 {
                     if (c == _dropTarget || _keyboardFocus || !Glows) // sonst genügt das Leuchten
                     using (var brush = new SolidBrush(c == _dropTarget ? Accent(120) : Color.FromArgb((int)(28 * Math.Max(0, Math.Min(1, c.Near.Value))), TextColor)))
-                        g.FillPath(brush, path);
+                        InsideDisc(g, () => g.FillPath(brush, path));
                     if (c == _dropTarget)
                         using (var pen = new Pen(Accent(255), 2 * _scale)) g.DrawPath(pen, path);
                     else if (c == _hot && _keyboardFocus) DrawFocus(g, tile, size * 0.18f);
-                    else if (c == _hot)
+                    else if (c == _hot && !Glows)
                         // kurzer Akzentstrich wie bei der aktiven App in der Taskleiste
                         using (GraphicsPath mark = RoundRect(new RectangleF(c.Pos.X - 9 * _scale, tile.Bottom - 4 * _scale, 18 * _scale, 3 * _scale), 1.5f * _scale))
                         using (var brush = new SolidBrush(Accent((int)(255 * Math.Max(0, Math.Min(1, c.Near.Value))))))
@@ -1782,18 +1782,28 @@ namespace GirAncora
 
             if (c.Appear <= 0.01f) return;
             float opacity = (_dragging && c == _pressed ? 0.25f : _contentOpacity) * c.Appear;
-            size *= (0.5f + 0.5f * c.Appear) * 1 - 0.17f * c.Press;
+            size *= (0.5f + 0.5f * c.Appear) * (1 - 0.17f * c.Press);
             if (c.Clicked >= 0 && !_dragging)
             {
                 float t = Math.Min(1, (_clock.ElapsedMilliseconds - c.Clicked) / ClickMs);
                 // Ring in Akzentfarbe läuft nach außen und verblasst ...
                 float r = _layout.Icon * (0.55f + 0.42f * (1 - (1 - t) * (1 - t)));
-                using (var pen = new Pen(Accent((int)(230 * (1 - t) * (1 - t))), 3.2f * _scale * (1 - t) + 0.5f)) g.DrawEllipse(pen, c.Pos.X - r, c.Pos.Y - r, r * 2, r * 2);
+                using (var pen = new Pen(Accent((int)(230 * (1 - t) * (1 - t))), 3.2f * _scale * (1 - t) + 0.5f)) InsideDisc(g, () => g.DrawEllipse(pen, c.Pos.X - r, c.Pos.Y - r, r * 2, r * 2));
                 // ... und das Symbol federt nach.
                 size *= 1 + 0.24f * (float)(Math.Exp(-5.2 * t) * Math.Sin(t * 15));
             }
             DrawIcon(g, c.Item, c.Pos, size, still && c.Zoom <= 0.01f && c.Press <= 0.01f && c.Clicked < 0, opacity);
             if (c.Appear >= 1) DrawRunning(g, c, size);
+        }
+
+        /// <summary>Markierungen enden am Rand der Fläche, statt darüber hinauszuragen.</summary>
+        private void InsideDisc(Graphics g, Action draw)
+        {
+            GraphicsState state = g.Save();
+            float a = _layout.Extent.Width - 1.5f * _scale, b = _layout.Extent.Height - 1.5f * _scale;
+            using (var disc = new GraphicsPath()) { disc.AddEllipse(-a, -b, a * 2, b * 2); g.SetClip(disc, CombineMode.Intersect); }
+            draw();
+            g.Restore(state);
         }
 
         private bool Glows => S.AnimateGlow && !_colors.HighContrast;

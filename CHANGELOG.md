@@ -6,6 +6,7 @@ Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum
 
 - Spielt Musik oder ein Video, zeigt die Mitte Titel, Interpret, Titelbild und Tasten für Zurück, Pause und Weiter (ab Windows 10 1809, abschaltbar) / While music or a video is playing, the center shows title, artist, cover and buttons for previous, pause and next (from Windows 10 1809, can be turned off)
 - Mini-Helfer fürs Dock: Timer und Wecker mit Restzeit am Symbol, Notizzettel, Farbpipette mit Lupe und Bildschirmlineal; zu finden unter Hinzufügen / Mini tools for the dock: timer and alarm with the remaining time on the icon, sticky notes, color picker with magnifier and screen ruler; find them under Add
+- Die Markierung unter der Maus endet jetzt am Rand des Docks und ragt nicht mehr darüber hinaus / The highlight under the mouse now ends at the edge of the dock instead of reaching beyond it
 - Öffnen und Schließen in drei Arten: aufdrehen, auffächern oder passend zum Design / Opening and closing in three styles: grow and turn, fan out or matching the design
 - Neue Einstellungsseite Animationen: Stärke dezent, normal oder lebhaft, dazu Drehen, Wachsen, Ausweichen und Leuchten einzeln / New settings page Animations: subtle, normal or lively, plus turning, growing, making room and glow one by one
 
