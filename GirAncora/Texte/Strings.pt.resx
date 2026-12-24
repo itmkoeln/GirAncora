@@ -311,6 +311,21 @@
   <data name="TypeToSearch" xml:space="preserve"><value>Escreva para procurar</value></data>
   <data name="KeysChangedTitle" xml:space="preserve"><value>Novas teclas no dock</value></data>
   <data name="KeysChanged" xml:space="preserve"><value>Para evitar acidentes: procurar com {0} ou clique no centro, editar {1}, remover {2}. Os seus atalhos mantêm-se.</value></data>
+  <data name="SettingsPages" xml:space="preserve"><value>Ecrã;Som;Notificações;Energia e suspensão;Armazenamento;Multitarefas;Acerca deste PC;Bluetooth e dispositivos;Impressoras e scanners;Rato e touchpad;Wi-Fi;VPN;Fundo;Temas;Barra de tarefas;Aplicações instaladas;Aplicações predefinidas;Aplicações de arranque;Conta;Data e hora;Idioma e região;Acessibilidade;Privacidade;Windows Update</value></data>
+  <data name="RecentShow" xml:space="preserve"><value>Mostrar ficheiros recentes</value></data>
+  <data name="RecentNone" xml:space="preserve"><value>Sem ficheiros recentes</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copiado</value></data>
+  <data name="PutOne" xml:space="preserve"><value>Colocar «{0}» na pasta «{1}»?</value></data>
+  <data name="PutMany" xml:space="preserve"><value>Colocar {0} ficheiros na pasta «{1}»?</value></data>
+  <data name="PutCopy" xml:space="preserve"><value>Copiar</value></data>
+  <data name="PutMove" xml:space="preserve"><value>Mover</value></data>
+  <data name="FileActionFailed" xml:space="preserve"><value>Não foi possível em «{0}».</value></data>
+  <data name="RatesOffer" xml:space="preserve"><value>Carregar taxas de câmbio…</value></data>
+  <data name="RatesTitle" xml:space="preserve"><value>Taxas de câmbio</value></data>
+  <data name="RatesQuestion" xml:space="preserve"><value>As taxas vêm do Banco Central Europeu, no máximo uma vez por dia e só quando converte uma moeda. O BCE vê o seu endereço IP e mais nada.</value></data>
+  <data name="RatesYes" xml:space="preserve"><value>Permitir e carregar</value></data>
+  <data name="RatesFailed" xml:space="preserve"><value>Taxas indisponíveis</value></data>
+  <data name="RatesCheck" xml:space="preserve"><value>Carregar taxas do BCE para conversões</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

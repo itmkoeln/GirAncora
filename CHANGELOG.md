@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.10.0 (2026-12-24, intern)
+
+- Zuletzt benutzte Dateien eines Programms: im Rechtsklick-Menü und als Ring nach langem Druck, je Programm abschaltbar / Recent files of a program: in the right-click menu and as a ring after a long press; can be turned off per program
+- Dateien auf ein Programm ziehen öffnet sie damit; auf einen Ordner gezogen, fragt das Dock nach Kopieren oder Verschieben / Drag files onto a program to open them with it; dropped on a folder, the dock asks whether to copy or move
+- Die Suche rechnet (12*7, 200+10%), rechnet Einheiten um (5 km in mi) und findet Seiten der Windows-Einstellungen / Search calculates (12*7, 200+10%), converts units (5 km in mi) and finds pages of Windows Settings
+- Währungen mit Tageskursen der Europäischen Zentralbank, erst nach deiner Zustimmung / Currencies with daily rates of the European Central Bank, only with your consent
+
 ## 1.9.1 (2026-12-24)
 
 - Behoben: Das Dock bekam ungefragt den Fokus, zum Beispiel nach dem Schließen eines Fensters; jetzt nur noch, wenn du es per Tastenkombination oder Klick in die Mitte holst / Fixed: the dock could take the focus on its own, for example after closing a window; now it only does so when you call it with the shortcut or click its center

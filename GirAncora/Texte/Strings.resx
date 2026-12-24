@@ -311,6 +311,21 @@
   <data name="TypeToSearch" xml:space="preserve"><value>Type to search</value></data>
   <data name="KeysChangedTitle" xml:space="preserve"><value>New shortcuts in the dock</value></data>
   <data name="KeysChanged" xml:space="preserve"><value>So that nothing happens by accident: search with {0} or a click on the center, edit {1}, remove {2}. Your own shortcuts are kept.</value></data>
+  <data name="SettingsPages" xml:space="preserve"><value>Display;Sound;Notifications;Power and sleep;Storage;Multitasking;About this PC;Bluetooth and devices;Printers and scanners;Mouse and touchpad;Wi-Fi;VPN;Background;Themes;Taskbar;Installed apps;Default apps;Startup apps;Account;Date and time;Language and region;Accessibility;Privacy;Windows Update</value></data>
+  <data name="RecentShow" xml:space="preserve"><value>Show recent files</value></data>
+  <data name="RecentNone" xml:space="preserve"><value>No recent files</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="PutOne" xml:space="preserve"><value>Put “{0}” into the folder “{1}”?</value></data>
+  <data name="PutMany" xml:space="preserve"><value>Put {0} files into the folder “{1}”?</value></data>
+  <data name="PutCopy" xml:space="preserve"><value>Copy</value></data>
+  <data name="PutMove" xml:space="preserve"><value>Move</value></data>
+  <data name="FileActionFailed" xml:space="preserve"><value>That did not work in “{0}”.</value></data>
+  <data name="RatesOffer" xml:space="preserve"><value>Load exchange rates…</value></data>
+  <data name="RatesTitle" xml:space="preserve"><value>Exchange rates</value></data>
+  <data name="RatesQuestion" xml:space="preserve"><value>The rates come from the European Central Bank, at most once a day and only when you convert a currency. The ECB sees your IP address, nothing else.</value></data>
+  <data name="RatesYes" xml:space="preserve"><value>Allow and load</value></data>
+  <data name="RatesFailed" xml:space="preserve"><value>Rates not available</value></data>
+  <data name="RatesCheck" xml:space="preserve"><value>Load ECB exchange rates for conversions</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

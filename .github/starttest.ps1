@@ -16,6 +16,7 @@ public struct RECT { public int L, T, R, B; }
 [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] public static extern int GetWindowLong(System.IntPtr fenster, int index);
 [DllImport("user32.dll")] public static extern System.IntPtr GetWindow(System.IntPtr fenster, int art);
 [DllImport("user32.dll")] public static extern System.IntPtr GetForegroundWindow();
+[DllImport("user32.dll")] public static extern bool SetForegroundWindow(System.IntPtr fenster);
 [DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr fenster, int art);
 [DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr fenster);
 [DllImport("user32.dll")] public static extern void keybd_event(byte taste, byte scan, int flags, System.IntPtr extra);
@@ -245,10 +246,34 @@ if ((Zeichentabellen).Count -ne 2 -or (Vorn) -notin (Zeichentabellen).Id) { Mang
 Get-Process charmap | Stop-Process -Force; Start-Sleep 1
 Write-Host 'OK: Fensterwechsel'
 
+# Suche rechnet und findet Windows-Einstellungen; Ergebnis landet in der Zwischenablage
+Set-Clipboard 'leer'; DockNachVorn; Tippen '12*7'; Bild 'rechnen-1'; Tippen '{ENTER}'; $ab = Get-Clipboard
+if ($ab -ne '84') { Mangel "Rechnen: '$ab' statt 84." } else { Write-Host 'OK: Rechnen' }
+DockNachVorn; Tippen '10 eur in usd'; Bild 'rechnen-2-waehrung'; Tippen '{ESC}'
+if (Test-Path (Join-Path $lokal 'Kurse.xml')) { Mangel 'Kurse wurden ohne Zustimmung geladen.' }
+
+# Zuletzt benutzte Dateien: mit Notepad öffnen, dann langer Druck auf das Symbol
+$notizen = Join-Path $env:TEMP 'girancora notiz.txt'; Set-Content $notizen 'Hallo'
+Beenden
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="Shortcut" Name="Editor"><Target>%windir%\System32\notepad.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+(New-Object -ComObject Shell.Application).ShellExecute($notizen); Start-Sleep 4
+$link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Recent')) 'girancora notiz.txt.lnk')); $link.TargetPath = $notizen; $link.Save()
+Get-Process notepad -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
+Starten
+[Test.Maus]::SetCursorPos($mitteX, $mitteY - 120) | Out-Null; Start-Sleep 1
+[Test.Maus]::mouse_event(2, 0, 0, 0, 0); Start-Sleep 1; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 4; Bild 'dateien-1-ring'; InsLog 'dateien-1-ring'
+if (Get-Process notepad -ErrorAction Ignore) { Mangel 'Langer Druck startet das Programm, statt die Dateien zu zeigen.' }
+[Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 5; Bild 'dateien-2-offen'
+if (-not (Get-Process notepad -ErrorAction Ignore | Where-Object MainWindowTitle -like '*girancora notiz*')) { Mangel 'Die zuletzt benutzte Datei wurde nicht geöffnet.' } else { Write-Host 'OK: Zuletzt benutzte Dateien' }
+Get-Process notepad -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
+Beenden
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="Shortcut" Name="Zeichentabelle"><Target>%windir%\System32\charmap.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten
+
 # Fokus: nie von selbst. Ein Fenster schließt, ein Symbol wird angeklickt: Das Dock bleibt inaktiv, Tippen löst nichts aus.
 $alt = Start-Process charmap.exe -PassThru; Start-Sleep 3
-[Test.Maus]::ShowWindow($alt.MainWindowHandle, 5) | Out-Null
-Stop-Process $alt -Force; Start-Sleep 2; Bild 'fokus-1'
+[Test.Maus]::SetForegroundWindow($alt.MainWindowHandle) | Out-Null; Start-Sleep 1; Write-Host "Vorn vor dem Schließen: $((Get-Process -Id (Vorn)).Name)"
+Stop-Process $alt -Force; Start-Sleep 2; Bild 'fokus-1'; Write-Host "Vorn danach: $((Get-Process -Id (Vorn)).Name)"
 if ((Vorn) -eq $prozess.Id) { Mangel 'Das Dock bekommt den Fokus, wenn ein Fenster schließt.' }
 [Test.Maus]::SetCursorPos($mitteX + 100, $mitteY + 30) | Out-Null; Start-Sleep 1
 [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1

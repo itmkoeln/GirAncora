@@ -9,7 +9,7 @@ using System.Xml.Serialization;
 
 namespace GirAncora
 {
-    public enum ItemKind { Shortcut, Group, LiveFolder, Sequence, System, /* nur zur Laufzeit: */ Window, WindowList }
+    public enum ItemKind { Shortcut, Group, LiveFolder, Sequence, System, /* nur zur Laufzeit: */ Window, WindowList, Answer }
     public enum DockShape { Circle, Ellipse, Spiral }
     public enum MiddleMouseMode { Off, Plain, WithCtrl }
     public enum EdgeMode { Off, Left, Right, Top, Bottom, Any }
@@ -32,6 +32,8 @@ namespace GirAncora
         [DefaultValue(false)] public bool RunAsAdmin { get; set; }
         /// <summary>Schritt eines Ablaufs: so viele Sekunden vorher warten.</summary>
         [XmlAttribute, DefaultValue(0)] public int Delay { get; set; }
+        /// <summary>Zuletzt benutzte Dateien dieses Programms nicht zeigen.</summary>
+        [DefaultValue(false)] public bool HideRecent { get; set; }
         /// <summary>Ablauf: auch starten, was schon läuft.</summary>
         [DefaultValue(false)] public bool StartAgain { get; set; }
         public List<DockItem> Children { get; set; } = new List<DockItem>();
@@ -39,6 +41,8 @@ namespace GirAncora
 
         /// <summary>Nur bei Kind = Window: das Fenster, zu dem gewechselt wird.</summary>
         [XmlIgnore] public IntPtr Window { get; set; }
+        /// <summary>Datei aus der Liste eines Programms: damit öffnen.</summary>
+        [XmlIgnore] public DockItem OpenWith { get; set; }
         /// <summary>Immer neu starten, auch wenn schon ein Fenster offen ist.</summary>
         [XmlIgnore] public bool ForceNew { get; set; }
 

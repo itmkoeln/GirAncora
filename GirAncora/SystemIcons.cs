@@ -22,6 +22,9 @@ namespace GirAncora
             return Environment.OSVersion.Version.Build >= 22000 ? SystemIconStyle.Windows11 : SystemIconStyle.Windows10;
         }
 
+        /// <summary>Zeichen für Rechenergebnisse in der Suche.</summary>
+        public const string Answer = "=";
+
         private static Color Base(string action)
         {
             switch (action)
@@ -33,7 +36,8 @@ namespace GirAncora
                 case SystemActions.RecycleBin: return Color.FromArgb(0x4C, 0x7F, 0x8C);
                 case SystemActions.Screenshot: return Color.FromArgb(0x8A, 0x3F, 0xC0);
                 case SystemActions.PlayPause: case SystemActions.NextTrack: case SystemActions.PreviousTrack: return Color.FromArgb(0xC2, 0x2F, 0x78);
-                default: return Color.FromArgb(0x1F, 0x86, 0x5A); // Lautstärke
+                case Answer: return Color.FromArgb(0x5B, 0x4B, 0xC4);
+                default: return action.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal) ? Color.FromArgb(0x5A, 0x66, 0x78) : Color.FromArgb(0x1F, 0x86, 0x5A); // sonst Lautstärke
             }
         }
 
@@ -151,6 +155,12 @@ namespace GirAncora
                         g.DrawLines(pen, new[] { P(-19, -16), P(-15, 27), P(15, 27), P(19, -16) });
                         using (var thin = new Pen(color, line * 0.72f) { StartCap = cap, EndCap = cap }) { g.DrawLine(thin, -6, -5, -5, 16); g.DrawLine(thin, 6, -5, 5, 16); }
                         break;
+                    case Answer:
+                        g.DrawLine(pen, -20, -9, 20, -9); g.DrawLine(pen, -20, 9, 20, 9); break;
+                    case string page when page.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal):
+                        g.DrawEllipse(pen, -17, -17, 34, 34);
+                        for (int i = 0; i < 8; i++) { double w = Math.PI / 4 * i; g.DrawLine(pen, (float)Math.Cos(w) * 18, (float)Math.Sin(w) * 18, (float)Math.Cos(w) * 26, (float)Math.Sin(w) * 26); }
+                        g.FillEllipse(brush, -6, -6, 12, 12); break;
                     default: // Bildschirmfoto: Auswahlrahmen mit Punkt
                         foreach (int x in new[] { -1, 1 }) foreach (int y in new[] { -1, 1 })
                             g.DrawLines(pen, new[] { P(x * 26, y * 11), P(x * 26, y * 24), P(x * 11, y * 24) });

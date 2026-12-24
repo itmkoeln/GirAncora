@@ -105,6 +105,7 @@ namespace GirAncora
             _anim = new FramePacer(ui);
             _anim.Tick += Animate;
             _watch.Tick += (s, e) => WatchOutsideClick();
+            _longPress.Tick += (s, e) => OnLongPress();
             _menu.Closed += (s, e) => { _menuOpen = false; _giveBackAt = DateTime.UtcNow.AddMilliseconds(400); };
             IntPtr force = Handle; // Fenster sofort anlegen, damit Post/Invoke von Anfang an funktionieren
         }
@@ -238,7 +239,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _watch.Dispose(); _menu.Dispose();
+                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose();
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose();
             }
             base.Dispose(disposing);
@@ -270,7 +271,7 @@ namespace GirAncora
             if (front != Handle) _previousWindow = front;
             _raised = true;
             Native.KeepOnTop(Handle);
-            if (force) Native.ForceForeground(Handle);
+            if (force) TakeFocus();
             _lastForeground = Native.GetForegroundWindow();
         }
 
@@ -366,7 +367,29 @@ namespace GirAncora
             SaveTransparency();
         }
 
-        protected override void OnActivated(EventArgs e) { base.OnActivated(e); if (Visible) Render(); }
+        private DateTime _focusWanted;
+        private void TakeFocus()
+        {
+            _focusWanted = DateTime.UtcNow.AddSeconds(1);
+            Native.ForceForeground(Handle);
+        }
+
+        /// <summary>Kommt der Fokus ungefragt, geht er sofort weiter: an das zuletzt benutzte Fenster, sonst an den Desktop.</summary>
+        protected override void OnActivated(EventArgs e)
+        {
+            base.OnActivated(e);
+            if (DateTime.UtcNow > _focusWanted && !_menuOpen && !DialogOpen)
+            {
+                BeginInvoke(new Action(() =>
+                {
+                    if (!HasFocus || DateTime.UtcNow <= _focusWanted || _menuOpen || DialogOpen) return;
+                    IntPtr next = _lastForeground != Handle && Native.IsWindowVisible(_lastForeground) && !Native.IsIconic(_lastForeground) ? _lastForeground : Native.GetShellWindow();
+                    Native.SetForegroundWindow(next);
+                }));
+                return;
+            }
+            if (Visible) Render();
+        }
 
         protected override void OnDeactivate(EventArgs e)
         {
@@ -807,7 +830,15 @@ namespace GirAncora
         private void Activate(DockItem item, bool asAdmin = false, bool forceNew = false)
         {
             if (item.Kind == ItemKind.Window) { AppWindows.Activate(item.Window); GoBackTo(item); AfterLaunch(null); return; }
-            if (item.Kind == ItemKind.System) { RunSystem(item.Target); return; }
+            if (item.Kind == ItemKind.Answer) { UseAnswer(item); return; }
+            if (item.OpenWith != null)
+            {
+                FileActions.OpenWith(item.OpenWith, new[] { item.Target }, ShowError);
+                GoBackTo(item);
+                AfterLaunch(null);
+                return;
+            }
+            if (item.Kind == ItemKind.System) { RunSystem(item); return; }
             if (item.Kind == ItemKind.Sequence) { StartAll(item.Children, !item.StartAgain, item.Name); return; }
             if (item.Kind != ItemKind.Shortcut) { Navigate(item); return; }
             if (!S.SwitchToWindow || asAdmin || forceNew || item.ForceNew || item.RunAsAdmin || item.IsUrl || (ModifierKeys & Keys.Shift) != 0) { Launch(item, asAdmin); return; }
@@ -831,8 +862,9 @@ namespace GirAncora
             thread.Start();
         }
 
-        private void RunSystem(string action)
+        private void RunSystem(DockItem item)
         {
+            string action = item.Target;
             if (action == SystemActions.Screenshot) SuspendFor(1.5);
             try
             {
@@ -844,7 +876,7 @@ namespace GirAncora
                 });
             }
             catch (Exception ex) when (ex is System.ComponentModel.Win32Exception || ex is IOException) { RunDialog(() => Dialogs.Error(Visible ? this : null, ex.Message)); }
-            if (!SystemActions.Repeats(action) && !_suspended) AfterLaunch(null);
+            if (!SystemActions.Repeats(action) && !_suspended) AfterLaunch(action.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal) ? item : null);
         }
 
         /// <summary>Kurz verschwinden, damit das Dock nicht mit aufs Bildschirmfoto kommt.</summary>
@@ -876,6 +908,95 @@ namespace GirAncora
                 error => { lock (errors) errors.Add(error.Replace("\n\n", ": ")); },
                 () => OnUi(() => { lock (errors) if (errors.Count > 0) RunDialog(() => Dialogs.Error(Visible ? this : null, string.Join("\n\n", errors))); }));
             AfterLaunch(null);
+        }
+
+        private void ShowError(string message)
+        {
+            if (!IsDisposed) BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(Visible ? this : null, message))));
+        }
+
+        private void ShowHint(string text, double seconds = 1.8)
+        {
+            _hint = text;
+            _hintUntil = DateTime.UtcNow.AddSeconds(seconds);
+            Render();
+        }
+
+        /// <summary>Ergebnis in die Zwischenablage; bei Währungen ohne Kurse zuerst um Erlaubnis fragen.</summary>
+        private async void UseAnswer(DockItem answer)
+        {
+            if (!string.IsNullOrEmpty(answer.Target))
+            {
+                try { Clipboard.SetText(answer.Target); }
+                catch (System.Runtime.InteropServices.ExternalException) { return; } // gerade von einem anderen Programm belegt
+                CloseSearch();
+                ShowHint(L.T("Copied"));
+                return;
+            }
+            int choice = -1;
+            RunDialog(() => choice = ChoiceForm.Ask(this, L.T("RatesTitle"), L.T("RatesQuestion"), L.T("RatesYes"), L.T("Cancel")));
+            if (choice != 0) return;
+            Local.CurrencyRates = true;
+            Local.Save();
+            bool ok = await Currency.Refresh();
+            if (IsDisposed) return;
+            if (ok && Searching) SetSearch(_search);
+            else if (!ok) ShowHint(L.T("RatesFailed"), 3);
+        }
+
+        /// <summary>Rechenergebnis zur Suche oder null.</summary>
+        private DockItem FindAnswer()
+        {
+            string text = Answers.For(_search, Currency.Rates, out bool needsRates);
+            if (needsRates)
+            {
+                if (Local.CurrencyRates != true) return new DockItem { Kind = ItemKind.Answer, Name = L.T("RatesOffer") };
+                RefreshRates();
+                return null;
+            }
+            if (text == null) return null;
+            if (Currency.Rates != null) RefreshRates();
+            return new DockItem { Kind = ItemKind.Answer, Name = "= " + text, Target = text };
+        }
+
+        private async void RefreshRates()
+        {
+            if (await Currency.Refresh() && !IsDisposed && Searching) SetSearch(_search);
+        }
+
+        // ------------------------------------------------------------------ Zuletzt benutzte Dateien
+
+        private readonly Timer _longPress = new Timer { Interval = 550 };
+
+        private static bool HasRecent(DockItem item) { return item.Kind == ItemKind.Shortcut && !item.HideRecent && item.OpenWith == null && FileActions.TakesFiles(item) && RecentFiles.Allowed; }
+
+        /// <summary>Langer Druck auf ein Programm: seine zuletzt benutzten Dateien als Ring.</summary>
+        private void OnLongPress()
+        {
+            _longPress.Stop();
+            Cell cell = _pressed;
+            if (cell == null || _dragging || !HasRecent(cell.Item) || HitTest(PointToDock(Cursor.Position)) != cell) return;
+            Capture = false;
+            CancelDrag();
+            StartAnimation();
+            ShowRecent(cell.Item);
+        }
+
+        private void ShowRecent(DockItem item)
+        {
+            RecentFiles.Read(item, files =>
+            {
+                if (IsDisposed) return;
+                BeginInvoke(new Action(() =>
+                {
+                    if (files.Count == 0) { ShowHint(L.T("RecentNone"), 2.5); return; }
+                    var list = new DockItem { Kind = ItemKind.WindowList, Name = item.Name };
+                    list.Children.AddRange(files.Select(f => new DockItem { Name = Path.GetFileName(f.TrimEnd('\\')), Target = f, OpenWith = item }));
+                    bool byKey = _keyboardFocus;
+                    Navigate(list);
+                    if (byKey) MoveSelection(1);
+                }));
+            });
         }
 
         /// <summary>Mehrere Fenster offen: als eigener Ring zur Auswahl, dazu "Neues Fenster".</summary>
@@ -924,7 +1045,7 @@ namespace GirAncora
             _offer = null;
             if (item == null || InDock(item)) return;
             _path.RemoveRange(1, _path.Count - 1);
-            AddItems(new List<DockItem> { new DockItem { Name = item.Name, Target = item.Target } });
+            AddItems(new List<DockItem> { new DockItem { Kind = item.Kind, Name = item.Name, Target = item.Target } });
         }
 
         // ------------------------------------------------------------------ Suche
@@ -950,7 +1071,7 @@ namespace GirAncora
 
         private bool InDock(DockItem item)
         {
-            return Everything.Any(i => i == item || i.Kind == ItemKind.Shortcut && !string.IsNullOrEmpty(i.Target) && string.IsNullOrEmpty(i.Arguments) && i.Target.Equals(item.Target, StringComparison.OrdinalIgnoreCase));
+            return Everything.Any(i => i == item || i.Kind == ItemKind.System && item.Kind == ItemKind.System && i.Target == item.Target || i.Kind == ItemKind.Shortcut && !string.IsNullOrEmpty(i.Target) && string.IsNullOrEmpty(i.Arguments) && i.Target.Equals(item.Target, StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>Treffer aus dem ganzen Dock (auch aus Gruppen) und aus allen installierten Apps, beste zuerst.</summary>
@@ -964,15 +1085,16 @@ namespace GirAncora
                 int at = name.IndexOf(_search, StringComparison.CurrentCultureIgnoreCase);
                 if (at > 0 && !char.IsLetterOrDigit(name[at - 1])) return 1;
                 if (at > 0) return 2;
-                if (target.StartsWith("shell:", StringComparison.OrdinalIgnoreCase)) return -1;
+                if (target.StartsWith("shell:", StringComparison.OrdinalIgnoreCase) || item.Kind == ItemKind.System) return -1;
                 return target.Substring(target.LastIndexOfAny(new[] { '\\', '/' }) + 1).Contains(_search, StringComparison.OrdinalIgnoreCase) ? 3 : -1;
             }
             List<DockItem> own = Everything.Where(i => Rank(i) >= 0).ToList();
             var names = new HashSet<string>(Everything.Select(i => i.Name ?? ""), StringComparer.CurrentCultureIgnoreCase);
-            IEnumerable<DockItem> apps = AppCatalog.Known.Where(a => Rank(a) >= 0 && !names.Contains(a.Name));
+            IEnumerable<DockItem> apps = AppCatalog.Known.Concat(WindowsSettings.All()).Where(a => Rank(a) >= 0 && !names.Contains(a.Name));
             // Bei gleichem Rang gewinnt, was schon im Dock liegt.
-            return own.Select(i => new { Item = i, Order = Rank(i) * 2 }).Concat(apps.Select(i => new { Item = i, Order = Rank(i) * 2 + 1 }))
-                .OrderBy(x => x.Order).ThenBy(x => x.Item.Name.Length).Take(12).Select(x => x.Item).ToList();
+            DockItem answer = FindAnswer();
+            return (answer == null ? Enumerable.Empty<DockItem>() : new[] { answer }).Concat(own.Select(i => new { Item = i, Order = Rank(i) * 2 }).Concat(apps.Select(i => new { Item = i, Order = Rank(i) * 2 + 1 }))
+                .OrderBy(x => x.Order).ThenBy(x => x.Item.Name.Length).Take(12).Select(x => x.Item)).ToList();
         }
 
         /// <summary>Vollständiger Name des gewählten Treffers, wenn er mit der Eingabe beginnt.</summary>
@@ -1297,6 +1419,7 @@ namespace GirAncora
                     DrawGroupIcon(g, item, box, opacity);
                     DrawPlayBadge(g, box, opacity);
                     return true;
+                case ItemKind.Answer: SystemIcons.Draw(g, SystemIcons.Answer, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 case ItemKind.System: SystemIcons.Draw(g, item.Target, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 default: return false;
             }
@@ -1568,6 +1691,8 @@ namespace GirAncora
                 _pressCenter = _center;
                 Capture = true;
                 if (_pressed != null) StartAnimation();
+                _longPress.Stop();
+                if (_pressed != null && HasRecent(_pressed.Item)) _longPress.Start();
             }
             base.OnMouseDown(e);
         }
@@ -1673,6 +1798,7 @@ namespace GirAncora
 
         private void CancelDrag()
         {
+            _longPress.Stop();
             _pressed = null; _dropTarget = null;
             _pressedHub = _dragging = _movingDock = false;
         }
@@ -1821,7 +1947,29 @@ namespace GirAncora
                 : (e.AllowedEffect & DragDropEffects.Link) != 0 ? DragDropEffects.Link
                 : e.AllowedEffect & DragDropEffects.Copy;
             Cell target = usable ? FindGroupAt(PointToDock(new Point(e.X, e.Y)), null) : null;
+            Cell taker = FileTaker(e);
+            if (taker != null)
+            {
+                target = taker;
+                e.Effect = (e.AllowedEffect & DragDropEffects.Copy) != 0 ? DragDropEffects.Copy : e.AllowedEffect & DragDropEffects.Link;
+            }
             if (target != _dropTarget) { _dropTarget = target; Render(); }
+        }
+
+        /// <summary>Programm oder Ordner unter dem Zeiger, auf das sich Dateien ablegen lassen.</summary>
+        private Cell FileTaker(DragEventArgs e)
+        {
+            if (!e.Data.GetDataPresent(DataFormats.FileDrop)) return null;
+            Cell c = HitTest(PointToDock(new Point(e.X, e.Y)), 0.46f);
+            return c != null && c.Item.OpenWith == null && FileActions.TakesFiles(c.Item) ? c : null;
+        }
+
+        private void GiveFiles(DockItem taker, string[] files)
+        {
+            if (taker.Kind != ItemKind.LiveFolder) { FileActions.OpenWith(taker, files, ShowError); AfterLaunch(null); return; }
+            int answer = -1;
+            RunDialog(() => answer = ChoiceForm.Ask(Visible ? this : null, taker.Name, files.Length == 1 ? L.T("PutOne", Path.GetFileName(files[0]), taker.Name) : L.T("PutMany", files.Length, taker.Name), L.T("PutCopy"), L.T("PutMove"), L.T("Cancel")));
+            if (answer == 0 || answer == 1) FileActions.PutInto(taker.ExpandedTarget, files, answer == 1, ShowError);
         }
 
         protected override void OnDragLeave(EventArgs e) { _dropTarget = null; Render(); }
@@ -1831,6 +1979,12 @@ namespace GirAncora
             PointF p = PointToDock(new Point(e.X, e.Y));
             Cell group = FindGroupAt(p, null);
             _dropTarget = null;
+            if (FileTaker(e) is Cell taker && e.Data.GetData(DataFormats.FileDrop) is string[] given)
+            {
+                Render();
+                BeginInvoke(new Action(() => GiveFiles(taker.Item, given))); // erst nach dem Drop, sonst wartet das Quellprogramm
+                return;
+            }
             var added = new List<DockItem>();
             if (e.Data.GetData(DataFormats.FileDrop) is string[] files) AddFiles(files, added);
             else if (DroppedUrl(e.Data) is string url) added.Add(ItemFactory.FromUrl(url));
@@ -1938,13 +2092,14 @@ namespace GirAncora
         private void ShowMenu(Cell cell)
         {
             _menu.Items.Clear();
-            if (cell != null) AddItemEntries(cell.Item);
+            if (cell != null && cell.Item.Kind == ItemKind.Answer) { ClickCell(cell); return; }
+            if (cell != null) { AddRecentEntries(cell.Item); AddItemEntries(cell.Item); }
             else AddDockEntries();
             _menuOpen = true;
             // Ein Menü braucht den Fokus, sonst schließt es beim Klick daneben nicht. Danach bekommt ihn das vorige Fenster zurück.
             IntPtr front = Native.GetForegroundWindow();
             _giveBack = front == Handle ? IntPtr.Zero : front;
-            if (front != Handle) Native.ForceForeground(Handle);
+            if (front != Handle) TakeFocus();
             _menu.Show(Cursor.Position);
         }
 
@@ -1965,6 +2120,23 @@ namespace GirAncora
             return item;
         }
 
+        /// <summary>Oben im Menü wie in der Sprungliste. Dauert das Lesen zu lange, erscheint das Menü ohne sie.</summary>
+        private void AddRecentEntries(DockItem item)
+        {
+            if (!HasRecent(item)) return;
+            List<string> files = null;
+            RecentFiles.Read(item, f => files = f).Join(450);
+            if (files == null || files.Count == 0) return;
+            foreach (string file in files)
+            {
+                string name = Path.GetFileName(file.TrimEnd('\\'));
+                ToolStripMenuItem entry = Entry(name.Length > 48 ? name.Substring(0, 32) + "…" + name.Substring(name.Length - 14) : name, () => { FileActions.OpenWith(item, new[] { file }, ShowError); AfterLaunch(null); });
+                entry.ToolTipText = file;
+                _menu.Items.Add(entry);
+            }
+            _menu.Items.Add(new ToolStripSeparator());
+        }
+
         private void AddItemEntries(DockItem item)
         {
             string target = item.ExpandedTarget;
@@ -1977,7 +2149,7 @@ namespace GirAncora
             if (isFile) AddEntry(L.T("RunAsAdmin"), () => Activate(item, true));
             if ((item.Kind == ItemKind.Shortcut || item.Kind == ItemKind.LiveFolder) && (File.Exists(target) || Directory.Exists(target)))
                 AddEntry(L.T("ShowInExplorer"), () => { Launcher.ShowInExplorer(target); if (S.HideAfterLaunch) HideDock(); });
-            if (item.ForceNew) return;
+            if (item.ForceNew || item.OpenWith != null) return;
             if (!InDock(item))
             {
                 if (isFile) AddEntry(L.T("AddToDock"), () => { SetSearch(""); _path.RemoveRange(1, _path.Count - 1); AddItems(new List<DockItem> { File.Exists(target) ? ItemFactory.FromFile(target) : new DockItem { Name = item.Name, Target = item.Target } }); });
@@ -1990,6 +2162,7 @@ namespace GirAncora
                 foreach (string id in _config.DockIds().Where(d => d != _dockId))
                     move.DropDownItems.Add(Entry(_config.NameOf(id), () => { ParentOf(item)?.Children.Remove(item); _config.RootOf(id).Children.Add(item); SaveConfig(); Rebuild(); StartAnimation(); }));
             }
+            if (item.Kind == ItemKind.Shortcut && FileActions.TakesFiles(item)) AddEntry(L.T("RecentShow"), () => { item.HideRecent = !item.HideRecent; SaveConfig(); }, !item.HideRecent);
             AddEntry(L.T("ChangeIcon"), () => ChangeIcon(item));
             AddEntry(L.T("PropertiesMenu"), () => Edit(item));
             AddEntry(L.T("Remove"), () => Remove(item));

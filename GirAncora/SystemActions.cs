@@ -45,6 +45,7 @@ namespace GirAncora
         /// <summary>confirm fragt vor Abmelden, Neustart und Herunterfahren; ohne Rückfrage (Ablauf) werden diese drei nie ausgeführt.</summary>
         public static void Run(string action, Func<string, bool> confirm)
         {
+            if (action.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal)) { Open("ms-settings:" + action.Substring(WindowsSettings.Prefix.Length)); return; }
             if (NeedsQuestion(action) && (confirm == null || !confirm(action))) return;
             switch (action)
             {

@@ -13,7 +13,7 @@ namespace GirAncora
     /// <summary>Findet offene Fenster zu einem Dockeintrag, damit ein Klick dorthin wechselt statt neu zu starten.</summary>
     internal static class AppWindows
     {
-        private sealed class Identity { public string Exe = "", AppId = ""; }
+        internal sealed class Identity { public string Exe = "", AppId = ""; }
 
         /// <summary>Muss in einem STA-Thread laufen (Shell-Objekte).</summary>
         public static List<AppWindow> Find(DockItem item)
@@ -56,7 +56,7 @@ namespace GirAncora
         }
 
         /// <summary>null: Eintrag ohne eigenes Programmfenster (Dokument, Webadresse, Aufruf mit Argumenten).</summary>
-        private static Identity Resolve(DockItem item)
+        internal static Identity Resolve(DockItem item)
         {
             string target = item.ExpandedTarget;
             // Mit Argumenten ist ein bestimmter Aufruf gemeint, nicht "irgendein Fenster dieses Programms".
@@ -82,7 +82,7 @@ namespace GirAncora
         }
 
         /// <summary>Klassische Programme in der App-Liste kennen ihre EXE, Store-Apps nicht.</summary>
-        private static string ExeOfApp(string appId)
+        internal static string ExeOfApp(string appId)
         {
             try
             {
@@ -195,6 +195,27 @@ namespace GirAncora
             }) { IsBackground = true, Name = "App-Liste" };
             thread.SetApartmentState(System.Threading.ApartmentState.STA);
             thread.Start();
+        }
+
+        /// <summary>EXE zu App-Kennung für klassische Programme; dauert, deshalb nur im Hintergrund.</summary>
+        public static Dictionary<string, string> IdsByExe()
+        {
+            var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            object shell = Activator.CreateInstance(Type.GetTypeFromProgID("Shell.Application", true));
+            object folder = IconLoader.ComGet(shell, "NameSpace", BindingFlags.InvokeMethod, "shell:AppsFolder");
+            object items = folder == null ? null : IconLoader.ComGet(folder, "Items", BindingFlags.InvokeMethod);
+            int count = items == null ? 0 : (int)IconLoader.ComGet(items, "Count");
+            for (int i = 0; i < count; i++)
+                try
+                {
+                    object app = IconLoader.ComGet(items, "Item", BindingFlags.InvokeMethod, i);
+                    if (!(IconLoader.ComGet(app, "Path") is string id)) continue;
+                    if (!(IconLoader.ComGet(app, "ExtendedProperty", BindingFlags.InvokeMethod, "System.Link.TargetParsingPath") is string exe) || !exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (IconLoader.ComGet(app, "ExtendedProperty", BindingFlags.InvokeMethod, "System.Link.Arguments") is string args && args.Trim().Length > 0) continue;
+                    if (!map.ContainsKey(exe)) map[exe] = id;
+                }
+                catch (Exception ex) when (ex is TargetInvocationException || ex is COMException) { }
+            return map;
         }
 
         public static List<DockItem> Read()

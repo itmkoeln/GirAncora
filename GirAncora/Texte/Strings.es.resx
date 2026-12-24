@@ -311,6 +311,21 @@
   <data name="TypeToSearch" xml:space="preserve"><value>Escribe para buscar</value></data>
   <data name="KeysChangedTitle" xml:space="preserve"><value>Nuevas teclas en el dock</value></data>
   <data name="KeysChanged" xml:space="preserve"><value>Para evitar accidentes: buscar con {0} o clic en el centro, editar {1}, quitar {2}. Tus atajos se conservan.</value></data>
+  <data name="SettingsPages" xml:space="preserve"><value>Pantalla;Sonido;Notificaciones;Energía y suspensión;Almacenamiento;Multitarea;Acerca de este PC;Bluetooth y dispositivos;Impresoras y escáneres;Mouse y panel táctil;Wi-Fi;VPN;Fondo;Temas;Barra de tareas;Aplicaciones instaladas;Aplicaciones predeterminadas;Aplicaciones de inicio;Cuenta;Fecha y hora;Idioma y región;Accesibilidad;Privacidad;Windows Update</value></data>
+  <data name="RecentShow" xml:space="preserve"><value>Mostrar archivos recientes</value></data>
+  <data name="RecentNone" xml:space="preserve"><value>No hay archivos recientes</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copiado</value></data>
+  <data name="PutOne" xml:space="preserve"><value>¿Poner «{0}» en la carpeta «{1}»?</value></data>
+  <data name="PutMany" xml:space="preserve"><value>¿Poner {0} archivos en la carpeta «{1}»?</value></data>
+  <data name="PutCopy" xml:space="preserve"><value>Copiar</value></data>
+  <data name="PutMove" xml:space="preserve"><value>Mover</value></data>
+  <data name="FileActionFailed" xml:space="preserve"><value>No se pudo hacer en «{0}».</value></data>
+  <data name="RatesOffer" xml:space="preserve"><value>Cargar tipos de cambio…</value></data>
+  <data name="RatesTitle" xml:space="preserve"><value>Tipos de cambio</value></data>
+  <data name="RatesQuestion" xml:space="preserve"><value>Los tipos vienen del Banco Central Europeo, como máximo una vez al día y solo cuando conviertes una moneda. El BCE ve tu dirección IP y nada más.</value></data>
+  <data name="RatesYes" xml:space="preserve"><value>Permitir y cargar</value></data>
+  <data name="RatesFailed" xml:space="preserve"><value>Tipos no disponibles</value></data>
+  <data name="RatesCheck" xml:space="preserve"><value>Cargar tipos del BCE para conversiones</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>
