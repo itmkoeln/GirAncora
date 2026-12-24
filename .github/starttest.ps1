@@ -106,7 +106,12 @@ $lokal = Join-Path $env:LOCALAPPDATA 'GirAncora'
 $datei = Join-Path $daten 'GirAncora.xml'
 # Mängel sammeln, damit ein Lauf alle zeigt
 $maengel = @()
-function Mangel($text) { $script:maengel += $text; Write-Host "MANGEL: $text"; Bild "mangel-$($maengel.Count)" }
+function Mangel($text) { $script:maengel += $text; Write-Host "MANGEL: $text"; Bild "mangel-$($maengel.Count)"; InsLog "mangel-$($maengel.Count)" }
+# Verkleinertes Bild als Text im Protokoll, falls die Artefakte nicht erreichbar sind
+function InsLog($name) {
+    $gross = [System.Drawing.Image]::FromFile((Join-Path (Resolve-Path $Bilder) "$name.png")); $klein = [System.Drawing.Bitmap]::new($gross, 640, 480); $strom = [IO.MemoryStream]::new()
+    $klein.Save($strom, [System.Drawing.Imaging.ImageFormat]::Jpeg); Write-Host "BILD $name $([Convert]::ToBase64String($strom.ToArray()))"; $gross.Dispose(); $klein.Dispose()
+}
 function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
 function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2 }
 function Tippen($text) { [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
@@ -217,7 +222,7 @@ if ((Zeichentabellen).Count -ne 1) { Mangel 'Die Zeichentabelle wurde nicht gest
 $eins = (Zeichentabellen)[0]
 [Test.Maus]::ShowWindow($eins.MainWindowHandle, 6) | Out-Null; Start-Sleep 1
 Write-Host "Nach dem Minimieren: vorn $((Get-Process -Id (Vorn)).Name), $([Test.Maus]::Fensterliste($eins.Id))"
-DockNachVorn; Tippen 'zeichent'; Write-Host "Vor Eingabe: vorn $((Get-Process -Id (Vorn)).Name)"; Bild 'fenster-1-suche'; Tippen '{ENTER}'; foreach ($i in 1..6) { Write-Host "  +$(2 * $i)s: minimiert $([Test.Maus]::IsIconic($eins.MainWindowHandle)), vorn $((Get-Process -Id (Vorn)).Name)"; Start-Sleep 2 }; Bild 'fenster-1-wechsel'
+DockNachVorn; Tippen 'zeichent'; Write-Host "Vor Eingabe: vorn $((Get-Process -Id (Vorn)).Name)"; Bild 'fenster-1-suche'; InsLog 'fenster-1-suche'; Tippen '{ENTER}'; foreach ($i in 1..6) { Write-Host "  +$(2 * $i)s: minimiert $([Test.Maus]::IsIconic($eins.MainWindowHandle)), vorn $((Get-Process -Id (Vorn)).Name)"; Start-Sleep 2 }; Bild 'fenster-1-wechsel'
 Write-Host "Zeichentabellen: $((Zeichentabellen).Count) (alle $(@(Get-Process charmap).Count)), minimiert $([Test.Maus]::IsIconic($eins.MainWindowHandle)), vorn $(Vorn) = $((Get-Process -Id (Vorn)).Name), Fenster $($eins.MainWindowHandle), Besitzer $([Test.Maus]::GetWindow($eins.MainWindowHandle, 4))"
 if ((Zeichentabellen).Count -ne 1 -or [Test.Maus]::IsIconic($eins.MainWindowHandle) -or (Vorn) -ne $eins.Id) { Mangel 'Der Klick auf ein laufendes Programm wechselt nicht zu dessen Fenster.' }
 Start-Process charmap.exe; Start-Sleep 3
