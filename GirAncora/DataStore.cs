@@ -312,8 +312,9 @@ namespace GirAncora
                 if (time == _seenTime) return false;
                 string hash = HashOf(ConfigFile);
                 if (hash.Length == 0) return false; // wird gerade geschrieben
+                if (hash != _known) return true;    // bleibt gemeldet, bis der Stand übernommen ist
                 _seenTime = time;
-                return hash != _known;
+                return false;
             }
         }
 
@@ -322,6 +323,7 @@ namespace GirAncora
         {
             lock (Gate)
             {
+                if (useExisting && TryRead(Path.Combine(folder, "GirAncora.xml")) == null) throw new IOException(L.T("NotADock", "GirAncora.xml"));
                 string oldLinks = LinksDir, oldIcons = IconsDir;
                 CollectFiles(config);
                 byte[] mine = Serialize(config);

@@ -22,6 +22,15 @@ namespace GirAncora
         /// <summary>Änderungen liegen nur im Zwischenspeicher, weil der Datenordner nicht erreichbar war.</summary>
         public bool Unsaved { get; set; }
 
+        /// <summary>Die Einrichtung wurde gezeigt.</summary>
+        public bool SetupDone { get; set; }
+        /// <summary>null = noch nicht gefragt, dann wird auch nicht geprüft.</summary>
+        public bool? CheckUpdates { get; set; }
+        public DateTime LastCheck { get; set; }
+        public DateTime LastNotice { get; set; }
+        public string LatestVersion { get; set; }
+        public string NotifiedVersion { get; set; }
+
         [XmlIgnore] public static bool Portable { get; } = Directory.Exists(Path.Combine(AppContext.BaseDirectory, "Data"));
         [XmlIgnore] public static string Folder { get; } = Portable ? Path.Combine(AppContext.BaseDirectory, "Data")
             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GirAncora");

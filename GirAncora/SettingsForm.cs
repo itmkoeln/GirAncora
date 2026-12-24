@@ -33,7 +33,7 @@ namespace GirAncora
             AddPage(nav, L.T("PageControl"), FillControl);
             AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
             Controls.Add(Dialogs.OkCancel(this));
-            ClientSize = new Size(650, 505);
+            ClientSize = new Size(650, 525);
             ThemedControls.Apply(this);
             ShowPage(0);
             ResumeLayout(true);
@@ -44,7 +44,7 @@ namespace GirAncora
 
         private void AddPage(Control nav, string title, Action<TableLayoutPanel> fill)
         {
-            var page = new Panel { Location = new Point(144, 10), Size = new Size(496, 436), AutoScroll = true, Visible = false };
+            var page = new Panel { Location = new Point(144, 10), Size = new Size(496, 456), AutoScroll = true, Visible = false };
             TableLayoutPanel table = Dialogs.Table(2);
             table.Dock = DockStyle.Top;
             fill(table);
@@ -138,6 +138,7 @@ namespace GirAncora
             _autostart.Checked = Autostart.Enabled;
             Wide(t, _autostart);
             Check(t, L.T("ShowAtStartup"), Result.ShowAtStartup, v => Result.ShowAtStartup = v);
+            Check(t, L.T("UpdateCheck"), LocalState.Current.CheckUpdates == true, v => { LocalState.Current.CheckUpdates = v; LocalState.Current.Save(); });
         }
 
         private readonly Dictionary<DockAction, ShortcutBox> _shortcuts = new Dictionary<DockAction, ShortcutBox>();

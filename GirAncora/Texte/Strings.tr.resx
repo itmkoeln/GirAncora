@@ -207,6 +207,27 @@
   <data name="ConflictMine" xml:space="preserve"><value>Bu bilgisayarı koru ({0})</value></data>
   <data name="ConflictTheirs" xml:space="preserve"><value>{0} sürümünü kullan</value></data>
   <data name="Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>GirAncora kurulumu</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>GirAncora'ya hoş geldiniz</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Dört kısa soru. Her şey sonradan değiştirilebilir.</value></data>
+  <data name="SetupLayer" xml:space="preserve"><value>Dock nerede dursun?</value></data>
+  <data name="SetupFront" xml:space="preserve"><value>Önde, tüm pencerelerin üstünde</value></data>
+  <data name="SetupDesktop" xml:space="preserve"><value>Masaüstünde, pencerelerin arkasında</value></data>
+  <data name="SetupStart" xml:space="preserve"><value>Her zaman hazır olsun mu?</value></data>
+  <data name="SetupUpdates" xml:space="preserve"><value>Yeni sürümler bildirilsin mi?</value></data>
+  <data name="SetupUpdatesHint" xml:space="preserve"><value>Günde bir kez GitHub'a sorar; GitHub IP adresinizi görür. Hiçbir şey kendiliğinden kurulmaz.</value></data>
+  <data name="SetupBackup" xml:space="preserve"><value>Yedekler nereye kaydedilsin?</value></data>
+  <data name="SetupBackupYes" xml:space="preserve"><value>Bu klasöre otomatik yedekle</value></data>
+  <data name="SetupDone" xml:space="preserve"><value>Başlayalım</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Yeni sürümleri denetle</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Sürüm {0} çıktı</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>İndirme sayfasını açmak için buraya tıklayın.</value></data>
+  <data name="ReportMenu" xml:space="preserve"><value>Sorun bildir…</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Sorun bildir</value></data>
+  <data name="ReportHint" xml:space="preserve"><value>Bu bilgiler sorunu bulmaya yardımcı olur. Okuyun ve paylaşmak istemediklerinizi silin. Panoya kopyalanır; GitHub'daki forma yapıştırın. Rapor orada herkese açıktır.</value></data>
+  <data name="ReportSend" xml:space="preserve"><value>Kopyala ve GitHub'ı aç</value></data>
+  <data name="ReportWhere" xml:space="preserve"><value>Menüdeki “Sorun bildir” ile iletebilirsiniz.</value></data>
+  <data name="InternalBuild" xml:space="preserve"><value>dahili derleme</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

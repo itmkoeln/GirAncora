@@ -362,6 +362,22 @@ namespace GirAncora
             }
         }
 
+        /// <summary>Einrichtung beim ersten Start; Abbrechen heißt "später in den Einstellungen".</summary>
+        public void RunSetup(bool newUser)
+        {
+            RunDialog(() =>
+            {
+                using (var form = new SetupForm(S, newUser))
+                {
+                    form.Load += (s, e) => PlaceBeside(form);
+                    if (form.ShowDialog(Visible ? this : null) == DialogResult.OK) SaveConfig();
+                }
+            });
+            Local.SetupDone = true;
+            Local.Save();
+            if (Visible) { if (OnDesktop) SendBehind(); else Native.KeepOnTop(Handle); Render(); }
+        }
+
         private bool _conflict;
         private DateTime _askAgain;
 
@@ -1015,6 +1031,7 @@ namespace GirAncora
             using (var pen = new Pen(Color.FromArgb(45, TextColor), Math.Max(1, 1.2f * _scale)))
                 g.DrawEllipse(pen, -r, -r, r * 2, r * 2);
 
+            if (Updates.Available != null && !offer) DrawUpdateDot(g, r);
             string text;
             if (_hint != null) text = _hint;
             else if (Searching) { DrawSearchText(g, r, text2); return; }
@@ -1031,6 +1048,14 @@ namespace GirAncora
                 var box = new RectangleF(-r * 0.86f, arrow ? r * 0.02f : -r * 0.5f, r * 1.72f, arrow ? r * 0.6f : r);
                 DrawFittedText(g, text, box, 13 * _scale, text2);
             }
+        }
+
+        /// <summary>Kleiner Punkt oben rechts an der Mitte: neue Version, Näheres im Menü.</summary>
+        private void DrawUpdateDot(Graphics g, float r)
+        {
+            float d = Math.Max(4, 6 * _scale), at = r * 0.72f;
+            using (var ring = new SolidBrush(_colors.Back)) g.FillEllipse(ring, at - d - 2 * _scale, -at - d - 2 * _scale, (d + 2 * _scale) * 2, (d + 2 * _scale) * 2);
+            using (var dot = new SolidBrush(Accent(255))) g.FillEllipse(dot, at - d, -at - d, d * 2, d * 2);
         }
 
         /// <summary>Eingabe kräftig, der vorgeschlagene Rest blass dahinter.</summary>
@@ -1558,11 +1583,17 @@ namespace GirAncora
                 AddEntry(L.T("NewGroupMenu"), () => AddNew(new DockItem { Kind = ItemKind.Group, Name = L.T("NewGroup") }, L.T("NewGroup")));
                 _menu.Items.Add(new ToolStripSeparator());
             }
+            if (Updates.Available != null)
+            {
+                _menu.Items.Insert(0, new ToolStripMenuItem(L.T("UpdateAvailable", Updates.Available), null, (s, e) => Updates.OpenPage()) { Font = new Font(_menu.Font, FontStyle.Bold) });
+                _menu.Items.Insert(1, new ToolStripSeparator());
+            }
             AddEntry(L.T("KeepInFront"), () => SetLayer(DockLayer.Front), S.AlwaysOpen && S.Layer == DockLayer.Front);
             AddEntry(L.T("KeepBehind"), () => SetLayer(DockLayer.Desktop), OnDesktop);
             AddEntry(L.T("SettingsMenu"), () => SettingsRequested?.Invoke());
             AddEntry(L.T("DataMenu"), () => RunDialog(() => { using (var form = new DataForm(_config, ReplaceWith)) form.ShowDialog(this); }));
             AddEntry(L.T("AboutMenu"), () => RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(Visible ? this : null); }));
+            AddEntry(L.T("ReportMenu"), () => RunDialog(() => { using (var form = new ReportForm(S)) form.ShowDialog(this); }));
             _menu.Items.Add(new ToolStripSeparator());
             AddEntry(L.T("Hide"), HideDock);
             AddEntry(L.T("ExitApp"), () => ExitRequested?.Invoke());

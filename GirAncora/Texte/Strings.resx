@@ -207,6 +207,27 @@
   <data name="ConflictMine" xml:space="preserve"><value>Keep this PC ({0})</value></data>
   <data name="ConflictTheirs" xml:space="preserve"><value>Use the version from {0}</value></data>
   <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>Set up GirAncora</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>Welcome to GirAncora</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Four quick questions. Everything can be changed later.</value></data>
+  <data name="SetupLayer" xml:space="preserve"><value>Where should the dock be?</value></data>
+  <data name="SetupFront" xml:space="preserve"><value>In front, above all windows</value></data>
+  <data name="SetupDesktop" xml:space="preserve"><value>On the desktop, behind the windows</value></data>
+  <data name="SetupStart" xml:space="preserve"><value>Should it always be there?</value></data>
+  <data name="SetupUpdates" xml:space="preserve"><value>Tell you about new versions?</value></data>
+  <data name="SetupUpdatesHint" xml:space="preserve"><value>Asks GitHub once a day; GitHub sees your IP address. Nothing is installed automatically.</value></data>
+  <data name="SetupBackup" xml:space="preserve"><value>Where should backups go?</value></data>
+  <data name="SetupBackupYes" xml:space="preserve"><value>Back up automatically to this folder</value></data>
+  <data name="SetupDone" xml:space="preserve"><value>Let's go</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Check for new versions</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Version {0} is available</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Click here to open the download page.</value></data>
+  <data name="ReportMenu" xml:space="preserve"><value>Report a problem…</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="ReportHint" xml:space="preserve"><value>These details help to find the problem. Read them and delete anything you do not want to share. They are copied to the clipboard; paste them into the form on GitHub. The report is public there.</value></data>
+  <data name="ReportSend" xml:space="preserve"><value>Copy and open GitHub</value></data>
+  <data name="ReportWhere" xml:space="preserve"><value>Use “Report a problem” in the menu to pass this on.</value></data>
+  <data name="InternalBuild" xml:space="preserve"><value>internal build</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

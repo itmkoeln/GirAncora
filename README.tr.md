@@ -4,6 +4,8 @@
 
 Windows 10, 11 ve Windows Server 2016–2025 için dairesel program başlatıcı.
 
+**Kalabalık Başlat menüsü yerine hızlı erişim:** en önemli programlarınız, klasörleriniz ve bağlantılarınız bir dairede, tek tuş uzağınızda. Reklam yok, öneri yok, hesap yok.
+
 **[Son sürümü indir](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
 
 Adı İtalyanca *giro* (daire) ve *ancora* (çapa) sözcüklerinden gelir; “gira ancora” “dönmeye devam ediyor” demektir. Fikir Circle Dock'tan gelir, kod tamamen yenidir.
@@ -16,8 +18,9 @@ Adı İtalyanca *giro* (daire) ve *ancora* (çapa) sözcüklerinden gelir; “gi
 | Fare tekerleği, ok tuşları | Döndürür |
 | Ctrl+fare tekerleği | Saydamlığı değiştirir |
 | Tıklama | Öğeyi başlatır, grubu veya klasörü açar |
+| Çalışan bir programa tıklama | Penceresine geçer; birden çok pencere halka olarak görünür |
 | Ortaya tıklama, Esc | Geri döner; en üst düzeyde dock'u kapatır |
-| Yazıp Enter'a basma | Arar ve başlatır |
+| Yazıp Enter'a basma | Yüklü tüm uygulamaları arar ve başlatır; sağ ok tamamlar |
 | Ctrl+Shift+Enter | Yönetici olarak başlatır |
 | Tab | Klavyeyle simge seçer |
 | Dosya, klasör veya bağlantı sürükleme | Ekler |
@@ -38,7 +41,15 @@ Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce ve Türkçe. GirAncora 
 
 ## Veriler
 
-Öğeler ve ayarlar `%APPDATA%\GirAncora` klasöründedir. EXE'nin yanında `Data` adlı bir klasör varsa her şey orada tutulur (taşınabilir).
+Öğeler ve ayarlar `%APPDATA%\GirAncora` klasöründedir. EXE'nin yanında `Data` adlı bir klasör varsa her şey orada tutulur (taşınabilir). **Veriler ve yedekleme** altında veri klasörünü örneğin OneDrive'a taşıyarak dock'u birden çok bilgisayarda paylaşabilir, her şeyi bir dosyaya aktarabilir ve son 5 otomatik yedekten birini geri yükleyebilirsiniz.
+
+## İnternet
+
+GirAncora yalnızca izninizle günde bir kez GitHub'a yeni sürüm olup olmadığını sorar. Kendiliğinden bir şey kurmaz ve kullanım verisi göndermez.
+
+## Sorun bildirme
+
+Dock'un ortasına sağ tıklayın, **Sorun bildir…**. Raporu önce görür ve [forma](https://github.com/itmkoeln/GirAncora/issues/new?template=fehler.yml) kendiniz yapıştırırsınız.
 
 ## Derleme
 
@@ -49,8 +60,8 @@ Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce ve Türkçe. GirAncora 
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.3.0
-git push origin v1.3.0
+git tag v1.6.0
+git push origin v1.6.0
 ```
 
 ## Çeviri

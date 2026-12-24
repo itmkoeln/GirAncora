@@ -4,6 +4,8 @@
 
 Avvio rapido circolare dei programmi per Windows 10, 11 e Windows Server dal 2016 al 2025.
 
+**Accesso rapido invece di un menu Start sovraccarico:** i programmi, le cartelle e i link più importanti stanno in un cerchio, a un tasto di distanza. Niente pubblicità, niente suggerimenti, nessun account.
+
 **[Scarica l'ultima versione](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
 
 Il nome unisce *giro* e *ancora*: l'ancora a cui si aggancia un dock, ma anche «gira ancora», cioè continua a girare. L'idea viene da Circle Dock, il codice è completamente nuovo.
@@ -16,8 +18,9 @@ Il nome unisce *giro* e *ancora*: l'ancora a cui si aggancia un dock, ma anche �
 | Rotellina, tasti freccia | Ruota |
 | Ctrl+rotellina | Cambia la trasparenza |
 | Clic | Avvia un elemento, apre un gruppo o una cartella |
+| Clic su un programma in esecuzione | Passa alla sua finestra; più finestre appaiono ad anello |
 | Clic al centro, Esc | Torna indietro; al livello principale chiude il dock |
-| Digitare, poi Invio | Cerca e avvia |
+| Digitare, poi Invio | Cerca e avvia qualsiasi app installata; la freccia destra completa |
 | Ctrl+Maiusc+Invio | Avvia come amministratore |
 | Tab | Seleziona un'icona con la tastiera |
 | Trascinare file, cartelle o link | Aggiunge |
@@ -38,7 +41,15 @@ Tedesco, inglese, italiano, spagnolo, portoghese e turco. GirAncora segue la lin
 
 ## Dati
 
-Voci e impostazioni si trovano in `%APPDATA%\GirAncora`. Se accanto all'EXE c'è una cartella `Data`, tutto resta lì (versione portatile).
+Voci e impostazioni si trovano in `%APPDATA%\GirAncora`. Se accanto all'EXE c'è una cartella `Data`, tutto resta lì (versione portatile). In **Dati e backup** puoi spostare la cartella dei dati, ad esempio in OneDrive per condividere il dock tra più PC, esportare tutto in un file e ripristinare uno degli ultimi 5 backup automatici.
+
+## Internet
+
+Solo con il tuo consenso GirAncora chiede a GitHub una volta al giorno se c'è una nuova versione. Non installa nulla da solo e non invia dati di utilizzo.
+
+## Segnalare un problema
+
+Clic destro sul centro del dock, **Segnala un problema…**. Vedi prima il contenuto e lo incolli tu nel [modulo](https://github.com/itmkoeln/GirAncora/issues/new?template=fehler.yml).
 
 ## Compilazione
 
@@ -49,8 +60,8 @@ Apri `GirAncora.slnx` in Visual Studio 2026 (carico di lavoro **Sviluppo per des
 Inserisci le modifiche in `CHANGELOG.md`, poi invia un tag. GitHub compila i file EXE, li prova su Windows in tutte le lingue e li pubblica in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Serve un secret `RELEASES_TOKEN` valido.
 
 ```
-git tag v1.3.0
-git push origin v1.3.0
+git tag v1.6.0
+git push origin v1.6.0
 ```
 
 ## Traduzioni

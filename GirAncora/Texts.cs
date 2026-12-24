@@ -28,15 +28,22 @@ namespace GirAncora
 
         public static bool IsSupported(string language) { return Languages.Any(l => l.Key == language); }
 
+        /// <summary>
+        /// Selbst gemerkt: CurrentUICulture gehört zum Ausführungskontext und fällt nach einem
+        /// Aufruf über SynchronizationContext.Post oder BeginInvoke auf den alten Wert zurück.
+        /// </summary>
+        public static CultureInfo Culture { get; private set; } = WindowsCulture;
+
         /// <summary>Stellt die Sprache um; leer = wie Windows.</summary>
         public static void Apply(string language)
         {
             CultureInfo culture = IsSupported(language) ? CultureInfo.GetCultureInfo(language) : WindowsCulture;
+            Culture = culture;
             CultureInfo.CurrentUICulture = culture;
             CultureInfo.DefaultThreadCurrentUICulture = culture;
         }
 
-        public static string T(string key) { return Resources.GetString(key) ?? key; }
+        public static string T(string key) { return Resources.GetString(key, Culture) ?? key; }
         public static string T(string key, params object[] args) { return string.Format(T(key), args); }
     }
 }

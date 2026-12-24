@@ -1,6 +1,13 @@
 # Versionen / Versions
 
-Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `).
+Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
+
+## 1.6.0 (2026-12-24)
+
+- Einrichtung beim ersten Start: vier kurze Fragen zu Lage, Autostart, neuen Versionen und Sicherung / Setup at first start: four quick questions about position, autostart, new versions and backup
+- Auf Wunsch zeigt das Dock an, wenn es eine neue Version gibt; installiert wird nichts von selbst / If you agree, the dock tells you when there is a new version; nothing is installed automatically
+- Ohne deine Zustimmung geht GirAncora nicht ins Internet / GirAncora does not access the internet without your consent
+- „Fehler melden…“ stellt Version und Fehlerprotokoll zusammen, ohne Benutzer- und PC-Namen; du siehst alles vorher und sendest selbst / “Report a problem…” collects version and error log without user or PC name; you see everything first and send it yourself
 
 ## 1.5.0 (2026-12-24, intern)
 

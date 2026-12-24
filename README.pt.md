@@ -4,6 +4,8 @@
 
 Lançador circular de programas para Windows 10, 11 e Windows Server 2016 a 2025.
 
+**Acesso rápido em vez de um menu Iniciar sobrecarregado:** os seus programas, pastas e ligações mais importantes estão num círculo, à distância de uma tecla. Sem publicidade, sem sugestões, sem conta.
+
 **[Transferir a versão mais recente](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
 
 O nome junta as palavras italianas *giro* (círculo) e *ancora* (âncora); «gira ancora» significa «continua a girar». A ideia vem do Circle Dock, o código é totalmente novo.
@@ -16,8 +18,9 @@ O nome junta as palavras italianas *giro* (círculo) e *ancora* (âncora); «gir
 | Roda do rato, setas | Rodar |
 | Ctrl+roda do rato | Alterar a transparência |
 | Clique | Iniciar um item, abrir um grupo ou pasta |
+| Clique num programa em execução | Mudar para a janela; se houver várias, aparecem em anel |
 | Clique no centro, Esc | Voltar; no nível superior fecha o dock |
-| Escrever e premir Enter | Procurar e iniciar |
+| Escrever e premir Enter | Procurar e iniciar qualquer aplicação instalada; a seta para a direita completa |
 | Ctrl+Shift+Enter | Iniciar como administrador |
 | Tab | Escolher um ícone com o teclado |
 | Arrastar ficheiros, pastas ou ligações | Adicionar |
@@ -38,7 +41,15 @@ Alemão, inglês, italiano, espanhol, português e turco. O GirAncora segue o id
 
 ## Dados
 
-Os itens e as definições ficam em `%APPDATA%\GirAncora`. Se houver uma pasta `Data` junto do EXE, fica tudo aí (portátil).
+Os itens e as definições ficam em `%APPDATA%\GirAncora`. Se houver uma pasta `Data` junto do EXE, fica tudo aí (portátil). Em **Dados e cópia de segurança** pode mover a pasta de dados, por exemplo para o OneDrive para partilhar o dock entre vários PCs, exportar tudo para um ficheiro e restaurar uma das 5 últimas cópias automáticas.
+
+## Internet
+
+Só com o seu consentimento, o GirAncora pergunta ao GitHub uma vez por dia se há uma nova versão. Não instala nada sozinho nem envia dados de utilização.
+
+## Comunicar um problema
+
+Clique com o botão direito no centro do dock, **Comunicar um problema…**. Vê primeiro o relatório e cola-o no [formulário](https://github.com/itmkoeln/GirAncora/issues/new?template=fehler.yml).
 
 ## Compilar
 
@@ -49,8 +60,8 @@ Abra `GirAncora.slnx` no Visual Studio 2026 (carga de trabalho **Desenvolvimento
 Registe as alterações em `CHANGELOG.md` e envie uma etiqueta. O GitHub compila os ficheiros EXE, testa-os no Windows em todos os idiomas e publica-os em [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). É necessário um segredo `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.3.0
-git push origin v1.3.0
+git tag v1.6.0
+git push origin v1.6.0
 ```
 
 ## Traduzir
