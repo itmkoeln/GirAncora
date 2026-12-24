@@ -109,8 +109,11 @@ $maengel = @()
 function Mangel($text) { $script:maengel += $text; Write-Host "MANGEL: $text"; Bild "mangel-$($maengel.Count)"; InsLog "mangel-$($maengel.Count)" }
 # Verkleinertes Bild als Text im Protokoll, falls die Artefakte nicht erreichbar sind
 function InsLog($name) {
+    trap { Write-Host "InsLog: $_"; return }
     $gross = [System.Drawing.Image]::FromFile((Join-Path (Resolve-Path $Bilder) "$name.png")); $klein = [System.Drawing.Bitmap]::new($gross, 640, 480); $strom = [IO.MemoryStream]::new()
-    $klein.Save($strom, [System.Drawing.Imaging.ImageFormat]::Jpeg); Write-Host "BILD $name $([Convert]::ToBase64String($strom.ToArray()))"; $gross.Dispose(); $klein.Dispose()
+    $klein.Save($strom, [System.Drawing.Imaging.ImageFormat]::Jpeg); $gross.Dispose(); $klein.Dispose()
+    $text = [Convert]::ToBase64String($strom.ToArray())
+    for ($i = 0; $i -lt $text.Length; $i += 900) { Write-Host "BILD $name $($text.Substring($i, [Math]::Min(900, $text.Length - $i)))" }
 }
 function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
 function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2 }
