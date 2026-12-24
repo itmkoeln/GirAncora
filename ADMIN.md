@@ -59,4 +59,4 @@ GirAncora-Setup-x.y.z-x64.exe /VERYSILENT /ALLUSERS /NORESTART
 
 ## Prüfen
 
-**Rechtsklick auf die Dockmitte > Fehler melden…** zeigt unter `Policy:`, welche Quellen gelten. Fehler in einer Vorgabedatei stehen in `%LOCALAPPDATA%\GirAncora\Fehler.log`.
+**Rechtsklick auf die Dockmitte > Hilfe > Fehler melden…** zeigt unter `Policy:`, welche Quellen gelten. Fehler in einer Vorgabedatei stehen in `%LOCALAPPDATA%\GirAncora\Fehler.log`.

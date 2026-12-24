@@ -59,4 +59,4 @@ GirAncora-Setup-x.y.z-x64.exe /VERYSILENT /ALLUSERS /NORESTART
 
 ## Checking
 
-**Right-click the center of the dock > Report a problem…** lists the active sources under `Policy:`. Errors in a policy file are written to `%LOCALAPPDATA%\GirAncora\Fehler.log`.
+**Right-click the center of the dock > Help > Report a problem…** lists the active sources under `Policy:`. Errors in a policy file are written to `%LOCALAPPDATA%\GirAncora\Fehler.log`.

@@ -5,7 +5,7 @@ param([Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$Setup, 
 $ErrorActionPreference = 'Stop'
 if (-not $env:GITHUB_ACTIONS) { throw 'Nur für GitHub Actions: Der Test löscht %APPDATA%\GirAncora.' }
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-Add-Type -Namespace Test -Name Maus -UsingNamespace System.Runtime.InteropServices -MemberDefinition @'
+Add-Type -Namespace Test -Name Maus -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
 [DllImport("user32.dll")] public static extern void mouse_event(int flags, int dx, int dy, int data, System.IntPtr extra);
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern System.IntPtr FindWindow(string klasse, string titel);
