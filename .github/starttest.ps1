@@ -97,6 +97,9 @@ function Text($sprache, $name) {
 $daten = Join-Path $env:APPDATA 'GirAncora'
 $lokal = Join-Path $env:LOCALAPPDATA 'GirAncora'
 $datei = Join-Path $daten 'GirAncora.xml'
+# Mängel sammeln, damit ein Lauf alle zeigt
+$maengel = @()
+function Mangel($text) { $script:maengel += $text; Write-Host "MANGEL: $text"; Bild "mangel-$($maengel.Count)" }
 function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
 function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2 }
 function Tippen($text) { [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
@@ -203,16 +206,18 @@ Starten
 function Zeichentabellen { @(Get-Process charmap -ErrorAction Ignore | Where-Object MainWindowHandle -ne 0) }
 function Vorn { $n = 0; [Test.Maus]::GetWindowThreadProcessId([Test.Maus]::GetForegroundWindow(), [ref]$n) | Out-Null; $n }
 DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Start-Sleep 3
-if ((Zeichentabellen).Count -ne 1) { throw 'Die Zeichentabelle wurde nicht gestartet.' }
+if ((Zeichentabellen).Count -ne 1) { Mangel 'Die Zeichentabelle wurde nicht gestartet.' }
 $eins = (Zeichentabellen)[0]
 [Test.Maus]::ShowWindow($eins.MainWindowHandle, 6) | Out-Null; Start-Sleep 1
 DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Bild 'fenster-1-wechsel'
-if ((Zeichentabellen).Count -ne 1 -or [Test.Maus]::IsIconic($eins.MainWindowHandle) -or (Vorn) -ne $eins.Id) { throw 'Der Klick auf ein laufendes Programm wechselt nicht zu dessen Fenster.' }
+Write-Host "Zeichentabellen: $((Zeichentabellen).Count) (alle $(@(Get-Process charmap).Count)), minimiert $([Test.Maus]::IsIconic($eins.MainWindowHandle)), vorn $(Vorn) = $((Get-Process -Id (Vorn)).Name), Fenster $($eins.MainWindowHandle), Besitzer $([Test.Maus]::GetWindow($eins.MainWindowHandle, 4))"
+if ((Zeichentabellen).Count -ne 1 -or [Test.Maus]::IsIconic($eins.MainWindowHandle) -or (Vorn) -ne $eins.Id) { Mangel 'Der Klick auf ein laufendes Programm wechselt nicht zu dessen Fenster.' }
 Start-Process charmap.exe; Start-Sleep 3
 DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Bild 'fenster-2-ring'
-if ((Zeichentabellen).Count -ne 2 -or (Vorn) -ne $prozess.Id) { throw 'Mehrere Fenster erscheinen nicht als Ring im Dock.' }
+Write-Host "Zeichentabellen: $((Zeichentabellen).Count) (alle $(@(Get-Process charmap).Count)), vorn $((Get-Process -Id (Vorn)).Name)"
+if ((Zeichentabellen).Count -ne 2 -or (Vorn) -ne $prozess.Id) { Mangel 'Mehrere Fenster erscheinen nicht als Ring im Dock.' }
 Tippen '{TAB}'; Tippen '{ENTER}'; Pruefen 'fenster-3-gewaehlt'
-if ((Zeichentabellen).Count -ne 2 -or (Vorn) -notin (Zeichentabellen).Id) { throw 'Die Auswahl im Fensterring holt das Fenster nicht nach vorn.' }
+if ((Zeichentabellen).Count -ne 2 -or (Vorn) -notin (Zeichentabellen).Id) { Mangel 'Die Auswahl im Fensterring holt das Fenster nicht nach vorn.' }
 Get-Process charmap | Stop-Process -Force; Start-Sleep 1
 Write-Host 'OK: Fensterwechsel'
 
@@ -221,11 +226,11 @@ $vorhanden = @(Get-Process msinfo32 -ErrorAction Ignore).Count
 $app = (Get-StartApps | Where-Object AppID -like '*msinfo32.exe' | Select-Object -First 1).Name
 if ($app) {
     DockNachVorn; Tippen $app.ToLower().Substring(0, 9); Bild 'suche-1-app'; Tippen '{RIGHT}'; Bild 'suche-2-ergaenzt'; Tippen '{ENTER}'; Start-Sleep 4; Pruefen 'suche-3-anheften'
-    if (@(Get-Process msinfo32 -ErrorAction Ignore).Count -le $vorhanden) { throw "Die Suche hat '$app' nicht gestartet." }
+    if (@(Get-Process msinfo32 -ErrorAction Ignore).Count -le $vorhanden) { Mangel "Die Suche hat '$app' nicht gestartet." }
     Get-Process msinfo32 | Stop-Process -Force; Start-Sleep 1
     [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep -Milliseconds 400
     [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2; Pruefen 'suche-4-angeheftet'
-    if ((Get-Content $datei -Raw) -notmatch 'msinfo32') { throw "'$app' wurde nach dem Klick auf die Mitte nicht angeheftet." }
+    if ((Get-Content $datei -Raw) -notmatch 'msinfo32') { Mangel "'$app' wurde nach dem Klick auf die Mitte nicht angeheftet." }
     Write-Host "OK: Suche startet '$app' und heftet es an"
 }
 
@@ -236,9 +241,9 @@ Start-Sleep 6
 $f = [Test.Maus]::FindWindow([NullString]::Value, 'Vollbild'); Write-Host "Vollbildfenster $f, vorn $([Test.Maus]::GetForegroundWindow())"
 if ([Test.Maus]::GetForegroundWindow() -ne $f) { [Test.Maus]::SetCursorPos(5, 5) | Out-Null; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 3 }
 Bild 'vollbild-1'
-if ([Test.Maus]::IsWindowVisible($dock)) { throw 'Das Dock bleibt bei Vollbild sichtbar.' }
+if ([Test.Maus]::IsWindowVisible($dock)) { Mangel 'Das Dock bleibt bei Vollbild sichtbar.' }
 Stop-Process $voll -Force; Start-Sleep 4; Pruefen 'vollbild-2-danach'
-if (-not [Test.Maus]::IsWindowVisible($dock)) { throw 'Das Dock kommt nach dem Vollbild nicht zurück.' }
+if (-not [Test.Maus]::IsWindowVisible($dock)) { Mangel 'Das Dock kommt nach dem Vollbild nicht zurück.' }
 Beenden
 Write-Host 'OK: Vollbild'
 
@@ -258,15 +263,15 @@ Menue
 Set-Content $datei '<GirAncora SavedBy="LAPTOP"><Settings><Revision>3</Revision><Language>es</Language></Settings></GirAncora>' -Encoding utf8
 Tippen ('{HOME}' + '{DOWN}' * 6 + '{ENTER}'); Start-Sleep 8; Bild 'daten-2-konflikt'
 Fenster (Text 'it' 'ConflictTitle') | Out-Null
-if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { throw 'Der fremde Stand wurde ohne Rückfrage überschrieben.' }
+if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { Mangel 'Der fremde Stand wurde ohne Rückfrage überschrieben.' }
 Tippen '{ENTER}'; Pruefen 'daten-3-entschieden'
 $jetzt = Get-Content $datei -Raw
-if ($jetzt -notmatch '<Language>it<' -or $jetzt -notmatch '<Layer>Desktop<') { throw 'Der eigene Stand wurde nach der Entscheidung nicht gespeichert.' }
+if ($jetzt -notmatch '<Language>it<' -or $jetzt -notmatch '<Layer>Desktop<') { Mangel 'Der eigene Stand wurde nach der Entscheidung nicht gespeichert.' }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 function Stand($zip) { $z = [IO.Compression.ZipFile]::OpenRead($zip); try { [IO.StreamReader]::new($z.GetEntry('GirAncora.xml').Open()).ReadToEnd() } finally { $z.Dispose() } }
 $staende = @(Get-ChildItem (Join-Path $lokal 'Backup') -Filter '*.girancora')
-if (-not ($staende | Where-Object { (Stand $_.FullName) -match '<Language>es<' })) { throw 'Der abgelehnte Stand fehlt in der Sicherung.' }
-if ($staende.Count -gt 5) { throw "Zu viele Sicherungen: $($staende.Count)." }
+if (-not ($staende | Where-Object { (Stand $_.FullName) -match '<Language>es<' })) { Mangel 'Der abgelehnte Stand fehlt in der Sicherung.' }
+if ($staende.Count -gt 5) { Mangel "Zu viele Sicherungen: $($staende.Count)." }
 
 # Import über den Dialog: Sicherung des spanischen Stands zurückholen
 $export = Join-Path $lokal 'import.girancora'
@@ -274,7 +279,7 @@ Copy-Item ($staende | Where-Object { (Stand $_.FullName) -match '<Language>es<' 
 DockNachVorn; Menue 8; Fenster (Text 'it' 'DataTitle') | Out-Null
 Tippen '+{TAB}'; Tippen ' '; Start-Sleep 2; Bild 'daten-4-oeffnen'
 Tippen ($export -replace '([+^%~(){}\[\]])', '{$1}'); Tippen '{ENTER}'; Start-Sleep 2; Bild 'daten-5-rueckfrage'; Tippen '{ENTER}'; Bild 'daten-6-importiert'
-if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { throw 'Der Import hat das Dock nicht ersetzt.' }
+if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { Mangel 'Der Import hat das Dock nicht ersetzt.' }
 Beenden
 Write-Host 'OK: Abgleich, Konflikt, Sicherung, Import'
 
@@ -286,14 +291,16 @@ Lokal "<DataFolder>$wolke</DataFolder>"
 Starten; Beenden
 Rename-Item $wolke $weg
 Starten; Bild 'daten-7-ohne-ordner'
-if (Test-Path (Join-Path $wolke 'GirAncora.xml')) { throw 'Im fehlenden Datenordner wurde ein neues Dock angelegt.' }
+if (Test-Path (Join-Path $wolke 'GirAncora.xml')) { Mangel 'Im fehlenden Datenordner wurde ein neues Dock angelegt.' }
 Menue 7; Fenster (Text 'pt' 'SettingsTitle') | Out-Null; Zu
 Menue 6
 if (Test-Path $wolke) { Remove-Item $wolke -Recurse }
 Rename-Item $weg $wolke; Start-Sleep 9
-if ((Get-Content (Join-Path $wolke 'GirAncora.xml') -Raw) -notmatch '<Layer>Desktop<') { throw 'Offline Geändertes wurde nach der Rückkehr des Ordners nicht nachgetragen.' }
+if ((Get-Content (Join-Path $wolke 'GirAncora.xml') -Raw) -notmatch '<Layer>Desktop<') { Mangel 'Offline Geändertes wurde nach der Rückkehr des Ordners nicht nachgetragen.' }
 Beenden; Lokal ''
 Write-Host 'OK: Datenordner nicht erreichbar'
+
+if ($maengel) { throw "$($maengel.Count) Mängel: $($maengel -join ' | ')" }
 
 # 2. Jede Sprache: App-Liste, Einstellungen, Info und Lizenzen
 foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr') {
