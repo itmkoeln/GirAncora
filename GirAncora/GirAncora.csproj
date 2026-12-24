@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET 10 (LTS) immer; .NET 11 zusätzlich, sobald das SDK 11 vorhanden ist (Visual Studio 2026 ab 18.12). -->
+    <TargetFrameworks>net10.0-windows</TargetFrameworks>
+    <TargetFrameworks Condition="'$(NETCoreSdkVersion)' != '' And $([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion.Split(`-`)[0])', '11.0.100'))">net10.0-windows;net11.0-windows</TargetFrameworks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>GirAncora.ico</ApplicationIcon>
+    <AssemblyName>GirAncora</AssemblyName>
+    <RootNamespace>GirAncora</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>GirAncora</Product>
+    <Description>Kreisförmiger Programmstarter für Windows</Description>
+    <NeutralLanguage>de</NeutralLanguage>
+    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="GirAncora.ico" LogicalName="GirAncora.ico" />
+  </ItemGroup>
+
+</Project>

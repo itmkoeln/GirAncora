@@ -1,0 +1,313 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+using Microsoft.Win32;
+
+namespace GirAncora
+{
+    /// <summary>Kontrastberechnung nach WCAG 2.</summary>
+    internal static class Contrast
+    {
+        public const double Text = 4.5, Graphic = 3.0;
+
+        public static double Luminance(Color c)
+        {
+            return 0.2126 * Linear(c.R) + 0.7152 * Linear(c.G) + 0.0722 * Linear(c.B);
+        }
+
+        private static double Linear(byte v)
+        {
+            double s = v / 255.0;
+            return s <= 0.04045 ? s / 12.92 : Math.Pow((s + 0.055) / 1.055, 2.4);
+        }
+
+        public static double Ratio(Color a, Color b)
+        {
+            double x = Luminance(a), y = Luminance(b);
+            return (Math.Max(x, y) + 0.05) / (Math.Min(x, y) + 0.05);
+        }
+
+        public static Color Mix(Color a, Color b, float t)
+        {
+            return Color.FromArgb((int)(a.R + (b.R - a.R) * t), (int)(a.G + (b.G - a.G) * t), (int)(a.B + (b.B - a.B) * t));
+        }
+
+        /// <summary>Sichtbare Farbe, wenn "top" mit dieser Deckkraft über "below" liegt.</summary>
+        public static Color Over(Color top, float opacity, Color below) { return Mix(below, top, opacity); }
+
+        /// <summary>Verschiebt eine Farbe so weit in Richtung "toward", bis sie sich genug vom Hintergrund abhebt.</summary>
+        public static Color Ensure(Color color, Color back, Color toward, double ratio)
+        {
+            for (float t = 0; t < 1; t += 0.05f)
+            {
+                Color c = Mix(color, toward, t);
+                if (Ratio(c, back) >= ratio) return c;
+            }
+            return toward;
+        }
+    }
+
+    /// <summary>Farben des Docks und der Dialoge, abgeleitet aus den Windows-Einstellungen.</summary>
+    internal sealed class Palette
+    {
+        public bool Dark, HighContrast;
+        public Color Back, Control, Text, SecondaryText, Accent, OnAccent;
+
+        private const string Personalize = @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
+        private const string AccentKey = @"Software\Microsoft\Windows\CurrentVersion\Explorer\Accent";
+
+        public static Palette Read(Settings s)
+        {
+            if (SystemInformation.HighContrast)
+            {
+                return new Palette
+                {
+                    HighContrast = true, Dark = Contrast.Luminance(SystemColors.Window) < 0.18,
+                    Back = SystemColors.Window, Control = SystemColors.Control, Text = SystemColors.WindowText,
+                    SecondaryText = SystemColors.WindowText, Accent = SystemColors.Highlight, OnAccent = SystemColors.HighlightText
+                };
+            }
+
+            bool dark = s.Theme == ThemeMode.Dark || s.Theme != ThemeMode.Light && WindowsIsDark();
+            var p = new Palette { Dark = dark };
+            // Flächen- und Textfarben von Windows 11 (WinUI 3)
+            p.Back = dark ? Color.FromArgb(0x20, 0x20, 0x20) : Color.FromArgb(0xF3, 0xF3, 0xF3);
+            p.Control = dark ? Color.FromArgb(0x2D, 0x2D, 0x2D) : Color.FromArgb(0xFB, 0xFB, 0xFB);
+            p.Accent = WindowsAccent(dark);
+            if (s.Theme == ThemeMode.Custom)
+            {
+                p.Back = Rgb(s.BackColorRgb);
+                p.Accent = Rgb(s.AccentColorRgb);
+                p.Dark = Contrast.Ratio(p.Back, Color.White) >= Contrast.Ratio(p.Back, Color.Black);
+                p.Control = Contrast.Mix(p.Back, p.Dark ? Color.White : Color.Black, 0.06f);
+            }
+            p.Text = p.Dark ? Color.White : Color.FromArgb(0x1A, 0x1A, 0x1A);
+            p.SecondaryText = Contrast.Ensure(Contrast.Mix(p.Text, p.Back, 0.25f), p.Control, p.Text, Contrast.Text);
+            p.Accent = Contrast.Ensure(p.Accent, p.Back, p.Text, Contrast.Graphic);
+            p.OnAccent = Contrast.Ratio(p.Accent, Color.White) >= Contrast.Ratio(p.Accent, Color.Black) ? Color.White : Color.Black;
+            return p;
+        }
+
+        public static Color Rgb(int rgb) { return Color.FromArgb(255, Color.FromArgb(rgb)); }
+
+        private static bool WindowsIsDark()
+        {
+            using (RegistryKey key = Registry.CurrentUser.OpenSubKey(Personalize))
+            {
+                // Das Dock gehört wie die Taskleiste zur Oberfläche: zuerst "Windows-Modus", dann "App-Modus".
+                object value = key?.GetValue("SystemUsesLightTheme") ?? key?.GetValue("AppsUseLightTheme");
+                return value is int light && light == 0;
+            }
+        }
+
+        /// <summary>
+        /// Windows legt zur Akzentfarbe eine Palette mit acht Stufen ab (hell nach dunkel).
+        /// Wie WinUI: im Dunkelmodus "Light 2", im Hellmodus "Dark 1".
+        /// </summary>
+        private static Color WindowsAccent(bool dark)
+        {
+            using (RegistryKey key = Registry.CurrentUser.OpenSubKey(AccentKey))
+                if (key?.GetValue("AccentPalette") is byte[] b && b.Length >= 32)
+                {
+                    int o = (dark ? 1 : 4) * 4;
+                    return Color.FromArgb(b[o], b[o + 1], b[o + 2]);
+                }
+            return dark ? Color.FromArgb(0x60, 0xCD, 0xFF) : Color.FromArgb(0x00, 0x5F, 0xB8);
+        }
+    }
+
+    /// <summary>
+    /// Merkt sich ein grobes Raster der Bildschirmfarben hinter dem Dock (nur im Arbeitsspeicher),
+    /// um die Erkennbarkeit an jeder Stelle des Monitors prüfen zu können.
+    /// </summary>
+    internal sealed class BackdropProbe
+    {
+        private const int Columns = 128, Rows = 72;
+        private Rectangle _area;
+        private Color[] _grid;
+
+        /// <summary>Muss aufgerufen werden, solange das Dock nicht sichtbar ist.</summary>
+        public void Capture(Rectangle monitor)
+        {
+            _grid = null;
+            _area = monitor;
+            IntPtr screen = Native.GetDC(IntPtr.Zero);
+            if (screen == IntPtr.Zero) return;
+            var info = new Native.BITMAPINFOHEADER { Size = 40, Width = Columns, Height = -Rows, Planes = 1, BitCount = 32 };
+            IntPtr dc = Native.CreateCompatibleDC(screen);
+            IntPtr dib = Native.CreateDIBSection(dc, ref info, 0, out IntPtr bits, IntPtr.Zero, 0);
+            try
+            {
+                if (dib == IntPtr.Zero) return;
+                IntPtr old = Native.SelectObject(dc, dib);
+                Native.SetStretchBltMode(dc, 3); // COLORONCOLOR: einzelne Punkte, sehr schnell
+                bool ok = Native.StretchBlt(dc, 0, 0, Columns, Rows, screen, monitor.X, monitor.Y, monitor.Width, monitor.Height, 0x00CC0020);
+                Native.GdiFlush();
+                if (ok)
+                {
+                    var px = new int[Columns * Rows];
+                    Marshal.Copy(bits, px, 0, px.Length);
+                    _grid = px.Select(Palette.Rgb).ToArray();
+                }
+                Native.SelectObject(dc, old);
+            }
+            finally
+            {
+                if (dib != IntPtr.Zero) Native.DeleteObject(dib);
+                Native.DeleteDC(dc);
+                Native.ReleaseDC(IntPtr.Zero, screen);
+            }
+        }
+
+        /// <summary>Dunkle und helle Stellen (5. und 95. Perzentil) in einem Bereich; ohne Messung Schwarz und Weiß.</summary>
+        public Color[] Extremes(Rectangle region)
+        {
+            if (_grid != null)
+            {
+                var found = new List<Color>();
+                for (int y = 0; y < Rows; y++)
+                    for (int x = 0; x < Columns; x++)
+                        if (region.Contains(_area.X + (2 * x + 1) * _area.Width / (2 * Columns), _area.Y + (2 * y + 1) * _area.Height / (2 * Rows)))
+                            found.Add(_grid[y * Columns + x]);
+                if (found.Count > 0)
+                {
+                    found = found.OrderBy(Contrast.Luminance).ToList();
+                    return new[] { found[found.Count / 20], found[found.Count - 1 - found.Count / 20] };
+                }
+            }
+            return new[] { Color.Black, Color.White };
+        }
+    }
+
+    /// <summary>Überträgt die Farben auf Dialoge und Menüs.</summary>
+    internal static class ThemedControls
+    {
+        private static Palette _current;
+
+        /// <summary>Aktuelle Farben; das Dock setzt sie bei jeder Änderung neu.</summary>
+        public static Palette Current
+        {
+            get => _current;
+            set
+            {
+                if (value != null && !value.HighContrast && (_current == null || _current.Dark != value.Dark))
+                    // Native Steuerelemente (Bildlaufleisten, Auswahllisten) zeichnen damit selbst dunkel.
+                    Application.SetColorMode(value.Dark ? SystemColorMode.Dark : SystemColorMode.Classic);
+                _current = value;
+            }
+        }
+
+        public static void Apply(Form form)
+        {
+            Palette p = Current;
+            if (p == null || p.HighContrast) return; // Windows-Kontrastdesigns unverändert lassen
+            form.BackColor = p.Back;
+            form.ForeColor = p.Text;
+            ApplyTo(form, p);
+            form.HandleCreated += (s, e) => TitleBar(form.Handle, p.Dark);
+        }
+
+        private static void ApplyTo(Control parent, Palette p)
+        {
+            foreach (Control c in parent.Controls)
+            {
+                switch (c)
+                {
+                    case Button b:
+                        if (b.Tag as string == "farbe") break;
+                        bool primary = b.DialogResult == DialogResult.OK;
+                        b.FlatStyle = FlatStyle.Flat;
+                        b.UseVisualStyleBackColor = false;
+                        b.BackColor = primary ? p.Accent : p.Control;
+                        b.ForeColor = primary ? p.OnAccent : p.Text;
+                        b.FlatAppearance.BorderColor = primary ? p.Accent : Contrast.Mix(p.Control, p.Text, 0.3f);
+                        break;
+                    case TextBoxBase _: case NumericUpDown _: case ListView _:
+                        c.BackColor = p.Control; c.ForeColor = p.Text;
+                        break;
+                    case ComboBox combo:
+                        combo.FlatStyle = FlatStyle.Flat; combo.BackColor = p.Control; combo.ForeColor = p.Text;
+                        break;
+                    case Label l when l.Tag as string == "hinweis":
+                        l.ForeColor = p.SecondaryText;
+                        break;
+                }
+                if (p.Dark && (c is ListView || c is ScrollableControl || c is NumericUpDown))
+                    c.HandleCreated += (s, e) => DarkScrollbars(((Control)s).Handle);
+                ApplyTo(c, p);
+            }
+        }
+
+        private static void DarkScrollbars(IntPtr hwnd)
+        {
+            try { Native.SetWindowTheme(hwnd, "DarkMode_Explorer", null); }
+            catch (EntryPointNotFoundException) { }
+        }
+
+        private static void TitleBar(IntPtr hwnd, bool dark)
+        {
+            int on = dark ? 1 : 0;
+            // 20 ab Windows 10 2004, 19 davor; ältere Systeme lehnen beides folgenlos ab.
+            if (Native.DwmSetWindowAttribute(hwnd, 20, ref on, 4) != 0) Native.DwmSetWindowAttribute(hwnd, 19, ref on, 4);
+        }
+
+        public static void Style(ContextMenuStrip menu)
+        {
+            menu.HandleCreated += (s, e) => { int round = 2; Native.DwmSetWindowAttribute(menu.Handle, 33, ref round, 4); };
+            menu.Opening += (s, e) =>
+            {
+                Palette p = Current;
+                if (p == null || p.HighContrast) { menu.RenderMode = ToolStripRenderMode.System; return; }
+                menu.Renderer = new MenuRenderer(p);
+                menu.BackColor = p.Control;
+                menu.ForeColor = p.Text;
+            };
+        }
+
+        private sealed class MenuRenderer : ToolStripProfessionalRenderer
+        {
+            private readonly Palette _p;
+            public MenuRenderer(Palette p) : base(new MenuColors(p)) { _p = p; RoundedEdges = false; }
+
+            protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+            {
+                e.TextColor = e.Item.Enabled ? _p.Text : _p.SecondaryText;
+                base.OnRenderItemText(e);
+            }
+
+            protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
+            {
+                Rectangle r = e.ImageRectangle;
+                e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                using (var pen = new Pen(_p.Accent, Math.Max(2f, r.Width / 8f)))
+                    e.Graphics.DrawLines(pen, new[] { new PointF(r.X + r.Width * 0.2f, r.Y + r.Height * 0.52f), new PointF(r.X + r.Width * 0.42f, r.Y + r.Height * 0.74f), new PointF(r.X + r.Width * 0.82f, r.Y + r.Height * 0.28f) });
+            }
+        }
+
+        private sealed class MenuColors : ProfessionalColorTable
+        {
+            private readonly Color _back, _hover, _line;
+            public MenuColors(Palette p)
+            {
+                UseSystemColors = false;
+                _back = p.Control;
+                _hover = Contrast.Mix(p.Control, p.Text, 0.10f);
+                _line = Contrast.Mix(p.Control, p.Text, 0.22f);
+            }
+            public override Color ToolStripDropDownBackground => _back;
+            public override Color ImageMarginGradientBegin => _back;
+            public override Color ImageMarginGradientMiddle => _back;
+            public override Color ImageMarginGradientEnd => _back;
+            public override Color MenuItemSelected => _hover;
+            public override Color MenuItemSelectedGradientBegin => _hover;
+            public override Color MenuItemSelectedGradientEnd => _hover;
+            public override Color MenuItemBorder => _hover;
+            public override Color MenuBorder => _line;
+            public override Color SeparatorDark => _line;
+            public override Color SeparatorLight => _back;
+        }
+    }
+}

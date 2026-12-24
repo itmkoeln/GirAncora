@@ -1,0 +1,1210 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace GirAncora
+{
+    /// <summary>Das Dockfenster: Anzeige, Navigation, Animation und Eingaben.</summary>
+    internal sealed class DockForm : Form
+    {
+        private const int MaxLiveEntries = 60;
+
+        private sealed class Cell
+        {
+            public DockItem Item;
+            public PointF Pos;   // relativ zur Dockmitte
+            public float Zoom;   // 0..1, Vergrößerung unter dem Mauszeiger
+        }
+
+        private readonly DockConfig _config;
+        private readonly IconLoader _icons;
+        private readonly Timer _anim = new Timer { Interval = 15 };
+        private readonly Timer _watch = new Timer { Interval = 60 };
+        private readonly ContextMenuStrip _menu = new ContextMenuStrip();
+        private readonly Stopwatch _clock = Stopwatch.StartNew();
+
+        private readonly List<DockItem> _path = new List<DockItem>();
+        private readonly List<Cell> _cells = new List<Cell>();
+        private DockLayout _layout;
+        private LayeredSurface _surface;
+        private Bitmap _background;
+        private float _dpi = 1, _scale = 1;
+        private Point _center;
+        private double _rotation, _targetRotation;
+        private float _open;
+        private long _lastTick;
+
+        private Cell _hot;          // unter der Maus oder per Tastatur gewählt
+        private bool _hubHot, _keyboardFocus;
+        private readonly BackdropProbe _probe = new BackdropProbe();
+        private Palette _colors;
+        private float _opacity;      // Deckkraft der Dockfläche, genau wie eingestellt
+        private float _hubOpacity;   // Mitte: mindestens so deckend, dass Text lesbar bleibt
+        private bool _labelPlates;   // dauerhafte Beschriftungen brauchen eine eigene Fläche
+        private Color[] _visibleBack = new Color[0]; // hellste und dunkelste sichtbare Farbe der Dockfläche
+        private int? _previewOpacity;
+        private bool _opacityChanged;
+        private string _hint;
+        private DateTime _hintUntil;
+        private bool _strongBorder;  // Rand muss sich deutlicher vom Hintergrund abheben
+        private bool _pinned, _menuOpen, _buttonWasDown;
+        private string _search = "";
+        private DateTime _searchTime;
+
+        private Cell _pressed, _dropTarget;
+        private bool _pressedHub, _dragging, _movingDock;
+        private Point _pressPoint, _pressCenter;
+        private PointF _ghost;
+
+        public event Action SettingsRequested;
+        public event Action ExitRequested;
+        public bool DialogOpen => _dialogOpen;
+        private bool _dialogOpen;
+
+        public DockForm(DockConfig config, IconLoader icons)
+        {
+            _config = config;
+            _icons = icons;
+            _icons.Loaded += () => { if (Visible) Render(); };
+            _path.Add(config.Root);
+            ThemedControls.Current = _colors = Palette.Read(S);
+            ThemedControls.Style(_menu);
+
+            Text = "GirAncora";
+            Icon = TrayApp.AppIcon;
+            FormBorderStyle = FormBorderStyle.None;
+            AutoScaleMode = AutoScaleMode.None;
+            StartPosition = FormStartPosition.Manual;
+            ShowInTaskbar = false;
+            TopMost = true;
+            AllowDrop = true;
+
+            _anim.Tick += (s, e) => Animate();
+            _watch.Tick += (s, e) => WatchOutsideClick();
+            _menu.Closed += (s, e) => _menuOpen = false;
+            IntPtr force = Handle; // Fenster sofort anlegen, damit Post/Invoke von Anfang an funktionieren
+        }
+
+        private Settings S => _config.Settings;
+        private DockItem Current => _path[_path.Count - 1];
+        private bool InLiveFolder => Current.Kind == ItemKind.LiveFolder;
+        // Über Remotedesktop kostet jede Animation Bandbreite, deshalb dort aus.
+        private bool UseAnimation => S.Animations && !SystemInformation.TerminalServerSession;
+
+        protected override CreateParams CreateParams
+        {
+            get
+            {
+                CreateParams p = base.CreateParams;
+                p.ExStyle |= Native.WS_EX_LAYERED | Native.WS_EX_TOOLWINDOW | Native.WS_EX_TOPMOST;
+                return p;
+            }
+        }
+
+        protected override bool ShowWithoutActivation => true;
+
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == Native.WM_DPICHANGED) return; // Größe wird hier selbst berechnet
+            base.WndProc(ref m);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _anim.Dispose(); _watch.Dispose(); _menu.Dispose();
+                _surface?.Dispose(); _background?.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        // ------------------------------------------------------------------ Anzeigen und Verbergen
+
+        public void Toggle()
+        {
+            if (DialogOpen) return;
+            if (Visible) HideDock(); else ShowAt(Cursor.Position);
+        }
+
+        public void ShowCentered()
+        {
+            if (DialogOpen) return;
+            Rectangle r = Screen.FromPoint(Cursor.Position).WorkingArea;
+            ShowAt(new Point(r.X + r.Width / 2, r.Y + r.Height / 2));
+        }
+
+        private void ShowAt(Point center)
+        {
+            _path.RemoveRange(1, _path.Count - 1);
+            _rotation = _targetRotation = 0;
+            _search = "";
+            _hot = null; _hubHot = false;
+            _center = center;
+            ThemedControls.Current = _colors = Palette.Read(S);
+            if (!Visible && S.CheckContrast) _probe.Capture(Screen.FromPoint(center).Bounds);
+            _open = UseAnimation ? 0 : 1;
+            Rebuild();
+            if (!Visible) Show();
+            // Während eines Ziehvorgangs nicht den Fokus nehmen, sonst bricht er ab.
+            _buttonWasDown = Native.IsKeyDown(Native.VK_LBUTTON);
+            if (!_buttonWasDown) Native.ForceForeground(Handle);
+            _watch.Start();
+            StartAnimation();
+        }
+
+        public void HideDock()
+        {
+            _anim.Stop(); _watch.Stop();
+            CancelDrag();
+            _hint = null;
+            Hide();
+            SaveTransparency();
+        }
+
+        protected override void OnDeactivate(EventArgs e)
+        {
+            base.OnDeactivate(e);
+            if (!Visible || Disposing) return;
+            // Erst nach den anstehenden Nachrichten entscheiden: Ein Menüpunkt öffnet evtl. gerade einen Dialog.
+            BeginInvoke(new Action(() =>
+            {
+                if (Visible && CanAutoHide && Native.GetForegroundWindow() != Handle) HideDock();
+            }));
+        }
+
+        private bool CanAutoHide => S.HideOnFocusLoss && !_pinned && !DialogOpen && !_menuOpen && !_dragging;
+
+        /// <summary>Falls Windows dem Dock den Fokus verweigert hat, trotzdem auf Klicks daneben reagieren.</summary>
+        private void WatchOutsideClick()
+        {
+            if (_hint != null && DateTime.UtcNow > _hintUntil) 
+            {
+                _hint = null;
+                Render();
+                SaveTransparency();
+            }
+            bool down = Native.IsKeyDown(Native.VK_LBUTTON) || Native.IsKeyDown(Native.VK_RBUTTON);
+            bool pressedNow = down && !_buttonWasDown;
+            _buttonWasDown = down;
+            if (pressedNow && CanAutoHide && Native.GetForegroundWindow() != Handle && !IsOverDock(Cursor.Position)) HideDock();
+        }
+
+        private bool IsOverDock(Point screen)
+        {
+            float x = (screen.X - _center.X) / _layout.Extent.Width, y = (screen.Y - _center.Y) / _layout.Extent.Height;
+            return x * x + y * y <= 1;
+        }
+
+        public void RunDialog(Action dialog)
+        {
+            if (DialogOpen) return;
+            _dialogOpen = true;
+            try { dialog(); }
+            finally { _dialogOpen = false; }
+            if (Visible) Native.ForceForeground(Handle);
+        }
+
+        public void SaveConfig()
+        {
+            try { ConfigStore.Save(_config); }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                RunDialog(() => Dialogs.Error(this, "Die Konfiguration konnte nicht gespeichert werden.\n\n" + ex.Message));
+            }
+        }
+
+        public void ThemeChanged()
+        {
+            ThemedControls.Current = _colors = Palette.Read(S);
+            if (Visible) { CheckVisibility(); Render(); }
+        }
+
+        /// <summary>
+        /// Prüft das Dock gegen das, was tatsächlich dahinter liegt. Die eingestellte Transparenz
+        /// bleibt dabei unangetastet; nachgebessert wird an den einzelnen Teilen:
+        /// Text unter 4,5:1 bekommt eine eigene Fläche, Symbole eine Kachel, die Mitte wird deckender,
+        /// und eine Dockfläche unter 3:1 einen doppelten Rand (hell und dunkel).
+        /// </summary>
+        private void CheckVisibility()
+        {
+            _background?.Dispose(); _background = null;
+            _opacity = _colors.HighContrast ? 1 : (_previewOpacity ?? S.BackOpacity) / 100f;
+            _hubOpacity = _opacity;
+            _strongBorder = _colors.HighContrast;
+            _labelPlates = HasImage;
+            _visibleBack = new[] { _colors.Back };
+            if (!S.CheckContrast) return;
+
+            Size e = Size.Ceiling(_layout.Extent);
+            Color[] behind = _probe.Extremes(new Rectangle(_center.X - e.Width, _center.Y - e.Height, e.Width * 2, e.Height * 2));
+            Color hub = HubColor(false);
+            while (_hubOpacity < 1 && behind.Any(c => Contrast.Ratio(TextColor, Contrast.Over(hub, _hubOpacity, c)) < Contrast.Text))
+                _hubOpacity = Math.Min(1, _hubOpacity + 0.02f);
+            if (HasImage) { _hubOpacity = 1; return; }
+            _visibleBack = behind.Select(c => Contrast.Over(_colors.Back, _opacity, c)).ToArray();
+            _labelPlates = _visibleBack.Any(c => Contrast.Ratio(TextColor, c) < Contrast.Text);
+            _strongBorder |= _visibleBack.Zip(behind, Contrast.Ratio).Any(ratio => ratio < Contrast.Graphic);
+        }
+
+        private Color HubColor(bool hot) { return Contrast.Mix(_colors.Back, TextColor, hot ? 0.14f : 0.07f); }
+        private bool NeedsPlate(IconImage icon) { return S.CheckContrast && !HasImage && _visibleBack.Any(icon.NeedsPlate); }
+
+        /// <summary>Zeigt eine Transparenz an, ohne sie zu übernehmen; null stellt die gespeicherte wieder her.</summary>
+        public void PreviewTransparency(int? percent)
+        {
+            _previewOpacity = percent == null ? (int?)null : 100 - percent.Value;
+            if (Visible) { CheckVisibility(); Render(); }
+        }
+
+        private void SaveTransparency()
+        {
+            if (!_opacityChanged) return;
+            _opacityChanged = false;
+            SaveConfig();
+        }
+
+        /// <summary>Strg + Mausrad: Transparenz direkt am Dock ändern.</summary>
+        private void ChangeTransparency(int delta)
+        {
+            S.BackOpacity = Math.Max(0, Math.Min(100, S.BackOpacity - delta));
+            _opacityChanged = true;
+            _hint = "Transparenz\n" + (100 - S.BackOpacity) + " %";
+            _hintUntil = DateTime.UtcNow.AddSeconds(1.5);
+            CheckVisibility();
+            Render();
+        }
+
+        public void SettingsChanged()
+        {
+            ThemedControls.Current = _colors = Palette.Read(S);
+            _background?.Dispose(); _background = null;
+            _icons.Clear();
+            if (Visible) Rebuild();
+        }
+
+        // ------------------------------------------------------------------ Inhalt und Layout
+
+        private void Rebuild()
+        {
+            _cells.Clear();
+            _hot = null; _dropTarget = null;
+            IEnumerable<DockItem> items = InLiveFolder ? ReadLiveFolder(Current) : Current.Children;
+            foreach (DockItem item in items) _cells.Add(new Cell { Item = item });
+
+            Rectangle area = Screen.FromPoint(_center).WorkingArea;
+            _dpi = _scale = Native.ScaleAt(_center);
+            Size size = Size.Empty;
+            for (int pass = 0; pass < 3; pass++)
+            {
+                _layout = new DockLayout(_cells.Count, S, _scale);
+                int margin = (int)(34 * _scale);
+                size = new Size(((int)_layout.Extent.Width + margin) * 2, ((int)_layout.Extent.Height + margin) * 2);
+                float fit = Math.Min((float)area.Width / size.Width, (float)area.Height / size.Height);
+                if (fit >= 1) break;
+                _scale *= fit * 0.98f; // sehr volle Docks auf den Bildschirm verkleinern
+            }
+
+            if (S.KeepOnScreen)
+            {
+                _center.X = Math.Max(area.Left + size.Width / 2, Math.Min(area.Right - size.Width / 2, _center.X));
+                _center.Y = Math.Max(area.Top + size.Height / 2, Math.Min(area.Bottom - size.Height / 2, _center.Y));
+            }
+            if (_surface == null || _surface.Size != size)
+            {
+                _surface?.Dispose();
+                _surface = new LayeredSurface(size);
+            }
+            CheckVisibility();
+            PointF[] positions = _layout.Positions(_rotation, 1); // Trefferprüfung braucht gültige Positionen
+            for (int i = 0; i < _cells.Count; i++) _cells[i].Pos = positions[i];
+            UpdateHot(PointToDock(Cursor.Position), false);
+            Render();
+        }
+
+        private static List<DockItem> ReadLiveFolder(DockItem folder)
+        {
+            var result = new List<DockItem>();
+            try
+            {
+                var dir = new DirectoryInfo(folder.ExpandedTarget);
+                IEnumerable<FileSystemInfo> entries = dir.EnumerateFileSystemInfos()
+                    .Where(f => (f.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0)
+                    .OrderBy(f => f is DirectoryInfo ? 0 : 1).ThenBy(f => f.Name, StringComparer.CurrentCultureIgnoreCase)
+                    .Take(MaxLiveEntries + 1);
+                foreach (FileSystemInfo f in entries)
+                {
+                    bool isDir = f is DirectoryInfo;
+                    bool hideExt = f.Extension.Equals(".lnk", StringComparison.OrdinalIgnoreCase) || f.Extension.Equals(".url", StringComparison.OrdinalIgnoreCase);
+                    // Prozentzeichen im Dateinamen dürfen nicht als Umgebungsvariable gelten.
+                    result.Add(new DockItem
+                    {
+                        Kind = isDir ? ItemKind.LiveFolder : ItemKind.Shortcut,
+                        Name = hideExt ? Path.GetFileNameWithoutExtension(f.Name) : f.Name,
+                        Target = f.FullName
+                    });
+                }
+                if (result.Count > MaxLiveEntries)
+                {
+                    result.RemoveRange(MaxLiveEntries - 1, result.Count - MaxLiveEntries + 1);
+                    result.Add(new DockItem { Name = "Alle im Explorer anzeigen", Target = dir.FullName });
+                }
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException || ex is NotSupportedException)
+            {
+                Debug.WriteLine(ex.Message);
+            }
+            return result;
+        }
+
+        private void Navigate(DockItem folder)
+        {
+            _path.Add(folder);
+            AfterNavigate();
+        }
+
+        private void GoBack()
+        {
+            if (_path.Count == 1) { HideDock(); return; }
+            _path.RemoveAt(_path.Count - 1);
+            AfterNavigate();
+        }
+
+        private void AfterNavigate()
+        {
+            _search = "";
+            _rotation = _targetRotation = 0;
+            _open = UseAnimation ? 0.35f : 1;
+            Rebuild();
+            StartAnimation();
+        }
+
+        private void Activate(DockItem item, bool asAdmin = false)
+        {
+            if (item.Kind != ItemKind.Shortcut && !asAdmin) { Navigate(item); return; }
+            Launcher.Start(item, asAdmin, message =>
+                BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(Visible ? this : null, message)))));
+            if (S.HideAfterLaunch && !_pinned) HideDock();
+        }
+
+        // ------------------------------------------------------------------ Animation
+
+        private void StartAnimation()
+        {
+            if (!UseAnimation)
+            {
+                _open = 1; _rotation = _targetRotation;
+                foreach (Cell c in _cells) c.Zoom = c == _hot ? 1 : 0;
+                Render();
+                return;
+            }
+            if (_anim.Enabled) return;
+            _lastTick = _clock.ElapsedMilliseconds;
+            _anim.Start();
+        }
+
+        private void Animate()
+        {
+            long now = _clock.ElapsedMilliseconds;
+            float dt = Math.Min(60, now - _lastTick) / 1000f;
+            _lastTick = now;
+            bool busy = false;
+
+            if (_open < 1) { _open = Math.Min(1, _open + dt / 0.18f); busy = true; }
+            double diff = _targetRotation - _rotation;
+            if (Math.Abs(diff) > 0.0008) { _rotation += diff * (1 - Math.Exp(-dt * 14)); busy = true; }
+            else _rotation = _targetRotation;
+            foreach (Cell c in _cells)
+            {
+                float goal = c == _hot ? 1 : 0, d = goal - c.Zoom;
+                if (Math.Abs(d) > 0.01f) { c.Zoom += d * (1 - (float)Math.Exp(-dt * 20)); busy = true; }
+                else c.Zoom = goal;
+            }
+            if (!busy) _anim.Stop();
+            Render();
+        }
+
+        private void Rotate(double steps)
+        {
+            _targetRotation += steps * _layout.Step;
+            StartAnimation();
+        }
+
+        // ------------------------------------------------------------------ Zeichnen
+
+        private void Render()
+        {
+            if (_surface == null || _layout == null) return;
+            Graphics g = _surface.Graphics;
+            g.ResetTransform();
+            g.Clear(Color.Transparent);
+            float cx = _surface.Size.Width / 2, cy = _surface.Size.Height / 2;
+            g.TranslateTransform(cx, cy);
+
+            float ease = 1 - (1 - _open) * (1 - _open) * (1 - _open);
+            float spread = 0.6f + 0.4f * ease;
+            DrawBackground(g, spread);
+
+            PointF[] positions = _layout.Positions(_rotation - (1 - ease) * 0.5, spread);
+            bool still = _rotation == _targetRotation && _open >= 1;
+            for (int i = 0; i < _cells.Count; i++) _cells[i].Pos = positions[i];
+            foreach (Cell c in _cells) if (c.Zoom <= 0.01f) DrawCell(g, c, still);
+            foreach (Cell c in _cells) if (c.Zoom > 0.01f) DrawCell(g, c, still);
+
+            DrawHub(g);
+            if (S.Labels == LabelMode.Always) foreach (Cell c in _cells) if (c != _hot) DrawLabel(g, c, false);
+            if (_hot != null && S.Labels != LabelMode.Never && !_dragging) DrawLabel(g, _hot, true);
+            if (_dragging && _pressed != null) DrawIcon(g, _pressed.Item, _ghost, _layout.Icon * 1.05f, false, 0.85f);
+
+            _surface.Present(Handle, new Point(_center.X - _surface.Size.Width / 2, _center.Y - _surface.Size.Height / 2), (byte)(255 * ease));
+        }
+
+        private static readonly string FontName = FontFamily.Families.Any(f => f.Name == "Segoe UI Variable Text") ? "Segoe UI Variable Text" : "Segoe UI";
+        private Color TextColor => _colors.Text;
+        private Color Accent(int alpha) { return Color.FromArgb(alpha, _colors.Accent); }
+        private bool HasImage => !string.IsNullOrEmpty(S.BackgroundImage);
+
+        private void DrawBackground(Graphics g, float spread)
+        {
+            if (_background == null) _background = CreateBackground();
+            float w = _background.Width * spread, h = _background.Height * spread;
+            if (spread >= 1) g.DrawImage(_background, -_background.Width / 2, -_background.Height / 2, _background.Width, _background.Height);
+            else g.DrawImage(_background, -w / 2, -h / 2, w, h);
+        }
+
+        private Bitmap CreateBackground()
+        {
+            float a = _layout.Extent.Width, b = _layout.Extent.Height;
+            var bmp = new Bitmap(((int)a + 1) * 2, ((int)b + 1) * 2, PixelFormat.Format32bppPArgb);
+            using (Graphics g = Graphics.FromImage(bmp))
+            {
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                g.TranslateTransform(bmp.Width / 2, bmp.Height / 2);
+                var rect = new RectangleF(-a + 1, -b + 1, a * 2 - 2, b * 2 - 2);
+
+                if (TryDrawBackgroundImage(g, rect)) return bmp;
+
+                // mind. 1, damit Mausrad und Klicks auch zwischen den Symbolen ankommen
+                int alpha = Math.Max(1, (int)Math.Round(_opacity * 255));
+                using (var brush = new SolidBrush(Color.FromArgb(alpha, _colors.Back))) g.FillEllipse(brush, rect);
+
+                float line = Math.Max(1, _scale);
+                float fade = Math.Min(1, _opacity * 5); // unter 20 % Deckkraft blendet auch der Rand aus
+                if (_strongBorder)
+                {
+                    // Wie der Fokusrahmen von Windows 11: zwei Linien, von denen eine immer kontrastiert
+                    using (var outer = new Pen(Color.FromArgb((int)(230 * fade), _colors.Dark ? Color.White : Color.FromArgb(0x1A, 0x1A, 0x1A)), line * 1.5f))
+                        g.DrawEllipse(outer, rect);
+                    rect.Inflate(-line * 1.5f, -line * 1.5f);
+                    using (var inner = new Pen(Color.FromArgb((int)(200 * fade), _colors.Dark ? Color.Black : Color.White), line)) g.DrawEllipse(inner, rect);
+                }
+                else if (alpha > 1)
+                    using (var pen = new Pen(Color.FromArgb((int)(40 * fade), TextColor), line)) g.DrawEllipse(pen, rect);
+            }
+            return bmp;
+        }
+
+        private bool TryDrawBackgroundImage(Graphics g, RectangleF rect)
+        {
+            string file = Environment.ExpandEnvironmentVariables(S.BackgroundImage ?? "");
+            if (file.Length == 0 || !File.Exists(file)) return false;
+            try
+            {
+                using (var stream = new MemoryStream(File.ReadAllBytes(file)))
+                using (var img = new Bitmap(stream))
+                using (var path = new GraphicsPath())
+                using (var attr = new ImageAttributes())
+                {
+                    path.AddEllipse(rect);
+                    // Bild füllt die Dockfläche und wird mittig beschnitten; PNGs mit Transparenz behalten ihre Form.
+                    float f = Math.Max(rect.Width / img.Width, rect.Height / img.Height);
+                    float w = rect.Width / f, h = rect.Height / f;
+                    attr.SetColorMatrix(new ColorMatrix { Matrix33 = Math.Max(0.01f, _opacity) });
+                    attr.SetWrapMode(WrapMode.TileFlipXY);
+                    g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                    using (var layer = new Bitmap((int)rect.Width, (int)rect.Height, PixelFormat.Format32bppPArgb))
+                    {
+                        using (Graphics lg = Graphics.FromImage(layer))
+                        {
+                            lg.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                            lg.DrawImage(img, new[] { new PointF(0, 0), new PointF(layer.Width, 0), new PointF(0, layer.Height) },
+                                new RectangleF((img.Width - w) / 2, (img.Height - h) / 2, w, h), GraphicsUnit.Pixel, attr);
+                        }
+                        // Als Textur gefüllt ist der runde Rand geglättet, ein Clip wäre gezackt.
+                        using (var brush = new TextureBrush(layer, WrapMode.TileFlipXY))
+                        {
+                            brush.TranslateTransform(rect.X, rect.Y);
+                            g.FillPath(brush, path);
+                        }
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException || ex is OutOfMemoryException)
+            {
+                return false; // unlesbares Bild: normaler Hintergrund
+            }
+        }
+
+        private void DrawCell(Graphics g, Cell c, bool still)
+        {
+            float size = _layout.Icon * (1 + 0.24f * c.Zoom);
+            float half = size * 0.66f;
+            var tile = new RectangleF(c.Pos.X - half, c.Pos.Y - half, half * 2, half * 2);
+            if (c == _dropTarget || c.Zoom > 0.01f)
+                using (GraphicsPath path = RoundRect(tile, size * 0.18f))
+                {
+                    using (var brush = new SolidBrush(c == _dropTarget ? Accent(120) : Color.FromArgb((int)(28 * c.Zoom), TextColor)))
+                        g.FillPath(brush, path);
+                    if (c == _dropTarget)
+                        using (var pen = new Pen(Accent(255), 2 * _scale)) g.DrawPath(pen, path);
+                    else if (c == _hot && _keyboardFocus) DrawFocus(g, tile, size * 0.18f);
+                    else if (c == _hot)
+                        // kurzer Akzentstrich wie bei der aktiven App in der Taskleiste
+                        using (GraphicsPath mark = RoundRect(new RectangleF(c.Pos.X - 9 * _scale, tile.Bottom - 4 * _scale, 18 * _scale, 3 * _scale), 1.5f * _scale))
+                        using (var brush = new SolidBrush(Accent((int)(255 * Math.Min(1, c.Zoom)))))
+                            g.FillPath(brush, mark);
+                }
+
+            float opacity = _dragging && c == _pressed ? 0.25f : Matches(c.Item) ? 1 : 0.22f;
+            DrawIcon(g, c.Item, c.Pos, size, still && c.Zoom <= 0.01f, opacity);
+        }
+
+        /// <summary>Fokusrahmen von Windows 11: außen 2 px kräftig, innen 1 px in Gegenfarbe.</summary>
+        private void DrawFocus(Graphics g, RectangleF tile, float radius)
+        {
+            using (GraphicsPath path = RoundRect(tile, radius))
+            using (var pen = new Pen(TextColor, 2 * _scale)) g.DrawPath(pen, path);
+            tile.Inflate(-1.5f * _scale, -1.5f * _scale);
+            using (GraphicsPath path = RoundRect(tile, radius))
+            using (var pen = new Pen(_colors.Back, _scale)) g.DrawPath(pen, path);
+        }
+
+        /// <summary>Helle bzw. dunkle Kachel hinter Symbolen, die auf der Dockfläche nicht zu erkennen wären.</summary>
+        private static void DrawPlate(Graphics g, IconImage icon, RectangleF box, float opacity)
+        {
+            Color light = Color.FromArgb(0xF3, 0xF3, 0xF3), dark = Color.FromArgb(0x2D, 0x2D, 0x2D);
+            Color plate = icon.VisibleShare(light) >= icon.VisibleShare(dark) ? light : dark;
+            box.Inflate(box.Width * 0.08f, box.Height * 0.08f);
+            using (GraphicsPath path = RoundRect(box, box.Width * 0.18f))
+            using (var brush = new SolidBrush(Color.FromArgb((int)(255 * opacity), plate)))
+                g.FillPath(brush, path);
+        }
+
+        private void DrawIcon(Graphics g, DockItem item, PointF pos, float size, bool crisp, float opacity)
+        {
+            var box = new RectangleF(pos.X - size / 2, pos.Y - size / 2, size, size);
+            bool ownIcon = !string.IsNullOrWhiteSpace(item.IconPath);
+            if (item.Kind == ItemKind.Group && !ownIcon) { DrawGroupIcon(g, item, box, opacity); return; }
+
+            IconImage icon = _icons.Get(item);
+            if (icon.Source == null) { DrawLetterIcon(g, item, box, opacity); return; }
+            if (NeedsPlate(icon)) DrawPlate(g, icon, box, opacity);
+            if (opacity < 1)
+            {
+                Bitmap faded = icon.Scaled((int)Math.Round(_layout.Icon));
+                using (var attr = new ImageAttributes())
+                {
+                    attr.SetColorMatrix(new ColorMatrix { Matrix33 = opacity });
+                    g.DrawImage(faded, Rectangle.Round(box), 0, 0, faded.Width, faded.Height, GraphicsUnit.Pixel, attr);
+                }
+            }
+            else if (crisp)
+            {
+                Bitmap exact = icon.Scaled((int)Math.Round(size));
+                // Ganzzahlig und 1:1, dadurch keine zweite Glättung
+                g.DrawImage(exact, (int)Math.Round(box.X), (int)Math.Round(box.Y), exact.Width, exact.Height);
+            }
+            else if (size > _layout.Icon * 1.005f) IconImage.Draw(g, icon.Source, box);
+            else g.DrawImage(icon.Scaled((int)Math.Round(_layout.Icon)), box);
+        }
+
+        /// <summary>Gruppe: Kachel mit Vorschau der ersten vier Symbole.</summary>
+        private void DrawGroupIcon(Graphics g, DockItem group, RectangleF box, float opacity)
+        {
+            using (GraphicsPath path = RoundRect(box, box.Width * 0.24f))
+            using (var brush = new SolidBrush(Color.FromArgb((int)(46 * opacity), TextColor)))
+            using (var pen = new Pen(Color.FromArgb((int)(90 * opacity), TextColor), Math.Max(1, box.Width / 56)))
+            {
+                g.FillPath(brush, path);
+                g.DrawPath(pen, path);
+            }
+            float pad = box.Width * 0.13f, cell = (box.Width - pad * 2.6f) / 2;
+            for (int i = 0; i < Math.Min(4, group.Children.Count); i++)
+            {
+                DockItem child = group.Children[i];
+                var r = new RectangleF(box.X + pad + (i % 2) * (cell + pad * 0.6f), box.Y + pad + (i / 2) * (cell + pad * 0.6f), cell, cell);
+                bool childGroup = child.Kind == ItemKind.Group && string.IsNullOrWhiteSpace(child.IconPath);
+                IconImage icon = childGroup ? null : _icons.Get(child);
+                if (icon?.Source == null || opacity < 1)
+                    using (GraphicsPath p = RoundRect(r, cell * 0.25f))
+                    using (var b = new SolidBrush(Accent((int)(90 * opacity))))
+                        g.FillPath(b, p);
+                else
+                {
+                    if (NeedsPlate(icon)) DrawPlate(g, icon, r, 1);
+                    IconImage.Draw(g, icon.Source, r);
+                }
+            }
+        }
+
+        /// <summary>Platzhalter und Symbol für Webadressen.</summary>
+        private void DrawLetterIcon(Graphics g, DockItem item, RectangleF box, float opacity)
+        {
+            string name = item.Name.Length > 0 ? item.Name : "?";
+            uint hash = 17;
+            foreach (char ch in name) hash = hash * 31 + ch;
+            Color[] colors = { Color.FromArgb(38, 110, 190), Color.FromArgb(28, 128, 112), Color.FromArgb(176, 82, 48), Color.FromArgb(140, 62, 120), Color.FromArgb(92, 104, 40), Color.FromArgb(70, 84, 160) };
+            using (GraphicsPath path = RoundRect(box, box.Width * 0.24f))
+            using (var brush = new SolidBrush(Color.FromArgb((int)(255 * opacity), colors[hash % (uint)colors.Length])))
+                g.FillPath(brush, path);
+            using (var font = new Font(FontName, box.Width * 0.5f, FontStyle.Bold, GraphicsUnit.Pixel))
+            using (var brush = new SolidBrush(Color.FromArgb((int)(255 * opacity), Color.White)))
+            using (var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center, FormatFlags = StringFormatFlags.NoWrap })
+                g.DrawString(name.Substring(0, 1).ToUpper(), font, brush, new RectangleF(box.X - box.Width, box.Y, box.Width * 3, box.Height), format);
+        }
+
+        private void DrawHub(Graphics g)
+        {
+            float r = _layout.HubRadius;
+            bool deep = _path.Count > 1;
+            bool dropOut = _dragging && deep && _hubHot;
+            Color back = Color.FromArgb((int)Math.Round(_hubOpacity * 255), HubColor(_hubHot));
+            Color text2 = dropOut ? _colors.OnAccent : TextColor;
+            using (var brush = new SolidBrush(dropOut ? Accent(255) : back))
+                g.FillEllipse(brush, -r, -r, r * 2, r * 2);
+            using (var pen = new Pen(_pinned ? Accent(255) : Color.FromArgb(45, TextColor), Math.Max(1, (_pinned ? 2.5f : 1.2f) * _scale)))
+                g.DrawEllipse(pen, -r, -r, r * 2, r * 2);
+
+            string text;
+            if (_hint != null) text = _hint;
+            else if (_search.Length > 0) text = _search;
+            else if (_dragging && deep) text = "Eine Ebene höher";
+            else if (deep) text = Current.Name;
+            else if (_cells.Count == 0) text = "Dateien hierher ziehen";
+            else text = null;
+
+            if (text == null || (deep && _search.Length == 0 && _hint == null)) DrawHubSymbol(g, r, deep, text != null, text2);
+            if (text != null)
+            {
+                bool arrow = deep && _search.Length == 0 && _hint == null;
+                var box = new RectangleF(-r * 0.86f, arrow ? r * 0.02f : -r * 0.5f, r * 1.72f, arrow ? r * 0.6f : r);
+                DrawFittedText(g, text, box, 13 * _scale, text2);
+            }
+        }
+
+        private void DrawHubSymbol(Graphics g, float r, bool back, bool raised, Color color)
+        {
+            float y = raised ? -r * 0.32f : 0, s = r * 0.26f;
+            using (var pen = new Pen(color, Math.Max(1.5f, r * 0.055f)) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
+            {
+                if (back)
+                {
+                    g.DrawLine(pen, -s, y, s, y);
+                    g.DrawLines(pen, new[] { new PointF(-s * 0.35f, y - s * 0.65f), new PointF(-s, y), new PointF(-s * 0.35f, y + s * 0.65f) });
+                }
+                else if (_hubHot)
+                {
+                    g.DrawLine(pen, -s * 0.7f, -s * 0.7f, s * 0.7f, s * 0.7f);
+                    g.DrawLine(pen, -s * 0.7f, s * 0.7f, s * 0.7f, -s * 0.7f);
+                }
+                else
+                    using (var brush = new SolidBrush(color))
+                        for (int i = 0; i < 8; i++)
+                        {
+                            double a = Math.PI * 2 * i / 8;
+                            float d = r * 0.075f;
+                            g.FillEllipse(brush, (float)Math.Cos(a) * r * 0.42f - d, (float)Math.Sin(a) * r * 0.42f - d, d * 2, d * 2);
+                        }
+            }
+        }
+
+        private static void DrawFittedText(Graphics g, string text, RectangleF box, float px, Color color)
+        {
+            using (var font = new Font(FontName, Math.Max(8, px), FontStyle.Regular, GraphicsUnit.Pixel))
+            using (var brush = new SolidBrush(color))
+            using (var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter })
+                g.DrawString(text, font, brush, box, format);
+        }
+
+        private void DrawLabel(Graphics g, Cell c, bool hot)
+        {
+            if (string.IsNullOrEmpty(c.Item.Name)) return;
+            float px = Math.Max(9, (hot ? 13 : 11) * _scale), half = _surface.Size.Width / 2f;
+            float max = hot ? half * 1.6f : _layout.LabelWidth;
+            using (var font = new Font(FontName, px, hot ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel))
+            using (var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap })
+            {
+                SizeF t = g.MeasureString(c.Item.Name, font);
+                float w = Math.Min(max, t.Width + (hot ? 14 * _scale : 2)), h = t.Height + (hot ? 5 * _scale : 0);
+                float y = c.Pos.Y + _layout.Icon * (hot ? 0.90f : 0.60f);
+                y = Math.Min(y, _surface.Size.Height / 2f - h - 1);
+                float x = Math.Max(-half + 1, Math.Min(half - w - 1, c.Pos.X - w / 2));
+                var box = new RectangleF(x, y, w, h);
+                if (hot || _labelPlates) // auf Hintergrundbildern braucht jede Beschriftung eine eigene Fläche
+                    using (GraphicsPath path = RoundRect(box, 4 * _scale))
+                    using (var brush = new SolidBrush(_colors.Control))
+                    using (var pen = new Pen(Contrast.Mix(_colors.Control, TextColor, 0.25f), Math.Max(1, _scale)))
+                    {
+                        g.FillPath(brush, path);
+                        g.DrawPath(pen, path);
+                    }
+                using (var brush = new SolidBrush(TextColor)) g.DrawString(c.Item.Name, font, brush, box, format);
+            }
+        }
+
+        private static GraphicsPath RoundRect(RectangleF r, float radius)
+        {
+            float d = Math.Min(radius * 2, Math.Min(r.Width, r.Height));
+            var p = new GraphicsPath();
+            p.AddArc(r.X, r.Y, d, d, 180, 90);
+            p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+            p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
+            p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+            p.CloseFigure();
+            return p;
+        }
+
+        // ------------------------------------------------------------------ Maus
+
+        private PointF PointToDock(Point screen) { return new PointF(screen.X - _center.X, screen.Y - _center.Y); }
+        private static float Distance(PointF a, PointF b) { return (float)Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y)); }
+
+        private Cell HitTest(PointF p, float radiusFactor = 0.6f)
+        {
+            Cell best = null;
+            float limit = _layout.Icon * radiusFactor;
+            foreach (Cell c in _cells)
+            {
+                float d = Distance(c.Pos, p);
+                if (d <= limit) { limit = d; best = c; }
+            }
+            return best;
+        }
+
+        private bool OverHub(PointF p) { return Distance(p, PointF.Empty) <= _layout.HubRadius; }
+
+        private void UpdateHot(PointF p, bool animate = true)
+        {
+            Cell hot = HitTest(p);
+            bool hub = hot == null && OverHub(p);
+            if (hot == _hot && hub == _hubHot) return;
+            _hot = hot; _hubHot = hub; _keyboardFocus = false;
+            if (animate) { Render(); StartAnimation(); }
+        }
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            PointF p = PointToDock(Cursor.Position);
+            if (e.Button == MouseButtons.Left)
+            {
+                _pressed = HitTest(p);
+                _pressedHub = _pressed == null && OverHub(p);
+                _pressPoint = Cursor.Position;
+                _pressCenter = _center;
+                Capture = true;
+            }
+            base.OnMouseDown(e);
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            Point screen = Cursor.Position;
+            PointF p = PointToDock(screen);
+            if (e.Button == MouseButtons.Left && Capture)
+            {
+                bool moved = Math.Abs(screen.X - _pressPoint.X) > SystemInformation.DragSize.Width * 1.5
+                          || Math.Abs(screen.Y - _pressPoint.Y) > SystemInformation.DragSize.Height * 1.5;
+                if (_pressed != null)
+                {
+                    if (moved && !InLiveFolder) _dragging = true;
+                    if (_dragging)
+                    {
+                        _ghost = p;
+                        _hubHot = OverHub(p);
+                        _dropTarget = FindGroupAt(p, _pressed);
+                        Render();
+                    }
+                }
+                else if (moved || _movingDock)
+                {
+                    _movingDock = true;
+                    _center = new Point(_pressCenter.X + screen.X - _pressPoint.X, _pressCenter.Y + screen.Y - _pressPoint.Y);
+                    Render();
+                }
+            }
+            else UpdateHot(p);
+            base.OnMouseMove(e);
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e)
+        {
+            PointF p = PointToDock(Cursor.Position);
+            Cell pressed = _pressed;
+            bool hub = _pressedHub, dragged = _dragging, moved = _movingDock;
+            if (e.Button == MouseButtons.Left)
+            {
+                Capture = false;
+                if (dragged) FinishDrag(pressed, p);
+                CancelDrag();
+                if (moved)
+                {
+                    // Nach dem Verschieben auf einen Monitor mit anderer Skalierung neu aufbauen
+                    if (Math.Abs(Native.ScaleAt(_center) - _dpi) > 0.01f) Rebuild();
+                    else { CheckVisibility(); Render(); }
+                }
+                else if (!dragged)
+                {
+                    if (pressed != null && HitTest(p) == pressed) Activate(pressed.Item);
+                    else if (hub && OverHub(p)) GoBack();
+                }
+            }
+            else if (e.Button == MouseButtons.Right && !dragged) ShowMenu(HitTest(p));
+            base.OnMouseUp(e);
+        }
+
+        protected override void OnMouseCaptureChanged(EventArgs e)
+        {
+            // z. B. Fensterwechsel mitten im Ziehen
+            if (!Capture && _dragging && Control.MouseButtons == MouseButtons.None) { CancelDrag(); Render(); }
+            base.OnMouseCaptureChanged(e);
+        }
+
+        protected override void OnMouseLeave(EventArgs e)
+        {
+            if (!_menuOpen && !_dragging && Visible) UpdateHot(new PointF(float.MaxValue / 4, 0));
+            base.OnMouseLeave(e);
+        }
+
+        protected override void OnMouseWheel(MouseEventArgs e)
+        {
+            if ((ModifierKeys & Keys.Control) != 0) ChangeTransparency(Math.Sign(e.Delta) * 5);
+            else Rotate(e.Delta / 120.0);
+            base.OnMouseWheel(e);
+        }
+
+        private void CancelDrag()
+        {
+            _pressed = null; _dropTarget = null;
+            _pressedHub = _dragging = _movingDock = false;
+        }
+
+        private Cell FindGroupAt(PointF p, Cell except)
+        {
+            Cell c = HitTest(p, 0.5f);
+            return c != null && c != except && c.Item.Kind == ItemKind.Group ? c : null;
+        }
+
+        private void FinishDrag(Cell cell, PointF p)
+        {
+            List<DockItem> list = Current.Children;
+            Cell group = FindGroupAt(p, cell);
+            if (group != null)
+            {
+                list.Remove(cell.Item);
+                group.Item.Children.Add(cell.Item);
+            }
+            else if (OverHub(p))
+            {
+                if (_path.Count < 2) { Render(); return; }
+                list.Remove(cell.Item);
+                _path[_path.Count - 2].Children.Add(cell.Item);
+            }
+            else if (IsOverDock(Cursor.Position))
+            {
+                int target = NearestIndex(p);
+                list.Remove(cell.Item);
+                list.Insert(Math.Min(target, list.Count), cell.Item);
+            }
+            else { Render(); return; }
+            SaveConfig();
+            Rebuild();
+            StartAnimation();
+        }
+
+        private int NearestIndex(PointF p)
+        {
+            int best = _cells.Count;
+            float distance = float.MaxValue;
+            for (int i = 0; i < _cells.Count; i++)
+            {
+                float d = Distance(_cells[i].Pos, p);
+                if (d < distance) { distance = d; best = i; }
+            }
+            return best;
+        }
+
+        // ------------------------------------------------------------------ Tastatur
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            switch (keyData)
+            {
+                case Keys.Escape:
+                    if (_search.Length > 0) { _search = ""; Render(); }
+                    else GoBack();
+                    return true;
+                case Keys.Back:
+                    if (_search.Length > 0) SetSearch(_search.Substring(0, _search.Length - 1));
+                    else if (_path.Count > 1) GoBack();
+                    return true;
+                case Keys.Left: case Keys.Up: Rotate(-1); return true;
+                case Keys.Right: case Keys.Down: Rotate(1); return true;
+                case Keys.Tab: MoveSelection(1); return true;
+                case Keys.Shift | Keys.Tab: MoveSelection(-1); return true;
+                case Keys.Enter: if (_hot != null) Activate(_hot.Item); return true;
+                case Keys.Control | Keys.Shift | Keys.Enter:
+                    if (_hot != null && _hot.Item.Kind == ItemKind.Shortcut) Activate(_hot.Item, true);
+                    return true;
+                case Keys.F2: if (_hot != null && !InLiveFolder) Edit(_hot.Item); return true;
+                case Keys.Delete: if (_hot != null && !InLiveFolder) Remove(_hot.Item); return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        protected override void OnKeyPress(KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !(e.KeyChar == ' ' && _search.Length == 0))
+            {
+                if ((DateTime.UtcNow - _searchTime).TotalSeconds > 4) _search = "";
+                SetSearch(_search + e.KeyChar);
+                e.Handled = true;
+            }
+            base.OnKeyPress(e);
+        }
+
+        private void SetSearch(string text)
+        {
+            _search = text;
+            _searchTime = DateTime.UtcNow;
+            _keyboardFocus = true;
+            if (text.Length > 0)
+                _hot = _cells.FirstOrDefault(c => c.Item.Name.StartsWith(text, StringComparison.CurrentCultureIgnoreCase))
+                    ?? _cells.FirstOrDefault(c => Matches(c.Item));
+            Render();
+            StartAnimation();
+        }
+
+        private bool Matches(DockItem item)
+        {
+            if (_search.Length == 0) return true;
+            string target = item.Target ?? "";
+            string file = target.Substring(target.LastIndexOfAny(new[] { '\\', '/' }) + 1);
+            return (item.Name ?? "").Contains(_search, StringComparison.CurrentCultureIgnoreCase)
+                || file.Contains(_search, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void MoveSelection(int step)
+        {
+            if (_cells.Count == 0) return;
+            int i = _hot == null ? (step > 0 ? -1 : 0) : _cells.IndexOf(_hot);
+            _keyboardFocus = true;
+            _hot = _cells[(i + step + _cells.Count) % _cells.Count];
+            Render();
+            StartAnimation();
+        }
+
+        // ------------------------------------------------------------------ Drag & Drop von außen
+
+        protected override void OnDragEnter(DragEventArgs e) { OnDragOver(e); }
+
+        protected override void OnDragOver(DragEventArgs e)
+        {
+            bool usable = !InLiveFolder && (e.Data.GetDataPresent(DataFormats.FileDrop) || DroppedUrl(e.Data) != null);
+            // Nie "Verschieben" anbieten: die Originaldateien bleiben, wo sie sind.
+            e.Effect = !usable ? DragDropEffects.None
+                : (e.AllowedEffect & DragDropEffects.Link) != 0 ? DragDropEffects.Link
+                : e.AllowedEffect & DragDropEffects.Copy;
+            Cell target = usable ? FindGroupAt(PointToDock(new Point(e.X, e.Y)), null) : null;
+            if (target != _dropTarget) { _dropTarget = target; Render(); }
+        }
+
+        protected override void OnDragLeave(EventArgs e) { _dropTarget = null; Render(); }
+
+        protected override void OnDragDrop(DragEventArgs e)
+        {
+            PointF p = PointToDock(new Point(e.X, e.Y));
+            Cell group = FindGroupAt(p, null);
+            _dropTarget = null;
+            var added = new List<DockItem>();
+            if (e.Data.GetData(DataFormats.FileDrop) is string[] files) AddFiles(files, added);
+            else if (DroppedUrl(e.Data) is string url) added.Add(ItemFactory.FromUrl(url));
+            if (added.Count > 0) AddItems(added, group?.Item, group == null ? NearestIndex(p) : -1);
+        }
+
+        private static string DroppedUrl(IDataObject data)
+        {
+            string text = data.GetDataPresent(DataFormats.UnicodeText) ? data.GetData(DataFormats.UnicodeText) as string : null;
+            if (text == null) return null;
+            text = text.Split('\r', '\n')[0].Trim();
+            return DockItem.IsWebAddress(text) ? text : null;
+        }
+
+        private void AddFiles(IEnumerable<string> files, List<DockItem> added)
+        {
+            foreach (string file in files)
+            {
+                try { added.Add(ItemFactory.FromFile(file)); }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                {
+                    // Erst nach dem Drop melden, sonst wartet das Quellprogramm auf den Dialog.
+                    BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(this, "\"" + file + "\" konnte nicht hinzugefügt werden.\n\n" + ex.Message))));
+                }
+            }
+        }
+
+        private void AddItems(List<DockItem> items, DockItem group = null, int index = -1)
+        {
+            if (items.Count == 0) return;
+            List<DockItem> list = (group ?? Current).Children;
+            list.InsertRange(index < 0 ? list.Count : Math.Min(index, list.Count), items);
+            SaveConfig();
+            Rebuild();
+            StartAnimation();
+        }
+
+        // ------------------------------------------------------------------ Kontextmenü und Bearbeiten
+
+        /// <summary>Stellt einen Dialog neben das Dock, damit die Vorschau sichtbar bleibt.</summary>
+        public void PlaceBeside(Form form)
+        {
+            if (!Visible) return;
+            Rectangle area = Screen.FromPoint(_center).WorkingArea;
+            int gap = (int)(12 * _dpi), reach = (int)_layout.Extent.Width + gap;
+            int x;
+            if (_center.X + reach + form.Width <= area.Right) x = _center.X + reach;
+            else if (_center.X - reach - form.Width >= area.Left) x = _center.X - reach - form.Width;
+            else x = Math.Max(area.Left, area.Right - form.Width); // wenig Platz: an den Rand, damit möglichst viel Dock frei bleibt
+            form.StartPosition = FormStartPosition.Manual;
+            form.Location = new Point(x, Math.Max(area.Top, Math.Min(area.Bottom - form.Height, _center.Y - form.Height / 2)));
+        }
+
+        private void ShowMenu(Cell cell)
+        {
+            _menu.Items.Clear();
+            if (cell != null) AddItemEntries(cell.Item);
+            else AddDockEntries();
+            _menuOpen = true;
+            _menu.Show(Cursor.Position);
+        }
+
+        private void AddEntry(string text, Action action, bool isChecked = false, bool enabled = true)
+        {
+            _menu.Items.Add(new ToolStripMenuItem(text, null, (s, e) => BeginInvoke(action)) { Checked = isChecked, Enabled = enabled });
+        }
+
+        private void AddItemEntries(DockItem item)
+        {
+            string target = item.ExpandedTarget;
+            bool isFile = item.Kind == ItemKind.Shortcut && !item.IsUrl;
+            AddEntry("Öffnen", () => Activate(item));
+            if (isFile) AddEntry("Als Administrator ausführen", () => Activate(item, true));
+            if (item.Kind != ItemKind.Group && (File.Exists(target) || Directory.Exists(target)))
+                AddEntry("Im Explorer anzeigen", () => { Launcher.ShowInExplorer(target); if (!_pinned) HideDock(); });
+            if (InLiveFolder) return;
+            _menu.Items.Add(new ToolStripSeparator());
+            AddEntry("Symbol ändern…", () => ChangeIcon(item));
+            AddEntry("Eigenschaften…", () => Edit(item));
+            AddEntry("Entfernen", () => Remove(item));
+        }
+
+        private void AddDockEntries()
+        {
+            if (!InLiveFolder)
+            {
+                AddEntry("Installierte App hinzufügen…", AddInstalledApps);
+                AddEntry("Datei oder Programm hinzufügen…", AddFileDialog);
+                AddEntry("Ordner hinzufügen…", AddFolderDialog);
+                AddEntry("Webadresse hinzufügen…", () => AddNew(new DockItem { Target = "https://" }, "Webadresse hinzufügen"));
+                AddEntry("Neue Gruppe…", () => AddNew(new DockItem { Kind = ItemKind.Group, Name = "Neue Gruppe" }, "Neue Gruppe"));
+                _menu.Items.Add(new ToolStripSeparator());
+            }
+            AddEntry("Angeheftet lassen", () => { _pinned = !_pinned; Render(); }, _pinned);
+            AddEntry("Einstellungen…", () => SettingsRequested?.Invoke());
+            _menu.Items.Add(new ToolStripSeparator());
+            AddEntry("Ausblenden", HideDock);
+            AddEntry("GirAncora beenden", () => ExitRequested?.Invoke());
+        }
+
+        private void AddInstalledApps()
+        {
+            var items = new List<DockItem>();
+            RunDialog(() =>
+            {
+                using (var form = new AppPickerForm(_icons))
+                    if (form.ShowDialog(this) == DialogResult.OK) items.AddRange(form.SelectedItems);
+            });
+            AddItems(items);
+        }
+
+        private void AddFileDialog()
+        {
+            var items = new List<DockItem>();
+            RunDialog(() =>
+            {
+                using (var dialog = new OpenFileDialog { Title = "Datei oder Programm hinzufügen", Multiselect = true, DereferenceLinks = false, Filter = "Alle Dateien|*.*|Programme|*.exe;*.lnk;*.bat;*.cmd;*.msc" })
+                    if (dialog.ShowDialog(this) == DialogResult.OK) items = dialog.FileNames.Select(f => new DockItem { Target = f }).ToList();
+            });
+            var added = new List<DockItem>();
+            AddFiles(items.Select(i => i.Target), added);
+            AddItems(added);
+        }
+
+        private void AddFolderDialog()
+        {
+            string path = null;
+            RunDialog(() =>
+            {
+                using (var dialog = new FolderBrowserDialog { Description = "Der Inhalt dieses Ordners erscheint im Dock und bleibt immer aktuell." })
+                    if (dialog.ShowDialog(this) == DialogResult.OK) path = dialog.SelectedPath;
+            });
+            if (path != null) AddItems(new List<DockItem> { ItemFactory.FromFile(path) });
+        }
+
+        private void AddNew(DockItem item, string title)
+        {
+            bool ok = false;
+            RunDialog(() => { using (var form = new ItemForm(item, title, _icons)) ok = form.ShowDialog(this) == DialogResult.OK; });
+            if (ok) AddItems(new List<DockItem> { item });
+        }
+
+        private void Edit(DockItem item)
+        {
+            bool ok = false;
+            RunDialog(() => { using (var form = new ItemForm(item, "Eigenschaften", _icons)) ok = form.ShowDialog(this) == DialogResult.OK; });
+            if (ok) { SaveConfig(); Rebuild(); }
+        }
+
+        private void ChangeIcon(DockItem item)
+        {
+            string icon = null;
+            RunDialog(() => icon = Dialogs.PickIcon(this, item));
+            if (icon == null) return;
+            item.IconPath = icon;
+            SaveConfig();
+            Rebuild();
+        }
+
+        private void Remove(DockItem item)
+        {
+            bool ok = false;
+            string question = item.Kind == ItemKind.Group && item.Children.Count > 0
+                ? "Gruppe \"" + item.Name + "\" mit " + item.Children.Count + " Einträgen aus dem Dock entfernen?"
+                : "\"" + item.Name + "\" aus dem Dock entfernen?";
+            RunDialog(() => ok = MessageBox.Show(this, question + "\n\nDateien und Programme selbst bleiben erhalten.", "GirAncora",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes);
+            if (!ok) return;
+            Current.Children.Remove(item);
+            ItemFactory.DeleteCopiedLinks(item);
+            SaveConfig();
+            Rebuild();
+        }
+    }
+}

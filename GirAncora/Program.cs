@@ -1,0 +1,40 @@
+using System;
+using System.Linq;
+using System.Threading;
+using System.Windows.Forms;
+
+namespace GirAncora
+{
+    internal static class Program
+    {
+        private const string MutexName = @"Local\GirAncora.Instanz";
+        private const string ShowEventName = @"Local\GirAncora.Anzeigen";
+
+        [STAThread]
+        private static void Main(string[] args)
+        {
+            using (var mutex = new Mutex(true, MutexName, out bool isFirst))
+            using (var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName))
+            {
+                if (!isFirst)
+                {
+                    // Läuft bereits in dieser Sitzung: die vorhandene Instanz soll das Dock zeigen.
+                    showEvent.Set();
+                    return;
+                }
+
+                Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+                Application.ThreadException += (s, e) => Dialogs.Error(null, "Unerwarteter Fehler:\n" + e.Exception.Message);
+
+                bool startHidden = args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
+                using (var app = new TrayApp(showEvent, startHidden))
+                    Application.Run(app);
+
+                GC.KeepAlive(mutex);
+            }
+        }
+    }
+}

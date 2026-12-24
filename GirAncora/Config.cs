@@ -1,0 +1,262 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using System.Xml.Serialization;
+
+namespace GirAncora
+{
+    public enum ItemKind { Shortcut, Group, LiveFolder }
+    public enum DockShape { Circle, Ellipse, Spiral }
+    public enum MiddleMouseMode { Off, Plain, WithCtrl }
+    public enum EdgeMode { Off, Left, Right, Top, Bottom, Any }
+    public enum ThemeMode { System, Dark, Light, Custom }
+    public enum LabelMode { Hover, Always, Never }
+
+    /// <summary>Ein Eintrag im Dock: Verknüpfung, Gruppe oder live angezeigter Ordner.</summary>
+    public class DockItem
+    {
+        [XmlAttribute] public ItemKind Kind { get; set; }
+        [XmlAttribute] public string Name { get; set; } = "";
+        public string Target { get; set; }
+        public string Arguments { get; set; }
+        public string WorkingDirectory { get; set; }
+        /// <summary>Eigenes Symbol: Bilddatei oder "datei.exe,Index".</summary>
+        public string IconPath { get; set; }
+        [DefaultValue(false)] public bool RunAsAdmin { get; set; }
+        public List<DockItem> Children { get; set; } = new List<DockItem>();
+        public bool ShouldSerializeChildren() { return Children != null && Children.Count > 0; }
+
+        [XmlIgnore] public string ExpandedTarget => Environment.ExpandEnvironmentVariables(Target ?? "").Trim();
+        [XmlIgnore] public bool IsUrl => IsWebAddress(ExpandedTarget);
+
+        public static bool IsWebAddress(string text)
+        {
+            return text != null && (text.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+                || text.StartsWith("https://", StringComparison.OrdinalIgnoreCase));
+        }
+    }
+
+    public class Settings
+    {
+        public DockShape Shape { get; set; } = DockShape.Circle;
+        public int IconSize { get; set; } = 56;
+        public int InnerRadius { get; set; } = 120;
+        public int IconSpacing { get; set; } = 18;
+        public int RingSpacing { get; set; } = 22;
+        public int EllipsePercent { get; set; } = 160;
+        public bool CounterRotate { get; set; }
+        public LabelMode Labels { get; set; } = LabelMode.Hover;
+
+        public ThemeMode Theme { get; set; } = ThemeMode.System;
+        /// <summary>Nur bei Theme = Custom.</summary>
+        public int BackColorRgb { get; set; } = 0x1B2330;
+        public int AccentColorRgb { get; set; } = 0x4CC2FF;
+        public int BackOpacity { get; set; } = 90;
+        /// <summary>Erkennbarkeit vor dem Bildschirmhintergrund prüfen und bei Bedarf nachbessern.</summary>
+        public bool CheckContrast { get; set; } = true;
+        public string BackgroundImage { get; set; }
+
+        public bool HotkeyCtrl { get; set; } = true;
+        public bool HotkeyAlt { get; set; } = true;
+        public bool HotkeyShift { get; set; }
+        public bool HotkeyWin { get; set; }
+        public Keys HotkeyKey { get; set; } = Keys.Space;
+        public MiddleMouseMode MiddleMouse { get; set; } = MiddleMouseMode.Off;
+        public EdgeMode Edge { get; set; } = EdgeMode.Off;
+
+        public bool HideAfterLaunch { get; set; } = true;
+        public bool HideOnFocusLoss { get; set; } = true;
+        public bool KeepOnScreen { get; set; } = true;
+        public bool Animations { get; set; } = true;
+
+        /// <summary>Hält auch von Hand geänderte Werte in brauchbaren Grenzen.</summary>
+        public void Normalize()
+        {
+            IconSize = Clamp(IconSize, 24, 160);
+            InnerRadius = Clamp(InnerRadius, 60, 500);
+            IconSpacing = Clamp(IconSpacing, 0, 100);
+            RingSpacing = Clamp(RingSpacing, 0, 100);
+            EllipsePercent = Clamp(EllipsePercent, 105, 300);
+            BackOpacity = Clamp(BackOpacity, 0, 100);
+        }
+
+        public string HotkeyText
+        {
+            get
+            {
+                var parts = new List<string>();
+                if (HotkeyCtrl) parts.Add("Strg");
+                if (HotkeyAlt) parts.Add("Alt");
+                if (HotkeyShift) parts.Add("Umschalt");
+                if (HotkeyWin) parts.Add("Win");
+                parts.Add(KeyName(HotkeyKey));
+                return string.Join("+", parts);
+            }
+        }
+
+        public static string KeyName(Keys key)
+        {
+            if (key == Keys.Space) return "Leertaste";
+            if (key == Keys.Oem5) return "^";
+            if (key >= Keys.D0 && key <= Keys.D9) return ((int)(key - Keys.D0)).ToString();
+            return key.ToString();
+        }
+
+        public Settings Clone() { return (Settings)MemberwiseClone(); }
+        private static int Clamp(int v, int min, int max) { return Math.Max(min, Math.Min(max, v)); }
+    }
+
+    [XmlRoot("GirAncora")]
+    public class DockConfig
+    {
+        public Settings Settings { get; set; } = new Settings();
+        public DockItem Root { get; set; } = new DockItem { Kind = ItemKind.Group, Name = "Dock" };
+    }
+
+    /// <summary>Lädt und speichert die Konfiguration.</summary>
+    internal static class ConfigStore
+    {
+        public static string DataDir { get; } = FindDataDir();
+        public static string LinksDir => Path.Combine(DataDir, "Links");
+        private static string ConfigFile => Path.Combine(DataDir, "GirAncora.xml");
+        private static string BackupFile => ConfigFile + ".bak";
+
+        /// <summary>Portabel, sobald neben der EXE ein Ordner "Data" liegt, sonst %APPDATA%\GirAncora.</summary>
+        private static string FindDataDir()
+        {
+            string portable = Path.Combine(AppContext.BaseDirectory, "Data");
+            if (Directory.Exists(portable)) return portable;
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GirAncora");
+        }
+
+        public static DockConfig Load(out bool firstRun, out string warning)
+        {
+            warning = null;
+            Directory.CreateDirectory(LinksDir);
+            ImportKreisDock();
+            firstRun = !File.Exists(ConfigFile) && !File.Exists(BackupFile);
+            if (firstRun)
+            {
+                var fresh = new DockConfig();
+                DefaultItems.Fill(fresh.Root);
+                return fresh;
+            }
+
+            DockConfig config = TryRead(ConfigFile);
+            if (config != null) return config;
+
+            // Beschädigte Datei nie überschreiben, sondern beiseitelegen.
+            if (File.Exists(ConfigFile))
+                File.Copy(ConfigFile, ConfigFile + ".defekt", true);
+            config = TryRead(BackupFile);
+            warning = config != null
+                ? "Die Konfiguration war nicht lesbar. Die letzte Sicherung wurde geladen."
+                : "Die Konfiguration war nicht lesbar. Das Dock startet mit Standardeinträgen; die alte Datei liegt als \"GirAncora.xml.defekt\" im Datenordner.";
+            if (config == null)
+            {
+                config = new DockConfig();
+                DefaultItems.Fill(config.Root);
+            }
+            return config;
+        }
+
+        /// <summary>Übernimmt einmalig die Einträge aus der Zeit, als das Programm noch KreisDock hieß. Das Original bleibt liegen.</summary>
+        private static void ImportKreisDock()
+        {
+            if (File.Exists(ConfigFile) || File.Exists(BackupFile)) return;
+            string oldDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "KreisDock");
+            if (File.Exists(Path.Combine(DataDir, "KreisDock.xml"))) oldDir = DataDir; // portabel
+            string oldFile = Path.Combine(oldDir, "KreisDock.xml");
+            if (!File.Exists(oldFile)) return;
+            try
+            {
+                string oldLinks = Path.Combine(oldDir, "Links");
+                if (oldDir != DataDir && Directory.Exists(oldLinks))
+                    foreach (string link in Directory.GetFiles(oldLinks))
+                        File.Copy(link, Path.Combine(LinksDir, Path.GetFileName(link)), true);
+                string xml = File.ReadAllText(oldFile, Encoding.UTF8)
+                    .Replace("<KreisDock", "<GirAncora").Replace("</KreisDock>", "</GirAncora>")
+                    .Replace(System.Security.SecurityElement.Escape(oldLinks), System.Security.SecurityElement.Escape(LinksDir), StringComparison.OrdinalIgnoreCase);
+                File.WriteAllText(ConfigFile, xml, new UTF8Encoding(false));
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                System.Diagnostics.Debug.WriteLine(ex.Message); // dann eben mit Standardeinträgen starten
+            }
+        }
+
+        private static DockConfig TryRead(string file)
+        {
+            if (!File.Exists(file)) return null;
+            try
+            {
+                using (var reader = new StreamReader(file, Encoding.UTF8))
+                {
+                    var config = (DockConfig)new XmlSerializer(typeof(DockConfig)).Deserialize(reader);
+                    if (config.Settings == null) config.Settings = new Settings();
+                    if (config.Root == null) config.Root = new DockItem { Kind = ItemKind.Group };
+                    config.Settings.Normalize();
+                    return config;
+                }
+            }
+            catch (InvalidOperationException) { return null; }
+            catch (IOException) { return null; }
+        }
+
+        public static void Save(DockConfig config)
+        {
+            Directory.CreateDirectory(DataDir);
+            string temp = ConfigFile + ".tmp";
+            using (var writer = new StreamWriter(temp, false, new UTF8Encoding(false)))
+                new XmlSerializer(typeof(DockConfig)).Serialize(writer, config);
+            if (File.Exists(ConfigFile)) File.Copy(ConfigFile, BackupFile, true);
+            File.Copy(temp, ConfigFile, true);
+            File.Delete(temp);
+        }
+    }
+
+    /// <summary>Startbelegung; Einträge, deren Ziel fehlt, werden ausgelassen.</summary>
+    internal static class DefaultItems
+    {
+        public static void Fill(DockItem root)
+        {
+            Add(root, "Explorer", @"%windir%\explorer.exe");
+            Add(root, "Editor", @"%windir%\System32\notepad.exe");
+            Add(root, "Rechner", @"%windir%\System32\calc.exe");
+            Add(root, "Task-Manager", @"%windir%\System32\Taskmgr.exe");
+            Add(root, "Eingabeaufforderung", @"%windir%\System32\cmd.exe");
+            Add(root, "PowerShell", @"%windir%\System32\WindowsPowerShell\v1.0\powershell.exe");
+            Add(root, "Remotedesktop", @"%windir%\System32\mstsc.exe");
+            Add(root, "Server-Manager", @"%windir%\System32\ServerManager.exe");
+
+            var admin = new DockItem { Kind = ItemKind.Group, Name = "Verwaltung" };
+            Add(admin, "Computerverwaltung", @"%windir%\System32\compmgmt.msc");
+            Add(admin, "Dienste", @"%windir%\System32\services.msc");
+            Add(admin, "Ereignisanzeige", @"%windir%\System32\eventvwr.msc");
+            Add(admin, "Geräte-Manager", @"%windir%\System32\devmgmt.msc");
+            Add(admin, "Datenträgerverwaltung", @"%windir%\System32\diskmgmt.msc");
+            Add(admin, "Registrierung", @"%windir%\regedit.exe");
+            Add(admin, "Systemsteuerung", @"%windir%\System32\control.exe");
+            if (admin.Children.Count > 0) root.Children.Add(admin);
+
+            AddFolder(root, "Desktop", Environment.SpecialFolder.DesktopDirectory);
+            AddFolder(root, "Dokumente", Environment.SpecialFolder.MyDocuments);
+        }
+
+        private static void Add(DockItem parent, string name, string target)
+        {
+            var item = new DockItem { Name = name, Target = target };
+            if (File.Exists(item.ExpandedTarget)) parent.Children.Add(item);
+        }
+
+        private static void AddFolder(DockItem parent, string name, Environment.SpecialFolder folder)
+        {
+            string path = Environment.GetFolderPath(folder);
+            if (Directory.Exists(path)) parent.Children.Add(new DockItem { Kind = ItemKind.LiveFolder, Name = name, Target = path });
+        }
+    }
+}

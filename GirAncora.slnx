@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/Projektdateien/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="GirAncora/GirAncora.csproj" />
+</Solution>

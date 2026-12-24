@@ -1,0 +1,164 @@
+using System;
+using System.Drawing;
+using System.IO;
+using System.Threading;
+using System.Windows.Forms;
+using Microsoft.Win32;
+
+namespace GirAncora
+{
+    /// <summary>Hält Tray-Symbol, Auslöser und Dockfenster zusammen.</summary>
+    internal sealed class TrayApp : ApplicationContext
+    {
+        private readonly DockConfig _config;
+        private readonly DockForm _dock;
+        private readonly IconLoader _icons;
+        private readonly NotifyIcon _tray;
+        private readonly HotkeyWindow _hotkey = new HotkeyWindow();
+        private readonly SynchronizationContext _ui;
+        private readonly RegisteredWaitHandle _showWait;
+        private MiddleMouseHook _mouse;
+        private EdgeWatcher _edge;
+
+        public static Icon AppIcon { get; } = LoadIcon();
+
+        public TrayApp(EventWaitHandle showEvent, bool startHidden)
+        {
+            if (!(SynchronizationContext.Current is WindowsFormsSynchronizationContext))
+                SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
+            _ui = SynchronizationContext.Current;
+
+            _config = ConfigStore.Load(out bool firstRun, out string warning);
+            _icons = new IconLoader(_ui);
+            _dock = new DockForm(_config, _icons);
+            _dock.SettingsRequested += OpenSettings;
+            _dock.ExitRequested += ExitThread;
+
+            _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
+            _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _dock.ShowCentered(); };
+
+            _hotkey.Pressed += _dock.Toggle;
+            ApplyTriggers();
+            _showWait = ThreadPool.RegisterWaitForSingleObject(showEvent,
+                (s, t) => _ui.Post(_ => _dock.ShowCentered(), null), null, Timeout.Infinite, false);
+
+            SystemEvents.UserPreferenceChanged += OnPreferenceChanged;
+            Autostart.ImportKreisDock();
+            if (firstRun) _dock.SaveConfig();
+            if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
+            else if (firstRun) _tray.ShowBalloonTip(8000, "GirAncora läuft", "Öffnen mit " + _config.Settings.HotkeyText + " oder über dieses Symbol.", ToolTipIcon.Info);
+            if (!startHidden) _ui.Post(_ => _dock.ShowCentered(), null);
+        }
+
+        /// <summary>Wechsel zwischen Hell und Dunkel, Akzentfarbe oder Kontrastdesign.</summary>
+        private void OnPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
+        {
+            if (e.Category == UserPreferenceCategory.General || e.Category == UserPreferenceCategory.Color
+                || e.Category == UserPreferenceCategory.VisualStyle || e.Category == UserPreferenceCategory.Accessibility)
+                _ui.Post(_ => { if (!_dock.IsDisposed) _dock.ThemeChanged(); }, null);
+        }
+
+        private ContextMenuStrip BuildMenu()
+        {
+            var menu = new ContextMenuStrip();
+            ThemedControls.Style(menu);
+            ToolStripItem show = menu.Items.Add("Dock anzeigen", null, (s, e) => _dock.ShowCentered());
+            show.Font = new Font(show.Font, FontStyle.Bold);
+            menu.Items.Add("Einstellungen…", null, (s, e) => OpenSettings());
+            menu.Items.Add("Datenordner öffnen", null, (s, e) => Launcher.ShowInExplorer(ConfigStore.DataDir));
+            menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add("Beenden", null, (s, e) => ExitThread());
+            return menu;
+        }
+
+        private void ApplyTriggers()
+        {
+            Settings s = _config.Settings;
+            string tip = "GirAncora (" + s.HotkeyText + ")";
+            _tray.Text = tip.Length < 64 ? tip : "GirAncora";
+            if (!_hotkey.Register(s))
+                _tray.ShowBalloonTip(8000, "Tastenkombination belegt",
+                    s.HotkeyText + " wird schon von einem anderen Programm benutzt. Bitte in den Einstellungen ändern.", ToolTipIcon.Warning);
+
+            _mouse?.Dispose();
+            _mouse = s.MiddleMouse == MiddleMouseMode.Off ? null
+                : new MiddleMouseHook(s.MiddleMouse == MiddleMouseMode.WithCtrl, _ui, _dock.Toggle);
+            _edge?.Dispose();
+            _edge = s.Edge == EdgeMode.Off ? null : new EdgeWatcher(s.Edge, _dock.Toggle);
+        }
+
+        private void OpenSettings()
+        {
+            if (_dock.DialogOpen) return;
+            _dock.RunDialog(() =>
+            {
+                using (var form = new SettingsForm(_config.Settings.Clone()))
+                {
+                    form.TransparencyChanged += percent => _dock.PreviewTransparency(percent);
+                    _dock.PlaceBeside(form);
+                    bool ok = form.ShowDialog(_dock.Visible ? _dock : null) == DialogResult.OK;
+                    if (!ok) { _dock.PreviewTransparency(null); return; }
+                    _config.Settings = form.Result;
+                    _dock.PreviewTransparency(null);
+                    _dock.SaveConfig();
+                    ApplyTriggers();
+                    _dock.SettingsChanged();
+                }
+            });
+        }
+
+        protected override void ExitThreadCore()
+        {
+            SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
+            _showWait.Unregister(null);
+            _tray.Visible = false;
+            _mouse?.Dispose();
+            _edge?.Dispose();
+            _hotkey.Dispose();
+            _icons.Dispose();
+            _dock.Dispose();
+            _tray.Dispose();
+            base.ExitThreadCore();
+        }
+
+        private static Icon LoadIcon()
+        {
+            using (Stream s = typeof(TrayApp).Assembly.GetManifestResourceStream("GirAncora.ico"))
+                return new Icon(s, SystemInformation.SmallIconSize);
+        }
+    }
+
+    /// <summary>Autostart für den angemeldeten Benutzer.</summary>
+    internal static class Autostart
+    {
+        private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+
+        /// <summary>Ersetzt einen Autostart-Eintrag unter dem früheren Namen.</summary>
+        public static void ImportKreisDock()
+        {
+            try
+            {
+                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(RunKey, true))
+                {
+                    if (k?.GetValue("KreisDock") == null) return;
+                    Enabled = true;
+                    k.DeleteValue("KreisDock", false);
+                }
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException || ex is System.Security.SecurityException) { }
+        }
+
+        public static bool Enabled
+        {
+            get { using (RegistryKey k = Registry.CurrentUser.OpenSubKey(RunKey)) return k?.GetValue("GirAncora") != null; }
+            set
+            {
+                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(RunKey))
+                {
+                    if (value) k.SetValue("GirAncora", "\"" + Environment.ProcessPath + "\" --tray");
+                    else k.DeleteValue("GirAncora", false);
+                }
+            }
+        }
+    }
+}

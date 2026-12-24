@@ -1,0 +1,141 @@
+using System;
+using System.Drawing;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace GirAncora
+{
+    /// <summary>Alle Windows-API-Deklarationen an einer Stelle.</summary>
+    internal static class Native
+    {
+        public const int WS_EX_LAYERED = 0x80000, WS_EX_TOOLWINDOW = 0x80, WS_EX_TOPMOST = 0x8;
+        public const int WM_HOTKEY = 0x0312, WM_DPICHANGED = 0x02E0, WM_MBUTTONDOWN = 0x0207, WM_MBUTTONUP = 0x0208, WM_QUIT = 0x0012;
+        public const int WH_MOUSE_LL = 14;
+        public const int VK_LBUTTON = 1, VK_RBUTTON = 2, VK_CONTROL = 0x11;
+
+        [StructLayout(LayoutKind.Sequential)] public struct POINT { public int X, Y; public POINT(int x, int y) { X = x; Y = y; } }
+        [StructLayout(LayoutKind.Sequential)] public struct SIZE { public int W, H; public SIZE(int w, int h) { W = w; H = h; } }
+        [StructLayout(LayoutKind.Sequential, Pack = 1)] public struct BLENDFUNCTION { public byte Op, Flags, Alpha, Format; }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct BITMAPINFOHEADER
+        {
+            public int Size, Width, Height;
+            public short Planes, BitCount;
+            public int Compression, SizeImage, XPels, YPels, ClrUsed, ClrImportant;
+            // Platz für Farbmasken, die GetDIBits je nach Format schreibt
+            public int Mask0, Mask1, Mask2;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct BITMAP { public int Type, Width, Height, WidthBytes; public short Planes, BitsPixel; public IntPtr Bits; }
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct MSG { public IntPtr Hwnd; public int Message; public IntPtr WParam, LParam; public int Time; public POINT Pt; }
+
+        // ---- Fenster ----
+        [DllImport("user32.dll", SetLastError = true)]
+        public static extern bool UpdateLayeredWindow(IntPtr hwnd, IntPtr hdcDst, ref POINT dst, ref SIZE size, IntPtr hdcSrc, ref POINT src, int key, ref BLENDFUNCTION blend, int flags);
+        [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
+        [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+        [DllImport("user32.dll")] public static extern int GetWindowThreadProcessId(IntPtr hwnd, IntPtr pid);
+        [DllImport("user32.dll")] public static extern bool AttachThreadInput(int from, int to, bool attach);
+        [DllImport("user32.dll")] public static extern bool AllowSetForegroundWindow(int pid);
+        [DllImport("kernel32.dll")] public static extern int GetCurrentThreadId();
+        [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int key);
+
+        // ---- Hotkey und Maus-Hook ----
+        [DllImport("user32.dll", SetLastError = true)] public static extern bool RegisterHotKey(IntPtr hwnd, int id, int mods, int vk);
+        [DllImport("user32.dll")] public static extern bool UnregisterHotKey(IntPtr hwnd, int id);
+        public delegate IntPtr HookProc(int code, IntPtr wParam, IntPtr lParam);
+        [DllImport("user32.dll", SetLastError = true)] public static extern IntPtr SetWindowsHookEx(int id, HookProc proc, IntPtr module, int thread);
+        [DllImport("user32.dll")] public static extern bool UnhookWindowsHookEx(IntPtr hook);
+        [DllImport("user32.dll")] public static extern IntPtr CallNextHookEx(IntPtr hook, int code, IntPtr wParam, IntPtr lParam);
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr GetModuleHandle(string name);
+        [DllImport("user32.dll")] public static extern int GetMessage(out MSG msg, IntPtr hwnd, int min, int max);
+        [DllImport("user32.dll")] public static extern bool PostThreadMessage(int thread, int msg, IntPtr w, IntPtr l);
+
+        // ---- GDI ----
+        [DllImport("gdi32.dll")] public static extern IntPtr CreateCompatibleDC(IntPtr dc);
+        [DllImport("gdi32.dll")] public static extern bool DeleteDC(IntPtr dc);
+        [DllImport("gdi32.dll")] public static extern IntPtr SelectObject(IntPtr dc, IntPtr obj);
+        [DllImport("gdi32.dll")] public static extern bool DeleteObject(IntPtr obj);
+        [DllImport("gdi32.dll", SetLastError = true)]
+        public static extern IntPtr CreateDIBSection(IntPtr dc, ref BITMAPINFOHEADER info, int usage, out IntPtr bits, IntPtr section, int offset);
+        [DllImport("gdi32.dll")] public static extern int GetDIBits(IntPtr dc, IntPtr bmp, int start, int lines, byte[] bits, ref BITMAPINFOHEADER info, int usage);
+        [DllImport("gdi32.dll", EntryPoint = "GetObjectW")] public static extern int GetObject(IntPtr obj, int size, out BITMAP bmp);
+
+        [DllImport("gdi32.dll")] public static extern int SetStretchBltMode(IntPtr dc, int mode);
+        [DllImport("gdi32.dll")] public static extern bool StretchBlt(IntPtr dst, int x, int y, int w, int h, IntPtr src, int sx, int sy, int sw, int sh, int rop);
+        [DllImport("gdi32.dll")] public static extern bool GdiFlush();
+        [DllImport("user32.dll")] public static extern IntPtr GetDC(IntPtr hwnd);
+        [DllImport("user32.dll")] public static extern int ReleaseDC(IntPtr hwnd, IntPtr dc);
+
+        // ---- Design ----
+        [DllImport("dwmapi.dll")] public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
+        [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)] public static extern int SetWindowTheme(IntPtr hwnd, string app, string ids);
+
+        // ---- Symbole ----
+        [ComImport, Guid("bcc18b79-ba16-442f-80c4-8a59c30c463b"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        public interface IShellItemImageFactory { [PreserveSig] int GetImage(SIZE size, int flags, out IntPtr hbitmap); }
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+        public static extern int SHCreateItemFromParsingName(string path, IntPtr ctx, ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out IShellItemImageFactory item);
+        public const int LOAD_AS_DATAFILE = 0x2, LOAD_AS_IMAGE_RESOURCE = 0x20;
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] public static extern IntPtr LoadLibraryEx(string file, IntPtr reserved, int flags);
+        [DllImport("kernel32.dll")] public static extern bool FreeLibrary(IntPtr module);
+        public delegate bool EnumResNameProc(IntPtr module, IntPtr type, IntPtr name, IntPtr param);
+        [DllImport("kernel32.dll", EntryPoint = "EnumResourceNamesW")] public static extern bool EnumResourceNames(IntPtr module, IntPtr type, EnumResNameProc proc, IntPtr param);
+        [DllImport("kernel32.dll", EntryPoint = "FindResourceW")] public static extern IntPtr FindResource(IntPtr module, IntPtr name, IntPtr type);
+        [DllImport("kernel32.dll")] public static extern IntPtr LoadResource(IntPtr module, IntPtr res);
+        [DllImport("kernel32.dll")] public static extern IntPtr LockResource(IntPtr data);
+        [DllImport("kernel32.dll")] public static extern int SizeofResource(IntPtr module, IntPtr res);
+        [DllImport("user32.dll")] public static extern IntPtr CreateIconFromResourceEx(byte[] bits, int size, bool icon, int version, int w, int h, int flags);
+        [DllImport("user32.dll")] public static extern bool DestroyIcon(IntPtr icon);
+        [StructLayout(LayoutKind.Sequential)] public struct ICONINFO { public int IsIcon, X, Y; public IntPtr Mask, Color; }
+        [DllImport("user32.dll")] public static extern bool GetIconInfo(IntPtr icon, out ICONINFO info);
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        public struct SHFILEINFO
+        {
+            public IntPtr Icon; public int Index, Attributes;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)] public string DisplayName;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 80)] public string TypeName;
+        }
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr SHGetFileInfo(string path, int attributes, ref SHFILEINFO info, int size, int flags);
+        [DllImport("shell32.dll")] public static extern int SHGetImageList(int list, ref Guid iid, out IntPtr imageList);
+        [DllImport("comctl32.dll")] public static extern IntPtr ImageList_GetIcon(IntPtr imageList, int index, int flags);
+        [DllImport("shell32.dll", EntryPoint = "#62", CharSet = CharSet.Unicode)]
+        public static extern int PickIconDlg(IntPtr owner, StringBuilder path, int capacity, ref int index);
+
+        // ---- DPI ----
+        [DllImport("user32.dll")] private static extern IntPtr MonitorFromPoint(POINT pt, int flags);
+        [DllImport("shcore.dll")] private static extern int GetDpiForMonitor(IntPtr monitor, int type, out int x, out int y);
+
+        /// <summary>Skalierung des Monitors, auf dem der Punkt liegt (1.0 = 100 %).</summary>
+        public static float ScaleAt(Point p)
+        {
+            try
+            {
+                IntPtr monitor = MonitorFromPoint(new POINT(p.X, p.Y), 2);
+                if (GetDpiForMonitor(monitor, 0, out int x, out _) == 0 && x > 0) return x / 96f;
+            }
+            catch (DllNotFoundException) { }
+            catch (EntryPointNotFoundException) { }
+            using (Graphics g = Graphics.FromHwnd(IntPtr.Zero)) return g.DpiX / 96f;
+        }
+
+        public static bool IsKeyDown(int key) { return (GetAsyncKeyState(key) & 0x8000) != 0; }
+
+        /// <summary>Holt ein Fenster nach vorn, auch wenn der Aufruf aus dem Maus-Hook kam.</summary>
+        public static void ForceForeground(IntPtr hwnd)
+        {
+            if (SetForegroundWindow(hwnd) && GetForegroundWindow() == hwnd) return;
+            IntPtr current = GetForegroundWindow();
+            int other = current == IntPtr.Zero ? 0 : GetWindowThreadProcessId(current, IntPtr.Zero);
+            int me = GetCurrentThreadId();
+            if (other == 0 || other == me) return;
+            if (!AttachThreadInput(me, other, true)) return;
+            try { SetForegroundWindow(hwnd); }
+            finally { AttachThreadInput(me, other, false); }
+        }
+    }
+}
