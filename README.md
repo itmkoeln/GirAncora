@@ -58,3 +58,5 @@ Die Texte stehen in `GirAncora/Texte/Strings*.resx`. Der Bau schlägt fehl, wenn
 ## Lizenz
 
 MIT, siehe [LICENSE.txt](LICENSE.txt). Die Hinweise zu enthaltenen Komponenten erzeugt der Bau aus den tatsächlich verwendeten .NET-Paketen; du findest sie im Programm unter **Info und Lizenzen** und bei jedem Release als `THIRD-PARTY-NOTICES.txt`.
+
+© 2026 Thomas Müller (itm)

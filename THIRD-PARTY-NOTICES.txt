@@ -9,6 +9,10 @@ editions (GirAncora-x64.exe, GirAncora-ARM64.exe) also contain the .NET Runtime
 and the .NET Windows Desktop Runtime; the complete notices of the exact versions
 included follow below.
 
+The installers (GirAncora-Setup-*.exe) are built with Inno Setup
+(https://jrsoftware.org), Copyright (C) Jordan Russell and Martijn Laan. Its
+license is installed as "Licenses\Inno Setup (Installer).txt".
+
 The MIT License (MIT)
 
 Copyright (c) .NET Foundation and Contributors

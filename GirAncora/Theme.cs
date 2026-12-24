@@ -225,7 +225,7 @@ namespace GirAncora
                         b.ForeColor = primary ? p.OnAccent : p.Text;
                         b.FlatAppearance.BorderColor = primary ? p.Accent : Contrast.Mix(p.Control, p.Text, 0.3f);
                         break;
-                    case TextBoxBase _: case NumericUpDown _: case ListView _:
+                    case TextBoxBase _: case NumericUpDown _: case ListView _: case ListBox _:
                         c.BackColor = p.Control; c.ForeColor = p.Text;
                         break;
                     case ComboBox combo:
@@ -235,7 +235,7 @@ namespace GirAncora
                         l.ForeColor = p.SecondaryText;
                         break;
                 }
-                if (p.Dark && (c is ListView || c is ScrollableControl || c is NumericUpDown))
+                if (p.Dark && (c is ListView || c is ListBox || c is TextBoxBase || c is ScrollableControl || c is NumericUpDown))
                     c.HandleCreated += (s, e) => DarkScrollbars(((Control)s).Handle);
                 ApplyTo(c, p);
             }

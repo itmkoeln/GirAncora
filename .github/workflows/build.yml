@@ -65,12 +65,36 @@ jobs:
             if (-not $zeile) { throw "Lizenzhinweise für $paket fehlen." }
             Write-Host "Lizenzhinweise enthalten: $($zeile.Line)"
           }
+
+      - name: Installer bauen
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          INNO_VERSION: 7.1.1
+          INNO_SHA256: 8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0
+        run: |
+          $setup = "$env:RUNNER_TEMP/innosetup.exe"
+          Invoke-WebRequest "https://github.com/jrsoftware/issrc/releases/download/is-$($env:INNO_VERSION.Replace('.', '_'))/innosetup-$env:INNO_VERSION-x64.exe" -OutFile $setup
+          if ((Get-FileHash $setup).Hash -ne $env:INNO_SHA256) { throw 'Prüfsumme von Inno Setup stimmt nicht.' }
+          $inno = "$env:RUNNER_TEMP\inno"
+          Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/CURRENTUSER', "/DIR=`"$inno`"" -Wait
+          foreach ($arch in 'x64', 'ARM64') {
+            & "$inno\ISCC.exe" /Qp Installer\GirAncora.iss "/DArch=$arch" "/DVersion=$env:VERSION" "/DExe=$PWD\ausgabe\GirAncora-$arch.exe" "/DNotices=$PWD\ausgabe\THIRD-PARTY-NOTICES.txt" "/O$PWD\ausgabe"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          # Die Installer enthalten Teile von Inno Setup: Lizenz auch in die Hinweise des Releases
+          $linie = '=' * 78
+          Add-Content ausgabe/THIRD-PARTY-NOTICES.txt "$linie`r`nInno Setup $env:INNO_VERSION (GirAncora-Setup-*.exe)`r`n$linie`r`n`r`n$(Get-Content "$inno\license.txt" -Raw)"
+
+      - name: Prüfsummen
+        shell: pwsh
+        run: |
           Get-ChildItem ausgabe -Filter *.exe | ForEach-Object { "$((Get-FileHash $_.FullName).Hash.ToLower())  $($_.Name)" } | Set-Content ausgabe/SHA256SUMS.txt
           Get-ChildItem ausgabe | Format-Table Name, Length
 
       - name: Starttest auf Windows
         shell: pwsh
-        run: ./.github/starttest.ps1 -Exe ausgabe/GirAncora-x64.exe -Bilder starttest
+        run: ./.github/starttest.ps1 -Exe ausgabe/GirAncora-x64.exe -Setup ausgabe/GirAncora-Setup-x64.exe -Bilder starttest
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -110,8 +134,10 @@ jobs:
 
           | Datei / File | Windows |
           |---|---|
-          | **GirAncora-x64.exe** | 10, 11, Server 2016–2025 |
-          | GirAncora-ARM64.exe | ARM |
-          | GirAncora-x64-klein.exe | x64 + [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0) |
+          | **GirAncora-Setup-x64.exe** | Installer: 10, 11, Server 2016–2025 |
+          | GirAncora-Setup-ARM64.exe | Installer: ARM |
+          | GirAncora-x64.exe | Portable: 10, 11, Server 2016–2025 |
+          | GirAncora-ARM64.exe | Portable: ARM |
+          | GirAncora-x64-klein.exe | Portable: x64 + [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0) |
           TEXT
           gh release create "$TAG" ausgabe/* --repo itmkoeln/GirAncora-Releases --title "GirAncora ${TAG#v}" --notes-file text.md "${vorab[@]}"

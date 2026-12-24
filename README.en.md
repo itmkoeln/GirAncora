@@ -58,3 +58,5 @@ The texts are in `GirAncora/Texte/Strings*.resx`. The build fails if a text is m
 ## License
 
 MIT, see [LICENSE.txt](LICENSE.txt). The build generates the notices for included components from the .NET packages actually used; you will find them in the app under **About and licenses** and in every release as `THIRD-PARTY-NOTICES.txt`.
+
+© 2026 Thomas Müller (itm)

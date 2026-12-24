@@ -58,3 +58,5 @@ Metinler `GirAncora/Texte/Strings*.resx` dosyalarındadır. Bir dilde metin eksi
 ## Lisans
 
 MIT, bkz. [LICENSE.txt](LICENSE.txt). İçerilen bileşenlerin bildirimleri gerçekten kullanılan .NET paketlerinden oluşturulur; programda **Hakkında ve lisanslar** altında ve her sürümde `THIRD-PARTY-NOTICES.txt` olarak bulunur.
+
+© 2026 Thomas Müller (itm)

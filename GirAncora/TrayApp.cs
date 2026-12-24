@@ -16,13 +16,13 @@ namespace GirAncora
         private readonly NotifyIcon _tray;
         private readonly HotkeyWindow _hotkey = new HotkeyWindow();
         private readonly SynchronizationContext _ui;
-        private readonly RegisteredWaitHandle _showWait;
+        private readonly RegisteredWaitHandle _showWait, _quitWait;
         private MiddleMouseHook _mouse;
         private EdgeWatcher _edge;
 
         public static Icon AppIcon { get; } = LoadIcon();
 
-        public TrayApp(EventWaitHandle showEvent, bool startHidden)
+        public TrayApp(EventWaitHandle showEvent, EventWaitHandle quitEvent, bool startHidden)
         {
             if (!(SynchronizationContext.Current is WindowsFormsSynchronizationContext))
                 SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
@@ -42,6 +42,7 @@ namespace GirAncora
             ApplyTriggers();
             _showWait = ThreadPool.RegisterWaitForSingleObject(showEvent,
                 (s, t) => _ui.Post(_ => _dock.ShowCentered(), null), null, Timeout.Infinite, false);
+            _quitWait = ThreadPool.RegisterWaitForSingleObject(quitEvent, (s, t) => _ui.Post(_ => ExitThread(), null), null, Timeout.Infinite, true);
 
             SystemEvents.UserPreferenceChanged += OnPreferenceChanged;
             Autostart.ImportKreisDock();
@@ -117,6 +118,7 @@ namespace GirAncora
         {
             SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
             _showWait.Unregister(null);
+            _quitWait.Unregister(null);
             _tray.Visible = false;
             _mouse?.Dispose();
             _edge?.Dispose();

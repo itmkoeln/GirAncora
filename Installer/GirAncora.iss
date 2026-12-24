@@ -1,0 +1,102 @@
+; Installer für GirAncora (Inno Setup 6.7 oder neuer)
+; ISCC.exe Installer\GirAncora.iss /DArch=x64 /DVersion=1.0.0 /DExe=pfad\GirAncora.exe /DNotices=pfad\THIRD-PARTY-NOTICES.txt
+
+#ifndef Arch
+  #define Arch "x64"
+#endif
+#ifndef Version
+  #define Version "0.0.0-test"
+#endif
+#ifndef Exe
+  #define Exe "..\Veroeffentlicht\Eigenstaendig-" + Arch + "\GirAncora.exe"
+#endif
+#ifndef Notices
+  #define Notices "..\THIRD-PARTY-NOTICES.txt"
+#endif
+#define Zahl Pos("-", Version) > 0 ? Copy(Version, 1, Pos("-", Version) - 1) : Version
+
+[Setup]
+AppId={{8B2C6E0D-6B0F-4B0B-9C57-6E1B7C2F5A41}
+AppName=GirAncora
+AppVersion={#Version}
+AppVerName=GirAncora {#Version}
+AppPublisher=Thomas Müller (itm)
+AppCopyright=Copyright © 2026 Thomas Müller (itm)
+AppPublisherURL=https://github.com/itmkoeln/GirAncora
+AppSupportURL=https://github.com/itmkoeln/GirAncora/issues
+AppUpdatesURL=https://github.com/itmkoeln/GirAncora-Releases/releases/latest
+VersionInfoVersion={#Zahl}
+DefaultDirName={autopf}\GirAncora
+DefaultGroupName=GirAncora
+DisableProgramGroupPage=yes
+DisableWelcomePage=no
+UninstallDisplayIcon={app}\GirAncora.exe
+UninstallDisplayName=GirAncora
+LicenseFile=..\LICENSE.txt
+OutputDir=..\ausgabe
+OutputBaseFilename=GirAncora-Setup-{#Arch}
+; Windows 10 1607 bzw. Server 2016
+MinVersion=10.0.14393
+#if Arch == "ARM64"
+ArchitecturesAllowed=arm64
+ArchitecturesInstallIn64BitMode=arm64
+#else
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+#endif
+; Fragt: nur für mich (ohne Administratorrechte) oder für alle Benutzer
+PrivilegesRequired=lowest
+PrivilegesRequiredOverridesAllowed=dialog commandline
+Compression=lzma2/ultra64
+SolidCompression=yes
+CloseApplications=no
+; Immer dunkel
+WizardStyle=modern dark
+WizardImageFile=Bilder\Seite-*.png
+WizardSmallImageFile=Bilder\Symbol-*.png
+SetupIconFile=..\GirAncora\GirAncora.ico
+
+[Languages]
+Name: "de"; MessagesFile: "compiler:Languages\German.isl"
+Name: "en"; MessagesFile: "compiler:Default.isl"
+Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "pt"; MessagesFile: "compiler:Languages\Portuguese.isl"
+Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
+
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+Name: "autostart"; Description: "{cm:AutoStartProgram,GirAncora}"; GroupDescription: "{cm:AutoStartProgramGroupDescription}"; Check: not IsAdminInstallMode
+
+[Files]
+Source: "{#Exe}"; DestDir: "{app}"; DestName: "GirAncora.exe"; Flags: ignoreversion
+Source: "..\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Notices}"; DestDir: "{app}"; DestName: "THIRD-PARTY-NOTICES.txt"; Flags: ignoreversion
+; Lizenz der Inno-Setup-Version, mit der dieser Installer gebaut wurde; erscheint auch unter "Info und Lizenzen"
+Source: "{#CompilerPath}\license.txt"; DestDir: "{app}\Licenses"; DestName: "Inno Setup (Installer).txt"; Flags: ignoreversion
+
+[Icons]
+Name: "{autoprograms}\GirAncora"; Filename: "{app}\GirAncora.exe"
+Name: "{autodesktop}\GirAncora"; Filename: "{app}\GirAncora.exe"; Tasks: desktopicon
+
+[Registry]
+; Derselbe Eintrag wie "Mit Windows starten" in den Einstellungen des Programms
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "GirAncora"; ValueData: """{app}\GirAncora.exe"" --tray"; Tasks: autostart
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "GirAncora"; Flags: uninsdeletevalue; Check: not IsAdminInstallMode
+
+[Run]
+Filename: "{app}\GirAncora.exe"; Description: "{cm:LaunchProgram,GirAncora}"; Flags: nowait postinstall skipifsilent
+
+[UninstallRun]
+Filename: "{app}\GirAncora.exe"; Parameters: "--quit"; RunOnceId: "Beenden"; Flags: waituntilterminated
+
+[Code]
+{ Laufendes Dock vor einem Update beenden, sonst ist die EXE gesperrt }
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Ergebnis: Integer;
+begin
+  Result := '';
+  if FileExists(ExpandConstant('{app}\GirAncora.exe')) then
+    Exec(ExpandConstant('{app}\GirAncora.exe'), '--quit', '', SW_HIDE, ewWaitUntilTerminated, Ergebnis);
+end;

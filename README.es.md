@@ -58,3 +58,5 @@ Los textos están en `GirAncora/Texte/Strings*.resx`. La compilación en GitHub 
 ## Licencia
 
 MIT, véase [LICENSE.txt](LICENSE.txt). Los avisos sobre los componentes incluidos se generan a partir de los paquetes .NET realmente usados; están en el programa, en **Acerca de y licencias**, y en cada versión como `THIRD-PARTY-NOTICES.txt`.
+
+© 2026 Thomas Müller (itm)

@@ -3,3 +3,5 @@ Veroeffentlicht/
 bin/
 obj/
 *.user
+__pycache__/
+ausgabe/

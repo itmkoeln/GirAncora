@@ -9,6 +9,7 @@ namespace GirAncora
     {
         private const string MutexName = @"Local\GirAncora.Instanz";
         private const string ShowEventName = @"Local\GirAncora.Anzeigen";
+        private const string QuitEventName = @"Local\GirAncora.Beenden";
 
         [STAThread]
         private static void Main(string[] args)
@@ -20,8 +21,21 @@ namespace GirAncora
                 return;
             }
 
+            // "--quit": laufende Instanz dieser Sitzung beenden (benutzt der Installer bei Update und Deinstallation)
+            if (args.Length == 1 && args[0] == "--quit")
+            {
+                if (EventWaitHandle.TryOpenExisting(QuitEventName, out EventWaitHandle running))
+                    using (running)
+                    {
+                        running.Set();
+                        for (int i = 0; i < 50 && Mutex.TryOpenExisting(MutexName, out Mutex still); i++) { still.Dispose(); Thread.Sleep(100); }
+                    }
+                return;
+            }
+
             using (var mutex = new Mutex(true, MutexName, out bool isFirst))
             using (var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName))
+            using (var quitEvent = new EventWaitHandle(false, EventResetMode.AutoReset, QuitEventName))
             {
                 if (!isFirst)
                 {
@@ -37,7 +51,7 @@ namespace GirAncora
                 Application.ThreadException += (s, e) => Dialogs.Error(null, L.T("UnexpectedError") + "\n" + e.Exception.Message);
 
                 bool startHidden = args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
-                using (var app = new TrayApp(showEvent, startHidden))
+                using (var app = new TrayApp(showEvent, quitEvent, startHidden))
                     Application.Run(app);
 
                 GC.KeepAlive(mutex);

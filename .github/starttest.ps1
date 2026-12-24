@@ -1,7 +1,7 @@
 # Startet das Dock auf dem Build-Rechner, öffnet in jeder Sprache App-Liste, Einstellungen und
 # Lizenzen und schlägt fehl, wenn das Programm abstürzt oder ein Fenster nicht aufgeht.
 # Achtung: löscht %APPDATA%\GirAncora, also nicht auf dem eigenen Rechner ausführen.
-param([Parameter(Mandatory)][string]$Exe, [string]$Bilder = 'starttest')
+param([Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$Setup, [string]$Bilder = 'starttest')
 $ErrorActionPreference = 'Stop'
 if (-not $env:GITHUB_ACTIONS) { throw 'Nur für GitHub Actions: Der Test löscht %APPDATA%\GirAncora.' }
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -102,3 +102,32 @@ foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr') {
     Stop-Process $prozess; $prozess.WaitForExit()
 }
 Write-Host "Alle Sprachen geprüft, $apps Apps gefunden."
+
+# 3. Installer: ansehen, installieren, über die laufende Version drüber installieren, deinstallieren
+$assistent = Start-Process (Resolve-Path $Setup) -ArgumentList '/CURRENTUSER', '/LANG=de' -PassThru
+Start-Sleep 8; Bild 'setup-1-willkommen'
+if ($assistent.HasExited) { throw 'Der Installer ist sofort beendet worden.' }
+Get-Process 'GirAncora-Setup-x64*' -ErrorAction Ignore | Stop-Process -Force
+Start-Sleep 2
+
+function Still($datei, $argumente) {
+    $p = Start-Process $datei -ArgumentList (@('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART') + $argumente) -PassThru -Wait
+    if ($p.ExitCode) { throw "$datei meldet Fehler $($p.ExitCode)." }
+}
+$ordner = Join-Path $env:LOCALAPPDATA 'Programs\GirAncora'
+$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+Still (Resolve-Path $Setup) '/CURRENTUSER', '/TASKS=autostart'
+foreach ($datei in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'Licenses\Inno Setup (Installer).txt') {
+    if (-not (Test-Path (Join-Path $ordner $datei))) { throw "Nach der Installation fehlt $datei." }
+}
+if (-not (Get-ItemProperty $run).GirAncora) { throw 'Der Autostart-Eintrag fehlt.' }
+$Exe = Join-Path $ordner 'GirAncora.exe'
+Starten; Menue 7; Pruefen 'setup-2-installiert'
+Still (Resolve-Path $Setup) '/CURRENTUSER'
+if (-not $prozess.WaitForExit(3000)) { throw 'Das laufende Dock wurde beim Update nicht beendet.' }
+Starten; Pruefen 'setup-3-nach-update'
+Still (Join-Path $ordner 'unins000.exe')
+Start-Sleep 3
+if (Test-Path (Join-Path $ordner 'GirAncora.exe')) { throw 'Die Deinstallation hat GirAncora.exe nicht entfernt.' }
+if ((Get-ItemProperty $run).GirAncora) { throw 'Die Deinstallation hat den Autostart-Eintrag nicht entfernt.' }
+Write-Host 'Installer geprüft: Installation, Update bei laufendem Dock, Deinstallation.'
