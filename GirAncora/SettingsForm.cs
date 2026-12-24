@@ -31,8 +31,9 @@ namespace GirAncora
             AddPage(nav, L.T("PageLook"), FillLook);
             AddPage(nav, L.T("PageLayout"), FillShape);
             AddPage(nav, L.T("PageControl"), FillControl);
+            AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
             Controls.Add(Dialogs.OkCancel(this));
-            ClientSize = new Size(650, 465);
+            ClientSize = new Size(650, 505);
             ThemedControls.Apply(this);
             ShowPage(0);
             ResumeLayout(true);
@@ -43,7 +44,7 @@ namespace GirAncora
 
         private void AddPage(Control nav, string title, Action<TableLayoutPanel> fill)
         {
-            var page = new Panel { Location = new Point(144, 10), Size = new Size(496, 396), AutoScroll = true, Visible = false };
+            var page = new Panel { Location = new Point(144, 10), Size = new Size(496, 436), AutoScroll = true, Visible = false };
             TableLayoutPanel table = Dialogs.Table(2);
             table.Dock = DockStyle.Top;
             fill(table);
@@ -120,19 +121,8 @@ namespace GirAncora
 
         private void FillControl(TableLayoutPanel t)
         {
-            var mods = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
-            CheckBox ctrl = Mod(L.T("KeyCtrl"), Result.HotkeyCtrl), alt = Mod("Alt", Result.HotkeyAlt), shift = Mod(L.T("KeyShift"), Result.HotkeyShift), win = Mod("Win", Result.HotkeyWin);
-            mods.Controls.AddRange(new Control[] { ctrl, alt, shift, win });
-            Row(t, L.T("Hotkey"), mods);
-            _apply.Add(() => { Result.HotkeyCtrl = ctrl.Checked; Result.HotkeyAlt = alt.Checked; Result.HotkeyShift = shift.Checked; Result.HotkeyWin = win.Checked; });
-
-            var keys = new List<Keys> { Keys.Space, Keys.Oem5, Keys.Insert, Keys.Home, Keys.End, Keys.Pause };
-            for (Keys k = Keys.A; k <= Keys.Z; k++) keys.Add(k);
-            for (Keys k = Keys.D0; k <= Keys.D9; k++) keys.Add(k);
-            for (Keys k = Keys.F1; k <= Keys.F11; k++) keys.Add(k); // F12 ist für Debugger reserviert
-            if (!keys.Contains(Result.HotkeyKey)) keys.Add(Result.HotkeyKey);
-            Combo(t, "   " + L.T("HotkeyKey"), Result.HotkeyKey, v => Result.HotkeyKey = (Keys)v, keys.Select(k => new Choice { Value = k, Text = Settings.KeyName(k) }).ToArray());
-
+            Combo(t, L.T("OpenAt"), Result.OpenAt, v => Result.OpenAt = (OpenPosition)v,
+                new Choice { Value = OpenPosition.Last, Text = L.T("OpenAtLast") }, new Choice { Value = OpenPosition.Mouse, Text = L.T("OpenAtMouse") }, new Choice { Value = OpenPosition.Center, Text = L.T("OpenAtCenter") });
             Combo(t, L.T("MiddleButton"), Result.MiddleMouse, v => Result.MiddleMouse = (MiddleMouseMode)v,
                 new Choice { Value = MiddleMouseMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = MiddleMouseMode.Plain, Text = L.T("OpensDock") }, new Choice { Value = MiddleMouseMode.WithCtrl, Text = L.T("CtrlOpensDock") });
             Combo(t, L.T("ScreenEdge"), Result.Edge, v => Result.Edge = (EdgeMode)v,
@@ -143,9 +133,53 @@ namespace GirAncora
             Check(t, L.T("KeepOnScreen"), Result.KeepOnScreen, v => Result.KeepOnScreen = v);
             _autostart.Checked = Autostart.Enabled;
             Wide(t, _autostart);
+            Check(t, L.T("ShowAtStartup"), Result.ShowAtStartup, v => Result.ShowAtStartup = v);
         }
 
-        private static CheckBox Mod(string text, bool on) { return new CheckBox { Text = text, Checked = on, AutoSize = true }; }
+        private readonly Dictionary<DockAction, ShortcutBox> _shortcuts = new Dictionary<DockAction, ShortcutBox>();
+
+        private void FillShortcuts(TableLayoutPanel t)
+        {
+            var map = new ShortcutMap(Result.Shortcuts);
+            foreach (DockAction action in ShortcutMap.Actions)
+            {
+                var box = new ShortcutBox(action == DockAction.ToggleDock) { Width = 190, Margin = new Padding(3, 3, 3, 1) };
+                box.SetShortcut(map[action]);
+                _shortcuts[action] = box;
+                var clear = new Button { Text = "✕", Width = 30, Height = box.PreferredSize.Height + 2, Margin = new Padding(0, 2, 0, 0), TabStop = false };
+                clear.Click += (s, e) => box.SetShortcut(default(Shortcut));
+                var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+                row.Controls.Add(box); row.Controls.Add(clear);
+                Row(t, ShortcutMap.Name(action), row);
+            }
+            var reset = new Button { Text = L.T("ShortcutsReset"), AutoSize = true, MinimumSize = new Size(190, 26), Margin = new Padding(3, 6, 0, 0) };
+            reset.Click += (s, e) => { foreach (DockAction action in ShortcutMap.Actions) _shortcuts[action].SetShortcut(ShortcutMap.Default(action)); };
+            Row(t, "", reset);
+        }
+
+        /// <summary>Prüft die Belegung; null = in Ordnung.</summary>
+        private string CheckShortcuts()
+        {
+            foreach (KeyValuePair<DockAction, ShortcutBox> a in _shortcuts)
+            {
+                Shortcut value = a.Value.GetShortcut();
+                if (value.IsEmpty) continue;
+                bool functionKey = value.Key >= Keys.F1 && value.Key <= Keys.F24;
+                if (a.Key == DockAction.ToggleDock)
+                {
+                    // Ohne Zusatztaste ließe sich diese Taste sonst nirgends mehr tippen.
+                    if (!value.HasModifier && !functionKey) return L.T("HotkeyNeedsModifier");
+                    if ((value.Keys & Keys.Modifiers) == Keys.Shift && !value.Win && value.TypesText) return L.T("HotkeyNeedsModifier");
+                    continue;
+                }
+                if (value.TypesText) return L.T("ShortcutTypesText", value, ShortcutMap.Name(a.Key));
+                foreach (KeyValuePair<DockAction, ShortcutBox> b in _shortcuts)
+                    if (b.Key > a.Key && b.Value.GetShortcut().Equals(value))
+                        return L.T("ShortcutTwice", value, ShortcutMap.Name(a.Key), ShortcutMap.Name(b.Key));
+            }
+            return null;
+        }
+
 
         private static void Row(TableLayoutPanel t, string caption, Control input)
         {
@@ -201,15 +235,16 @@ namespace GirAncora
             base.OnFormClosing(e);
             if (DialogResult != DialogResult.OK) return;
             foreach (Action apply in _apply) apply();
-            bool hasModifier = Result.HotkeyCtrl || Result.HotkeyAlt || Result.HotkeyShift || Result.HotkeyWin;
-            bool functionKey = Result.HotkeyKey >= Keys.F1 && Result.HotkeyKey <= Keys.F11;
-            if (!hasModifier && !functionKey)
+            string problem = CheckShortcuts();
+            if (problem != null)
             {
-                // Sonst ließe sich z. B. die Leertaste nirgends mehr tippen.
-                Dialogs.Error(this, L.T("HotkeyNeedsModifier"));
+                Dialogs.Error(this, problem);
                 e.Cancel = true;
                 return;
             }
+            var map = new ShortcutMap(null);
+            foreach (KeyValuePair<DockAction, ShortcutBox> a in _shortcuts) map[a.Key] = a.Value.GetShortcut();
+            Result.Shortcuts = map.ToBindings();
             try { if (_autostart.Checked != Autostart.Enabled) Autostart.Enabled = _autostart.Checked; }
             catch (Exception ex) when (ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is System.IO.IOException)
             {

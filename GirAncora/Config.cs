@@ -14,6 +14,7 @@ namespace GirAncora
     public enum MiddleMouseMode { Off, Plain, WithCtrl }
     public enum EdgeMode { Off, Left, Right, Top, Bottom, Any }
     public enum ThemeMode { System, Dark, Light, Custom }
+    public enum OpenPosition { Last, Mouse, Center }
     public enum LabelMode { Hover, Always, Never }
 
     /// <summary>Ein Eintrag im Dock: Verknüpfung, Gruppe oder live angezeigter Ordner.</summary>
@@ -63,16 +64,24 @@ namespace GirAncora
         public bool CheckContrast { get; set; } = true;
         public string BackgroundImage { get; set; }
 
-        public bool HotkeyCtrl { get; set; } = true;
-        public bool HotkeyAlt { get; set; } = true;
-        public bool HotkeyShift { get; set; }
-        public bool HotkeyWin { get; set; }
-        public Keys HotkeyKey { get; set; } = Keys.Space;
+        /// <summary>Vom Standard abweichende Tastenkombinationen.</summary>
+        public List<ShortcutBinding> Shortcuts { get; set; } = new List<ShortcutBinding>();
         public MiddleMouseMode MiddleMouse { get; set; } = MiddleMouseMode.Off;
         public EdgeMode Edge { get; set; } = EdgeMode.Off;
 
-        public bool HideAfterLaunch { get; set; } = true;
-        public bool HideOnFocusLoss { get; set; } = true;
+        /// <summary>Stand der Einstellungen; ältere Dateien werden in Upgrade angepasst.</summary>
+        public int Revision { get; set; }
+
+        public OpenPosition OpenAt { get; set; } = OpenPosition.Last;
+        /// <summary>Zuletzt benutzte Mitte des Docks in Bildschirmpixeln.</summary>
+        public int? LastX { get; set; }
+        public int? LastY { get; set; }
+        /// <summary>Beim Start mit Windows gleich anzeigen statt nur im Infobereich.</summary>
+        public bool ShowAtStartup { get; set; } = true;
+
+        // Beides aus: Das Dock bleibt dauerhaft offen und im Vordergrund.
+        public bool HideAfterLaunch { get; set; }
+        public bool HideOnFocusLoss { get; set; }
         public bool KeepOnScreen { get; set; } = true;
         public bool Animations { get; set; } = true;
 
@@ -88,26 +97,19 @@ namespace GirAncora
             BackOpacity = Clamp(BackOpacity, 0, 100);
         }
 
-        public string HotkeyText
+        [XmlIgnore] public bool AlwaysOpen
         {
-            get
-            {
-                var parts = new List<string>();
-                if (HotkeyCtrl) parts.Add(L.T("KeyCtrl"));
-                if (HotkeyAlt) parts.Add("Alt");
-                if (HotkeyShift) parts.Add(L.T("KeyShift"));
-                if (HotkeyWin) parts.Add("Win");
-                parts.Add(KeyName(HotkeyKey));
-                return string.Join("+", parts);
-            }
+            get => !HideAfterLaunch && !HideOnFocusLoss;
+            set { HideAfterLaunch = HideOnFocusLoss = !value; }
         }
 
-        public static string KeyName(Keys key)
+        /// <summary>Bis 1.0.0 waren beide Ausblende-Optionen an; ab 1.1.0 bleibt das Dock standardmäßig offen.</summary>
+        public bool Upgrade()
         {
-            if (key == Keys.Space) return L.T("KeySpace");
-            if (key == Keys.Oem5) return "^";
-            if (key >= Keys.D0 && key <= Keys.D9) return ((int)(key - Keys.D0)).ToString();
-            return key.ToString();
+            if (Revision >= 2) return false;
+            Revision = 2;
+            AlwaysOpen = true;
+            return true;
         }
 
         public Settings Clone() { return (Settings)MemberwiseClone(); }
@@ -125,7 +127,7 @@ namespace GirAncora
     internal static class ConfigStore
     {
         public static string DataDir { get; } = FindDataDir();
-        public static string LinksDir => Path.Combine(DataDir, L.T("EdgeLeft"));
+        public static string LinksDir => Path.Combine(DataDir, "Links");
         private static string ConfigFile => Path.Combine(DataDir, "GirAncora.xml");
         private static string BackupFile => ConfigFile + ".bak";
 
@@ -177,7 +179,7 @@ namespace GirAncora
             if (!File.Exists(oldFile)) return;
             try
             {
-                string oldLinks = Path.Combine(oldDir, L.T("EdgeLeft"));
+                string oldLinks = Path.Combine(oldDir, "Links");
                 if (oldDir != DataDir && Directory.Exists(oldLinks))
                     foreach (string link in Directory.GetFiles(oldLinks))
                         File.Copy(link, Path.Combine(LinksDir, Path.GetFileName(link)), true);
@@ -203,11 +205,25 @@ namespace GirAncora
                     if (config.Settings == null) config.Settings = new Settings();
                     if (config.Root == null) config.Root = new DockItem { Kind = ItemKind.Group };
                     config.Settings.Normalize();
+                    if (config.Settings.Revision < 2) ReadOldHotkey(file, config.Settings);
                     return config;
                 }
             }
             catch (InvalidOperationException) { return null; }
             catch (IOException) { return null; }
+        }
+
+        /// <summary>Tastenkombination aus Dateien der Version 1.0.0.</summary>
+        private static void ReadOldHotkey(string file, Settings settings)
+        {
+            System.Xml.Linq.XElement old = System.Xml.Linq.XDocument.Load(file).Root?.Element("Settings");
+            if (old?.Element("HotkeyKey") == null || !Enum.TryParse(old.Element("HotkeyKey").Value, out Keys key)) return;
+            bool On(string name) => (string)old.Element(name) == "true";
+            if (On("HotkeyCtrl")) key |= Keys.Control;
+            if (On("HotkeyAlt")) key |= Keys.Alt;
+            if (On("HotkeyShift")) key |= Keys.Shift;
+            var map = new ShortcutMap(settings.Shortcuts) { [DockAction.ToggleDock] = new Shortcut(key, On("HotkeyWin")) };
+            settings.Shortcuts = map.ToBindings();
         }
 
         public static void Save(DockConfig config)

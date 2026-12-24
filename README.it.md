@@ -12,7 +12,7 @@ Il nome unisce *giro* e *ancora*: l'ancora a cui si aggancia un dock, ma anche ¬
 
 | Azione | Effetto |
 |---|---|
-| Ctrl+Alt+Spazio | Apre o chiude il dock sul puntatore del mouse |
+| Ctrl+Alt+Spazio | Apre o chiude il dock |
 | Rotellina, tasti freccia | Ruota |
 | Ctrl+rotellina | Cambia la trasparenza |
 | Clic | Avvia un elemento, apre un gruppo o una cartella |
@@ -25,6 +25,8 @@ Il nome unisce *giro* e *ancora*: l'ancora a cui si aggancia un dock, ma anche ¬
 | Trascinare il centro o un'area libera | Sposta il dock |
 | Clic destro | Menu con tutte le funzioni |
 | F2, Canc | Modifica, rimuove |
+
+Tutti i tasti si possono cambiare in **Impostazioni > Scorciatoie**. Il dock si avvia con Windows, appare nell'ultima posizione e resta in primo piano; entrambe le opzioni si trovano in **Controlli**.
 
 ## Colori e leggibilit√†
 
@@ -47,8 +49,8 @@ Apri `GirAncora.slnx` in Visual Studio 2026 (carico di lavoro **Sviluppo per des
 Inserisci le modifiche in `CHANGELOG.md`, poi invia un tag. GitHub compila i file EXE, li prova su Windows in tutte le lingue e li pubblica in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Serve un secret `RELEASES_TOKEN` valido.
 
 ```
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 ## Traduzioni

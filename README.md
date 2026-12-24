@@ -12,7 +12,7 @@ Der Name verbindet italienisch *giro* (Kreis) und *ancora* (Anker); „gira anco
 
 | Aktion | Wirkung |
 |---|---|
-| Strg+Alt+Leertaste | Dock am Mauszeiger öffnen oder schließen |
+| Strg+Alt+Leertaste | Dock öffnen oder schließen |
 | Mausrad, Pfeiltasten | Drehen |
 | Strg+Mausrad | Transparenz ändern |
 | Klick | Starten, Gruppe oder Ordner öffnen |
@@ -25,6 +25,8 @@ Der Name verbindet italienisch *giro* (Kreis) und *ancora* (Anker); „gira anco
 | Mitte oder freie Fläche ziehen | Dock verschieben |
 | Rechtsklick | Menü mit allen Funktionen |
 | F2, Entf | Bearbeiten, entfernen |
+
+Alle Tasten lassen sich unter **Einstellungen > Tastenkürzel** ändern. Das Dock startet mit Windows, erscheint an seiner letzten Position und bleibt im Vordergrund; beides ist unter **Bedienung** einstellbar.
 
 ## Farben und Erkennbarkeit
 
@@ -47,8 +49,8 @@ Einträge und Einstellungen liegen in `%APPDATA%\GirAncora`. Liegt neben der EXE
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 ## Übersetzen

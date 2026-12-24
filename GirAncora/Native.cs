@@ -41,8 +41,15 @@ namespace GirAncora
         [DllImport("user32.dll")] public static extern int GetWindowThreadProcessId(IntPtr hwnd, IntPtr pid);
         [DllImport("user32.dll")] public static extern bool AttachThreadInput(int from, int to, bool attach);
         [DllImport("user32.dll")] public static extern bool AllowSetForegroundWindow(int pid);
+        [DllImport("user32.dll")] public static extern bool ReleaseCapture();
+        [DllImport("user32.dll", EntryPoint = "SendMessageW")] public static extern IntPtr SendMessage(IntPtr hwnd, int msg, IntPtr w, IntPtr l);
         [DllImport("kernel32.dll")] public static extern int GetCurrentThreadId();
         [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int key);
+        [DllImport("user32.dll", EntryPoint = "MapVirtualKeyW")] public static extern int MapVirtualKey(int code, int type);
+        [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int w, int h, int flags);
+
+        /// <summary>Hält ein Fenster über allen anderen, ohne ihnen den Fokus zu nehmen.</summary>
+        public static void KeepOnTop(IntPtr hwnd) { SetWindowPos(hwnd, new IntPtr(-1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10); }
 
         // ---- Hotkey und Maus-Hook ----
         [DllImport("user32.dll", SetLastError = true)] public static extern bool RegisterHotKey(IntPtr hwnd, int id, int mods, int vk);

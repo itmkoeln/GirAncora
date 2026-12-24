@@ -128,11 +128,20 @@ namespace GirAncora
         private const int Columns = 128, Rows = 72;
         private Rectangle _area;
         private Color[] _grid;
+        private bool[] _covered; // Punkte, auf denen das Dock selbst liegt
 
-        /// <summary>Muss aufgerufen werden, solange das Dock nicht sichtbar ist.</summary>
-        public void Capture(Rectangle monitor)
+        /// <summary>Ist das Dock sichtbar, wird seine eigene Fläche (dock) ausgelassen und nur die Umgebung gemessen.</summary>
+        public void Capture(Rectangle monitor, Rectangle dock = default(Rectangle))
         {
             _grid = null;
+            _covered = new bool[Columns * Rows];
+            if (!dock.IsEmpty)
+                for (int i = 0; i < _covered.Length; i++)
+                {
+                    Point p = CellCenter(monitor, i);
+                    double dx = (p.X - dock.X - dock.Width / 2.0) / (dock.Width / 2.0 + 4), dy = (p.Y - dock.Y - dock.Height / 2.0) / (dock.Height / 2.0 + 4);
+                    _covered[i] = dx * dx + dy * dy <= 1;
+                }
             _area = monitor;
             IntPtr screen = Native.GetDC(IntPtr.Zero);
             if (screen == IntPtr.Zero) return;
@@ -162,21 +171,20 @@ namespace GirAncora
             }
         }
 
+        private static Point CellCenter(Rectangle area, int i)
+        {
+            return new Point(area.X + (2 * (i % Columns) + 1) * area.Width / (2 * Columns), area.Y + (2 * (i / Columns) + 1) * area.Height / (2 * Rows));
+        }
+
         /// <summary>Dunkle und helle Stellen (5. und 95. Perzentil) in einem Bereich; ohne Messung Schwarz und Weiß.</summary>
         public Color[] Extremes(Rectangle region)
         {
-            if (_grid != null)
+            // Reicht die freie Fläche unter dem Dock nicht (es liegt ja selbst dort), die nahe Umgebung dazunehmen.
+            for (int step = 0; _grid != null && step < 4; step++)
             {
-                var found = new List<Color>();
-                for (int y = 0; y < Rows; y++)
-                    for (int x = 0; x < Columns; x++)
-                        if (region.Contains(_area.X + (2 * x + 1) * _area.Width / (2 * Columns), _area.Y + (2 * y + 1) * _area.Height / (2 * Rows)))
-                            found.Add(_grid[y * Columns + x]);
-                if (found.Count > 0)
-                {
-                    found = found.OrderBy(Contrast.Luminance).ToList();
-                    return new[] { found[found.Count / 20], found[found.Count - 1 - found.Count / 20] };
-                }
+                List<Color> found = _grid.Where((c, i) => !_covered[i] && region.Contains(CellCenter(_area, i))).OrderBy(Contrast.Luminance).ToList();
+                if (found.Count >= 20) return new[] { found[found.Count / 20], found[found.Count - 1 - found.Count / 20] };
+                region.Inflate(region.Width / 6, region.Height / 6);
             }
             return new[] { Color.Black, Color.White };
         }

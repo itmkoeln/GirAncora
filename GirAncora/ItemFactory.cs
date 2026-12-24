@@ -53,7 +53,10 @@ namespace GirAncora
 
         private static bool IsCopiedLink(string path)
         {
-            return path.StartsWith(ConfigStore.LinksDir + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+            // Ganzer Datenordner statt nur "Links": In 1.0.0 hieß der Unterordner je nach Sprache anders.
+            string ext = Path.GetExtension(path);
+            return path.StartsWith(ConfigStore.DataDir + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+                && (ext.Equals(".lnk", StringComparison.OrdinalIgnoreCase) || ext.Equals(".url", StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>Räumt die eigenen Verknüpfungskopien eines entfernten Eintrags auf; Originale bleiben unberührt.</summary>

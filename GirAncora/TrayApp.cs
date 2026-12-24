@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
@@ -36,20 +37,23 @@ namespace GirAncora
             _dock.ExitRequested += ExitThread;
 
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
-            _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _dock.ShowCentered(); };
+            _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _dock.ShowDock(); };
 
             _hotkey.Pressed += _dock.Toggle;
             ApplyTriggers();
             _showWait = ThreadPool.RegisterWaitForSingleObject(showEvent,
-                (s, t) => _ui.Post(_ => _dock.ShowCentered(), null), null, Timeout.Infinite, false);
+                (s, t) => _ui.Post(_ => _dock.ShowDock(), null), null, Timeout.Infinite, false);
             _quitWait = ThreadPool.RegisterWaitForSingleObject(quitEvent, (s, t) => _ui.Post(_ => ExitThread(), null), null, Timeout.Infinite, true);
 
             SystemEvents.UserPreferenceChanged += OnPreferenceChanged;
             Autostart.ImportKreisDock();
-            if (firstRun) _dock.SaveConfig();
+            Autostart.RepairPath();
+            SystemEvents.DisplaySettingsChanged += OnScreensChanged;
+            bool upgraded = _config.Settings.Upgrade();
+            if (firstRun || upgraded) { Autostart.EnableOnce(); _dock.SaveConfig(); }
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
-            else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", _config.Settings.HotkeyText), ToolTipIcon.Info);
-            if (!startHidden) _ui.Post(_ => _dock.ShowCentered(), null);
+            else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", HotkeyText()), ToolTipIcon.Info);
+            if (!startHidden || _config.Settings.ShowAtStartup) _ui.Post(_ => _dock.ShowDock(), null);
         }
 
         /// <summary>Wechsel zwischen Hell und Dunkel, Akzentfarbe oder Kontrastdesign.</summary>
@@ -60,11 +64,15 @@ namespace GirAncora
                 _ui.Post(_ => { if (!_dock.IsDisposed) _dock.ThemeChanged(); }, null);
         }
 
+        private string HotkeyText() { return new ShortcutMap(_config.Settings.Shortcuts)[DockAction.ToggleDock].ToString(); }
+
+        private void OnScreensChanged(object sender, EventArgs e) { _ui.Post(_ => { if (!_dock.IsDisposed) _dock.ScreensChanged(); }, null); }
+
         private ContextMenuStrip BuildMenu()
         {
             var menu = new ContextMenuStrip();
             ThemedControls.Style(menu);
-            ToolStripItem show = menu.Items.Add(L.T("ShowDock"), null, (s, e) => _dock.ShowCentered());
+            ToolStripItem show = menu.Items.Add(L.T("ShowDock"), null, (s, e) => _dock.ShowDock());
             show.Font = new Font(show.Font, FontStyle.Bold);
             menu.Items.Add(L.T("SettingsMenu"), null, (s, e) => OpenSettings());
             menu.Items.Add(L.T("AboutMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(); }));
@@ -77,11 +85,11 @@ namespace GirAncora
         private void ApplyTriggers()
         {
             Settings s = _config.Settings;
-            string tip = "GirAncora (" + s.HotkeyText + ")";
+            string tip = "GirAncora (" + HotkeyText() + ")";
             _tray.Text = tip.Length < 64 ? tip : "GirAncora";
-            if (!_hotkey.Register(s))
+            if (!_hotkey.Register(new ShortcutMap(s.Shortcuts)[DockAction.ToggleDock]))
                 _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"),
-                    L.T("HotkeyTaken", s.HotkeyText), ToolTipIcon.Warning);
+                    L.T("HotkeyTaken", HotkeyText()), ToolTipIcon.Warning);
 
             _mouse?.Dispose();
             _mouse = s.MiddleMouse == MiddleMouseMode.Off ? null
@@ -93,6 +101,7 @@ namespace GirAncora
         private void OpenSettings()
         {
             if (_dock.DialogOpen) return;
+            _hotkey.Unregister(); // sonst ließe sich die aktuelle Kombination nicht erneut eingeben
             _dock.RunDialog(() =>
             {
                 using (var form = new SettingsForm(_config.Settings.Clone()))
@@ -100,7 +109,10 @@ namespace GirAncora
                     form.TransparencyChanged += percent => _dock.PreviewTransparency(percent);
                     _dock.PlaceBeside(form);
                     bool ok = form.ShowDialog(_dock.Visible ? _dock : null) == DialogResult.OK;
-                    if (!ok) { _dock.PreviewTransparency(null); return; }
+                    if (!ok) { _dock.PreviewTransparency(null); _hotkey.Register(new ShortcutMap(_config.Settings.Shortcuts)[DockAction.ToggleDock]); return; }
+                    // Position kann sich nicht geändert haben, wird aber vom Dock geführt
+                    form.Result.LastX = _config.Settings.LastX;
+                    form.Result.LastY = _config.Settings.LastY;
                     _config.Settings = form.Result;
                     _dock.PreviewTransparency(null);
                     _dock.SaveConfig();
@@ -116,6 +128,7 @@ namespace GirAncora
 
         protected override void ExitThreadCore()
         {
+            SystemEvents.DisplaySettingsChanged -= OnScreensChanged;
             SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
             _showWait.Unregister(null);
             _quitWait.Unregister(null);
@@ -154,6 +167,36 @@ namespace GirAncora
                 }
             }
             catch (Exception ex) when (ex is UnauthorizedAccessException || ex is System.Security.SecurityException) { }
+        }
+
+        /// <summary>
+        /// Schaltet den Autostart einmalig ein. Nicht im portablen Betrieb und nicht, wenn der
+        /// Installer die Frage schon gestellt hat.
+        /// </summary>
+        public static void EnableOnce()
+        {
+            if (Directory.Exists(Path.Combine(AppContext.BaseDirectory, "Data"))) return;
+            try
+            {
+                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(@"Software\GirAncora"))
+                    if (k?.GetValue("AutostartAsked") != null) return;
+                Enabled = true;
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is IOException) { }
+        }
+
+        /// <summary>Die portable EXE trägt die Version im Namen: Nach einem Wechsel zeigt der Eintrag sonst ins Leere.</summary>
+        public static void RepairPath()
+        {
+            try
+            {
+                string command;
+                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(RunKey)) command = k?.GetValue("GirAncora") as string;
+                if (command == null) return;
+                string path = command.Split('"').Skip(1).FirstOrDefault() ?? "";
+                if (!File.Exists(path)) Enabled = true;
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is IOException) { }
         }
 
         public static bool Enabled

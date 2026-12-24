@@ -15,9 +15,6 @@
   <data name="ExitApp" xml:space="preserve"><value>Salir de GirAncora</value></data>
   <data name="AboutMenu" xml:space="preserve"><value>Acerca de y licencias…</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>Acerca de y licencias</value></data>
-  <data name="AboutVersion" xml:space="preserve"><value>Versión {0}, {1}</value></data>
-  <data name="AboutLicense" xml:space="preserve"><value>Software libre con licencia MIT. Componentes incluidos y sus licencias:</value></data>
-  <data name="Close" xml:space="preserve"><value>Cerrar</value></data>
   <data name="HotkeyTakenTitle" xml:space="preserve"><value>Atajo de teclado ocupado</value></data>
   <data name="HotkeyTaken" xml:space="preserve"><value>{0} ya lo usa otro programa. Cámbialo en la configuración.</value></data>
   <data name="ConfigFromBackup" xml:space="preserve"><value>No se pudo leer la configuración. Se ha cargado la última copia de seguridad.</value></data>
@@ -45,7 +42,6 @@
   <data name="NewGroupMenu" xml:space="preserve"><value>Nuevo grupo…</value></data>
   <data name="NewGroup" xml:space="preserve"><value>Nuevo grupo</value></data>
   <data name="Group" xml:space="preserve"><value>Grupo</value></data>
-  <data name="KeepOpen" xml:space="preserve"><value>Mantener abierto</value></data>
   <data name="Hide" xml:space="preserve"><value>Ocultar</value></data>
   <data name="LiveFolderHint" xml:space="preserve"><value>El contenido de esta carpeta aparece en el dock y siempre está actualizado.</value></data>
   <data name="RemoveGroupQuestion" xml:space="preserve"><value>¿Quitar del dock el grupo "{0}" (elementos: {1})?</value></data>
@@ -100,8 +96,6 @@
   <data name="Never" xml:space="preserve"><value>Nunca</value></data>
   <data name="CheckContrast" xml:space="preserve"><value>Comprobar la legibilidad sobre el fondo</value></data>
   <data name="Animations" xml:space="preserve"><value>Animaciones (siempre desactivadas en Escritorio remoto)</value></data>
-  <data name="Hotkey" xml:space="preserve"><value>Atajo de teclado</value></data>
-  <data name="HotkeyKey" xml:space="preserve"><value>con la tecla</value></data>
   <data name="KeyCtrl" xml:space="preserve"><value>Ctrl</value></data>
   <data name="KeyShift" xml:space="preserve"><value>Mayús</value></data>
   <data name="KeySpace" xml:space="preserve"><value>Espacio</value></data>
@@ -119,8 +113,50 @@
   <data name="HideOnClickOutside" xml:space="preserve"><value>Ocultar al hacer clic fuera</value></data>
   <data name="KeepOnScreen" xml:space="preserve"><value>Mantener siempre completo en la pantalla</value></data>
   <data name="StartWithWindows" xml:space="preserve"><value>Iniciar con Windows</value></data>
-  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Marca al menos Ctrl, Alt, Mayús o Win. Sin ellas solo se pueden usar F1 a F11.</value></data>
   <data name="AutostartFailed" xml:space="preserve"><value>No se pudo cambiar el inicio automático:</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>El atajo para abrir el dock vale en todo Windows y por eso necesita Ctrl, Alt o Win. Solo las teclas de función valen solas.</value></data>
+  <data name="KeepOpen" xml:space="preserve"><value>Siempre abierto y en primer plano</value></data>
+  <data name="PageShortcuts" xml:space="preserve"><value>Atajos</value></data>
+  <data name="OpenAt" xml:space="preserve"><value>Abrir el dock</value></data>
+  <data name="OpenAtLast" xml:space="preserve"><value>En la última posición</value></data>
+  <data name="OpenAtMouse" xml:space="preserve"><value>Junto al puntero</value></data>
+  <data name="OpenAtCenter" xml:space="preserve"><value>En el centro de la pantalla</value></data>
+  <data name="ShowAtStartup" xml:space="preserve"><value>Mostrar al iniciar Windows</value></data>
+  <data name="ActionToggleDock" xml:space="preserve"><value>Abrir/cerrar el dock (global)</value></data>
+  <data name="ActionRotateLeft" xml:space="preserve"><value>Girar a la izquierda</value></data>
+  <data name="ActionRotateRight" xml:space="preserve"><value>Girar a la derecha</value></data>
+  <data name="ActionNextIcon" xml:space="preserve"><value>Icono siguiente</value></data>
+  <data name="ActionPreviousIcon" xml:space="preserve"><value>Icono anterior</value></data>
+  <data name="ActionStart" xml:space="preserve"><value>Iniciar</value></data>
+  <data name="ActionStartAsAdmin" xml:space="preserve"><value>Iniciar como administrador</value></data>
+  <data name="ActionBack" xml:space="preserve"><value>Volver/cerrar</value></data>
+  <data name="ActionEdit" xml:space="preserve"><value>Propiedades</value></data>
+  <data name="ActionRemove" xml:space="preserve"><value>Quitar</value></data>
+  <data name="ActionSettings" xml:space="preserve"><value>Abrir la configuración</value></data>
+  <data name="PressKeys" xml:space="preserve"><value>Pulsa las teclas…</value></data>
+  <data name="ShortcutsReset" xml:space="preserve"><value>Restablecer valores</value></data>
+  <data name="ShortcutTwice" xml:space="preserve"><value>{0} está asignado dos veces: «{1}» y «{2}».</value></data>
+  <data name="ShortcutTypesText" xml:space="preserve"><value>{0} se necesita para buscar en el dock. Para «{1}», combínala con Ctrl o Alt.</value></data>
+  <data name="KeyEnter" xml:space="preserve"><value>Intro</value></data>
+  <data name="KeyDelete" xml:space="preserve"><value>Supr</value></data>
+  <data name="KeyPageUp" xml:space="preserve"><value>Re Pág</value></data>
+  <data name="KeyPageDown" xml:space="preserve"><value>Av Pág</value></data>
+  <data name="AboutHeading" xml:space="preserve"><value>Acerca de GirAncora</value></data>
+  <data name="AboutComponents" xml:space="preserve"><value>{0} componentes de terceros</value></data>
+  <data name="AboutCount" xml:space="preserve"><value>{0} / {1} componentes</value></data>
+  <data name="AboutIntro" xml:space="preserve"><value>GirAncora es software libre con licencia MIT. Los siguientes componentes de terceros están sujetos a las licencias de código abierto de sus autores.</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Historial de versiones</value></data>
+  <data name="TabLicenses" xml:space="preserve"><value>Licencias de terceros</value></data>
+  <data name="FilterAllChip" xml:space="preserve"><value>Todos</value></data>
+  <data name="CategoryMain" xml:space="preserve"><value>Componentes principales</value></data>
+  <data name="CategoryLibrary" xml:space="preserve"><value>Incluidos en .NET</value></data>
+  <data name="SearchComponents" xml:space="preserve"><value>Nombre, autor o licencia</value></data>
+  <data name="NothingFound" xml:space="preserve"><value>Sin resultados</value></data>
+  <data name="Changes" xml:space="preserve"><value>{0} novedades</value></data>
+  <data name="DescRuntime" xml:space="preserve"><value>Entorno de ejecución en el que funciona GirAncora.</value></data>
+  <data name="DescDesktop" xml:space="preserve"><value>Windows Forms: ventanas, diálogos y menús.</value></data>
+  <data name="DescInno" xml:space="preserve"><value>Programa de instalación y desinstalación.</value></data>
+  <data name="DescLibrary" xml:space="preserve"><value>Forma parte de {0}.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

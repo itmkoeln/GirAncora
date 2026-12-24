@@ -10,7 +10,8 @@
     <ApplicationIcon>GirAncora.ico</ApplicationIcon>
     <AssemblyName>GirAncora</AssemblyName>
     <RootNamespace>GirAncora</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>GirAncora</Product>
     <Authors>Thomas Müller (itm)</Authors>
     <Company>Thomas Müller (itm)</Company>
@@ -25,6 +26,8 @@
   <ItemGroup>
     <EmbeddedResource Include="GirAncora.ico" LogicalName="GirAncora.ico" />
     <EmbeddedResource Include="..\Grafik\GirAncora.png" LogicalName="GirAncora.png" />
+    <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
+    <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::UtcNow.ToString(`yyyy.MM.dd`))" />
     <EmbeddedResource Update="Texte\Strings*.resx" LogicalName="GirAncora.%(Filename).resources" />
     <EmbeddedResource Include="..\LICENSE.txt" LogicalName="Lizenzen/1-GirAncora" />
     <EmbeddedResource Include="..\THIRD-PARTY-NOTICES.txt" LogicalName="Lizenzen/2-Third-party components" />

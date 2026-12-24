@@ -14,15 +14,16 @@ namespace GirAncora
 
         public HotkeyWindow() { CreateHandle(new CreateParams()); }
 
-        public bool Register(Settings s)
+        public bool Register(Shortcut shortcut)
         {
             Unregister();
+            if (shortcut.IsEmpty) return true;
             int mods = 0x4000; // MOD_NOREPEAT
-            if (s.HotkeyAlt) mods |= 1;
-            if (s.HotkeyCtrl) mods |= 2;
-            if (s.HotkeyShift) mods |= 4;
-            if (s.HotkeyWin) mods |= 8;
-            _registered = Native.RegisterHotKey(Handle, 1, mods, (int)s.HotkeyKey);
+            if ((shortcut.Keys & Keys.Alt) != 0) mods |= 1;
+            if ((shortcut.Keys & Keys.Control) != 0) mods |= 2;
+            if ((shortcut.Keys & Keys.Shift) != 0) mods |= 4;
+            if (shortcut.Win) mods |= 8;
+            _registered = Native.RegisterHotKey(Handle, 1, mods, (int)shortcut.Key);
             return _registered;
         }
 

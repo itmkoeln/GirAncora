@@ -11,6 +11,10 @@ Add-Type -Namespace Test -Name Maus -MemberDefinition @'
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern System.IntPtr FindWindow(string klasse, string titel);
 [DllImport("user32.dll")] public static extern bool IsWindowVisible(System.IntPtr fenster);
 [DllImport("user32.dll")] public static extern System.IntPtr SendMessage(System.IntPtr fenster, int msg, System.IntPtr w, System.IntPtr l);
+public struct RECT { public int L, T, R, B; }
+[DllImport("user32.dll")] public static extern bool GetWindowRect(System.IntPtr fenster, out RECT r);
+[DllImport("user32.dll", EntryPoint = "GetWindowLongW")] public static extern int GetWindowLong(System.IntPtr fenster, int index);
+public static string Lage(System.IntPtr fenster) { RECT r; GetWindowRect(fenster, out r); return (r.L + r.R) / 2 + "," + (r.T + r.B) / 2; }
 public delegate bool FensterProc(System.IntPtr fenster, System.IntPtr l);
 [DllImport("user32.dll")] public static extern bool EnumWindows(FensterProc f, System.IntPtr l);
 [DllImport("user32.dll")] public static extern bool EnumChildWindows(System.IntPtr eltern, FensterProc f, System.IntPtr l);
@@ -87,6 +91,29 @@ if ($vorher -lt 1) { throw 'Das Dock ist nicht sichtbar.' }
 Menue; Pruefen 'start-2-menue'
 if ([Test.Maus]::SichtbareFenster($prozess.Id) -le $vorher) { throw 'Das Kontextmenü ist nicht aufgegangen.' }
 Zu
+$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+if (-not (Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostart wurde beim ersten Start nicht eingeschaltet.' }
+
+# Andere App öffnen: Dock bleibt sichtbar und oberstes Fenster
+$dock = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')
+$andere = Start-Process notepad.exe -PassThru; Start-Sleep 5; Bild 'start-3-mit-anderer-app'
+if (-not [Test.Maus]::IsWindowVisible($dock)) { throw 'Das Dock ist nach dem Öffnen einer App verschwunden.' }
+if (-not ([Test.Maus]::GetWindowLong($dock, -20) -band 8)) { throw 'Das Dock ist nicht mehr im Vordergrund.' }
+Get-Process notepad -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
+
+# Verschieben, beenden, neu starten: gleiche Position
+[Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep -Milliseconds 300
+[Test.Maus]::mouse_event(2, 0, 0, 0, 0)
+foreach ($i in 1..6) { [Test.Maus]::SetCursorPos($mitteX + 15 * $i, $mitteY + 5 * $i) | Out-Null; Start-Sleep -Milliseconds 80 }
+[Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1
+$lage = [Test.Maus]::Lage($dock)
+if ($lage -eq "$mitteX,$mitteY") { throw 'Das Dock ließ sich nicht verschieben.' }
+Start-Process (Resolve-Path $Exe) -ArgumentList '--quit' -Wait
+if (-not $prozess.WaitForExit(6000)) { throw '--quit hat das Dock nicht beendet.' }
+Starten; Pruefen 'start-4-letzte-position'
+$neu = [Test.Maus]::Lage([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'))
+if ($neu -ne $lage) { throw "Position nicht gemerkt: vorher $lage, nachher $neu." }
+Write-Host "Position gemerkt: $lage"
 Stop-Process $prozess; $prozess.WaitForExit()
 
 # 2. Jede Sprache: App-Liste, Einstellungen, Info und Lizenzen
@@ -107,7 +134,7 @@ Write-Host "Alle Sprachen geprüft, $apps Apps gefunden."
 $assistent = Start-Process (Resolve-Path $Setup) -ArgumentList '/CURRENTUSER', '/LANG=de' -PassThru
 Start-Sleep 8; Bild 'setup-1-willkommen'
 if ($assistent.HasExited) { throw 'Der Installer ist sofort beendet worden.' }
-Get-Process 'GirAncora-Setup-x64*' -ErrorAction Ignore | Stop-Process -Force
+Get-Process 'GirAncora-Setup-*' -ErrorAction Ignore | Stop-Process -Force
 Start-Sleep 2
 
 function Still($datei, $argumente) {
@@ -115,9 +142,8 @@ function Still($datei, $argumente) {
     if ($p.ExitCode) { throw "$datei meldet Fehler $($p.ExitCode)." }
 }
 $ordner = Join-Path $env:LOCALAPPDATA 'Programs\GirAncora'
-$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 Still (Resolve-Path $Setup) '/CURRENTUSER', '/TASKS=autostart'
-foreach ($datei in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'Licenses\Inno Setup (Installer).txt') {
+foreach ($datei in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'Licenses\Inno Setup *.txt') {
     if (-not (Test-Path (Join-Path $ordner $datei))) { throw "Nach der Installation fehlt $datei." }
 }
 if (-not (Get-ItemProperty $run).GirAncora) { throw 'Der Autostart-Eintrag fehlt.' }

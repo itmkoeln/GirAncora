@@ -1,5 +1,5 @@
 ; Installer für GirAncora (Inno Setup 6.7 oder neuer)
-; ISCC.exe Installer\GirAncora.iss /DArch=x64 /DVersion=1.0.0 /DExe=pfad\GirAncora.exe /DNotices=pfad\THIRD-PARTY-NOTICES.txt
+; ISCC.exe Installer\GirAncora.iss /DArch=x64 /DVersion=1.1.0 /DExe=pfad\GirAncora.exe /DNotices=pfad\THIRD-PARTY-NOTICES.txt
 
 #ifndef Arch
   #define Arch "x64"
@@ -12,6 +12,9 @@
 #endif
 #ifndef Notices
   #define Notices "..\THIRD-PARTY-NOTICES.txt"
+#endif
+#ifndef Inno
+  #define Inno DecodeVer(PREPROCVER, 3)
 #endif
 #define Zahl Pos("-", Version) > 0 ? Copy(Version, 1, Pos("-", Version) - 1) : Version
 
@@ -26,6 +29,11 @@ AppPublisherURL=https://github.com/itmkoeln/GirAncora
 AppSupportURL=https://github.com/itmkoeln/GirAncora/issues
 AppUpdatesURL=https://github.com/itmkoeln/GirAncora-Releases/releases/latest
 VersionInfoVersion={#Zahl}
+VersionInfoTextVersion={#Version}
+VersionInfoProductName=GirAncora
+VersionInfoProductVersion={#Zahl}
+VersionInfoProductTextVersion={#Version}
+VersionInfoDescription=GirAncora {#Version} Setup
 DefaultDirName={autopf}\GirAncora
 DefaultGroupName=GirAncora
 DisableProgramGroupPage=yes
@@ -34,7 +42,7 @@ UninstallDisplayIcon={app}\GirAncora.exe
 UninstallDisplayName=GirAncora
 LicenseFile=..\LICENSE.txt
 OutputDir=..\ausgabe
-OutputBaseFilename=GirAncora-Setup-{#Arch}
+OutputBaseFilename=GirAncora-Setup-{#Version}-{#Arch}
 ; Windows 10 1607 bzw. Server 2016
 MinVersion=10.0.14393
 #if Arch == "ARM64"
@@ -73,7 +81,11 @@ Source: "{#Exe}"; DestDir: "{app}"; DestName: "GirAncora.exe"; Flags: ignorevers
 Source: "..\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Notices}"; DestDir: "{app}"; DestName: "THIRD-PARTY-NOTICES.txt"; Flags: ignoreversion
 ; Lizenz der Inno-Setup-Version, mit der dieser Installer gebaut wurde; erscheint auch unter "Info und Lizenzen"
-Source: "{#CompilerPath}\license.txt"; DestDir: "{app}\Licenses"; DestName: "Inno Setup (Installer).txt"; Flags: ignoreversion
+Source: "{#CompilerPath}\license.txt"; DestDir: "{app}\Licenses"; DestName: "Inno Setup {#Inno} (Installer).txt"; Flags: ignoreversion
+
+[InstallDelete]
+; Lizenzdatei früherer Inno-Versionen ersetzen
+Type: files; Name: "{app}\Licenses\Inno Setup*.txt"
 
 [Icons]
 Name: "{autoprograms}\GirAncora"; Filename: "{app}\GirAncora.exe"
@@ -83,6 +95,9 @@ Name: "{autodesktop}\GirAncora"; Filename: "{app}\GirAncora.exe"; Tasks: desktop
 ; Derselbe Eintrag wie "Mit Windows starten" in den Einstellungen des Programms
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "GirAncora"; ValueData: """{app}\GirAncora.exe"" --tray"; Tasks: autostart
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "GirAncora"; Flags: uninsdeletevalue; Check: not IsAdminInstallMode
+
+; Der Installer hat nach dem Autostart gefragt: Das Programm schaltet ihn dann nicht von sich aus ein.
+Root: HKCU; Subkey: "Software\GirAncora"; ValueType: dword; ValueName: "AutostartAsked"; ValueData: 1; Flags: uninsdeletekey; Check: not IsAdminInstallMode
 
 [Run]
 Filename: "{app}\GirAncora.exe"; Description: "{cm:LaunchProgram,GirAncora}"; Flags: nowait postinstall skipifsilent

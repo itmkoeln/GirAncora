@@ -11,7 +11,7 @@ included follow below.
 
 The installers (GirAncora-Setup-*.exe) are built with Inno Setup
 (https://jrsoftware.org), Copyright (C) Jordan Russell and Martijn Laan. Its
-license is installed as "Licenses\Inno Setup (Installer).txt".
+license is installed as "Licenses\Inno Setup <version> (Installer).txt".
 
 The MIT License (MIT)
 

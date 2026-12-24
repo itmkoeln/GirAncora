@@ -32,7 +32,7 @@ jobs:
           if ($env:GITHUB_REF_TYPE -eq 'tag') {
             $version = $env:GITHUB_REF_NAME.Substring(1)
             if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$') { throw "Ungültiges Versions-Tag '$env:GITHUB_REF_NAME'. Erwartet wird z. B. v1.0.0 oder v1.1.0-beta." }
-            if (-not (Select-String -Path CHANGELOG.md -Pattern "^## $([regex]::Escape($version))\s*$")) { throw "In CHANGELOG.md fehlt der Abschnitt '## $version'." }
+            if (-not (Select-String -Path CHANGELOG.md -Pattern "^## $([regex]::Escape($version))(\s|$)")) { throw "In CHANGELOG.md fehlt der Abschnitt '## $version'." }
           }
           "version=$version" >> $env:GITHUB_OUTPUT
 
@@ -50,16 +50,16 @@ jobs:
         run: |
           New-Item -ItemType Directory ausgabe | Out-Null
           foreach ($ziel in @(
-              @{ Profil = 'Eigenstaendig-x64';   Rid = 'win-x64';   Name = 'GirAncora-x64.exe' },
-              @{ Profil = 'Eigenstaendig-ARM64'; Rid = 'win-arm64'; Name = 'GirAncora-ARM64.exe' },
-              @{ Profil = 'Klein-x64';           Rid = 'win-x64';   Name = 'GirAncora-x64-klein.exe' })) {
+              @{ Profil = 'Eigenstaendig-x64';   Rid = 'win-x64';   Name = 'x64' },
+              @{ Profil = 'Eigenstaendig-ARM64'; Rid = 'win-arm64'; Name = 'ARM64' },
+              @{ Profil = 'Klein-x64';           Rid = 'win-x64';   Name = 'x64-klein' })) {
             dotnet publish GirAncora/GirAncora.csproj -c Release -f net10.0-windows -r $ziel.Rid "-p:PublishProfile=$($ziel.Profil)" "-p:Version=$env:VERSION" -o "publish/$($ziel.Profil)"
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            Copy-Item "publish/$($ziel.Profil)/GirAncora.exe" "ausgabe/$($ziel.Name)"
+            Copy-Item "publish/$($ziel.Profil)/GirAncora.exe" "ausgabe/GirAncora-$env:VERSION-$($ziel.Name).exe"
           }
           # Lizenzhinweise der tatsächlich enthaltenen .NET-Pakete, aus der fertigen EXE gelesen
           $hinweise = "$PWD/ausgabe/THIRD-PARTY-NOTICES.txt"
-          Start-Process ausgabe/GirAncora-x64.exe -ArgumentList '--licenses', "`"$hinweise`"" -Wait
+          Start-Process "ausgabe/GirAncora-$env:VERSION-x64.exe" -ArgumentList '--licenses', "`"$hinweise`"" -Wait
           foreach ($paket in 'Microsoft.NETCore.App.Runtime.win-x64', 'Microsoft.WindowsDesktop.App.Runtime.win-x64') {
             $zeile = Select-String -Path $hinweise -SimpleMatch $paket | Select-Object -First 1
             if (-not $zeile) { throw "Lizenzhinweise für $paket fehlen." }
@@ -79,22 +79,32 @@ jobs:
           $inno = "$env:RUNNER_TEMP\inno"
           Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/CURRENTUSER', "/DIR=`"$inno`"" -Wait
           foreach ($arch in 'x64', 'ARM64') {
-            & "$inno\ISCC.exe" /Qp Installer\GirAncora.iss "/DArch=$arch" "/DVersion=$env:VERSION" "/DExe=$PWD\ausgabe\GirAncora-$arch.exe" "/DNotices=$PWD\ausgabe\THIRD-PARTY-NOTICES.txt" "/O$PWD\ausgabe"
+            & "$inno\ISCC.exe" /Qp Installer\GirAncora.iss "/DArch=$arch" "/DVersion=$env:VERSION" "/DInno=$env:INNO_VERSION" "/DExe=$PWD\ausgabe\GirAncora-$env:VERSION-$arch.exe" "/DNotices=$PWD\ausgabe\THIRD-PARTY-NOTICES.txt" "/O$PWD\ausgabe"
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
           # Die Installer enthalten Teile von Inno Setup: Lizenz auch in die Hinweise des Releases
           $linie = '=' * 78
           Add-Content ausgabe/THIRD-PARTY-NOTICES.txt "$linie`r`nInno Setup $env:INNO_VERSION (GirAncora-Setup-*.exe)`r`n$linie`r`n`r`n$(Get-Content "$inno\license.txt" -Raw)"
 
-      - name: Prüfsummen
+      - name: Versionsnummern und Prüfsummen
         shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
+          # Jede EXE muss ihre Version in den Dateieigenschaften tragen
+          foreach ($exe in Get-ChildItem ausgabe -Filter *.exe) {
+            $info = $exe.VersionInfo
+            Write-Host "$($exe.Name): Dateiversion $($info.FileVersion), Produktversion $($info.ProductVersion), $($info.LegalCopyright)"
+            if ($info.ProductVersion.Trim() -ne $env:VERSION) { throw "$($exe.Name) trägt Version '$($info.ProductVersion)' statt '$env:VERSION'." }
+          }
           Get-ChildItem ausgabe -Filter *.exe | ForEach-Object { "$((Get-FileHash $_.FullName).Hash.ToLower())  $($_.Name)" } | Set-Content ausgabe/SHA256SUMS.txt
           Get-ChildItem ausgabe | Format-Table Name, Length
 
       - name: Starttest auf Windows
         shell: pwsh
-        run: ./.github/starttest.ps1 -Exe ausgabe/GirAncora-x64.exe -Setup ausgabe/GirAncora-Setup-x64.exe -Bilder starttest
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: ./.github/starttest.ps1 -Exe "ausgabe/GirAncora-$env:VERSION-x64.exe" -Setup "ausgabe/GirAncora-Setup-$env:VERSION-x64.exe" -Bilder starttest
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -129,15 +139,15 @@ jobs:
           vorab=()
           case "$TAG" in *-*) vorab=(--prerelease) ;; esac
           version="${TAG#v}"
-          awk -v t="## $version" '$0==t {an=1; next} /^## / {an=0} an' CHANGELOG.md > text.md
-          cat >> text.md <<'TEXT'
+          awk -v v="$version" '$1=="##" && $2==v {an=1; next} /^## / {an=0} an' CHANGELOG.md > text.md
+          cat >> text.md <<TEXT
 
           | Datei / File | Windows |
           |---|---|
-          | **GirAncora-Setup-x64.exe** | Installer: 10, 11, Server 2016–2025 |
-          | GirAncora-Setup-ARM64.exe | Installer: ARM |
-          | GirAncora-x64.exe | Portable: 10, 11, Server 2016–2025 |
-          | GirAncora-ARM64.exe | Portable: ARM |
-          | GirAncora-x64-klein.exe | Portable: x64 + [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0) |
+          | **GirAncora-Setup-$version-x64.exe** | Installer: 10, 11, Server 2016–2025 |
+          | GirAncora-Setup-$version-ARM64.exe | Installer: ARM |
+          | GirAncora-$version-x64.exe | Portable: 10, 11, Server 2016–2025 |
+          | GirAncora-$version-ARM64.exe | Portable: ARM |
+          | GirAncora-$version-x64-klein.exe | Portable: x64 + [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0) |
           TEXT
           gh release create "$TAG" ausgabe/* --repo itmkoeln/GirAncora-Releases --title "GirAncora ${TAG#v}" --notes-file text.md "${vorab[@]}"

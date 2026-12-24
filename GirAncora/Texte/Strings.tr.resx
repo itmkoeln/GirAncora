@@ -15,9 +15,6 @@
   <data name="ExitApp" xml:space="preserve"><value>GirAncora'dan çık</value></data>
   <data name="AboutMenu" xml:space="preserve"><value>Hakkında ve lisanslar…</value></data>
   <data name="AboutTitle" xml:space="preserve"><value>Hakkında ve lisanslar</value></data>
-  <data name="AboutVersion" xml:space="preserve"><value>Sürüm {0}, {1}</value></data>
-  <data name="AboutLicense" xml:space="preserve"><value>MIT lisanslı özgür yazılım. İçerdiği bileşenler ve lisansları:</value></data>
-  <data name="Close" xml:space="preserve"><value>Kapat</value></data>
   <data name="HotkeyTakenTitle" xml:space="preserve"><value>Kısayol kullanımda</value></data>
   <data name="HotkeyTaken" xml:space="preserve"><value>{0} başka bir program tarafından kullanılıyor. Lütfen ayarlardan değiştirin.</value></data>
   <data name="ConfigFromBackup" xml:space="preserve"><value>Yapılandırma okunamadı. Son yedek yüklendi.</value></data>
@@ -45,7 +42,6 @@
   <data name="NewGroupMenu" xml:space="preserve"><value>Yeni grup…</value></data>
   <data name="NewGroup" xml:space="preserve"><value>Yeni grup</value></data>
   <data name="Group" xml:space="preserve"><value>Grup</value></data>
-  <data name="KeepOpen" xml:space="preserve"><value>Açık tut</value></data>
   <data name="Hide" xml:space="preserve"><value>Gizle</value></data>
   <data name="LiveFolderHint" xml:space="preserve"><value>Bu klasörün içeriği dock'ta görünür ve her zaman güncel kalır.</value></data>
   <data name="RemoveGroupQuestion" xml:space="preserve"><value>"{0}" grubu ({1} öğe) dock'tan kaldırılsın mı?</value></data>
@@ -100,8 +96,6 @@
   <data name="Never" xml:space="preserve"><value>Hiçbir zaman</value></data>
   <data name="CheckContrast" xml:space="preserve"><value>Arka planda okunabilirliği denetle</value></data>
   <data name="Animations" xml:space="preserve"><value>Animasyonlar (Uzak Masaüstü'nde her zaman kapalı)</value></data>
-  <data name="Hotkey" xml:space="preserve"><value>Klavye kısayolu</value></data>
-  <data name="HotkeyKey" xml:space="preserve"><value>tuş</value></data>
   <data name="KeyCtrl" xml:space="preserve"><value>Ctrl</value></data>
   <data name="KeyShift" xml:space="preserve"><value>Shift</value></data>
   <data name="KeySpace" xml:space="preserve"><value>Boşluk</value></data>
@@ -119,8 +113,50 @@
   <data name="HideOnClickOutside" xml:space="preserve"><value>Dışarı tıklanınca gizle</value></data>
   <data name="KeepOnScreen" xml:space="preserve"><value>Her zaman tamamı ekranda kalsın</value></data>
   <data name="StartWithWindows" xml:space="preserve"><value>Windows ile başlat</value></data>
-  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Lütfen Ctrl, Alt, Shift veya Win tuşlarından en az birini işaretleyin. Bunlar olmadan yalnızca F1–F11 kullanılabilir.</value></data>
   <data name="AutostartFailed" xml:space="preserve"><value>Otomatik başlatma değiştirilemedi:</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Dock'u açan kısayol Windows'un her yerinde geçerlidir, bu yüzden Ctrl, Alt veya Win gerektirir. Yalnızca işlev tuşları tek başına kullanılabilir.</value></data>
+  <data name="KeepOpen" xml:space="preserve"><value>Her zaman açık ve önde</value></data>
+  <data name="PageShortcuts" xml:space="preserve"><value>Kısayollar</value></data>
+  <data name="OpenAt" xml:space="preserve"><value>Dock'un açılacağı yer</value></data>
+  <data name="OpenAtLast" xml:space="preserve"><value>Son konumda</value></data>
+  <data name="OpenAtMouse" xml:space="preserve"><value>Fare imlecinde</value></data>
+  <data name="OpenAtCenter" xml:space="preserve"><value>Ekranın ortasında</value></data>
+  <data name="ShowAtStartup" xml:space="preserve"><value>Windows açılınca hemen göster</value></data>
+  <data name="ActionToggleDock" xml:space="preserve"><value>Dock'u aç/kapat (her yerde)</value></data>
+  <data name="ActionRotateLeft" xml:space="preserve"><value>Sola döndür</value></data>
+  <data name="ActionRotateRight" xml:space="preserve"><value>Sağa döndür</value></data>
+  <data name="ActionNextIcon" xml:space="preserve"><value>Sonraki simge</value></data>
+  <data name="ActionPreviousIcon" xml:space="preserve"><value>Önceki simge</value></data>
+  <data name="ActionStart" xml:space="preserve"><value>Başlat</value></data>
+  <data name="ActionStartAsAdmin" xml:space="preserve"><value>Yönetici olarak başlat</value></data>
+  <data name="ActionBack" xml:space="preserve"><value>Geri/kapat</value></data>
+  <data name="ActionEdit" xml:space="preserve"><value>Özellikler</value></data>
+  <data name="ActionRemove" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="ActionSettings" xml:space="preserve"><value>Ayarları aç</value></data>
+  <data name="PressKeys" xml:space="preserve"><value>Tuşlara basın…</value></data>
+  <data name="ShortcutsReset" xml:space="preserve"><value>Varsayılanları geri yükle</value></data>
+  <data name="ShortcutTwice" xml:space="preserve"><value>{0} iki kez atanmış: “{1}” ve “{2}”.</value></data>
+  <data name="ShortcutTypesText" xml:space="preserve"><value>{0} dock'ta arama için gereklidir. “{1}” için Ctrl veya Alt ile birlikte kullanın.</value></data>
+  <data name="KeyEnter" xml:space="preserve"><value>Enter</value></data>
+  <data name="KeyDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="KeyPageUp" xml:space="preserve"><value>Page Up</value></data>
+  <data name="KeyPageDown" xml:space="preserve"><value>Page Down</value></data>
+  <data name="AboutHeading" xml:space="preserve"><value>GirAncora hakkında</value></data>
+  <data name="AboutComponents" xml:space="preserve"><value>{0} üçüncü taraf bileşeni</value></data>
+  <data name="AboutCount" xml:space="preserve"><value>{0} / {1} bileşen</value></data>
+  <data name="AboutIntro" xml:space="preserve"><value>GirAncora, MIT lisanslı özgür yazılımdır. Aşağıdaki üçüncü taraf bileşenleri, yazarlarının açık kaynak lisanslarına tabidir.</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Sürüm geçmişi</value></data>
+  <data name="TabLicenses" xml:space="preserve"><value>Üçüncü taraf lisansları</value></data>
+  <data name="FilterAllChip" xml:space="preserve"><value>Tümü</value></data>
+  <data name="CategoryMain" xml:space="preserve"><value>Ana bileşenler</value></data>
+  <data name="CategoryLibrary" xml:space="preserve"><value>.NET içinde</value></data>
+  <data name="SearchComponents" xml:space="preserve"><value>Ad, yazar veya lisans</value></data>
+  <data name="NothingFound" xml:space="preserve"><value>Sonuç yok</value></data>
+  <data name="Changes" xml:space="preserve"><value>{0} yenilik</value></data>
+  <data name="DescRuntime" xml:space="preserve"><value>GirAncora'nın üzerinde çalıştığı ortam.</value></data>
+  <data name="DescDesktop" xml:space="preserve"><value>Windows Forms: pencereler, iletişim kutuları ve menüler.</value></data>
+  <data name="DescInno" xml:space="preserve"><value>Kurulum ve kaldırma programı.</value></data>
+  <data name="DescLibrary" xml:space="preserve"><value>{0} bileşenidir.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>
