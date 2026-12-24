@@ -242,6 +242,7 @@ namespace GirAncora
         }
 
         /// <summary>null = Windows und das Programm entscheiden.</summary>
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public WindowPlace Place
         {
             get
