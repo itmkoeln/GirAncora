@@ -122,6 +122,8 @@ namespace GirAncora
         private bool InLiveFolder => Current.Kind == ItemKind.LiveFolder;
         private bool Searching => _search.Length > 0;
         private bool _searchMode;        // Suche ist geöffnet; erst dann zählen getippte Zeichen
+        /// <summary>Beim dauerhaft offenen Dock öffnet die Mitte die Suche, sonst schließt sie das Dock.</summary>
+        private bool HubSearches => S.AlwaysOpen && _path.Count == 1;
         private bool HasFocus => Native.GetForegroundWindow() == Handle;
         private IntPtr _giveBack;        // Fenster, das nach dem Menü wieder aktiv wird
         private DateTime _giveBackAt;
@@ -1456,7 +1458,7 @@ namespace GirAncora
                     g.DrawLine(pen, -s, y, s, y);
                     g.DrawLines(pen, new[] { new PointF(-s * 0.35f, y - s * 0.65f), new PointF(-s, y), new PointF(-s * 0.35f, y + s * 0.65f) });
                 }
-                else if (_hubHot && !HasFocus)
+                else if (_hubHot && HubSearches)
                 {
                     // Lupe: Ein Klick holt das Dock und öffnet die Suche.
                     g.DrawEllipse(pen, -s * 0.95f, -s * 0.95f, s * 1.35f, s * 1.35f);
@@ -1628,7 +1630,7 @@ namespace GirAncora
                     else if (hub && OverHub(p) && _offer != null && !Searching) AcceptOffer();
                     else if (hub && OverHub(p) && (Searching || _searchMode)) CloseSearch();
                     // Klick in die Mitte holt das Dock: Es bekommt den Fokus und öffnet die Suche.
-                    else if (hub && OverHub(p) && _path.Count == 1 && !HasFocus) { BringToFront(); OpenSearch(); }
+                    else if (hub && OverHub(p) && HubSearches) { BringToFront(); OpenSearch(); }
                     else if (hub && OverHub(p)) GoBack();
                 }
             }
