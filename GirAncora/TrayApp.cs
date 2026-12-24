@@ -53,7 +53,7 @@ namespace GirAncora
             if (firstRun || upgraded) { Autostart.EnableOnce(); _dock.SaveConfig(); }
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
             else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", HotkeyText()), ToolTipIcon.Info);
-            if (!startHidden || _config.Settings.ShowAtStartup) _ui.Post(_ => _dock.ShowDock(), null);
+            if (!startHidden || _config.Settings.ShowAtStartup) _ui.Post(_ => _dock.ShowDock(quiet: startHidden), null);
         }
 
         /// <summary>Wechsel zwischen Hell und Dunkel, Akzentfarbe oder Kontrastdesign.</summary>

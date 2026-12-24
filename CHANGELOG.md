@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Format je Zeile: `- Deutsch / English` (genau ein ` / `).
 
+## 1.2.0 (2026-12-24)
+
+- Das Dock kann dauerhaft im Hintergrund laufen: hinter allen Fenstern, vor dem Desktop / The dock can stay in the background: behind all windows, in front of the desktop
+- Vordergrund und Hintergrund lassen sich per Rechtsklick umschalten / Switch between front and background with a right-click
+- Im Hintergrund holt die Tastenkombination das Dock nach vorn und schickt es wieder zurück / In the background, the shortcut brings the dock to the front and sends it back
+- Beim Windows-Start nimmt das Dock anderen Programmen nicht mehr den Fokus / The dock no longer takes the focus from other programs when Windows starts
+
 ## 1.1.0 (2026-12-24)
 
 - Das Dock merkt sich seine letzte Position / The dock remembers its last position

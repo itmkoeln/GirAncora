@@ -115,7 +115,11 @@
   <data name="StartWithWindows" xml:space="preserve"><value>Windows ile başlat</value></data>
   <data name="AutostartFailed" xml:space="preserve"><value>Otomatik başlatma değiştirilemedi:</value></data>
   <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Dock'u açan kısayol Windows'un her yerinde geçerlidir, bu yüzden Ctrl, Alt veya Win gerektirir. Yalnızca işlev tuşları tek başına kullanılabilir.</value></data>
-  <data name="KeepOpen" xml:space="preserve"><value>Her zaman açık ve önde</value></data>
+  <data name="KeepInFront" xml:space="preserve"><value>Önde tut</value></data>
+  <data name="KeepBehind" xml:space="preserve"><value>Arka planda tut (pencerelerin arkasında)</value></data>
+  <data name="Layer" xml:space="preserve"><value>Katman</value></data>
+  <data name="LayerFront" xml:space="preserve"><value>Tüm pencerelerin üstünde</value></data>
+  <data name="LayerDesktop" xml:space="preserve"><value>Masaüstünde, arkada</value></data>
   <data name="PageShortcuts" xml:space="preserve"><value>Kısayollar</value></data>
   <data name="OpenAt" xml:space="preserve"><value>Dock'un açılacağı yer</value></data>
   <data name="OpenAtLast" xml:space="preserve"><value>Son konumda</value></data>

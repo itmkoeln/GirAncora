@@ -14,6 +14,8 @@ namespace GirAncora
     public enum MiddleMouseMode { Off, Plain, WithCtrl }
     public enum EdgeMode { Off, Left, Right, Top, Bottom, Any }
     public enum ThemeMode { System, Dark, Light, Custom }
+    /// <summary>Front: über allen Fenstern. Desktop: hinter den Fenstern, vor dem Hintergrundbild.</summary>
+    public enum DockLayer { Front, Desktop }
     public enum OpenPosition { Last, Mouse, Center }
     public enum LabelMode { Hover, Always, Never }
 
@@ -79,7 +81,10 @@ namespace GirAncora
         /// <summary>Beim Start mit Windows gleich anzeigen statt nur im Infobereich.</summary>
         public bool ShowAtStartup { get; set; } = true;
 
-        // Beides aus: Das Dock bleibt dauerhaft offen und im Vordergrund.
+        /// <summary>Wo das dauerhaft offene Dock liegt.</summary>
+        public DockLayer Layer { get; set; } = DockLayer.Front;
+
+        // Beides aus: Das Dock bleibt dauerhaft offen.
         public bool HideAfterLaunch { get; set; }
         public bool HideOnFocusLoss { get; set; }
         public bool KeepOnScreen { get; set; } = true;

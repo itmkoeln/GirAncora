@@ -26,7 +26,7 @@ Adı İtalyanca *giro* (daire) ve *ancora* (çapa) sözcüklerinden gelir; “gi
 | Sağ tıklama | Tüm işlevleri içeren menü |
 | F2, Del | Düzenler, kaldırır |
 
-Tüm tuşlar **Ayarlar > Kısayollar** bölümünden değiştirilebilir. Dock Windows ile başlar, son konumunda açılır ve önde kalır; bunlar **Kullanım** bölümünden ayarlanabilir.
+Tüm tuşlar **Ayarlar > Kısayollar** bölümünden değiştirilebilir. Dock Windows ile başlar, son konumunda açılır ve isteğe göre önde veya arka planda, pencerelerin arkasında ve masaüstünün önünde kalır. Sağ tıklamayla veya **Kullanım** bölümünden değiştirilir.
 
 ## Renkler ve okunabilirlik
 
@@ -49,8 +49,8 @@ Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce ve Türkçe. GirAncora 
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.2.0
+git push origin v1.2.0
 ```
 
 ## Çeviri

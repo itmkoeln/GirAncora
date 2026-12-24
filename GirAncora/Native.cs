@@ -51,6 +51,22 @@ namespace GirAncora
         /// <summary>Hält ein Fenster über allen anderen, ohne ihnen den Fokus zu nehmen.</summary>
         public static void KeepOnTop(IntPtr hwnd) { SetWindowPos(hwnd, new IntPtr(-1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10); }
 
+        /// <summary>Legt ein Fenster hinter alle anderen, aber vor den Desktop.</summary>
+        public static void SendBehind(IntPtr hwnd)
+        {
+            SetWindowPos(hwnd, new IntPtr(-2), 0, 0, 0, 0, 0x1 | 0x2 | 0x10); // nicht mehr "oberstes"
+            SetWindowPos(hwnd, new IntPtr(1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10);
+        }
+
+        [DllImport("user32.dll", EntryPoint = "GetClassNameW", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hwnd, StringBuilder name, int length);
+        [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT p);
+
+        public static string ClassOf(IntPtr hwnd)
+        {
+            var name = new StringBuilder(128);
+            return GetClassName(hwnd, name, name.Capacity) > 0 ? name.ToString() : "";
+        }
+
         // ---- Hotkey und Maus-Hook ----
         [DllImport("user32.dll", SetLastError = true)] public static extern bool RegisterHotKey(IntPtr hwnd, int id, int mods, int vk);
         [DllImport("user32.dll")] public static extern bool UnregisterHotKey(IntPtr hwnd, int id);

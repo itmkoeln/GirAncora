@@ -115,7 +115,11 @@
   <data name="StartWithWindows" xml:space="preserve"><value>Iniciar con Windows</value></data>
   <data name="AutostartFailed" xml:space="preserve"><value>No se pudo cambiar el inicio automático:</value></data>
   <data name="HotkeyNeedsModifier" xml:space="preserve"><value>El atajo para abrir el dock vale en todo Windows y por eso necesita Ctrl, Alt o Win. Solo las teclas de función valen solas.</value></data>
-  <data name="KeepOpen" xml:space="preserve"><value>Siempre abierto y en primer plano</value></data>
+  <data name="KeepInFront" xml:space="preserve"><value>Mantener en primer plano</value></data>
+  <data name="KeepBehind" xml:space="preserve"><value>Mantener al fondo (detrás de las ventanas)</value></data>
+  <data name="Layer" xml:space="preserve"><value>Nivel</value></data>
+  <data name="LayerFront" xml:space="preserve"><value>Encima de las ventanas</value></data>
+  <data name="LayerDesktop" xml:space="preserve"><value>En el escritorio, detrás</value></data>
   <data name="PageShortcuts" xml:space="preserve"><value>Atajos</value></data>
   <data name="OpenAt" xml:space="preserve"><value>Abrir el dock</value></data>
   <data name="OpenAtLast" xml:space="preserve"><value>En la última posición</value></data>

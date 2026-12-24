@@ -10,7 +10,7 @@
     <ApplicationIcon>GirAncora.ico</ApplicationIcon>
     <AssemblyName>GirAncora</AssemblyName>
     <RootNamespace>GirAncora</RootNamespace>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>GirAncora</Product>
     <Authors>Thomas Müller (itm)</Authors>

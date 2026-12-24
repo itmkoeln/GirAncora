@@ -139,15 +139,56 @@ namespace GirAncora
         public void Toggle()
         {
             if (DialogOpen) return;
-            if (Visible) HideDock(); else ShowDock(true);
+            if (!Visible) ShowDock(true);
+            else if (!OnDesktop) HideDock();
+            // Auf der Desktop-Ebene holt der Auslöser das Dock nach vorn und schickt es wieder nach hinten.
+            else if (_raised) { SendBehind(); Native.SetForegroundWindow(_previousWindow); } // Fokus zurückgeben
+            else BringToFront();
         }
 
-        /// <summary>atMouse: Der Auslöser kam von Tastatur oder Maus, nicht aus dem Infobereich.</summary>
-        public void ShowDock(bool atMouse = false)
+        private bool OnDesktop => S.AlwaysOpen && S.Layer == DockLayer.Desktop;
+
+        private bool _raised;            // Desktop-Ebene: gerade nach vorn geholt
+        private IntPtr _previousWindow;  // Fenster, das davor aktiv war
+
+        private void SendBehind() { _raised = false; Native.SendBehind(Handle); }
+
+        private void BringToFront(bool force = true)
+        {
+            IntPtr front = Native.GetForegroundWindow();
+            if (front != Handle) _previousWindow = front;
+            _raised = true;
+            Native.KeepOnTop(Handle);
+            if (force) Native.ForceForeground(Handle);
+            _lastForeground = Native.GetForegroundWindow();
+        }
+
+        /// <summary>
+        /// Ordnet das Dock passend zum gerade aktiven Fenster ein. Auf der Desktop-Ebene liegt es
+        /// hinter allem; zeigt Windows den Desktop (Win+D), muss es kurz "oberstes" sein, weil
+        /// Windows sonst den Desktop darüberlegt.
+        /// </summary>
+        private void ApplyLayer(IntPtr front)
+        {
+            if (!OnDesktop) { Native.KeepOnTop(Handle); return; }
+            if (front == Handle) return; // wird gerade benutzt
+            switch (Native.ClassOf(front))
+            {
+                case "Progman": case "WorkerW": Native.KeepOnTop(Handle); break;
+                case "Shell_TrayWnd": case "Shell_SecondaryTrayWnd": case "": break; // Taskleiste: Zustand beibehalten
+                default: SendBehind(); break;
+            }
+        }
+
+        /// <summary>
+        /// atMouse: Der Auslöser kam von Tastatur oder Maus, nicht aus dem Infobereich.
+        /// quiet: Start mit Windows; anzeigen, ohne anderen Programmen den Fokus zu nehmen.
+        /// </summary>
+        public void ShowDock(bool atMouse = false, bool quiet = false)
         {
             if (DialogOpen) return;
-            if (Visible) { Native.KeepOnTop(Handle); Native.ForceForeground(Handle); return; }
-            ShowAt(InitialCenter(atMouse));
+            if (Visible) { BringToFront(); return; }
+            ShowAt(InitialCenter(atMouse), quiet);
         }
 
         private Point InitialCenter(bool atMouse)
@@ -179,7 +220,7 @@ namespace GirAncora
             Rebuild();
         }
 
-        private void ShowAt(Point center)
+        private void ShowAt(Point center, bool quiet)
         {
             _path.RemoveRange(1, _path.Count - 1);
             _rotation = _targetRotation = 0;
@@ -194,8 +235,8 @@ namespace GirAncora
             if (!Visible) Show();
             // Während eines Ziehvorgangs nicht den Fokus nehmen, sonst bricht er ab.
             _buttonWasDown = Native.IsKeyDown(Native.VK_LBUTTON);
-            if (!_buttonWasDown) Native.ForceForeground(Handle);
-            _lastForeground = Native.GetForegroundWindow();
+            if (quiet) { _lastForeground = Native.GetForegroundWindow(); ApplyLayer(_lastForeground); }
+            else BringToFront(!_buttonWasDown);
             RememberPosition();
             _watch.Start();
             StartAnimation();
@@ -232,7 +273,7 @@ namespace GirAncora
                 Render();
                 SaveTransparency();
             }
-            StayInFront();
+            FollowForeground();
             _watch.Interval = S.HideOnFocusLoss || _hint != null ? 60 : 200; // dauerhaft offen: Prozessor schonen
             bool down = Native.IsKeyDown(Native.VK_LBUTTON) || Native.IsKeyDown(Native.VK_RBUTTON);
             bool pressedNow = down && !_buttonWasDown;
@@ -241,21 +282,23 @@ namespace GirAncora
         }
 
         /// <summary>
-        /// Nach jedem Fensterwechsel wieder nach vorn (ohne den Fokus zu nehmen) und kurz darauf
+        /// Nach jedem Fensterwechsel wieder in die eingestellte Ebene (ohne den Fokus zu nehmen) und kurz darauf
         /// die Erkennbarkeit neu prüfen, denn hinter dem Dock liegt jetzt etwas anderes.
         /// </summary>
-        private void StayInFront()
+        private void FollowForeground()
         {
             IntPtr front = Native.GetForegroundWindow();
             if (front != _lastForeground)
             {
                 _lastForeground = front;
-                if (!DialogOpen && !_menuOpen) Native.KeepOnTop(Handle);
+                if (!DialogOpen && !_menuOpen) ApplyLayer(front);
                 _probeAt = DateTime.UtcNow.AddMilliseconds(700);
             }
             if (DateTime.UtcNow < _probeAt || _dragging || _movingDock || _anim.Enabled) return;
             _probeAt = DateTime.MaxValue;
             if (!S.CheckContrast) return;
+            // Liegt ein Fenster über dem Dock, gäbe es dort nichts Sinnvolles zu messen.
+            if (Native.WindowFromPoint(new Native.POINT(_center.X, _center.Y)) != Handle) return;
             Size e = Size.Ceiling(_layout.Extent);
             _probe.Capture(Screen.FromPoint(_center).Bounds, new Rectangle(_center.X - e.Width, _center.Y - e.Height, e.Width * 2, e.Height * 2));
             CheckVisibility();
@@ -353,7 +396,9 @@ namespace GirAncora
             _shortcuts = new ShortcutMap(S.Shortcuts);
             _background?.Dispose(); _background = null;
             _icons.Clear();
-            if (Visible) Rebuild();
+            if (!Visible) return;
+            Rebuild();
+            ApplyLayer(IntPtr.Zero == _lastForeground ? Native.GetForegroundWindow() : _lastForeground);
         }
 
         // ------------------------------------------------------------------ Inhalt und Layout
@@ -1235,12 +1280,24 @@ namespace GirAncora
                 AddEntry(L.T("NewGroupMenu"), () => AddNew(new DockItem { Kind = ItemKind.Group, Name = L.T("NewGroup") }, L.T("NewGroup")));
                 _menu.Items.Add(new ToolStripSeparator());
             }
-            AddEntry(L.T("KeepOpen"), () => { S.AlwaysOpen = !S.AlwaysOpen; SaveConfig(); }, S.AlwaysOpen);
+            AddEntry(L.T("KeepInFront"), () => SetLayer(DockLayer.Front), S.AlwaysOpen && S.Layer == DockLayer.Front);
+            AddEntry(L.T("KeepBehind"), () => SetLayer(DockLayer.Desktop), OnDesktop);
             AddEntry(L.T("SettingsMenu"), () => SettingsRequested?.Invoke());
             AddEntry(L.T("AboutMenu"), () => RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(Visible ? this : null); }));
             _menu.Items.Add(new ToolStripSeparator());
             AddEntry(L.T("Hide"), HideDock);
             AddEntry(L.T("ExitApp"), () => ExitRequested?.Invoke());
+        }
+
+        /// <summary>Ebene wählen; ein Klick auf die aktive schaltet zurück auf automatisches Ausblenden.</summary>
+        private void SetLayer(DockLayer layer)
+        {
+            bool off = S.AlwaysOpen && S.Layer == layer;
+            S.AlwaysOpen = !off;
+            S.Layer = layer;
+            SaveConfig();
+            if (!Visible) return;
+            if (OnDesktop) SendBehind(); else Native.KeepOnTop(Handle);
         }
 
         private void AddInstalledApps()

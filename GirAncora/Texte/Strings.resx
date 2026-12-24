@@ -115,7 +115,11 @@
   <data name="StartWithWindows" xml:space="preserve"><value>Start with Windows</value></data>
   <data name="AutostartFailed" xml:space="preserve"><value>The startup setting could not be changed:</value></data>
   <data name="HotkeyNeedsModifier" xml:space="preserve"><value>The shortcut that opens the dock works anywhere in Windows and therefore needs Ctrl, Alt or Win. Only function keys work on their own.</value></data>
-  <data name="KeepOpen" xml:space="preserve"><value>Always open and on top</value></data>
+  <data name="KeepInFront" xml:space="preserve"><value>Keep in front</value></data>
+  <data name="KeepBehind" xml:space="preserve"><value>Keep in background (behind windows)</value></data>
+  <data name="Layer" xml:space="preserve"><value>Layer</value></data>
+  <data name="LayerFront" xml:space="preserve"><value>Above all windows</value></data>
+  <data name="LayerDesktop" xml:space="preserve"><value>On the desktop, behind windows</value></data>
   <data name="PageShortcuts" xml:space="preserve"><value>Shortcuts</value></data>
   <data name="OpenAt" xml:space="preserve"><value>Open dock</value></data>
   <data name="OpenAtLast" xml:space="preserve"><value>At the last position</value></data>

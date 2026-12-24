@@ -26,7 +26,7 @@ Der Name verbindet italienisch *giro* (Kreis) und *ancora* (Anker); „gira anco
 | Rechtsklick | Menü mit allen Funktionen |
 | F2, Entf | Bearbeiten, entfernen |
 
-Alle Tasten lassen sich unter **Einstellungen > Tastenkürzel** ändern. Das Dock startet mit Windows, erscheint an seiner letzten Position und bleibt im Vordergrund; beides ist unter **Bedienung** einstellbar.
+Alle Tasten lassen sich unter **Einstellungen > Tastenkürzel** ändern. Das Dock startet mit Windows, erscheint an seiner letzten Position und bleibt wahlweise im Vordergrund oder im Hintergrund, also hinter den Fenstern und vor dem Desktop. Umschalten per Rechtsklick oder unter **Bedienung**.
 
 ## Farben und Erkennbarkeit
 
@@ -49,8 +49,8 @@ Einträge und Einstellungen liegen in `%APPDATA%\GirAncora`. Liegt neben der EXE
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.2.0
+git push origin v1.2.0
 ```
 
 ## Übersetzen

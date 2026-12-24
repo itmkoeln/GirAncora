@@ -26,7 +26,7 @@ El nombre une las palabras italianas *giro* (círculo) y *ancora* (ancla); «gir
 | Clic derecho | Menú con todas las funciones |
 | F2, Supr | Editar, quitar |
 
-Todas las teclas se pueden cambiar en **Configuración > Atajos**. El dock se inicia con Windows, aparece en su última posición y permanece en primer plano; ambas opciones están en **Control**.
+Todas las teclas se pueden cambiar en **Configuración > Atajos**. El dock se inicia con Windows, aparece en su última posición y permanece, a elección, en primer plano o al fondo, detrás de las ventanas y delante del escritorio. Se cambia con un clic derecho o en **Control**.
 
 ## Colores y legibilidad
 
@@ -49,8 +49,8 @@ Abre `GirAncora.slnx` en Visual Studio 2026 (carga de trabajo **Desarrollo de es
 Anota los cambios en `CHANGELOG.md` y envía una etiqueta. GitHub compila los archivos EXE, los prueba en Windows en todos los idiomas y los publica en [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Hace falta un secreto `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.2.0
+git push origin v1.2.0
 ```
 
 ## Traducir

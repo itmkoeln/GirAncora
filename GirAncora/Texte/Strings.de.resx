@@ -115,7 +115,11 @@
   <data name="StartWithWindows" xml:space="preserve"><value>Mit Windows starten</value></data>
   <data name="AutostartFailed" xml:space="preserve"><value>Der Autostart konnte nicht geändert werden:</value></data>
   <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Die Kombination zum Öffnen gilt überall in Windows und braucht deshalb Strg, Alt oder Win. Nur Funktionstasten gehen allein.</value></data>
-  <data name="KeepOpen" xml:space="preserve"><value>Immer offen und im Vordergrund</value></data>
+  <data name="KeepInFront" xml:space="preserve"><value>Im Vordergrund halten</value></data>
+  <data name="KeepBehind" xml:space="preserve"><value>Im Hintergrund halten (hinter Fenstern)</value></data>
+  <data name="Layer" xml:space="preserve"><value>Ebene</value></data>
+  <data name="LayerFront" xml:space="preserve"><value>Über allen Fenstern</value></data>
+  <data name="LayerDesktop" xml:space="preserve"><value>Auf dem Desktop, hinter Fenstern</value></data>
   <data name="PageShortcuts" xml:space="preserve"><value>Tastenkürzel</value></data>
   <data name="OpenAt" xml:space="preserve"><value>Dock öffnen</value></data>
   <data name="OpenAtLast" xml:space="preserve"><value>An der letzten Position</value></data>

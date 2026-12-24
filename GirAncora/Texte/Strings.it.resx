@@ -115,7 +115,11 @@
   <data name="StartWithWindows" xml:space="preserve"><value>Avvia con Windows</value></data>
   <data name="AutostartFailed" xml:space="preserve"><value>Impossibile modificare l'avvio automatico:</value></data>
   <data name="HotkeyNeedsModifier" xml:space="preserve"><value>La scorciatoia per aprire il dock vale ovunque in Windows e richiede quindi Ctrl, Alt o Win. Solo i tasti funzione funzionano da soli.</value></data>
-  <data name="KeepOpen" xml:space="preserve"><value>Sempre aperto e in primo piano</value></data>
+  <data name="KeepInFront" xml:space="preserve"><value>Mantieni in primo piano</value></data>
+  <data name="KeepBehind" xml:space="preserve"><value>Mantieni sullo sfondo (dietro le finestre)</value></data>
+  <data name="Layer" xml:space="preserve"><value>Livello</value></data>
+  <data name="LayerFront" xml:space="preserve"><value>Sopra tutte le finestre</value></data>
+  <data name="LayerDesktop" xml:space="preserve"><value>Sul desktop, dietro le finestre</value></data>
   <data name="PageShortcuts" xml:space="preserve"><value>Scorciatoie</value></data>
   <data name="OpenAt" xml:space="preserve"><value>Apri il dock</value></data>
   <data name="OpenAtLast" xml:space="preserve"><value>Nell'ultima posizione</value></data>

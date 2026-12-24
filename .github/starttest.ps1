@@ -14,6 +14,18 @@ Add-Type -Namespace Test -Name Maus -MemberDefinition @'
 public struct RECT { public int L, T, R, B; }
 [DllImport("user32.dll")] public static extern bool GetWindowRect(System.IntPtr fenster, out RECT r);
 [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] public static extern int GetWindowLong(System.IntPtr fenster, int index);
+[DllImport("user32.dll")] public static extern System.IntPtr GetWindow(System.IntPtr fenster, int art);
+[DllImport("user32.dll")] public static extern System.IntPtr GetForegroundWindow();
+[DllImport("user32.dll")] public static extern void keybd_event(byte taste, byte scan, int flags, System.IntPtr extra);
+public static bool LiegtUnter(System.IntPtr unten, System.IntPtr oben) {
+    for (System.IntPtr f = GetWindow(oben, 2); f != System.IntPtr.Zero; f = GetWindow(f, 2)) if (f == unten) return true;
+    return false;
+}
+public static void Kuerzel(params byte[] tasten) {
+    foreach (byte t in tasten) keybd_event(t, 0, 0, System.IntPtr.Zero);
+    System.Array.Reverse(tasten);
+    foreach (byte t in tasten) keybd_event(t, 0, 2, System.IntPtr.Zero);
+}
 public static string Lage(System.IntPtr fenster) { RECT r; GetWindowRect(fenster, out r); return (r.L + r.R) / 2 + "," + (r.T + r.B) / 2; }
 public delegate bool FensterProc(System.IntPtr fenster, System.IntPtr l);
 [DllImport("user32.dll")] public static extern bool EnumWindows(FensterProc f, System.IntPtr l);
@@ -116,6 +128,30 @@ if ($neu -ne $lage) { throw "Position nicht gemerkt: vorher $lage, nachher $neu.
 Write-Host "Position gemerkt: $lage"
 Stop-Process $prozess; $prozess.WaitForExit()
 
+# Desktop-Ebene: hinter anderen Fenstern, aber vor dem Desktop
+$datei = Join-Path $daten 'GirAncora.xml'
+(Get-Content $datei -Raw) -replace '<Layer>Front</Layer>', '<Layer>Desktop</Layer>' | Set-Content $datei -Encoding utf8
+Starten
+$dock = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')
+function Oberstes { [bool]([Test.Maus]::GetWindowLong($dock, -20) -band 8) }
+Start-Process notepad.exe; Start-Sleep 5
+$andere = [Test.Maus]::GetForegroundWindow()
+Bild 'ebene-1-hinter-app'
+if ($andere -eq $dock) { throw 'Die geöffnete App hat den Fokus nicht bekommen.' }
+if (-not [Test.Maus]::IsWindowVisible($dock)) { throw 'Das Dock ist auf der Desktop-Ebene nicht sichtbar.' }
+if (Oberstes) { throw 'Das Dock liegt noch über allen Fenstern.' }
+if (-not [Test.Maus]::LiegtUnter($dock, $andere)) { throw 'Das Dock liegt nicht hinter der anderen App.' }
+[Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2; Bild 'ebene-2-nach-vorn'
+if (-not (Oberstes)) { throw 'Die Tastenkombination holt das Dock nicht nach vorn.' }
+[Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2
+if (Oberstes) { throw 'Die Tastenkombination schickt das Dock nicht wieder nach hinten.' }
+(New-Object -ComObject Shell.Application).ToggleDesktop(); Start-Sleep 3; Bild 'ebene-3-desktop-anzeigen'
+Write-Host "Desktop anzeigen: aktiv ist $([Test.Maus]::GetForegroundWindow()), Dock sichtbar $([Test.Maus]::IsWindowVisible($dock)), oberstes $(Oberstes)"
+if (-not [Test.Maus]::IsWindowVisible($dock)) { throw 'Das Dock verschwindet bei "Desktop anzeigen".' }
+Get-Process notepad -ErrorAction Ignore | Stop-Process -Force
+Stop-Process $prozess; $prozess.WaitForExit()
+Write-Host 'OK: Desktop-Ebene'
+
 # 2. Jede Sprache: App-Liste, Einstellungen, Info und Lizenzen
 foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr') {
     Set-Content (Join-Path $daten 'GirAncora.xml') "<GirAncora><Settings><Language>$sprache</Language></Settings></GirAncora>" -Encoding utf8
@@ -124,8 +160,8 @@ foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr') {
     $apps = [Test.Maus]::Listeneintraege((Fenster (Text $sprache 'AddApp')))
     if ($apps -lt 1) { throw 'Die Liste der installierten Apps ist leer.' }
     Zu
-    Menue 6; Pruefen "$sprache-2-einstellungen"; Fenster (Text $sprache 'SettingsTitle') | Out-Null; Zu
-    Menue 7; Pruefen "$sprache-3-lizenzen"; Fenster (Text $sprache 'AboutTitle') | Out-Null; Zu
+    Menue 7; Pruefen "$sprache-2-einstellungen"; Fenster (Text $sprache 'SettingsTitle') | Out-Null; Zu
+    Menue 8; Pruefen "$sprache-3-lizenzen"; Fenster (Text $sprache 'AboutTitle') | Out-Null; Zu
     Stop-Process $prozess; $prozess.WaitForExit()
 }
 Write-Host "Alle Sprachen geprüft, $apps Apps gefunden."
@@ -148,7 +184,7 @@ foreach ($datei in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'L
 }
 if (-not (Get-ItemProperty $run).GirAncora) { throw 'Der Autostart-Eintrag fehlt.' }
 $Exe = Join-Path $ordner 'GirAncora.exe'
-Starten; Menue 7; Pruefen 'setup-2-installiert'
+Starten; Menue 8; Pruefen 'setup-2-installiert'
 Still (Resolve-Path $Setup) '/CURRENTUSER'
 if (-not $prozess.WaitForExit(3000)) { throw 'Das laufende Dock wurde beim Update nicht beendet.' }
 Starten; Pruefen 'setup-3-nach-update'

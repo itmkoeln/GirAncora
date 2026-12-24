@@ -26,7 +26,7 @@ The name combines the Italian words *giro* (circle) and *ancora* (anchor); “gi
 | Right-click | Menu with all functions |
 | F2, Del | Edit, remove |
 
-All keys can be changed under **Settings > Shortcuts**. The dock starts with Windows, appears at its last position and stays on top; both can be set under **Controls**.
+All keys can be changed under **Settings > Shortcuts**. The dock starts with Windows, appears at its last position and stays either in front of all windows or in the background, behind the windows and in front of the desktop. Switch with a right-click or under **Controls**.
 
 ## Colors and legibility
 
@@ -49,8 +49,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.2.0
+git push origin v1.2.0
 ```
 
 ## Translating

@@ -121,6 +121,8 @@ namespace GirAncora
 
         private void FillControl(TableLayoutPanel t)
         {
+            Combo(t, L.T("Layer"), Result.Layer, v => Result.Layer = (DockLayer)v,
+                new Choice { Value = DockLayer.Front, Text = L.T("LayerFront") }, new Choice { Value = DockLayer.Desktop, Text = L.T("LayerDesktop") });
             Combo(t, L.T("OpenAt"), Result.OpenAt, v => Result.OpenAt = (OpenPosition)v,
                 new Choice { Value = OpenPosition.Last, Text = L.T("OpenAtLast") }, new Choice { Value = OpenPosition.Mouse, Text = L.T("OpenAtMouse") }, new Choice { Value = OpenPosition.Center, Text = L.T("OpenAtCenter") });
             Combo(t, L.T("MiddleButton"), Result.MiddleMouse, v => Result.MiddleMouse = (MiddleMouseMode)v,
