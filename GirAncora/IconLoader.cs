@@ -39,12 +39,13 @@ namespace GirAncora
         /// <summary>
         /// Prüft, ob das Symbol auf dieser Fläche untergeht (z. B. schwarzes Logo im Dunkelmodus):
         /// wahr, wenn sich weniger als ein Viertel seiner Fläche vom Hintergrund abhebt.
+        /// Bringt es eine eigene Kachel mit (gefüllt, kein bloßes Logo), genügt ein sichtbares Motiv darauf; ein heller Kasten darum sähe aus wie ein Rahmen.
         /// </summary>
         public bool NeedsPlate(Color back)
         {
             if (_plateNeeded.TryGetValue(back, out bool needed)) return needed;
             if (_plateNeeded.Count > 64) _plateNeeded.Clear();
-            return _plateNeeded[back] = _sample.Count > 0 && VisibleShare(back) < 0.25;
+            return _plateNeeded[back] = _sample.Count > 0 && VisibleShare(back) < (_sample.Count > 24 * 24 * 0.6 ? 0.05 : 0.25);
         }
 
         private static bool Different(Color a, Color b)

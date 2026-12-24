@@ -2,6 +2,10 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.12.1 (2026-12-24)
+
+- Behoben: Dunkle Symbole mit eigener Kachel und farbigem Motiv bekamen einen weißen Rahmen / Fixed: dark icons with their own tile and a colorful motif got a white frame
+
 ## 1.12.0 (2026-12-24)
 
 - Kurze Tour mit fünf Karten, ab und zu ein Tipp und „Was ist neu“ im Menü unter Hilfe; Tipps lassen sich abschalten / A quick tour with five cards, a tip now and then and “What's new” in the menu under Help; tips can be turned off
