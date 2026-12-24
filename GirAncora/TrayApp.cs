@@ -18,6 +18,10 @@ namespace GirAncora
         private readonly HotkeyWindow _hotkey = new HotkeyWindow();
         private readonly SynchronizationContext _ui;
         private readonly RegisteredWaitHandle _showWait, _quitWait;
+        private readonly System.Windows.Forms.Timer _daily = new System.Windows.Forms.Timer { Interval = 60 * 60 * 1000 }; // prüft stündlich, ob die tägliche Abfrage fällig ist
+        private bool _updateNotice;
+        private readonly System.Threading.Timer _sync;
+        private int _checking;
         private MiddleMouseHook _mouse;
         private EdgeWatcher _edge;
 
@@ -35,6 +39,8 @@ namespace GirAncora
             _dock = new DockForm(_config, _icons);
             _dock.SettingsRequested += OpenSettings;
             _dock.ExitRequested += ExitThread;
+            _dock.Replaced += ApplyAll;
+            Backups.Failed += folder => _ui.Post(_ => _tray.ShowBalloonTip(8000, "GirAncora", L.T("BackupFailed", folder), ToolTipIcon.Warning), null);
 
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _dock.ShowDock(); };
@@ -50,11 +56,20 @@ namespace GirAncora
             Autostart.RepairPath();
             SystemEvents.DisplaySettingsChanged += OnScreensChanged;
             int before = _config.Upgrade();
-            if (before < 2) Autostart.EnableOnce();
             if (firstRun || before < 3) _dock.SaveConfig();
+            _sync = new System.Threading.Timer(CheckDataFolder, null, 4000, 4000);
+            _tray.BalloonTipClicked += (s, e) => { if (_updateNotice) Updates.OpenPage(); };
+            _daily.Tick += (s, e) => CheckUpdates();
+            _daily.Start();
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
             else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", HotkeyText()), ToolTipIcon.Info);
-            if (!startHidden || _config.Settings.ShowAtStartup) _ui.Post(_ => _dock.ShowDock(quiet: startHidden), null);
+            if (!startHidden || _config.Settings.ShowAtStartup) _ui.Post(_ =>
+            {
+                _dock.ShowDock(quiet: startHidden);
+                // Nicht beim Windows-Start stören, sondern erst, wenn der Benutzer das Programm selbst öffnet.
+                if (!startHidden && !LocalState.Current.SetupDone) _dock.RunSetup(firstRun);
+                CheckUpdates();
+            }, null);
         }
 
         /// <summary>Wechsel zwischen Hell und Dunkel, Akzentfarbe oder Kontrastdesign.</summary>
@@ -77,6 +92,8 @@ namespace GirAncora
             show.Font = new Font(show.Font, FontStyle.Bold);
             menu.Items.Add(L.T("SettingsMenu"), null, (s, e) => OpenSettings());
             menu.Items.Add(L.T("AboutMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(); }));
+            menu.Items.Add(L.T("DataMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new DataForm(_config, _dock.ReplaceWith)) form.ShowDialog(); }));
+            menu.Items.Add(L.T("ReportMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new ReportForm(_config.Settings)) form.ShowDialog(); }));
             menu.Items.Add(L.T("OpenDataFolder"), null, (s, e) => Launcher.ShowInExplorer(ConfigStore.DataDir));
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(L.T("Exit"), null, (s, e) => ExitThread());
@@ -99,6 +116,37 @@ namespace GirAncora
             _edge = s.Edge == EdgeMode.Off ? null : new EdgeWatcher(s.Edge, _dock.Toggle);
         }
 
+        /// <summary>Übernimmt alle Einstellungen, auch nachdem das Dock ersetzt wurde.</summary>
+        private void ApplyAll()
+        {
+            L.Apply(_config.Settings.Language);
+            ContextMenuStrip oldMenu = _tray.ContextMenuStrip;
+            _tray.ContextMenuStrip = BuildMenu();
+            oldMenu?.Dispose();
+            ApplyTriggers();
+            _dock.SettingsChanged();
+        }
+
+        /// <summary>Alle vier Sekunden außerhalb des UI-Threads: Hat ein anderer PC das Dock geändert?</summary>
+        private void CheckDataFolder(object state)
+        {
+            if (Interlocked.Exchange(ref _checking, 1) == 1) return; // langsames Netzlaufwerk
+            bool changed = false;
+            try { changed = ConfigStore.ChangedElsewhere(); }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
+            _ui.Post(_ => { _checking = 0; if (!_dock.IsDisposed) _dock.Synchronize(changed); }, null);
+        }
+
+        private async void CheckUpdates()
+        {
+            Version version = await Updates.CheckIfDue();
+            if (_dock.IsDisposed) return;
+            _dock.ShowUpdateDot();
+            if (version == null) return;
+            _updateNotice = true;
+            _tray.ShowBalloonTip(10000, L.T("UpdateAvailable", version), L.T("UpdateClick"), ToolTipIcon.Info);
+        }
+
         private void OpenSettings()
         {
             if (_dock.DialogOpen) return;
@@ -111,18 +159,10 @@ namespace GirAncora
                     _dock.PlaceBeside(form);
                     bool ok = form.ShowDialog(_dock.Visible ? _dock : null) == DialogResult.OK;
                     if (!ok) { _dock.PreviewTransparency(null); _hotkey.Register(new ShortcutMap(_config.Settings.Shortcuts)[DockAction.ToggleDock]); return; }
-                    // Position kann sich nicht geändert haben, wird aber vom Dock geführt
-                    form.Result.LastX = _config.Settings.LastX;
-                    form.Result.LastY = _config.Settings.LastY;
                     _config.Settings = form.Result;
                     _dock.PreviewTransparency(null);
                     _dock.SaveConfig();
-                    L.Apply(_config.Settings.Language);
-                    ContextMenuStrip oldMenu = _tray.ContextMenuStrip;
-                    _tray.ContextMenuStrip = BuildMenu();
-                    oldMenu.Dispose();
-                    ApplyTriggers();
-                    _dock.SettingsChanged();
+                    ApplyAll();
                 }
             });
         }
@@ -131,6 +171,8 @@ namespace GirAncora
         {
             SystemEvents.DisplaySettingsChanged -= OnScreensChanged;
             SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
+            _daily.Dispose();
+            _sync.Dispose();
             _showWait.Unregister(null);
             _quitWait.Unregister(null);
             _tray.Visible = false;
@@ -170,22 +212,6 @@ namespace GirAncora
             catch (Exception ex) when (ex is UnauthorizedAccessException || ex is System.Security.SecurityException) { }
         }
 
-        /// <summary>
-        /// Schaltet den Autostart einmalig ein. Nicht im portablen Betrieb und nicht, wenn der
-        /// Installer die Frage schon gestellt hat.
-        /// </summary>
-        public static void EnableOnce()
-        {
-            if (Directory.Exists(Path.Combine(AppContext.BaseDirectory, "Data"))) return;
-            try
-            {
-                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(@"Software\GirAncora"))
-                    if (k?.GetValue("AutostartAsked") != null) return;
-                Enabled = true;
-            }
-            catch (Exception ex) when (ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is IOException) { }
-        }
-
         /// <summary>Die portable EXE trägt die Version im Namen: Nach einem Wechsel zeigt der Eintrag sonst ins Leere.</summary>
         public static void RepairPath()
         {
@@ -198,6 +224,12 @@ namespace GirAncora
                 if (!File.Exists(path)) Enabled = true;
             }
             catch (Exception ex) when (ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is IOException) { }
+        }
+
+        /// <summary>Der Installer hat nach dem Autostart gefragt; seine Antwort gilt als Vorgabe in der Einrichtung.</summary>
+        public static bool AskedByInstaller
+        {
+            get { using (RegistryKey k = Registry.CurrentUser.OpenSubKey(@"Software\GirAncora")) return k?.GetValue("AutostartAsked") != null; }
         }
 
         public static bool Enabled

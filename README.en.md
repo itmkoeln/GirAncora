@@ -4,6 +4,8 @@
 
 Circular app launcher for Windows 10, 11 and Windows Server 2016 to 2025.
 
+**Quick access instead of a cluttered Start menu:** your most important programs, folders and links sit in a circle, one key away. No ads, no suggestions, no account.
+
 **[Download the latest version](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
 
 The name combines the Italian words *giro* (circle) and *ancora* (anchor); “gira ancora” means “keeps turning”. The idea comes from Circle Dock, the code is entirely new.
@@ -16,8 +18,9 @@ The name combines the Italian words *giro* (circle) and *ancora* (anchor); “gi
 | Mouse wheel, arrow keys | Rotate |
 | Ctrl+mouse wheel | Change transparency |
 | Click | Start an item, open a group or folder |
+| Click a running program | Switch to its window; several windows appear as a ring |
 | Click the center, Esc | Go back; closes the dock at the top level |
-| Type, then Enter | Search and start |
+| Type, then Enter | Search and start any installed app; the right arrow completes |
 | Ctrl+Shift+Enter | Start as administrator |
 | Tab | Select an icon with the keyboard |
 | Drag in files, folders or links | Add |
@@ -38,7 +41,15 @@ German, English, Italian, Spanish, Portuguese and Turkish. GirAncora follows the
 
 ## Data
 
-Items and settings are stored in `%APPDATA%\GirAncora`. If there is a folder named `Data` next to the EXE, everything stays there (portable).
+Items and settings are stored in `%APPDATA%\GirAncora`. If there is a folder named `Data` next to the EXE, everything stays there (portable). Under **Data and backup** you can move the data folder, for example to OneDrive so that several PCs share one dock, export everything to a file and restore one of the last 5 automatic backups.
+
+## Internet
+
+Only with your consent, GirAncora asks GitHub once a day whether there is a new version. It installs nothing by itself and sends no usage data.
+
+## Reporting a problem
+
+Right-click the center of the dock, **Report a problem…**. You see the report first and paste it into the [form](https://github.com/itmkoeln/GirAncora/issues/new?template=fehler.yml) yourself.
 
 ## Building
 
@@ -49,8 +60,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.3.0
-git push origin v1.3.0
+git tag v1.6.0
+git push origin v1.6.0
 ```
 
 ## Translating

@@ -1,8 +1,31 @@
 # Versionen / Versions
 
-Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Format je Zeile: `- Deutsch / English` (genau ein ` / `).
+Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
-## 1.3.0 (2026-12-24)
+## 1.6.0 (2026-12-24)
+
+- Einrichtung beim ersten Start: vier kurze Fragen zu Lage, Autostart, neuen Versionen und Sicherung / Setup at first start: four quick questions about position, autostart, new versions and backup
+- Auf Wunsch zeigt das Dock an, wenn es eine neue Version gibt; installiert wird nichts von selbst / If you agree, the dock tells you when there is a new version; nothing is installed automatically
+- Behoben: Lag der Mauszeiger auf dem Dock, startete die Eingabetaste nach einer Suche manchmal nichts / Fixed: with the mouse pointer resting on the dock, Enter sometimes started nothing after a search
+- Ohne deine Zustimmung geht GirAncora nicht ins Internet / GirAncora does not access the internet without your consent
+- „Fehler melden…“ stellt Version und Fehlerprotokoll zusammen, ohne Benutzer- und PC-Namen; du siehst alles vorher und sendest selbst / “Report a problem…” collects version and error log without user or PC name; you see everything first and send it yourself
+
+## 1.5.0 (2026-12-24, intern)
+
+- Export und Import: eine Datei mit Einträgen, Symbolen und Einstellungen / Export and import: one file with items, icons and settings
+- Automatische Sicherung nach jeder Änderung in einen Ordner deiner Wahl, die letzten 5 Stände bleiben / Automatic backup after every change to a folder of your choice, keeping the last 5 versions
+- Datenordner frei wählbar, zum Beispiel in OneDrive: mehrere PCs teilen sich ein Dock / Data folder of your choice, for example in OneDrive: several PCs share one dock
+- Wurde das Dock auf zwei PCs geändert, fragt GirAncora nach / If the dock was changed on two PCs, GirAncora asks which version to keep
+- Ist der Datenordner nicht erreichbar, läuft das Dock mit dem letzten Stand weiter / If the data folder cannot be reached, the dock keeps running with the last known state
+
+## 1.4.0 (2026-12-24, intern)
+
+- Klick auf ein laufendes Programm wechselt zu dessen Fenster, bei mehreren zeigt das Dock sie als Ring / Clicking a running program switches to its window; if there are several, the dock shows them as a ring
+- Die Suche findet alle installierten Apps, mit Autovervollständigung, und bietet danach das Anheften an / Search finds all installed apps with autocompletion and then offers to pin them
+- Bei Vollbild (Präsentation, Video) blendet sich das Dock aus / The dock hides during full screen (presentation, video)
+- Ein volles Dock schlägt vor, zu gruppieren oder den Kreis zu vergrößern / A full dock suggests grouping items or enlarging the circle
+
+## 1.3.0 (2026-12-24, intern)
 
 - Windows Terminal ist im Dock, sofern es installiert ist; auch bestehende Docks bekommen es einmalig ergänzt / Windows Terminal is in the dock if it is installed; existing docks get it added once
 

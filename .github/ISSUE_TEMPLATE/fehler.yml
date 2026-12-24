@@ -1,0 +1,24 @@
+name: Fehler melden / Report a problem
+description: Etwas funktioniert nicht wie erwartet / Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Was ist passiert? / What happened?
+      description: Was hast du getan, was hast du erwartet, was ist stattdessen passiert? / What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: bericht
+    attributes:
+      label: Bericht aus GirAncora / Report from GirAncora
+      description: "Rechtsklick auf die Dockmitte, „Fehler melden…“, dann hier einfügen (Strg+V). Bitte nichts Privates stehen lassen, diese Seite ist öffentlich. / Right-click the center of the dock, “Report a problem…”, then paste here (Ctrl+V). Please remove anything private, this page is public."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: bilder
+    attributes:
+      label: Screenshots
+      description: Falls hilfreich / If helpful

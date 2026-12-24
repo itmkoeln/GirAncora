@@ -161,6 +161,73 @@
   <data name="DescDesktop" xml:space="preserve"><value>Windows Forms: Fenster, Dialoge und Menüs.</value></data>
   <data name="DescInno" xml:space="preserve"><value>Installations- und Deinstallationsprogramm.</value></data>
   <data name="DescLibrary" xml:space="preserve"><value>Bestandteil von {0}.</value></data>
+  <data name="SwitchToWindow" xml:space="preserve"><value>Bei laufenden Programmen zum Fenster wechseln</value></data>
+  <data name="HideInFullscreen" xml:space="preserve"><value>Bei Vollbild ausblenden (Präsentation, Video)</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Neu öffnen</value></data>
+  <data name="AddToDock" xml:space="preserve"><value>Zum Dock hinzufügen</value></data>
+  <data name="PinOffer" xml:space="preserve"><value>{0} anheften?</value></data>
+  <data name="GroupMenu" xml:space="preserve"><value>Einträge gruppieren…</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Einträge gruppieren</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Diese Einträge kommen in die Gruppe:</value></data>
+  <data name="GroupNeedsTwo" xml:space="preserve"><value>Bitte mindestens zwei Einträge ankreuzen.</value></data>
+  <data name="SortFolders" xml:space="preserve"><value>Ordner</value></data>
+  <data name="SortWeb" xml:space="preserve"><value>Web</value></data>
+  <data name="SortTools" xml:space="preserve"><value>Werkzeuge</value></data>
+  <data name="SortDocuments" xml:space="preserve"><value>Dokumente</value></data>
+  <data name="FullTitle" xml:space="preserve"><value>Dein Dock wird voll</value></data>
+  <data name="FullText" xml:space="preserve"><value>Hier liegen jetzt {0} Einträge. Damit du sie schnell findest, kannst du etwas ändern:</value></data>
+  <data name="FullGroup" xml:space="preserve"><value>Einträge gruppieren</value></data>
+  <data name="FullEnlarge" xml:space="preserve"><value>Kreis vergrößern</value></data>
+  <data name="FullLeave" xml:space="preserve"><value>So lassen</value></data>
+  <data name="DataMenu" xml:space="preserve"><value>Daten und Sicherung…</value></data>
+  <data name="DataTitle" xml:space="preserve"><value>Daten und Sicherung</value></data>
+  <data name="DataFolder" xml:space="preserve"><value>Datenordner</value></data>
+  <data name="DataFolderHint" xml:space="preserve"><value>Hier liegen Einträge und Einstellungen. In OneDrive oder auf einem Netzlaufwerk teilen sich mehrere PCs dasselbe Dock.</value></data>
+  <data name="DataFolderPortable" xml:space="preserve"><value>Portabler Betrieb: Alles liegt neben dem Programm.</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Ändern…</value></data>
+  <data name="Backup" xml:space="preserve"><value>Automatische Sicherung</value></data>
+  <data name="BackupHint" xml:space="preserve"><value>Nach jeder Änderung; die letzten 5 Stände bleiben. Am besten ein Ordner auf einem anderen Laufwerk oder in der Cloud.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Sicherung nicht möglich: {0} ist nicht erreichbar. Bis dahin wird auf diesem PC gesichert.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Sicherung wiederherstellen…</value></data>
+  <data name="NoBackups" xml:space="preserve"><value>Es gibt noch keine Sicherung.</value></data>
+  <data name="Transfer" xml:space="preserve"><value>Export und Import</value></data>
+  <data name="TransferHint" xml:space="preserve"><value>Eine Datei mit Einträgen, Symbolen und Einstellungen.</value></data>
+  <data name="Export" xml:space="preserve"><value>Exportieren…</value></data>
+  <data name="Import" xml:space="preserve"><value>Importieren…</value></data>
+  <data name="ImportQuestion" xml:space="preserve"><value>Dein Dock durch dieses ersetzen? Es enthält {0} Einträge ({1}). Dein jetziges Dock wird vorher gesichert. Importiere nur Dateien, denen du vertraust: Einträge können beliebige Programme starten.</value></data>
+  <data name="ImportYes" xml:space="preserve"><value>Ersetzen</value></data>
+  <data name="NotADock" xml:space="preserve"><value>"{0}" ist keine lesbare GirAncora-Datei.</value></data>
+  <data name="FolderNotWritable" xml:space="preserve"><value>In "{0}" kann nicht geschrieben werden.</value></data>
+  <data name="FolderHasDock" xml:space="preserve"><value>In diesem Ordner liegt schon ein Dock, zum Beispiel von einem anderen PC. Welches soll gelten?</value></data>
+  <data name="UseThatDock" xml:space="preserve"><value>Das Dock im Ordner verwenden</value></data>
+  <data name="ReplaceWithMine" xml:space="preserve"><value>Durch mein jetziges ersetzen</value></data>
+  <data name="DataOffline" xml:space="preserve"><value>Der Datenordner {0} ist nicht erreichbar. GirAncora arbeitet mit dem letzten bekannten Stand und gleicht später ab.</value></data>
+  <data name="ConflictTitle" xml:space="preserve"><value>Auf zwei PCs geändert</value></data>
+  <data name="ConflictText" xml:space="preserve"><value>Das Dock wurde auch auf {0} geändert ({1}). Welcher Stand soll gelten? Der andere kommt in die Sicherung.</value></data>
+  <data name="ConflictMine" xml:space="preserve"><value>Diesen PC behalten ({0})</value></data>
+  <data name="ConflictTheirs" xml:space="preserve"><value>Stand von {0} übernehmen</value></data>
+  <data name="Close" xml:space="preserve"><value>Schließen</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>GirAncora einrichten</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>Willkommen bei GirAncora</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Vier kurze Fragen. Alles lässt sich später ändern.</value></data>
+  <data name="SetupLayer" xml:space="preserve"><value>Wo soll das Dock liegen?</value></data>
+  <data name="SetupFront" xml:space="preserve"><value>Vorn, über allen Fenstern</value></data>
+  <data name="SetupDesktop" xml:space="preserve"><value>Auf dem Desktop, hinter den Fenstern</value></data>
+  <data name="SetupStart" xml:space="preserve"><value>Soll es immer da sein?</value></data>
+  <data name="SetupUpdates" xml:space="preserve"><value>Über neue Versionen informieren?</value></data>
+  <data name="SetupUpdatesHint" xml:space="preserve"><value>Fragt dafür einmal täglich bei GitHub nach; GitHub sieht dabei deine IP-Adresse. Installiert wird nichts von selbst.</value></data>
+  <data name="SetupBackup" xml:space="preserve"><value>Wohin mit der Sicherung?</value></data>
+  <data name="SetupBackupYes" xml:space="preserve"><value>Automatisch in diesem Ordner sichern</value></data>
+  <data name="SetupDone" xml:space="preserve"><value>Los geht's</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Nach neuen Versionen suchen</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Version {0} ist da</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Hier klicken, um die Download-Seite zu öffnen.</value></data>
+  <data name="ReportMenu" xml:space="preserve"><value>Fehler melden…</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Fehler melden</value></data>
+  <data name="ReportHint" xml:space="preserve"><value>Diese Angaben helfen bei der Suche. Lies sie durch und lösche, was du nicht teilen möchtest. Sie kommen in die Zwischenablage; füge sie im Formular auf GitHub ein. Der Bericht ist dort öffentlich.</value></data>
+  <data name="ReportSend" xml:space="preserve"><value>Kopieren und GitHub öffnen</value></data>
+  <data name="ReportWhere" xml:space="preserve"><value>Über „Fehler melden“ im Menü kannst du den Fehler weitergeben.</value></data>
+  <data name="InternalBuild" xml:space="preserve"><value>interner Build</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

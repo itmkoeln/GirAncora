@@ -4,6 +4,8 @@
 
 Kreisförmiger Programmstarter für Windows 10, 11 und Windows Server 2016 bis 2025.
 
+**Schnellzugriff statt überladenem Startmenü:** Deine wichtigsten Programme, Ordner und Links liegen in einem Kreis, eine Taste entfernt. Keine Werbung, keine Vorschläge, kein Konto.
+
 **[Neueste Version herunterladen](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
 
 Der Name verbindet italienisch *giro* (Kreis) und *ancora* (Anker); „gira ancora“ heißt „dreht sich weiter“. Die Idee stammt von Circle Dock, der Code ist vollständig neu.
@@ -16,8 +18,9 @@ Der Name verbindet italienisch *giro* (Kreis) und *ancora* (Anker); „gira anco
 | Mausrad, Pfeiltasten | Drehen |
 | Strg+Mausrad | Transparenz ändern |
 | Klick | Starten, Gruppe oder Ordner öffnen |
+| Klick auf ein laufendes Programm | Zu seinem Fenster wechseln; mehrere Fenster erscheinen als Ring |
 | Klick in die Mitte, Esc | Zurück, auf oberster Ebene schließen |
-| Tippen, dann Eingabe | Suchen und starten |
+| Tippen, dann Eingabe | Alle installierten Apps durchsuchen und starten; Pfeil rechts vervollständigt |
 | Strg+Umschalt+Eingabe | Als Administrator starten |
 | Tab | Symbol per Tastatur wählen |
 | Dateien, Ordner oder Links hineinziehen | Hinzufügen |
@@ -38,7 +41,15 @@ Deutsch, Englisch, Italienisch, Spanisch, Portugiesisch und Türkisch. GirAncora
 
 ## Daten
 
-Einträge und Einstellungen liegen in `%APPDATA%\GirAncora`. Liegt neben der EXE ein Ordner `Data`, bleibt alles dort (portabel).
+Einträge und Einstellungen liegen in `%APPDATA%\GirAncora`. Liegt neben der EXE ein Ordner `Data`, bleibt alles dort (portabel). Unter **Daten und Sicherung** legst du den Datenordner zum Beispiel nach OneDrive, damit mehrere PCs ein Dock teilen, exportierst alles in eine Datei und stellst eine der letzten 5 automatischen Sicherungen wieder her.
+
+## Internet
+
+Nur mit deiner Zustimmung fragt GirAncora einmal täglich bei GitHub nach einer neuen Version. Es installiert nichts von selbst und sendet keine Nutzungsdaten.
+
+## Fehler melden
+
+Rechtsklick auf die Dockmitte, **Fehler melden…**. Du siehst den Bericht vorher und fügst ihn selbst in das [Formular](https://github.com/itmkoeln/GirAncora/issues/new?template=fehler.yml) ein.
 
 ## Bauen
 
@@ -49,8 +60,8 @@ Einträge und Einstellungen liegen in `%APPDATA%\GirAncora`. Liegt neben der EXE
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.3.0
-git push origin v1.3.0
+git tag v1.6.0
+git push origin v1.6.0
 ```
 
 ## Übersetzen

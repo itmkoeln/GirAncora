@@ -33,7 +33,7 @@ namespace GirAncora
             AddPage(nav, L.T("PageControl"), FillControl);
             AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
             Controls.Add(Dialogs.OkCancel(this));
-            ClientSize = new Size(650, 505);
+            ClientSize = new Size(650, 525);
             ThemedControls.Apply(this);
             ShowPage(0);
             ResumeLayout(true);
@@ -44,7 +44,7 @@ namespace GirAncora
 
         private void AddPage(Control nav, string title, Action<TableLayoutPanel> fill)
         {
-            var page = new Panel { Location = new Point(144, 10), Size = new Size(496, 436), AutoScroll = true, Visible = false };
+            var page = new Panel { Location = new Point(144, 10), Size = new Size(496, 456), AutoScroll = true, Visible = false };
             TableLayoutPanel table = Dialogs.Table(2);
             table.Dock = DockStyle.Top;
             fill(table);
@@ -130,12 +130,15 @@ namespace GirAncora
             Combo(t, L.T("ScreenEdge"), Result.Edge, v => Result.Edge = (EdgeMode)v,
                 new Choice { Value = EdgeMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = EdgeMode.Left, Text = L.T("EdgeLeft") }, new Choice { Value = EdgeMode.Right, Text = L.T("EdgeRight") },
                 new Choice { Value = EdgeMode.Top, Text = L.T("EdgeTop") }, new Choice { Value = EdgeMode.Bottom, Text = L.T("EdgeBottom") }, new Choice { Value = EdgeMode.Any, Text = L.T("EdgeAny") });
+            Check(t, L.T("SwitchToWindow"), Result.SwitchToWindow, v => Result.SwitchToWindow = v);
+            Check(t, L.T("HideInFullscreen"), Result.HideInFullscreen, v => Result.HideInFullscreen = v);
             Check(t, L.T("HideAfterLaunch"), Result.HideAfterLaunch, v => Result.HideAfterLaunch = v);
             Check(t, L.T("HideOnClickOutside"), Result.HideOnFocusLoss, v => Result.HideOnFocusLoss = v);
             Check(t, L.T("KeepOnScreen"), Result.KeepOnScreen, v => Result.KeepOnScreen = v);
             _autostart.Checked = Autostart.Enabled;
             Wide(t, _autostart);
             Check(t, L.T("ShowAtStartup"), Result.ShowAtStartup, v => Result.ShowAtStartup = v);
+            Check(t, L.T("UpdateCheck"), LocalState.Current.CheckUpdates == true, v => { LocalState.Current.CheckUpdates = v; LocalState.Current.Save(); });
         }
 
         private readonly Dictionary<DockAction, ShortcutBox> _shortcuts = new Dictionary<DockAction, ShortcutBox>();

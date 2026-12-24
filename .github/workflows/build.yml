@@ -139,7 +139,10 @@ jobs:
           vorab=()
           case "$TAG" in *-*) vorab=(--prerelease) ;; esac
           version="${TAG#v}"
-          awk -v v="$version" '$1=="##" && $2==v {an=1; next} /^## / {an=0} an' CHANGELOG.md > text.md
+          # Interne Builds direkt darunter gehören mit in den Text, sie hatten kein eigenes Release
+          awk -v v="$version" '$1=="##" && $2==v {an=1; next}
+            an && /^## .*intern\)/ {print "### " $2 " (interner Build / internal build)"; next}
+            /^## / {an=0} an' CHANGELOG.md > text.md
           cat >> text.md <<TEXT
 
           | Datei / File | Windows |

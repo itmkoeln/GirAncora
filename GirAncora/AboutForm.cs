@@ -136,7 +136,7 @@ namespace GirAncora
             else
                 _rows = _releases.Select(r => new Row
                 {
-                    Title = "GirAncora " + r.Version, Pill = r.Version == _version ? "✓" : "", Author = r.Date, Info = r.Changes.FirstOrDefault() ?? "",
+                    Title = "GirAncora " + r.Version, Pill = r.Version == _version ? "✓" : "", Author = r.Internal ? r.Date + "  ·  " + L.T("InternalBuild") : r.Date, Info = r.Changes.FirstOrDefault() ?? "",
                     Tag = L.T("Changes", r.Changes.Count), Text = string.Join("\n\n", r.Changes.Select(c => "•  " + c))
                 }).ToList();
             _search.Visible = _licensesTab;

@@ -1,6 +1,6 @@
 # Startet das Dock auf dem Build-Rechner, öffnet in jeder Sprache App-Liste, Einstellungen und
 # Lizenzen und schlägt fehl, wenn das Programm abstürzt oder ein Fenster nicht aufgeht.
-# Achtung: löscht %APPDATA%\GirAncora, also nicht auf dem eigenen Rechner ausführen.
+# Achtung: löscht %APPDATA%\GirAncora und %LOCALAPPDATA%\GirAncora, also nicht auf dem eigenen Rechner ausführen.
 param([Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$Setup, [string]$Bilder = 'starttest')
 $ErrorActionPreference = 'Stop'
 if (-not $env:GITHUB_ACTIONS) { throw 'Nur für GitHub Actions: Der Test löscht %APPDATA%\GirAncora.' }
@@ -16,6 +16,8 @@ public struct RECT { public int L, T, R, B; }
 [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] public static extern int GetWindowLong(System.IntPtr fenster, int index);
 [DllImport("user32.dll")] public static extern System.IntPtr GetWindow(System.IntPtr fenster, int art);
 [DllImport("user32.dll")] public static extern System.IntPtr GetForegroundWindow();
+[DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr fenster, int art);
+[DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr fenster);
 [DllImport("user32.dll")] public static extern void keybd_event(byte taste, byte scan, int flags, System.IntPtr extra);
 public static bool LiegtUnter(System.IntPtr unten, System.IntPtr oben) {
     for (System.IntPtr f = GetWindow(oben, 2); f != System.IntPtr.Zero; f = GetWindow(f, 2)) if (f == unten) return true;
@@ -32,6 +34,13 @@ public delegate bool FensterProc(System.IntPtr fenster, System.IntPtr l);
 [DllImport("user32.dll")] public static extern bool EnumChildWindows(System.IntPtr eltern, FensterProc f, System.IntPtr l);
 [DllImport("user32.dll")] public static extern int GetWindowThreadProcessId(System.IntPtr fenster, out int prozess);
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassName(System.IntPtr fenster, System.Text.StringBuilder name, int laenge);
+public static string Fensterliste(int prozess) {
+    var t = new System.Text.StringBuilder();
+    EnumWindows((f, l) => { int p; GetWindowThreadProcessId(f, out p); if (p == prozess) {
+        var n = new System.Text.StringBuilder(200); GetClassName(f, n, 200); RECT r; GetWindowRect(f, out r);
+        t.AppendFormat("[{0} {1} sichtbar={2} minimiert={3} Besitzer={4} ex={5:X} {6},{7},{8},{9}] ", f, n, IsWindowVisible(f), IsIconic(f), GetWindow(f, 4), GetWindowLong(f, -20), r.L, r.T, r.R, r.B); } return true; }, System.IntPtr.Zero);
+    return t.ToString();
+}
 public static int SichtbareFenster(int prozess) {
     int n = 0;
     EnumWindows((f, l) => { int p; GetWindowThreadProcessId(f, out p); if (p == prozess && IsWindowVisible(f)) n++; return true; }, System.IntPtr.Zero);
@@ -93,17 +102,45 @@ function Text($sprache, $name) {
     ([xml](Get-Content $datei -Raw -Encoding utf8)).root.data | Where-Object name -eq $name | ForEach-Object { [string]$_.value }
 }
 $daten = Join-Path $env:APPDATA 'GirAncora'
+$lokal = Join-Path $env:LOCALAPPDATA 'GirAncora'
+$datei = Join-Path $daten 'GirAncora.xml'
+# Mängel sammeln, damit ein Lauf alle zeigt
+$maengel = @()
+function Mangel($text) { $script:maengel += $text; Write-Host "MANGEL: $text"; Bild "mangel-$($maengel.Count)"; InsLog "mangel-$($maengel.Count)" }
+# Verkleinertes Bild als Text im Protokoll, falls die Artefakte nicht erreichbar sind
+function InsLog($name) {
+    trap { Write-Host "InsLog: $_"; return }
+    $gross = [System.Drawing.Image]::FromFile((Join-Path (Resolve-Path $Bilder) "$name.png")); $klein = [System.Drawing.Bitmap]::new($gross, 640, 480); $strom = [IO.MemoryStream]::new()
+    $klein.Save($strom, [System.Drawing.Imaging.ImageFormat]::Jpeg); $gross.Dispose(); $klein.Dispose()
+    $text = [Convert]::ToBase64String($strom.ToArray())
+    for ($i = 0; $i -lt $text.Length; $i += 900) { Write-Host "BILD $name $($text.Substring($i, [Math]::Min(900, $text.Length - $i)))" }
+}
+function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
+function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2 }
+function Tippen($text) { [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
+function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone>$inhalt</LocalState>" -Encoding utf8 }
 
 # 1. Erststart mit Standardeinträgen in der Sprache von Windows
-Remove-Item $daten -Recurse -Force -ErrorAction Ignore
+Remove-Item $daten, $lokal -Recurse -Force -ErrorAction Ignore
+$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 Starten; Start-Sleep 4
+$windows = (Get-UICulture).TwoLetterISOLanguageName
+if ($windows -notin 'de', 'en', 'it', 'es', 'pt', 'tr') { $windows = 'en' }
+Pruefen 'start-0-einrichtung'
+Fenster (Text $windows 'SetupTitle') | Out-Null
+if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostart ist schon vor der Antwort eingeschaltet.' }
+Tippen '{ENTER}'
+$antworten = Get-Content (Join-Path $lokal 'Local.xml') -Raw
+if ($antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
+$sicherung = [regex]::Match($antworten, '<BackupFolder>(.+?)</BackupFolder>').Groups[1].Value
+if (-not (Get-ChildItem $sicherung -Filter '*.girancora' -ErrorAction Ignore)) { throw "Keine Sicherung in '$sicherung'." }
+Write-Host "Einrichtung geprüft, Sicherung in $sicherung"
 Pruefen 'start-1-dock'
 $vorher = [Test.Maus]::SichtbareFenster($prozess.Id)
 if ($vorher -lt 1) { throw 'Das Dock ist nicht sichtbar.' }
 Menue; Pruefen 'start-2-menue'
 if ([Test.Maus]::SichtbareFenster($prozess.Id) -le $vorher) { throw 'Das Kontextmenü ist nicht aufgegangen.' }
 Zu
-$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 if (-not (Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostart wurde beim ersten Start nicht eingeschaltet.' }
 
 # Windows Terminal: im Dock, wenn installiert; ältere Konfiguration bekommt es einmalig ergänzt
@@ -135,7 +172,6 @@ Write-Host "Position gemerkt: $lage"
 Stop-Process $prozess; $prozess.WaitForExit()
 
 # Desktop-Ebene: hinter anderen Fenstern, aber vor dem Desktop
-$datei = Join-Path $daten 'GirAncora.xml'
 (Get-Content $datei -Raw) -replace '<Layer>Front</Layer>', '<Layer>Desktop</Layer>' | Set-Content $datei -Encoding utf8
 Starten
 $dock = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')
@@ -178,6 +214,122 @@ if ($terminal) {
 }
 Stop-Process $prozess; $prozess.WaitForExit()
 
+# Fenster wechseln: ein Fenster direkt, mehrere als Ring; neues Fenster nur auf Wunsch
+Lokal ''
+Set-Content $datei '<GirAncora><Settings><Revision>3</Revision></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="Shortcut" Name="Zeichentabelle"><Target>%windir%\System32\charmap.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten
+function Zeichentabellen { @(Get-Process charmap -ErrorAction Ignore | Where-Object MainWindowHandle -ne 0) }
+function Vorn { $n = 0; [Test.Maus]::GetWindowThreadProcessId([Test.Maus]::GetForegroundWindow(), [ref]$n) | Out-Null; $n }
+DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Start-Sleep 3
+if ((Zeichentabellen).Count -ne 1) { Mangel 'Die Zeichentabelle wurde nicht gestartet.' }
+$eins = (Zeichentabellen)[0]
+[Test.Maus]::ShowWindow($eins.MainWindowHandle, 6) | Out-Null; Start-Sleep 1
+Write-Host "Nach dem Minimieren: vorn $((Get-Process -Id (Vorn)).Name), $([Test.Maus]::Fensterliste($eins.Id))"
+DockNachVorn; Tippen 'zeichent'; Write-Host "Vor Eingabe: vorn $((Get-Process -Id (Vorn)).Name)"; Bild 'fenster-1-suche'; Tippen '{ENTER}'; Bild 'fenster-1-wechsel'
+Write-Host "Zeichentabellen: $((Zeichentabellen).Count) (alle $(@(Get-Process charmap).Count)), minimiert $([Test.Maus]::IsIconic($eins.MainWindowHandle)), vorn $(Vorn) = $((Get-Process -Id (Vorn)).Name), Fenster $($eins.MainWindowHandle), Besitzer $([Test.Maus]::GetWindow($eins.MainWindowHandle, 4))"
+if ((Zeichentabellen).Count -ne 1 -or [Test.Maus]::IsIconic($eins.MainWindowHandle) -or (Vorn) -ne $eins.Id) { Mangel 'Der Klick auf ein laufendes Programm wechselt nicht zu dessen Fenster.' }
+Start-Process charmap.exe; Start-Sleep 3
+DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Bild 'fenster-2-ring'
+Write-Host "Zeichentabellen: $((Zeichentabellen).Count) (alle $(@(Get-Process charmap).Count)), vorn $((Get-Process -Id (Vorn)).Name)"
+if ((Zeichentabellen).Count -ne 2 -or (Vorn) -ne $prozess.Id) { Mangel 'Mehrere Fenster erscheinen nicht als Ring im Dock.' }
+Tippen '{TAB}'; Tippen '{ENTER}'; Pruefen 'fenster-3-gewaehlt'
+if ((Zeichentabellen).Count -ne 2 -or (Vorn) -notin (Zeichentabellen).Id) { Mangel 'Die Auswahl im Fensterring holt das Fenster nicht nach vorn.' }
+Get-Process charmap | Stop-Process -Force; Start-Sleep 1
+Write-Host 'OK: Fensterwechsel'
+
+# Suche findet installierte Apps, die nicht im Dock sind, und bietet danach das Anheften an
+$vorhanden = @(Get-Process msinfo32 -ErrorAction Ignore).Count
+$app = (Get-StartApps | Where-Object AppID -like '*msinfo32.exe' | Select-Object -First 1).Name
+if ($app) {
+    DockNachVorn; Tippen $app.ToLower().Substring(0, 9); Bild 'suche-1-app'; Tippen '{RIGHT}'; Bild 'suche-2-ergaenzt'; Tippen '{ENTER}'; Start-Sleep 4; Pruefen 'suche-3-anheften'
+    if (@(Get-Process msinfo32 -ErrorAction Ignore).Count -le $vorhanden) { Mangel "Die Suche hat '$app' nicht gestartet." }
+    Get-Process msinfo32 | Stop-Process -Force; Start-Sleep 1
+    [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep -Milliseconds 400
+    [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2; Pruefen 'suche-4-angeheftet'
+    if ((Get-Content $datei -Raw) -notmatch 'msinfo32') { Mangel "'$app' wurde nach dem Klick auf die Mitte nicht angeheftet." }
+    Write-Host "OK: Suche startet '$app' und heftet es an"
+}
+
+# Vollbild: Dock verschwindet und kommt danach zurück
+$dock = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')
+$voll = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.FormBorderStyle = 'None'; `$f.StartPosition = 'Manual'; `$f.Bounds = [Windows.Forms.Screen]::PrimaryScreen.Bounds; `$f.Text = 'Vollbild'; `$f.Add_Shown({ `$f.Activate() }); `$f.ShowDialog()"
+foreach ($i in 1..30) { Start-Sleep 1; $f = [Test.Maus]::FindWindow([NullString]::Value, 'Vollbild'); if ($f -ne [IntPtr]::Zero) { break } }
+Start-Sleep 3; Write-Host "Vollbildfenster $f, vorn $([Test.Maus]::GetForegroundWindow())"
+if ([Test.Maus]::GetForegroundWindow() -ne $f) { [Test.Maus]::SetCursorPos(5, 5) | Out-Null; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 3 }
+Bild 'vollbild-1'
+if ([Test.Maus]::IsWindowVisible($dock)) { Mangel 'Das Dock bleibt bei Vollbild sichtbar.' }
+Stop-Process $voll -Force; Start-Sleep 4; Pruefen 'vollbild-2-danach'
+if (-not [Test.Maus]::IsWindowVisible($dock)) { Mangel 'Das Dock kommt nach dem Vollbild nicht zurück.' }
+Beenden
+Write-Host 'OK: Vollbild'
+
+# Volles Dock: Gruppieren oder größerer Kreis wird angeboten
+$viele = 1..40 | ForEach-Object { "<DockItem Kind=`"Shortcut`" Name=`"App $_`"><Target>%windir%\System32\cmd.exe</Target></DockItem>" }
+Set-Content $datei "<GirAncora><Settings><Revision>3</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$viele</Children></Root></GirAncora>" -Encoding utf8
+Starten; Menue 4; Pruefen 'voll-1-gruppieren'; Fenster (Text 'de' 'GroupTitle') | Out-Null; Zu
+Beenden
+
+# Zwei PCs: fremde Änderung wird still übernommen, bei eigener Änderung wird gefragt
+Set-Content $datei '<GirAncora SavedBy="LAPTOP"><Settings><Revision>3</Revision><Language>de</Language></Settings></GirAncora>' -Encoding utf8
+Starten
+Set-Content $datei '<GirAncora SavedBy="LAPTOP"><Settings><Revision>3</Revision><Language>it</Language></Settings></GirAncora>' -Encoding utf8
+Start-Sleep 9
+Menue 7; Fenster (Text 'it' 'SettingsTitle') | Out-Null; Pruefen 'daten-1-uebernommen'; Zu
+Menue
+Set-Content $datei '<GirAncora SavedBy="LAPTOP"><Settings><Revision>3</Revision><Language>es</Language></Settings></GirAncora>' -Encoding utf8
+Tippen ('{HOME}' + '{DOWN}' * 6 + '{ENTER}'); Start-Sleep 8; Bild 'daten-2-konflikt'
+Fenster (Text 'it' 'ConflictTitle') | Out-Null
+if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { Mangel 'Der fremde Stand wurde ohne Rückfrage überschrieben.' }
+Tippen '{ENTER}'; Pruefen 'daten-3-entschieden'
+$jetzt = Get-Content $datei -Raw
+if ($jetzt -notmatch '<Language>it<' -or $jetzt -notmatch '<Layer>Desktop<') { Mangel 'Der eigene Stand wurde nach der Entscheidung nicht gespeichert.' }
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+function Stand($zip) { $z = [IO.Compression.ZipFile]::OpenRead($zip); try { [IO.StreamReader]::new($z.GetEntry('GirAncora.xml').Open()).ReadToEnd() } finally { $z.Dispose() } }
+$staende = @(Get-ChildItem (Join-Path $lokal 'Backup') -Filter '*.girancora')
+if (-not ($staende | Where-Object { (Stand $_.FullName) -match '<Language>es<' })) { Mangel 'Der abgelehnte Stand fehlt in der Sicherung.' }
+if ($staende.Count -gt 5) { Mangel "Zu viele Sicherungen: $($staende.Count)." }
+
+# Import über den Dialog: Sicherung des spanischen Stands zurückholen
+$export = Join-Path $lokal 'import.girancora'
+Copy-Item ($staende | Where-Object { (Stand $_.FullName) -match '<Language>es<' } | Select-Object -First 1).FullName $export
+[Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2 # liegt jetzt auf der Desktop-Ebene: nach vorn holen
+Menue 8; Bild 'daten-4-dialog'; Fenster (Text 'it' 'DataTitle') | Out-Null
+Tippen '+{TAB}'; Tippen ' '; Start-Sleep 2; Bild 'daten-4-oeffnen'
+Tippen ($export -replace '([+^%~(){}\[\]])', '{$1}'); Tippen '{ENTER}'; Start-Sleep 2; Bild 'daten-5-rueckfrage'; Tippen '{ENTER}'; Bild 'daten-6-importiert'
+if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { Mangel 'Der Import hat das Dock nicht ersetzt.' }
+Beenden
+Write-Host 'OK: Abgleich, Konflikt, Sicherung, Import'
+
+# Datenordner nicht erreichbar: weiterarbeiten mit dem letzten Stand, nichts Neues anlegen; später abgleichen
+$wolke = Join-Path $env:TEMP 'GirAncora-Wolke'; $weg = "$wolke-weg"
+Remove-Item $wolke, $weg -Recurse -Force -ErrorAction Ignore; New-Item -ItemType Directory $wolke | Out-Null
+Set-Content (Join-Path $wolke 'GirAncora.xml') '<GirAncora SavedBy="LAPTOP"><Settings><Revision>3</Revision><Language>pt</Language></Settings></GirAncora>' -Encoding utf8
+Lokal "<DataFolder>$wolke</DataFolder>"
+Starten; Beenden
+Rename-Item $wolke $weg
+Starten; Bild 'daten-7-ohne-ordner'
+if (Test-Path (Join-Path $wolke 'GirAncora.xml')) { Mangel 'Im fehlenden Datenordner wurde ein neues Dock angelegt.' }
+Menue 7; Fenster (Text 'pt' 'SettingsTitle') | Out-Null; Zu
+Menue 6
+if (Test-Path $wolke) { Remove-Item $wolke -Recurse }
+Rename-Item $weg $wolke; Start-Sleep 9
+if ((Get-Content (Join-Path $wolke 'GirAncora.xml') -Raw) -notmatch '<Layer>Desktop<') { Mangel 'Offline Geändertes wurde nach der Rückkehr des Ordners nicht nachgetragen.' }
+Beenden; Lokal ''
+Write-Host 'OK: Datenordner nicht erreichbar'
+
+
+# Update-Hinweis: ohne Zustimmung keine Abfrage, mit Zustimmung steht die neueste Version im Menü
+Set-Content $datei '<GirAncora><Settings><Revision>3</Revision><Language>de</Language></Settings></GirAncora>' -Encoding utf8
+Lokal '<CheckUpdates>false</CheckUpdates>'; Starten; Start-Sleep 3; Beenden
+if ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -match 'LatestVersion|<LastCheck>2') { Mangel 'Ohne Zustimmung wurde nach neuen Versionen gesucht.' }
+Lokal '<CheckUpdates>true</CheckUpdates>'; Starten; Start-Sleep 5
+$neueste = [regex]::Match((Get-Content (Join-Path $lokal 'Local.xml') -Raw), '<LatestVersion>(.+?)<').Groups[1].Value
+Write-Host "Neueste Version laut GitHub: '$neueste'"
+if ($neueste) { Menue; Pruefen 'update-hinweis'; InsLog 'update-hinweis'; Zu } else { Write-Host '::warning::Update-Abfrage ohne Ergebnis (GitHub begrenzt Abfragen je Adresse).' }
+Beenden; Lokal ''
+
+if ($maengel) { throw "$($maengel.Count) Mängel: $($maengel -join ' | ')" }
+
 # 2. Jede Sprache: App-Liste, Einstellungen, Info und Lizenzen
 foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr') {
     Set-Content (Join-Path $daten 'GirAncora.xml') "<GirAncora><Settings><Language>$sprache</Language></Settings></GirAncora>" -Encoding utf8
@@ -187,7 +339,9 @@ foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr') {
     if ($apps -lt 1) { throw 'Die Liste der installierten Apps ist leer.' }
     Zu
     Menue 7; Pruefen "$sprache-2-einstellungen"; Fenster (Text $sprache 'SettingsTitle') | Out-Null; Zu
-    Menue 8; Pruefen "$sprache-3-lizenzen"; Fenster (Text $sprache 'AboutTitle') | Out-Null; Zu
+    Menue 8; Pruefen "$sprache-3-daten"; Fenster (Text $sprache 'DataTitle') | Out-Null; Zu
+    Menue 10; Pruefen "$sprache-4-fehlerbericht"; Fenster (Text $sprache 'ReportTitle') | Out-Null; Zu
+    Menue 9; Pruefen "$sprache-5-lizenzen"; Fenster (Text $sprache 'AboutTitle') | Out-Null; Zu
     Stop-Process $prozess; $prozess.WaitForExit()
 }
 Write-Host "Alle Sprachen geprüft, $apps Apps gefunden."
@@ -210,7 +364,7 @@ foreach ($datei in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'L
 }
 if (-not (Get-ItemProperty $run).GirAncora) { throw 'Der Autostart-Eintrag fehlt.' }
 $Exe = Join-Path $ordner 'GirAncora.exe'
-Starten; Menue 8; Pruefen 'setup-2-installiert'
+Starten; Menue 9; Pruefen 'setup-2-installiert'; Zu
 Still (Resolve-Path $Setup) '/CURRENTUSER'
 if (-not $prozess.WaitForExit(3000)) { throw 'Das laufende Dock wurde beim Update nicht beendet.' }
 Starten; Pruefen 'setup-3-nach-update'

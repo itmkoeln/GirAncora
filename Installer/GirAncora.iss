@@ -96,7 +96,7 @@ Name: "{autodesktop}\GirAncora"; Filename: "{app}\GirAncora.exe"; Tasks: desktop
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "GirAncora"; ValueData: """{app}\GirAncora.exe"" --tray"; Tasks: autostart
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "GirAncora"; Flags: uninsdeletevalue; Check: not IsAdminInstallMode
 
-; Der Installer hat nach dem Autostart gefragt: Das Programm schaltet ihn dann nicht von sich aus ein.
+; Der Installer hat nach dem Autostart gefragt: Die Einrichtung des Programms übernimmt diese Antwort.
 Root: HKCU; Subkey: "Software\GirAncora"; ValueType: dword; ValueName: "AutostartAsked"; ValueData: 1; Flags: uninsdeletekey; Check: not IsAdminInstallMode
 
 [Run]

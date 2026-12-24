@@ -159,6 +159,7 @@ namespace GirAncora
     /// <summary>Eine Version aus CHANGELOG.md.</summary>
     internal sealed class Release
     {
+        public bool Internal;
         public string Version = "", Date = "";
         public List<string> Changes = new List<string>();
 
@@ -169,12 +170,12 @@ namespace GirAncora
         public static List<Release> ReadAll()
         {
             var result = new List<Release>();
-            bool german = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de";
+            bool german = L.Culture.TwoLetterISOLanguageName == "de";
             using (Stream stream = typeof(Release).Assembly.GetManifestResourceStream("CHANGELOG.md"))
                 foreach (string line in Licenses.Read(stream).Split('\n'))
                 {
                     Match head = Regex.Match(line, @"^## (\d\S*)(?: \((.+)\))?\s*$");
-                    if (head.Success) { result.Add(new Release { Version = head.Groups[1].Value, Date = head.Groups[2].Value }); continue; }
+                    if (head.Success) { result.Add(new Release { Version = head.Groups[1].Value, Date = head.Groups[2].Value.Split(',')[0].Trim(), Internal = head.Groups[2].Value.Contains("intern") }); continue; }
                     if (result.Count == 0 || !line.StartsWith("- ", StringComparison.Ordinal)) continue;
                     string[] parts = line.Substring(2).Split(new[] { " / " }, StringSplitOptions.None);
                     result[result.Count - 1].Changes.Add(parts.Length == 2 ? parts[german ? 0 : 1] : line.Substring(2));
