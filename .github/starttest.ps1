@@ -126,7 +126,7 @@ $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 Starten; Start-Sleep 4
 $windows = (Get-UICulture).TwoLetterISOLanguageName
 if ($windows -notin 'de', 'en', 'it', 'es', 'pt', 'tr') { $windows = 'en' }
-Pruefen 'start-0-einrichtung'
+Pruefen 'start-0-einrichtung'; InsLog 'start-0-einrichtung'
 Fenster (Text $windows 'SetupTitle') | Out-Null
 if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostart ist schon vor der Antwort eingeschaltet.' }
 Tippen '{ENTER}'
@@ -229,7 +229,7 @@ DockNachVorn; Tippen 'zeichent'; Write-Host "Vor Eingabe: vorn $((Get-Process -I
 Write-Host "Zeichentabellen: $((Zeichentabellen).Count) (alle $(@(Get-Process charmap).Count)), minimiert $([Test.Maus]::IsIconic($eins.MainWindowHandle)), vorn $(Vorn) = $((Get-Process -Id (Vorn)).Name), Fenster $($eins.MainWindowHandle), Besitzer $([Test.Maus]::GetWindow($eins.MainWindowHandle, 4))"
 if ((Zeichentabellen).Count -ne 1 -or [Test.Maus]::IsIconic($eins.MainWindowHandle) -or (Vorn) -ne $eins.Id) { Mangel 'Der Klick auf ein laufendes Programm wechselt nicht zu dessen Fenster.' }
 Start-Process charmap.exe; Start-Sleep 3
-DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Bild 'fenster-2-ring'
+DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Bild 'fenster-2-ring'; InsLog 'fenster-2-ring'
 Write-Host "Zeichentabellen: $((Zeichentabellen).Count) (alle $(@(Get-Process charmap).Count)), vorn $((Get-Process -Id (Vorn)).Name)"
 if ((Zeichentabellen).Count -ne 2 -or (Vorn) -ne $prozess.Id) { Mangel 'Mehrere Fenster erscheinen nicht als Ring im Dock.' }
 Tippen '{TAB}'; Tippen '{ENTER}'; Pruefen 'fenster-3-gewaehlt'
@@ -241,7 +241,7 @@ Write-Host 'OK: Fensterwechsel'
 $vorhanden = @(Get-Process msinfo32 -ErrorAction Ignore).Count
 $app = (Get-StartApps | Where-Object AppID -like '*msinfo32.exe' | Select-Object -First 1).Name
 if ($app) {
-    DockNachVorn; Tippen $app.ToLower().Substring(0, 9); Bild 'suche-1-app'; Tippen '{RIGHT}'; Bild 'suche-2-ergaenzt'; Tippen '{ENTER}'; Start-Sleep 4; Pruefen 'suche-3-anheften'
+    DockNachVorn; Tippen $app.ToLower().Substring(0, 9); Bild 'suche-1-app'; Tippen '{RIGHT}'; Bild 'suche-2-ergaenzt'; Tippen '{ENTER}'; Start-Sleep 4; Pruefen 'suche-3-anheften'; InsLog 'suche-3-anheften'
     if (@(Get-Process msinfo32 -ErrorAction Ignore).Count -le $vorhanden) { Mangel "Die Suche hat '$app' nicht gestartet." }
     Get-Process msinfo32 | Stop-Process -Force; Start-Sleep 1
     [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep -Milliseconds 400
@@ -266,7 +266,7 @@ Write-Host 'OK: Vollbild'
 # Volles Dock: Gruppieren oder größerer Kreis wird angeboten
 $viele = 1..40 | ForEach-Object { "<DockItem Kind=`"Shortcut`" Name=`"App $_`"><Target>%windir%\System32\cmd.exe</Target></DockItem>" }
 Set-Content $datei "<GirAncora><Settings><Revision>3</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$viele</Children></Root></GirAncora>" -Encoding utf8
-Starten; Menue 4; Pruefen 'voll-1-gruppieren'; Fenster (Text 'de' 'GroupTitle') | Out-Null; Zu
+Starten; Menue 4; Pruefen 'voll-1-gruppieren'; InsLog 'voll-1-gruppieren'; Fenster (Text 'de' 'GroupTitle') | Out-Null; Zu
 Beenden
 
 # Zwei PCs: fremde Änderung wird still übernommen, bei eigener Änderung wird gefragt
@@ -277,7 +277,7 @@ Start-Sleep 9
 Menue 7; Fenster (Text 'it' 'SettingsTitle') | Out-Null; Pruefen 'daten-1-uebernommen'; Zu
 Menue
 Set-Content $datei '<GirAncora SavedBy="LAPTOP"><Settings><Revision>3</Revision><Language>es</Language></Settings></GirAncora>' -Encoding utf8
-Tippen ('{HOME}' + '{DOWN}' * 6 + '{ENTER}'); Start-Sleep 8; Bild 'daten-2-konflikt'
+Tippen ('{HOME}' + '{DOWN}' * 6 + '{ENTER}'); Start-Sleep 8; Bild 'daten-2-konflikt'; InsLog 'daten-2-konflikt'
 Fenster (Text 'it' 'ConflictTitle') | Out-Null
 if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { Mangel 'Der fremde Stand wurde ohne Rückfrage überschrieben.' }
 Tippen '{ENTER}'; Pruefen 'daten-3-entschieden'
@@ -293,7 +293,7 @@ if ($staende.Count -gt 5) { Mangel "Zu viele Sicherungen: $($staende.Count)." }
 $export = Join-Path $lokal 'import.girancora'
 Copy-Item ($staende | Where-Object { (Stand $_.FullName) -match '<Language>es<' } | Select-Object -First 1).FullName $export
 [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2 # liegt jetzt auf der Desktop-Ebene: nach vorn holen
-Menue 8; Bild 'daten-4-dialog'; Fenster (Text 'it' 'DataTitle') | Out-Null
+Menue 8; Bild 'daten-4-dialog'; InsLog 'daten-4-dialog'; Fenster (Text 'it' 'DataTitle') | Out-Null
 Tippen '+{TAB}'; Tippen ' '; Start-Sleep 2; Bild 'daten-4-oeffnen'
 Tippen ($export -replace '([+^%~(){}\[\]])', '{$1}'); Tippen '{ENTER}'; Start-Sleep 2; Bild 'daten-5-rueckfrage'; Tippen '{ENTER}'; Bild 'daten-6-importiert'
 if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { Mangel 'Der Import hat das Dock nicht ersetzt.' }
