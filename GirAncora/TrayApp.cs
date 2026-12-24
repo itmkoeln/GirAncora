@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -22,6 +23,7 @@ namespace GirAncora
         private bool _updateNotice;
         private readonly System.Threading.Timer _sync;
         private int _checking;
+        private readonly DockSwitcher _switcher;
         private MiddleMouseHook _mouse;
         private EdgeWatcher _edge;
 
@@ -36,7 +38,7 @@ namespace GirAncora
             _config = ConfigStore.Load(out bool firstRun, out string warning);
             L.Apply(_config.Settings.Language);
             _icons = new IconLoader(_ui);
-            _dock = new DockForm(_config, _icons);
+            _dock = new DockForm(_config, _icons, _ui);
             _dock.SettingsRequested += OpenSettings;
             _dock.ExitRequested += ExitThread;
             _dock.Replaced += ApplyAll;
@@ -45,7 +47,9 @@ namespace GirAncora
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _dock.ShowDock(); };
 
-            _hotkey.Pressed += _dock.Toggle;
+            _hotkey.Pressed += id => { if (id == 1) _dock.Toggle(); else _dock.ToggleDock(_config.DockIds().ElementAtOrDefault(id - 2) ?? ""); };
+            _dock.DocksChanged += () => { ApplyTriggers(); _switcher.Reset(); };
+            _switcher = new DockSwitcher(() => _config, _ui, id => { if (!_dock.IsDisposed) _dock.SwitchWhenIdle(id); });
             ApplyTriggers();
             _showWait = ThreadPool.RegisterWaitForSingleObject(showEvent,
                 (s, t) => _ui.Post(_ => _dock.ShowDock(), null), null, Timeout.Infinite, false);
@@ -105,15 +109,24 @@ namespace GirAncora
             Settings s = _config.Settings;
             string tip = "GirAncora (" + HotkeyText() + ")";
             _tray.Text = tip.Length < 64 ? tip : "GirAncora";
-            if (!_hotkey.Register(new ShortcutMap(s.Shortcuts)[DockAction.ToggleDock]))
-                _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"),
-                    L.T("HotkeyTaken", HotkeyText()), ToolTipIcon.Warning);
+            RegisterHotkeys();
+
 
             _mouse?.Dispose();
             _mouse = s.MiddleMouse == MiddleMouseMode.Off ? null
                 : new MiddleMouseHook(s.MiddleMouse == MiddleMouseMode.WithCtrl, _ui, _dock.Toggle);
             _edge?.Dispose();
             _edge = s.Edge == EdgeMode.Off ? null : new EdgeWatcher(s.Edge, _dock.Toggle);
+        }
+
+        private void RegisterHotkeys()
+        {
+            _hotkey.Unregister();
+            var keys = new List<Shortcut> { new ShortcutMap(_config.Settings.Shortcuts)[DockAction.ToggleDock], _config.MainShortcut };
+            keys.AddRange(_config.Docks.Select(d => d.Shortcut));
+            for (int i = 0; i < keys.Count; i++)
+                if (!_hotkey.Register(i + 1, keys[i])) // 1 = öffnen, ab 2 = die Docks der Reihe nach
+                    _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", keys[i].ToString()), ToolTipIcon.Warning);
         }
 
         /// <summary>Übernimmt alle Einstellungen, auch nachdem das Dock ersetzt wurde.</summary>
@@ -153,13 +166,24 @@ namespace GirAncora
             _hotkey.Unregister(); // sonst ließe sich die aktuelle Kombination nicht erneut eingeben
             _dock.RunDialog(() =>
             {
-                using (var form = new SettingsForm(_config.Settings.Clone()))
+                // Hat das gezeigte Dock ein eigenes Design, bearbeitet die Seite "Aussehen" dieses.
+                DockPage own = _dock.OwnLook;
+                Settings shown = _config.Settings.Clone();
+                if (own != null) { shown.Design = own.Design.Value; shown.BackOpacity = own.EffectiveOpacity; }
+                using (var form = new SettingsForm(shown))
                 {
                     form.TransparencyChanged += percent => _dock.PreviewTransparency(percent);
+                    form.DesignChanged += design => _dock.PreviewDesign(design);
                     _dock.PlaceBeside(form);
                     bool ok = form.ShowDialog(_dock.Visible ? _dock : null) == DialogResult.OK;
-                    if (!ok) { _dock.PreviewTransparency(null); _hotkey.Register(new ShortcutMap(_config.Settings.Shortcuts)[DockAction.ToggleDock]); return; }
+                    if (!ok) { _dock.PreviewDesign(null); _dock.PreviewTransparency(null); RegisterHotkeys(); return; }
+                    if (own != null)
+                    {
+                        own.Design = form.Result.Design; own.Opacity = form.Result.BackOpacity;
+                        form.Result.Design = _config.Settings.Design; form.Result.BackOpacity = _config.Settings.BackOpacity;
+                    }
                     _config.Settings = form.Result;
+                    _dock.PreviewDesign(null);
                     _dock.PreviewTransparency(null);
                     _dock.SaveConfig();
                     ApplyAll();
@@ -171,6 +195,7 @@ namespace GirAncora
         {
             SystemEvents.DisplaySettingsChanged -= OnScreensChanged;
             SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
+            _switcher.Dispose();
             _daily.Dispose();
             _sync.Dispose();
             _showWait.Unregister(null);

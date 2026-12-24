@@ -17,6 +17,8 @@ namespace GirAncora
         public string BackupFolder { get; set; }
         public int? LastX { get; set; }
         public int? LastY { get; set; }
+        /// <summary>Zuletzt gezeigtes Dock; leer = Standard-Dock.</summary>
+        public string ActiveDock { get; set; }
         /// <summary>Prüfsumme des Stands, den dieser PC zuletzt gelesen oder geschrieben hat.</summary>
         public string KnownHash { get; set; }
         /// <summary>Änderungen liegen nur im Zwischenspeicher, weil der Datenordner nicht erreichbar war.</summary>

@@ -6,36 +6,37 @@ using System.Windows.Forms;
 
 namespace GirAncora
 {
-    /// <summary>Systemweite Tastenkombination.</summary>
+    /// <summary>Systemweite Tastenkombinationen, unterschieden nach einer Nummer.</summary>
     internal sealed class HotkeyWindow : NativeWindow, IDisposable
     {
-        public event Action Pressed;
-        private bool _registered;
+        public event Action<int> Pressed;
+        private readonly System.Collections.Generic.HashSet<int> _registered = new System.Collections.Generic.HashSet<int>();
 
         public HotkeyWindow() { CreateHandle(new CreateParams()); }
 
-        public bool Register(Shortcut shortcut)
+        public bool Register(int id, Shortcut shortcut)
         {
-            Unregister();
+            if (_registered.Remove(id)) Native.UnregisterHotKey(Handle, id);
             if (shortcut.IsEmpty) return true;
             int mods = 0x4000; // MOD_NOREPEAT
             if ((shortcut.Keys & Keys.Alt) != 0) mods |= 1;
             if ((shortcut.Keys & Keys.Control) != 0) mods |= 2;
             if ((shortcut.Keys & Keys.Shift) != 0) mods |= 4;
             if (shortcut.Win) mods |= 8;
-            _registered = Native.RegisterHotKey(Handle, 1, mods, (int)shortcut.Key);
-            return _registered;
+            if (!Native.RegisterHotKey(Handle, id, mods, (int)shortcut.Key)) return false;
+            _registered.Add(id);
+            return true;
         }
 
         public void Unregister()
         {
-            if (_registered) Native.UnregisterHotKey(Handle, 1);
-            _registered = false;
+            foreach (int id in _registered) Native.UnregisterHotKey(Handle, id);
+            _registered.Clear();
         }
 
         protected override void WndProc(ref Message m)
         {
-            if (m.Msg == Native.WM_HOTKEY) Pressed?.Invoke();
+            if (m.Msg == Native.WM_HOTKEY) Pressed?.Invoke((int)m.WParam);
             base.WndProc(ref m);
         }
 

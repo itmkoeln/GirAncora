@@ -84,11 +84,18 @@ namespace GirAncora
                 p.Dark = Contrast.Ratio(p.Back, Color.White) >= Contrast.Ratio(p.Back, Color.Black);
                 p.Control = Contrast.Mix(p.Back, p.Dark ? Color.White : Color.Black, 0.06f);
             }
-            p.Text = p.Dark ? Color.White : Color.FromArgb(0x1A, 0x1A, 0x1A);
-            p.SecondaryText = Contrast.Ensure(Contrast.Mix(p.Text, p.Back, 0.25f), p.Control, p.Text, Contrast.Text);
-            p.Accent = Contrast.Ensure(p.Accent, p.Back, p.Text, Contrast.Graphic);
-            p.OnAccent = Contrast.Ratio(p.Accent, Color.White) >= Contrast.Ratio(p.Accent, Color.Black) ? Color.White : Color.Black;
+            p.Finish();
             return p;
+        }
+
+        /// <summary>Leitet aus Fläche und Akzent alles ab, was dazu lesbar sein muss.</summary>
+        public void Finish()
+        {
+            if (Control.IsEmpty) Control = Contrast.Mix(Back, Dark ? Color.White : Color.Black, 0.06f);
+            Text = Dark ? Color.White : Color.FromArgb(0x1A, 0x1A, 0x1A);
+            SecondaryText = Contrast.Ensure(Contrast.Mix(Text, Back, 0.25f), Control, Text, Contrast.Text);
+            Accent = Contrast.Ensure(Accent, Back, Text, Contrast.Graphic);
+            OnAccent = Contrast.Ratio(Accent, Color.White) >= Contrast.Ratio(Accent, Color.Black) ? Color.White : Color.Black;
         }
 
         public static Color Rgb(int rgb) { return Color.FromArgb(255, Color.FromArgb(rgb)); }

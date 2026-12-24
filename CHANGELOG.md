@@ -2,6 +2,28 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.9.0 (2026-12-24)
+
+- Die Einrichtung fragt auch nach dem Design und zeigt es sofort am Dock / Setup also asks for the design and shows it on the dock right away
+- Jedes Dock kann ein eigenes Design haben / Every dock can have its own design
+- Neue Webseite mit Bildern in sechs Sprachen, auf GitHub unter „GirAncora“ verlinkt / New website with pictures in six languages, linked from the GirAncora page on GitHub
+
+## 1.8.0 (2026-12-24, intern)
+
+- Fertige Designs: Windows 11 Glas, Windows 7 Aero, schlicht, dunkel mit Leuchtrand, wie Mac OS X und wie macOS Golden Gate / Ready-made designs: Windows 11 glass, Windows 7 Aero, plain, dark with glowing edge, like Mac OS X and like macOS Golden Gate
+- Unscharfer Glas-Hintergrund, der mitläuft, wenn sich dahinter etwas ändert (ab Windows 11 und Server 2025; davor nur bei einem Dock, das sich nach Gebrauch ausblendet) / Frosted glass background that follows changes behind it (from Windows 11 and Server 2025; before that only for a dock that hides after use)
+- Animationen laufen im Takt des Monitors, Gruppen und Docks gleiten ineinander statt aufzublitzen / Animations run in step with the monitor; groups and docks blend into each other instead of flashing
+- Symbole der Systemaktionen im Stil von Windows 7, 8, 10 oder 11, automatisch oder selbst gewählt / Icons of system actions in the style of Windows 7, 8, 10 or 11, automatic or chosen by you
+
+## 1.7.0 (2026-12-24, intern)
+
+- Mehrere Docks, zum Beispiel Arbeit und Privat: wechseln per Mausrad auf der Mitte, Strg+Bild ab/auf oder eigener Taste je Dock / Several docks, for example work and private: switch with the mouse wheel over the center, Ctrl+Page Down/Up or a separate shortcut per dock
+- Docks erscheinen auf Wunsch automatisch: nach Uhrzeit und Wochentag, aktivem Programm, Netzwerk, Monitoren, Remotedesktop, Akkubetrieb oder vorhandener Datei, frei kombinierbar / Docks can appear automatically: by time and weekday, active program, network, monitors, Remote Desktop, battery or an existing file, freely combined
+- Abläufe: ein Klick startet mehrere Programme der Reihe nach, mit Pausen; Gruppen lassen sich komplett starten, auch per Mittelklick / Sequences: one click starts several programs in order, with pauses; whole groups can be started, also with a middle click
+- Systemaktionen für das Dock: Sperren, Abmelden, Neustart, Herunterfahren, Lautstärke, Medien, Papierkorb, Bildschirmfoto; ab Werk ist keine enthalten / System actions for the dock: lock, sign out, restart, shut down, volume, media, Recycle Bin, screenshot; none are included by default
+- Einträge lassen sich in ein anderes Dock verschieben, das Menü ist übersichtlicher / Items can be moved to another dock, and the menu is tidier
+- Teilen sich mehrere PCs einen Datenordner, bitte alle auf diese Version bringen: Ältere kennen nur ein Dock und verwerfen die weiteren beim Speichern / If several PCs share a data folder, please update all of them: older versions only know one dock and drop the others when saving
+
 ## 1.6.0 (2026-12-24)
 
 - Einrichtung beim ersten Start: vier kurze Fragen zu Lage, Autostart, neuen Versionen und Sicherung / Setup at first start: four quick questions about position, autostart, new versions and backup

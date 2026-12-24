@@ -8,7 +8,7 @@ using System.Xml.Serialization;
 namespace GirAncora
 {
     /// <summary>Alles, was sich mit einer Tastenkombination auslösen lässt.</summary>
-    public enum DockAction { ToggleDock, RotateLeft, RotateRight, NextIcon, PreviousIcon, Start, StartAsAdmin, Back, EditItem, RemoveItem, OpenSettings }
+    public enum DockAction { ToggleDock, RotateLeft, RotateRight, NextIcon, PreviousIcon, Start, StartAsAdmin, Back, EditItem, RemoveItem, OpenSettings, NextDock, PreviousDock }
 
     /// <summary>Eine vom Standard abweichende Belegung in der Konfigurationsdatei.</summary>
     public class ShortcutBinding
@@ -107,6 +107,8 @@ namespace GirAncora
                 case DockAction.Back: return new Shortcut(Keys.Escape);
                 case DockAction.EditItem: return new Shortcut(Keys.F2);
                 case DockAction.RemoveItem: return new Shortcut(Keys.Delete);
+                case DockAction.NextDock: return new Shortcut(Keys.Control | Keys.PageDown);
+                case DockAction.PreviousDock: return new Shortcut(Keys.Control | Keys.PageUp);
                 default: return new Shortcut(Keys.Control | Keys.Oemcomma);
             }
         }
@@ -139,6 +141,8 @@ namespace GirAncora
                 case DockAction.Back: return L.T("ActionBack");
                 case DockAction.EditItem: return L.T("ActionEdit");
                 case DockAction.RemoveItem: return L.T("ActionRemove");
+                case DockAction.NextDock: return L.T("ActionNextDock");
+                case DockAction.PreviousDock: return L.T("ActionPreviousDock");
                 default: return L.T("ActionSettings");
             }
         }

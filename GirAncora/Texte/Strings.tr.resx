@@ -32,14 +32,14 @@
   <data name="PropertiesMenu" xml:space="preserve"><value>Özellikler…</value></data>
   <data name="Properties" xml:space="preserve"><value>Özellikler</value></data>
   <data name="Remove" xml:space="preserve"><value>Kaldır</value></data>
-  <data name="AddAppMenu" xml:space="preserve"><value>Yüklü uygulama ekle…</value></data>
+  <data name="AddAppMenu" xml:space="preserve"><value>Yüklü uygulama…</value></data>
   <data name="AddApp" xml:space="preserve"><value>Yüklü uygulama ekle</value></data>
-  <data name="AddFileMenu" xml:space="preserve"><value>Dosya veya program ekle…</value></data>
+  <data name="AddFileMenu" xml:space="preserve"><value>Dosya veya program…</value></data>
   <data name="AddFile" xml:space="preserve"><value>Dosya veya program ekle</value></data>
-  <data name="AddFolderMenu" xml:space="preserve"><value>Klasör ekle…</value></data>
-  <data name="AddUrlMenu" xml:space="preserve"><value>Web adresi ekle…</value></data>
+  <data name="AddFolderMenu" xml:space="preserve"><value>Klasör…</value></data>
+  <data name="AddUrlMenu" xml:space="preserve"><value>Web adresi…</value></data>
   <data name="AddUrl" xml:space="preserve"><value>Web adresi ekle</value></data>
-  <data name="NewGroupMenu" xml:space="preserve"><value>Yeni grup…</value></data>
+  <data name="NewGroupMenu" xml:space="preserve"><value>Grup…</value></data>
   <data name="NewGroup" xml:space="preserve"><value>Yeni grup</value></data>
   <data name="Group" xml:space="preserve"><value>Grup</value></data>
   <data name="Hide" xml:space="preserve"><value>Gizle</value></data>
@@ -209,7 +209,7 @@
   <data name="Close" xml:space="preserve"><value>Kapat</value></data>
   <data name="SetupTitle" xml:space="preserve"><value>GirAncora kurulumu</value></data>
   <data name="SetupHeading" xml:space="preserve"><value>GirAncora'ya hoş geldiniz</value></data>
-  <data name="SetupIntro" xml:space="preserve"><value>Dört kısa soru. Her şey sonradan değiştirilebilir.</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Beş kısa soru. Her şey sonradan değiştirilebilir.</value></data>
   <data name="SetupLayer" xml:space="preserve"><value>Dock nerede dursun?</value></data>
   <data name="SetupFront" xml:space="preserve"><value>Önde, tüm pencerelerin üstünde</value></data>
   <data name="SetupDesktop" xml:space="preserve"><value>Masaüstünde, pencerelerin arkasında</value></data>
@@ -228,6 +228,85 @@
   <data name="ReportSend" xml:space="preserve"><value>Kopyala ve GitHub'ı aç</value></data>
   <data name="ReportWhere" xml:space="preserve"><value>Menüdeki “Sorun bildir” ile iletebilirsiniz.</value></data>
   <data name="InternalBuild" xml:space="preserve"><value>dahili derleme</value></data>
+  <data name="ActionNextDock" xml:space="preserve"><value>Sonraki dock</value></data>
+  <data name="ActionPreviousDock" xml:space="preserve"><value>Önceki dock</value></data>
+  <data name="AddMenu" xml:space="preserve"><value>Ekle</value></data>
+  <data name="DocksMenu" xml:space="preserve"><value>Dock'lar</value></data>
+  <data name="DockMain" xml:space="preserve"><value>Varsayılan</value></data>
+  <data name="DocksEdit" xml:space="preserve"><value>Dock'ları yönet…</value></data>
+  <data name="DockNewMenu" xml:space="preserve"><value>Yeni dock…</value></data>
+  <data name="DocksTitle" xml:space="preserve"><value>Dock'ları yönet</value></data>
+  <data name="DockNew" xml:space="preserve"><value>Yeni</value></data>
+  <data name="DockNewName" xml:space="preserve"><value>Dock {0}</value></data>
+  <data name="DockKey" xml:space="preserve"><value>Kendi kısayolu (Windows'un her yerinde)</value></data>
+  <data name="DockWhen" xml:space="preserve"><value>Şu durumda otomatik göster</value></data>
+  <data name="DockMainHint" xml:space="preserve"><value>Başka hiçbir dock'un koşulları sağlanmadığında varsayılan dock görünür.</value></data>
+  <data name="DockRulesHint" xml:space="preserve"><value>Koşul yoksa yalnızca elle. Birden çok dock uyarsa listede üstteki kazanır.</value></data>
+  <data name="DockRemoveQuestion" xml:space="preserve"><value>“{0}” {1} öğeyle birlikte kaldırılsın mı? Programların kendisi yüklü kalır.</value></data>
+  <data name="DocksWheel" xml:space="preserve"><value>Ortada fare tekerleği dock'u değiştirir</value></data>
+  <data name="DocksAuto" xml:space="preserve"><value>Dock'ları koşullara göre otomatik değiştir</value></data>
+  <data name="MoveToDock" xml:space="preserve"><value>Başka dock'a taşı</value></data>
+  <data name="RulesAny" xml:space="preserve"><value>koşullardan biri sağlandığında</value></data>
+  <data name="RulesAll" xml:space="preserve"><value>tüm koşullar sağlandığında</value></data>
+  <data name="RuleAdd" xml:space="preserve"><value>Koşul…</value></data>
+  <data name="RuleTitle" xml:space="preserve"><value>Koşul</value></data>
+  <data name="RuleTime" xml:space="preserve"><value>Saat ve haftanın günü</value></data>
+  <data name="RuleProgram" xml:space="preserve"><value>Etkin program</value></data>
+  <data name="RuleNetwork" xml:space="preserve"><value>Ağ</value></data>
+  <data name="RuleMonitors" xml:space="preserve"><value>Monitör sayısı</value></data>
+  <data name="RuleRemote" xml:space="preserve"><value>Uzak Masaüstü ile bağlı</value></data>
+  <data name="RuleBattery" xml:space="preserve"><value>Pil ile çalışma</value></data>
+  <data name="RuleFile" xml:space="preserve"><value>Dosya veya klasör var</value></data>
+  <data name="RuleProgramHint" xml:space="preserve"><value>EXE adı, örneğin code.exe. Birden çoğunu noktalı virgülle ayırın.</value></data>
+  <data name="RuleNetworkHint" xml:space="preserve"><value>Ağın veya etki alanının adı. Bağlı: {0}</value></data>
+  <data name="RuleFileHint" xml:space="preserve"><value>Diğer her şey için: kendi betiğiniz dosyayı oluşturup silebilir veya bir sürücü takılı olabilir.</value></data>
+  <data name="RuleFrom" xml:space="preserve"><value>Başlangıç</value></data>
+  <data name="RuleTo" xml:space="preserve"><value>bitiş</value></data>
+  <data name="RuleMonitorCount" xml:space="preserve"><value>Tam olarak</value></data>
+  <data name="RuleNot" xml:space="preserve"><value>Tersine çevir: bu geçerli değilse uygulanır</value></data>
+  <data name="RuleNotShort" xml:space="preserve"><value>Değil: {0}</value></data>
+  <data name="RuleIncomplete" xml:space="preserve"><value>Lütfen koşulu tamamlayın.</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Dizi</value></data>
+  <data name="SequenceMenu" xml:space="preserve"><value>Dizi (birden çok program)…</value></data>
+  <data name="SequenceTitle" xml:space="preserve"><value>Dizi</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>Tek tıklama her şeyi sırayla başlatır. İkinci tıklama iptal eder.</value></data>
+  <data name="SeqPauseBefore" xml:space="preserve"><value>Bu adımdan önce bekle (sn)</value></data>
+  <data name="SeqSeconds" xml:space="preserve"><value>{0} sn</value></data>
+  <data name="SeqSkipRunning" xml:space="preserve"><value>Zaten çalışanları yeniden başlatma</value></data>
+  <data name="SeqFromDock" xml:space="preserve"><value>Dock'tan</value></data>
+  <data name="SeqApp" xml:space="preserve"><value>Uygulamalar…</value></data>
+  <data name="SeqFile" xml:space="preserve"><value>Dosya…</value></data>
+  <data name="SeqEmpty" xml:space="preserve"><value>Dizi en az bir adım içermelidir.</value></data>
+  <data name="StartAll" xml:space="preserve"><value>Tümünü başlat</value></data>
+  <data name="StartAllQuestion" xml:space="preserve"><value>{0} öğe birden başlatılsın mı?</value></data>
+  <data name="SystemMenu" xml:space="preserve"><value>Sistem işlemleri…</value></data>
+  <data name="SystemTitle" xml:space="preserve"><value>Sistem işlemleri</value></data>
+  <data name="SystemHint" xml:space="preserve"><value>Dock'a ne eklensin? Oturumu kapatma, yeniden başlatma ve kapatmadan önce her zaman sorulur.</value></data>
+  <data name="SysQuestion" xml:space="preserve"><value>Açık programlardaki kaydedilmemiş çalışmalar kaybolabilir.</value></data>
+  <data name="SysLock" xml:space="preserve"><value>Kilitle</value></data>
+  <data name="SysSignOut" xml:space="preserve"><value>Oturumu kapat</value></data>
+  <data name="SysRestart" xml:space="preserve"><value>Yeniden başlat</value></data>
+  <data name="SysShutdown" xml:space="preserve"><value>Kapat</value></data>
+  <data name="SysVolumeUp" xml:space="preserve"><value>Sesi aç</value></data>
+  <data name="SysVolumeDown" xml:space="preserve"><value>Sesi kıs</value></data>
+  <data name="SysMute" xml:space="preserve"><value>Sessiz</value></data>
+  <data name="SysPlayPause" xml:space="preserve"><value>Oynat/Duraklat</value></data>
+  <data name="SysNextTrack" xml:space="preserve"><value>Sonraki parça</value></data>
+  <data name="SysPreviousTrack" xml:space="preserve"><value>Önceki parça</value></data>
+  <data name="SysRecycleBin" xml:space="preserve"><value>Geri Dönüşüm Kutusu</value></data>
+  <data name="SysEmptyBin" xml:space="preserve"><value>Geri Dönüşüm Kutusu'nu boşalt</value></data>
+  <data name="SysScreenshot" xml:space="preserve"><value>Ekran görüntüsü</value></data>
+  <data name="Design" xml:space="preserve"><value>Tasarım</value></data>
+  <data name="DesignStandard" xml:space="preserve"><value>Varsayılan</value></data>
+  <data name="DesignWindows11" xml:space="preserve"><value>Windows 11 cam</value></data>
+  <data name="DesignAero" xml:space="preserve"><value>Windows 7 Aero</value></data>
+  <data name="DesignFlat" xml:space="preserve"><value>Sade ve düz</value></data>
+  <data name="DesignGlow" xml:space="preserve"><value>Parlak kenarlı koyu</value></data>
+  <data name="DesignAqua" xml:space="preserve"><value>Mac OS X gibi</value></data>
+  <data name="DesignLiquid" xml:space="preserve"><value>macOS Golden Gate gibi</value></data>
+  <data name="SystemIconStyle" xml:space="preserve"><value>Sistem işlemi simgeleri</value></data>
+  <data name="SetupDesign" xml:space="preserve"><value>Nasıl görünsün?</value></data>
+  <data name="DockLookSame" xml:space="preserve"><value>Ayarlardaki gibi</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

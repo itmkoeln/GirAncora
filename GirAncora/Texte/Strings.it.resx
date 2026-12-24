@@ -32,14 +32,14 @@
   <data name="PropertiesMenu" xml:space="preserve"><value>Proprietà…</value></data>
   <data name="Properties" xml:space="preserve"><value>Proprietà</value></data>
   <data name="Remove" xml:space="preserve"><value>Rimuovi</value></data>
-  <data name="AddAppMenu" xml:space="preserve"><value>Aggiungi app installata…</value></data>
+  <data name="AddAppMenu" xml:space="preserve"><value>App installata…</value></data>
   <data name="AddApp" xml:space="preserve"><value>Aggiungi app installata</value></data>
-  <data name="AddFileMenu" xml:space="preserve"><value>Aggiungi file o programma…</value></data>
+  <data name="AddFileMenu" xml:space="preserve"><value>File o programma…</value></data>
   <data name="AddFile" xml:space="preserve"><value>Aggiungi file o programma</value></data>
-  <data name="AddFolderMenu" xml:space="preserve"><value>Aggiungi cartella…</value></data>
-  <data name="AddUrlMenu" xml:space="preserve"><value>Aggiungi indirizzo web…</value></data>
+  <data name="AddFolderMenu" xml:space="preserve"><value>Cartella…</value></data>
+  <data name="AddUrlMenu" xml:space="preserve"><value>Indirizzo web…</value></data>
   <data name="AddUrl" xml:space="preserve"><value>Aggiungi indirizzo web</value></data>
-  <data name="NewGroupMenu" xml:space="preserve"><value>Nuovo gruppo…</value></data>
+  <data name="NewGroupMenu" xml:space="preserve"><value>Gruppo…</value></data>
   <data name="NewGroup" xml:space="preserve"><value>Nuovo gruppo</value></data>
   <data name="Group" xml:space="preserve"><value>Gruppo</value></data>
   <data name="Hide" xml:space="preserve"><value>Nascondi</value></data>
@@ -209,7 +209,7 @@
   <data name="Close" xml:space="preserve"><value>Chiudi</value></data>
   <data name="SetupTitle" xml:space="preserve"><value>Configura GirAncora</value></data>
   <data name="SetupHeading" xml:space="preserve"><value>Benvenuto in GirAncora</value></data>
-  <data name="SetupIntro" xml:space="preserve"><value>Quattro brevi domande. Tutto si può cambiare in seguito.</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Cinque brevi domande. Tutto si può cambiare in seguito.</value></data>
   <data name="SetupLayer" xml:space="preserve"><value>Dove deve stare il dock?</value></data>
   <data name="SetupFront" xml:space="preserve"><value>Davanti, sopra tutte le finestre</value></data>
   <data name="SetupDesktop" xml:space="preserve"><value>Sul desktop, dietro le finestre</value></data>
@@ -228,6 +228,85 @@
   <data name="ReportSend" xml:space="preserve"><value>Copia e apri GitHub</value></data>
   <data name="ReportWhere" xml:space="preserve"><value>Con «Segnala un problema» nel menu puoi comunicarlo.</value></data>
   <data name="InternalBuild" xml:space="preserve"><value>build interna</value></data>
+  <data name="ActionNextDock" xml:space="preserve"><value>Dock successivo</value></data>
+  <data name="ActionPreviousDock" xml:space="preserve"><value>Dock precedente</value></data>
+  <data name="AddMenu" xml:space="preserve"><value>Aggiungi</value></data>
+  <data name="DocksMenu" xml:space="preserve"><value>Dock</value></data>
+  <data name="DockMain" xml:space="preserve"><value>Predefinito</value></data>
+  <data name="DocksEdit" xml:space="preserve"><value>Gestisci i dock…</value></data>
+  <data name="DockNewMenu" xml:space="preserve"><value>Nuovo dock…</value></data>
+  <data name="DocksTitle" xml:space="preserve"><value>Gestisci i dock</value></data>
+  <data name="DockNew" xml:space="preserve"><value>Nuovo</value></data>
+  <data name="DockNewName" xml:space="preserve"><value>Dock {0}</value></data>
+  <data name="DockKey" xml:space="preserve"><value>Scorciatoia propria (ovunque in Windows)</value></data>
+  <data name="DockWhen" xml:space="preserve"><value>Mostra automaticamente quando</value></data>
+  <data name="DockMainHint" xml:space="preserve"><value>Il dock predefinito appare quando non valgono le condizioni di nessun altro dock.</value></data>
+  <data name="DockRulesHint" xml:space="preserve"><value>Senza condizioni solo a mano. Se più dock corrispondono, vince quello più in alto.</value></data>
+  <data name="DockRemoveQuestion" xml:space="preserve"><value>Rimuovere «{0}» con {1} elementi? I programmi restano installati.</value></data>
+  <data name="DocksWheel" xml:space="preserve"><value>La rotellina sul centro cambia dock</value></data>
+  <data name="DocksAuto" xml:space="preserve"><value>Cambia dock automaticamente in base alle condizioni</value></data>
+  <data name="MoveToDock" xml:space="preserve"><value>Sposta in un altro dock</value></data>
+  <data name="RulesAny" xml:space="preserve"><value>vale una delle condizioni</value></data>
+  <data name="RulesAll" xml:space="preserve"><value>valgono tutte le condizioni</value></data>
+  <data name="RuleAdd" xml:space="preserve"><value>Condizione…</value></data>
+  <data name="RuleTitle" xml:space="preserve"><value>Condizione</value></data>
+  <data name="RuleTime" xml:space="preserve"><value>Ora e giorno della settimana</value></data>
+  <data name="RuleProgram" xml:space="preserve"><value>Programma attivo</value></data>
+  <data name="RuleNetwork" xml:space="preserve"><value>Rete</value></data>
+  <data name="RuleMonitors" xml:space="preserve"><value>Numero di monitor</value></data>
+  <data name="RuleRemote" xml:space="preserve"><value>Connesso tramite Desktop remoto</value></data>
+  <data name="RuleBattery" xml:space="preserve"><value>Alimentazione a batteria</value></data>
+  <data name="RuleFile" xml:space="preserve"><value>File o cartella presente</value></data>
+  <data name="RuleProgramHint" xml:space="preserve"><value>Nome dell'EXE, ad esempio code.exe. Separane più di uno con il punto e virgola.</value></data>
+  <data name="RuleNetworkHint" xml:space="preserve"><value>Nome della rete o del dominio. Connesso: {0}</value></data>
+  <data name="RuleFileHint" xml:space="preserve"><value>Per tutto il resto: un tuo script può creare ed eliminare il file, oppure un'unità può esserci o mancare.</value></data>
+  <data name="RuleFrom" xml:space="preserve"><value>Dalle</value></data>
+  <data name="RuleTo" xml:space="preserve"><value>alle</value></data>
+  <data name="RuleMonitorCount" xml:space="preserve"><value>Esattamente</value></data>
+  <data name="RuleNot" xml:space="preserve"><value>Inverti: vale quando non è così</value></data>
+  <data name="RuleNotShort" xml:space="preserve"><value>Non: {0}</value></data>
+  <data name="RuleIncomplete" xml:space="preserve"><value>Completa la condizione.</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Sequenza</value></data>
+  <data name="SequenceMenu" xml:space="preserve"><value>Sequenza (più programmi)…</value></data>
+  <data name="SequenceTitle" xml:space="preserve"><value>Sequenza</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>Un clic avvia tutto in ordine. Un secondo clic annulla.</value></data>
+  <data name="SeqPauseBefore" xml:space="preserve"><value>Pausa prima di questo passo (s)</value></data>
+  <data name="SeqSeconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="SeqSkipRunning" xml:space="preserve"><value>Non riavviare ciò che è già in esecuzione</value></data>
+  <data name="SeqFromDock" xml:space="preserve"><value>Dal dock</value></data>
+  <data name="SeqApp" xml:space="preserve"><value>App…</value></data>
+  <data name="SeqFile" xml:space="preserve"><value>File…</value></data>
+  <data name="SeqEmpty" xml:space="preserve"><value>La sequenza richiede almeno un passo.</value></data>
+  <data name="StartAll" xml:space="preserve"><value>Avvia tutto</value></data>
+  <data name="StartAllQuestion" xml:space="preserve"><value>Avviare {0} elementi insieme?</value></data>
+  <data name="SystemMenu" xml:space="preserve"><value>Azioni di sistema…</value></data>
+  <data name="SystemTitle" xml:space="preserve"><value>Azioni di sistema</value></data>
+  <data name="SystemHint" xml:space="preserve"><value>Cosa mettere nel dock? Prima di disconnettere, riavviare e arrestare viene sempre chiesta conferma.</value></data>
+  <data name="SysQuestion" xml:space="preserve"><value>Il lavoro non salvato nei programmi aperti può andare perso.</value></data>
+  <data name="SysLock" xml:space="preserve"><value>Blocca</value></data>
+  <data name="SysSignOut" xml:space="preserve"><value>Disconnetti</value></data>
+  <data name="SysRestart" xml:space="preserve"><value>Riavvia</value></data>
+  <data name="SysShutdown" xml:space="preserve"><value>Arresta</value></data>
+  <data name="SysVolumeUp" xml:space="preserve"><value>Alza volume</value></data>
+  <data name="SysVolumeDown" xml:space="preserve"><value>Abbassa volume</value></data>
+  <data name="SysMute" xml:space="preserve"><value>Disattiva audio</value></data>
+  <data name="SysPlayPause" xml:space="preserve"><value>Riproduci/Pausa</value></data>
+  <data name="SysNextTrack" xml:space="preserve"><value>Brano successivo</value></data>
+  <data name="SysPreviousTrack" xml:space="preserve"><value>Brano precedente</value></data>
+  <data name="SysRecycleBin" xml:space="preserve"><value>Cestino</value></data>
+  <data name="SysEmptyBin" xml:space="preserve"><value>Svuota cestino</value></data>
+  <data name="SysScreenshot" xml:space="preserve"><value>Schermata</value></data>
+  <data name="Design" xml:space="preserve"><value>Design</value></data>
+  <data name="DesignStandard" xml:space="preserve"><value>Predefinito</value></data>
+  <data name="DesignWindows11" xml:space="preserve"><value>Vetro Windows 11</value></data>
+  <data name="DesignAero" xml:space="preserve"><value>Windows 7 Aero</value></data>
+  <data name="DesignFlat" xml:space="preserve"><value>Semplice e piatto</value></data>
+  <data name="DesignGlow" xml:space="preserve"><value>Scuro con bordo luminoso</value></data>
+  <data name="DesignAqua" xml:space="preserve"><value>Come Mac OS X</value></data>
+  <data name="DesignLiquid" xml:space="preserve"><value>Come macOS Golden Gate</value></data>
+  <data name="SystemIconStyle" xml:space="preserve"><value>Icone delle azioni di sistema</value></data>
+  <data name="SetupDesign" xml:space="preserve"><value>Che aspetto deve avere?</value></data>
+  <data name="DockLookSame" xml:space="preserve"><value>Come nelle impostazioni</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

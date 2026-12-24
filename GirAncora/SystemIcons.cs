@@ -1,0 +1,183 @@
+using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+
+namespace GirAncora
+{
+    /// <summary>Auto folgt der Windows-Version.</summary>
+    public enum SystemIconStyle { Auto, Windows7, Windows8, Windows10, Windows11 }
+
+    /// <summary>
+    /// Eigene Symbole für Systemaktionen in der Art der jeweiligen Windows-Version:
+    /// 7 glänzend, 8 kräftige Kacheln, 10 dünne Linien auf Akzentfarbe, 11 weiche Verläufe.
+    /// Alles selbst gezeichnet; es sind keine Symbole von Microsoft enthalten.
+    /// </summary>
+    internal static class SystemIcons
+    {
+        public static SystemIconStyle StyleFor(Settings s, DockDesign design)
+        {
+            if (s.SystemIcons != SystemIconStyle.Auto) return s.SystemIcons;
+            if (design == DockDesign.Aero) return SystemIconStyle.Windows7;
+            if (Designs.Magnifies(design)) return SystemIconStyle.Windows11; // runde Kacheln passen besser
+            return Environment.OSVersion.Version.Build >= 22000 ? SystemIconStyle.Windows11 : SystemIconStyle.Windows10;
+        }
+
+        private static Color Base(string action)
+        {
+            switch (action)
+            {
+                case SystemActions.Shutdown: return Color.FromArgb(0xC4, 0x31, 0x2B);
+                case SystemActions.Restart: return Color.FromArgb(0xD8, 0x6A, 0x0A);
+                case SystemActions.SignOut: return Color.FromArgb(0xB0, 0x82, 0x00);
+                case SystemActions.Lock: return Color.FromArgb(0x2B, 0x6C, 0xC4);
+                case SystemActions.RecycleBin: return Color.FromArgb(0x4C, 0x7F, 0x8C);
+                case SystemActions.Screenshot: return Color.FromArgb(0x8A, 0x3F, 0xC0);
+                case SystemActions.PlayPause: case SystemActions.NextTrack: case SystemActions.PreviousTrack: return Color.FromArgb(0xC2, 0x2F, 0x78);
+                default: return Color.FromArgb(0x1F, 0x86, 0x5A); // Lautstärke
+            }
+        }
+
+        public static void Draw(Graphics g, string action, SystemIconStyle style, RectangleF box, Color accent, float opacity)
+        {
+            GraphicsState state = g.Save();
+            float u = box.Width / 100f;
+            g.TranslateTransform(box.X, box.Y);
+            g.ScaleTransform(u, u);
+            int a = (int)(255 * opacity);
+            Color color = Base(action), white = Color.FromArgb(a, Color.White);
+            Color Tone(Color to, float t) => Color.FromArgb(a, Contrast.Mix(color, to, t));
+            float line = 7, bold = 1;
+            var tile = new RectangleF(4, 4, 92, 92);
+            switch (style)
+            {
+                case SystemIconStyle.Windows7:
+                {
+                    line = 7.5f;
+                    using (GraphicsPath path = Round(tile, 17))
+                    {
+                        using (var shadow = new SolidBrush(Color.FromArgb(a / 5, Color.Black))) { g.TranslateTransform(0, 3); g.FillPath(shadow, path); g.TranslateTransform(0, -3); }
+                        using (var fill = new LinearGradientBrush(new RectangleF(0, 0, 100, 101), Tone(Color.White, 0.30f), Tone(Color.Black, 0.38f), 90f)) g.FillPath(fill, path);
+                        // Lichtschein von unten und Glanzkante auf der oberen Hälfte
+                        using (var glow = new GraphicsPath())
+                        {
+                            glow.AddEllipse(8, 52, 84, 70);
+                            using (var brush = new PathGradientBrush(glow) { CenterColor = Color.FromArgb(a * 2 / 3, Contrast.Mix(color, Color.White, 0.55f)), SurroundColors = new[] { Color.FromArgb(0, color) } })
+                            { Region old = g.Clip; g.SetClip(path, CombineMode.Intersect); g.FillPath(brush, glow); g.Clip = old; }
+                        }
+                        using (GraphicsPath gloss = Gloss(new RectangleF(7, 6.5f, 86, 42), 15))
+                        using (var brush = new LinearGradientBrush(new RectangleF(0, 4, 100, 48), Color.FromArgb(a * 7 / 10, Color.White), Color.FromArgb(a / 9, Color.White), 90f)) g.FillPath(brush, gloss);
+                        using (var edge = new Pen(Tone(Color.Black, 0.55f), 2)) g.DrawPath(edge, path);
+                        using (GraphicsPath inner = Round(new RectangleF(6, 6, 88, 88), 15))
+                        using (var light = new Pen(Color.FromArgb(a / 2, Color.White), 1.6f)) g.DrawPath(light, inner);
+                    }
+                    break;
+                }
+                case SystemIconStyle.Windows8:
+                    line = 9; bold = 1.12f;
+                    using (var fill = new SolidBrush(Tone(Color.White, 0.04f))) g.FillRectangle(fill, tile);
+                    break;
+                case SystemIconStyle.Windows10:
+                    line = 4.2f;
+                    // auf hellen Akzentfarben dunkel genug für das weiße Zeichen
+                    using (var fill = new SolidBrush(Color.FromArgb(a, Contrast.Ensure(accent, Color.White, Color.Black, Contrast.Text)))) g.FillRectangle(fill, tile);
+                    break;
+                default:
+                    using (GraphicsPath path = Round(tile, 23))
+                    {
+                        using (var fill = new LinearGradientBrush(new RectangleF(0, 0, 101, 101), Tone(Color.White, 0.22f), Tone(Color.Black, 0.12f), 55f)) g.FillPath(fill, path);
+                        using (var edge = new Pen(Color.FromArgb(a / 5, Color.White), 1.5f)) g.DrawPath(edge, path);
+                    }
+                    break;
+            }
+            g.TranslateTransform(50, 50);
+            g.ScaleTransform(bold, bold);
+            LineCap cap = style == SystemIconStyle.Windows8 || style == SystemIconStyle.Windows10 ? LineCap.Flat : LineCap.Round;
+            if (style == SystemIconStyle.Windows7)
+            {
+                g.TranslateTransform(0, 2.2f);
+                Glyph(g, action, Color.FromArgb(a * 2 / 5, Color.Black), line, cap, false);
+                g.TranslateTransform(0, -2.2f);
+            }
+            Glyph(g, action, white, line, cap, style == SystemIconStyle.Windows10);
+            g.Restore(state);
+        }
+
+        /// <summary>Zeichen um den Nullpunkt, etwa -27 bis 27. outline: Flächen nur als Umriss.</summary>
+        private static void Glyph(Graphics g, string action, Color color, float line, LineCap cap, bool outline)
+        {
+            using (var pen = new Pen(color, line) { StartCap = cap, EndCap = cap, LineJoin = cap == LineCap.Round ? LineJoin.Round : LineJoin.Miter })
+            using (var brush = new SolidBrush(color))
+            {
+                void Shape(params PointF[] p) { if (outline) g.DrawPolygon(pen, p); else { g.FillPolygon(brush, p); if (cap == LineCap.Round) using (var soft = new Pen(color, 3) { LineJoin = LineJoin.Round }) g.DrawPolygon(soft, p); } }
+                PointF P(float x, float y) => new PointF(x, y);
+                void Speaker() { Shape(P(-27, -8), P(-17, -8), P(-4, -20), P(-4, 20), P(-17, 8), P(-27, 8)); }
+                switch (action)
+                {
+                    case SystemActions.Shutdown:
+                        g.DrawArc(pen, -22, -19, 44, 44, -58, 296);
+                        g.DrawLine(pen, 0, -28, 0, 0);
+                        break;
+                    case SystemActions.Restart:
+                        g.DrawArc(pen, -22, -21, 44, 44, -20, 290);
+                        g.FillPolygon(brush, new[] { P(11, -8), P(30, -8), P(24, -27) });
+                        break;
+                    case SystemActions.SignOut:
+                        g.DrawLines(pen, new[] { P(-2, -24), P(-24, -24), P(-24, 24), P(-2, 24) });
+                        g.DrawLine(pen, -9, 0, 22, 0);
+                        g.DrawLines(pen, new[] { P(12, -13), P(25, 0), P(12, 13) });
+                        break;
+                    case SystemActions.Lock:
+                        g.DrawArc(pen, -13, -28, 26, 28, 180, 180);
+                        g.DrawLine(pen, -13, -15, -13, -4); g.DrawLine(pen, 13, -15, 13, -4);
+                        if (outline) g.DrawRectangle(pen, -21, -4, 42, 28);
+                        else using (GraphicsPath body = Round(new RectangleF(-22, -5, 44, 31), cap == LineCap.Round ? 6 : 0.1f)) g.FillPath(brush, body);
+                        break;
+                    case SystemActions.VolumeUp:
+                        Speaker(); g.DrawLine(pen, 7, 0, 29, 0); g.DrawLine(pen, 18, -11, 18, 11); break;
+                    case SystemActions.VolumeDown:
+                        Speaker(); g.DrawLine(pen, 7, 0, 29, 0); break;
+                    case SystemActions.Mute:
+                        Speaker(); g.DrawLine(pen, 9, -9, 27, 9); g.DrawLine(pen, 9, 9, 27, -9); break;
+                    case SystemActions.PlayPause:
+                        Shape(P(-26, -19), P(2, 0), P(-26, 19));
+                        g.DrawLine(pen, 12, -20, 12, 20); g.DrawLine(pen, 25, -20, 25, 20); break;
+                    case SystemActions.NextTrack:
+                        Shape(P(-26, -18), P(-2, 0), P(-26, 18)); Shape(P(-4, -18), P(20, 0), P(-4, 18)); g.DrawLine(pen, 25, -19, 25, 19); break;
+                    case SystemActions.PreviousTrack:
+                        Shape(P(26, -18), P(2, 0), P(26, 18)); Shape(P(4, -18), P(-20, 0), P(4, 18)); g.DrawLine(pen, -25, -19, -25, 19); break;
+                    case SystemActions.RecycleBin:
+                        g.DrawLine(pen, -25, -17, 25, -17);
+                        g.DrawLines(pen, new[] { P(-9, -18), P(-7, -27), P(7, -27), P(9, -18) });
+                        g.DrawLines(pen, new[] { P(-19, -16), P(-15, 27), P(15, 27), P(19, -16) });
+                        using (var thin = new Pen(color, line * 0.72f) { StartCap = cap, EndCap = cap }) { g.DrawLine(thin, -6, -5, -5, 16); g.DrawLine(thin, 6, -5, 5, 16); }
+                        break;
+                    default: // Bildschirmfoto: Auswahlrahmen mit Punkt
+                        foreach (int x in new[] { -1, 1 }) foreach (int y in new[] { -1, 1 })
+                            g.DrawLines(pen, new[] { P(x * 26, y * 11), P(x * 26, y * 24), P(x * 11, y * 24) });
+                        if (outline) g.DrawEllipse(pen, -9, -9, 18, 18); else g.FillEllipse(brush, -10, -10, 20, 20);
+                        break;
+                }
+            }
+        }
+
+        private static GraphicsPath Round(RectangleF r, float radius)
+        {
+            float d = radius * 2;
+            var p = new GraphicsPath();
+            p.AddArc(r.X, r.Y, d, d, 180, 90); p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+            p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90); p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+            p.CloseFigure();
+            return p;
+        }
+
+        private static GraphicsPath Gloss(RectangleF r, float radius)
+        {
+            float d = radius * 2;
+            var p = new GraphicsPath();
+            p.AddArc(r.X, r.Y, d, d, 180, 90); p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
+            p.AddBezier(r.Right, r.Bottom - 6, r.X + r.Width * 0.7f, r.Bottom + 3, r.X + r.Width * 0.3f, r.Bottom + 3, r.X, r.Bottom - 6);
+            p.CloseFigure();
+            return p;
+        }
+    }
+}

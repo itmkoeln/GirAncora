@@ -6,7 +6,7 @@ Windows 10, 11 ve Windows Server 2016–2025 için dairesel program başlatıcı
 
 **Kalabalık Başlat menüsü yerine hızlı erişim:** en önemli programlarınız, klasörleriniz ve bağlantılarınız bir dairede, tek tuş uzağınızda. Reklam yok, öneri yok, hesap yok.
 
-**[Son sürümü indir](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
+**[Son sürümü indir](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)** · [Web sitesi](https://itmkoeln.github.io/GirAncora/tr/)
 
 Adı İtalyanca *giro* (daire) ve *ancora* (çapa) sözcüklerinden gelir; “gira ancora” “dönmeye devam ediyor” demektir. Fikir Circle Dock'tan gelir, kod tamamen yenidir.
 
@@ -15,10 +15,12 @@ Adı İtalyanca *giro* (daire) ve *ancora* (çapa) sözcüklerinden gelir; “gi
 | İşlem | Etki |
 |---|---|
 | Ctrl+Alt+Boşluk | Dock'u açar veya kapatır |
+| Ortada fare tekerleği, Ctrl+Page Down/Up | Birden çok dock varsa değiştirir |
 | Fare tekerleği, ok tuşları | Döndürür |
 | Ctrl+fare tekerleği | Saydamlığı değiştirir |
 | Tıklama | Öğeyi başlatır, grubu veya klasörü açar |
 | Çalışan bir programa tıklama | Penceresine geçer; birden çok pencere halka olarak görünür |
+| Orta tıklama | Grup: içindekilerin tümünü başlatır. Program: yeni pencere |
 | Ortaya tıklama, Esc | Geri döner; en üst düzeyde dock'u kapatır |
 | Yazıp Enter'a basma | Yüklü tüm uygulamaları arar ve başlatır; sağ ok tamamlar |
 | Ctrl+Shift+Enter | Yönetici olarak başlatır |
@@ -31,9 +33,13 @@ Adı İtalyanca *giro* (daire) ve *ancora* (çapa) sözcüklerinden gelir; “gi
 
 Tüm tuşlar **Ayarlar > Kısayollar** bölümünden değiştirilebilir. Dock Windows ile başlar, son konumunda açılır ve isteğe göre önde veya arka planda, pencerelerin arkasında ve masaüstünün önünde kalır. Sağ tıklamayla veya **Kullanım** bölümünden değiştirilir.
 
+## Dock'lar, diziler ve sistem işlemleri
+
+Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenilerini oluşturun. Her birinin kendi kısayolu olabilir veya kendiliğinden görünebilir: saat ve güne, etkin programa, ağa, monitör sayısına, Uzak Masaüstü'ne, pile veya var olan bir dosyaya göre, birleştirilerek de. **Ekle** altında ayrıca **Dizi** (sırayla, bekleyerek birden çok program) ve kilitleme, ses, ekran görüntüsü gibi **Sistem işlemleri** bulunur.
+
 ## Renkler ve okunabilirlik
 
-Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
+**Ayarlar > Görünüm** altında altı tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
 
 ## Diller
 
@@ -60,8 +66,8 @@ Dock'un ortasına sağ tıklayın, **Sorun bildir…**. Raporu önce görür ve 
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.6.0
-git push origin v1.6.0
+git tag v1.9.0
+git push origin v1.9.0
 ```
 
 ## Çeviri

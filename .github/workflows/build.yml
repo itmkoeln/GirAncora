@@ -106,6 +106,17 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: ./.github/starttest.ps1 -Exe "ausgabe/GirAncora-$env:VERSION-x64.exe" -Setup "ausgabe/GirAncora-Setup-$env:VERSION-x64.exe" -Bilder starttest
 
+      - name: WinGet-Dateien prüfen
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          bash .github/winget.sh "$env:VERSION" ausgabe winget
+          if ($LASTEXITCODE) { exit 1 }
+          if (-not (Get-Command winget -ErrorAction Ignore)) { Write-Host '::warning::winget fehlt auf dem Build-Rechner, Dateien ungeprüft.'; exit 0 }
+          winget validate --manifest winget --disable-interactivity
+          if ($LASTEXITCODE) { exit 1 }
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:

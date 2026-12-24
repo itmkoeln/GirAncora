@@ -25,6 +25,7 @@ namespace GirAncora
         {
             Source = bmp;
             _scaled?.Dispose(); _scaled = null;
+            _zoomed?.Dispose(); _zoomed = null;
             _plateNeeded.Clear();
             _sample.Clear();
             for (int y = 0; y < 24; y++)
@@ -46,12 +47,19 @@ namespace GirAncora
             return _plateNeeded[back] = _sample.Count > 0 && VisibleShare(back) < 0.25;
         }
 
+        private static bool Different(Color a, Color b)
+        {
+            int r = a.R - b.R, g = a.G - b.G, l = a.B - b.B;
+            return r * r + g * g + l * l >= 95 * 95;
+        }
+
         /// <summary>Anteil der Symbolfläche, der sich von dieser Farbe abhebt.</summary>
         public double VisibleShare(Color back)
         {
             if (_sample.Count == 0) return 1;
             int visible = 0;
-            foreach (Color c in _sample) if (Contrast.Ratio(c, back) >= 1.8) visible++;
+            // Auch ein kräftiger Farbunterschied zählt: Ein gelber Ordner ist auf hellem Grund gut zu sehen.
+            foreach (Color c in _sample) if (Contrast.Ratio(c, back) >= 1.8 || Different(c, back)) visible++;
             return (double)visible / _sample.Count;
         }
 
@@ -65,6 +73,17 @@ namespace GirAncora
             using (Graphics g = Graphics.FromImage(_scaled))
                 Draw(g, Source, new RectangleF(0, 0, size, size));
             return _scaled;
+        }
+
+        private Bitmap _zoomed;
+        /// <summary>Wie Scaled, für die vergrößerte Fassung unter dem Mauszeiger.</summary>
+        public Bitmap Zoomed(int size)
+        {
+            if (_zoomed != null && _zoomed.Width == size) return _zoomed;
+            _zoomed?.Dispose();
+            _zoomed = new Bitmap(size, size, PixelFormat.Format32bppPArgb);
+            using (Graphics g = Graphics.FromImage(_zoomed)) Draw(g, Source, new RectangleF(0, 0, size, size));
+            return _zoomed;
         }
 
         /// <summary>Zeichnet proportional eingepasst in bester Qualität.</summary>
