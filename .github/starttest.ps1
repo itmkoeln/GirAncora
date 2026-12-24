@@ -339,7 +339,12 @@ Menue 4; Fenster (Text 'it' 'SettingsTitle') | Out-Null; Pruefen 'daten-1-uebern
 Menue
 Set-Content $datei '<GirAncora SavedBy="LAPTOP"><Settings><Revision>3</Revision><Language>es</Language></Settings></GirAncora>' -Encoding utf8
 Tippen ('{HOME}' + '{DOWN}' * 3 + '{ENTER}'); Start-Sleep 8; Bild 'daten-2-konflikt'
-Fenster (Text 'it' 'ConflictTitle') | Out-Null
+foreach ($i in 1..12) { $frage = [Test.Maus]::FindWindow([NullString]::Value, (Text 'it' 'ConflictTitle')); if ($frage -ne [IntPtr]::Zero) { break }; Start-Sleep 1 }
+if ($frage -eq [IntPtr]::Zero) {
+    Bild 'daten-2b'; InsLog 'daten-2-konflikt'; InsLog 'daten-2b'; Write-Host "Datei: $((Get-Content $datei -Raw) -replace '\s+', ' ')"; Write-Host "Lokal: $((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -replace '\s+', ' ')"
+    Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 12 | Write-Host; Write-Host "Fenster: $([Test.Maus]::Fensterliste($prozess.Id))"
+    Mangel 'Die Rückfrage bei zwei geänderten Ständen fehlt.'
+}
 if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { Mangel 'Der fremde Stand wurde ohne Rückfrage überschrieben.' }
 Tippen '{ENTER}'; Pruefen 'daten-3-entschieden'
 $jetzt = Get-Content $datei -Raw
