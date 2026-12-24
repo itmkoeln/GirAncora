@@ -32,14 +32,14 @@
   <data name="PropertiesMenu" xml:space="preserve"><value>Propiedades…</value></data>
   <data name="Properties" xml:space="preserve"><value>Propiedades</value></data>
   <data name="Remove" xml:space="preserve"><value>Quitar</value></data>
-  <data name="AddAppMenu" xml:space="preserve"><value>Añadir aplicación instalada…</value></data>
+  <data name="AddAppMenu" xml:space="preserve"><value>Aplicación instalada…</value></data>
   <data name="AddApp" xml:space="preserve"><value>Añadir aplicación instalada</value></data>
-  <data name="AddFileMenu" xml:space="preserve"><value>Añadir archivo o programa…</value></data>
+  <data name="AddFileMenu" xml:space="preserve"><value>Archivo o programa…</value></data>
   <data name="AddFile" xml:space="preserve"><value>Añadir archivo o programa</value></data>
-  <data name="AddFolderMenu" xml:space="preserve"><value>Añadir carpeta…</value></data>
-  <data name="AddUrlMenu" xml:space="preserve"><value>Añadir dirección web…</value></data>
+  <data name="AddFolderMenu" xml:space="preserve"><value>Carpeta…</value></data>
+  <data name="AddUrlMenu" xml:space="preserve"><value>Dirección web…</value></data>
   <data name="AddUrl" xml:space="preserve"><value>Añadir dirección web</value></data>
-  <data name="NewGroupMenu" xml:space="preserve"><value>Nuevo grupo…</value></data>
+  <data name="NewGroupMenu" xml:space="preserve"><value>Grupo…</value></data>
   <data name="NewGroup" xml:space="preserve"><value>Nuevo grupo</value></data>
   <data name="Group" xml:space="preserve"><value>Grupo</value></data>
   <data name="Hide" xml:space="preserve"><value>Ocultar</value></data>
@@ -228,6 +228,74 @@
   <data name="ReportSend" xml:space="preserve"><value>Copiar y abrir GitHub</value></data>
   <data name="ReportWhere" xml:space="preserve"><value>Con «Informar de un problema» en el menú puedes comunicarlo.</value></data>
   <data name="InternalBuild" xml:space="preserve"><value>compilación interna</value></data>
+  <data name="ActionNextDock" xml:space="preserve"><value>Dock siguiente</value></data>
+  <data name="ActionPreviousDock" xml:space="preserve"><value>Dock anterior</value></data>
+  <data name="AddMenu" xml:space="preserve"><value>Añadir</value></data>
+  <data name="DocksMenu" xml:space="preserve"><value>Docks</value></data>
+  <data name="DockMain" xml:space="preserve"><value>Predeterminado</value></data>
+  <data name="DocksEdit" xml:space="preserve"><value>Administrar docks…</value></data>
+  <data name="DockNewMenu" xml:space="preserve"><value>Nuevo dock…</value></data>
+  <data name="DocksTitle" xml:space="preserve"><value>Administrar docks</value></data>
+  <data name="DockNew" xml:space="preserve"><value>Nuevo</value></data>
+  <data name="DockNewName" xml:space="preserve"><value>Dock {0}</value></data>
+  <data name="DockKey" xml:space="preserve"><value>Atajo propio (en todo Windows)</value></data>
+  <data name="DockWhen" xml:space="preserve"><value>Mostrar automáticamente cuando</value></data>
+  <data name="DockMainHint" xml:space="preserve"><value>El dock predeterminado aparece cuando no se cumplen las condiciones de ningún otro.</value></data>
+  <data name="DockRulesHint" xml:space="preserve"><value>Sin condiciones, solo a mano. Si coinciden varios docks, gana el que está más arriba.</value></data>
+  <data name="DockRemoveQuestion" xml:space="preserve"><value>¿Quitar «{0}» con {1} elementos? Los programas siguen instalados.</value></data>
+  <data name="DocksWheel" xml:space="preserve"><value>La rueda del ratón en el centro cambia de dock</value></data>
+  <data name="DocksAuto" xml:space="preserve"><value>Cambiar de dock automáticamente según las condiciones</value></data>
+  <data name="MoveToDock" xml:space="preserve"><value>Mover a otro dock</value></data>
+  <data name="RulesAny" xml:space="preserve"><value>se cumple una condición</value></data>
+  <data name="RulesAll" xml:space="preserve"><value>se cumplen todas las condiciones</value></data>
+  <data name="RuleAdd" xml:space="preserve"><value>Condición…</value></data>
+  <data name="RuleTitle" xml:space="preserve"><value>Condición</value></data>
+  <data name="RuleTime" xml:space="preserve"><value>Hora y día de la semana</value></data>
+  <data name="RuleProgram" xml:space="preserve"><value>Programa activo</value></data>
+  <data name="RuleNetwork" xml:space="preserve"><value>Red</value></data>
+  <data name="RuleMonitors" xml:space="preserve"><value>Número de monitores</value></data>
+  <data name="RuleRemote" xml:space="preserve"><value>Conectado por Escritorio remoto</value></data>
+  <data name="RuleBattery" xml:space="preserve"><value>Con batería</value></data>
+  <data name="RuleFile" xml:space="preserve"><value>Existe el archivo o la carpeta</value></data>
+  <data name="RuleProgramHint" xml:space="preserve"><value>Nombre del EXE, por ejemplo code.exe. Separa varios con punto y coma.</value></data>
+  <data name="RuleNetworkHint" xml:space="preserve"><value>Nombre de la red o del dominio. Conectado: {0}</value></data>
+  <data name="RuleFileHint" xml:space="preserve"><value>Para todo lo demás: un script propio puede crear y borrar el archivo, o una unidad puede estar o faltar.</value></data>
+  <data name="RuleFrom" xml:space="preserve"><value>De</value></data>
+  <data name="RuleTo" xml:space="preserve"><value>a</value></data>
+  <data name="RuleMonitorCount" xml:space="preserve"><value>Exactamente</value></data>
+  <data name="RuleNot" xml:space="preserve"><value>Invertir: se aplica cuando no es así</value></data>
+  <data name="RuleNotShort" xml:space="preserve"><value>No: {0}</value></data>
+  <data name="RuleIncomplete" xml:space="preserve"><value>Completa la condición.</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Secuencia</value></data>
+  <data name="SequenceMenu" xml:space="preserve"><value>Secuencia (varios programas)…</value></data>
+  <data name="SequenceTitle" xml:space="preserve"><value>Secuencia</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>Un clic lo inicia todo en orden. Un segundo clic cancela.</value></data>
+  <data name="SeqPauseBefore" xml:space="preserve"><value>Pausa antes de este paso (s)</value></data>
+  <data name="SeqSeconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="SeqSkipRunning" xml:space="preserve"><value>No iniciar lo que ya está en marcha</value></data>
+  <data name="SeqFromDock" xml:space="preserve"><value>Del dock</value></data>
+  <data name="SeqApp" xml:space="preserve"><value>Aplicaciones…</value></data>
+  <data name="SeqFile" xml:space="preserve"><value>Archivo…</value></data>
+  <data name="SeqEmpty" xml:space="preserve"><value>La secuencia necesita al menos un paso.</value></data>
+  <data name="StartAll" xml:space="preserve"><value>Iniciar todo</value></data>
+  <data name="StartAllQuestion" xml:space="preserve"><value>¿Iniciar {0} elementos a la vez?</value></data>
+  <data name="SystemMenu" xml:space="preserve"><value>Acciones del sistema…</value></data>
+  <data name="SystemTitle" xml:space="preserve"><value>Acciones del sistema</value></data>
+  <data name="SystemHint" xml:space="preserve"><value>¿Qué quieres en el dock? Siempre se pregunta antes de cerrar sesión, reiniciar y apagar.</value></data>
+  <data name="SysQuestion" xml:space="preserve"><value>El trabajo sin guardar en los programas abiertos puede perderse.</value></data>
+  <data name="SysLock" xml:space="preserve"><value>Bloquear</value></data>
+  <data name="SysSignOut" xml:space="preserve"><value>Cerrar sesión</value></data>
+  <data name="SysRestart" xml:space="preserve"><value>Reiniciar</value></data>
+  <data name="SysShutdown" xml:space="preserve"><value>Apagar</value></data>
+  <data name="SysVolumeUp" xml:space="preserve"><value>Subir volumen</value></data>
+  <data name="SysVolumeDown" xml:space="preserve"><value>Bajar volumen</value></data>
+  <data name="SysMute" xml:space="preserve"><value>Silenciar</value></data>
+  <data name="SysPlayPause" xml:space="preserve"><value>Reproducir/Pausa</value></data>
+  <data name="SysNextTrack" xml:space="preserve"><value>Pista siguiente</value></data>
+  <data name="SysPreviousTrack" xml:space="preserve"><value>Pista anterior</value></data>
+  <data name="SysRecycleBin" xml:space="preserve"><value>Papelera de reciclaje</value></data>
+  <data name="SysEmptyBin" xml:space="preserve"><value>Vaciar papelera</value></data>
+  <data name="SysScreenshot" xml:space="preserve"><value>Captura de pantalla</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

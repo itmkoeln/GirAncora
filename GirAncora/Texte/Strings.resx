@@ -32,14 +32,14 @@
   <data name="PropertiesMenu" xml:space="preserve"><value>Properties…</value></data>
   <data name="Properties" xml:space="preserve"><value>Properties</value></data>
   <data name="Remove" xml:space="preserve"><value>Remove</value></data>
-  <data name="AddAppMenu" xml:space="preserve"><value>Add installed app…</value></data>
+  <data name="AddAppMenu" xml:space="preserve"><value>Installed app…</value></data>
   <data name="AddApp" xml:space="preserve"><value>Add installed app</value></data>
-  <data name="AddFileMenu" xml:space="preserve"><value>Add file or program…</value></data>
+  <data name="AddFileMenu" xml:space="preserve"><value>File or program…</value></data>
   <data name="AddFile" xml:space="preserve"><value>Add file or program</value></data>
-  <data name="AddFolderMenu" xml:space="preserve"><value>Add folder…</value></data>
-  <data name="AddUrlMenu" xml:space="preserve"><value>Add web address…</value></data>
+  <data name="AddFolderMenu" xml:space="preserve"><value>Folder…</value></data>
+  <data name="AddUrlMenu" xml:space="preserve"><value>Web address…</value></data>
   <data name="AddUrl" xml:space="preserve"><value>Add web address</value></data>
-  <data name="NewGroupMenu" xml:space="preserve"><value>New group…</value></data>
+  <data name="NewGroupMenu" xml:space="preserve"><value>Group…</value></data>
   <data name="NewGroup" xml:space="preserve"><value>New group</value></data>
   <data name="Group" xml:space="preserve"><value>Group</value></data>
   <data name="Hide" xml:space="preserve"><value>Hide</value></data>
@@ -228,6 +228,74 @@
   <data name="ReportSend" xml:space="preserve"><value>Copy and open GitHub</value></data>
   <data name="ReportWhere" xml:space="preserve"><value>Use “Report a problem” in the menu to pass this on.</value></data>
   <data name="InternalBuild" xml:space="preserve"><value>internal build</value></data>
+  <data name="ActionNextDock" xml:space="preserve"><value>Next dock</value></data>
+  <data name="ActionPreviousDock" xml:space="preserve"><value>Previous dock</value></data>
+  <data name="AddMenu" xml:space="preserve"><value>Add</value></data>
+  <data name="DocksMenu" xml:space="preserve"><value>Docks</value></data>
+  <data name="DockMain" xml:space="preserve"><value>Default</value></data>
+  <data name="DocksEdit" xml:space="preserve"><value>Manage docks…</value></data>
+  <data name="DockNewMenu" xml:space="preserve"><value>New dock…</value></data>
+  <data name="DocksTitle" xml:space="preserve"><value>Manage docks</value></data>
+  <data name="DockNew" xml:space="preserve"><value>New</value></data>
+  <data name="DockNewName" xml:space="preserve"><value>Dock {0}</value></data>
+  <data name="DockKey" xml:space="preserve"><value>Own shortcut (anywhere in Windows)</value></data>
+  <data name="DockWhen" xml:space="preserve"><value>Show automatically when</value></data>
+  <data name="DockMainHint" xml:space="preserve"><value>The default dock appears when no other dock's conditions are met.</value></data>
+  <data name="DockRulesHint" xml:space="preserve"><value>Without a condition, only by hand. If several docks match, the upper one in the list wins.</value></data>
+  <data name="DockRemoveQuestion" xml:space="preserve"><value>Remove “{0}” with {1} items? The programs themselves stay installed.</value></data>
+  <data name="DocksWheel" xml:space="preserve"><value>Mouse wheel over the center switches docks</value></data>
+  <data name="DocksAuto" xml:space="preserve"><value>Switch docks automatically by condition</value></data>
+  <data name="MoveToDock" xml:space="preserve"><value>Move to another dock</value></data>
+  <data name="RulesAny" xml:space="preserve"><value>any condition is met</value></data>
+  <data name="RulesAll" xml:space="preserve"><value>all conditions are met</value></data>
+  <data name="RuleAdd" xml:space="preserve"><value>Condition…</value></data>
+  <data name="RuleTitle" xml:space="preserve"><value>Condition</value></data>
+  <data name="RuleTime" xml:space="preserve"><value>Time and weekday</value></data>
+  <data name="RuleProgram" xml:space="preserve"><value>Active program</value></data>
+  <data name="RuleNetwork" xml:space="preserve"><value>Network</value></data>
+  <data name="RuleMonitors" xml:space="preserve"><value>Number of monitors</value></data>
+  <data name="RuleRemote" xml:space="preserve"><value>Connected via Remote Desktop</value></data>
+  <data name="RuleBattery" xml:space="preserve"><value>On battery</value></data>
+  <data name="RuleFile" xml:space="preserve"><value>File or folder exists</value></data>
+  <data name="RuleProgramHint" xml:space="preserve"><value>Name of the EXE, for example code.exe. Separate several with semicolons.</value></data>
+  <data name="RuleNetworkHint" xml:space="preserve"><value>Name of the network or domain. Connected: {0}</value></data>
+  <data name="RuleFileHint" xml:space="preserve"><value>For everything else: your own script can create and delete the file, or a drive may be present or missing.</value></data>
+  <data name="RuleFrom" xml:space="preserve"><value>From</value></data>
+  <data name="RuleTo" xml:space="preserve"><value>to</value></data>
+  <data name="RuleMonitorCount" xml:space="preserve"><value>Exactly</value></data>
+  <data name="RuleNot" xml:space="preserve"><value>Invert: applies when this is not the case</value></data>
+  <data name="RuleNotShort" xml:space="preserve"><value>Not: {0}</value></data>
+  <data name="RuleIncomplete" xml:space="preserve"><value>Please complete the condition.</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Sequence</value></data>
+  <data name="SequenceMenu" xml:space="preserve"><value>Sequence (several programs)…</value></data>
+  <data name="SequenceTitle" xml:space="preserve"><value>Sequence</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>One click starts everything in order. A second click cancels.</value></data>
+  <data name="SeqPauseBefore" xml:space="preserve"><value>Pause before this step (s)</value></data>
+  <data name="SeqSeconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="SeqSkipRunning" xml:space="preserve"><value>Do not start what is already running</value></data>
+  <data name="SeqFromDock" xml:space="preserve"><value>From the dock</value></data>
+  <data name="SeqApp" xml:space="preserve"><value>Apps…</value></data>
+  <data name="SeqFile" xml:space="preserve"><value>File…</value></data>
+  <data name="SeqEmpty" xml:space="preserve"><value>The sequence needs at least one step.</value></data>
+  <data name="StartAll" xml:space="preserve"><value>Start all</value></data>
+  <data name="StartAllQuestion" xml:space="preserve"><value>Start {0} items at once?</value></data>
+  <data name="SystemMenu" xml:space="preserve"><value>System actions…</value></data>
+  <data name="SystemTitle" xml:space="preserve"><value>System actions</value></data>
+  <data name="SystemHint" xml:space="preserve"><value>What should go into the dock? You are always asked before signing out, restarting and shutting down.</value></data>
+  <data name="SysQuestion" xml:space="preserve"><value>Unsaved work in open programs may be lost.</value></data>
+  <data name="SysLock" xml:space="preserve"><value>Lock</value></data>
+  <data name="SysSignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="SysRestart" xml:space="preserve"><value>Restart</value></data>
+  <data name="SysShutdown" xml:space="preserve"><value>Shut down</value></data>
+  <data name="SysVolumeUp" xml:space="preserve"><value>Volume up</value></data>
+  <data name="SysVolumeDown" xml:space="preserve"><value>Volume down</value></data>
+  <data name="SysMute" xml:space="preserve"><value>Mute</value></data>
+  <data name="SysPlayPause" xml:space="preserve"><value>Play/Pause</value></data>
+  <data name="SysNextTrack" xml:space="preserve"><value>Next track</value></data>
+  <data name="SysPreviousTrack" xml:space="preserve"><value>Previous track</value></data>
+  <data name="SysRecycleBin" xml:space="preserve"><value>Recycle Bin</value></data>
+  <data name="SysEmptyBin" xml:space="preserve"><value>Empty Recycle Bin</value></data>
+  <data name="SysScreenshot" xml:space="preserve"><value>Screenshot</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

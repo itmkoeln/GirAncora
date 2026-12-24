@@ -2,6 +2,15 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.7.0 (2026-12-24, intern)
+
+- Mehrere Docks, zum Beispiel Arbeit und Privat: wechseln per Mausrad auf der Mitte, Strg+Bild ab/auf oder eigener Taste je Dock / Several docks, for example work and private: switch with the mouse wheel over the center, Ctrl+Page Down/Up or a separate shortcut per dock
+- Docks erscheinen auf Wunsch automatisch: nach Uhrzeit und Wochentag, aktivem Programm, Netzwerk, Monitoren, Remotedesktop, Akkubetrieb oder vorhandener Datei, frei kombinierbar / Docks can appear automatically: by time and weekday, active program, network, monitors, Remote Desktop, battery or an existing file, freely combined
+- Abläufe: ein Klick startet mehrere Programme der Reihe nach, mit Pausen; Gruppen lassen sich komplett starten, auch per Mittelklick / Sequences: one click starts several programs in order, with pauses; whole groups can be started, also with a middle click
+- Systemaktionen für das Dock: Sperren, Abmelden, Neustart, Herunterfahren, Lautstärke, Medien, Papierkorb, Bildschirmfoto; ab Werk ist keine enthalten / System actions for the dock: lock, sign out, restart, shut down, volume, media, Recycle Bin, screenshot; none are included by default
+- Einträge lassen sich in ein anderes Dock verschieben, das Menü ist übersichtlicher / Items can be moved to another dock, and the menu is tidier
+- Teilen sich mehrere PCs einen Datenordner, bitte alle auf diese Version bringen: Ältere kennen nur ein Dock und verwerfen die weiteren beim Speichern / If several PCs share a data folder, please update all of them: older versions only know one dock and drop the others when saving
+
 ## 1.6.0 (2026-12-24)
 
 - Einrichtung beim ersten Start: vier kurze Fragen zu Lage, Autostart, neuen Versionen und Sicherung / Setup at first start: four quick questions about position, autostart, new versions and backup

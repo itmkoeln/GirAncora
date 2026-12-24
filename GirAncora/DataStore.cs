@@ -136,7 +136,8 @@ namespace GirAncora
                 {
                     var config = (DockConfig)new XmlSerializer(typeof(DockConfig)).Deserialize(stream);
                     if (config.Settings == null) config.Settings = new Settings();
-                    if (config.Root == null) config.Root = new DockItem { Kind = ItemKind.Group };
+                    if (config.Root == null) config.Root = new DockItem { Kind = ItemKind.Group, Name = "Dock" };
+                    config.Docks.RemoveAll(d => d.Root == null);
                     config.Settings.Normalize();
                     if (config.Settings.Revision < 2) ReadOldHotkey(xml, config.Settings);
                     return config;
@@ -266,7 +267,7 @@ namespace GirAncora
                 item.IconPath = Relative(item.IconPath, IconsDir, ".png", ".ico", ".jpg", ".jpeg", ".bmp", ".gif");
                 foreach (DockItem child in item.Children) Walk(child);
             }
-            Walk(config.Root);
+            foreach (DockItem root in config.Roots) Walk(root);
             config.Settings.BackgroundImage = Relative(config.Settings.BackgroundImage, IconsDir, ".png", ".jpg", ".jpeg", ".bmp", ".gif");
         }
 

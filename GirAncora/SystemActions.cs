@@ -1,0 +1,106 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace GirAncora
+{
+    /// <summary>Aktionen von Windows, die sich als Einträge ins Dock legen lassen. Ab Werk ist keine enthalten.</summary>
+    internal static class SystemActions
+    {
+        public const string Lock = "Lock", SignOut = "SignOut", Restart = "Restart", Shutdown = "Shutdown", VolumeUp = "VolumeUp", VolumeDown = "VolumeDown",
+            Mute = "Mute", PlayPause = "PlayPause", NextTrack = "NextTrack", PreviousTrack = "PreviousTrack", RecycleBin = "RecycleBin", Screenshot = "Screenshot";
+
+        public static readonly string[] All = { Lock, SignOut, Restart, Shutdown, VolumeUp, VolumeDown, Mute, PlayPause, NextTrack, PreviousTrack, RecycleBin, Screenshot };
+
+        public static string Name(string action)
+        {
+            switch (action)
+            {
+                case Lock: return L.T("SysLock");
+                case SignOut: return L.T("SysSignOut");
+                case Restart: return L.T("SysRestart");
+                case Shutdown: return L.T("SysShutdown");
+                case VolumeUp: return L.T("SysVolumeUp");
+                case VolumeDown: return L.T("SysVolumeDown");
+                case Mute: return L.T("SysMute");
+                case PlayPause: return L.T("SysPlayPause");
+                case NextTrack: return L.T("SysNextTrack");
+                case PreviousTrack: return L.T("SysPreviousTrack");
+                case RecycleBin: return L.T("SysRecycleBin");
+                default: return L.T("SysScreenshot");
+            }
+        }
+
+        public static DockItem Item(string action) { return new DockItem { Kind = ItemKind.System, Name = Name(action), Target = action }; }
+
+        /// <summary>Beendet die Sitzung; ungespeicherte Arbeit könnte verloren gehen, deshalb immer fragen.</summary>
+        public static bool NeedsQuestion(string action) { return action == SignOut || action == Restart || action == Shutdown; }
+
+        /// <summary>Lautstärke und Medien: Das Dock bleibt danach offen, weil man meist mehrmals klickt.</summary>
+        public static bool Repeats(string action) { return action.StartsWith("Volume", StringComparison.Ordinal) || action == Mute || action.EndsWith("Track", StringComparison.Ordinal) || action == PlayPause; }
+
+        /// <summary>confirm fragt vor Abmelden, Neustart und Herunterfahren; ohne Rückfrage (Ablauf) werden diese drei nie ausgeführt.</summary>
+        public static void Run(string action, Func<string, bool> confirm)
+        {
+            if (NeedsQuestion(action) && (confirm == null || !confirm(action))) return;
+            switch (action)
+            {
+                case Lock: Native.LockWorkStation(); break;
+                case SignOut: Tool("shutdown.exe", "/l"); break;
+                case Restart: Tool("shutdown.exe", "/r /t 0"); break;
+                case Shutdown: Tool("shutdown.exe", "/s /t 0"); break;
+                case VolumeUp: Key(0xAF); break;
+                case VolumeDown: Key(0xAE); break;
+                case Mute: Key(0xAD); break;
+                case PlayPause: Key(0xB3); break;
+                case NextTrack: Key(0xB0); break;
+                case PreviousTrack: Key(0xB1); break;
+                case RecycleBin: Open("shell:RecycleBinFolder"); break;
+                case Screenshot: Snip(); break;
+            }
+        }
+
+        private static void Snip()
+        {
+            // Ausschneiden mit Rahmen gibt es ab Windows 10 1809; davor und auf manchen Servern nur das Programm.
+            if (Environment.OSVersion.Version.Build >= 17763)
+                try { Open("ms-screenclip:"); return; }
+                catch (System.ComponentModel.Win32Exception) { }
+            string tool = Path.Combine(Environment.SystemDirectory, "SnippingTool.exe");
+            if (File.Exists(tool)) Open(tool);
+        }
+
+        public static void EmptyRecycleBin(IntPtr owner) { Native.SHEmptyRecycleBin(owner, null, 0); } // Windows fragt selbst nach
+
+        private static void Open(string target) { using (Process.Start(new ProcessStartInfo(target) { UseShellExecute = true })) { } }
+        private static void Tool(string file, string args) { using (Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, file), args) { UseShellExecute = false, CreateNoWindow = true })) { } }
+        private static void Key(byte key) { Native.keybd_event(key, 0, 1, IntPtr.Zero); Native.keybd_event(key, 0, 3, IntPtr.Zero); }
+    }
+
+    /// <summary>Auswahl der Systemaktionen, die ins Dock sollen.</summary>
+    internal sealed class SystemActionsForm : Form
+    {
+        private readonly CheckedListBox _list = new CheckedListBox { Width = 380, Height = 268, CheckOnClick = true, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle };
+        private readonly List<string> _actions;
+        public List<DockItem> Chosen => _list.CheckedIndices.Cast<int>().Select(i => SystemActions.Item(_actions[i])).ToList();
+
+        public SystemActionsForm(ICollection<string> existing)
+        {
+            Dialogs.Setup(this, L.T("SystemTitle"));
+            SuspendLayout();
+            _actions = SystemActions.All.Where(a => !existing.Contains(a)).ToList();
+            foreach (string action in _actions) _list.Items.Add(SystemActions.Name(action));
+            TableLayoutPanel table = Dialogs.Table(1);
+            table.Controls.Add(new Label { Text = L.T("SystemHint"), AutoSize = true, MaximumSize = new System.Drawing.Size(380, 0), Margin = new Padding(3, 2, 3, 8) });
+            table.Controls.Add(_list);
+            Controls.Add(table);
+            Controls.Add(Dialogs.OkCancel(this, L.T("Add")));
+            AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ThemedControls.Apply(this);
+            ResumeLayout(true);
+        }
+    }
+}

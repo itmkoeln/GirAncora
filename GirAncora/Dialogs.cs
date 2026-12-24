@@ -93,7 +93,7 @@ namespace GirAncora
             SuspendLayout();
             TableLayoutPanel table = Dialogs.Table(3);
             AddRow(table, L.T("Name"), _name, null);
-            if (item.Kind != ItemKind.Group)
+            if (item.Kind != ItemKind.Group && item.Kind != ItemKind.System)
                 AddRow(table, item.Kind == ItemKind.LiveFolder ? L.T("Folder") : L.T("Target"), _target, item.IsUrl ? (Action)null : BrowseTarget);
             if (item.Kind == ItemKind.Shortcut && !item.IsUrl)
             {
@@ -148,7 +148,7 @@ namespace GirAncora
             base.OnFormClosing(e);
             if (DialogResult != DialogResult.OK) return;
             string target = _target.Text.Trim().Trim('"');
-            if (_item.Kind != ItemKind.Group && (target.Length == 0 || target == "https://"))
+            if (_item.Kind != ItemKind.Group && _item.Kind != ItemKind.System && (target.Length == 0 || target == "https://"))
             {
                 Dialogs.Error(this, L.T("EnterTarget"));
                 e.Cancel = true;

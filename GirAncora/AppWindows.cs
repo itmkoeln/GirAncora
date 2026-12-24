@@ -37,6 +37,18 @@ namespace GirAncora
             return result;
         }
 
+        /// <summary>EXE des aktiven Fensters; null bei Desktop, Taskleiste und GirAncora selbst (dann gilt das vorige weiter).</summary>
+        public static string ForegroundProgram()
+        {
+            IntPtr window = Native.GetForegroundWindow();
+            if (window == IntPtr.Zero) return null;
+            Native.GetWindowThreadProcessId(window, out int process);
+            string name = Native.ClassOf(window);
+            if (process == Environment.ProcessId || name == "Progman" || name == "WorkerW" || name == "Shell_TrayWnd" || name == "Shell_SecondaryTrayWnd") return null;
+            string path = ProcessPath(process);
+            return path.Length == 0 ? null : path;
+        }
+
         public static void Activate(IntPtr window)
         {
             if (Native.IsIconic(window)) Native.ShowWindowAsync(window, 9); // SW_RESTORE

@@ -9,7 +9,7 @@ using System.Xml.Serialization;
 
 namespace GirAncora
 {
-    public enum ItemKind { Shortcut, Group, LiveFolder, /* nur zur Laufzeit: */ Window, WindowList }
+    public enum ItemKind { Shortcut, Group, LiveFolder, Sequence, System, /* nur zur Laufzeit: */ Window, WindowList }
     public enum DockShape { Circle, Ellipse, Spiral }
     public enum MiddleMouseMode { Off, Plain, WithCtrl }
     public enum EdgeMode { Off, Left, Right, Top, Bottom, Any }
@@ -30,6 +30,10 @@ namespace GirAncora
         /// <summary>Eigenes Symbol: Bilddatei oder "datei.exe,Index".</summary>
         public string IconPath { get; set; }
         [DefaultValue(false)] public bool RunAsAdmin { get; set; }
+        /// <summary>Schritt eines Ablaufs: so viele Sekunden vorher warten.</summary>
+        [XmlAttribute, DefaultValue(0)] public int Delay { get; set; }
+        /// <summary>Ablauf: auch starten, was schon läuft.</summary>
+        [DefaultValue(false)] public bool StartAgain { get; set; }
         public List<DockItem> Children { get; set; } = new List<DockItem>();
         public bool ShouldSerializeChildren() { return Children != null && Children.Count > 0; }
 
@@ -40,6 +44,13 @@ namespace GirAncora
 
         [XmlIgnore] public string ExpandedTarget => Environment.ExpandEnvironmentVariables(Target ?? "").Trim();
         [XmlIgnore] public bool IsUrl => IsWebAddress(ExpandedTarget);
+
+        public DockItem Copy()
+        {
+            var copy = (DockItem)MemberwiseClone();
+            copy.Children = Children.Select(c => c.Copy()).ToList();
+            return copy;
+        }
 
         public static bool IsWebAddress(string text)
         {
@@ -60,6 +71,8 @@ namespace GirAncora
         public int RingSpacing { get; set; } = 22;
         public int EllipsePercent { get; set; } = 160;
         public bool CounterRotate { get; set; }
+        /// <summary>Aussehen der Systemaktionen.</summary>
+        public SystemIconStyle SystemIcons { get; set; } = SystemIconStyle.Auto;
         public LabelMode Labels { get; set; } = LabelMode.Hover;
 
         public ThemeMode Theme { get; set; } = ThemeMode.System;
@@ -92,6 +105,10 @@ namespace GirAncora
         public bool SwitchToWindow { get; set; } = true;
         /// <summary>Bei Präsentationen, Videos und Spielen ausblenden.</summary>
         public bool HideInFullscreen { get; set; } = true;
+        /// <summary>Mausrad auf der Mitte wechselt das Dock (nur bei mehreren).</summary>
+        public bool WheelSwitches { get; set; } = true;
+        /// <summary>Docks nach ihren Bedingungen umschalten.</summary>
+        public bool AutoSwitch { get; set; } = true;
         /// <summary>Zahl der Einträge, ab der erneut auf ein volles Dock hingewiesen wird.</summary>
         public int FullHintAt { get; set; }
 
@@ -136,7 +153,23 @@ namespace GirAncora
         [XmlIgnore] public string SavedAtLocal => DateTime.TryParse(SavedAt, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out DateTime t) ? t.ToLocalTime().ToString("g") : "";
 
         public Settings Settings { get; set; } = new Settings();
+        /// <summary>Das Standard-Dock.</summary>
         public DockItem Root { get; set; } = new DockItem { Kind = ItemKind.Group, Name = "Dock" };
+        /// <summary>Taste, die das Standard-Dock direkt zeigt; 0 = keine.</summary>
+        [XmlAttribute, DefaultValue(0)] public int MainKeys { get; set; }
+        [XmlAttribute, DefaultValue(false)] public bool MainWin { get; set; }
+        /// <summary>Weitere Docks; bei der Automatik gewinnt das oberste passende.</summary>
+        public List<DockPage> Docks { get; set; } = new List<DockPage>();
+        public bool ShouldSerializeDocks() { return Docks != null && Docks.Count > 0; }
+
+        [XmlIgnore] internal Shortcut MainShortcut { get => new Shortcut((Keys)MainKeys, MainWin); set { MainKeys = (int)value.Keys; MainWin = value.Win; } }
+        [XmlIgnore] public string MainName => string.IsNullOrWhiteSpace(Root.Name) || Root.Name == "Dock" ? L.T("DockMain") : Root.Name;
+        [XmlIgnore] public IEnumerable<DockItem> Roots => new[] { Root }.Concat(Docks.Select(d => d.Root));
+
+        /// <summary>Wurzel eines Docks; "" oder unbekannt = Standard-Dock.</summary>
+        public DockItem RootOf(string id) { return Docks.FirstOrDefault(d => d.Id == id)?.Root ?? Root; }
+        public string NameOf(string id) { return Docks.FirstOrDefault(d => d.Id == id)?.Name ?? MainName; }
+        public List<string> DockIds() { return new[] { "" }.Concat(Docks.Select(d => d.Id)).ToList(); }
 
         /// <summary>Passt Dateien älterer Versionen einmalig an und liefert deren Stand; 3 = aktuell.</summary>
         public int Upgrade()

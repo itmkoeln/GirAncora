@@ -11,28 +11,30 @@ namespace GirAncora
     {
         public static void Start(DockItem item, bool asAdmin, Action<string> onError)
         {
+            Native.AllowSetForegroundWindow(-1);
+            var thread = new Thread(() => Run(item, asAdmin, onError)) { IsBackground = true };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+        }
+
+        /// <summary>Startet im aufrufenden Thread (STA).</summary>
+        public static void Run(DockItem item, bool asAdmin, Action<string> onError)
+        {
             string target = item.ExpandedTarget;
             if (target.Length == 0) { onError(L.T("NoTarget", item.Name)); return; }
             string args = Environment.ExpandEnvironmentVariables(item.Arguments ?? "");
             string dir = Environment.ExpandEnvironmentVariables(item.WorkingDirectory ?? "");
             bool admin = asAdmin || item.RunAsAdmin;
-            Native.AllowSetForegroundWindow(-1);
-
-            var thread = new Thread(() =>
+            try
             {
-                try
-                {
-                    var info = new ProcessStartInfo(target, args) { UseShellExecute = true };
-                    if (dir.Length > 0) info.WorkingDirectory = dir;
-                    else if (Path.IsPathRooted(target) && File.Exists(target)) info.WorkingDirectory = Path.GetDirectoryName(target);
-                    if (admin) info.Verb = "runas";
-                    using (Process.Start(info)) { }
-                }
-                catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) { /* UAC-Abfrage abgebrochen */ }
-                catch (Exception ex) { onError(L.T("StartFailed", item.Name) + "\n\n" + ex.Message); }
-            }) { IsBackground = true };
-            thread.SetApartmentState(ApartmentState.STA);
-            thread.Start();
+                var info = new ProcessStartInfo(target, args) { UseShellExecute = true };
+                if (dir.Length > 0) info.WorkingDirectory = dir;
+                else if (Path.IsPathRooted(target) && File.Exists(target)) info.WorkingDirectory = Path.GetDirectoryName(target);
+                if (admin) info.Verb = "runas";
+                using (Process.Start(info)) { }
+            }
+            catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) { /* UAC-Abfrage abgebrochen */ }
+            catch (Exception ex) { onError(L.T("StartFailed", item.Name) + "\n\n" + ex.Message); }
         }
 
         public static void ShowInExplorer(string path)

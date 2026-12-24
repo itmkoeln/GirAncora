@@ -173,7 +173,7 @@ namespace GirAncora
                 DockConfig other = Transfer.Read(dialog.FileName);
                 if (other == null) { Dialogs.Error(this, L.T("NotADock", Path.GetFileName(dialog.FileName))); return; }
                 string from = string.IsNullOrEmpty(other.SavedBy) ? "" : other.SavedBy + ", " + other.SavedAtLocal;
-                if (ChoiceForm.Ask(this, L.T("Import"), L.T("ImportQuestion", CountItems(other.Root), from), L.T("ImportYes"), L.T("Cancel")) != 0) return;
+                if (ChoiceForm.Ask(this, L.T("Import"), L.T("ImportQuestion", other.Roots.Sum(CountItems), from), L.T("ImportYes"), L.T("Cancel")) != 0) return;
                 Try(() =>
                 {
                     Backups.Store(ConfigStore.Serialize(_config), true); // Rückweg
