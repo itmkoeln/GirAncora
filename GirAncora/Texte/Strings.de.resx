@@ -296,6 +296,15 @@
   <data name="SysRecycleBin" xml:space="preserve"><value>Papierkorb</value></data>
   <data name="SysEmptyBin" xml:space="preserve"><value>Papierkorb leeren</value></data>
   <data name="SysScreenshot" xml:space="preserve"><value>Bildschirmfoto</value></data>
+  <data name="Design" xml:space="preserve"><value>Design</value></data>
+  <data name="DesignStandard" xml:space="preserve"><value>Standard</value></data>
+  <data name="DesignWindows11" xml:space="preserve"><value>Windows 11 Glas</value></data>
+  <data name="DesignAero" xml:space="preserve"><value>Windows 7 Aero</value></data>
+  <data name="DesignFlat" xml:space="preserve"><value>Schlicht und flach</value></data>
+  <data name="DesignGlow" xml:space="preserve"><value>Dunkel mit Leuchtrand</value></data>
+  <data name="DesignAqua" xml:space="preserve"><value>Wie Mac OS X</value></data>
+  <data name="DesignLiquid" xml:space="preserve"><value>Wie macOS Golden Gate</value></data>
+  <data name="SystemIconStyle" xml:space="preserve"><value>Symbole der Systemaktionen</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

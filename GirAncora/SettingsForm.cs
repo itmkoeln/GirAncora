@@ -11,6 +11,8 @@ namespace GirAncora
         public Settings Result { get; }
         /// <summary>Meldet jede Reglerbewegung in Prozent für die Vorschau am Dock.</summary>
         public event Action<int> TransparencyChanged;
+        /// <summary>Meldet das gewählte Design für die Vorschau.</summary>
+        public event Action<DockDesign> DesignChanged;
         private readonly List<Action> _apply = new List<Action>();
         private readonly CheckBox _autostart = new CheckBox { Text = L.T("StartWithWindows"), AutoSize = true };
 
@@ -88,6 +90,8 @@ namespace GirAncora
             var languages = new List<Choice> { new Choice { Value = "", Text = L.T("LanguageSystem") } };
             languages.AddRange(L.Languages.Select(l => new Choice { Value = l.Key, Text = l.Value }));
             Combo(t, L.T("Language"), Result.Language, v => Result.Language = (string)v, languages.ToArray());
+            ComboBox design = Combo(t, L.T("Design"), Result.Design, v => Result.Design = (DockDesign)v,
+                Enum.GetValues(typeof(DockDesign)).Cast<DockDesign>().Select(d => new Choice { Value = d, Text = Designs.Name(d) }).ToArray());
             Combo(t, L.T("Colors"), Result.Theme, v => Result.Theme = (ThemeMode)v,
                 new Choice { Value = ThemeMode.System, Text = L.T("LanguageSystem") }, new Choice { Value = ThemeMode.Dark, Text = L.T("ThemeDark") },
                 new Choice { Value = ThemeMode.Light, Text = L.T("ThemeLight") }, new Choice { Value = ThemeMode.Custom, Text = L.T("ThemeCustom") });
@@ -100,6 +104,12 @@ namespace GirAncora
             transparency.Controls.Add(slider); transparency.Controls.Add(percent);
             Row(t, L.T("Transparency"), transparency);
             _apply.Add(() => Result.BackOpacity = 100 - slider.Value);
+            design.SelectedIndexChanged += (s, e) =>
+            {
+                var chosen = (DockDesign)((Choice)design.SelectedItem).Value;
+                DesignChanged?.Invoke(chosen);
+                slider.Value = Designs.Transparency(chosen); // dazu passender Vorschlag, bleibt verstellbar
+            };
 
             var image = new TextBox { Text = Result.BackgroundImage, Width = 170 };
             var browse = new Button { Text = "…", Width = 34, Height = image.PreferredSize.Height + 2 };
@@ -115,6 +125,9 @@ namespace GirAncora
 
             Combo(t, L.T("Labels"), Result.Labels, v => Result.Labels = (LabelMode)v,
                 new Choice { Value = LabelMode.Hover, Text = L.T("LabelsHover") }, new Choice { Value = LabelMode.Always, Text = L.T("Always") }, new Choice { Value = LabelMode.Never, Text = L.T("Never") });
+            Combo(t, L.T("SystemIconStyle"), Result.SystemIcons, v => Result.SystemIcons = (SystemIconStyle)v,
+                new Choice { Value = SystemIconStyle.Auto, Text = L.T("LanguageSystem") }, new Choice { Value = SystemIconStyle.Windows11, Text = "Windows 11" }, new Choice { Value = SystemIconStyle.Windows10, Text = "Windows 10" },
+                new Choice { Value = SystemIconStyle.Windows8, Text = "Windows 8" }, new Choice { Value = SystemIconStyle.Windows7, Text = "Windows 7" });
             Check(t, L.T("CheckContrast"), Result.CheckContrast, v => Result.CheckContrast = v);
             Check(t, L.T("Animations"), Result.Animations, v => Result.Animations = v);
         }
@@ -214,13 +227,14 @@ namespace GirAncora
             _apply.Add(() => set(box.Checked));
         }
 
-        private void Combo(TableLayoutPanel t, string caption, object value, Action<object> set, params Choice[] choices)
+        private ComboBox Combo(TableLayoutPanel t, string caption, object value, Action<object> set, params Choice[] choices)
         {
             var box = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 190 };
             box.Items.AddRange(choices);
             box.SelectedIndex = Math.Max(0, Array.FindIndex(choices, c => c.Value.Equals(value)));
             Row(t, caption, box);
             _apply.Add(() => set(((Choice)box.SelectedItem).Value));
+            return box;
         }
 
         private void ColorRow(TableLayoutPanel t, string caption, int rgb, Action<int> set)

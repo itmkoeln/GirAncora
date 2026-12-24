@@ -27,7 +27,7 @@ namespace GirAncora
 
         private readonly DockConfig _config;
         private readonly IconLoader _icons;
-        private readonly Timer _anim = new Timer { Interval = 15 };
+        private readonly FramePacer _anim;
         private readonly Timer _watch = new Timer { Interval = 60 };
         private readonly ContextMenuStrip _menu = new ContextMenuStrip();
         private readonly Stopwatch _clock = Stopwatch.StartNew();
@@ -40,7 +40,9 @@ namespace GirAncora
         private float _dpi = 1, _scale = 1;
         private Point _center;
         private double _rotation, _targetRotation;
-        private float _open;
+        private float _open;         // 0..1, Dock erscheint
+        private float _enter = 1;    // 0..1, neuer Inhalt erscheint, während die Fläche stehen bleibt
+        private SizeF _fromExtent;   // vorige Größe der Fläche
         private long _lastTick;
 
         private Cell _hot;          // unter der Maus oder per Tastatur gewählt
@@ -88,7 +90,7 @@ namespace GirAncora
             _dockId = Local.ActiveDock ?? "";
             _path.Add(Root);
             _shortcuts = new ShortcutMap(S.Shortcuts);
-            ThemedControls.Current = _colors = Palette.Read(S);
+            ReadColors();
             ThemedControls.Style(_menu);
 
             Text = "GirAncora";
@@ -100,7 +102,8 @@ namespace GirAncora
             TopMost = true;
             AllowDrop = true;
 
-            _anim.Tick += (s, e) => Animate();
+            _anim = new FramePacer(System.Threading.SynchronizationContext.Current);
+            _anim.Tick += Animate;
             _watch.Tick += (s, e) => WatchOutsideClick();
             _menu.Closed += (s, e) => _menuOpen = false;
             IntPtr force = Handle; // Fenster sofort anlegen, damit Post/Invoke von Anfang an funktionieren
@@ -134,6 +137,80 @@ namespace GirAncora
             }
         }
 
+        // ------------------------------------------------------------------ Design und Glas
+
+        private DockDesign? _previewDesign;
+        private DockDesign Design => _colors != null && _colors.HighContrast ? DockDesign.Standard : _previewDesign ?? S.Design;
+        private Backdrop _backdrop;   // unscharfer Bildschirm hinter dem Dock; null = ohne Glas
+        private DateTime _backdropAt;
+        private bool _backdropBusy;
+        private bool Magnifies => Designs.Magnifies(Design);
+
+        private void ReadColors()
+        {
+            Palette p = Palette.Read(S);
+            ThemedControls.Current = p;
+            _colors = p; // Design fragt den Kontrastmodus ab
+            _colors = Designs.Colors(p, Design);
+        }
+
+        /// <summary>Glas bleibt nur aktuell, wenn Windows das Dock aus der Aufnahme heraushält; sonst nur für ein Dock, das kurz erscheint.</summary>
+        private bool WantsGlass => Designs.IsGlass(Design) && Backdrop.Possible && (Backdrop.Live || !S.AlwaysOpen);
+
+        /// <summary>Vor dem Anzeigen: einfache Aufnahme, das Dock ist ja noch nicht zu sehen.</summary>
+        private void CaptureBeforeShow(Point center)
+        {
+            _backdrop?.Dispose();
+            _backdrop = WantsGlass && !Visible ? Backdrop.Capture(Screen.FromPoint(center).Bounds, IntPtr.Zero) : null;
+            _backdropAt = DateTime.UtcNow.AddMilliseconds(500);
+        }
+
+        /// <summary>Während das Dock zu sehen ist: im Hintergrund neu aufnehmen; gezeichnet wird nur bei Änderungen.</summary>
+        private void RefreshBackdrop(bool now = false)
+        {
+            if (!WantsGlass) { if (_backdrop != null) { _backdrop.Dispose(); _backdrop = null; CheckVisibility(); Render(); } return; }
+            if (!Backdrop.Live || _backdropBusy || !Visible || !now && DateTime.UtcNow < _backdropAt || _anim.Enabled && !_movingDock) return;
+            _backdropBusy = true;
+            Rectangle area;
+            if (_movingDock) area = SystemInformation.VirtualScreen; // beim Verschieben alles, damit nichts nachhängt
+            else
+            {
+                int margin = (int)(80 * _scale);
+                area = Rectangle.Intersect(new Rectangle(_center.X - (int)_layout.Extent.Width - margin, _center.Y - (int)_layout.Extent.Height - margin, ((int)_layout.Extent.Width + margin) * 2, ((int)_layout.Extent.Height + margin) * 2), SystemInformation.VirtualScreen);
+            }
+            IntPtr self = Handle;
+            System.Threading.ThreadPool.QueueUserWorkItem(_ =>
+            {
+                Backdrop fresh = null;
+                try { fresh = Backdrop.Capture(area, self); }
+                catch (Exception ex) { Debug.WriteLine(ex.Message); }
+                if (IsDisposed) return;
+                BeginInvoke(new Action(() =>
+                {
+                    _backdropBusy = false;
+                    _backdropAt = DateTime.UtcNow.AddMilliseconds(SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Offline ? 2500 : 700);
+                    if (fresh == null) return;
+                    if (fresh.SameAs(_backdrop) || _movingDock && !fresh.Area.Contains(SystemInformation.VirtualScreen)) { fresh.Dispose(); return; }
+                    _backdrop?.Dispose();
+                    _backdrop = fresh;
+                    CheckVisibility();
+                    Render();
+                }));
+            });
+        }
+
+        /// <summary>Zeigt ein Design an, ohne es zu übernehmen; null stellt das gespeicherte wieder her.</summary>
+        public void PreviewDesign(DockDesign? design)
+        {
+            _previewDesign = design;
+            ReadColors();
+            if (!Visible) return;
+            CheckVisibility();
+            RefreshBackdrop(true);
+            Render();
+            StartAnimation();
+        }
+
         protected override bool ShowWithoutActivation => true;
 
         protected override void WndProc(ref Message m)
@@ -147,7 +224,7 @@ namespace GirAncora
             if (disposing)
             {
                 _anim.Dispose(); _watch.Dispose(); _menu.Dispose();
-                _surface?.Dispose(); _background?.Dispose();
+                _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose();
             }
             base.Dispose(disposing);
         }
@@ -247,7 +324,8 @@ namespace GirAncora
             _hot = null; _hubHot = false;
             _center = _anchor = center;
             _hideWhenDone = false;
-            ThemedControls.Current = _colors = Palette.Read(S);
+            ReadColors();
+            if (!Visible) CaptureBeforeShow(center);
             if (!Visible && S.CheckContrast) _probe.Capture(Screen.FromPoint(center).Bounds);
             _open = UseAnimation ? 0 : 1;
             Rebuild();
@@ -297,6 +375,7 @@ namespace GirAncora
             FollowForeground();
             if (_suspended) return;
             TrySwitch();
+            RefreshBackdrop();
             if (_offer != null && DateTime.UtcNow > _offerUntil) { _offer = null; Render(); }
             if (Searching && (DateTime.UtcNow - _searchTime).TotalSeconds > 12 && Native.GetForegroundWindow() != Handle) SetSearch("");
             _watch.Interval = S.HideOnFocusLoss || _hint != null ? 60 : 200; // dauerhaft offen: Prozessor schonen
@@ -338,7 +417,7 @@ namespace GirAncora
             }
             if (DateTime.UtcNow < _probeAt || _dragging || _movingDock || _anim.Enabled) return;
             _probeAt = DateTime.MaxValue;
-            if (!S.CheckContrast) return;
+            if (!S.CheckContrast || _backdrop != null) return;
             // Liegt ein Fenster über dem Dock, gäbe es dort nichts Sinnvolles zu messen.
             if (Native.WindowFromPoint(new Native.POINT(_center.X, _center.Y)) != Handle) return;
             Size e = Size.Ceiling(_layout.Extent);
@@ -513,7 +592,7 @@ namespace GirAncora
 
         public void ThemeChanged()
         {
-            ThemedControls.Current = _colors = Palette.Read(S);
+            ReadColors();
             if (Visible) { CheckVisibility(); Render(); }
         }
 
@@ -534,7 +613,7 @@ namespace GirAncora
             if (!S.CheckContrast) return;
 
             Size e = Size.Ceiling(_layout.Extent);
-            Color[] behind = _probe.Extremes(new Rectangle(_center.X - e.Width, _center.Y - e.Height, e.Width * 2, e.Height * 2));
+            Color[] behind = _backdrop != null ? _backdrop.Extremes(DockBounds) : _probe.Extremes(new Rectangle(_center.X - e.Width, _center.Y - e.Height, e.Width * 2, e.Height * 2));
             Color hub = HubColor(false);
             while (_hubOpacity < 1 && behind.Any(c => Contrast.Ratio(TextColor, Contrast.Over(hub, _hubOpacity, c)) < Contrast.Text))
                 _hubOpacity = Math.Min(1, _hubOpacity + 0.02f);
@@ -543,6 +622,8 @@ namespace GirAncora
             _labelPlates = _visibleBack.Any(c => Contrast.Ratio(TextColor, c) < Contrast.Text);
             _strongBorder |= _visibleBack.Zip(behind, Contrast.Ratio).Any(ratio => ratio < Contrast.Graphic);
         }
+
+        private Rectangle DockBounds { get { Size e = Size.Ceiling(_layout.Extent); return new Rectangle(_center.X - e.Width, _center.Y - e.Height, e.Width * 2, e.Height * 2); } }
 
         private Color HubColor(bool hot) { return Contrast.Mix(_colors.Back, TextColor, hot ? 0.14f : 0.07f); }
         private bool NeedsPlate(IconImage icon) { return S.CheckContrast && !HasImage && _visibleBack.Any(icon.NeedsPlate); }
@@ -574,7 +655,7 @@ namespace GirAncora
 
         public void SettingsChanged()
         {
-            ThemedControls.Current = _colors = Palette.Read(S);
+            ReadColors();
             _shortcuts = new ShortcutMap(S.Shortcuts);
             _background?.Dispose(); _background = null;
             _icons.Clear();
@@ -676,7 +757,8 @@ namespace GirAncora
         {
             _search = "";
             _rotation = _targetRotation = 0;
-            _open = UseAnimation ? 0.35f : 1;
+            _enter = UseAnimation ? 0 : 1;
+            _fromExtent = _layout == null ? SizeF.Empty : _layout.Extent;
             Rebuild();
             StartAnimation();
         }
@@ -874,8 +956,8 @@ namespace GirAncora
         {
             if (!UseAnimation)
             {
-                _open = 1; _rotation = _targetRotation;
-                foreach (Cell c in _cells) c.Zoom = c == _hot ? 1 : 0;
+                _open = _enter = 1; _rotation = _targetRotation;
+                foreach (Cell c in _cells) c.Zoom = ZoomGoal(c);
                 Render();
                 return;
             }
@@ -891,13 +973,14 @@ namespace GirAncora
             _lastTick = now;
             bool busy = false;
 
-            if (_open < 1) { _open = Math.Min(1, _open + dt / 0.18f); busy = true; }
+            if (_open < 1) { _open = Math.Min(1, _open + dt / 0.22f); busy = true; }
+            if (_enter < 1) { _enter = Math.Min(1, _enter + dt / 0.24f); busy = true; }
             double diff = _targetRotation - _rotation;
             if (Math.Abs(diff) > 0.0008) { _rotation += diff * (1 - Math.Exp(-dt * 14)); busy = true; }
             else _rotation = _targetRotation;
             foreach (Cell c in _cells)
             {
-                float goal = c == _hot ? 1 : 0, d = goal - c.Zoom;
+                float goal = ZoomGoal(c), d = goal - c.Zoom;
                 if (Math.Abs(d) > 0.01f) { c.Zoom += d * (1 - (float)Math.Exp(-dt * 20)); busy = true; }
                 else c.Zoom = goal;
 
@@ -911,6 +994,15 @@ namespace GirAncora
             Render();
         }
 
+        /// <summary>1 für das gewählte Symbol; bei den macOS-Designs wachsen auch die Nachbarn mit.</summary>
+        private float ZoomGoal(Cell c)
+        {
+            if (c == _hot) return 1;
+            if (!Magnifies || _hot == null || _dragging) return 0;
+            float near = 1 - Distance(c.Pos, _hot.Pos) / (_layout.Icon * 2.6f);
+            return near <= 0 ? 0 : 0.75f * near;
+        }
+
         private void Rotate(double steps)
         {
             _targetRotation += steps * _layout.Step;
@@ -922,6 +1014,7 @@ namespace GirAncora
         private void Render()
         {
             if (_surface == null || _layout == null) return;
+            long started = Stopwatch.GetTimestamp();
             Graphics g = _surface.Graphics;
             g.ResetTransform();
             g.Clear(Color.Transparent);
@@ -929,11 +1022,15 @@ namespace GirAncora
             g.TranslateTransform(cx, cy);
 
             float ease = 1 - (1 - _open) * (1 - _open) * (1 - _open);
+            float enter = 1 - (1 - _enter) * (1 - _enter) * (1 - _enter);
             float spread = 0.6f + 0.4f * ease;
-            DrawBackground(g, spread);
+            // Die Fläche gleitet von der alten zur neuen Größe, höchstens so weit, wie das Fenster reicht.
+            float Size0(float from, float to, float room) => from <= 0 || _enter >= 1 ? 1 : Math.Min(room / to, 1 + (from / to - 1) * (1 - enter));
+            DrawBackground(g, spread * Size0(_fromExtent.Width, _layout.Extent.Width, cx - 2), spread * Size0(_fromExtent.Height, _layout.Extent.Height, cy - 2));
 
-            PointF[] positions = _layout.Positions(_rotation - (1 - ease) * 0.5, spread);
-            bool still = _rotation == _targetRotation && _open >= 1;
+            PointF[] positions = _layout.Positions(_rotation - (1 - ease) * 0.5 - (1 - enter) * 0.22, spread * (0.82f + 0.18f * enter));
+            _contentOpacity = enter;
+            bool still = _rotation == _targetRotation && _open >= 1 && _enter >= 1;
             for (int i = 0; i < _cells.Count; i++) _cells[i].Pos = positions[i];
             foreach (Cell c in _cells) if (c.Zoom <= 0.01f && c.Clicked < 0) DrawCell(g, c, still);
             foreach (Cell c in _cells) if (c.Zoom > 0.01f || c.Clicked >= 0) DrawCell(g, c, still);
@@ -944,25 +1041,33 @@ namespace GirAncora
             if (_dragging && _pressed != null) DrawIcon(g, _pressed.Item, _ghost, _layout.Icon * 1.05f, false, 0.85f);
 
             _surface.Present(Handle, new Point(_center.X - _surface.Size.Width / 2, _center.Y - _surface.Size.Height / 2), (byte)(255 * ease));
+            double ms = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
+            FrameTime = FrameTime == 0 ? ms : FrameTime * 0.95 + ms * 0.05;
         }
 
+        private float _contentOpacity = 1;
+        /// <summary>Mittlere Zeichenzeit eines Bildes in Millisekunden, für den Fehlerbericht.</summary>
+        public static double FrameTime { get; private set; }
         private static readonly string FontName = FontFamily.Families.Any(f => f.Name == "Segoe UI Variable Text") ? "Segoe UI Variable Text" : "Segoe UI";
         private Color TextColor => _colors.Text;
         private Color Accent(int alpha) { return Color.FromArgb(alpha, _colors.Accent); }
         private bool HasImage => !string.IsNullOrEmpty(S.BackgroundImage);
 
-        private void DrawBackground(Graphics g, float spread)
+        private void DrawBackground(Graphics g, float sx, float sy)
         {
             if (_background == null) _background = CreateBackground();
-            float w = _background.Width * spread, h = _background.Height * spread;
-            if (spread >= 1) g.DrawImage(_background, -_background.Width / 2, -_background.Height / 2, _background.Width, _background.Height);
-            else g.DrawImage(_background, -w / 2, -h / 2, w, h);
+            if (sx == 1 && sy == 1) { g.DrawImage(_background, -_background.Width / 2, -_background.Height / 2, _background.Width, _background.Height); return; }
+            float w = _background.Width * sx, h = _background.Height * sy;
+            InterpolationMode old = g.InterpolationMode;
+            g.InterpolationMode = InterpolationMode.Bilinear;
+            g.DrawImage(_background, -w / 2, -h / 2, w, h);
+            g.InterpolationMode = old;
         }
 
         private Bitmap CreateBackground()
         {
-            float a = _layout.Extent.Width, b = _layout.Extent.Height;
-            var bmp = new Bitmap(((int)a + 1) * 2, ((int)b + 1) * 2, PixelFormat.Format32bppPArgb);
+            float pad = Designs.Margin(Design) * _scale, a = _layout.Extent.Width, b = _layout.Extent.Height;
+            var bmp = new Bitmap(((int)(a + pad) + 1) * 2, ((int)(b + pad) + 1) * 2, PixelFormat.Format32bppPArgb);
             using (Graphics g = Graphics.FromImage(bmp))
             {
                 g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -971,6 +1076,7 @@ namespace GirAncora
                 var rect = new RectangleF(-a + 1, -b + 1, a * 2 - 2, b * 2 - 2);
 
                 if (TryDrawBackgroundImage(g, rect)) return bmp;
+                if (_backdrop != null && !HasImage) DrawGlass(g, rect);
 
                 // mind. 1, damit Mausrad und Klicks auch zwischen den Symbolen ankommen
                 int alpha = Math.Max(1, (int)Math.Round(_opacity * 255));
@@ -978,7 +1084,8 @@ namespace GirAncora
 
                 float line = Math.Max(1, _scale);
                 float fade = Math.Min(1, _opacity * 5); // unter 20 % Deckkraft blendet auch der Rand aus
-                if (_strongBorder)
+                if (Design != DockDesign.Standard) Designs.Surface(g, Design, rect, _colors, _opacity, _scale);
+                if (_strongBorder && Design != DockDesign.Glow && _backdrop == null)
                 {
                     // Wie der Fokusrahmen von Windows 11: zwei Linien, von denen eine immer kontrastiert
                     using (var outer = new Pen(Color.FromArgb((int)(230 * fade), _colors.Dark ? Color.White : Color.FromArgb(0x1A, 0x1A, 0x1A)), line * 1.5f))
@@ -986,10 +1093,38 @@ namespace GirAncora
                     rect.Inflate(-line * 1.5f, -line * 1.5f);
                     using (var inner = new Pen(Color.FromArgb((int)(200 * fade), _colors.Dark ? Color.Black : Color.White), line)) g.DrawEllipse(inner, rect);
                 }
-                else if (alpha > 1)
+                else if (alpha > 1 && Design == DockDesign.Standard)
                     using (var pen = new Pen(Color.FromArgb((int)(40 * fade), TextColor), line)) g.DrawEllipse(pen, rect);
             }
             return bmp;
+        }
+
+        /// <summary>Unscharfer Bildschirmausschnitt als runde Fläche; beim Glastropfen am Rand wie durch eine Linse gebogen.</summary>
+        private void DrawGlass(Graphics g, RectangleF rect)
+        {
+            void Fill(RectangleF ellipse, float zoom)
+            {
+                using (var layer = new Bitmap(Math.Max(1, (int)Math.Ceiling(rect.Width)), Math.Max(1, (int)Math.Ceiling(rect.Height)), PixelFormat.Format32bppPArgb))
+                {
+                    using (Graphics lg = Graphics.FromImage(layer))
+                    {
+                        float w = rect.Width / zoom, h = rect.Height / zoom;
+                        _backdrop.Draw(lg, new RectangleF(_center.X - w / 2, _center.Y - h / 2, w, h), new RectangleF(0, 0, layer.Width, layer.Height));
+                    }
+                    using (var brush = new TextureBrush(layer, WrapMode.TileFlipXY)) // als Textur gefüllt ist der Rand geglättet
+                    {
+                        brush.TranslateTransform(rect.X, rect.Y);
+                        g.FillEllipse(brush, ellipse);
+                    }
+                }
+            }
+            if (Design == DockDesign.Liquid)
+            {
+                Fill(rect, 0.80f);
+                Fill(Designs.Grow(rect, -7 * _scale), 0.92f);
+                Fill(Designs.Grow(rect, -15 * _scale), 1);
+            }
+            else Fill(rect, 1);
         }
 
         private bool TryDrawBackgroundImage(Graphics g, RectangleF rect)
@@ -1036,10 +1171,10 @@ namespace GirAncora
 
         private void DrawCell(Graphics g, Cell c, bool still)
         {
-            float size = _layout.Icon * (1 + 0.24f * c.Zoom);
+            float size = _layout.Icon * (1 + Designs.Zoom(Design) * c.Zoom);
             float half = size * 0.66f;
             var tile = new RectangleF(c.Pos.X - half, c.Pos.Y - half, half * 2, half * 2);
-            if (c == _dropTarget || c.Zoom > 0.01f)
+            if (c == _dropTarget || c.Zoom > 0.01f && (!Magnifies || c == _hot && _keyboardFocus))
                 using (GraphicsPath path = RoundRect(tile, size * 0.18f))
                 {
                     using (var brush = new SolidBrush(c == _dropTarget ? Accent(120) : Color.FromArgb((int)(28 * c.Zoom), TextColor)))
@@ -1054,7 +1189,7 @@ namespace GirAncora
                             g.FillPath(brush, mark);
                 }
 
-            float opacity = _dragging && c == _pressed ? 0.25f : 1;
+            float opacity = _dragging && c == _pressed ? 0.25f : _contentOpacity;
             size *= 1 - 0.17f * c.Press;
             if (c.Clicked >= 0 && !_dragging)
             {
@@ -1113,7 +1248,7 @@ namespace GirAncora
                 // Ganzzahlig und 1:1, dadurch keine zweite Glättung
                 g.DrawImage(exact, (int)Math.Round(box.X), (int)Math.Round(box.Y), exact.Width, exact.Height);
             }
-            else if (size > _layout.Icon * 1.005f) IconImage.Draw(g, icon.Source, box);
+            else if (size > _layout.Icon * 1.005f) g.DrawImage(icon.Zoomed((int)Math.Ceiling(_layout.Icon * (1 + Designs.Zoom(Design)))), box); // einmal fein verkleinert, dann nur noch leicht skaliert
             else g.DrawImage(icon.Scaled((int)Math.Round(_layout.Icon)), box);
         }
 
@@ -1197,8 +1332,7 @@ namespace GirAncora
             Color text2 = dropOut || offer ? _colors.OnAccent : TextColor;
             using (var brush = new SolidBrush(dropOut || offer ? Accent(255) : back))
                 g.FillEllipse(brush, -r, -r, r * 2, r * 2);
-            using (var pen = new Pen(Color.FromArgb(45, TextColor), Math.Max(1, 1.2f * _scale)))
-                g.DrawEllipse(pen, -r, -r, r * 2, r * 2);
+            Designs.Hub(g, Design, r, _colors, _scale, dropOut || offer);
 
             if (Updates.Available != null && !offer) DrawUpdateDot(g, r);
             bool named = ManyDocks && !deep && !_hubHot && _cells.Count > 0;
@@ -1321,7 +1455,7 @@ namespace GirAncora
             {
                 SizeF t = g.MeasureString(c.Item.Name, font);
                 float w = Math.Min(max, t.Width + (hot ? 14 * _scale : 2)), h = t.Height + (hot ? 5 * _scale : 0);
-                float y = c.Pos.Y + _layout.Icon * (hot ? 0.90f : 0.60f);
+                float y = c.Pos.Y + _layout.Icon * (hot ? 0.90f + (Designs.Zoom(Design) - 0.24f) * 0.5f : 0.60f);
                 y = Math.Min(y, _surface.Size.Height / 2f - h - 1);
                 float x = Math.Max(-half + 1, Math.Min(half - w - 1, c.Pos.X - w / 2));
                 var box = new RectangleF(x, y, w, h);
@@ -1416,8 +1550,9 @@ namespace GirAncora
                 }
                 else if (moved || _movingDock)
                 {
-                    _movingDock = true;
+                    if (!_movingDock) { _movingDock = true; RefreshBackdrop(true); }
                     _center = new Point(_pressCenter.X + screen.X - _pressPoint.X, _pressCenter.Y + screen.Y - _pressPoint.Y);
+                    if (_backdrop != null) { _background?.Dispose(); _background = null; } // Glas zeigt die neue Stelle
                     Render();
                 }
             }

@@ -296,6 +296,15 @@
   <data name="SysRecycleBin" xml:space="preserve"><value>Geri Dönüşüm Kutusu</value></data>
   <data name="SysEmptyBin" xml:space="preserve"><value>Geri Dönüşüm Kutusu'nu boşalt</value></data>
   <data name="SysScreenshot" xml:space="preserve"><value>Ekran görüntüsü</value></data>
+  <data name="Design" xml:space="preserve"><value>Tasarım</value></data>
+  <data name="DesignStandard" xml:space="preserve"><value>Varsayılan</value></data>
+  <data name="DesignWindows11" xml:space="preserve"><value>Windows 11 cam</value></data>
+  <data name="DesignAero" xml:space="preserve"><value>Windows 7 Aero</value></data>
+  <data name="DesignFlat" xml:space="preserve"><value>Sade ve düz</value></data>
+  <data name="DesignGlow" xml:space="preserve"><value>Parlak kenarlı koyu</value></data>
+  <data name="DesignAqua" xml:space="preserve"><value>Mac OS X gibi</value></data>
+  <data name="DesignLiquid" xml:space="preserve"><value>macOS Golden Gate gibi</value></data>
+  <data name="SystemIconStyle" xml:space="preserve"><value>Sistem işlemi simgeleri</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

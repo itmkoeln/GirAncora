@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.8.0 (2026-12-24, intern)
+
+- Fertige Designs: Windows 11 Glas, Windows 7 Aero, schlicht, dunkel mit Leuchtrand, wie Mac OS X und wie macOS Golden Gate / Ready-made designs: Windows 11 glass, Windows 7 Aero, plain, dark with glowing edge, like Mac OS X and like macOS Golden Gate
+- Unscharfer Glas-Hintergrund, der mitläuft, wenn sich dahinter etwas ändert (ab Windows 11 und Server 2025; davor nur bei einem Dock, das sich nach Gebrauch ausblendet) / Frosted glass background that follows changes behind it (from Windows 11 and Server 2025; before that only for a dock that hides after use)
+- Animationen laufen im Takt des Monitors, Gruppen und Docks gleiten ineinander statt aufzublitzen / Animations run in step with the monitor; groups and docks blend into each other instead of flashing
+- Symbole der Systemaktionen im Stil von Windows 7, 8, 10 oder 11, automatisch oder selbst gewählt / Icons of system actions in the style of Windows 7, 8, 10 or 11, automatic or chosen by you
+
 ## 1.7.0 (2026-12-24, intern)
 
 - Mehrere Docks, zum Beispiel Arbeit und Privat: wechseln per Mausrad auf der Mitte, Strg+Bild ab/auf oder eigener Taste je Dock / Several docks, for example work and private: switch with the mouse wheel over the center, Ctrl+Page Down/Up or a separate shortcut per dock

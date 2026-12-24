@@ -17,6 +17,8 @@ namespace GirAncora
         public static SystemIconStyle StyleFor(Settings s)
         {
             if (s.SystemIcons != SystemIconStyle.Auto) return s.SystemIcons;
+            if (s.Design == DockDesign.Aero) return SystemIconStyle.Windows7;
+            if (Designs.Magnifies(s.Design)) return SystemIconStyle.Windows11; // runde Kacheln passen besser
             return Environment.OSVersion.Version.Build >= 22000 ? SystemIconStyle.Windows11 : SystemIconStyle.Windows10;
         }
 

@@ -25,6 +25,7 @@ namespace GirAncora
         {
             Source = bmp;
             _scaled?.Dispose(); _scaled = null;
+            _zoomed?.Dispose(); _zoomed = null;
             _plateNeeded.Clear();
             _sample.Clear();
             for (int y = 0; y < 24; y++)
@@ -65,6 +66,17 @@ namespace GirAncora
             using (Graphics g = Graphics.FromImage(_scaled))
                 Draw(g, Source, new RectangleF(0, 0, size, size));
             return _scaled;
+        }
+
+        private Bitmap _zoomed;
+        /// <summary>Wie Scaled, für die vergrößerte Fassung unter dem Mauszeiger.</summary>
+        public Bitmap Zoomed(int size)
+        {
+            if (_zoomed != null && _zoomed.Width == size) return _zoomed;
+            _zoomed?.Dispose();
+            _zoomed = new Bitmap(size, size, PixelFormat.Format32bppPArgb);
+            using (Graphics g = Graphics.FromImage(_zoomed)) Draw(g, Source, new RectangleF(0, 0, size, size));
+            return _zoomed;
         }
 
         /// <summary>Zeichnet proportional eingepasst in bester Qualität.</summary>

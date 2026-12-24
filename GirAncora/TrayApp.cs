@@ -169,10 +169,12 @@ namespace GirAncora
                 using (var form = new SettingsForm(_config.Settings.Clone()))
                 {
                     form.TransparencyChanged += percent => _dock.PreviewTransparency(percent);
+                    form.DesignChanged += design => _dock.PreviewDesign(design);
                     _dock.PlaceBeside(form);
                     bool ok = form.ShowDialog(_dock.Visible ? _dock : null) == DialogResult.OK;
-                    if (!ok) { _dock.PreviewTransparency(null); RegisterHotkeys(); return; }
+                    if (!ok) { _dock.PreviewDesign(null); _dock.PreviewTransparency(null); RegisterHotkeys(); return; }
                     _config.Settings = form.Result;
+                    _dock.PreviewDesign(null);
                     _dock.PreviewTransparency(null);
                     _dock.SaveConfig();
                     ApplyAll();

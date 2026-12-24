@@ -71,6 +71,7 @@ namespace GirAncora
         public int RingSpacing { get; set; } = 22;
         public int EllipsePercent { get; set; } = 160;
         public bool CounterRotate { get; set; }
+        public DockDesign Design { get; set; } = DockDesign.Standard;
         /// <summary>Aussehen der Systemaktionen.</summary>
         public SystemIconStyle SystemIcons { get; set; } = SystemIconStyle.Auto;
         public LabelMode Labels { get; set; } = LabelMode.Hover;
