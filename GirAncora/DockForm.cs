@@ -45,6 +45,7 @@ namespace GirAncora
 
         private Cell _hot;          // unter der Maus oder per Tastatur gewählt
         private bool _hubHot, _keyboardFocus;
+        private Point _mouseAtKey; // Mauszeiger bei der letzten Auswahl per Tastatur
         private readonly BackdropProbe _probe = new BackdropProbe();
         private Palette _colors;
         private float _opacity;      // Deckkraft der Dockfläche, genau wie eingestellt
@@ -638,7 +639,9 @@ namespace GirAncora
             foreach (AppWindow w in windows.Take(20))
                 list.Children.Add(new DockItem { Kind = ItemKind.Window, Name = w.Title, Window = w.Handle, Target = item.Target, IconPath = item.IconPath });
             list.Children.Add(new DockItem { Name = L.T("NewWindow"), Target = item.Target, WorkingDirectory = item.WorkingDirectory, IconPath = item.IconPath, ForceNew = true });
+            bool byKey = _keyboardFocus;
             Navigate(list);
+            if (byKey) MoveSelection(1); // gleich das erste Fenster anbieten
         }
 
         /// <summary>Nach der Auswahl aus der Fensterliste zurück zur vorigen Ansicht.</summary>
@@ -1183,6 +1186,9 @@ namespace GirAncora
 
         private void UpdateHot(PointF p, bool animate = true)
         {
+            // Windows meldet Mausbewegungen auch, wenn sich nur das Fenster unter dem ruhenden Zeiger ändert.
+            // Die Auswahl per Tastatur (Suche, Tab) darf dadurch nicht verloren gehen.
+            if (animate && _keyboardFocus && Cursor.Position == _mouseAtKey) return;
             Cell hot = HitTest(p);
             bool hub = hot == null && OverHub(p);
             if (hot == _hot && hub == _hubHot) return;
@@ -1394,7 +1400,7 @@ namespace GirAncora
             _searchTime = DateTime.UtcNow;
             _rotation = _targetRotation = 0;
             Rebuild();
-            if (Searching) { _hot = _cells.FirstOrDefault(); _hubHot = false; _keyboardFocus = true; }
+            if (Searching) { _hot = _cells.FirstOrDefault(); _hubHot = false; _keyboardFocus = true; _mouseAtKey = Cursor.Position; }
             Render();
             StartAnimation();
         }
@@ -1404,6 +1410,7 @@ namespace GirAncora
             if (_cells.Count == 0) return;
             int i = _hot == null ? (step > 0 ? -1 : 0) : _cells.IndexOf(_hot);
             _keyboardFocus = true;
+            _mouseAtKey = Cursor.Position;
             _hot = _cells[(i + step + _cells.Count) % _cells.Count];
             Render();
             StartAnimation();
