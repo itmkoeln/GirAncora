@@ -378,7 +378,8 @@ Beenden
 # Netzwerk
 if ($netz) {
     Lokal ''
-    Set-Content $datei "<GirAncora><Settings><Revision>3</Revision></Settings><Root Kind=`"Group`" Name=`"Dock`" /><Docks>$(Seite 'netz' 'Netz' '' "<DockRule Kind=`"Network`" Value=`"$netz`" />" $notiz)</Docks></GirAncora>" -Encoding utf8
+    $seite = Seite 'netz' 'Netz' '' ('<DockRule Kind="Network" Value="' + $netz + '" />') $notiz
+    Set-Content $datei ('<GirAncora><Settings><Revision>3</Revision></Settings><Root Kind="Group" Name="Dock" /><Docks>' + $seite + '</Docks></GirAncora>') -Encoding utf8
     Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 5; DockIst 'netz' "Bedingung Netzwerk '$netz'"; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 25 | Write-Host; Beenden
 }
 
@@ -417,6 +418,8 @@ if ($env:GITHUB_REF_NAME -notlike 'v*') {
     Add-Type -Namespace Test -Name Papier -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern bool SystemParametersInfo(int a, int b, string c, int d);'
     [Test.Papier]::SystemParametersInfo(20, 0, $papier, 3) | Out-Null
     (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 2
+    # Meldungen des Build-Rechners schließen, sie lassen sich nicht minimieren
+    foreach ($i in 1..5) { $f = [Test.Maus]::FindWindow('#32770', [NullString]::Value); if ($f -ne [IntPtr]::Zero -and [Test.Maus]::IsWindowVisible($f)) { [Test.Maus]::SendMessage($f, 0x10, 0, 0) | Out-Null; Start-Sleep 1 } }
     $apps = ('File Explorer', '%windir%\explorer.exe'), ('Terminal', 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'), ('Notepad', '%windir%\System32\notepad.exe'), ('Paint', '%windir%\System32\mspaint.exe'), ('Remote Desktop', '%windir%\System32\mstsc.exe'), ('Task Manager', '%windir%\System32\Taskmgr.exe'), ('Registry', '%windir%\regedit.exe') | ForEach-Object { "<DockItem Kind=`"Shortcut`" Name=`"$($_[0])`"><Target>$($_[1])</Target></DockItem>" }
     $gruppe = "<DockItem Kind=`"Group`" Name=`"Tools`"><Children>$notiz<DockItem Kind=`"Shortcut`" Name=`"i`"><Target>%windir%\System32\msinfo32.exe</Target></DockItem><DockItem Kind=`"System`" Name=`"l`"><Target>Lock</Target></DockItem></Children></DockItem>"
     foreach ($d in @('Standard', 90, 'Dark'), @('Windows11', 55, 'Light'), @('Aero', 40, 'Dark'), @('Flat', 100, 'Light'), @('Glow', 92, 'Dark'), @('Aqua', 78, 'Light'), @('Liquid', 26, 'Light'), @('System', 60, 'Dark')) {

@@ -83,7 +83,7 @@ CSS = """
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--papier)}
 a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--koralle);outline-offset:3px;border-radius:6px}
-.w{max-width:1080px;margin:0 auto;padding:0 24px}
+.w{max-width:1080px;margin:0 auto;padding-inline:24px}
 .kopf{color:#fff;background:radial-gradient(60% 70% at 78% 40%,#5a4a86 0,transparent 70%),linear-gradient(135deg,var(--tief),var(--nacht) 45%,#6b3f5f 80%,#c9694f)}
 nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:18px 0;font-size:15px}
 nav b{font-size:19px;margin-right:auto;display:flex;gap:10px;align-items:center}nav img{width:30px;height:30px}
@@ -93,20 +93,20 @@ h1{font:700 clamp(34px,5vw,54px)/1.08 "Segoe UI Variable Display","Segoe UI",sys
 .held p{font-size:20px;margin:0 0 28px;max-width:32em;color:#e6e4f2}
 .knopf{display:inline-block;background:var(--koralle);color:#1a1230;font-weight:650;text-decoration:none;padding:14px 26px;border-radius:999px}
 .knopf:hover{background:#ffa277}.held small{display:block;margin-top:14px;color:#cfcbe3;font-size:15px}
-.dock{position:relative;width:min(100%,430px);aspect-ratio:1;margin:0 auto}
-.dock img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;opacity:0;transform:rotate(-14deg) scale(.94);transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1.1)}
+.dock{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto}
+.dock img{position:absolute;inset:0;width:100%;height:100%;border-radius:28px;opacity:0;transform:scale(.96);transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1.1)}
 .dock img.an{opacity:1;transform:none}
 .wahl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
 .wahl button{font:inherit;font-size:14px;color:#fff;background:#ffffff1c;border:1px solid #ffffff3a;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px}
 .wahl button:hover{background:#ffffff30}.wahl button[aria-pressed=true]{background:#fff;color:var(--nacht);border-color:#fff}
-section{padding:72px 0}h2{font:700 32px/1.2 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+section{padding-block:72px}h2{font:700 32px/1.2 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
 .vier{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px}.vier h2{font-size:25px}.vier p,.zwei p{margin:0;color:var(--leise);max-width:34em}
-.zwei{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}.zwei img{width:min(100%,380px);border-radius:50%;display:block;margin:0 auto}
+.zwei{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}.zwei img{width:min(100%,380px);border-radius:28px;display:block;margin:0 auto}
 .hell{background:#fff;border-block:1px solid var(--linie)}
 ul{list-style:none;margin:20px 0 0;padding:0}li{padding:16px 0;border-top:1px solid var(--linie);font-size:19px;max-width:44em}
 .holen{background:var(--nacht);color:#fff}.holen .vier p{color:#c9cbe4}.holen h3{margin:0 0 4px;font-size:20px}.holen .hin{color:#c9cbe4;font-size:15px;max-width:46em;margin:28px 0 0}
 .holen .knopf{margin-top:32px}footer{background:var(--tief);color:#c3c6df;font-size:15px;padding:26px 0}footer .w{display:flex;flex-wrap:wrap;gap:8px 24px}
-@media(max-width:820px){.held,.zwei,.vier{grid-template-columns:1fr;gap:36px}.held{padding-top:12px}section{padding:52px 0}nav b{width:100%}}
+@media(max-width:820px){.held,.zwei,.vier{grid-template-columns:1fr;gap:36px}.held{padding-top:12px}section{padding-block:52px}nav b{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 """
 here = os.path.dirname(os.path.abspath(__file__))
@@ -114,7 +114,7 @@ for code, _ in LANG:
     t = T[code]; up = "" if code == "de" else "../"
     links = "".join('<a href="%s" lang="%s"%s>%s</a>' % ((up + ("" if c == "de" else c + "/")) or "./", c, ' aria-current="page"' if c == code else "", n) for c, n in LANG)
     alt = "".join('<link rel="alternate" hreflang="%s" href="https://itmkoeln.github.io/GirAncora/%s">' % (c, "" if c == "de" else c + "/") for c, _ in LANG)
-    imgs = "".join('<img src="%sbilder/%s.jpg" width="430" height="430" alt="%s"%s>' % (up, d, t["alt"].format(n), ' class="an"' if i == 0 else ' loading="lazy" aria-hidden="true"') for i, (d, n) in enumerate(zip(DESIGNS, t["names"])))
+    imgs = "".join('<img src="%sbilder/%s.jpg" width="440" height="440" alt="%s"%s>' % (up, d, t["alt"].format(n), ' class="an"' if i == 0 else ' loading="lazy" aria-hidden="true"') for i, (d, n) in enumerate(zip(DESIGNS, t["names"])))
     btn = "".join('<button type="button" aria-pressed="%s">%s</button>' % ("true" if i == 0 else "false", n) for i, n in enumerate(t["names"]))
     html = f"""<!DOCTYPE html>
 <html lang="{code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
