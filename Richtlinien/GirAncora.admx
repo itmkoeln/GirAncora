@@ -51,6 +51,18 @@
       <enabledValue><decimal value="1" /></enabledValue>
       <disabledValue><delete /></disabledValue>
     </policy>
+    <policy name="DisableWeather" class="Both" displayName="$(string.DisableWeather)" explainText="$(string.DisableWeather_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableWeather">
+      <parentCategory ref="Features" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><delete /></disabledValue>
+    </policy>
+    <policy name="DisableCalendar" class="Both" displayName="$(string.DisableCalendar)" explainText="$(string.DisableCalendar_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableCalendar">
+      <parentCategory ref="Features" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><delete /></disabledValue>
+    </policy>
     <policy name="DisableDataFolder" class="Both" displayName="$(string.DisableDataFolder)" explainText="$(string.DisableDataFolder_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableDataFolder">
       <parentCategory ref="Features" />
       <supportedOn ref="Win10" />

@@ -1,5 +1,13 @@
 GirAncora contains no third-party source code and no NuGet packages.
 
+Place names (Orte.txt.gz) are derived from GeoNames, https://www.geonames.org,
+licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+Changes: reduced to places with 5000 or more inhabitants, coordinates rounded.
+
+Weather forecasts are loaded, only with the user's consent, from MET Norway,
+https://api.met.no, licensed under CC BY 4.0 and NLOD 2.0. They are not part
+of the program; values are summarized per day.
+
 .NET and Windows Forms
 https://github.com/dotnet/runtime
 https://github.com/dotnet/winforms

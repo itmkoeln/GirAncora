@@ -23,10 +23,14 @@
       <string id="DisableUpdates_Hilfe">GirAncora fragt nie bei GitHub nach.</string>
       <string id="DisableCurrency">Wechselkurse abschalten</string>
       <string id="DisableCurrency_Hilfe">GirAncora lädt keine Kurse der Europäischen Zentralbank.</string>
+      <string id="DisableWeather">Wetter abschalten</string>
+      <string id="DisableWeather_Hilfe">GirAncora fragt keine Vorhersage ab und sendet keinen Ort.</string>
+      <string id="DisableCalendar">Kalender abschalten</string>
+      <string id="DisableCalendar_Hilfe">GirAncora liest keine Termine aus Links oder Outlook.</string>
       <string id="DisableDataFolder">Freie Wahl des Datenordners abschalten</string>
       <string id="DisableDataFolder_Hilfe">Der Datenordner bleibt im Benutzerprofil, sofern keiner vorgegeben ist.</string>
       <string id="DisableSystemActions">Systemaktionen abschalten</string>
-      <string id="DisableSystemActions_Hilfe">Mit Semikolon getrennt: Lock, SignOut, Restart, Shutdown, VolumeUp, VolumeDown, Mute, PlayPause, NextTrack, PreviousTrack, RecycleBin, Screenshot. Beispiel: Restart;Shutdown</string>
+      <string id="DisableSystemActions_Hilfe">Mit Semikolon getrennt: Lock, SignOut, Restart, Shutdown, VolumeUp, VolumeDown, Mute, PlayPause, NextTrack, PreviousTrack, RecycleBin, Screenshot, Timer, Notes, ColorPicker, Ruler. Beispiel: Restart;Shutdown</string>
       <string id="Design">Design</string>
       <string id="Design_Hilfe">Aussehen des Docks für alle Nutzer.</string>
       <string id="Design_Standard">Standard</string>

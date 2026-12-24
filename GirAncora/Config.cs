@@ -9,7 +9,7 @@ using System.Xml.Serialization;
 
 namespace GirAncora
 {
-    public enum ItemKind { Shortcut, Group, LiveFolder, Sequence, System, /* nur zur Laufzeit: */ Window, WindowList, Answer }
+    public enum ItemKind { Shortcut, Group, LiveFolder, Sequence, System, /* nur zur Laufzeit: */ Window, WindowList, Answer, Info, InfoList }
     public enum DockShape { Circle, Ellipse, Spiral }
     /// <summary>Gesture: Taste halten, Richtung ziehen, loslassen; ein kurzer Klick bleibt ein normaler Mittelklick.</summary>
     public enum MiddleMouseMode { Off, Plain, WithCtrl, Gesture }
@@ -51,6 +51,8 @@ namespace GirAncora
         [XmlIgnore] public System.Drawing.Bitmap Preview { get; set; }
         /// <summary>Datei aus der Liste eines Programms: damit öffnen.</summary>
         [XmlIgnore] public DockItem OpenWith { get; set; }
+        /// <summary>Kind = Info: Tag der Vorhersage oder Termin.</summary>
+        [XmlIgnore] internal object Data { get; set; }
         /// <summary>Immer neu starten, auch wenn schon ein Fenster offen ist.</summary>
         [XmlIgnore] public bool ForceNew { get; set; }
 
@@ -135,6 +137,15 @@ namespace GirAncora
         public bool HubBattery { get; set; }
         public bool HubNetwork { get; set; }
         public bool HubVolume { get; set; }
+        public bool HubWeather { get; set; } = true;
+        /// <summary>Uhrzeit des nächsten Termins.</summary>
+        public bool HubEvent { get; set; } = true;
+        /// <summary>Klick auf Wetter oder Kalender: Ring statt Fenster.</summary>
+        public bool AgendaRing { get; set; } = true;
+        /// <summary>Termine für so viele Tage zeigen, 1 = nur heute.</summary>
+        public int CalendarDays { get; set; } = 2;
+        /// <summary>Minuten vor einem Termin erinnern; 0 = nie.</summary>
+        public int ReminderMinutes { get; set; } = 10;
         /// <summary>Titel und Tasten, solange etwas spielt.</summary>
         public bool HubMedia { get; set; } = true;
         public bool Gamepad { get; set; }
@@ -176,6 +187,8 @@ namespace GirAncora
             RingSpacing = Clamp(RingSpacing, 0, 100);
             EllipsePercent = Clamp(EllipsePercent, 105, 300);
             BackOpacity = Clamp(BackOpacity, 0, 100);
+            CalendarDays = Clamp(CalendarDays, 1, 7);
+            ReminderMinutes = Clamp(ReminderMinutes, 0, 120);
         }
 
         [XmlIgnore] public bool AlwaysOpen

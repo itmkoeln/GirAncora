@@ -23,10 +23,14 @@
       <string id="DisableUpdates_Hilfe">GirAncora never asks GitHub.</string>
       <string id="DisableCurrency">Turn off exchange rates</string>
       <string id="DisableCurrency_Hilfe">GirAncora does not load rates from the European Central Bank.</string>
+      <string id="DisableWeather">Turn off weather</string>
+      <string id="DisableWeather_Hilfe">GirAncora requests no forecast and sends no location.</string>
+      <string id="DisableCalendar">Turn off calendar</string>
+      <string id="DisableCalendar_Hilfe">GirAncora reads no events from links or Outlook.</string>
       <string id="DisableDataFolder">Turn off choosing the data folder</string>
       <string id="DisableDataFolder_Hilfe">The data folder stays in the user profile unless one is set.</string>
       <string id="DisableSystemActions">Turn off system actions</string>
-      <string id="DisableSystemActions_Hilfe">Separated by semicolons: Lock, SignOut, Restart, Shutdown, VolumeUp, VolumeDown, Mute, PlayPause, NextTrack, PreviousTrack, RecycleBin, Screenshot. Example: Restart;Shutdown</string>
+      <string id="DisableSystemActions_Hilfe">Separated by semicolons: Lock, SignOut, Restart, Shutdown, VolumeUp, VolumeDown, Mute, PlayPause, NextTrack, PreviousTrack, RecycleBin, Screenshot, Timer, Notes, ColorPicker, Ruler. Example: Restart;Shutdown</string>
       <string id="Design">Design</string>
       <string id="Design_Hilfe">Look of the dock for all users.</string>
       <string id="Design_Standard">Default</string>

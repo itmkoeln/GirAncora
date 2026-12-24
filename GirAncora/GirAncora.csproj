@@ -10,7 +10,7 @@
     <ApplicationIcon>GirAncora.ico</ApplicationIcon>
     <AssemblyName>GirAncora</AssemblyName>
     <RootNamespace>GirAncora</RootNamespace>
-    <Version>1.14.0</Version>
+    <Version>1.15.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>GirAncora</Product>
@@ -28,6 +28,7 @@
     <EmbeddedResource Include="GirAncora.ico" LogicalName="GirAncora.ico" />
     <EmbeddedResource Include="..\Grafik\GirAncora.png" LogicalName="GirAncora.png" />
     <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
+    <EmbeddedResource Include="Orte.txt.gz" LogicalName="Orte.txt.gz" />
     <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::UtcNow.ToString(`yyyy.MM.dd`))" />
     <EmbeddedResource Update="Texte\Strings*.resx" LogicalName="GirAncora.%(Filename).resources" />
     <EmbeddedResource Include="..\LICENSE.txt" LogicalName="Lizenzen/1-GirAncora" />

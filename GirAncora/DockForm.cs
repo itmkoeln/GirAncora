@@ -83,6 +83,8 @@ namespace GirAncora
         private PointF _ghost;
 
         public event Action SettingsRequested;
+        /// <summary>Einstellungen gleich auf dieser Seite öffnen.</summary>
+        public event Action<string> SettingsPageRequested;
         public event Action ExitRequested;
         public bool DialogOpen => _dialogOpen;
         private bool _dialogOpen;
@@ -116,6 +118,8 @@ namespace GirAncora
             _media = new MediaWatcher(ui);
             _media.Changed += () => { if (Visible) Render(); };
             Alarms.Tick += TimerTick;
+            Weather.Changed += AgendaChanged;
+            Agenda.Changed += AgendaChanged;
             Helpers.Place = f => { if (Visible) PlaceBeside(f); };
             Helpers.Copied += text => ShowHint(L.T("ColorCopied", text), 2.5);
             _menu.Closed += (s, e) => { _menuOpen = false; _giveBackAt = DateTime.UtcNow.AddMilliseconds(400); };
@@ -141,8 +145,9 @@ namespace GirAncora
         private IntPtr _giveBack;        // Fenster, das nach dem Menü wieder aktiv wird
         private DateTime _giveBackAt;
         /// <summary>Ansichten, deren Einträge nicht zum Dock gehören: Ordnerinhalt, Suchtreffer, Fensterliste.</summary>
-        private bool ReadOnlyView => InLiveFolder || Searching || Managed || Current.Kind == ItemKind.WindowList;
-        private LabelMode Labels => Current.Kind == ItemKind.WindowList && !Searching ? LabelMode.Always : S.Labels;
+        private bool ReadOnlyView => InLiveFolder || Searching || Managed || Current.Kind == ItemKind.WindowList || Current.Kind == ItemKind.InfoList;
+        // Terminlisten nennen Titel nur unter der Maus, auch wenn Beschriftungen sonst immer an sind.
+        private LabelMode Labels => Current.Kind == ItemKind.InfoList && !Searching ? LabelMode.Hover : Current.Kind == ItemKind.WindowList && !Searching ? LabelMode.Always : S.Labels;
         // Über Remotedesktop kostet jede Animation Bandbreite, deshalb dort aus.
         private bool UseAnimation => S.Animations && !SystemInformation.TerminalServerSession;
 
@@ -255,7 +260,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Dispose(); Alarms.Tick -= TimerTick;
+                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Dispose(); Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged;
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
@@ -885,6 +890,8 @@ namespace GirAncora
         {
             if (item.Kind == ItemKind.Window) { AppWindows.Activate(item.Window); GoBackTo(item); AfterLaunch(null); return; }
             if (item.Kind == ItemKind.Answer) { UseAnswer(item); return; }
+            if (item.Kind == ItemKind.Info) { OpenInfo(item); return; }
+            if (item.Kind == ItemKind.System && (item.Target == Helpers.Weather || item.Target == Helpers.Calendar)) { OpenAgenda(item.Target, S.AgendaRing); return; }
             if (item.OpenWith != null)
             {
                 FileActions.OpenWith(item.OpenWith, new[] { item.Target }, ShowError);
@@ -919,6 +926,40 @@ namespace GirAncora
             thread.SetApartmentState(System.Threading.ApartmentState.STA);
             thread.Start();
         }
+
+        /// <summary>Wetter oder Kalender als Ring oder Fenster; ohne Ort und Kalender gleich zur Einrichtung.</summary>
+        private void OpenAgenda(string what, bool ring)
+        {
+            bool weather = what == Helpers.Weather;
+            if (weather ? !Weather.On : !Agenda.On)
+            {
+                if (weather ? Weather.Allowed : Agenda.Allowed) SettingsPageRequested?.Invoke(L.T("PageAgenda"));
+                else ShowHint(L.T("Managed"), 3);
+                return;
+            }
+            List<DockItem> items = weather
+                ? Weather.Upcoming().Select(d => new DockItem { Kind = ItemKind.Info, Data = d, Name = (d.Date == DateTime.Today ? L.T("Today") : d.Date.ToString("dddd", L.Culture)) + ", " + Weather.Name(d.Symbol) }).ToList()
+                : Agenda.Upcoming().Take(16).Select(e => new DockItem { Kind = ItemKind.Info, Data = e, Name = e.Title.Length > 0 ? e.Title : Agenda.When(e) }).ToList();
+            if (!ring || items.Count == 0) { if (weather) WeatherForm.Open(); else CalendarForm.Open(); AfterLaunch(null); return; }
+            bool byKey = _keyboardFocus;
+            var list = new DockItem { Kind = ItemKind.InfoList, Name = weather ? Local.Place.Name.Split(',')[0] : L.T("HelperCalendar") };
+            list.Children.AddRange(items);
+            Navigate(list);
+            if (byKey) MoveSelection(1);
+        }
+
+        private void OpenInfo(DockItem item)
+        {
+            if (item.Data is WeatherDay day) WeatherForm.Open(day.Date);
+            else if (item.Data is CalendarEvent e)
+            {
+                // Kurz vor dem Beginn und währenddessen ist Beitreten gemeint.
+                if (e.Join != null && DateTime.Now > e.Start.AddMinutes(-15) && DateTime.Now < e.End) Agenda.Join(e); else CalendarForm.Open();
+            }
+            AfterLaunch(null);
+        }
+
+        private void AgendaChanged() { if (Visible && !_anim.Enabled) Render(); }
 
         private void RunSystem(DockItem item)
         {
@@ -1031,13 +1072,13 @@ namespace GirAncora
         private DateTime _scanAt;
         private bool _scanning;
         private int _minute = -1;
-        private bool HubInfo => S.HubClock || S.HubDate || S.HubBattery || S.HubNetwork || S.HubVolume;
+        private bool HubInfo => S.HubClock || S.HubDate || S.HubBattery || S.HubNetwork || S.HubVolume || S.HubWeather && Weather.Now != null || S.HubEvent && Agenda.Next() != null;
 
         /// <summary>Alle paar Sekunden im Hintergrund nachsehen; gezeichnet wird nur bei Änderungen.</summary>
         private void RefreshInfo()
         {
             _media.Enable(S.HubMedia);
-            if ((S.HubClock || S.HubDate) && DateTime.Now.Minute != _minute) { _minute = DateTime.Now.Minute; Render(); }
+            if ((S.HubClock || S.HubDate || Weather.On || Agenda.On) && DateTime.Now.Minute != _minute) { _minute = DateTime.Now.Minute; Render(); }
             bool watch = S.ShowRunning || S.BadgeWindows || S.BadgeUnread || S.BadgeAttention;
             bool status = S.HubBattery || S.HubNetwork || S.HubVolume;
             if (_scanning || DateTime.UtcNow < _scanAt || !watch && !status) return;
@@ -1127,8 +1168,10 @@ namespace GirAncora
             }
         }
 
-        private static void DrawLine(Graphics g, string text, RectangleF box, float px, Color color, bool bold)
+        private static void DrawLine(Graphics g, string text, RectangleF box, float px, Color color, bool bold, float fit = 0)
         {
+            if (fit > 0) // lieber kleiner als abgeschnitten, etwa bei "11:54 PM"
+                using (var test = new Font(FontName, Math.Max(8, px), bold ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel)) px *= Math.Min(1, fit / g.MeasureString(text, test).Width);
             using (var font = new Font(FontName, Math.Max(8, px), bold ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel))
             using (var brush = new SolidBrush(color))
             using (var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap })
@@ -1159,6 +1202,8 @@ namespace GirAncora
             bool flashes = inside.Any(Flashes);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Timer && _timerText != null)
                 DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), _timerText, 14 * _scale, _colors.Accent, _colors.OnAccent);
+            if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Calendar && Agenda.Next() is CalendarEvent due && due.Start.Date == DateTime.Today)
+                DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), due.Start.ToString("t"), 14 * _scale, _colors.Accent, _colors.OnAccent);
             if (_running.TryGetValue(c.Item, out RunInfo run))
             {
                 float d = Math.Max(3, 5 * _scale), gap = d * 1.6f, y = c.Pos.Y + _layout.Icon * (0.5f + ZoomMax * c.Zoom * 0.5f) + d * 0.9f;
@@ -1207,15 +1252,102 @@ namespace GirAncora
             }
         }
 
-        /// <summary>Uhr, Datum und Status, wenn die Mitte sonst nichts Wichtigeres zeigt.</summary>
+        /// <summary>Zeilen der Mitte: Uhr, Datum, Wetter mit nächstem Termin, Status. Es erscheint nur, was es gibt.</summary>
         private void DrawHubInfo(Graphics g, float r, Color color)
         {
             bool status = S.HubNetwork || S.HubVolume && _status.Volume >= 0 || S.HubBattery && _status.Battery >= 0;
-            float y = status || ManyDocks ? -r * 0.16f : 0;
             DateTime now = DateTime.Now;
-            if (S.HubClock) DrawFittedText(g, now.ToString("t"), new RectangleF(-r, y - r * (S.HubDate ? 0.42f : 0.28f), r * 2, r * 0.56f), r * 0.44f, color);
-            if (S.HubDate) DrawFittedText(g, now.ToString(S.HubClock ? "ddd d. MMM" : "ddd\nd. MMM", L.Culture), new RectangleF(-r * 0.9f, S.HubClock ? y + r * 0.08f : y - r * 0.3f, r * 1.8f, S.HubClock ? r * 0.3f : r * 0.6f), r * (S.HubClock ? 0.19f : 0.24f), Color.FromArgb(200, color));
-            if (status) _status.Draw(g, S.HubClock || S.HubDate ? r * 0.40f : 0, r * (S.HubClock || S.HubDate ? 0.20f : 0.28f), color, S);
+            WeatherHour weather = S.HubWeather ? Weather.Now : null;
+            CalendarEvent next = S.HubEvent ? Agenda.Next() : null;
+            var rows = new List<KeyValuePair<float, Action<float, float>>>(); // Höhe und Zeichnen(Mitte, Höhe)
+            void Row(float h, Action<float, float> draw) => rows.Add(new KeyValuePair<float, Action<float, float>>(h, draw));
+            if (S.HubClock) Row(0.50f, (y, h) => DrawLine(g, now.ToString("t"), new RectangleF(-r, y - h * 0.62f, r * 2, h * 1.24f), h * 0.88f, color, false, r * 1.86f));
+            if (S.HubDate) Row(S.HubClock ? 0.25f : 0.34f, (y, h) => DrawLine(g, now.ToString("ddd d. MMM", L.Culture), new RectangleF(-r * 0.95f, y - h * 0.7f, r * 1.9f, h * 1.4f), h * 0.78f, Color.FromArgb(200, color), false));
+            if (weather != null || next != null) Row(rows.Count > 0 ? 0.30f : 0.44f, (y, h) => DrawAgendaRow(g, r, y, h, weather, next, color));
+            if (status) Row(0.27f, (y, h) => _status.Draw(g, y, h * 0.74f, color, S));
+            const float gap = 0.05f;
+            float sum = rows.Sum(x => x.Key) + gap * (rows.Count - 1), room = ManyDocks ? 1.34f : 1.50f, k = Math.Min(rows.Count == 1 ? 1.15f : 1, room / Math.Max(0.1f, sum));
+            float at = -sum * k / 2 - (ManyDocks ? 0.10f : 0);
+            foreach (KeyValuePair<float, Action<float, float>> row in rows) { row.Value((at + row.Key * k / 2) * r, row.Key * k * r); at += (row.Key + gap) * k; }
+        }
+
+        private void DrawAgendaRow(Graphics g, float r, float y, float h, WeatherHour weather, CalendarEvent next, Color color)
+        {
+            string degrees = weather == null ? "" : Weather.Degrees(weather.Temp), time = next == null ? "" : (next.Start.Date == DateTime.Today ? "" : next.Start.ToString("ddd ", L.Culture)) + next.Start.ToString("t");
+            using (var font = new Font(FontName, h * 0.66f, FontStyle.Regular, GraphicsUnit.Pixel))
+            using (var brush = new SolidBrush(color))
+            using (var pen = new Pen(color, Math.Max(1, h * 0.07f)))
+            {
+                float w1 = weather == null ? 0 : h * 1.02f + g.MeasureString(degrees, font).Width, w2 = next == null ? 0 : h * 0.80f + g.MeasureString(time, font).Width, gap = w1 > 0 && w2 > 0 ? h * 0.2f : 0;
+                float fit = Math.Min(1, r * 1.78f / (w1 + gap + w2));
+                GraphicsState state = g.Save();
+                g.TranslateTransform(0, y); g.ScaleTransform(fit, fit);
+                float x = -(w1 + gap + w2) / 2, top = -g.MeasureString("0", font).Height / 2;
+                if (weather != null)
+                {
+                    WeatherArt.Draw(g, weather.Symbol, new RectangleF(x, -h * 0.5f, h, h), Contrast.Luminance(HubColor(false)) < 0.3);
+                    g.DrawString(degrees, font, brush, x + h * 1.02f, top);
+                    x += w1 + gap;
+                }
+                if (next != null)
+                {
+                    float s = h * 0.56f, l = x + h * 0.10f; // kleines Kalenderblatt
+                    g.DrawRectangle(pen, l, -s * 0.42f, s, s * 0.92f); g.DrawLine(pen, l, -s * 0.10f, l + s, -s * 0.10f);
+                    g.DrawLine(pen, l + s * 0.28f, -s * 0.62f, l + s * 0.28f, -s * 0.34f); g.DrawLine(pen, l + s * 0.72f, -s * 0.62f, l + s * 0.72f, -s * 0.34f);
+                    g.DrawString(time, font, brush, x + h * 0.78f, top);
+                }
+                g.Restore(state);
+            }
+        }
+
+        private void DrawTile(Graphics g, RectangleF box, float opacity)
+        {
+            using (GraphicsPath path = RoundRect(RectangleF.Inflate(box, -box.Width * 0.02f, -box.Width * 0.02f), box.Width * 0.2f))
+            using (var b = new SolidBrush(Color.FromArgb((int)(255 * opacity), Contrast.Mix(_colors.Back, TextColor, 0.12f)))) g.FillPath(b, path);
+        }
+
+        private void DrawWeatherTile(Graphics g, RectangleF box, float opacity)
+        {
+            DrawTile(g, box, opacity);
+            float s = box.Width;
+            WeatherHour now = Weather.Now;
+            WeatherArt.Draw(g, now?.Symbol ?? "partlycloudy_day", new RectangleF(box.X + s * 0.20f, box.Y + s * (now == null ? 0.18f : 0.07f), s * 0.60f, s * 0.60f), _colors.Dark, opacity);
+            if (now != null) DrawLine(g, Weather.Degrees(now.Temp), new RectangleF(box.X, box.Y + s * 0.65f, s, s * 0.30f), s * 0.25f, Color.FromArgb((int)(255 * opacity), TextColor), true);
+        }
+
+        private void DrawCalendarTile(Graphics g, RectangleF box, float opacity)
+        {
+            DrawTile(g, box, opacity);
+            float s = box.Width; int a = (int)(255 * opacity);
+            Color red = _colors.Dark ? Color.FromArgb(a, 0xFF, 0x7B, 0x72) : Color.FromArgb(a, 0xC4, 0x2B, 0x1C);
+            DrawLine(g, DateTime.Today.ToString("ddd", L.Culture).ToUpper(L.Culture), new RectangleF(box.X, box.Y + s * 0.07f, s, s * 0.26f), s * 0.19f, red, true);
+            DrawLine(g, DateTime.Today.Day.ToString(), new RectangleF(box.X, box.Y + s * 0.27f, s, s * 0.62f), s * 0.50f, Color.FromArgb(a, TextColor), false);
+        }
+
+        private static readonly int[] CalendarColors = { 0x2F8FE0, 0xE0702F, 0x2FA85A, 0xA05FD0, 0xD04F7F, 0x9A8A20 };
+
+        /// <summary>Symbol im Ring: Tag der Vorhersage oder Uhrzeit eines Termins. Der Titel steht nur in der Beschriftung unter der Maus.</summary>
+        private void DrawInfo(Graphics g, object data, RectangleF box, float opacity)
+        {
+            DrawTile(g, box, opacity);
+            float s = box.Width; int a = (int)(255 * opacity);
+            Color text = Color.FromArgb(a, TextColor), soft = Color.FromArgb(a * 7 / 10, TextColor);
+            if (data is WeatherDay day)
+            {
+                DrawLine(g, day.Date.ToString("ddd", L.Culture), new RectangleF(box.X, box.Y + s * 0.03f, s, s * 0.26f), s * 0.19f, day.Date == DateTime.Today ? Color.FromArgb(a, _colors.Accent) : soft, true);
+                WeatherArt.Draw(g, day.Symbol, new RectangleF(box.X + s * 0.27f, box.Y + s * 0.24f, s * 0.46f, s * 0.46f), _colors.Dark, opacity);
+                DrawLine(g, Weather.Degrees(day.Max) + " " + Weather.Degrees(day.Min), new RectangleF(box.X - s * 0.1f, box.Y + s * 0.69f, s * 1.2f, s * 0.26f), s * 0.20f, text, true);
+            }
+            else if (data is CalendarEvent e)
+            {
+                bool today = e.Start.Date <= DateTime.Today;
+                string time = e.AllDay ? L.T("AllDayShort") : e.Start.ToString("t");
+                if (!today) DrawLine(g, e.Start.ToString("ddd", L.Culture), new RectangleF(box.X, box.Y + s * 0.08f, s, s * 0.26f), s * 0.19f, soft, true);
+                DrawLine(g, time, new RectangleF(box.X - s * 0.1f, box.Y + s * (today ? 0.28f : 0.33f), s * 1.2f, s * 0.36f), s * (time.Length > 5 ? 0.19f : 0.27f), text, true);
+                using (GraphicsPath path = RoundRect(new RectangleF(box.X + s * 0.22f, box.Y + s * 0.78f, s * 0.56f, s * 0.07f), s * 0.035f))
+                using (var b = new SolidBrush(Color.FromArgb(a, Palette.Rgb(CalendarColors[e.Color % CalendarColors.Length])))) g.FillPath(b, path);
+                if (e.Join != null) using (var b = new SolidBrush(Color.FromArgb(a, _colors.Accent))) g.FillEllipse(b, box.X + s * 0.80f, box.Y + s * 0.07f, s * 0.13f, s * 0.13f); // Besprechung mit Link
+            }
         }
 
         // ------------------------------------------------------------------ Mausgeste
@@ -1924,6 +2056,9 @@ namespace GirAncora
                     DrawGroupIcon(g, item, box, opacity);
                     DrawPlayBadge(g, box, opacity);
                     return true;
+                case ItemKind.Info: DrawInfo(g, item.Data, box, opacity); return true;
+                case ItemKind.System when item.Target == Helpers.Weather: DrawWeatherTile(g, box, opacity); return true;
+                case ItemKind.System when item.Target == Helpers.Calendar: DrawCalendarTile(g, box, opacity); return true;
                 case ItemKind.Answer: SystemIcons.Draw(g, SystemIcons.Answer, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 case ItemKind.System: SystemIcons.Draw(g, item.Target, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 default: return false;
@@ -2010,6 +2145,7 @@ namespace GirAncora
             else if (_cells.Count == 0) text = L.T("DropFilesHere");
             else if (MediaShown is MediaInfo media) { DrawMedia(g, r, media, text2); if (ManyDocks) DrawDockDots(g, r, text2); return; }
             else if (HubInfo && !_hubHot) { DrawHubInfo(g, r, text2); if (ManyDocks) DrawDockDots(g, r, text2); return; }
+            else if (_hubHot && S.HubEvent && Agenda.Next() is CalendarEvent soon) text = soon.Start.ToString("t") + "\n" + soon.Title; // Titel nur unter der Maus
             else if (named) text = _config.NameOf(_dockId);
             else text = null;
 
@@ -2685,7 +2821,12 @@ namespace GirAncora
             string target = item.ExpandedTarget;
             bool isFile = item.Kind == ItemKind.Shortcut && !item.IsUrl;
             AddEntry(L.T("Open"), () => Activate(item));
-            if (item.Kind == ItemKind.Window) return;
+            if (item.Kind == ItemKind.Window || item.Kind == ItemKind.Info) return;
+            if (item.Kind == ItemKind.System && (item.Target == Helpers.Weather || item.Target == Helpers.Calendar))
+            {
+                AddEntry(S.AgendaRing ? L.T("AgendaAsWindow") : L.T("AgendaAsRing"), () => OpenAgenda(item.Target, !S.AgendaRing));
+                AddEntry(L.T("PageAgendaMenu"), () => SettingsPageRequested?.Invoke(L.T("PageAgenda")));
+            }
             if (item.Kind == ItemKind.Group && item.Children.Count > 0) AddEntry(L.T("StartAll"), () => StartAll(item.Children, S.SwitchToWindow, item.Name));
             if (item.Kind == ItemKind.System && item.Target == SystemActions.RecycleBin) AddEntry(L.T("SysEmptyBin"), () => SystemActions.EmptyRecycleBin(Handle));
             if (isFile) AddEntry(L.T("NewWindow"), () => Activate(item, false, true));

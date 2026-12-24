@@ -2,6 +2,14 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.15.0 (2026-12-25)
+
+- Wetter: Temperatur in der Mitte, eigenes Symbol, 7-Tage-Ring und Fenster mit Regen, Wind, Sonne und UV; Ort selbst wählen oder von Windows, erst nach deiner Zustimmung (Daten: MET Norway) / Weather: temperature in the center, its own icon, 7-day ring and a window with rain, wind, sun and UV; choose the location yourself or use Windows, only with your consent (data: MET Norway)
+- Kalender: Termine aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und dem klassischen Outlook, in der Mitte, als Ring oder Liste / Calendar: events from iCal links (Google, Outlook.com, Nextcloud and others) and classic Outlook, in the center, as a ring or list
+- Erinnerung vor Terminen mit Knopf zum Beitreten bei Teams, Zoom, Meet, Webex und anderen; Zeit einstellbar oder aus / Reminders before events with a button to join Teams, Zoom, Meet, Webex and others; adjustable or off
+- Termintitel erscheinen nur unter der Maus, damit ein geteilter Bildschirm nichts verrät / Event titles only appear under the mouse, so a shared screen gives nothing away
+- Beides findest du unter Hinzufügen, Mini-Helfer; Firmen können es per Richtlinie abschalten / You will find both under Add, Mini tools; organizations can turn them off by policy
+
 ## 1.14.0 (2026-12-24)
 
 - Spielt Musik oder ein Video, zeigt die Mitte Titel, Interpret, Titelbild und Tasten für Zurück, Pause und Weiter (ab Windows 10 1809, abschaltbar) / While music or a video is playing, the center shows title, artist, cover and buttons for previous, pause and next (from Windows 10 1809, can be turned off)

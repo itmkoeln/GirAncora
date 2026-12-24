@@ -40,6 +40,17 @@ namespace GirAncora
         public string LatestVersion { get; set; }
         public string NotifiedVersion { get; set; }
 
+        /// <summary>Wetter laden; null = noch nicht gefragt.</summary>
+        public bool? WeatherOn { get; set; }
+        /// <summary>Ort von Windows statt selbst gewählt.</summary>
+        public bool WeatherAuto { get; set; }
+        public WeatherPlace Place { get; set; }
+        public DateTime WeatherNext { get; set; }
+        public string WeatherModified { get; set; }
+        public bool FoldRain { get; set; } = true;
+        public bool FoldFacts { get; set; }
+        public bool FoldWeek { get; set; } = true;
+        public System.Collections.Generic.List<CalendarSource> Calendars { get; set; } = new System.Collections.Generic.List<CalendarSource>();
         /// <summary>Gestellte Timer und Wecker.</summary>
         public System.Collections.Generic.List<Alarm> Alarms { get; set; } = new System.Collections.Generic.List<Alarm>();
 

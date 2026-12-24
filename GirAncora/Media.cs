@@ -18,7 +18,6 @@ namespace GirAncora
 
     /// <summary>
     /// Was gerade spielt, aus der Mediensteuerung von Windows (ab Windows 10 1809). Bleibt auf diesem PC.
-    /// Die Schnittstelle wird direkt aufgerufen; das passende .NET-Paket würde die EXE um rund 25 MB vergrößern.
     /// Zahlen in Call sind die Plätze der Methoden laut Windows.Media.Control.
     /// </summary>
     internal sealed unsafe class MediaWatcher : IDisposable
@@ -63,7 +62,7 @@ namespace GirAncora
                 catch (Exception ex) when (ex is COMException || ex is DllNotFoundException || ex is EntryPointNotFoundException || ex is InvalidOperationException || ex is ArgumentException || ex is TimeoutException)
                 {
                     Debug.WriteLine("Medien: " + ex.Message);
-                    Release(ref _manager); // z. B. nach einem Neustart des Mediendienstes
+                    WinRt.Release(ref _manager); // z. B. nach einem Neustart des Mediendienstes
                     if (++failed > 5) { Post(null); return; } // gibt es hier nicht, etwa auf manchen Servern
                 }
                 if (now == null ? last != null : !now.SameTrack(last) || now.Playing != last.Playing || now.Cover != last.Cover) Post(now);
@@ -78,38 +77,31 @@ namespace GirAncora
         {
             if (_manager == IntPtr.Zero)
             {
-                IntPtr name = IntPtr.Zero, factory = IntPtr.Zero;
-                const string id = "Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager";
-                try
-                {
-                    Check(WindowsCreateString(id, id.Length, out name));
-                    var iid = new Guid("2050c4ee-11a0-57de-aed7-c97c70338245");
-                    Check(RoGetActivationFactory(name, ref iid, out factory));
-                    _manager = Await(Call(factory, 6)); // RequestAsync
-                }
-                finally { Release(ref factory); WindowsDeleteString(name); }
+                IntPtr factory = WinRt.Factory("Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager", new Guid("2050c4ee-11a0-57de-aed7-c97c70338245"));
+                try { _manager = WinRt.Await(WinRt.Call(factory, 6)); } // RequestAsync
+                finally { WinRt.Release(ref factory); }
             }
-            IntPtr session = Call(_manager, 6), playback = IntPtr.Zero, properties = IntPtr.Zero; // GetCurrentSession
+            IntPtr session = WinRt.Call(_manager, 6), playback = IntPtr.Zero, properties = IntPtr.Zero; // GetCurrentSession
             if (session == IntPtr.Zero) return null;
             try
             {
-                playback = Call(session, 9); // GetPlaybackInfo
+                playback = WinRt.Call(session, 9); // GetPlaybackInfo
                 int status = 0;
-                Check(((delegate* unmanaged[Stdcall]<IntPtr, int*, int>)Slot(playback, 7))(playback, &status));
+                WinRt.Check(((delegate* unmanaged[Stdcall]<IntPtr, int*, int>)WinRt.Slot(playback, 7))(playback, &status));
                 bool playing = status == 4;
                 long now = Environment.TickCount64;
                 if (playing) _lastPlaying = now;
                 else if (status != 5 && status != 2 || now - _lastPlaying > PausedMs) return null;
 
-                properties = Await(Call(session, 7)); // TryGetMediaPropertiesAsync
-                var info = new MediaInfo { Title = Text(properties, 6).Trim(), Artist = Text(properties, 9).Trim(), Playing = playing };
-                if (info.Artist.Length == 0) info.Artist = Text(properties, 8).Trim(); // Interpret des Albums
+                properties = WinRt.Await(WinRt.Call(session, 7)); // TryGetMediaPropertiesAsync
+                var info = new MediaInfo { Title = WinRt.Text(properties, 6).Trim(), Artist = WinRt.Text(properties, 9).Trim(), Playing = playing };
+                if (info.Artist.Length == 0) info.Artist = WinRt.Text(properties, 8).Trim(); // Interpret des Albums
                 if (info.Title.Length == 0) return null;
                 // Das Bild kommt oft erst kurz nach dem Titel.
-                info.Cover = info.SameTrack(last) && last.Cover != null ? last.Cover : ReadCover(Call(properties, 15));
+                info.Cover = info.SameTrack(last) && last.Cover != null ? last.Cover : ReadCover(WinRt.Call(properties, 15));
                 return info;
             }
-            finally { Release(ref properties); Release(ref playback); Release(ref session); }
+            finally { WinRt.Release(ref properties); WinRt.Release(ref playback); WinRt.Release(ref session); }
         }
 
         private static Bitmap ReadCover(IntPtr reference)
@@ -119,9 +111,9 @@ namespace GirAncora
             IStream reader = null;
             try
             {
-                stream = Await(Call(reference, 6)); // OpenReadAsync
+                stream = WinRt.Await(WinRt.Call(reference, 6)); // OpenReadAsync
                 var iid = new Guid("0000000c-0000-0000-C000-000000000046");
-                Check(CreateStreamOverRandomAccessStream(stream, ref iid, out reader));
+                WinRt.Check(CreateStreamOverRandomAccessStream(stream, ref iid, out reader));
                 using (var data = new MemoryStream())
                 {
                     var buffer = new byte[65536];
@@ -144,57 +136,9 @@ namespace GirAncora
                 }
             }
             catch (Exception ex) when (ex is COMException || ex is ArgumentException || ex is TimeoutException || ex is IOException || ex is UnauthorizedAccessException || ex is ExternalException) { Debug.WriteLine(ex.Message); return null; }
-            finally { if (reader != null) Marshal.ReleaseComObject(reader); Release(ref stream); Release(ref reference); }
+            finally { if (reader != null) Marshal.ReleaseComObject(reader); WinRt.Release(ref stream); WinRt.Release(ref reference); }
         }
 
-        // ------------------------------------------------------------------ Aufrufe
-
-        private static IntPtr Slot(IntPtr obj, int index) { return (*(IntPtr**)obj)[index]; }
-
-        /// <summary>Methode ohne Eingabe, die ein Objekt liefert.</summary>
-        private static IntPtr Call(IntPtr obj, int index)
-        {
-            IntPtr result = IntPtr.Zero;
-            Check(((delegate* unmanaged[Stdcall]<IntPtr, IntPtr*, int>)Slot(obj, index))(obj, &result));
-            return result;
-        }
-
-        private static string Text(IntPtr obj, int index)
-        {
-            IntPtr s = Call(obj, index);
-            try { IntPtr p = WindowsGetStringRawBuffer(s, out int length); return p == IntPtr.Zero ? "" : Marshal.PtrToStringUni(p, length); }
-            finally { WindowsDeleteString(s); }
-        }
-
-        /// <summary>Wartet auf ein IAsyncOperation und gibt es frei.</summary>
-        private static IntPtr Await(IntPtr operation)
-        {
-            if (operation == IntPtr.Zero) throw new InvalidOperationException();
-            IntPtr info = IntPtr.Zero;
-            try
-            {
-                var iid = new Guid("00000036-0000-0000-C000-000000000046"); // IAsyncInfo
-                Check(Marshal.QueryInterface(operation, in iid, out info));
-                for (int i = 0; i < 400; i++)
-                {
-                    int status = 0;
-                    Check(((delegate* unmanaged[Stdcall]<IntPtr, int*, int>)Slot(info, 7))(info, &status));
-                    if (status == 1) return Call(operation, 8); // GetResults
-                    if (status != 0) throw new InvalidOperationException("Status " + status);
-                    Thread.Sleep(5);
-                }
-                throw new TimeoutException();
-            }
-            finally { Release(ref info); Release(ref operation); }
-        }
-
-        private static void Check(int result) { if (result < 0) throw new COMException("0x" + result.ToString("X8"), result); }
-        private static void Release(ref IntPtr p) { if (p != IntPtr.Zero) Marshal.Release(p); p = IntPtr.Zero; }
-
-        [DllImport("combase.dll", CharSet = CharSet.Unicode)] private static extern int WindowsCreateString(string text, int length, out IntPtr result);
-        [DllImport("combase.dll")] private static extern int WindowsDeleteString(IntPtr s);
-        [DllImport("combase.dll")] private static extern IntPtr WindowsGetStringRawBuffer(IntPtr s, out int length);
-        [DllImport("combase.dll")] private static extern int RoGetActivationFactory(IntPtr name, ref Guid iid, out IntPtr factory);
         [DllImport("shcore.dll")] private static extern int CreateStreamOverRandomAccessStream(IntPtr stream, ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out IStream result);
     }
 }
