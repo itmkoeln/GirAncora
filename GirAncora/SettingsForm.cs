@@ -130,6 +130,8 @@ namespace GirAncora
             Combo(t, L.T("ScreenEdge"), Result.Edge, v => Result.Edge = (EdgeMode)v,
                 new Choice { Value = EdgeMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = EdgeMode.Left, Text = L.T("EdgeLeft") }, new Choice { Value = EdgeMode.Right, Text = L.T("EdgeRight") },
                 new Choice { Value = EdgeMode.Top, Text = L.T("EdgeTop") }, new Choice { Value = EdgeMode.Bottom, Text = L.T("EdgeBottom") }, new Choice { Value = EdgeMode.Any, Text = L.T("EdgeAny") });
+            Check(t, L.T("SwitchToWindow"), Result.SwitchToWindow, v => Result.SwitchToWindow = v);
+            Check(t, L.T("HideInFullscreen"), Result.HideInFullscreen, v => Result.HideInFullscreen = v);
             Check(t, L.T("HideAfterLaunch"), Result.HideAfterLaunch, v => Result.HideAfterLaunch = v);
             Check(t, L.T("HideOnClickOutside"), Result.HideOnFocusLoss, v => Result.HideOnFocusLoss = v);
             Check(t, L.T("KeepOnScreen"), Result.KeepOnScreen, v => Result.KeepOnScreen = v);

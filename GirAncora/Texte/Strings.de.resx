@@ -161,6 +161,24 @@
   <data name="DescDesktop" xml:space="preserve"><value>Windows Forms: Fenster, Dialoge und Menüs.</value></data>
   <data name="DescInno" xml:space="preserve"><value>Installations- und Deinstallationsprogramm.</value></data>
   <data name="DescLibrary" xml:space="preserve"><value>Bestandteil von {0}.</value></data>
+  <data name="SwitchToWindow" xml:space="preserve"><value>Bei laufenden Programmen zum Fenster wechseln</value></data>
+  <data name="HideInFullscreen" xml:space="preserve"><value>Bei Vollbild ausblenden (Präsentation, Video)</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Neu öffnen</value></data>
+  <data name="AddToDock" xml:space="preserve"><value>Zum Dock hinzufügen</value></data>
+  <data name="PinOffer" xml:space="preserve"><value>{0} anheften?</value></data>
+  <data name="GroupMenu" xml:space="preserve"><value>Einträge gruppieren…</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Einträge gruppieren</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Diese Einträge kommen in die Gruppe:</value></data>
+  <data name="GroupNeedsTwo" xml:space="preserve"><value>Bitte mindestens zwei Einträge ankreuzen.</value></data>
+  <data name="SortFolders" xml:space="preserve"><value>Ordner</value></data>
+  <data name="SortWeb" xml:space="preserve"><value>Web</value></data>
+  <data name="SortTools" xml:space="preserve"><value>Werkzeuge</value></data>
+  <data name="SortDocuments" xml:space="preserve"><value>Dokumente</value></data>
+  <data name="FullTitle" xml:space="preserve"><value>Dein Dock wird voll</value></data>
+  <data name="FullText" xml:space="preserve"><value>Hier liegen jetzt {0} Einträge. Damit du sie schnell findest, kannst du etwas ändern:</value></data>
+  <data name="FullGroup" xml:space="preserve"><value>Einträge gruppieren</value></data>
+  <data name="FullEnlarge" xml:space="preserve"><value>Kreis vergrößern</value></data>
+  <data name="FullLeave" xml:space="preserve"><value>So lassen</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

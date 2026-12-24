@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Reflection;
-using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 
@@ -188,7 +186,7 @@ namespace GirAncora
             Dialogs.Setup(this, L.T("AddApp"));
             FormBorderStyle = FormBorderStyle.Sizable;
             ClientSize = new Size(640, 520);
-            _apps = ReadApps();
+            _apps = AppCatalog.Read();
             _iconSize = LogicalToDeviceUnits(40);
             _list.LargeImageList = new ImageList { ImageSize = new Size(_iconSize, _iconSize), ColorDepth = ColorDepth.Depth32Bit };
             _list.LargeImageList.Images.Add(new Bitmap(_iconSize, _iconSize));
@@ -207,36 +205,6 @@ namespace GirAncora
             ThemedControls.Apply(this);
             Fill();
             _iconTimer.Start();
-        }
-
-        private static List<DockItem> ReadApps()
-        {
-            var result = new List<DockItem>();
-            object shell = null;
-            try
-            {
-                shell = Activator.CreateInstance(Type.GetTypeFromProgID("Shell.Application", true));
-                object folder = IconLoader.ComGet(shell, "NameSpace", BindingFlags.InvokeMethod, "shell:AppsFolder");
-                if (folder == null) return result;
-                object items = IconLoader.ComGet(folder, "Items", BindingFlags.InvokeMethod);
-                int count = (int)IconLoader.ComGet(items, "Count");
-                for (int i = 0; i < count; i++)
-                {
-                    object app = IconLoader.ComGet(items, "Item", BindingFlags.InvokeMethod, i);
-                    if (app == null) continue;
-                    var name = (string)IconLoader.ComGet(app, "Name");
-                    var id = (string)IconLoader.ComGet(app, "Path");
-                    if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(id))
-                        result.Add(new DockItem { Name = name, Target = DockItem.IsWebAddress(id) ? id : @"shell:AppsFolder\" + id });
-                    Marshal.ReleaseComObject(app);
-                }
-            }
-            catch (Exception ex) when (ex is TargetInvocationException || ex is COMException || ex is TypeLoadException || ex is MissingMethodException)
-            {
-                System.Diagnostics.Debug.WriteLine(ex.Message);
-            }
-            finally { if (shell != null) Marshal.ReleaseComObject(shell); }
-            return result.OrderBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
         private void Fill()

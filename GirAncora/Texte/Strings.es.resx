@@ -161,6 +161,24 @@
   <data name="DescDesktop" xml:space="preserve"><value>Windows Forms: ventanas, diálogos y menús.</value></data>
   <data name="DescInno" xml:space="preserve"><value>Programa de instalación y desinstalación.</value></data>
   <data name="DescLibrary" xml:space="preserve"><value>Forma parte de {0}.</value></data>
+  <data name="SwitchToWindow" xml:space="preserve"><value>Cambiar a la ventana de los programas en ejecución</value></data>
+  <data name="HideInFullscreen" xml:space="preserve"><value>Ocultar en pantalla completa (presentación, vídeo)</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Abrir nuevo</value></data>
+  <data name="AddToDock" xml:space="preserve"><value>Añadir al dock</value></data>
+  <data name="PinOffer" xml:space="preserve"><value>¿Anclar {0}?</value></data>
+  <data name="GroupMenu" xml:space="preserve"><value>Agrupar elementos…</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Agrupar elementos</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Estos elementos van al grupo:</value></data>
+  <data name="GroupNeedsTwo" xml:space="preserve"><value>Marca al menos dos elementos.</value></data>
+  <data name="SortFolders" xml:space="preserve"><value>Carpetas</value></data>
+  <data name="SortWeb" xml:space="preserve"><value>Web</value></data>
+  <data name="SortTools" xml:space="preserve"><value>Herramientas</value></data>
+  <data name="SortDocuments" xml:space="preserve"><value>Documentos</value></data>
+  <data name="FullTitle" xml:space="preserve"><value>Tu dock se está llenando</value></data>
+  <data name="FullText" xml:space="preserve"><value>Ahora hay {0} elementos aquí. Para encontrarlos rápido, puedes cambiar algo:</value></data>
+  <data name="FullGroup" xml:space="preserve"><value>Agrupar elementos</value></data>
+  <data name="FullEnlarge" xml:space="preserve"><value>Agrandar el círculo</value></data>
+  <data name="FullLeave" xml:space="preserve"><value>Dejar así</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

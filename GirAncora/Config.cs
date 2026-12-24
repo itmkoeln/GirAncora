@@ -9,7 +9,7 @@ using System.Xml.Serialization;
 
 namespace GirAncora
 {
-    public enum ItemKind { Shortcut, Group, LiveFolder }
+    public enum ItemKind { Shortcut, Group, LiveFolder, /* nur zur Laufzeit: */ Window, WindowList }
     public enum DockShape { Circle, Ellipse, Spiral }
     public enum MiddleMouseMode { Off, Plain, WithCtrl }
     public enum EdgeMode { Off, Left, Right, Top, Bottom, Any }
@@ -32,6 +32,11 @@ namespace GirAncora
         [DefaultValue(false)] public bool RunAsAdmin { get; set; }
         public List<DockItem> Children { get; set; } = new List<DockItem>();
         public bool ShouldSerializeChildren() { return Children != null && Children.Count > 0; }
+
+        /// <summary>Nur bei Kind = Window: das Fenster, zu dem gewechselt wird.</summary>
+        [XmlIgnore] public IntPtr Window { get; set; }
+        /// <summary>Immer neu starten, auch wenn schon ein Fenster offen ist.</summary>
+        [XmlIgnore] public bool ForceNew { get; set; }
 
         [XmlIgnore] public string ExpandedTarget => Environment.ExpandEnvironmentVariables(Target ?? "").Trim();
         [XmlIgnore] public bool IsUrl => IsWebAddress(ExpandedTarget);
@@ -81,6 +86,13 @@ namespace GirAncora
         /// <summary>Beim Start mit Windows gleich anzeigen statt nur im Infobereich.</summary>
         public bool ShowAtStartup { get; set; } = true;
 
+        /// <summary>Klick auf ein laufendes Programm wechselt zu dessen Fenster.</summary>
+        public bool SwitchToWindow { get; set; } = true;
+        /// <summary>Bei Präsentationen, Videos und Spielen ausblenden.</summary>
+        public bool HideInFullscreen { get; set; } = true;
+        /// <summary>Zahl der Einträge, ab der erneut auf ein volles Dock hingewiesen wird.</summary>
+        public int FullHintAt { get; set; }
+
         /// <summary>Wo das dauerhaft offene Dock liegt.</summary>
         public DockLayer Layer { get; set; } = DockLayer.Front;
 
@@ -108,6 +120,7 @@ namespace GirAncora
             set { HideAfterLaunch = HideOnFocusLoss = !value; }
         }
 
+        public Settings WithLabels() { Settings s = Clone(); s.Labels = LabelMode.Always; return s; }
         public Settings Clone() { return (Settings)MemberwiseClone(); }
         private static int Clamp(int v, int min, int max) { return Math.Max(min, Math.Min(max, v)); }
     }

@@ -19,6 +19,7 @@ namespace GirAncora
         private float Edge => (_s.Labels == LabelMode.Always ? 30 : 16) * _scale;
 
         public int Count { get; }
+        public int Rings => _s.Shape == DockShape.Spiral ? 1 : _rings.Count;
         public float Icon { get; }
         /// <summary>Verfügbare Breite einer dauerhaften Beschriftung.</summary>
         public float LabelWidth => Icon + _iconGap * 0.9f;

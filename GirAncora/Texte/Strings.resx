@@ -161,6 +161,24 @@
   <data name="DescDesktop" xml:space="preserve"><value>Windows Forms: windows, dialogs and menus.</value></data>
   <data name="DescInno" xml:space="preserve"><value>Installer and uninstaller.</value></data>
   <data name="DescLibrary" xml:space="preserve"><value>Part of {0}.</value></data>
+  <data name="SwitchToWindow" xml:space="preserve"><value>Switch to the window of running programs</value></data>
+  <data name="HideInFullscreen" xml:space="preserve"><value>Hide in full screen (presentation, video)</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Open new</value></data>
+  <data name="AddToDock" xml:space="preserve"><value>Add to dock</value></data>
+  <data name="PinOffer" xml:space="preserve"><value>Pin {0}?</value></data>
+  <data name="GroupMenu" xml:space="preserve"><value>Group items…</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Group items</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>These items go into the group:</value></data>
+  <data name="GroupNeedsTwo" xml:space="preserve"><value>Please tick at least two items.</value></data>
+  <data name="SortFolders" xml:space="preserve"><value>Folders</value></data>
+  <data name="SortWeb" xml:space="preserve"><value>Web</value></data>
+  <data name="SortTools" xml:space="preserve"><value>Tools</value></data>
+  <data name="SortDocuments" xml:space="preserve"><value>Documents</value></data>
+  <data name="FullTitle" xml:space="preserve"><value>Your dock is getting full</value></data>
+  <data name="FullText" xml:space="preserve"><value>There are now {0} items here. To keep them quick to find, you can change something:</value></data>
+  <data name="FullGroup" xml:space="preserve"><value>Group items</value></data>
+  <data name="FullEnlarge" xml:space="preserve"><value>Enlarge the circle</value></data>
+  <data name="FullLeave" xml:space="preserve"><value>Leave as is</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

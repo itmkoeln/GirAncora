@@ -1,0 +1,217 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace GirAncora
+{
+    internal sealed class AppWindow { public IntPtr Handle; public string Title = ""; }
+
+    /// <summary>Findet offene Fenster zu einem Dockeintrag, damit ein Klick dorthin wechselt statt neu zu starten.</summary>
+    internal static class AppWindows
+    {
+        private sealed class Identity { public string Exe = "", AppId = ""; }
+
+        /// <summary>Muss in einem STA-Thread laufen (Shell-Objekte).</summary>
+        public static List<AppWindow> Find(DockItem item)
+        {
+            var result = new List<AppWindow>();
+            Identity id = Resolve(item);
+            if (id == null) return result;
+            bool explorer = Path.GetFileName(id.Exe).Equals("explorer.exe", StringComparison.OrdinalIgnoreCase);
+            int self = Environment.ProcessId;
+            Native.EnumWindows((window, _) =>
+            {
+                if (!IsAppWindow(window)) return true;
+                Native.GetWindowThreadProcessId(window, out int process);
+                if (process == self) return true;
+                if (explorer && Native.ClassOf(window) != "CabinetWClass") return true;
+                bool match = id.Exe.Length > 0 && ProcessPath(process).Equals(id.Exe, StringComparison.OrdinalIgnoreCase)
+                    || id.AppId.Length > 0 && (AppIdOfWindow(window).Equals(id.AppId, StringComparison.OrdinalIgnoreCase) || AppIdOfProcess(process).Equals(id.AppId, StringComparison.OrdinalIgnoreCase));
+                if (match) result.Add(new AppWindow { Handle = window, Title = TitleOf(window) });
+                return true;
+            }, IntPtr.Zero);
+            return result;
+        }
+
+        public static void Activate(IntPtr window)
+        {
+            if (Native.IsIconic(window)) Native.ShowWindowAsync(window, 9); // SW_RESTORE
+            Native.ForceForeground(window);
+        }
+
+        /// <summary>null: Eintrag ohne eigenes Programmfenster (Dokument, Webadresse, Aufruf mit Argumenten).</summary>
+        private static Identity Resolve(DockItem item)
+        {
+            string target = item.ExpandedTarget;
+            // Mit Argumenten ist ein bestimmter Aufruf gemeint, nicht "irgendein Fenster dieses Programms".
+            if (item.Kind != ItemKind.Shortcut || item.IsUrl || !string.IsNullOrWhiteSpace(item.Arguments)) return null;
+            try
+            {
+                const string apps = @"shell:AppsFolder\";
+                if (target.StartsWith(apps, StringComparison.OrdinalIgnoreCase))
+                {
+                    string appId = target.Substring(apps.Length);
+                    return new Identity { AppId = appId, Exe = ExeOfApp(appId) };
+                }
+                string ext = Path.GetExtension(target).ToLowerInvariant();
+                if (ext == ".exe") return new Identity { Exe = Path.GetFullPath(target) };
+                if (ext != ".lnk") return null;
+                object shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell", true));
+                object link = IconLoader.ComGet(shell, "CreateShortcut", BindingFlags.InvokeMethod, target);
+                string exe = Environment.ExpandEnvironmentVariables((string)IconLoader.ComGet(link, "TargetPath") ?? "");
+                string args = (string)IconLoader.ComGet(link, "Arguments") ?? "";
+                return exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && args.Trim().Length == 0 ? new Identity { Exe = exe } : null;
+            }
+            catch (Exception ex) when (ex is TargetInvocationException || ex is COMException || ex is ArgumentException || ex is TypeLoadException || ex is IOException || ex is NotSupportedException) { return null; }
+        }
+
+        /// <summary>Klassische Programme in der App-Liste kennen ihre EXE, Store-Apps nicht.</summary>
+        private static string ExeOfApp(string appId)
+        {
+            try
+            {
+                object shell = Activator.CreateInstance(Type.GetTypeFromProgID("Shell.Application", true));
+                object folder = IconLoader.ComGet(shell, "NameSpace", BindingFlags.InvokeMethod, "shell:AppsFolder");
+                object app = folder == null ? null : IconLoader.ComGet(folder, "ParseName", BindingFlags.InvokeMethod, appId);
+                string exe = app == null ? null : IconLoader.ComGet(app, "ExtendedProperty", BindingFlags.InvokeMethod, "System.Link.TargetParsingPath") as string;
+                string args = app == null ? null : IconLoader.ComGet(app, "ExtendedProperty", BindingFlags.InvokeMethod, "System.Link.Arguments") as string;
+                return exe != null && exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && string.IsNullOrWhiteSpace(args) ? exe : "";
+            }
+            catch (Exception ex) when (ex is TargetInvocationException || ex is COMException || ex is MissingMethodException || ex is TypeLoadException) { return ""; }
+        }
+
+        /// <summary>Dieselben Regeln wie für die Taskleiste.</summary>
+        private static bool IsAppWindow(IntPtr window)
+        {
+            if (!Native.IsWindowVisible(window)) return false;
+            int style = Native.GetWindowLong(window, -20);
+            bool forced = (style & 0x40000) != 0; // WS_EX_APPWINDOW
+            if (!forced && ((style & Native.WS_EX_TOOLWINDOW) != 0 || Native.GetWindow(window, 4) != IntPtr.Zero)) return false;
+            if (Native.DwmGetWindowAttribute(window, 14, out int cloaked, 4) == 0 && cloaked != 0) return false; // anderer Desktop, angehaltene Store-App
+            return TitleOf(window).Length > 0;
+        }
+
+        private static string TitleOf(IntPtr window)
+        {
+            var text = new StringBuilder(300);
+            return Native.GetWindowText(window, text, text.Capacity) > 0 ? text.ToString() : "";
+        }
+
+        private static string ProcessPath(int process)
+        {
+            IntPtr handle = Native.OpenProcess(0x1000, false, process); // PROCESS_QUERY_LIMITED_INFORMATION
+            if (handle == IntPtr.Zero) return "";
+            try
+            {
+                var path = new StringBuilder(1024);
+                int length = path.Capacity;
+                return Native.QueryFullProcessImageName(handle, 0, path, ref length) ? path.ToString() : "";
+            }
+            finally { Native.CloseHandle(handle); }
+        }
+
+        private static string AppIdOfProcess(int process)
+        {
+            IntPtr handle = Native.OpenProcess(0x1000, false, process);
+            if (handle == IntPtr.Zero) return "";
+            try
+            {
+                var id = new StringBuilder(512);
+                int length = id.Capacity;
+                return Native.GetApplicationUserModelId(handle, ref length, id) == 0 ? id.ToString() : "";
+            }
+            catch (EntryPointNotFoundException) { return ""; }
+            finally { Native.CloseHandle(handle); }
+        }
+
+        private static string AppIdOfWindow(IntPtr window)
+        {
+            Guid iid = typeof(Native.IPropertyStore).GUID;
+            if (Native.SHGetPropertyStoreForWindow(window, ref iid, out Native.IPropertyStore store) != 0 || store == null) return "";
+            var key = new Native.PROPERTYKEY { Format = new Guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3"), Id = 5 }; // System.AppUserModel.ID
+            try
+            {
+                if (store.GetValue(ref key, out Native.PROPVARIANT value) != 0) return "";
+                string id = value.Type == 31 ? Marshal.PtrToStringUni(value.Pointer) : ""; // VT_LPWSTR
+                Native.PropVariantClear(ref value);
+                return id ?? "";
+            }
+            finally { Marshal.ReleaseComObject(store); }
+        }
+
+        /// <summary>Füllt dieses Fenster den ganzen Bildschirm (Präsentation, Video, Spiel)?</summary>
+        public static bool IsFullscreen(IntPtr window, System.Drawing.Rectangle screen)
+        {
+            if (window == IntPtr.Zero || !Native.IsWindowVisible(window)) return false;
+            switch (Native.ClassOf(window))
+            {
+                case "Progman": case "WorkerW": case "Shell_TrayWnd": case "Shell_SecondaryTrayWnd": case "": return false;
+                // Startmenü, Suche und Umschalter legen sich ebenfalls bildschirmfüllend darüber
+                case "Windows.UI.Core.CoreWindow": case "XamlExplorerHostIslandWindow": case "MultitaskingViewFrame": case "ForegroundStaging": return false;
+            }
+            if (!Native.GetWindowRect(window, out Native.RECT r)) return false;
+            if (r.Left > screen.Left || r.Top > screen.Top || r.Right < screen.Right || r.Bottom < screen.Bottom) return false;
+            const int caption = 0xC00000;
+            return !(Native.IsZoomed(window) && (Native.GetWindowLong(window, -16) & caption) == caption); // nur maximiert
+        }
+    }
+
+    /// <summary>Alle installierten Programme einschließlich Store-Apps, im Hintergrund gelesen und zwischengespeichert.</summary>
+    internal static class AppCatalog
+    {
+        private static List<DockItem> _apps;
+        private static DateTime _read;
+        private static bool _busy;
+
+        /// <summary>Bisher bekannte Apps; leer, solange noch nichts gelesen wurde.</summary>
+        public static IReadOnlyList<DockItem> Known => (IReadOnlyList<DockItem>)_apps ?? Array.Empty<DockItem>();
+
+        /// <summary>Liest bei Bedarf neu und meldet sich danach; der Aufruf kommt aus dem UI-Thread.</summary>
+        public static void Refresh(Action<Action> toUi, Action done)
+        {
+            if (_busy || _apps != null && DateTime.UtcNow - _read < TimeSpan.FromMinutes(10)) return;
+            _busy = true;
+            var thread = new System.Threading.Thread(() =>
+            {
+                List<DockItem> apps = Read();
+                toUi(() => { _apps = apps; _read = DateTime.UtcNow; _busy = false; done(); });
+            }) { IsBackground = true, Name = "App-Liste" };
+            thread.SetApartmentState(System.Threading.ApartmentState.STA);
+            thread.Start();
+        }
+
+        public static List<DockItem> Read()
+        {
+            var result = new List<DockItem>();
+            object shell = null;
+            try
+            {
+                shell = Activator.CreateInstance(Type.GetTypeFromProgID("Shell.Application", true));
+                object folder = IconLoader.ComGet(shell, "NameSpace", BindingFlags.InvokeMethod, "shell:AppsFolder");
+                if (folder == null) return result;
+                object items = IconLoader.ComGet(folder, "Items", BindingFlags.InvokeMethod);
+                int count = (int)IconLoader.ComGet(items, "Count");
+                for (int i = 0; i < count; i++)
+                {
+                    object app = IconLoader.ComGet(items, "Item", BindingFlags.InvokeMethod, i);
+                    if (app == null) continue;
+                    var name = (string)IconLoader.ComGet(app, "Name");
+                    var id = (string)IconLoader.ComGet(app, "Path");
+                    if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(id))
+                        result.Add(new DockItem { Name = name, Target = DockItem.IsWebAddress(id) ? id : @"shell:AppsFolder\" + id });
+                    Marshal.ReleaseComObject(app);
+                }
+            }
+            catch (Exception ex) when (ex is TargetInvocationException || ex is COMException || ex is TypeLoadException || ex is MissingMethodException)
+            {
+                System.Diagnostics.Debug.WriteLine(ex.Message);
+            }
+            finally { if (shell != null) Marshal.ReleaseComObject(shell); }
+            return result.OrderBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+        }
+    }
+}

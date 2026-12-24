@@ -1,8 +1,15 @@
 # Versionen / Versions
 
-Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Format je Zeile: `- Deutsch / English` (genau ein ` / `).
+Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `).
 
-## 1.3.0 (2026-12-24)
+## 1.4.0 (2026-12-24, intern)
+
+- Klick auf ein laufendes Programm wechselt zu dessen Fenster, bei mehreren zeigt das Dock sie als Ring / Clicking a running program switches to its window; if there are several, the dock shows them as a ring
+- Die Suche findet alle installierten Apps, mit Autovervollständigung, und bietet danach das Anheften an / Search finds all installed apps with autocompletion and then offers to pin them
+- Bei Vollbild (Präsentation, Video) blendet sich das Dock aus / The dock hides during full screen (presentation, video)
+- Ein volles Dock schlägt vor, zu gruppieren oder den Kreis zu vergrößern / A full dock suggests grouping items or enlarging the circle
+
+## 1.3.0 (2026-12-24, intern)
 
 - Windows Terminal ist im Dock, sofern es installiert ist; auch bestehende Docks bekommen es einmalig ergänzt / Windows Terminal is in the dock if it is installed; existing docks get it added once
 

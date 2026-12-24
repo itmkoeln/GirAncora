@@ -161,6 +161,24 @@
   <data name="DescDesktop" xml:space="preserve"><value>Windows Forms: pencereler, iletişim kutuları ve menüler.</value></data>
   <data name="DescInno" xml:space="preserve"><value>Kurulum ve kaldırma programı.</value></data>
   <data name="DescLibrary" xml:space="preserve"><value>{0} bileşenidir.</value></data>
+  <data name="SwitchToWindow" xml:space="preserve"><value>Çalışan programların penceresine geç</value></data>
+  <data name="HideInFullscreen" xml:space="preserve"><value>Tam ekranda gizle (sunum, video)</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Yeni aç</value></data>
+  <data name="AddToDock" xml:space="preserve"><value>Dock'a ekle</value></data>
+  <data name="PinOffer" xml:space="preserve"><value>{0} eklensin mi?</value></data>
+  <data name="GroupMenu" xml:space="preserve"><value>Öğeleri grupla…</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Öğeleri grupla</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Bu öğeler gruba alınır:</value></data>
+  <data name="GroupNeedsTwo" xml:space="preserve"><value>Lütfen en az iki öğe işaretleyin.</value></data>
+  <data name="SortFolders" xml:space="preserve"><value>Klasörler</value></data>
+  <data name="SortWeb" xml:space="preserve"><value>Web</value></data>
+  <data name="SortTools" xml:space="preserve"><value>Araçlar</value></data>
+  <data name="SortDocuments" xml:space="preserve"><value>Belgeler</value></data>
+  <data name="FullTitle" xml:space="preserve"><value>Dock'unuz doluyor</value></data>
+  <data name="FullText" xml:space="preserve"><value>Burada artık {0} öğe var. Hızlı bulmak için bir şeyler değiştirebilirsiniz:</value></data>
+  <data name="FullGroup" xml:space="preserve"><value>Öğeleri grupla</value></data>
+  <data name="FullEnlarge" xml:space="preserve"><value>Daireyi büyüt</value></data>
+  <data name="FullLeave" xml:space="preserve"><value>Böyle kalsın</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>
