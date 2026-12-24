@@ -41,6 +41,13 @@ public static string Fensterliste(int prozess) {
         t.AppendFormat("[{0} {1} sichtbar={2} minimiert={3} Besitzer={4} ex={5:X} {6},{7},{8},{9}] ", f, n, IsWindowVisible(f), IsIconic(f), GetWindow(f, 4), GetWindowLong(f, -20), r.L, r.T, r.R, r.B); } return true; }, System.IntPtr.Zero);
     return t.ToString();
 }
+public static string TextIn(System.IntPtr dialog) {
+    string t = "";
+    EnumChildWindows(dialog, (f, l) => { var n = new System.Text.StringBuilder(200); GetClassName(f, n, 200);
+        if (n.ToString().ToUpper().Contains("EDIT")) { var b = new System.Text.StringBuilder(9000); SendText(f, 0xD, new System.IntPtr(9000), b); t += b; } return true; }, System.IntPtr.Zero);
+    return t;
+}
+[DllImport("user32.dll", EntryPoint = "SendMessageW", CharSet = CharSet.Unicode)] static extern System.IntPtr SendText(System.IntPtr f, int m, System.IntPtr w, System.Text.StringBuilder l);
 public static int SichtbareFenster(int prozess) {
     int n = 0;
     EnumWindows((f, l) => { int p; GetWindowThreadProcessId(f, out p); if (p == prozess && IsWindowVisible(f)) n++; return true; }, System.IntPtr.Zero);
@@ -87,7 +94,7 @@ function Menue([int]$eintrag = -1) {
     [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep -Milliseconds 400
     [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1
     if ($eintrag -ge 0) {
-        [System.Windows.Forms.SendKeys]::SendWait('{HOME}' + '{DOWN}' * $eintrag); Start-Sleep -Milliseconds 300
+        [System.Windows.Forms.SendKeys]::SendWait($(if ($eintrag) { '{HOME}' + '{DOWN}' * $eintrag } else { '{HOME}{RIGHT}' })); Start-Sleep -Milliseconds 300 # 0 = Hinzufügen > Installierte App
         [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 3
     }
 }
@@ -266,7 +273,7 @@ Write-Host 'OK: Vollbild'
 # Volles Dock: Gruppieren oder größerer Kreis wird angeboten
 $viele = 1..40 | ForEach-Object { "<DockItem Kind=`"Shortcut`" Name=`"App $_`"><Target>%windir%\System32\cmd.exe</Target></DockItem>" }
 Set-Content $datei "<GirAncora><Settings><Revision>3</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$viele</Children></Root></GirAncora>" -Encoding utf8
-Starten; Menue 4; Pruefen 'voll-1-gruppieren'; Fenster (Text 'de' 'GroupTitle') | Out-Null; Zu
+Starten; Menue 1; Pruefen 'voll-1-gruppieren'; Fenster (Text 'de' 'GroupTitle') | Out-Null; Zu
 Beenden
 
 # Zwei PCs: fremde Änderung wird still übernommen, bei eigener Änderung wird gefragt
@@ -274,10 +281,10 @@ Set-Content $datei '<GirAncora SavedBy="LAPTOP"><Settings><Revision>3</Revision>
 Starten
 Set-Content $datei '<GirAncora SavedBy="LAPTOP"><Settings><Revision>3</Revision><Language>it</Language></Settings></GirAncora>' -Encoding utf8
 Start-Sleep 9
-Menue 7; Fenster (Text 'it' 'SettingsTitle') | Out-Null; Pruefen 'daten-1-uebernommen'; Zu
+Menue 4; Fenster (Text 'it' 'SettingsTitle') | Out-Null; Pruefen 'daten-1-uebernommen'; Zu
 Menue
 Set-Content $datei '<GirAncora SavedBy="LAPTOP"><Settings><Revision>3</Revision><Language>es</Language></Settings></GirAncora>' -Encoding utf8
-Tippen ('{HOME}' + '{DOWN}' * 6 + '{ENTER}'); Start-Sleep 8; Bild 'daten-2-konflikt'
+Tippen ('{HOME}' + '{DOWN}' * 3 + '{ENTER}'); Start-Sleep 8; Bild 'daten-2-konflikt'
 Fenster (Text 'it' 'ConflictTitle') | Out-Null
 if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { Mangel 'Der fremde Stand wurde ohne Rückfrage überschrieben.' }
 Tippen '{ENTER}'; Pruefen 'daten-3-entschieden'
@@ -293,7 +300,7 @@ if ($staende.Count -gt 5) { Mangel "Zu viele Sicherungen: $($staende.Count)." }
 $export = Join-Path $lokal 'import.girancora'
 Copy-Item ($staende | Where-Object { (Stand $_.FullName) -match '<Language>es<' } | Select-Object -First 1).FullName $export
 [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2 # liegt jetzt auf der Desktop-Ebene: nach vorn holen
-Menue 8; Bild 'daten-4-dialog'; Fenster (Text 'it' 'DataTitle') | Out-Null
+Menue 5; Bild 'daten-4-dialog'; Fenster (Text 'it' 'DataTitle') | Out-Null
 Tippen '+{TAB}'; Tippen ' '; Start-Sleep 2; Bild 'daten-4-oeffnen'
 Tippen ($export -replace '([+^%~(){}\[\]])', '{$1}'); Tippen '{ENTER}'; Start-Sleep 2; Bild 'daten-5-rueckfrage'; Tippen '{ENTER}'; Bild 'daten-6-importiert'
 if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { Mangel 'Der Import hat das Dock nicht ersetzt.' }
@@ -309,8 +316,8 @@ Starten; Beenden
 Rename-Item $wolke $weg
 Starten; Bild 'daten-7-ohne-ordner'
 if (Test-Path (Join-Path $wolke 'GirAncora.xml')) { Mangel 'Im fehlenden Datenordner wurde ein neues Dock angelegt.' }
-Menue 7; Fenster (Text 'pt' 'SettingsTitle') | Out-Null; Zu
-Menue 6
+Menue 4; Fenster (Text 'pt' 'SettingsTitle') | Out-Null; Zu
+Menue 3
 if (Test-Path $wolke) { Remove-Item $wolke -Recurse }
 Rename-Item $weg $wolke; Start-Sleep 9
 if ((Get-Content (Join-Path $wolke 'GirAncora.xml') -Raw) -notmatch '<Layer>Desktop<') { Mangel 'Offline Geändertes wurde nach der Rückkehr des Ordners nicht nachgetragen.' }
@@ -328,6 +335,106 @@ Write-Host "Neueste Version laut GitHub: '$neueste'"
 if ($neueste) { Menue; Pruefen 'update-hinweis'; InsLog 'update-hinweis'; Zu } else { Write-Host '::warning::Update-Abfrage ohne Ergebnis (GitHub begrenzt Abfragen je Adresse).' }
 Beenden; Lokal ''
 
+# Mehrere Docks: Mausrad, eigene Taste, Bedingungen
+function AktivesDock { [regex]::Match((Get-Content (Join-Path $lokal 'Local.xml') -Raw), '<ActiveDock>(.*?)</ActiveDock>').Groups[1].Value }
+function DockIst($id, $was) { $ist = AktivesDock; if ($ist -ne $id) { Mangel "${was}: Dock '$ist' statt '$id'." } else { Write-Host "OK: $was" } }
+$merker = Join-Path $env:TEMP 'girancora-merker.txt'; Remove-Item $merker -ErrorAction Ignore
+$netz = @(Get-NetConnectionProfile -ErrorAction Ignore)[0].Name
+$notiz = '<DockItem Kind="Shortcut" Name="Zeichentabelle"><Target>%windir%\System32\charmap.exe</Target></DockItem>'
+$ablauf = '<DockItem Kind="Sequence" Name="Ablauftest"><Children><DockItem Kind="Shortcut" Name="a"><Target>%windir%\System32\charmap.exe</Target></DockItem><DockItem Kind="Shortcut" Name="b" Delay="2"><Target>%windir%\System32\msinfo32.exe</Target></DockItem></Children></DockItem>'
+$system = (('Lock', 'SignOut', 'Restart', 'Shutdown', 'VolumeUp', 'Mute', 'PlayPause', 'NextTrack', 'RecycleBin', 'Screenshot') | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join ''
+function Seite($id, $name, $attribute, $regeln, $inhalt) { "<DockPage Id=`"$id`" $attribute><Rules>$regeln</Rules><Root Kind=`"Group`" Name=`"$name`"><Children>$inhalt</Children></Root></DockPage>" }
+$docks = (Seite 'sys' 'System' "Keys=`"$(0x20000 + 0x40000 + 0x78)`"" '' $system) +
+    (Seite 'datei' 'Datei' '' "<DockRule Kind=`"FileExists`" Value=`"$merker`" />" $notiz) +
+    (Seite 'prog' 'Programm' 'All="true"' '<DockRule Kind="Program" Value="msinfo32.exe" /><DockRule Kind="Monitors" Value="1" />' $notiz)
+Lokal ''
+Set-Content $datei "<GirAncora><Settings><Revision>3</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$notiz$ablauf</Children></Root><Docks>$docks</Docks></GirAncora>" -Encoding utf8
+Starten
+[Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep 1
+[Test.Maus]::mouse_event(0x800, 0, 0, -120, 0); Start-Sleep 2; Bild 'docks-1-mausrad'; DockIst 'sys' 'Mausrad auf der Mitte wechselt'
+[Test.Maus]::mouse_event(0x800, 0, 0, 120, 0); Start-Sleep 2; DockIst '' 'Mausrad zurück'
+[Test.Maus]::SetCursorPos(5, 5) | Out-Null
+[Test.Maus]::Kuerzel([byte[]](0x11, 0x10, 0x78)); Start-Sleep 2; DockIst 'sys' 'Eigene Taste Strg+Umschalt+F9'
+Set-Content $merker 'da'; Start-Sleep 5; Bild 'docks-2-datei'; DockIst 'datei' 'Bedingung Datei vorhanden'
+Remove-Item $merker; Start-Sleep 5; DockIst '' 'Ohne Bedingung zurück zum Standard'
+Start-Process msinfo32.exe; Start-Sleep 7; DockIst 'prog' 'Bedingung Programm und Monitor'
+Get-Process msinfo32 -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 5
+
+# Ablauf: startet beide, beim zweiten Mal nichts doppelt
+DockNachVorn; Tippen 'ablauft'; Tippen '{ENTER}'; Start-Sleep 7; Pruefen 'ablauf-1'
+$eins = @(Get-Process charmap -ErrorAction Ignore).Count; $zwei = @(Get-Process msinfo32 -ErrorAction Ignore).Count
+if ($eins -ne 1 -or $zwei -ne 1) { Mangel "Ablauf: charmap $eins, msinfo32 $zwei statt je 1." }
+DockNachVorn; Tippen 'ablauft'; Tippen '{ENTER}'; Start-Sleep 7
+$drei = @(Get-Process charmap -ErrorAction Ignore).Count + @(Get-Process msinfo32 -ErrorAction Ignore).Count
+if ($drei -ne 2) { Mangel "Ablauf startet Laufendes noch einmal ($drei Prozesse)." } else { Write-Host 'OK: Ablauf' }
+Get-Process charmap, msinfo32 -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 5
+
+# Herunterfahren fragt immer nach (hier wird abgebrochen)
+DockNachVorn; Tippen 'shutdown'; Tippen '{ENTER}'; Bild 'system-1-rueckfrage'
+Fenster (Text 'de' 'SysShutdown') | Out-Null; Zu
+Write-Host 'OK: Rückfrage vor dem Herunterfahren'
+Beenden
+
+# Netzwerk
+if ($netz) {
+    Lokal ''
+    Set-Content $datei "<GirAncora><Settings><Revision>3</Revision></Settings><Root Kind=`"Group`" Name=`"Dock`" /><Docks>$(Seite 'netz' 'Netz' '' "<DockRule Kind=`"Network`" Value=`"$netz`" />" $notiz)</Docks></GirAncora>" -Encoding utf8
+    Starten; Start-Sleep 4; DockIst 'netz' "Bedingung Netzwerk '$netz'"; Beenden
+}
+
+# Glas: was sich hinter dem Dock ändert, scheint unscharf durch, und das Dock bleibt auf Bildschirmfotos
+function Farbe($x, $y) { $b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($x, $y, 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); $c }
+function Flaeche($farbe) { Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.StartPosition = 'Manual'; `$f.Bounds = New-Object Drawing.Rectangle 60,20,900,680; `$f.BackColor = '$farbe'; `$f.Text = 'Flaeche'; `$f.Add_Shown({ `$f.Activate() }); `$f.ShowDialog()" }
+Lokal ''
+Set-Content $datei "<GirAncora><Settings><Revision>3</Revision><Design>Windows11</Design><Theme>Light</Theme><BackOpacity>40</BackOpacity></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$notiz</Children></Root></GirAncora>" -Encoding utf8
+Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null
+$gruen = Flaeche 'Lime'; Start-Sleep 9; Bild 'glas-1-gruen'; $a = Farbe ($mitteX + 100) ($mitteY + 20)
+Stop-Process $gruen -Force; $rot = Flaeche 'Red'; Start-Sleep 9; Bild 'glas-2-rot'; $b = Farbe ($mitteX + 100) ($mitteY + 20)
+Stop-Process $rot -Force
+Write-Host "Glas: vor Grün $a, vor Rot $b"
+if ($a.G -le $a.R + 40 -or $b.R -le $b.G + 40) { Mangel 'Das Glas zeigt nicht, was hinter dem Dock liegt.' }
+if ($a.R -lt 60) { Mangel 'Die helle Tönung fehlt, das Dock ist auf dem Bildschirmfoto nicht zu sehen.' }
+
+# Animation: drehen und die Zeichenzeit aus dem Fehlerbericht lesen
+[Test.Maus]::SetCursorPos($mitteX + 100, $mitteY + 20) | Out-Null
+foreach ($i in 1..12) { [Test.Maus]::mouse_event(0x800, 0, 0, -120, 0); Start-Sleep -Milliseconds 150 }
+Start-Sleep 1; Menue 7
+$bericht = [Test.Maus]::TextIn((Fenster (Text $windows 'ReportTitle'))); Zu
+Write-Host ([regex]::Match($bericht, 'Frame: .*').Value)
+Beenden
+
+# Bilder für die Webseite: eigenes Hintergrundbild, alle Designs
+if ($env:GITHUB_REF_NAME -notlike 'v*') {
+    $papier = Join-Path (Resolve-Path $Bilder) 'hintergrund.bmp'
+    $bmp = [System.Drawing.Bitmap]::new($flaeche.Width, $flaeche.Height); $g = [System.Drawing.Graphics]::FromImage($bmp); $g.SmoothingMode = 'AntiAlias'
+    $v = [System.Drawing.Drawing2D.LinearGradientBrush]::new($flaeche, [System.Drawing.Color]::FromArgb(24, 42, 92), [System.Drawing.Color]::FromArgb(236, 122, 82), 55.0); $g.FillRectangle($v, $flaeche)
+    foreach ($k in @(120, 90, 330, 255, 190, 90), @(560, 40, 380, 60, 170, 190), @(330, 330, 460, 214, 70, 130), @(700, 420, 300, 250, 220, 150), @(40, 470, 260, 40, 110, 170)) {
+        $w = [System.Drawing.Drawing2D.GraphicsPath]::new(); $w.AddEllipse($k[0], $k[1], $k[2], $k[2])
+        $q = [System.Drawing.Drawing2D.PathGradientBrush]::new($w); $q.CenterColor = [System.Drawing.Color]::FromArgb(235, $k[3], $k[4], $k[5]); $q.SurroundColors = @([System.Drawing.Color]::FromArgb(60, $k[3], $k[4], $k[5])); $g.FillPath($q, $w)
+    }
+    $bmp.Save($papier, [System.Drawing.Imaging.ImageFormat]::Bmp); $g.Dispose(); $bmp.Dispose()
+    Add-Type -Namespace Test -Name Papier -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern bool SystemParametersInfo(int a, int b, string c, int d);'
+    [Test.Papier]::SystemParametersInfo(20, 0, $papier, 3) | Out-Null
+    (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 2
+    $apps = ('File Explorer', '%windir%\explorer.exe'), ('Terminal', 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'), ('Notepad', '%windir%\System32\notepad.exe'), ('Paint', '%windir%\System32\mspaint.exe'), ('Remote Desktop', '%windir%\System32\mstsc.exe'), ('Task Manager', '%windir%\System32\Taskmgr.exe'), ('Registry', '%windir%\regedit.exe') | ForEach-Object { "<DockItem Kind=`"Shortcut`" Name=`"$($_[0])`"><Target>$($_[1])</Target></DockItem>" }
+    $gruppe = "<DockItem Kind=`"Group`" Name=`"Tools`"><Children>$notiz<DockItem Kind=`"Shortcut`" Name=`"i`"><Target>%windir%\System32\msinfo32.exe</Target></DockItem><DockItem Kind=`"System`" Name=`"l`"><Target>Lock</Target></DockItem></Children></DockItem>"
+    foreach ($d in @('Standard', 90, 'Dark'), @('Windows11', 55, 'Light'), @('Aero', 40, 'Dark'), @('Flat', 100, 'Light'), @('Glow', 92, 'Dark'), @('Aqua', 78, 'Light'), @('Liquid', 26, 'Light'), @('System', 60, 'Dark')) {
+        $name = $d[0]; $design = if ($name -eq 'System') { 'Windows11' } else { $name }
+        Lokal $(if ($name -eq 'System') { '<ActiveDock>sys</ActiveDock>' })
+        Set-Content $datei "<GirAncora><Settings><Revision>3</Revision><Language>en</Language><Design>$design</Design><Theme>$($d[2])</Theme><BackOpacity>$($d[1])</BackOpacity></Settings><Root Kind=`"Group`" Name=`"Work`"><Children>$apps$gruppe$ablauf</Children></Root><Docks>$(Seite 'sys' 'System' '' '' $system)</Docks></GirAncora>" -Encoding utf8
+        [Test.Maus]::SetCursorPos(5, 5) | Out-Null
+        $script:prozess = Start-Process (Resolve-Path $Exe) -PassThru; Start-Sleep 7
+        Pruefen "web-$name"
+        $voll = [System.Drawing.Image]::FromFile((Join-Path (Resolve-Path $Bilder) "web-$name.png")); $teil = [System.Drawing.Bitmap]::new(520, 520); $g = [System.Drawing.Graphics]::FromImage($teil)
+        $g.DrawImage($voll, [System.Drawing.Rectangle]::new(0, 0, 520, 520), [System.Drawing.Rectangle]::new($mitteX - 260, $mitteY - 260, 520, 520), 'Pixel'); $strom = [IO.MemoryStream]::new()
+        $art = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'; $guete = [System.Drawing.Imaging.EncoderParameters]::new(1); $guete.Param[0] = [System.Drawing.Imaging.EncoderParameter]::new([System.Drawing.Imaging.Encoder]::Quality, [long]92)
+        $teil.Save($strom, $art, $guete); $g.Dispose(); $teil.Dispose(); $voll.Dispose(); $text = [Convert]::ToBase64String($strom.ToArray())
+        for ($i = 0; $i -lt $text.Length; $i += 900) { Write-Host "BILD web-$name $($text.Substring($i, [Math]::Min(900, $text.Length - $i)))" }
+        Beenden
+    }
+}
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>3</Revision></Settings></GirAncora>' -Encoding utf8
+
 if ($maengel) { throw "$($maengel.Count) Mängel: $($maengel -join ' | ')" }
 
 # 2. Jede Sprache: App-Liste, Einstellungen, Info und Lizenzen
@@ -338,10 +445,10 @@ foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr') {
     $apps = [Test.Maus]::Listeneintraege((Fenster (Text $sprache 'AddApp')))
     if ($apps -lt 1) { throw 'Die Liste der installierten Apps ist leer.' }
     Zu
-    Menue 7; Pruefen "$sprache-2-einstellungen"; Fenster (Text $sprache 'SettingsTitle') | Out-Null; Zu
-    Menue 8; Pruefen "$sprache-3-daten"; Fenster (Text $sprache 'DataTitle') | Out-Null; Zu
-    Menue 10; Pruefen "$sprache-4-fehlerbericht"; Fenster (Text $sprache 'ReportTitle') | Out-Null; Zu
-    Menue 9; Pruefen "$sprache-5-lizenzen"; Fenster (Text $sprache 'AboutTitle') | Out-Null; Zu
+    Menue 4; Pruefen "$sprache-2-einstellungen"; Fenster (Text $sprache 'SettingsTitle') | Out-Null; Zu
+    Menue 5; Pruefen "$sprache-3-daten"; Fenster (Text $sprache 'DataTitle') | Out-Null; Zu
+    Menue 7; Pruefen "$sprache-4-fehlerbericht"; Fenster (Text $sprache 'ReportTitle') | Out-Null; Zu
+    Menue 6; Pruefen "$sprache-5-lizenzen"; Fenster (Text $sprache 'AboutTitle') | Out-Null; Zu
     Stop-Process $prozess; $prozess.WaitForExit()
 }
 Write-Host "Alle Sprachen geprüft, $apps Apps gefunden."
@@ -364,7 +471,7 @@ foreach ($datei in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'L
 }
 if (-not (Get-ItemProperty $run).GirAncora) { throw 'Der Autostart-Eintrag fehlt.' }
 $Exe = Join-Path $ordner 'GirAncora.exe'
-Starten; Menue 9; Pruefen 'setup-2-installiert'; Zu
+Starten; Menue 6; Pruefen 'setup-2-installiert'; Zu
 Still (Resolve-Path $Setup) '/CURRENTUSER'
 if (-not $prozess.WaitForExit(3000)) { throw 'Das laufende Dock wurde beim Update nicht beendet.' }
 Starten; Pruefen 'setup-3-nach-update'
