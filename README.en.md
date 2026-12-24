@@ -47,6 +47,10 @@ Right-click the center: under **Docks** you can create more, for example for wor
 
 Every program can open in a fixed position: half, quarter, third or a custom size on the monitor you choose. Set it under **Right-click > Properties**, or arrange the window and choose **Remember current window position**. A **sequence** then restores your whole workspace with one click.
 
+## Mini tools
+
+Under **Add > Mini tools** you will find a timer and alarm, sticky notes, a color picker (click copies `#RRGGBB`, with Shift `rgb()`) and a screen ruler (Space turns it). Timers and notes stay on this PC. While music or a video is playing, the center shows the title and buttons.
+
 ## Extras
 
 Dots show which programs are running. Under **Settings > Extras** you can turn on time, date, battery, network, volume, window previews and gamepad, and under **Controls** the gesture with the middle mouse button held down. Numbers on the icon show open windows and unread messages if the program puts them in the window title. Touch, pen and screen readers work without any setup.
@@ -84,8 +88,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.13.0
-git push origin v1.13.0
+git tag v1.14.0
+git push origin v1.14.0
 ```
 
 ## Translating

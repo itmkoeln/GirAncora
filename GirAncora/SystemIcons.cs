@@ -37,6 +37,10 @@ namespace GirAncora
                 case SystemActions.Screenshot: return Color.FromArgb(0x8A, 0x3F, 0xC0);
                 case SystemActions.PlayPause: case SystemActions.NextTrack: case SystemActions.PreviousTrack: return Color.FromArgb(0xC2, 0x2F, 0x78);
                 case Answer: return Color.FromArgb(0x5B, 0x4B, 0xC4);
+                case Helpers.Timer: return Color.FromArgb(0xC2, 0x50, 0x1A);
+                case Helpers.Notes: return Color.FromArgb(0xA8, 0x7D, 0x00);
+                case Helpers.Picker: return Color.FromArgb(0xA0, 0x35, 0xA8);
+                case Helpers.Ruler: return Color.FromArgb(0x1E, 0x7B, 0xA0);
                 default: return action.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal) ? Color.FromArgb(0x5A, 0x66, 0x78) : Color.FromArgb(0x1F, 0x86, 0x5A); // sonst Lautstärke
             }
         }
@@ -155,6 +159,18 @@ namespace GirAncora
                         g.DrawLines(pen, new[] { P(-19, -16), P(-15, 27), P(15, 27), P(19, -16) });
                         using (var thin = new Pen(color, line * 0.72f) { StartCap = cap, EndCap = cap }) { g.DrawLine(thin, -6, -5, -5, 16); g.DrawLine(thin, 6, -5, 5, 16); }
                         break;
+                    case Helpers.Timer:
+                        g.DrawEllipse(pen, -21, -16, 42, 42); g.DrawLine(pen, -7, -27, 7, -27); g.DrawLine(pen, 0, -27, 0, -17);
+                        g.DrawLines(pen, new[] { P(0, -6), P(0, 6), P(9, 11) }); break;
+                    case Helpers.Notes:
+                        g.DrawLines(pen, new[] { P(24, 6), P(24, -24), P(-24, -24), P(-24, 24), P(6, 24), P(24, 6), P(6, 6), P(6, 24) });
+                        g.DrawLine(pen, -12, -11, 12, -11); g.DrawLine(pen, -12, 2, -3, 2); break;
+                    case Helpers.Picker:
+                        g.DrawLines(pen, new[] { P(-25, 25), P(-19, 11), P(3, -11), P(11, -3), P(-11, 19), P(-25, 25) });
+                        g.DrawLine(pen, -1, -17, 17, 1); Shape(P(8, -16), P(18, -26), P(26, -18), P(16, -8)); break;
+                    case Helpers.Ruler:
+                        g.DrawPolygon(pen, new[] { P(-28, 12), P(12, -28), P(28, -12), P(-12, 28) });
+                        for (int i = 0; i < 4; i++) g.DrawLine(pen, -18 + i * 9, 2 - i * 9, -12 + i * 9 + (i % 2) * 3, 8 - i * 9 + (i % 2) * 3); break;
                     case Answer:
                         g.DrawLine(pen, -20, -9, 20, -9); g.DrawLine(pen, -20, 9, 20, 9); break;
                     case string page when page.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal):

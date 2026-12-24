@@ -391,6 +391,42 @@
   <data name="PlaceRemember" xml:space="preserve"><value>Recordar la posición actual de la ventana</value></data>
   <data name="PlaceForget" xml:space="preserve"><value>Olvidar la posición de la ventana</value></data>
   <data name="SeqCapture" xml:space="preserve"><value>Añadir las ventanas abiertas con su posición</value></data>
+  <data name="PageAnimation" xml:space="preserve"><value>Animaciones</value></data>
+  <data name="Opening" xml:space="preserve"><value>Abrir y cerrar</value></data>
+  <data name="OpeningGrow" xml:space="preserve"><value>Crecer y girar</value></data>
+  <data name="OpeningFan" xml:space="preserve"><value>Los iconos se despliegan</value></data>
+  <data name="OpeningDesign" xml:space="preserve"><value>Según el diseño</value></data>
+  <data name="AnimationLevel" xml:space="preserve"><value>Intensidad</value></data>
+  <data name="LevelSubtle" xml:space="preserve"><value>Discreta</value></data>
+  <data name="LevelNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="LevelLively" xml:space="preserve"><value>Viva</value></data>
+  <data name="AnimateTurn" xml:space="preserve"><value>Giro con impulso y rebote</value></data>
+  <data name="AnimateHover" xml:space="preserve"><value>El icono crece bajo el ratón</value></data>
+  <data name="AnimateRoom" xml:space="preserve"><value>Los iconos vecinos dejan sitio</value></data>
+  <data name="AnimateGlow" xml:space="preserve"><value>Brillo en el color del icono</value></data>
+  <data name="HubMedia" xml:space="preserve"><value>Multimedia con botones mientras suena algo</value></data>
+  <data name="HelpersMenu" xml:space="preserve"><value>Mini herramientas…</value></data>
+  <data name="HelpersTitle" xml:space="preserve"><value>Añadir mini herramientas</value></data>
+  <data name="HelpersHint" xml:space="preserve"><value>Pequeñas herramientas que aparecen como iconos en el dock.</value></data>
+  <data name="HelperTimer" xml:space="preserve"><value>Temporizador y alarma</value></data>
+  <data name="HelperNotes" xml:space="preserve"><value>Notas adhesivas</value></data>
+  <data name="HelperPicker" xml:space="preserve"><value>Cuentagotas</value></data>
+  <data name="HelperRuler" xml:space="preserve"><value>Regla de pantalla</value></data>
+  <data name="AlarmText" xml:space="preserve"><value>Texto</value></data>
+  <data name="AlarmMinutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="AlarmTimer" xml:space="preserve"><value>Temporizador</value></data>
+  <data name="AlarmClock" xml:space="preserve"><value>Alarma</value></data>
+  <data name="AlarmDaily" xml:space="preserve"><value>a diario</value></data>
+  <data name="AlarmStart" xml:space="preserve"><value>Iniciar</value></data>
+  <data name="AlarmDone" xml:space="preserve"><value>Se acabó el tiempo</value></data>
+  <data name="AlarmStop" xml:space="preserve"><value>Apagar</value></data>
+  <data name="AlarmSnooze" xml:space="preserve"><value>5 minutos más</value></data>
+  <data name="NoteNew" xml:space="preserve"><value>Nota nueva</value></data>
+  <data name="NoteColor" xml:space="preserve"><value>Cambiar color</value></data>
+  <data name="NoteDelete" xml:space="preserve"><value>Eliminar nota</value></data>
+  <data name="NoteDeleteQuestion" xml:space="preserve"><value>¿Eliminar esta nota y su texto?</value></data>
+  <data name="ColorCopied" xml:space="preserve"><value>{0} copiado</value></data>
+  <data name="RulerTurn" xml:space="preserve"><value>Girar (Espacio)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

@@ -391,6 +391,42 @@
   <data name="PlaceRemember" xml:space="preserve"><value>Geçerli pencere konumunu anımsa</value></data>
   <data name="PlaceForget" xml:space="preserve"><value>Pencere konumunu unut</value></data>
   <data name="SeqCapture" xml:space="preserve"><value>Açık pencereleri konumlarıyla ekle</value></data>
+  <data name="PageAnimation" xml:space="preserve"><value>Animasyonlar</value></data>
+  <data name="Opening" xml:space="preserve"><value>Açılış ve kapanış</value></data>
+  <data name="OpeningGrow" xml:space="preserve"><value>Büyüyerek dönme</value></data>
+  <data name="OpeningFan" xml:space="preserve"><value>Simgeler yelpaze gibi açılır</value></data>
+  <data name="OpeningDesign" xml:space="preserve"><value>Tasarıma uygun</value></data>
+  <data name="AnimationLevel" xml:space="preserve"><value>Yoğunluk</value></data>
+  <data name="LevelSubtle" xml:space="preserve"><value>Hafif</value></data>
+  <data name="LevelNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="LevelLively" xml:space="preserve"><value>Canlı</value></data>
+  <data name="AnimateTurn" xml:space="preserve"><value>İvmeli ve yaylı dönüş</value></data>
+  <data name="AnimateHover" xml:space="preserve"><value>Simge farenin altında büyür</value></data>
+  <data name="AnimateRoom" xml:space="preserve"><value>Komşu simgeler yer açar</value></data>
+  <data name="AnimateGlow" xml:space="preserve"><value>Simge renginde parıltı</value></data>
+  <data name="HubMedia" xml:space="preserve"><value>Bir şey çalarken düğmeli medya</value></data>
+  <data name="HelpersMenu" xml:space="preserve"><value>Mini araçlar…</value></data>
+  <data name="HelpersTitle" xml:space="preserve"><value>Mini araç ekle</value></data>
+  <data name="HelpersHint" xml:space="preserve"><value>Dock'ta simge olarak duran küçük araçlar.</value></data>
+  <data name="HelperTimer" xml:space="preserve"><value>Zamanlayıcı ve alarm</value></data>
+  <data name="HelperNotes" xml:space="preserve"><value>Yapışkan notlar</value></data>
+  <data name="HelperPicker" xml:space="preserve"><value>Renk seçici</value></data>
+  <data name="HelperRuler" xml:space="preserve"><value>Ekran cetveli</value></data>
+  <data name="AlarmText" xml:space="preserve"><value>Metin</value></data>
+  <data name="AlarmMinutes" xml:space="preserve"><value>{0} dk</value></data>
+  <data name="AlarmTimer" xml:space="preserve"><value>Zamanlayıcı</value></data>
+  <data name="AlarmClock" xml:space="preserve"><value>Alarm</value></data>
+  <data name="AlarmDaily" xml:space="preserve"><value>her gün</value></data>
+  <data name="AlarmStart" xml:space="preserve"><value>Başlat</value></data>
+  <data name="AlarmDone" xml:space="preserve"><value>Süre doldu</value></data>
+  <data name="AlarmStop" xml:space="preserve"><value>Kapat</value></data>
+  <data name="AlarmSnooze" xml:space="preserve"><value>5 dakika daha</value></data>
+  <data name="NoteNew" xml:space="preserve"><value>Yeni not</value></data>
+  <data name="NoteColor" xml:space="preserve"><value>Rengi değiştir</value></data>
+  <data name="NoteDelete" xml:space="preserve"><value>Notu sil</value></data>
+  <data name="NoteDeleteQuestion" xml:space="preserve"><value>Bu not ve metni silinsin mi?</value></data>
+  <data name="ColorCopied" xml:space="preserve"><value>{0} kopyalandı</value></data>
+  <data name="RulerTurn" xml:space="preserve"><value>Döndür (Boşluk)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.14.0 (2026-12-24)
+
+- Spielt Musik oder ein Video, zeigt die Mitte Titel, Interpret, Titelbild und Tasten für Zurück, Pause und Weiter (ab Windows 10 1809, abschaltbar) / While music or a video is playing, the center shows title, artist, cover and buttons for previous, pause and next (from Windows 10 1809, can be turned off)
+- Mini-Helfer fürs Dock: Timer und Wecker mit Restzeit am Symbol, Notizzettel, Farbpipette mit Lupe und Bildschirmlineal; zu finden unter Hinzufügen / Mini tools for the dock: timer and alarm with the remaining time on the icon, sticky notes, color picker with magnifier and screen ruler; find them under Add
+- Öffnen und Schließen in drei Arten: aufdrehen, auffächern oder passend zum Design / Opening and closing in three styles: grow and turn, fan out or matching the design
+- Neue Einstellungsseite Animationen: Stärke dezent, normal oder lebhaft, dazu Drehen, Wachsen, Ausweichen und Leuchten einzeln / New settings page Animations: subtle, normal or lively, plus turning, growing, making room and glow one by one
+
 ## 1.13.0 (2026-12-24)
 
 - Der Ring dreht mit Schwung, federt leicht nach und rastet weich ein / The ring turns with momentum, springs back slightly and settles softly

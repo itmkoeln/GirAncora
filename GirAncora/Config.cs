@@ -18,6 +18,9 @@ namespace GirAncora
     /// <summary>Front: über allen Fenstern. Desktop: hinter den Fenstern, vor dem Hintergrundbild.</summary>
     public enum DockLayer { Front, Desktop }
     public enum OpenPosition { Last, Mouse, Center }
+    /// <summary>Wie das Dock auf- und zugeht.</summary>
+    public enum OpenStyle { Grow, Fan, Design }
+    public enum AnimationLevel { Subtle, Normal, Lively }
     public enum LabelMode { Hover, Always, Never }
 
     /// <summary>Ein Eintrag im Dock: Verknüpfung, Gruppe oder live angezeigter Ordner.</summary>
@@ -132,6 +135,8 @@ namespace GirAncora
         public bool HubBattery { get; set; }
         public bool HubNetwork { get; set; }
         public bool HubVolume { get; set; }
+        /// <summary>Titel und Tasten, solange etwas spielt.</summary>
+        public bool HubMedia { get; set; } = true;
         public bool Gamepad { get; set; }
         /// <summary>Ab und zu einen Tipp zeigen.</summary>
         public bool ShowTips { get; set; } = true;
@@ -151,6 +156,15 @@ namespace GirAncora
         public bool HideOnFocusLoss { get; set; }
         public bool KeepOnScreen { get; set; } = true;
         public bool Animations { get; set; } = true;
+        public OpenStyle Opening { get; set; } = OpenStyle.Grow;
+        public AnimationLevel AnimationLevel { get; set; } = AnimationLevel.Normal;
+        /// <summary>Drehen mit Schwung und Nachfedern.</summary>
+        public bool AnimateTurn { get; set; } = true;
+        /// <summary>Symbol wächst unter der Maus.</summary>
+        public bool AnimateHover { get; set; } = true;
+        public bool AnimateGlow { get; set; } = true;
+        /// <summary>Nachbarn rücken zur Seite.</summary>
+        public bool AnimateRoom { get; set; } = true;
 
         /// <summary>Hält auch von Hand geänderte Werte in brauchbaren Grenzen.</summary>
         public void Normalize()

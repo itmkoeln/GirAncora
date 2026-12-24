@@ -531,6 +531,41 @@ foreach ($name in 'Info', 'Arbeitsplatz') {
 }
 Beenden
 
+# Mini-Helfer und Medien in der Mitte
+function Druecken($name) { (Eintrag $name).GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 2 }
+Lokal "<Alarms><Alarm Due=`"$((Get-Date).ToUniversalTime().AddSeconds(28).ToString('yyyy-MM-ddTHH:mm:ssZ'))`" Text=`"Tee ist fertig`" /></Alarms>"
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><Opening>Fan</Opening><AnimationLevel>Lively</AnimationLevel><HubClock>true</HubClock></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Uhr"><Target>Timer</Target></DockItem><DockItem Kind="System" Name="Zettel"><Target>Notes</Target></DockItem><DockItem Kind="System" Name="Pipette"><Target>ColorPicker</Target></DockItem><DockItem Kind="System" Name="Lineal"><Target>Ruler</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+$medien = Start-Process powershell.exe -WindowStyle Hidden -PassThru -RedirectStandardError (Join-Path $env:TEMP 'medien.txt') -ArgumentList '-NoProfile', '-Command', @'
+[void][Windows.Media.Playback.MediaPlayer,Windows.Media,ContentType=WindowsRuntime]
+$p = [Windows.Media.Playback.MediaPlayer]::new(); $p.CommandManager.IsEnabled = $false; $s = $p.SystemMediaTransportControls
+$s.IsEnabled = $true; $s.IsPlayEnabled = $true; $s.IsPauseEnabled = $true; $s.IsNextEnabled = $true; $s.IsPreviousEnabled = $true
+$u = $s.DisplayUpdater; $u.Type = [Windows.Media.MediaPlaybackType]::Music; $u.MusicProperties.Title = 'Testlied'; $u.MusicProperties.Artist = 'Die Probeband'
+try { $datei = Get-ChildItem C:\Windows\Web\Wallpaper -Recurse -Filter *.jpg | Select-Object -First 1
+  [void][Windows.Storage.Streams.RandomAccessStreamReference,Windows.Storage.Streams,ContentType=WindowsRuntime]; [void][Windows.Storage.StorageFile,Windows.Storage,ContentType=WindowsRuntime]
+  Add-Type -AssemblyName System.Runtime.WindowsRuntime
+  $art = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' } | Select-Object -First 1
+  $t = $art.MakeGenericMethod([Windows.Storage.StorageFile]).Invoke($null, @([Windows.Storage.StorageFile]::GetFileFromPathAsync($datei.FullName))); $t.Wait()
+  $u.Thumbnail = [Windows.Storage.Streams.RandomAccessStreamReference]::CreateFromFile($t.Result) } catch { [Console]::Error.WriteLine($_) }
+$u.Update(); $s.PlaybackStatus = [Windows.Media.MediaPlaybackStatus]::Playing; Start-Sleep 120
+'@.Replace('"', '\"')
+Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 5
+$ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'))
+$mitte = @($ui.FindAll('Children', [Windows.Automation.Condition]::TrueCondition))[0].Current.HelpText; Write-Host "Mitte: '$mitte'"; Get-Content (Join-Path $env:TEMP 'medien.txt') -ErrorAction Ignore | Select-Object -First 6 | Write-Host
+Pruefen 'medien-1'; InsLog 'medien-1'
+if ($mitte -match 'Testlied' -and $mitte -match 'Die Probeband') { Write-Host 'OK: Medien' } else { Mangel 'Die Mitte zeigt nicht, was gerade spielt.' }
+foreach ($i in 1..20) { $klingel = [Test.Maus]::FindWindow([NullString]::Value, 'Timer'); if ($klingel -ne [IntPtr]::Zero) { break }; Start-Sleep 1 }
+Bild 'helfer-1-timer'; InsLog 'helfer-1-timer'
+if ($klingel -eq [IntPtr]::Zero) { Mangel 'Der Timer klingelt nicht.' } else { Write-Host 'OK: Timer'; [Test.Maus]::SendMessage($klingel, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
+Druecken 'Zettel'; Tippen 'Milch{ENTER}Brot'; Druecken 'Lineal'; Bild 'helfer-2-zettel'; InsLog 'helfer-2-zettel'
+if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HelperRuler')) -eq [IntPtr]::Zero) { Mangel 'Das Lineal erscheint nicht.' }
+Druecken 'Lineal'
+if ((Get-Content (Join-Path $lokal 'Notes.xml') -Raw -ErrorAction Ignore) -notmatch 'Milch\s+Brot') { Mangel 'Der Notizzettel wurde nicht gespeichert.' } else { Write-Host 'OK: Notizzettel' }
+$f = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.StartPosition = 'Manual'; `$f.SetBounds(20, 40, 200, 200); `$f.TopMost = `$true; `$f.BackColor = 'Lime'; `$f.Text = 'Farbfeld'; `$f.ShowDialog()"
+$h = WartenAuf 'Farbfeld'; Set-Clipboard 'leer'; Druecken 'Pipette'; [Test.Maus]::SetCursorPos(110, 150) | Out-Null; Start-Sleep 1; Bild 'helfer-3-pipette'; InsLog 'helfer-3-pipette'
+[Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1; $farbe = Get-Clipboard; Write-Host "Pipette: $farbe"
+if ($farbe -ne '#00FF00') { Mangel "Die Farbpipette kopiert '$farbe' statt #00FF00." } else { Write-Host 'OK: Farbpipette' }
+Pruefen 'helfer-4-danach'; Stop-Process $f -Force; Stop-Process $medien -Force -ErrorAction Ignore; Beenden; Remove-Item (Join-Path $lokal 'Notes.xml*') -Force -ErrorAction Ignore
+
 # Glas: was sich hinter dem Dock ändert, scheint unscharf durch, und das Dock bleibt auf Bildschirmfotos
 function Farbe($x, $y) { $b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($x, $y, 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); $c }
 function Flaeche($farbe) { Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.StartPosition = 'Manual'; `$f.SetBounds(60, 20, 900, 680); `$f.BackColor = '$farbe'; `$f.Text = 'Flaeche'; `$f.Add_Shown({ `$f.Activate() }); `$f.ShowDialog()" }

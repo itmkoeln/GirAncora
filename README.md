@@ -47,6 +47,10 @@ Rechtsklick auf die Mitte: Unter **Docks** legst du weitere an, zum Beispiel fü
 
 Jedes Programm kann an einem festen Platz öffnen: Hälfte, Viertel, Drittel oder eigene Maße auf einem Monitor deiner Wahl. Einstellen unter **Rechtsklick > Eigenschaften**, oder das Fenster zurechtschieben und **Aktuellen Fensterplatz merken** wählen. Ein **Ablauf** stellt so mit einem Klick den ganzen Arbeitsplatz her.
 
+## Mini-Helfer
+
+Unter **Hinzufügen > Mini-Helfer** findest du Timer und Wecker, Notizzettel, eine Farbpipette (Klick kopiert `#RRGGBB`, mit Umschalt `rgb()`) und ein Bildschirmlineal (Leertaste dreht). Timer und Notizen bleiben auf diesem PC. Spielt Musik oder ein Video, zeigt die Mitte Titel und Tasten.
+
 ## Extras
 
 Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schaltest du bei Bedarf Uhr, Datum, Akku, Netzwerk, Lautstärke, Fenstervorschau und Gamepad ein, unter **Bedienung** die Geste mit gehaltener mittlerer Maustaste. Zahlen am Symbol zeigen offene Fenster und Ungelesenes, wenn das Programm es in den Fenstertitel schreibt. Touch, Stift und Screenreader funktionieren ohne Einstellung.
@@ -84,8 +88,8 @@ Rechtsklick auf die Dockmitte, **Hilfe > Fehler melden…**. Du siehst den Beric
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.13.0
-git push origin v1.13.0
+git tag v1.14.0
+git push origin v1.14.0
 ```
 
 ## Übersetzen
