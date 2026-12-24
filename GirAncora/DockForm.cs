@@ -1053,6 +1053,8 @@ namespace GirAncora
             }
         }
 
+        public void ShowUpdateDot() { if (Visible && Updates.Available != null) Render(); }
+
         /// <summary>Kleiner Punkt oben rechts an der Mitte: neue Version, Näheres im Menü.</summary>
         private void DrawUpdateDot(Graphics g, float r)
         {

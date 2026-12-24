@@ -140,10 +140,11 @@ namespace GirAncora
         private async void CheckUpdates()
         {
             Version version = await Updates.CheckIfDue();
-            if (version == null || _dock.IsDisposed) return;
+            if (_dock.IsDisposed) return;
+            _dock.ShowUpdateDot();
+            if (version == null) return;
             _updateNotice = true;
             _tray.ShowBalloonTip(10000, L.T("UpdateAvailable", version), L.T("UpdateClick"), ToolTipIcon.Info);
-            if (_dock.Visible) _dock.Invalidate();
         }
 
         private void OpenSettings()
