@@ -14,11 +14,11 @@ namespace GirAncora
     /// </summary>
     internal static class SystemIcons
     {
-        public static SystemIconStyle StyleFor(Settings s)
+        public static SystemIconStyle StyleFor(Settings s, DockDesign design)
         {
             if (s.SystemIcons != SystemIconStyle.Auto) return s.SystemIcons;
-            if (s.Design == DockDesign.Aero) return SystemIconStyle.Windows7;
-            if (Designs.Magnifies(s.Design)) return SystemIconStyle.Windows11; // runde Kacheln passen besser
+            if (design == DockDesign.Aero) return SystemIconStyle.Windows7;
+            if (Designs.Magnifies(design)) return SystemIconStyle.Windows11; // runde Kacheln passen besser
             return Environment.OSVersion.Version.Build >= 22000 ? SystemIconStyle.Windows11 : SystemIconStyle.Windows10;
         }
 

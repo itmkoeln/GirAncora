@@ -166,13 +166,22 @@ namespace GirAncora
             _hotkey.Unregister(); // sonst ließe sich die aktuelle Kombination nicht erneut eingeben
             _dock.RunDialog(() =>
             {
-                using (var form = new SettingsForm(_config.Settings.Clone()))
+                // Hat das gezeigte Dock ein eigenes Design, bearbeitet die Seite "Aussehen" dieses.
+                DockPage own = _dock.OwnLook;
+                Settings shown = _config.Settings.Clone();
+                if (own != null) { shown.Design = own.Design.Value; shown.BackOpacity = own.EffectiveOpacity; }
+                using (var form = new SettingsForm(shown))
                 {
                     form.TransparencyChanged += percent => _dock.PreviewTransparency(percent);
                     form.DesignChanged += design => _dock.PreviewDesign(design);
                     _dock.PlaceBeside(form);
                     bool ok = form.ShowDialog(_dock.Visible ? _dock : null) == DialogResult.OK;
                     if (!ok) { _dock.PreviewDesign(null); _dock.PreviewTransparency(null); RegisterHotkeys(); return; }
+                    if (own != null)
+                    {
+                        own.Design = form.Result.Design; own.Opacity = form.Result.BackOpacity;
+                        form.Result.Design = _config.Settings.Design; form.Result.BackOpacity = _config.Settings.BackOpacity;
+                    }
                     _config.Settings = form.Result;
                     _dock.PreviewDesign(null);
                     _dock.PreviewTransparency(null);

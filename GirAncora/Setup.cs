@@ -12,6 +12,9 @@ namespace GirAncora
         private readonly CheckBox _autostart, _updates, _backup;
         private readonly TextBox _folder = new TextBox { Width = 380 };
         private readonly Settings _settings;
+        private readonly ComboBox _design = new ComboBox { Width = 260, DropDownStyle = ComboBoxStyle.DropDownList, Margin = new Padding(3, 2, 0, 0) };
+        /// <summary>Für die Vorschau am Dock daneben.</summary>
+        public event Action<DockDesign> DesignChanged;
 
         public SetupForm(Settings settings, bool newUser)
         {
@@ -23,6 +26,14 @@ namespace GirAncora
             t.Padding = new Padding(18, 14, 18, 6);
             t.Controls.Add(new Label { Text = L.T("SetupHeading"), AutoSize = true, Font = new Font(SystemFonts.MessageBoxFont.FontFamily, 15f, FontStyle.Bold), Margin = new Padding(0, 0, 0, 2) });
             t.Controls.Add(Hint(L.T("SetupIntro")));
+
+            t.Controls.Add(Question(L.T("SetupDesign")));
+            foreach (DockDesign d in Enum.GetValues(typeof(DockDesign))) _design.Items.Add(Designs.Name(d));
+            // Vorschlag passend zu Windows; wer das Dock schon länger nutzt, behält seines.
+            _design.SelectedIndex = (int)(newUser && Backdrop.Live && Backdrop.Possible ? DockDesign.Windows11 : settings.Design);
+            _design.SelectedIndexChanged += (s, e) => DesignChanged?.Invoke((DockDesign)_design.SelectedIndex);
+            Shown += (s, e) => { if (_design.SelectedIndex != (int)settings.Design) DesignChanged?.Invoke((DockDesign)_design.SelectedIndex); };
+            t.Controls.Add(_design);
 
             t.Controls.Add(Question(L.T("SetupLayer")));
             var layer = new Panel { AutoSize = true, Margin = new Padding(0) };
@@ -83,6 +94,8 @@ namespace GirAncora
             local.BackupFolder = _backup.Checked ? folder : null;
             local.CheckUpdates = _updates.Checked;
             local.Save();
+            var chosen = (DockDesign)_design.SelectedIndex;
+            if (chosen != _settings.Design) { _settings.Design = chosen; _settings.BackOpacity = 100 - Designs.Transparency(chosen); }
             _settings.Layer = _desktop.Checked ? DockLayer.Desktop : DockLayer.Front;
             try { if (_autostart.Checked != Autostart.Enabled) Autostart.Enabled = _autostart.Checked; }
             catch (Exception ex) when (ex is UnauthorizedAccessException || ex is System.Security.SecurityException || ex is IOException)

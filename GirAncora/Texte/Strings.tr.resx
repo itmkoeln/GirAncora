@@ -209,7 +209,7 @@
   <data name="Close" xml:space="preserve"><value>Kapat</value></data>
   <data name="SetupTitle" xml:space="preserve"><value>GirAncora kurulumu</value></data>
   <data name="SetupHeading" xml:space="preserve"><value>GirAncora'ya hoş geldiniz</value></data>
-  <data name="SetupIntro" xml:space="preserve"><value>Dört kısa soru. Her şey sonradan değiştirilebilir.</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Beş kısa soru. Her şey sonradan değiştirilebilir.</value></data>
   <data name="SetupLayer" xml:space="preserve"><value>Dock nerede dursun?</value></data>
   <data name="SetupFront" xml:space="preserve"><value>Önde, tüm pencerelerin üstünde</value></data>
   <data name="SetupDesktop" xml:space="preserve"><value>Masaüstünde, pencerelerin arkasında</value></data>
@@ -305,6 +305,8 @@
   <data name="DesignAqua" xml:space="preserve"><value>Mac OS X gibi</value></data>
   <data name="DesignLiquid" xml:space="preserve"><value>macOS Golden Gate gibi</value></data>
   <data name="SystemIconStyle" xml:space="preserve"><value>Sistem işlemi simgeleri</value></data>
+  <data name="SetupDesign" xml:space="preserve"><value>Nasıl görünsün?</value></data>
+  <data name="DockLookSame" xml:space="preserve"><value>Ayarlardaki gibi</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

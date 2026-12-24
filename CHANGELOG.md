@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.9.0 (2026-12-24)
+
+- Die Einrichtung fragt auch nach dem Design und zeigt es sofort am Dock / Setup also asks for the design and shows it on the dock right away
+- Jedes Dock kann ein eigenes Design haben / Every dock can have its own design
+- Neue Webseite mit Bildern in sechs Sprachen, auf GitHub unter „GirAncora“ verlinkt / New website with pictures in six languages, linked from the GirAncora page on GitHub
+
 ## 1.8.0 (2026-12-24, intern)
 
 - Fertige Designs: Windows 11 Glas, Windows 7 Aero, schlicht, dunkel mit Leuchtrand, wie Mac OS X und wie macOS Golden Gate / Ready-made designs: Windows 11 glass, Windows 7 Aero, plain, dark with glowing edge, like Mac OS X and like macOS Golden Gate

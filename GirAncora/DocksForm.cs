@@ -20,7 +20,8 @@ namespace GirAncora
         private readonly CheckBox _auto = new CheckBox { Text = L.T("DocksAuto"), AutoSize = true }, _wheel = new CheckBox { Text = L.T("DocksWheel"), AutoSize = true };
         private readonly Label _ruleHint = new Label { AutoSize = true, Tag = "hinweis", MaximumSize = new Size(330, 0), Margin = new Padding(3, 4, 3, 4) };
         private readonly Button _remove, _up, _down, _editRule, _removeRule;
-        private readonly FlowLayoutPanel _rulePanel;
+        private readonly FlowLayoutPanel _rulePanel, _lookPanel;
+        private readonly ComboBox _look = new ComboBox { Width = 250, DropDownStyle = ComboBoxStyle.DropDownList };
         private bool _loading;
 
         private DockPage Page => _pages[Math.Max(0, _list.SelectedIndex)];
@@ -31,7 +32,7 @@ namespace GirAncora
             _config = config;
             // Arbeitskopien: Abbrechen verwirft alles. Die Einträge selbst (Root.Children) bleiben dieselben Listen.
             _pages = new[] { new DockPage { Id = "", Shortcut = config.MainShortcut, Root = new DockItem { Kind = ItemKind.Group, Name = config.MainName } } }
-                .Concat(config.Docks.Select(p => new DockPage { Id = p.Id, Shortcut = p.Shortcut, All = p.All, Rules = p.Rules.Select(r => r.Clone()).ToList(), Root = new DockItem { Kind = ItemKind.Group, Name = p.Name, Children = p.Root.Children } })).ToList();
+                .Concat(config.Docks.Select(p => new DockPage { Id = p.Id, Shortcut = p.Shortcut, All = p.All, Design = p.Design, Opacity = p.Opacity, Rules = p.Rules.Select(r => r.Clone()).ToList(), Root = new DockItem { Kind = ItemKind.Group, Name = p.Name, Children = p.Root.Children } })).ToList();
 
             Dialogs.Setup(this, L.T("DocksTitle"));
             SuspendLayout();
@@ -54,6 +55,12 @@ namespace GirAncora
             row.Controls.Add(_key);
             row.Controls.Add(Small("✕", 30, () => _key.SetShortcut(default(Shortcut))));
             right.Controls.Add(row);
+            _look.Items.Add(L.T("DockLookSame"));
+            foreach (DockDesign d in Enum.GetValues(typeof(DockDesign))) _look.Items.Add(Designs.Name(d));
+            _lookPanel = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.TopDown, WrapContents = false, Margin = Padding.Empty };
+            _lookPanel.Controls.Add(Head(L.T("Design")));
+            _lookPanel.Controls.Add(_look);
+            right.Controls.Add(_lookPanel);
             right.Controls.Add(Head(L.T("DockWhen")));
             right.Controls.Add(_ruleHint);
             _mode.Items.AddRange(new object[] { L.T("RulesAny"), L.T("RulesAll") });
@@ -83,6 +90,7 @@ namespace GirAncora
             _name.TextChanged += (s, e) => { if (_loading) return; Page.Root.Name = _name.Text; _loading = true; _list.Items[Math.Max(0, _list.SelectedIndex)] = Title(Page); _loading = false; };
             _key.TextChanged += (s, e) => { if (!_loading) Page.Shortcut = _key.GetShortcut(); };
             _mode.SelectedIndexChanged += (s, e) => { if (!_loading) Page.All = _mode.SelectedIndex == 1; };
+            _look.SelectedIndexChanged += (s, e) => { if (_loading) return; Page.Design = _look.SelectedIndex <= 0 ? (DockDesign?)null : (DockDesign)(_look.SelectedIndex - 1); Page.Opacity = null; };
             _rules.DoubleClick += (s, e) => { if (_rules.SelectedIndex >= 0) EditRule(Page.Rules[_rules.SelectedIndex]); };
             _rules.SelectedIndexChanged += (s, e) => EnableButtons();
             _list.SelectedIndexChanged += (s, e) => { if (!_loading) ShowPage(); };
@@ -117,6 +125,7 @@ namespace GirAncora
             _name.Text = Page.Name;
             _key.SetShortcut(Page.Shortcut);
             _mode.SelectedIndex = Page.All ? 1 : 0;
+            _look.SelectedIndex = Page.Design == null ? 0 : (int)Page.Design.Value + 1;
             _loading = false;
             ShowRules();
         }
@@ -126,7 +135,7 @@ namespace GirAncora
             _rules.Items.Clear();
             _rules.Items.AddRange(Page.Rules.Select(r => (object)RuleForm.Describe(r)).ToArray());
             _ruleHint.Text = IsMain ? L.T("DockMainHint") : L.T("DockRulesHint");
-            _rulePanel.Visible = !IsMain;
+            _rulePanel.Visible = _lookPanel.Visible = !IsMain;
             EnableButtons();
         }
 

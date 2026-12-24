@@ -209,7 +209,7 @@
   <data name="Close" xml:space="preserve"><value>Cerrar</value></data>
   <data name="SetupTitle" xml:space="preserve"><value>Configurar GirAncora</value></data>
   <data name="SetupHeading" xml:space="preserve"><value>Bienvenido a GirAncora</value></data>
-  <data name="SetupIntro" xml:space="preserve"><value>Cuatro preguntas breves. Todo se puede cambiar después.</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Cinco preguntas breves. Todo se puede cambiar después.</value></data>
   <data name="SetupLayer" xml:space="preserve"><value>¿Dónde debe estar el dock?</value></data>
   <data name="SetupFront" xml:space="preserve"><value>Delante, encima de todas las ventanas</value></data>
   <data name="SetupDesktop" xml:space="preserve"><value>En el escritorio, detrás de las ventanas</value></data>
@@ -305,6 +305,8 @@
   <data name="DesignAqua" xml:space="preserve"><value>Como Mac OS X</value></data>
   <data name="DesignLiquid" xml:space="preserve"><value>Como macOS Golden Gate</value></data>
   <data name="SystemIconStyle" xml:space="preserve"><value>Iconos de las acciones</value></data>
+  <data name="SetupDesign" xml:space="preserve"><value>¿Qué aspecto debe tener?</value></data>
+  <data name="DockLookSame" xml:space="preserve"><value>Como en la configuración</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

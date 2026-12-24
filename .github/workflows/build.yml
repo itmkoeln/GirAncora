@@ -164,7 +164,4 @@ jobs:
           | GirAncora-$version-ARM64.exe | Portable: ARM |
           | GirAncora-$version-x64-klein.exe | Portable: x64 + [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0) |
           TEXT
-          # Dateien für WinGet zum Einreichen beiliegen
-          bash .github/winget.sh "$version" ausgabe winget
-          (cd winget && zip -q "../ausgabe/GirAncora-$version-winget.zip" *)
           gh release create "$TAG" ausgabe/* --repo itmkoeln/GirAncora-Releases --title "GirAncora ${TAG#v}" --notes-file text.md "${vorab[@]}"

@@ -140,7 +140,14 @@ namespace GirAncora
         // ------------------------------------------------------------------ Design und Glas
 
         private DockDesign? _previewDesign;
-        private DockDesign Design => _colors != null && _colors.HighContrast ? DockDesign.Standard : _previewDesign ?? S.Design;
+        private DockDesign Design => _colors != null && _colors.HighContrast ? DockDesign.Standard : _previewDesign ?? OwnLook?.Design ?? S.Design;
+        /// <summary>Das gezeigte Dock, falls es ein eigenes Design hat.</summary>
+        public DockPage OwnLook => _config.Docks.FirstOrDefault(d => d.Id == _dockId && d.Design != null);
+        private int Opacity100
+        {
+            get => _previewOpacity ?? OwnLook?.EffectiveOpacity ?? S.BackOpacity;
+            set { if (OwnLook != null) OwnLook.Opacity = value; else S.BackOpacity = value; }
+        }
         private Backdrop _backdrop;   // unscharfer Bildschirm hinter dem Dock; null = ohne Glas
         private DateTime _backdropAt;
         private bool _backdropBusy;
@@ -169,7 +176,7 @@ namespace GirAncora
         private void RefreshBackdrop(bool now = false)
         {
             if (!WantsGlass) { if (_backdrop != null) { _backdrop.Dispose(); _backdrop = null; CheckVisibility(); Render(); } return; }
-            if (!Backdrop.Live || _backdropBusy || !Visible || !now && DateTime.UtcNow < _backdropAt || _anim.Enabled && !_movingDock) return;
+            if (!Backdrop.Live || _backdropBusy || !Visible || !now && DateTime.UtcNow < _backdropAt || _anim.Enabled && !_movingDock && !now) return;
             _backdropBusy = true;
             Rectangle area;
             if (_movingDock) area = SystemInformation.VirtualScreen; // beim Verschieben alles, damit nichts nachhängt
@@ -476,7 +483,10 @@ namespace GirAncora
             _offer = null;
             _path.Clear();
             _path.Add(Root);
-            if (Visible) AfterNavigate(); else _search = "";
+            ReadColors(); // Design kann je Dock verschieden sein
+            if (!Visible) { _search = ""; return; }
+            AfterNavigate();
+            RefreshBackdrop(true);
         }
 
         private void StepDock(int step)
@@ -527,10 +537,13 @@ namespace GirAncora
             {
                 using (var form = new SetupForm(S, newUser))
                 {
+                    form.DesignChanged += d => { PreviewTransparency(Designs.Transparency(d)); PreviewDesign(d); };
                     form.Load += (s, e) => PlaceBeside(form);
                     if (form.ShowDialog(Visible ? this : null) == DialogResult.OK) SaveConfig();
                 }
             });
+            PreviewTransparency(null);
+            PreviewDesign(null);
             Local.SetupDone = true;
             Local.Save();
             if (Visible) { if (OnDesktop) SendBehind(); else Native.KeepOnTop(Handle); Render(); }
@@ -605,7 +618,7 @@ namespace GirAncora
         private void CheckVisibility()
         {
             _background?.Dispose(); _background = null;
-            _opacity = _colors.HighContrast ? 1 : (_previewOpacity ?? S.BackOpacity) / 100f;
+            _opacity = _colors.HighContrast ? 1 : Opacity100 / 100f;
             _hubOpacity = _opacity;
             _strongBorder = _colors.HighContrast;
             _labelPlates = HasImage;
@@ -645,9 +658,9 @@ namespace GirAncora
         /// <summary>Strg + Mausrad: Transparenz direkt am Dock ändern.</summary>
         private void ChangeTransparency(int delta)
         {
-            S.BackOpacity = Math.Max(0, Math.Min(100, S.BackOpacity - delta));
+            Opacity100 = Math.Max(0, Math.Min(100, Opacity100 - delta));
             _opacityChanged = true;
-            _hint = L.T("Transparency") + "\n" + (100 - S.BackOpacity) + " %";
+            _hint = L.T("Transparency") + "\n" + (100 - Opacity100) + " %";
             _hintUntil = DateTime.UtcNow.AddSeconds(1.5);
             CheckVisibility();
             Render();
@@ -1262,7 +1275,7 @@ namespace GirAncora
                     DrawGroupIcon(g, item, box, opacity);
                     DrawPlayBadge(g, box, opacity);
                     return true;
-                case ItemKind.System: SystemIcons.Draw(g, item.Target, SystemIcons.StyleFor(S), box, _colors.Accent, opacity); return true;
+                case ItemKind.System: SystemIcons.Draw(g, item.Target, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 default: return false;
             }
         }

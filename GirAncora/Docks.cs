@@ -83,6 +83,13 @@ namespace GirAncora
         public List<DockRule> Rules { get; set; } = new List<DockRule>();
         public bool ShouldSerializeRules() { return Rules != null && Rules.Count > 0; }
         public DockItem Root { get; set; } = new DockItem { Kind = ItemKind.Group };
+        /// <summary>Eigenes Design; null = wie in den Einstellungen.</summary>
+        public DockDesign? Design { get; set; }
+        public bool ShouldSerializeDesign() { return Design != null; }
+        /// <summary>Deckkraft in Prozent, nur bei eigenem Design.</summary>
+        public int? Opacity { get; set; }
+        public bool ShouldSerializeOpacity() { return Design != null && Opacity != null; }
+        [XmlIgnore] public int EffectiveOpacity => Math.Max(0, Math.Min(100, Opacity ?? 100 - Designs.Transparency(Design ?? DockDesign.Standard)));
 
         [XmlIgnore] public string Name => Root.Name;
         [XmlIgnore] internal Shortcut Shortcut { get => new Shortcut((System.Windows.Forms.Keys)Keys, Win); set { Keys = (int)value.Keys; Win = value.Win; } }
