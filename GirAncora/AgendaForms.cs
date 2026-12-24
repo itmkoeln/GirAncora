@@ -136,7 +136,7 @@ namespace GirAncora
                             if (d.Date == day) using (var b = new SolidBrush(Contrast.Mix(p.Back, p.Accent, 0.25f))) g.FillRectangle(b, 0, y, s.Width, 33);
                             DrawBox.Text(g, i == 0 ? L.T("Today") : d.Date.ToString("ddd d.", L.Culture), 6, y + 7, 66, 13, p.Text, i == 0);
                             WeatherArt.Draw(g, d.Symbol, new RectangleF(74, y + 2, 30, 30), p.Dark);
-                            DrawBox.Text(g, d.Rain >= 0.1 ? Weather.Rain(d.Rain) : "", 108, y + 8, 66, 12, p.SecondaryText);
+                            DrawBox.Text(g, d.Rain >= (Weather.Metric ? 0.1 : 0.2) ? Weather.Rain(d.Rain) : "", 108, y + 8, 66, 12, p.SecondaryText);
                             DrawBox.Text(g, Weather.Degrees(d.Min), 174, y + 7, 38, 13, p.SecondaryText, false, StringAlignment.Far);
                             DrawBox.Text(g, Weather.Degrees(d.Max), 354, y + 7, 42, 13, p.Text, true, StringAlignment.Near);
                             float x0 = 220, w = 128, span = (float)Math.Max(1, high - low), a = x0 + (float)(d.Min - low) / span * w, b2 = x0 + (float)(d.Max - low) / span * w;
@@ -193,6 +193,7 @@ namespace GirAncora
             ThemedControls.Apply(this);
             ResumeLayout(true);
             Agenda.Changed += Refill;
+            ActiveControl = close; // sonst bekäme der erste Termin den Fokus und zeigte seinen Titel
             Load += (s, e) => Helpers.Place(this);
             FormClosed += (s, e) => { Agenda.Changed -= Refill; _open = null; Dispose(); };
         }
@@ -275,6 +276,7 @@ namespace GirAncora
             ThemedControls.Apply(this);
             ResumeLayout(true);
             Load += (s, a) => Helpers.Place(this);
+            ActiveControl = close; // sonst stünde der Titel sofort da
             Shown += (s, a) => { Native.KeepOnTop(Handle); Native.MessageBeep(0x40); };
             _late.Interval = (int)Math.Max(60000, Math.Min(int.MaxValue, (e.Start.AddMinutes(10) - DateTime.Now).TotalMilliseconds)); // nicht ewig stehen lassen
             _late.Tick += (s, a) => Close();

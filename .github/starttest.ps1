@@ -60,6 +60,11 @@ public static string TextIn(System.IntPtr dialog) {
     return t;
 }
 [DllImport("user32.dll", EntryPoint = "SendMessageW", CharSet = CharSet.Unicode)] static extern System.IntPtr SendText(System.IntPtr f, int m, System.IntPtr w, System.Text.StringBuilder l);
+public static string Beschriftungen(System.IntPtr dialog) {
+    string t = "";
+    EnumChildWindows(dialog, (f, l) => { var b = new System.Text.StringBuilder(300); SendText(f, 0xD, new System.IntPtr(300), b); t += b + " | "; return true; }, System.IntPtr.Zero);
+    return t;
+}
 public static int SichtbareFenster(int prozess) {
     int n = 0;
     EnumWindows((f, l) => { int p; GetWindowThreadProcessId(f, out p); if (p == prozess && IsWindowVisible(f)) n++; return true; }, System.IntPtr.Zero);
@@ -585,7 +590,8 @@ Pruefen 'agenda-1-einstellungen'; InsLog 'agenda-1-einstellungen'
 $seite = [Windows.Automation.AutomationElement]::FromHandle((Fenster $titel)); $knopf = $seite.FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, (Text 'de' 'PlaceChoose')))
 if ($knopf) {
     $r = $knopf.Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + 20), [int]($r.Y + 10)) | Out-Null; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2
-    Tippen 'giessen'; Pruefen 'agenda-2-ort'; InsLog 'agenda-2-ort'; Tippen '{ENTER}'; Tippen '{ENTER}'; Start-Sleep 6
+    Tippen 'giessen'; Pruefen 'agenda-2-ort'; InsLog 'agenda-2-ort'; Tippen '{ENTER}'
+    $ok = $seite.FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, (Text 'de' 'Ok'))); $ok.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 6
     $stand = Get-Content (Join-Path $lokal 'Local.xml') -Raw; Write-Host ([regex]::Match($stand, '<Place [^>]*>').Value)
     if ($stand -notmatch '<WeatherOn>true' -or $stand -notmatch 'Lat="50\.5[0-9]" Lon="8\.6[0-9]"') { Mangel 'Die Ortswahl wird nicht übernommen.' } else { Write-Host 'OK: Ortswahl' }
 } else { Mangel 'Der Knopf für den Ort fehlt.' }
@@ -594,6 +600,7 @@ Lokal "<WeatherOn>true</WeatherOn><Place Name=`"Köln, Deutschland`" Lat=`"50.93
 Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 12
 $ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'))
 $erinnerung = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'ReminderTitle')); Pruefen 'agenda-3-mitte'; InsLog 'agenda-3-mitte'
+if ($erinnerung -ne [IntPtr]::Zero) { $texte = [Test.Maus]::Beschriftungen($erinnerung); Write-Host "Erinnerung: $texte"; if ($texte -match 'Geheimes') { Mangel 'Die Erinnerung verrät den Titel ohne Maus.' } }
 if ($erinnerung -eq [IntPtr]::Zero) { Mangel 'Die Erinnerung an den Termin fehlt.' } else { Write-Host 'OK: Erinnerung'; [Test.Maus]::SendMessage($erinnerung, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
 Druecken 'Kalender'; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 1; $termine = @($ui.FindAll('Children', [Windows.Automation.Condition]::TrueCondition)) | ForEach-Object { $_.Current.Name }; Write-Host "Termine: $($termine -join ' | ')"; Bild 'agenda-4-termine'; InsLog 'agenda-4-termine'
 if ($termine -notcontains 'Geheimes Treffen' -or $termine -notcontains 'Feiertag' -or @($termine -eq 'Runde').Count -lt 6) { Mangel 'Im Kalender-Ring fehlen Termine.' } else { Write-Host 'OK: Kalender' }
