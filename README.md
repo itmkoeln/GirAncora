@@ -43,9 +43,13 @@ Die Suche findet Apps und Seiten der Windows-Einstellungen. Sie rechnet (`12*7`,
 
 Rechtsklick auf die Mitte: Unter **Docks** legst du weitere an, zum Beispiel für Arbeit und Privat. Jedes kann eine eigene Taste haben oder von selbst erscheinen: nach Uhrzeit und Wochentag, aktivem Programm, Netzwerk, Zahl der Monitore, Remotedesktop, Akkubetrieb oder einer vorhandenen Datei, auch kombiniert. Unter **Hinzufügen** findest du außerdem **Ablauf** (mehrere Programme nacheinander, mit Pausen) und **Systemaktionen** wie Sperren, Lautstärke oder Bildschirmfoto.
 
+## Fensterplätze
+
+Jedes Programm kann an einem festen Platz öffnen: Hälfte, Viertel, Drittel oder eigene Maße auf einem Monitor deiner Wahl. Einstellen unter **Rechtsklick > Eigenschaften**, oder das Fenster zurechtschieben und **Aktuellen Fensterplatz merken** wählen. Ein **Ablauf** stellt so mit einem Klick den ganzen Arbeitsplatz her.
+
 ## Extras
 
-Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schaltest du bei Bedarf Uhr, Datum, Akku, Netzwerk, Lautstärke, Fenstervorschau und Gamepad ein, unter **Bedienung** die Geste mit gehaltener mittlerer Maustaste. Touch, Stift und Screenreader funktionieren ohne Einstellung.
+Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schaltest du bei Bedarf Uhr, Datum, Akku, Netzwerk, Lautstärke, Fenstervorschau und Gamepad ein, unter **Bedienung** die Geste mit gehaltener mittlerer Maustaste. Zahlen am Symbol zeigen offene Fenster und Ungelesenes, wenn das Programm es in den Fenstertitel schreibt. Touch, Stift und Screenreader funktionieren ohne Einstellung.
 
 ## Farben und Erkennbarkeit
 
@@ -80,8 +84,8 @@ Rechtsklick auf die Dockmitte, **Hilfe > Fehler melden…**. Du siehst den Beric
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.12.0
-git push origin v1.12.0
+git tag v1.13.0
+git push origin v1.13.0
 ```
 
 ## Übersetzen

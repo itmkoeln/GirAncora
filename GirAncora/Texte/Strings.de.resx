@@ -361,6 +361,36 @@
   <data name="TipTitle" xml:space="preserve"><value>Tipp</value></data>
   <data name="ShowTips" xml:space="preserve"><value>Ab und zu einen Tipp zeigen</value></data>
   <data name="Tips" xml:space="preserve"><value>Mittelklick auf eine Gruppe startet alles darin;Umschalt+Klick öffnet ein neues Fenster statt des vorhandenen;Strg+Mausrad ändert die Transparenz;Ein Ablauf startet mehrere Programme nacheinander: Rechtsklick auf die Mitte, Hinzufügen;Die Suche rechnet Währungen um: 20 usd in eur;Jedes Dock kann ein eigenes Design haben: Docks verwalten;Alles in eine Datei sichern: Daten und Sicherung, Exportieren;Sperren, Lautstärke oder Bildschirmfoto ins Dock holen: Hinzufügen, Systemaktionen</value></data>
+  <data name="BadgeWindows" xml:space="preserve"><value>Zahl der offenen Fenster am Symbol</value></data>
+  <data name="BadgeUnread" xml:space="preserve"><value>Ungelesenes am Symbol (aus dem Fenstertitel)</value></data>
+  <data name="BadgeAttention" xml:space="preserve"><value>Hinweis, wenn ein Programm in der Taskleiste blinkt</value></data>
+  <data name="AccessUnread" xml:space="preserve"><value>{0} ungelesen</value></data>
+  <data name="AccessAttention" xml:space="preserve"><value>braucht Aufmerksamkeit</value></data>
+  <data name="WindowPlace" xml:space="preserve"><value>Fensterplatz</value></data>
+  <data name="PlaceNone" xml:space="preserve"><value>Programm entscheidet</value></data>
+  <data name="PlaceMax" xml:space="preserve"><value>Maximiert</value></data>
+  <data name="PlaceLeft" xml:space="preserve"><value>Linke Hälfte</value></data>
+  <data name="PlaceRight" xml:space="preserve"><value>Rechte Hälfte</value></data>
+  <data name="PlaceTop" xml:space="preserve"><value>Obere Hälfte</value></data>
+  <data name="PlaceBottom" xml:space="preserve"><value>Untere Hälfte</value></data>
+  <data name="PlaceTopLeft" xml:space="preserve"><value>Viertel oben links</value></data>
+  <data name="PlaceTopRight" xml:space="preserve"><value>Viertel oben rechts</value></data>
+  <data name="PlaceBottomLeft" xml:space="preserve"><value>Viertel unten links</value></data>
+  <data name="PlaceBottomRight" xml:space="preserve"><value>Viertel unten rechts</value></data>
+  <data name="PlaceThird1" xml:space="preserve"><value>Linkes Drittel</value></data>
+  <data name="PlaceThird2" xml:space="preserve"><value>Mittleres Drittel</value></data>
+  <data name="PlaceThird3" xml:space="preserve"><value>Rechtes Drittel</value></data>
+  <data name="PlaceCenter" xml:space="preserve"><value>Zentriert</value></data>
+  <data name="PlaceOwn" xml:space="preserve"><value>Eigene Maße…</value></data>
+  <data name="PlaceMonitor" xml:space="preserve"><value>Monitor {0}</value></data>
+  <data name="PlaceMonitorMouse" xml:space="preserve"><value>Monitor mit der Maus</value></data>
+  <data name="PlaceX" xml:space="preserve"><value>Links</value></data>
+  <data name="PlaceY" xml:space="preserve"><value>Oben</value></data>
+  <data name="PlaceW" xml:space="preserve"><value>Breite</value></data>
+  <data name="PlaceH" xml:space="preserve"><value>Höhe</value></data>
+  <data name="PlaceRemember" xml:space="preserve"><value>Aktuellen Fensterplatz merken</value></data>
+  <data name="PlaceForget" xml:space="preserve"><value>Fensterplatz vergessen</value></data>
+  <data name="SeqCapture" xml:space="preserve"><value>Offene Fenster mit Platz übernehmen</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

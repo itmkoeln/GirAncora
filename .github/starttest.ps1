@@ -28,6 +28,7 @@ public static string Wischen(int cx, int cy, int radius, double von, double bis)
 }
 [DllImport("user32.dll")] public static extern bool SetForegroundWindow(System.IntPtr fenster);
 [DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr fenster, int art);
+[DllImport("user32.dll")] public static extern bool FlashWindow(System.IntPtr fenster, bool an);
 [DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr fenster);
 [DllImport("user32.dll")] public static extern void keybd_event(byte taste, byte scan, int flags, System.IntPtr extra);
 public static bool LiegtUnter(System.IntPtr unten, System.IntPtr oben) {
@@ -96,7 +97,7 @@ function Pruefen($schritt) {
     Write-Host "OK: $schritt"
 }
 function Fenster($titel) {
-    $f = [Test.Maus]::FindWindow([NullString]::Value, $titel)
+    foreach ($i in 1..20) { $f = [Test.Maus]::FindWindow([NullString]::Value, $titel); if ($f -ne [IntPtr]::Zero -and [Test.Maus]::IsWindowVisible($f)) { return $f }; Start-Sleep -Milliseconds 500 } # der Build-Rechner ist mal schneller, mal langsamer
     if ($f -eq [IntPtr]::Zero -or -not [Test.Maus]::IsWindowVisible($f)) { throw "Das Fenster '$titel' ist nicht aufgegangen." }
     $f
 }
@@ -499,9 +500,39 @@ if ($touch) { Write-Host "::warning::Touch auf dem Build-Rechner nicht prüfbar:
 Menue 4; Pruefen 'extras-1'; Zu
 Beenden
 
+# Zahlen am Symbol, Blinken und Fensterplätze
+function WartenAuf($titel) { foreach ($i in 1..30) { Start-Sleep 1; $f = [Test.Maus]::FindWindow([NullString]::Value, $titel); if ($f -ne [IntPtr]::Zero) { [Test.Maus]::ShowWindow($f, 5) | Out-Null; Write-Host "Fenster $titel nach $i s, sichtbar $([Test.Maus]::IsWindowVisible($f))"; return $f } }; Write-Host "Fenster $titel fehlt" }
+function Eintrag($name) { $ui.FindFirst('Children', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, $name)) }
+function Rahmen($titel) { $f = [Test.Maus]::FindWindow([NullString]::Value, $titel); $r = [Test.Maus+RECT]::new(); [Test.Maus]::GetWindowRect($f, [ref]$r) | Out-Null; $r }
+$flaeche = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea; $halb = [int]($flaeche.Width / 2)
+Lokal ''
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="Shortcut" Name="Post"><Target>%windir%\System32\WindowsPowerShell\v1.0\powershell.exe</Target></DockItem><DockItem Kind="Shortcut" Name="Info"><Target>%windir%\System32\msinfo32.exe</Target><Place Monitor="1" Left="50" Top="0" Width="50" Height="100" /></DockItem><DockItem Kind="Sequence" Name="Arbeitsplatz"><Children><DockItem Kind="Shortcut" Name="Info"><Target>%windir%\System32\msinfo32.exe</Target><Place Monitor="1" Left="0" Top="0" Width="50" Height="100" /></DockItem></Children></DockItem><DockItem Kind="Group" Name="Gruppe"><Children><DockItem Kind="Shortcut" Name="Post2"><Target>%windir%\System32\WindowsPowerShell\v1.0\powershell.exe</Target></DockItem></Children></DockItem></Children></Root></GirAncora>' -Encoding utf8
+$post = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.StartPosition = 'Manual'; `$f.SetBounds(700, 40, 260, 160); `$f.Text = '(7) Posteingang'; `$f.ShowDialog()"
+$h = WartenAuf '(7) Posteingang'
+Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 4
+[Test.Maus]::SetForegroundWindow([Test.Maus]::FindWindow('Shell_TrayWnd', [NullString]::Value)) | Out-Null; [Test.Maus]::FlashWindow($h, $true) | Out-Null; Start-Sleep 3
+$ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'))
+$hilfe = (Eintrag 'Post').Current.HelpText; Write-Host "Post: '$hilfe'"; Pruefen 'zahlen-1'; InsLog 'zahlen-1'
+if ($hilfe -notmatch '7') { Mangel 'Ungelesenes aus dem Fenstertitel fehlt.' } else { Write-Host 'OK: Ungelesenes' }
+if ($hilfe -notmatch 'Aufmerksamkeit') { Mangel 'Blinken in der Taskleiste wird nicht gemeldet.' } else { Write-Host 'OK: Blinken' }
+Stop-Process $post -Force
+$ort = (Eintrag 'Info').Current.BoundingRectangle
+[Test.Maus]::SetCursorPos([int]($ort.X + $ort.Width / 2), [int]($ort.Y + $ort.Height / 2)) | Out-Null; Start-Sleep 1; Bild 'hover-1'; InsLog 'hover-1'; [Test.Maus]::SetCursorPos(5, 5) | Out-Null
+(Eintrag 'Info').GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 9
+$r = Rahmen 'System Information'; Write-Host "Fensterplatz rechts: $($r.L),$($r.T) bis $($r.R),$($r.B) bei $flaeche"; Bild 'platz-1'; InsLog 'platz-1'
+if ([Math]::Abs($r.L - $flaeche.Left - $halb) -gt 12 -or [Math]::Abs($r.R - $flaeche.Right) -gt 12 -or [Math]::Abs($r.B - $flaeche.Bottom) -gt 12) { Mangel 'Das Fenster steht nicht in der rechten Hälfte.' } else { Write-Host 'OK: Fester Fensterplatz' }
+(Eintrag 'Arbeitsplatz').GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 5
+$r = Rahmen 'System Information'; Write-Host "Fensterplatz links: $($r.L),$($r.T) bis $($r.R),$($r.B)"
+if ([Math]::Abs($r.L - $flaeche.Left) -gt 12 -or [Math]::Abs($r.R - $flaeche.Left - $halb) -gt 12 -or @(Get-Process msinfo32).Count -ne 1) { Mangel 'Der Ablauf stellt den Arbeitsplatz nicht her.' } else { Write-Host 'OK: Arbeitsplatz im Ablauf' }
+Get-Process msinfo32 -ErrorAction Ignore | Stop-Process -Force
+foreach ($name in 'Info', 'Arbeitsplatz') {
+    $ort = (Eintrag $name).Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($ort.X + $ort.Width / 2), [int]($ort.Y + $ort.Height / 2)) | Out-Null; Start-Sleep 1
+    [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Tippen '{END}{UP}{ENTER}'; Pruefen "dialog-$name"; InsLog "dialog-$name"; Zu
+}
+Beenden
+
 # Glas: was sich hinter dem Dock ändert, scheint unscharf durch, und das Dock bleibt auf Bildschirmfotos
 function Farbe($x, $y) { $b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($x, $y, 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); $c }
-function WartenAuf($titel) { foreach ($i in 1..30) { Start-Sleep 1; $f = [Test.Maus]::FindWindow([NullString]::Value, $titel); if ($f -ne [IntPtr]::Zero) { [Test.Maus]::ShowWindow($f, 5) | Out-Null; Write-Host "Fenster $titel nach $i s, sichtbar $([Test.Maus]::IsWindowVisible($f))"; return $f } }; Write-Host "Fenster $titel fehlt" }
 function Flaeche($farbe) { Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.StartPosition = 'Manual'; `$f.SetBounds(60, 20, 900, 680); `$f.BackColor = '$farbe'; `$f.Text = 'Flaeche'; `$f.Add_Shown({ `$f.Activate() }); `$f.ShowDialog()" }
 Lokal ''
 Set-Content $datei "<GirAncora><Settings><Revision>3</Revision><Design>Windows11</Design><Theme>Light</Theme><BackOpacity>40</BackOpacity></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$notiz</Children></Root></GirAncora>" -Encoding utf8

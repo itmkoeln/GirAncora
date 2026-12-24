@@ -361,6 +361,36 @@
   <data name="TipTitle" xml:space="preserve"><value>İpucu</value></data>
   <data name="ShowTips" xml:space="preserve"><value>Arada bir ipucu göster</value></data>
   <data name="Tips" xml:space="preserve"><value>Bir gruba orta tıklayınca içindeki her şey başlar;Shift+tıklama var olan yerine yeni pencere açar;Ctrl+fare tekerleği saydamlığı değiştirir;Bir dizi birden çok programı sırayla başlatır: ortaya sağ tıklayın, Ekle;Arama para birimi çevirir: 20 usd in eur;Her dock'un kendi tasarımı olabilir: Dock'ları yönet;Her şeyi tek dosyaya kaydedin: Veriler ve yedekleme, Dışa aktar;Kilit, ses veya ekran görüntüsünü dock'a ekleyin: Ekle, Sistem işlemleri</value></data>
+  <data name="BadgeWindows" xml:space="preserve"><value>Simgede açık pencere sayısı</value></data>
+  <data name="BadgeUnread" xml:space="preserve"><value>Simgede okunmamış sayısı (pencere başlığından)</value></data>
+  <data name="BadgeAttention" xml:space="preserve"><value>Program görev çubuğunda yanıp söndüğünde uyar</value></data>
+  <data name="AccessUnread" xml:space="preserve"><value>{0} okunmamış</value></data>
+  <data name="AccessAttention" xml:space="preserve"><value>ilgi bekliyor</value></data>
+  <data name="WindowPlace" xml:space="preserve"><value>Pencere konumu</value></data>
+  <data name="PlaceNone" xml:space="preserve"><value>Program belirler</value></data>
+  <data name="PlaceMax" xml:space="preserve"><value>Ekranı kaplar</value></data>
+  <data name="PlaceLeft" xml:space="preserve"><value>Sol yarı</value></data>
+  <data name="PlaceRight" xml:space="preserve"><value>Sağ yarı</value></data>
+  <data name="PlaceTop" xml:space="preserve"><value>Üst yarı</value></data>
+  <data name="PlaceBottom" xml:space="preserve"><value>Alt yarı</value></data>
+  <data name="PlaceTopLeft" xml:space="preserve"><value>Sol üst çeyrek</value></data>
+  <data name="PlaceTopRight" xml:space="preserve"><value>Sağ üst çeyrek</value></data>
+  <data name="PlaceBottomLeft" xml:space="preserve"><value>Sol alt çeyrek</value></data>
+  <data name="PlaceBottomRight" xml:space="preserve"><value>Sağ alt çeyrek</value></data>
+  <data name="PlaceThird1" xml:space="preserve"><value>Sol üçte bir</value></data>
+  <data name="PlaceThird2" xml:space="preserve"><value>Orta üçte bir</value></data>
+  <data name="PlaceThird3" xml:space="preserve"><value>Sağ üçte bir</value></data>
+  <data name="PlaceCenter" xml:space="preserve"><value>Ortalanmış</value></data>
+  <data name="PlaceOwn" xml:space="preserve"><value>Özel ölçüler…</value></data>
+  <data name="PlaceMonitor" xml:space="preserve"><value>Monitör {0}</value></data>
+  <data name="PlaceMonitorMouse" xml:space="preserve"><value>Farenin olduğu monitör</value></data>
+  <data name="PlaceX" xml:space="preserve"><value>Sol</value></data>
+  <data name="PlaceY" xml:space="preserve"><value>Üst</value></data>
+  <data name="PlaceW" xml:space="preserve"><value>Genişlik</value></data>
+  <data name="PlaceH" xml:space="preserve"><value>Yükseklik</value></data>
+  <data name="PlaceRemember" xml:space="preserve"><value>Geçerli pencere konumunu anımsa</value></data>
+  <data name="PlaceForget" xml:space="preserve"><value>Pencere konumunu unut</value></data>
+  <data name="SeqCapture" xml:space="preserve"><value>Açık pencereleri konumlarıyla ekle</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>
