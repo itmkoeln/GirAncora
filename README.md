@@ -23,6 +23,17 @@ Rechtsklick auf das Projekt > **Veröffentlichen**, dann ein Profil wählen:
 
 Zielsysteme: Windows 10 ab 1607, Windows 11, Windows Server 2016, 2019, 2022, 2025 mit Desktopdarstellung (nicht Server Core).
 
+### Neue Version veröffentlichen
+
+In Visual Studio ein Tag wie `v1.0.0` anlegen und pushen, oder:
+
+```
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+GitHub baut daraus die EXE-Dateien, testet den Start auf Windows und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
+
 ## Bedienung
 
 | Aktion | Wirkung |
