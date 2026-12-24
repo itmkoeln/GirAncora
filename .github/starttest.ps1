@@ -165,12 +165,16 @@ Starten; Pruefen 'terminal-1-ergaenzt'
 if ((TerminalImDock) -ne [int]$terminal) { throw 'Windows Terminal wurde beim Update nicht ergänzt.' }
 if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Das Update hat den abgeschalteten Autostart wieder eingeschaltet.' }
 if ($terminal) {
-    # Per Suche starten, wie es ein Benutzer täte
+    # Per Suche starten, wie es ein Benutzer täte. Der Build-Rechner benutzt evtl. selbst ein Terminal: nur neue Prozesse zählen.
+    $vorhanden = @(Get-Process WindowsTerminal -ErrorAction Ignore | ForEach-Object Id)
     [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2
     [System.Windows.Forms.SendKeys]::SendWait('terminal'); Start-Sleep 1; Bild 'terminal-2-suche'
     [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 8; Pruefen 'terminal-3-gestartet'
-    if (-not (Get-Process WindowsTerminal -ErrorAction Ignore)) { throw 'Windows Terminal ist nicht gestartet.' }
-    Get-Process WindowsTerminal | Stop-Process -Force
+    $neue = @(Get-Process WindowsTerminal -ErrorAction Ignore | Where-Object Id -notin $vorhanden)
+    $klasse = [System.Text.StringBuilder]::new(200); [Test.Maus]::GetClassName([Test.Maus]::GetForegroundWindow(), $klasse, 200) | Out-Null
+    Write-Host "Terminal: vorher $($vorhanden.Count) Prozesse, neu $($neue.Count), aktives Fenster '$klasse'"
+    if (-not $neue -and "$klasse" -notlike 'CASCADIA_HOSTING*') { throw 'Windows Terminal ist nicht gestartet.' }
+    $neue | Stop-Process -Force
 }
 Stop-Process $prozess; $prozess.WaitForExit()
 
