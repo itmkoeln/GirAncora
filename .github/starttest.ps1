@@ -476,7 +476,7 @@ Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 5; Pruefen 'anz
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'))
 $teile = @($ui.FindAll('Children', [Windows.Automation.Condition]::TrueCondition)); $namen = $teile | ForEach-Object { $_.Current.Name }
-Write-Host "Screenreader: '$($ui.Current.Name)' mit: $($namen -join ' | ')"
+Write-Host "Screenreader: '$($ui.Current.Name)' $($ui.Current.FrameworkId) $($ui.Current.ControlType.ProgrammaticName) mit: $($namen -join ' | ')"
 if ($namen -notcontains 'Zeichentabelle' -or $namen -notcontains 'Info') { Mangel 'Screenreader sieht die Einträge nicht.' } else { Write-Host 'OK: Screenreader' }
 
 DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'anzeige-2-vorschau'; InsLog 'anzeige-2-vorschau'
@@ -495,7 +495,7 @@ $vorher = $ui.FindFirst('Children', [Windows.Automation.PropertyCondition]::new(
 $touch = [Test.Maus]::Wischen($mitteX, $mitteY, 120, 0.4, 2.0); Start-Sleep 2; Bild 'touch-1'
 $danach = $ui.FindFirst('Children', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, 'Info')).Current.BoundingRectangle
 Write-Host "Touch: '$touch', Info vorher $vorher, danach $danach"
-if ($touch) { Write-Host "::warning::Touch auf dem Build-Rechner nicht prüfbar: $touch" } elseif ($vorher -eq $danach) { Mangel 'Wischen dreht den Ring nicht.' } else { Write-Host 'OK: Touch' }
+if ($touch) { Write-Host "::warning::Touch auf dem Build-Rechner nicht prüfbar: $touch" } elseif (-not $vorher -or -not $danach -or $vorher -eq $danach) { Mangel 'Wischen dreht den Ring nicht.' } else { Write-Host 'OK: Touch' }
 Menue 4; Pruefen 'extras-1'; Zu
 Beenden
 

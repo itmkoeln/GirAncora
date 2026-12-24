@@ -105,7 +105,7 @@ namespace GirAncora
 
             _anim = new FramePacer(ui);
             _anim.Tick += Animate;
-            _watch.Tick += (s, e) => WatchOutsideClick();
+            _watch.Tick += (s, e) => { WatchOutsideClick(); WatchPointer(); };
             _longPress.Tick += (s, e) => OnLongPress();
             _menu.Closed += (s, e) => { _menuOpen = false; _giveBackAt = DateTime.UtcNow.AddMilliseconds(400); };
             IntPtr force = Handle; // Fenster sofort anlegen, damit Post/Invoke von Anfang an funktionieren
@@ -236,6 +236,8 @@ namespace GirAncora
         {
             if (m.Msg == Native.WM_DPICHANGED) return; // Größe wird hier selbst berechnet
             if (m.Msg == 0x21) { m.Result = new IntPtr(3); return; } // WM_MOUSEACTIVATE: Klick ausführen, ohne dem anderen Programm den Fokus zu nehmen
+            // UI Automation: null heißt, Windows baut den Baum aus DockAccessible. Der eigene Anbieter von WinForms kennt dessen Kinder nicht.
+            if (m.Msg == 0x3D && unchecked((int)(long)m.LParam) == -25) { m.Result = IntPtr.Zero; return; }
             base.WndProc(ref m);
         }
 
@@ -773,7 +775,7 @@ namespace GirAncora
             _dpi = _scale = Native.ScaleAt(_center);
             Size size = Size.Empty;
             Settings look = Labels == S.Labels ? S : S.WithLabels();
-            if (_cells.Any(c => c.Item.Preview != null)) { look = look.Clone(); look.IconSize = Math.Min(200, look.IconSize * 2); look.InnerRadius = Math.Max(look.InnerRadius, 150); }
+            if (_cells.Any(c => c.Item.Preview != null)) { look = look.Clone(); look.IconSize = Math.Min(200, look.IconSize * 2); look.InnerRadius = Math.Max(look.InnerRadius, 130 + look.IconSize / 2); }
             for (int pass = 0; pass < 3; pass++)
             {
                 _layout = new DockLayout(_cells.Count, look, _scale);
@@ -1889,6 +1891,13 @@ namespace GirAncora
         }
 
         private bool OverHub(PointF p) { return Distance(p, PointF.Empty) <= _layout.HubRadius; }
+
+        /// <summary>Erscheint das Dock unter dem Zeiger, meldet Windows dessen Verlassen nicht immer; dann bliebe die Mitte hervorgehoben.</summary>
+        private void WatchPointer()
+        {
+            if (!Visible || _keyboardFocus || _menuOpen || _dragging || _gesture || _hot == null && !_hubHot) return;
+            if (!Bounds.Contains(Cursor.Position)) UpdateHot(new PointF(float.MaxValue / 4, 0));
+        }
 
         private void UpdateHot(PointF p, bool animate = true)
         {
