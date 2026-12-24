@@ -6,7 +6,7 @@ Lançador circular de programas para Windows 10, 11 e Windows Server 2016 a 2025
 
 **Acesso rápido em vez de um menu Iniciar sobrecarregado:** os seus programas, pastas e ligações mais importantes estão num círculo, à distância de uma tecla. Sem publicidade, sem sugestões, sem conta.
 
-**[Transferir a versão mais recente](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)** · [Site](https://itmkoeln.github.io/GirAncora/pt/)
+**[Transferir a versão mais recente](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
 
 O nome junta as palavras italianas *giro* (círculo) e *ancora* (âncora); «gira ancora» significa «continua a girar». A ideia vem do Circle Dock, o código é totalmente novo.
 

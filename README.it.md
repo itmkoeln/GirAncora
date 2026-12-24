@@ -6,7 +6,7 @@ Avvio rapido circolare dei programmi per Windows 10, 11 e Windows Server dal 201
 
 **Accesso rapido invece di un menu Start sovraccarico:** i programmi, le cartelle e i link più importanti stanno in un cerchio, a un tasto di distanza. Niente pubblicità, niente suggerimenti, nessun account.
 
-**[Scarica l'ultima versione](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)** · [Sito web](https://itmkoeln.github.io/GirAncora/it/)
+**[Scarica l'ultima versione](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
 
 Il nome unisce *giro* e *ancora*: l'ancora a cui si aggancia un dock, ma anche «gira ancora», cioè continua a girare. L'idea viene da Circle Dock, il codice è completamente nuovo.
 

@@ -6,7 +6,7 @@ Windows 10, 11 ve Windows Server 2016–2025 için dairesel program başlatıcı
 
 **Kalabalık Başlat menüsü yerine hızlı erişim:** en önemli programlarınız, klasörleriniz ve bağlantılarınız bir dairede, tek tuş uzağınızda. Reklam yok, öneri yok, hesap yok.
 
-**[Son sürümü indir](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)** · [Web sitesi](https://itmkoeln.github.io/GirAncora/tr/)
+**[Son sürümü indir](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
 
 Adı İtalyanca *giro* (daire) ve *ancora* (çapa) sözcüklerinden gelir; “gira ancora” “dönmeye devam ediyor” demektir. Fikir Circle Dock'tan gelir, kod tamamen yenidir.
 

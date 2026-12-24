@@ -6,7 +6,7 @@ Kreisförmiger Programmstarter für Windows 10, 11 und Windows Server 2016 bis 2
 
 **Schnellzugriff statt überladenem Startmenü:** Deine wichtigsten Programme, Ordner und Links liegen in einem Kreis, eine Taste entfernt. Keine Werbung, keine Vorschläge, kein Konto.
 
-**[Neueste Version herunterladen](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)** · [Webseite](https://itmkoeln.github.io/GirAncora/)
+**[Neueste Version herunterladen](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
 
 Der Name verbindet italienisch *giro* (Kreis) und *ancora* (Anker); „gira ancora“ heißt „dreht sich weiter“. Die Idee stammt von Circle Dock, der Code ist vollständig neu.
 

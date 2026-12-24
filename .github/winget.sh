@@ -44,7 +44,7 @@ Publisher: Thomas Müller (itm)
 PublisherUrl: https://github.com/itmkoeln
 PublisherSupportUrl: https://github.com/itmkoeln/GirAncora/issues
 PackageName: GirAncora
-PackageUrl: https://itmkoeln.github.io/GirAncora/
+PackageUrl: https://github.com/itmkoeln/GirAncora
 License: MIT
 LicenseUrl: https://github.com/itmkoeln/GirAncora/blob/master/LICENSE.txt
 Copyright: © 2026 Thomas Müller (itm)
