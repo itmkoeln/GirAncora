@@ -72,6 +72,7 @@ namespace GirAncora
     }
 
     /// <summary>Ein zusätzliches Dock neben dem Standard-Dock.</summary>
+    [XmlInclude(typeof(PolicyDock))]
     public class DockPage
     {
         [XmlAttribute] public string Id { get; set; } = Guid.NewGuid().ToString("N").Substring(0, 8);
@@ -140,18 +141,18 @@ namespace GirAncora
             try
             {
                 DockConfig config = _config();
-                DockPage[] pages = config.Docks.ToArray();
+                DockPage[] pages = config.Pages.ToArray();
                 if (!config.Settings.AutoSwitch || pages.All(p => p.Rules.Count == 0)) { _last = null; return; }
                 List<RuleKind> kinds = pages.SelectMany(p => p.Rules).Select(r => r.Kind).Distinct().ToList();
                 var now = new Surroundings { Monitors = Screen.AllScreens.Length, RemoteDesktop = SystemInformation.TerminalServerSession };
                 if (kinds.Contains(RuleKind.Battery)) now.Battery = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Offline;
                 if (kinds.Contains(RuleKind.Network)) now.Networks = Networks.Connected();
                 if (kinds.Contains(RuleKind.Program)) now.Program = _program = AppWindows.ForegroundProgram() ?? _program;
-                string id = pages.FirstOrDefault(p => p.Matches(now))?.Id ?? "";
+                string id = pages.FirstOrDefault(p => p.Matches(now))?.Id ?? config.DefaultId;
                 if (id == _last) return;
                 bool first = _last == null;
                 _last = id;
-                if (first && id.Length == 0) return; // beim Start ohne passende Bedingung bleibt das zuletzt gewählte Dock
+                if (first && id == config.DefaultId) return; // beim Start ohne passende Bedingung bleibt das zuletzt gewählte Dock
                 _ui.Post(_ => _choose(id), null);
             }
             catch (InvalidOperationException) { } // Liste wurde gerade bearbeitet: beim nächsten Mal

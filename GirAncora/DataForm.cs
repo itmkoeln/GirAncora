@@ -58,19 +58,23 @@ namespace GirAncora
             Head(t, L.T("DataFolder"), LocalState.Portable ? L.T("DataFolderPortable") : L.T("DataFolderHint"));
             t.Controls.Add(_data, 0, t.RowCount);
             Button change = SmallButton(L.T("ChangeFolder"), ChangeData);
-            change.Enabled = !LocalState.Portable;
+            change.Enabled = !LocalState.Portable && !Policy.Current.IsOff(Policy.DataFolder) && !Policy.Current.IsLocked("DataFolder");
             t.Controls.Add(change, 1, t.RowCount++);
 
             Head(t, L.T("Backup"), L.T("BackupHint"));
             t.Controls.Add(_backup, 0, t.RowCount);
-            t.Controls.Add(SmallButton(L.T("ChangeFolder"), ChangeBackup), 1, t.RowCount++);
-            Wide(t, SmallButton(L.T("Restore"), Restore));
+            Button backup = SmallButton(L.T("ChangeFolder"), ChangeBackup), restore = SmallButton(L.T("Restore"), Restore);
+            backup.Enabled = !Policy.Current.IsLocked("BackupFolder");
+            t.Controls.Add(backup, 1, t.RowCount++);
+            Wide(t, restore);
 
             Head(t, L.T("Transfer"), L.T("TransferHint"));
             var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
             row.Controls.Add(SmallButton(L.T("Export"), Export));
             row.Controls.Add(SmallButton(L.T("Import"), () => Import(null)));
             Wide(t, row);
+            row.Enabled = restore.Enabled = !Policy.Current.IsOff(Policy.Import);
+            if (Policy.Current.Active) Wide(t, new Label { Text = L.T("Managed"), AutoSize = true, Tag = "hinweis", Margin = new Padding(3, 12, 3, 0) });
 
             var bottom = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, Dock = DockStyle.Bottom, AutoSize = true, Padding = new Padding(8) };
             var close = new Button { Text = L.T("Close"), DialogResult = DialogResult.OK, AutoSize = true, MinimumSize = new Size(90, 28) };

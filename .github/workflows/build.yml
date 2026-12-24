@@ -163,5 +163,8 @@ jobs:
           | GirAncora-$version-x64.exe | Portable: 10, 11, Server 2016–2025 |
           | GirAncora-$version-ARM64.exe | Portable: ARM |
           | GirAncora-$version-x64-klein.exe | Portable: x64 + [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0) |
+          | GirAncora-$version-Richtlinien.zip | Gruppenrichtlinien / Group Policy (ADMX) |
           TEXT
+          # ADMX-Vorlage und Anleitung für Administratoren
+          cp ADMIN.md ADMIN.en.md Richtlinien/ && (cd Richtlinien && zip -qr "../ausgabe/GirAncora-$version-Richtlinien.zip" .)
           gh release create "$TAG" ausgabe/* --repo itmkoeln/GirAncora-Releases --title "GirAncora ${TAG#v}" --notes-file text.md "${vorab[@]}"

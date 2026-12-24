@@ -79,6 +79,27 @@ namespace GirAncora
         [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hwnd);
         [DllImport("user32.dll")] public static extern bool SetWindowDisplayAffinity(IntPtr hwnd, int affinity);
         [DllImport("dwmapi.dll")] public static extern int DwmFlush();
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        public struct SHFILEOPSTRUCT
+        {
+            public IntPtr Window; public int Function;
+            [MarshalAs(UnmanagedType.LPWStr)] public string From;
+            [MarshalAs(UnmanagedType.LPWStr)] public string To;
+            public short Flags;
+            [MarshalAs(UnmanagedType.Bool)] public bool Aborted;
+            public IntPtr Mappings;
+            [MarshalAs(UnmanagedType.LPWStr)] public string Title;
+        }
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHFileOperationW")] public static extern int SHFileOperation(ref SHFILEOPSTRUCT op);
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = false)] public static extern void SHCreateItemFromParsingName(string path, IntPtr context, ref Guid iid, [MarshalAs(UnmanagedType.IUnknown)] out object item);
+        [DllImport("shell32.dll", PreserveSig = false)] public static extern void SHCreateShellItemArrayFromShellItem([MarshalAs(UnmanagedType.IUnknown)] object item, ref Guid iid, [MarshalAs(UnmanagedType.IUnknown)] out object array);
+        [DllImport("shlwapi.dll", CharSet = CharSet.Unicode, EntryPoint = "AssocQueryStringW")] public static extern int AssocQueryString(int flags, int type, string assoc, string extra, StringBuilder result, ref int length);
+        [DllImport("user32.dll")] public static extern IntPtr GetShellWindow();
+        [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr hwnd, IntPtr dc, int flags);
+        [DllImport("user32.dll")] public static extern IntPtr GetMessageExtraInfo();
+        [DllImport("user32.dll")] public static extern void mouse_event(int flags, int dx, int dy, int data, IntPtr extra);
+        [StructLayout(LayoutKind.Sequential)] public struct XINPUT_STATE { public int Packet; public ushort Buttons; public byte LeftTrigger, RightTrigger; public short LeftX, LeftY, RightX, RightY; }
+        [DllImport("xinput1_4.dll")] public static extern int XInputGetState(int index, out XINPUT_STATE state);
         [DllImport("user32.dll")] public static extern bool LockWorkStation();
         [DllImport("user32.dll")] public static extern void keybd_event(byte key, byte scan, int flags, IntPtr extra);
         [DllImport("shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHEmptyRecycleBinW")] public static extern int SHEmptyRecycleBin(IntPtr hwnd, string root, int flags);

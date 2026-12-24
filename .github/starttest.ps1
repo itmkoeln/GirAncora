@@ -16,6 +16,17 @@ public struct RECT { public int L, T, R, B; }
 [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] public static extern int GetWindowLong(System.IntPtr fenster, int index);
 [DllImport("user32.dll")] public static extern System.IntPtr GetWindow(System.IntPtr fenster, int art);
 [DllImport("user32.dll")] public static extern System.IntPtr GetForegroundWindow();
+[StructLayout(LayoutKind.Sequential)] struct PTI { public int type; public uint id, frame; public int flags; public System.IntPtr dev, wnd; public int x, y, hx, hy, rx, ry, hrx, hry; public uint time, hist; public int input; public uint keys; public ulong perf; public int change; }
+[StructLayout(LayoutKind.Sequential)] struct TI { public PTI p; public int flags, mask; public RECT contact, raw; public uint orient, pressure; }
+[DllImport("user32.dll", SetLastError = true)] static extern bool InitializeTouchInjection(uint n, uint mode);
+[DllImport("user32.dll", SetLastError = true)] static extern bool InjectTouchInput(uint n, [In] TI[] c);
+static bool Finger(int x, int y, int flags) { var t = new TI(); t.p.type = 2; t.p.id = 0; t.p.x = x; t.p.y = y; t.p.flags = flags; t.mask = 7; t.contact = new RECT { L = x - 2, T = y - 2, R = x + 2, B = y + 2 }; t.orient = 90; t.pressure = 32000; return InjectTouchInput(1, new[] { t }); }
+public static string Wischen(int cx, int cy, int radius, double von, double bis) {
+    if (!InitializeTouchInjection(1, 1)) return "kein Touch (" + Marshal.GetLastWin32Error() + ")";
+    for (int i = 0; i <= 24; i++) { double w = von + (bis - von) * i / 24; if (!Finger(cx + (int)(System.Math.Cos(w) * radius), cy + (int)(System.Math.Sin(w) * radius), i == 0 ? 0x10006 : 0x20006)) return "Fehler " + Marshal.GetLastWin32Error() + " bei " + i; System.Threading.Thread.Sleep(25); }
+    return Finger(cx + (int)(System.Math.Cos(bis) * radius), cy + (int)(System.Math.Sin(bis) * radius), 0x40000) ? "" : "Fehler beim Abheben";
+}
+[DllImport("user32.dll")] public static extern bool SetForegroundWindow(System.IntPtr fenster);
 [DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr fenster, int art);
 [DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr fenster);
 [DllImport("user32.dll")] public static extern void keybd_event(byte taste, byte scan, int flags, System.IntPtr extra);
@@ -90,11 +101,12 @@ function Fenster($titel) {
     $f
 }
 # Menü über der Dockmitte öffnen; $eintrag zählt ab 0, Trennlinien nicht mitgezählt
+# 60 bis 69: Untermenü Hilfe
 function Menue([int]$eintrag = -1) {
     [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep -Milliseconds 400
     [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1
     if ($eintrag -ge 0) {
-        [System.Windows.Forms.SendKeys]::SendWait($(if ($eintrag) { '{HOME}' + '{DOWN}' * $eintrag } else { '{HOME}{RIGHT}' })); Start-Sleep -Milliseconds 300 # 0 = Hinzufügen > Installierte App
+        [System.Windows.Forms.SendKeys]::SendWait($(if ($eintrag -ge 60) { '{END}{UP}{UP}{RIGHT}' + '{DOWN}' * ($eintrag - 60) } elseif ($eintrag) { '{HOME}' + '{DOWN}' * $eintrag } else { '{HOME}{RIGHT}' })); Start-Sleep -Milliseconds 300 # 0 = Hinzufügen > Installierte App
         [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 3
     }
 }
@@ -123,9 +135,9 @@ function InsLog($name) {
     for ($i = 0; $i -lt $text.Length; $i += 900) { Write-Host "BILD $name $($text.Substring($i, [Math]::Min(900, $text.Length - $i)))" }
 }
 function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
-function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2 }
+function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2; [Test.Maus]::Kuerzel([byte[]](0x11, 0x10, 0x46)); Start-Sleep 1 } # holen und Suche öffnen
 function Tippen($text) { [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
-function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone>$inhalt</LocalState>" -Encoding utf8 }
+function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen>$inhalt</LocalState>" -Encoding utf8 }
 
 # 1. Erststart mit Standardeinträgen in der Sprache von Windows
 Remove-Item $daten, $lokal -Recurse -Force -ErrorAction Ignore
@@ -136,9 +148,9 @@ if ($windows -notin 'de', 'en', 'it', 'es', 'pt', 'tr') { $windows = 'en' }
 Pruefen 'start-0-einrichtung'
 Fenster (Text $windows 'SetupTitle') | Out-Null
 if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostart ist schon vor der Antwort eingeschaltet.' }
-Tippen '{ENTER}'
+Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'start-0-tour'; InsLog 'start-0-tour'; Fenster (Text $windows 'TourTitle') | Out-Null; Tippen '{ENTER}{ENTER}{ENTER}{ENTER}'; Bild 'start-0-tour-ende'; Tippen '{ENTER}'
 $antworten = Get-Content (Join-Path $lokal 'Local.xml') -Raw
-if ($antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
+if ($antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
 $sicherung = [regex]::Match($antworten, '<BackupFolder>(.+?)</BackupFolder>').Groups[1].Value
 if (-not (Get-ChildItem $sicherung -Filter '*.girancora' -ErrorAction Ignore)) { throw "Keine Sicherung in '$sicherung'." }
 Write-Host "Einrichtung geprüft, Sicherung in $sicherung"
@@ -211,6 +223,7 @@ if ($terminal) {
     # Per Suche starten, wie es ein Benutzer täte. Der Build-Rechner benutzt evtl. selbst ein Terminal: nur neue Prozesse zählen.
     $vorhanden = @(Get-Process WindowsTerminal -ErrorAction Ignore | ForEach-Object Id)
     [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2
+    [Test.Maus]::Kuerzel([byte[]](0x11, 0x10, 0x46)); Start-Sleep 1
     [System.Windows.Forms.SendKeys]::SendWait('terminal'); Start-Sleep 1; Bild 'terminal-2-suche'
     [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 8; Pruefen 'terminal-3-gestartet'
     $neue = @(Get-Process WindowsTerminal -ErrorAction Ignore | Where-Object Id -notin $vorhanden)
@@ -243,6 +256,46 @@ Tippen '{TAB}'; Tippen '{ENTER}'; Pruefen 'fenster-3-gewaehlt'
 if ((Zeichentabellen).Count -ne 2 -or (Vorn) -notin (Zeichentabellen).Id) { Mangel 'Die Auswahl im Fensterring holt das Fenster nicht nach vorn.' }
 Get-Process charmap | Stop-Process -Force; Start-Sleep 1
 Write-Host 'OK: Fensterwechsel'
+
+# Suche rechnet und findet Windows-Einstellungen; Ergebnis landet in der Zwischenablage
+Set-Clipboard 'leer'; DockNachVorn; Tippen '12*7'; Bild 'rechnen-1'; Tippen '{ENTER}'; $ab = Get-Clipboard
+if ($ab -ne '84') { Mangel "Rechnen: '$ab' statt 84." } else { Write-Host 'OK: Rechnen' }
+DockNachVorn; Tippen '10 eur in usd'; Bild 'rechnen-2-waehrung'; Tippen '{ESC}'
+if (Test-Path (Join-Path $lokal 'Kurse.xml')) { Mangel 'Kurse wurden ohne Zustimmung geladen.' }
+
+# Zuletzt benutzte Dateien: mit Notepad öffnen, dann langer Druck auf das Symbol
+$notizen = Join-Path $env:TEMP 'girancora notiz.txt'; Set-Content $notizen 'Hallo'
+Beenden
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="Shortcut" Name="Editor"><Target>%windir%\System32\notepad.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+(New-Object -ComObject Shell.Application).ShellExecute($notizen); Start-Sleep 4
+$link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Recent')) 'girancora notiz.txt.lnk')); $link.TargetPath = $notizen; $link.Save()
+Get-Process notepad -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
+Starten
+[Test.Maus]::SetCursorPos($mitteX, $mitteY - 120) | Out-Null; Start-Sleep 1
+[Test.Maus]::mouse_event(2, 0, 0, 0, 0); Start-Sleep 1; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 4; Bild 'dateien-1-ring'; InsLog 'dateien-1-ring'
+if (Get-Process notepad -ErrorAction Ignore) { Mangel 'Langer Druck startet das Programm, statt die Dateien zu zeigen.' }
+[Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 5; Bild 'dateien-2-offen'
+if (-not (Get-Process notepad -ErrorAction Ignore | Where-Object MainWindowTitle -like '*girancora notiz*')) { Mangel 'Die zuletzt benutzte Datei wurde nicht geöffnet.' } else { Write-Host 'OK: Zuletzt benutzte Dateien' }
+Get-Process notepad -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
+Beenden
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="Shortcut" Name="Zeichentabelle"><Target>%windir%\System32\charmap.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten
+
+# Fokus: nie von selbst. Ein Fenster schließt, ein Symbol wird angeklickt: Das Dock bleibt inaktiv, Tippen löst nichts aus.
+$alt = Start-Process charmap.exe -PassThru; Start-Sleep 3
+[Test.Maus]::SetForegroundWindow($alt.MainWindowHandle) | Out-Null; Start-Sleep 1; Write-Host "Vorn vor dem Schließen: $((Get-Process -Id (Vorn)).Name)"
+Stop-Process $alt -Force; Start-Sleep 2; Bild 'fokus-1'; Write-Host "Vorn danach: $((Get-Process -Id (Vorn)).Name)"
+if ((Vorn) -eq $prozess.Id) { Mangel 'Das Dock bekommt den Fokus, wenn ein Fenster schließt.' }
+[Test.Maus]::SetCursorPos($mitteX + 100, $mitteY + 30) | Out-Null; Start-Sleep 1
+[Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1
+if ((Vorn) -eq $prozess.Id) { Mangel 'Ein Klick neben die Symbole gibt dem Dock den Fokus.' }
+[Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep 1
+[Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1; Bild 'fokus-2-mitte'
+if ((Vorn) -ne $prozess.Id) { Mangel 'Ein Klick in die Mitte holt das Dock nicht.' }
+Tippen 'zeichent'; Tippen '{ENTER}'; Start-Sleep 3
+if ((Zeichentabellen).Count -ne 1) { Mangel 'Suche nach Klick in die Mitte startet nichts.' }
+Get-Process charmap -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
+Write-Host 'OK: Fokus'
 
 # Suche findet installierte Apps, die nicht im Dock sind, und bietet danach das Anheften an
 $vorhanden = @(Get-Process msinfo32 -ErrorAction Ignore).Count
@@ -383,6 +436,69 @@ if ($netz) {
     Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 5; DockIst 'netz' "Bedingung Netzwerk '$netz'"; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 25 | Write-Host; Beenden
 }
 
+# Vorgaben für Firmen: Datei neben dem Programm verweist aufs "Netzlaufwerk", Gruppen, Sperren, offline, Richtlinie
+$neben = Join-Path (Split-Path (Resolve-Path $Exe)) 'GirAncora.policy.xml'; $netzdatei = Join-Path $env:TEMP 'girancora-vorgabe.xml'
+$ich = [Security.Principal.WindowsIdentity]::GetCurrent().Groups | Where-Object { $_.Value -eq 'S-1-5-32-544' } | Select-Object -First 1
+Set-Content $neben "<GirAncoraPolicy Source=`"$netzdatei`" />" -Encoding utf8
+Set-Content $netzdatei ('<GirAncoraPolicy OwnDocks="false" Disable="System:Mute"><Setting Name="Design" Value="Flat" /><Setting Name="Language" Value="es" /><Docks><Dock Id="fremd" Groups="S-1-5-21-1-2-3-4"><Root Kind="Group" Name="Fremd"><Children>' + $notiz + '</Children></Root></Dock><Dock Id="alle" Groups="Administrators;S-1-5-32-544"><Root Kind="Group" Name="Firma"><Children>' + $notiz + '<DockItem Kind="System" Name="Stumm"><Target>Mute</Target></DockItem></Children></Root></Dock></Docks></GirAncoraPolicy>') -Encoding utf8
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Design>Glow</Design></Settings><Root Kind="Group" Name="Dock" /></GirAncora>' -Encoding utf8
+Starten; Bild 'firma-1'; InsLog 'firma-1'
+$bericht = ''; Menue 61; $titel = Text 'es' 'ReportTitle'
+if ([Test.Maus]::FindWindow([NullString]::Value, $titel) -ne [IntPtr]::Zero) { $bericht = [Test.Maus]::TextIn((Fenster $titel)) } else { Mangel 'Firma: Menü oder Sprache nicht wie vorgegeben.' }
+Zu; Write-Host ([regex]::Match($bericht, 'Policy: .*').Value)
+if ($bericht -notmatch 'Flat') { Mangel 'Firma: vorgegebenes Design gilt nicht.' }
+DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Start-Sleep 3
+if ((Zeichentabellen).Count -ne 1) { Mangel 'Firma: Das Firmen-Dock startet nichts.' } else { Write-Host 'OK: Firmen-Dock nach Gruppe' }
+Get-Process charmap -ErrorAction Ignore | Stop-Process -Force
+Beenden
+if ((Get-Content $datei -Raw) -match 'Firma') { Mangel 'Firma: Das Firmen-Dock wurde beim Benutzer gespeichert.' }
+Remove-Item $netzdatei; Starten; Bild 'firma-2-offline'; Menue 61
+$da = [Test.Maus]::FindWindow([NullString]::Value, $titel); if ($da -eq [IntPtr]::Zero -or [Test.Maus]::TextIn($da) -notmatch 'offline') { Mangel 'Firma: Ohne Netzlaufwerk gilt der letzte Stand nicht.' } else { Write-Host 'OK: Vorgaben offline' }
+Zu; Beenden
+# Richtlinie gewinnt vor der Datei
+$rl = 'HKCU:\Software\Policies\itmkoeln\GirAncora'
+New-Item "$rl\Settings" -Force | Out-Null; Set-ItemProperty "$rl\Settings" Language 'it'; Set-ItemProperty $rl DisableUpdates 1 -Type DWord
+Starten; Menue 61
+if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'it' 'ReportTitle')) -eq [IntPtr]::Zero) { Mangel 'Firma: Die Gruppenrichtlinie gewinnt nicht vor der Datei.' } else { Write-Host 'OK: Gruppenrichtlinie' }
+# ohne Hinzufügen ist 3 = Einstellungen; das zeigt zugleich, dass sich das Firmen-Dock nicht ändern lässt
+Zu; Menue 3; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'it' 'SettingsTitle')) -eq [IntPtr]::Zero) { Mangel 'Firma: Das Firmen-Dock lässt sich ändern.' } else { Write-Host 'OK: Firmen-Dock gesperrt' }
+Pruefen 'firma-3-einstellungen'; InsLog 'firma-3-einstellungen'; Zu
+Beenden
+Remove-Item 'HKCU:\Software\Policies\itmkoeln' -Recurse -Force; Remove-Item $neben -Force; Remove-Item $lokal -Recurse -Force
+
+# Anzeigen: Punkte bei laufenden Programmen, Uhr, Status, Vorschau im Fensterring
+Lokal ''
+Set-Content $datei ('<GirAncora><Settings><Revision>4</Revision><Language>de</Language><HubClock>true</HubClock><HubDate>true</HubDate><HubNetwork>true</HubNetwork><HubVolume>true</HubVolume><HubBattery>true</HubBattery><ShowPreviews>true</ShowPreviews><MiddleMouse>Gesture</MiddleMouse></Settings><Root Kind="Group" Name="Dock"><Children>' + $notiz + '<DockItem Kind="Shortcut" Name="Info"><Target>%windir%\System32\msinfo32.exe</Target></DockItem><DockItem Kind="Shortcut" Name="Rechner"><Target>%windir%\regedit.exe</Target></DockItem><DockItem Kind="Shortcut" Name="Paint"><Target>%windir%\System32\cmd.exe</Target></DockItem></Children></Root></GirAncora>') -Encoding utf8
+Start-Process charmap.exe; Start-Process charmap.exe; Start-Sleep 3
+Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 5; Pruefen 'anzeige-1-punkte'; InsLog 'anzeige-1-punkte'
+
+# Screenreader: Einträge, Zustand und Starten über UI Automation
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+$ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'))
+$teile = @($ui.FindAll('Children', [Windows.Automation.Condition]::TrueCondition)); $namen = $teile | ForEach-Object { $_.Current.Name }
+Write-Host "Screenreader: '$($ui.Current.Name)' $($ui.Current.FrameworkId) $($ui.Current.ControlType.ProgrammaticName) mit: $($namen -join ' | ')"
+if ($namen -notcontains 'Zeichentabelle' -or $namen -notcontains 'Info') { Mangel 'Screenreader sieht die Einträge nicht.' } else { Write-Host 'OK: Screenreader' }
+
+DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'anzeige-2-vorschau'; InsLog 'anzeige-2-vorschau'
+Get-Process charmap | Stop-Process -Force; Start-Sleep 1; Zu
+
+# Mausgeste: mittlere Taste halten, nach rechts zum zweiten Eintrag ziehen, loslassen
+[Test.Maus]::SetCursorPos(400, 420) | Out-Null; Start-Sleep 1
+[Test.Maus]::mouse_event(0x20, 0, 0, 0, 0); Start-Sleep 1; Bild 'geste-1'; InsLog 'geste-1'
+[Test.Maus]::SetCursorPos(515, 420) | Out-Null; Start-Sleep 1; [Test.Maus]::mouse_event(0x40, 0, 0, 0, 0); Start-Sleep 6
+if (-not (Get-Process msinfo32 -ErrorAction Ignore)) { Mangel 'Die Mausgeste hat nichts gestartet.' } else { Write-Host 'OK: Mausgeste' }
+Get-Process msinfo32 -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
+$ort = [Test.Maus]::Lage([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')); if ($ort -ne "$mitteX,$mitteY") { Mangel "Nach der Geste steht das Dock bei $ort statt $mitteX,$mitteY." }
+
+# Touch: Wischen auf dem Ring dreht ihn um etwa ein Viertel, das Dock bleibt stehen
+$vorher = $ui.FindFirst('Children', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, 'Info')).Current.BoundingRectangle
+$touch = [Test.Maus]::Wischen($mitteX, $mitteY, 120, 0.4, 2.0); Start-Sleep 2; Bild 'touch-1'
+$danach = $ui.FindFirst('Children', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, 'Info')).Current.BoundingRectangle
+Write-Host "Touch: '$touch', Info vorher $vorher, danach $danach"
+if ($touch) { Write-Host "::warning::Touch auf dem Build-Rechner nicht prüfbar: $touch" } elseif (-not $vorher -or -not $danach -or $vorher -eq $danach) { Mangel 'Wischen dreht den Ring nicht.' } else { Write-Host 'OK: Touch' }
+Menue 4; Pruefen 'extras-1'; Zu
+Beenden
+
 # Glas: was sich hinter dem Dock ändert, scheint unscharf durch, und das Dock bleibt auf Bildschirmfotos
 function Farbe($x, $y) { $b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($x, $y, 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); $c }
 function WartenAuf($titel) { foreach ($i in 1..30) { Start-Sleep 1; $f = [Test.Maus]::FindWindow([NullString]::Value, $titel); if ($f -ne [IntPtr]::Zero) { [Test.Maus]::ShowWindow($f, 5) | Out-Null; Write-Host "Fenster $titel nach $i s, sichtbar $([Test.Maus]::IsWindowVisible($f))"; return $f } }; Write-Host "Fenster $titel fehlt" }
@@ -400,7 +516,7 @@ if ($a.R -lt 60) { Mangel 'Die helle Tönung fehlt, das Dock ist auf dem Bildsch
 # Animation: drehen und die Zeichenzeit aus dem Fehlerbericht lesen
 [Test.Maus]::SetCursorPos($mitteX + 100, $mitteY + 20) | Out-Null
 foreach ($i in 1..12) { [Test.Maus]::mouse_event(0x800, 0, 0, -120, 0); Start-Sleep -Milliseconds 150 }
-Start-Sleep 1; Menue 7
+Start-Sleep 1; Menue 61
 $bericht = [Test.Maus]::TextIn((Fenster (Text $windows 'ReportTitle'))); Zu
 Write-Host ([regex]::Match($bericht, 'Frame: .*').Value)
 Beenden
@@ -451,8 +567,8 @@ foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr') {
     Zu
     Menue 4; Pruefen "$sprache-2-einstellungen"; Fenster (Text $sprache 'SettingsTitle') | Out-Null; Zu
     Menue 5; Pruefen "$sprache-3-daten"; Fenster (Text $sprache 'DataTitle') | Out-Null; Zu
-    Menue 7; Pruefen "$sprache-4-fehlerbericht"; Fenster (Text $sprache 'ReportTitle') | Out-Null; Zu
-    Menue 6; Pruefen "$sprache-5-lizenzen"; Fenster (Text $sprache 'AboutTitle') | Out-Null; Zu
+    Menue 61; Pruefen "$sprache-4-fehlerbericht"; Fenster (Text $sprache 'ReportTitle') | Out-Null; Zu
+    Menue 60; Pruefen "$sprache-5-lizenzen"; Fenster (Text $sprache 'AboutTitle') | Out-Null; Zu
     Stop-Process $prozess; $prozess.WaitForExit()
 }
 Write-Host "Alle Sprachen geprüft, $apps Apps gefunden."
@@ -475,7 +591,7 @@ foreach ($datei in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'L
 }
 if (-not (Get-ItemProperty $run).GirAncora) { throw 'Der Autostart-Eintrag fehlt.' }
 $Exe = Join-Path $ordner 'GirAncora.exe'
-Starten; Menue 6; Pruefen 'setup-2-installiert'; Zu
+Starten; Menue 60; Pruefen 'setup-2-installiert'; Zu
 Still (Resolve-Path $Setup) '/CURRENTUSER'
 if (-not $prozess.WaitForExit(3000)) { throw 'Das laufende Dock wurde beim Update nicht beendet.' }
 Starten; Pruefen 'setup-3-nach-update'

@@ -307,6 +307,60 @@
   <data name="SystemIconStyle" xml:space="preserve"><value>Icone delle azioni di sistema</value></data>
   <data name="SetupDesign" xml:space="preserve"><value>Che aspetto deve avere?</value></data>
   <data name="DockLookSame" xml:space="preserve"><value>Come nelle impostazioni</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Apri ricerca</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Digita per cercare</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>Nuovi tasti nel dock</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>Per evitare errori: ricerca con {0} o clic al centro, modifica {1}, rimuovi {2}. Le tue scorciatoie restano.</value></data>
+  <data name="SettingsPages" xml:space="preserve"><value>Schermo;Audio;Notifiche;Alimentazione e sospensione;Archiviazione;Multitasking;Informazioni sul PC;Bluetooth e dispositivi;Stampanti e scanner;Mouse e touchpad;Wi-Fi;VPN;Sfondo;Temi;Barra delle applicazioni;App installate;App predefinite;App di avvio;Account;Data e ora;Lingua e area geografica;Accessibilità;Privacy;Windows Update</value></data>
+  <data name="RecentShow" xml:space="preserve"><value>Mostra i file recenti</value></data>
+  <data name="RecentNone" xml:space="preserve"><value>Nessun file recente</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copiato</value></data>
+  <data name="PutOne" xml:space="preserve"><value>Mettere «{0}» nella cartella «{1}»?</value></data>
+  <data name="PutMany" xml:space="preserve"><value>Mettere {0} file nella cartella «{1}»?</value></data>
+  <data name="PutCopy" xml:space="preserve"><value>Copia</value></data>
+  <data name="PutMove" xml:space="preserve"><value>Sposta</value></data>
+  <data name="FileActionFailed" xml:space="preserve"><value>Operazione non riuscita in «{0}».</value></data>
+  <data name="RatesOffer" xml:space="preserve"><value>Carica i tassi di cambio…</value></data>
+  <data name="RatesTitle" xml:space="preserve"><value>Tassi di cambio</value></data>
+  <data name="RatesQuestion" xml:space="preserve"><value>I tassi arrivano dalla Banca centrale europea, al massimo una volta al giorno e solo quando converti una valuta. La BCE vede il tuo indirizzo IP e nient'altro.</value></data>
+  <data name="RatesYes" xml:space="preserve"><value>Consenti e carica</value></data>
+  <data name="RatesFailed" xml:space="preserve"><value>Tassi non disponibili</value></data>
+  <data name="RatesCheck" xml:space="preserve"><value>Carica i tassi BCE per le conversioni</value></data>
+  <data name="Managed" xml:space="preserve"><value>Alcune opzioni sono gestite dalla tua organizzazione.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Extra</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Elementi</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>Mostra al centro</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Controlli</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Punto sotto i programmi in esecuzione</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Anteprime nell'anello delle finestre</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Ora</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Data</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Batteria</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>Wi-Fi e rete</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Usa gamepad</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>I pulsanti Visualizza e Menu insieme richiamano il dock. A avvia, B torna indietro, LB e RB cambiano dock. Senza focus non reagisce, i giochi non vengono disturbati.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Tieni, trascina, rilascia</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab seleziona, Invio avvia, il tasto menu apre il menu, {0} cerca.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>in esecuzione</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Aiuto</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Novità…</value></data>
+  <data name="News" xml:space="preserve"><value>Novità</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Breve tour…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>Breve tour di GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora ha delle novità. Fai clic qui per cinque brevi schede.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Salta</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Indietro</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Avanti</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Clic al centro e digita;Anche i file;Più dock;Rendilo tuo;Ancora più veloce</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Oppure {0}. La ricerca trova tutte le app e le pagine delle impostazioni di Windows. Sa anche calcolare: 12*7 o 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Tieni premuto un programma e i suoi file recenti appaiono ad anello. Trascina un file su un programma per aprirlo lì.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>Uno per il lavoro, uno per casa: clic destro sul centro, poi Dock. Si cambia con la rotellina sul centro o automaticamente.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Trovi sette design in Impostazioni &gt; Aspetto. Ora, batteria e volume al centro si attivano in Extra.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Tieni premuto il tasto centrale, trascina in una direzione, rilascia. Lo trovi, con il bordo dello schermo, in Impostazioni &gt; Controlli.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Suggerimento</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Mostra un suggerimento ogni tanto</value></data>
+  <data name="Tips" xml:space="preserve"><value>Clic centrale su un gruppo per avviare tutto;Maiusc+clic apre una nuova finestra invece di quella esistente;Ctrl+rotellina cambia la trasparenza;Una sequenza avvia più programmi in ordine: clic destro sul centro, Aggiungi;La ricerca converte le valute: 20 usd in eur;Ogni dock può avere il proprio design: Gestisci i dock;Salva tutto in un file: Dati e backup, Esporta;Blocco, volume o schermata nel dock: Aggiungi, Azioni di sistema</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Beispiel / example. OwnDocks: false = nur Firmen-Docks / company docks only. LockedSettings: Gray | Hidden -->
+<GirAncoraPolicy OwnDocks="true" LockedSettings="Gray" Disable="Updates;System:Shutdown;System:Restart">
+  <Setting Name="Design" Value="Flat" />
+  <Setting Name="Layer" Value="Front" Locked="false" />
+  <Setting Name="Autostart" Value="true" />
+  <Setting Name="Setup" Value="false" />
+
+  <!-- Startbelegung für neue Nutzer / initial dock for new users -->
+  <StartDock Kind="Group" Name="Dock">
+    <Children>
+      <DockItem Kind="Shortcut" Name="Explorer"><Target>%windir%\explorer.exe</Target></DockItem>
+    </Children>
+  </StartDock>
+
+  <Docks>
+    <!-- für alle / for everyone -->
+    <Dock Id="intranet">
+      <Root Kind="Group" Name="Firma">
+        <Children>
+          <DockItem Kind="Shortcut" Name="Intranet"><Target>https://intranet.example.com</Target></DockItem>
+          <DockItem Kind="LiveFolder" Name="Vorlagen"><Target>\\server\vorlagen</Target></DockItem>
+        </Children>
+      </Root>
+    </Dock>
+    <!-- nur für diese Gruppen / only for these groups -->
+    <Dock Id="buchhaltung" Groups="FIRMA\Buchhaltung;FIRMA\Controlling">
+      <Root Kind="Group" Name="Buchhaltung">
+        <Children>
+          <DockItem Kind="Shortcut" Name="Rechner"><Target>%windir%\System32\calc.exe</Target></DockItem>
+        </Children>
+      </Root>
+    </Dock>
+  </Docks>
+</GirAncoraPolicy>

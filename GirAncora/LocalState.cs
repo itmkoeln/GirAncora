@@ -28,6 +28,13 @@ namespace GirAncora
         public bool SetupDone { get; set; }
         /// <summary>null = noch nicht gefragt, dann wird auch nicht geprüft.</summary>
         public bool? CheckUpdates { get; set; }
+        /// <summary>Wechselkurse der EZB laden; null = noch nicht gefragt.</summary>
+        public bool? CurrencyRates { get; set; }
+        public DateTime LastRates { get; set; }
+        /// <summary>Zuletzt gezeigte Tour; null = noch keine.</summary>
+        public string TourSeen { get; set; }
+        public int TipsShown { get; set; }
+        public DateTime LastTip { get; set; }
         public DateTime LastCheck { get; set; }
         public DateTime LastNotice { get; set; }
         public string LatestVersion { get; set; }

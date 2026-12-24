@@ -307,6 +307,60 @@
   <data name="SystemIconStyle" xml:space="preserve"><value>Symbole der Systemaktionen</value></data>
   <data name="SetupDesign" xml:space="preserve"><value>Wie soll es aussehen?</value></data>
   <data name="DockLookSame" xml:space="preserve"><value>Wie in den Einstellungen</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Suche öffnen</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Tippen zum Suchen</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>Neue Tasten im Dock</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>Damit nichts versehentlich passiert: Suche mit {0} oder Klick in die Mitte, Bearbeiten {1}, Entfernen {2}. Eigene Tasten bleiben.</value></data>
+  <data name="SettingsPages" xml:space="preserve"><value>Anzeige;Sound;Benachrichtigungen;Netzbetrieb und Energiesparen;Speicher;Multitasking;Systeminfo;Bluetooth und Geräte;Drucker und Scanner;Maus und Touchpad;WLAN;VPN;Hintergrundbild;Designs;Taskleiste;Installierte Apps;Standard-Apps;Autostart-Apps;Konto;Datum und Uhrzeit;Sprache und Region;Barrierefreiheit;Datenschutz;Windows Update</value></data>
+  <data name="RecentShow" xml:space="preserve"><value>Zuletzt benutzte Dateien zeigen</value></data>
+  <data name="RecentNone" xml:space="preserve"><value>Keine zuletzt benutzten Dateien</value></data>
+  <data name="Copied" xml:space="preserve"><value>Kopiert</value></data>
+  <data name="PutOne" xml:space="preserve"><value>„{0}“ in den Ordner „{1}“ legen?</value></data>
+  <data name="PutMany" xml:space="preserve"><value>{0} Dateien in den Ordner „{1}“ legen?</value></data>
+  <data name="PutCopy" xml:space="preserve"><value>Kopieren</value></data>
+  <data name="PutMove" xml:space="preserve"><value>Verschieben</value></data>
+  <data name="FileActionFailed" xml:space="preserve"><value>Das hat in „{0}“ nicht geklappt.</value></data>
+  <data name="RatesOffer" xml:space="preserve"><value>Tageskurse laden…</value></data>
+  <data name="RatesTitle" xml:space="preserve"><value>Wechselkurse</value></data>
+  <data name="RatesQuestion" xml:space="preserve"><value>Die Kurse kommen von der Europäischen Zentralbank, höchstens einmal am Tag und nur, wenn du eine Währung umrechnest. Die EZB sieht dabei deine IP-Adresse, sonst nichts.</value></data>
+  <data name="RatesYes" xml:space="preserve"><value>Erlauben und laden</value></data>
+  <data name="RatesFailed" xml:space="preserve"><value>Kurse nicht erreichbar</value></data>
+  <data name="RatesCheck" xml:space="preserve"><value>Tageskurse der EZB für die Umrechnung laden</value></data>
+  <data name="Managed" xml:space="preserve"><value>Einiges wird von deiner Organisation verwaltet.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Extras</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Einträge</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>In der Mitte anzeigen</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Bedienung</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Punkt unter laufenden Programmen</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Vorschaubilder im Fensterring</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Uhrzeit</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Datum</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Akku</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>WLAN und Netzwerk</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Lautstärke</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Gamepad verwenden</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>Ansicht- und Menütaste zusammen holen das Dock. A startet, B geht zurück, LB und RB wechseln das Dock. Ohne Fokus reagiert es nicht, Spiele bleiben ungestört.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Halten, ziehen, loslassen</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab wählt, Eingabe startet, Menütaste öffnet das Menü, {0} sucht.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>läuft</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Hilfe</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Was ist neu…</value></data>
+  <data name="News" xml:space="preserve"><value>Was ist neu</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Kurze Tour…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>Kurze Tour durch GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora kann Neues. Hier klicken für fünf kurze Karten.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Überspringen</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Zurück</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Weiter</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Klick in die Mitte und tippen;Dateien gehören dazu;Mehrere Docks;Mach es zu deinem;Noch schneller</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Oder {0}. Die Suche findet alle Apps und die Seiten der Windows-Einstellungen. Sie rechnet auch: 12*7 oder 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Halte ein Programm gedrückt, und seine zuletzt benutzten Dateien erscheinen als Ring. Ziehst du eine Datei auf ein Programm, öffnet sie sich damit.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>Eins für die Arbeit, eins für zu Hause: Rechtsklick auf die Mitte, dann Docks. Sie wechseln per Mausrad auf der Mitte oder von selbst.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Sieben Designs findest du unter Einstellungen &gt; Aussehen. Uhr, Akku und Lautstärke in der Mitte schaltest du unter Extras ein.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Mittlere Maustaste halten, in die Richtung ziehen, loslassen. Das und die Taste am Bildschirmrand findest du unter Einstellungen &gt; Bedienung.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Tipp</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Ab und zu einen Tipp zeigen</value></data>
+  <data name="Tips" xml:space="preserve"><value>Mittelklick auf eine Gruppe startet alles darin;Umschalt+Klick öffnet ein neues Fenster statt des vorhandenen;Strg+Mausrad ändert die Transparenz;Ein Ablauf startet mehrere Programme nacheinander: Rechtsklick auf die Mitte, Hinzufügen;Die Suche rechnet Währungen um: 20 usd in eur;Jedes Dock kann ein eigenes Design haben: Docks verwalten;Alles in eine Datei sichern: Daten und Sicherung, Exportieren;Sperren, Lautstärke oder Bildschirmfoto ins Dock holen: Hinzufügen, Systemaktionen</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

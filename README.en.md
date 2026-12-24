@@ -21,25 +21,35 @@ The name combines the Italian words *giro* (circle) and *ancora* (anchor); “gi
 | Click | Start an item, open a group or folder |
 | Click a running program | Switch to its window; several windows appear as a ring |
 | Middle click | Group: start everything in it. Program: new window |
-| Click the center, Esc | Go back; closes the dock at the top level |
-| Type, then Enter | Search and start any installed app; the right arrow completes |
+| Click the center of a group, Esc | Go back; Esc closes the dock at the top level |
+| Ctrl+Shift+F or click the center, then type | Search and start any installed app; the right arrow completes |
+| Press and hold a program | Recent files as a ring |
+| Drag a file onto a program | Open it there; on a folder, the dock asks whether to copy or move |
 | Ctrl+Shift+Enter | Start as administrator |
 | Tab | Select an icon with the keyboard |
 | Drag in files, folders or links | Add |
 | Drag an icon | Reorder, drop into a group, drop on the center = one level up |
 | Drag the center or an empty area | Move the dock |
 | Right-click | Menu with all functions |
-| F2, Del | Edit, remove |
+| Ctrl+Shift+E, Ctrl+Shift+Del | Edit, remove |
 
 All keys can be changed under **Settings > Shortcuts**. The dock starts with Windows, appears at its last position and stays either in front of all windows or in the background, behind the windows and in front of the desktop. Switch with a right-click or under **Controls**.
+
+## Search, calculate, convert
+
+Search finds apps and pages of Windows Settings. It calculates (`12*7`, `200+10%`) and converts (`5 km in mi`, `20 usd in eur`).
 
 ## Docks, sequences and system actions
 
 Right-click the center: under **Docks** you can create more, for example for work and private use. Each can have its own shortcut or appear by itself: by time and weekday, active program, network, number of monitors, Remote Desktop, battery or an existing file, also combined. Under **Add** you will also find **Sequence** (several programs in order, with pauses) and **System actions** such as lock, volume or screenshot.
 
+## Extras
+
+Dots show which programs are running. Under **Settings > Extras** you can turn on time, date, battery, network, volume, window previews and gamepad, and under **Controls** the gesture with the middle mouse button held down. Touch, pen and screen readers work without any setup.
+
 ## Colors and legibility
 
-Choose one of six designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
+Choose one of seven designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
 
 ## Languages
 
@@ -51,11 +61,15 @@ Items and settings are stored in `%APPDATA%\GirAncora`. If there is a folder nam
 
 ## Internet
 
-Only with your consent, GirAncora asks GitHub once a day whether there is a new version. It installs nothing by itself and sends no usage data.
+Only with your consent, GirAncora asks GitHub once a day whether there is a new version. It installs nothing by itself and sends no usage data. Also only with your consent, it loads the exchange rates of the European Central Bank once a day.
+
+## For organizations
+
+Administrators can provide docks, settings and restrictions through Group Policy or a file: [guide for administrators](https://github.com/itmkoeln/GirAncora/blob/master/ADMIN.en.md).
 
 ## Reporting a problem
 
-Right-click the center of the dock, **Report a problem…**. You see the report first and paste it into the [form](https://github.com/itmkoeln/GirAncora/issues/new?template=fehler.yml) yourself.
+Right-click the center of the dock, **Help > Report a problem…**. You see the report first and paste it into the [form](https://github.com/itmkoeln/GirAncora/issues/new?template=fehler.yml) yourself.
 
 ## Building
 
@@ -66,8 +80,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.9.0
-git push origin v1.9.0
+git tag v1.12.0
+git push origin v1.12.0
 ```
 
 ## Translating

@@ -9,9 +9,10 @@ using System.Xml.Serialization;
 
 namespace GirAncora
 {
-    public enum ItemKind { Shortcut, Group, LiveFolder, Sequence, System, /* nur zur Laufzeit: */ Window, WindowList }
+    public enum ItemKind { Shortcut, Group, LiveFolder, Sequence, System, /* nur zur Laufzeit: */ Window, WindowList, Answer }
     public enum DockShape { Circle, Ellipse, Spiral }
-    public enum MiddleMouseMode { Off, Plain, WithCtrl }
+    /// <summary>Gesture: Taste halten, Richtung ziehen, loslassen; ein kurzer Klick bleibt ein normaler Mittelklick.</summary>
+    public enum MiddleMouseMode { Off, Plain, WithCtrl, Gesture }
     public enum EdgeMode { Off, Left, Right, Top, Bottom, Any }
     public enum ThemeMode { System, Dark, Light, Custom }
     /// <summary>Front: über allen Fenstern. Desktop: hinter den Fenstern, vor dem Hintergrundbild.</summary>
@@ -32,6 +33,8 @@ namespace GirAncora
         [DefaultValue(false)] public bool RunAsAdmin { get; set; }
         /// <summary>Schritt eines Ablaufs: so viele Sekunden vorher warten.</summary>
         [XmlAttribute, DefaultValue(0)] public int Delay { get; set; }
+        /// <summary>Zuletzt benutzte Dateien dieses Programms nicht zeigen.</summary>
+        [DefaultValue(false)] public bool HideRecent { get; set; }
         /// <summary>Ablauf: auch starten, was schon läuft.</summary>
         [DefaultValue(false)] public bool StartAgain { get; set; }
         public List<DockItem> Children { get; set; } = new List<DockItem>();
@@ -39,6 +42,10 @@ namespace GirAncora
 
         /// <summary>Nur bei Kind = Window: das Fenster, zu dem gewechselt wird.</summary>
         [XmlIgnore] public IntPtr Window { get; set; }
+        /// <summary>Vorschau des Fensters im Fensterring.</summary>
+        [XmlIgnore] public System.Drawing.Bitmap Preview { get; set; }
+        /// <summary>Datei aus der Liste eines Programms: damit öffnen.</summary>
+        [XmlIgnore] public DockItem OpenWith { get; set; }
         /// <summary>Immer neu starten, auch wenn schon ein Fenster offen ist.</summary>
         [XmlIgnore] public bool ForceNew { get; set; }
 
@@ -106,6 +113,20 @@ namespace GirAncora
         public bool SwitchToWindow { get; set; } = true;
         /// <summary>Bei Präsentationen, Videos und Spielen ausblenden.</summary>
         public bool HideInFullscreen { get; set; } = true;
+        /// <summary>Punkt unter Programmen, die gerade laufen.</summary>
+        public bool ShowRunning { get; set; } = true;
+        /// <summary>Kleine Bilder der Fenster im Fensterring.</summary>
+        public bool ShowPreviews { get; set; }
+        // Anzeigen in der Mitte
+        public bool HubClock { get; set; }
+        public bool HubDate { get; set; }
+        public bool HubBattery { get; set; }
+        public bool HubNetwork { get; set; }
+        public bool HubVolume { get; set; }
+        public bool Gamepad { get; set; }
+        /// <summary>Ab und zu einen Tipp zeigen.</summary>
+        public bool ShowTips { get; set; } = true;
+
         /// <summary>Mausrad auf der Mitte wechselt das Dock (nur bei mehreren).</summary>
         public bool WheelSwitches { get; set; } = true;
         /// <summary>Docks nach ihren Bedingungen umschalten.</summary>
@@ -167,12 +188,19 @@ namespace GirAncora
         [XmlIgnore] public string MainName => string.IsNullOrWhiteSpace(Root.Name) || Root.Name == "Dock" ? L.T("DockMain") : Root.Name;
         [XmlIgnore] public IEnumerable<DockItem> Roots => new[] { Root }.Concat(Docks.Select(d => d.Root));
 
-        /// <summary>Wurzel eines Docks; "" oder unbekannt = Standard-Dock.</summary>
-        public DockItem RootOf(string id) { return Docks.FirstOrDefault(d => d.Id == id)?.Root ?? Root; }
-        public string NameOf(string id) { return Docks.FirstOrDefault(d => d.Id == id)?.Name ?? MainName; }
-        public List<string> DockIds() { return new[] { "" }.Concat(Docks.Select(d => d.Id)).ToList(); }
+        /// <summary>Alle zusätzlichen Docks, die der Firma zuerst.</summary>
+        [XmlIgnore] public IEnumerable<DockPage> Pages => Policy.Current.OwnDocks ? Policy.Current.Docks.Concat(Docks) : Policy.Current.Docks;
+        /// <summary>Alles, was der Benutzer sehen kann.</summary>
+        [XmlIgnore] public IEnumerable<DockItem> VisibleRoots => (Policy.Current.OwnDocks ? new[] { Root } : new DockItem[0]).Concat(Pages.Select(d => d.Root));
+        /// <summary>Dock, das ohne Wahl und ohne passende Bedingung erscheint.</summary>
+        [XmlIgnore] public string DefaultId => Policy.Current.OwnDocks ? "" : Policy.Current.Docks[0].Id;
 
-        /// <summary>Passt Dateien älterer Versionen einmalig an und liefert deren Stand; 3 = aktuell.</summary>
+        /// <summary>Wurzel eines Docks; "" oder unbekannt = Standard-Dock.</summary>
+        public DockItem RootOf(string id) { return Pages.FirstOrDefault(d => d.Id == id)?.Root ?? (Policy.Current.OwnDocks ? Root : Policy.Current.Docks[0].Root); }
+        public string NameOf(string id) { return Pages.FirstOrDefault(d => d.Id == id)?.Name ?? MainName; }
+        public List<string> DockIds() { return (Policy.Current.OwnDocks ? new[] { "" } : new string[0]).Concat(Pages.Select(d => d.Id)).ToList(); }
+
+        /// <summary>Passt Dateien älterer Versionen einmalig an und liefert deren Stand; 4 = aktuell.</summary>
         public int Upgrade()
         {
             int before = Settings.Revision;
@@ -182,7 +210,7 @@ namespace GirAncora
             if (before < 3) DefaultItems.AddTerminal(Root);
             LocalState local = LocalState.Current;
             if (local.LastX == null && Settings.LastX != null) { local.LastX = Settings.LastX; local.LastY = Settings.LastY; local.Save(); }
-            Settings.Revision = 3;
+            Settings.Revision = 4; // 1.9.1: neue Tasten, siehe TrayApp
             return before;
         }
     }

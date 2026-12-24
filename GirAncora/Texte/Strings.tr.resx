@@ -307,6 +307,60 @@
   <data name="SystemIconStyle" xml:space="preserve"><value>Sistem işlemi simgeleri</value></data>
   <data name="SetupDesign" xml:space="preserve"><value>Nasıl görünsün?</value></data>
   <data name="DockLookSame" xml:space="preserve"><value>Ayarlardaki gibi</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Aramayı aç</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Aramak için yazın</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>Dock'ta yeni tuşlar</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>Yanlışlıkla bir şey olmaması için: arama {0} veya ortaya tıklama, düzenleme {1}, kaldırma {2}. Kendi kısayollarınız korunur.</value></data>
+  <data name="SettingsPages" xml:space="preserve"><value>Ekran;Ses;Bildirimler;Güç ve uyku;Depolama;Çoklu görev;Bu bilgisayar hakkında;Bluetooth ve cihazlar;Yazıcılar ve tarayıcılar;Fare ve dokunmatik yüzey;Wi-Fi;VPN;Arka plan;Temalar;Görev çubuğu;Yüklü uygulamalar;Varsayılan uygulamalar;Başlangıç uygulamaları;Hesap;Tarih ve saat;Dil ve bölge;Erişilebilirlik;Gizlilik;Windows Update</value></data>
+  <data name="RecentShow" xml:space="preserve"><value>Son dosyaları göster</value></data>
+  <data name="RecentNone" xml:space="preserve"><value>Son dosya yok</value></data>
+  <data name="Copied" xml:space="preserve"><value>Kopyalandı</value></data>
+  <data name="PutOne" xml:space="preserve"><value>“{0}” dosyası “{1}” klasörüne konsun mu?</value></data>
+  <data name="PutMany" xml:space="preserve"><value>{0} dosya “{1}” klasörüne konsun mu?</value></data>
+  <data name="PutCopy" xml:space="preserve"><value>Kopyala</value></data>
+  <data name="PutMove" xml:space="preserve"><value>Taşı</value></data>
+  <data name="FileActionFailed" xml:space="preserve"><value>“{0}” içinde işlem başarısız oldu.</value></data>
+  <data name="RatesOffer" xml:space="preserve"><value>Döviz kurlarını yükle…</value></data>
+  <data name="RatesTitle" xml:space="preserve"><value>Döviz kurları</value></data>
+  <data name="RatesQuestion" xml:space="preserve"><value>Kurlar Avrupa Merkez Bankası'ndan gelir; günde en çok bir kez ve yalnızca para birimi çevirdiğinizde. AMB yalnızca IP adresinizi görür.</value></data>
+  <data name="RatesYes" xml:space="preserve"><value>İzin ver ve yükle</value></data>
+  <data name="RatesFailed" xml:space="preserve"><value>Kurlara ulaşılamıyor</value></data>
+  <data name="RatesCheck" xml:space="preserve"><value>Çevirme için AMB kurlarını yükle</value></data>
+  <data name="Managed" xml:space="preserve"><value>Bazı ayarları kuruluşunuz yönetiyor.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Ekstralar</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Öğeler</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>Ortada göster</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Kullanım</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Çalışan programların altında nokta</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Pencere halkasında önizleme</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Saat</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Tarih</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Pil</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>Wi-Fi ve ağ</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Ses düzeyi</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Oyun kumandası kullan</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>Görünüm ve Menü düğmeleri birlikte dock'u çağırır. A başlatır, B geri döner, LB ve RB dock değiştirir. Odak yokken tepki vermez, oyunları bölmez.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Basılı tut, sürükle, bırak</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab seçer, Enter başlatır, menü tuşu menüyü açar, {0} arar.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>çalışıyor</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Yardım</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Yenilikler…</value></data>
+  <data name="News" xml:space="preserve"><value>Yenilikler</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Kısa tur…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>GirAncora kısa turu</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora yeni şeyler öğrendi. Beş kısa kart için buraya tıklayın.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Atla</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Geri</value></data>
+  <data name="TourNext" xml:space="preserve"><value>İleri</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Ortaya tıklayın ve yazın;Dosyalar da dahil;Birden çok dock;Kendinize göre ayarlayın;Daha da hızlı</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Veya {0}. Arama tüm uygulamaları ve Windows Ayarları sayfalarını bulur. Hesap da yapar: 12*7 veya 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Bir programı basılı tutun, son dosyaları halka olarak görünür. Bir dosyayı programa sürükleyerek onunla açın.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>Biri iş, biri ev için: ortaya sağ tıklayın, sonra Dock'lar. Ortada fare tekerleğiyle veya kendiliğinden değişir.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Ayarlar &gt; Görünüm altında yedi tasarım var. Ortadaki saat, pil ve ses düzeyini Ekstralar bölümünden açın.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Orta fare düğmesini basılı tutun, bir yöne sürükleyin, bırakın. Bunu ve ekran kenarını Ayarlar &gt; Kullanım altında bulursunuz.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>İpucu</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Arada bir ipucu göster</value></data>
+  <data name="Tips" xml:space="preserve"><value>Bir gruba orta tıklayınca içindeki her şey başlar;Shift+tıklama var olan yerine yeni pencere açar;Ctrl+fare tekerleği saydamlığı değiştirir;Bir dizi birden çok programı sırayla başlatır: ortaya sağ tıklayın, Ekle;Arama para birimi çevirir: 20 usd in eur;Her dock'un kendi tasarımı olabilir: Dock'ları yönet;Her şeyi tek dosyaya kaydedin: Veriler ve yedekleme, Dışa aktar;Kilit, ses veya ekran görüntüsünü dock'a ekleyin: Ekle, Sistem işlemleri</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

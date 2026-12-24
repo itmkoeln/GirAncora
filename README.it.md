@@ -21,25 +21,35 @@ Il nome unisce *giro* e *ancora*: l'ancora a cui si aggancia un dock, ma anche �
 | Clic | Avvia un elemento, apre un gruppo o una cartella |
 | Clic su un programma in esecuzione | Passa alla sua finestra; più finestre appaiono ad anello |
 | Clic centrale | Gruppo: avvia tutto. Programma: nuova finestra |
-| Clic al centro, Esc | Torna indietro; al livello principale chiude il dock |
-| Digitare, poi Invio | Cerca e avvia qualsiasi app installata; la freccia destra completa |
+| Clic al centro di un gruppo, Esc | Torna indietro; Esc chiude il dock al livello principale |
+| Ctrl+Maiusc+F o clic al centro, poi digitare | Cerca e avvia qualsiasi app installata; la freccia destra completa |
+| Tenere premuto un programma | File recenti ad anello |
+| Trascinare un file su un programma | Lo apre lì; su una cartella il dock chiede se copiare o spostare |
 | Ctrl+Maiusc+Invio | Avvia come amministratore |
 | Tab | Seleziona un'icona con la tastiera |
 | Trascinare file, cartelle o link | Aggiunge |
 | Trascinare un'icona | Riordina, sposta in un gruppo, sul centro = un livello su |
 | Trascinare il centro o un'area libera | Sposta il dock |
 | Clic destro | Menu con tutte le funzioni |
-| F2, Canc | Modifica, rimuove |
+| Ctrl+Maiusc+E, Ctrl+Maiusc+Canc | Modifica, rimuove |
 
 Tutti i tasti si possono cambiare in **Impostazioni > Scorciatoie**. Il dock si avvia con Windows, appare nell'ultima posizione e resta a scelta in primo piano oppure sullo sfondo, dietro le finestre e davanti al desktop. Si cambia con un clic destro o in **Controlli**.
+
+## Cercare, calcolare, convertire
+
+La ricerca trova app e pagine delle impostazioni di Windows. Calcola (`12*7`, `200+10%`) e converte (`5 km in mi`, `20 usd in eur`).
 
 ## Dock, sequenze e azioni di sistema
 
 Clic destro sul centro: in **Dock** ne crei altri, ad esempio per lavoro e casa. Ognuno può avere una scorciatoia propria o apparire da solo: per ora e giorno, programma attivo, rete, numero di monitor, Desktop remoto, batteria o file presente, anche combinati. In **Aggiungi** trovi anche **Sequenza** (più programmi in ordine, con pause) e **Azioni di sistema** come blocco, volume o schermata.
 
+## Extra
+
+I punti mostrano quali programmi sono in esecuzione. In **Impostazioni > Extra** puoi attivare ora, data, batteria, rete, volume, anteprime delle finestre e gamepad, in **Controlli** il gesto con il tasto centrale premuto. Tocco, penna e lettori di schermo funzionano senza configurazione.
+
 ## Colori e leggibilità
 
-In **Impostazioni > Aspetto** scegli uno dei sei design, tra cui vetro Windows 11, Windows 7 Aero e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.
+In **Impostazioni > Aspetto** scegli uno dei sette design, tra cui vetro Windows 11, Windows 7 Aero e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.
 
 ## Lingue
 
@@ -51,11 +61,15 @@ Voci e impostazioni si trovano in `%APPDATA%\GirAncora`. Se accanto all'EXE c'è
 
 ## Internet
 
-Solo con il tuo consenso GirAncora chiede a GitHub una volta al giorno se c'è una nuova versione. Non installa nulla da solo e non invia dati di utilizzo.
+Solo con il tuo consenso GirAncora chiede a GitHub una volta al giorno se c'è una nuova versione. Non installa nulla da solo e non invia dati di utilizzo. Sempre solo con il tuo consenso, scarica una volta al giorno i cambi della Banca centrale europea.
+
+## Per le aziende
+
+Gli amministratori possono definire dock, impostazioni e blocchi tramite Criteri di gruppo o un file: [guida per amministratori, in inglese](https://github.com/itmkoeln/GirAncora/blob/master/ADMIN.en.md).
 
 ## Segnalare un problema
 
-Clic destro sul centro del dock, **Segnala un problema…**. Vedi prima il contenuto e lo incolli tu nel [modulo](https://github.com/itmkoeln/GirAncora/issues/new?template=fehler.yml).
+Clic destro sul centro del dock, **Aiuto > Segnala un problema…**. Vedi prima il contenuto e lo incolli tu nel [modulo](https://github.com/itmkoeln/GirAncora/issues/new?template=fehler.yml).
 
 ## Compilazione
 
@@ -66,8 +80,8 @@ Apri `GirAncora.slnx` in Visual Studio 2026 (carico di lavoro **Sviluppo per des
 Inserisci le modifiche in `CHANGELOG.md`, poi invia un tag. GitHub compila i file EXE, li prova su Windows in tutte le lingue e li pubblica in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Serve un secret `RELEASES_TOKEN` valido.
 
 ```
-git tag v1.9.0
-git push origin v1.9.0
+git tag v1.12.0
+git push origin v1.12.0
 ```
 
 ## Traduzioni

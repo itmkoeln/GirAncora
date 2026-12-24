@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <displayName>GirAncora</displayName>
+  <description>GirAncora</description>
+  <resources>
+    <stringTable>
+      <string id="GirAncora">GirAncora</string>
+      <string id="Win10">Ab Windows 10 1607 und Windows Server 2016</string>
+      <string id="General">Allgemein</string>
+      <string id="Features">Funktionen</string>
+      <string id="Settings">Einstellungen</string>
+      <string id="PolicyFile">Vorgabedatei</string>
+      <string id="PolicyFile_Hilfe">Pfad zu einer Vorgabedatei, zum Beispiel \\server\freigabe\GirAncora.policy.xml. Dort stehen Firmen-Docks, Startbelegung und weitere Vorgaben. Ist die Datei nicht erreichbar, gilt der letzte bekannte Stand.</string>
+      <string id="OwnDocks">Eigene Docks erlauben</string>
+      <string id="OwnDocks_Hilfe">Deaktiviert: Es erscheinen nur die Firmen-Docks aus der Vorgabedatei. Gibt es keine, bleibt das eigene Dock sichtbar.</string>
+      <string id="LockedSettings">Gesperrte Einstellungen ausblenden</string>
+      <string id="LockedSettings_Hilfe">Aktiviert: Gesperrte Einstellungen erscheinen gar nicht. Sonst sind sie grau und tragen einen Hinweis.</string>
+      <string id="DisableImport">Export, Import und Wiederherstellen abschalten</string>
+      <string id="DisableImport_Hilfe">Nutzer können ihr Dock nicht als Datei speichern oder ersetzen. Automatische Sicherungen laufen weiter.</string>
+      <string id="DisableCustomItems">Änderungen an Docks abschalten</string>
+      <string id="DisableCustomItems_Hilfe">Nutzer können keine Einträge oder Docks hinzufügen, ändern oder entfernen.</string>
+      <string id="DisableUpdates">Suche nach neuen Versionen abschalten</string>
+      <string id="DisableUpdates_Hilfe">GirAncora fragt nie bei GitHub nach.</string>
+      <string id="DisableCurrency">Wechselkurse abschalten</string>
+      <string id="DisableCurrency_Hilfe">GirAncora lädt keine Kurse der Europäischen Zentralbank.</string>
+      <string id="DisableDataFolder">Freie Wahl des Datenordners abschalten</string>
+      <string id="DisableDataFolder_Hilfe">Der Datenordner bleibt im Benutzerprofil, sofern keiner vorgegeben ist.</string>
+      <string id="DisableSystemActions">Systemaktionen abschalten</string>
+      <string id="DisableSystemActions_Hilfe">Mit Semikolon getrennt: Lock, SignOut, Restart, Shutdown, VolumeUp, VolumeDown, Mute, PlayPause, NextTrack, PreviousTrack, RecycleBin, Screenshot. Beispiel: Restart;Shutdown</string>
+      <string id="Design">Design</string>
+      <string id="Design_Hilfe">Aussehen des Docks für alle Nutzer.</string>
+      <string id="Design_Standard">Standard</string>
+      <string id="Design_Windows11">Windows 11 Glas</string>
+      <string id="Design_Aero">Windows 7 Aero</string>
+      <string id="Design_Flat">Schlicht und flach</string>
+      <string id="Design_Glow">Dunkel mit Leuchtrand</string>
+      <string id="Design_Aqua">Wie Mac OS X</string>
+      <string id="Design_Liquid">Wie macOS Golden Gate</string>
+      <string id="Theme">Farben</string>
+      <string id="Theme_Hilfe">Hell, dunkel oder wie Windows.</string>
+      <string id="Theme_System">Wie Windows</string>
+      <string id="Theme_Light">Hell</string>
+      <string id="Theme_Dark">Dunkel</string>
+      <string id="Layer">Ebene</string>
+      <string id="Layer_Hilfe">Wo das dauerhaft offene Dock liegt.</string>
+      <string id="Layer_Front">Vor allen Fenstern</string>
+      <string id="Layer_Desktop">Auf dem Desktop</string>
+      <string id="Language">Sprache</string>
+      <string id="Language_Hilfe">Ohne Vorgabe folgt GirAncora der Sprache von Windows.</string>
+      <string id="Language_de">Deutsch</string>
+      <string id="Language_en">English</string>
+      <string id="Language_es">Español</string>
+      <string id="Language_it">Italiano</string>
+      <string id="Language_pt">Português</string>
+      <string id="Language_tr">Türkçe</string>
+      <string id="Autostart">Mit Windows starten</string>
+      <string id="Autostart_Hilfe">Aktiviert oder deaktiviert den Autostart je Benutzer.</string>
+      <string id="CheckUpdates">Nach neuen Versionen suchen</string>
+      <string id="CheckUpdates_Hilfe">Aktiviert: Der Hinweis erscheint ohne Rückfrage beim Nutzer. Installiert wird nie etwas.</string>
+      <string id="HideInFullscreen">Bei Vollbild ausblenden</string>
+      <string id="HideInFullscreen_Hilfe">Dock verschwindet bei Präsentationen und Videos.</string>
+      <string id="Setup">Einrichtung beim ersten Start</string>
+      <string id="Setup_Hilfe">Deaktiviert: Die Fragen beim ersten Start entfallen.</string>
+      <string id="DataFolder">Datenordner</string>
+      <string id="DataFolder_Hilfe">Zum Beispiel \\server\profile\%USERNAME%\GirAncora</string>
+      <string id="BackupFolder">Ordner für Sicherungen</string>
+      <string id="BackupFolder_Hilfe">Zum Beispiel \\server\sicherung\%USERNAME%</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="PolicyFile"><textBox refId="PolicyFile"><label>Vorgabedatei</label></textBox></presentation>
+      <presentation id="DisableSystemActions"><textBox refId="DisableSystemActions"><label>Systemaktionen abschalten</label></textBox></presentation>
+      <presentation id="Design"><dropdownList refId="Design" noSort="true" defaultItem="0">Design</dropdownList></presentation>
+      <presentation id="Theme"><dropdownList refId="Theme" noSort="true" defaultItem="0">Farben</dropdownList></presentation>
+      <presentation id="Layer"><dropdownList refId="Layer" noSort="true" defaultItem="0">Ebene</dropdownList></presentation>
+      <presentation id="Language"><dropdownList refId="Language" noSort="true" defaultItem="0">Sprache</dropdownList></presentation>
+      <presentation id="DataFolder"><textBox refId="DataFolder"><label>Datenordner</label></textBox></presentation>
+      <presentation id="BackupFolder"><textBox refId="BackupFolder"><label>Ordner für Sicherungen</label></textBox></presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

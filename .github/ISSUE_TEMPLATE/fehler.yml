@@ -13,7 +13,7 @@ body:
     id: bericht
     attributes:
       label: Bericht aus GirAncora / Report from GirAncora
-      description: "Rechtsklick auf die Dockmitte, „Fehler melden…“, dann hier einfügen (Strg+V). Bitte nichts Privates stehen lassen, diese Seite ist öffentlich. / Right-click the center of the dock, “Report a problem…”, then paste here (Ctrl+V). Please remove anything private, this page is public."
+      description: "Rechtsklick auf die Dockmitte, „Hilfe > Fehler melden…“, dann hier einfügen (Strg+V). Bitte nichts Privates stehen lassen, diese Seite ist öffentlich. / Right-click the center of the dock, “Help > Report a problem…”, then paste here (Ctrl+V). Please remove anything private, this page is public."
       render: text
     validations:
       required: true

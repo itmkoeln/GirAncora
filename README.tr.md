@@ -21,25 +21,35 @@ Adı İtalyanca *giro* (daire) ve *ancora* (çapa) sözcüklerinden gelir; “gi
 | Tıklama | Öğeyi başlatır, grubu veya klasörü açar |
 | Çalışan bir programa tıklama | Penceresine geçer; birden çok pencere halka olarak görünür |
 | Orta tıklama | Grup: içindekilerin tümünü başlatır. Program: yeni pencere |
-| Ortaya tıklama, Esc | Geri döner; en üst düzeyde dock'u kapatır |
-| Yazıp Enter'a basma | Yüklü tüm uygulamaları arar ve başlatır; sağ ok tamamlar |
+| Grubun ortasına tıklama, Esc | Geri döner; Esc en üst düzeyde dock'u kapatır |
+| Ctrl+Shift+F veya ortaya tıklama, sonra yazma | Yüklü tüm uygulamaları arar ve başlatır; sağ ok tamamlar |
+| Bir programı basılı tutma | Son dosyaları halka olarak gösterir |
+| Dosyayı bir programa sürükleme | Onunla açar; klasörde dock kopyalama mı taşıma mı diye sorar |
 | Ctrl+Shift+Enter | Yönetici olarak başlatır |
 | Tab | Klavyeyle simge seçer |
 | Dosya, klasör veya bağlantı sürükleme | Ekler |
 | Simgeyi sürükleme | Sıralar, gruba bırakır, ortaya bırakma = bir üst düzey |
 | Ortayı veya boş alanı sürükleme | Dock'u taşır |
 | Sağ tıklama | Tüm işlevleri içeren menü |
-| F2, Del | Düzenler, kaldırır |
+| Ctrl+Shift+E, Ctrl+Shift+Del | Düzenler, kaldırır |
 
 Tüm tuşlar **Ayarlar > Kısayollar** bölümünden değiştirilebilir. Dock Windows ile başlar, son konumunda açılır ve isteğe göre önde veya arka planda, pencerelerin arkasında ve masaüstünün önünde kalır. Sağ tıklamayla veya **Kullanım** bölümünden değiştirilir.
+
+## Arama, hesaplama, dönüştürme
+
+Arama, uygulamaları ve Windows Ayarları sayfalarını bulur. Hesaplar (`12*7`, `200+10%`) ve dönüştürür (`5 km in mi`, `20 usd in eur`).
 
 ## Dock'lar, diziler ve sistem işlemleri
 
 Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenilerini oluşturun. Her birinin kendi kısayolu olabilir veya kendiliğinden görünebilir: saat ve güne, etkin programa, ağa, monitör sayısına, Uzak Masaüstü'ne, pile veya var olan bir dosyaya göre, birleştirilerek de. **Ekle** altında ayrıca **Dizi** (sırayla, bekleyerek birden çok program) ve kilitleme, ses, ekran görüntüsü gibi **Sistem işlemleri** bulunur.
 
+## Ekstralar
+
+Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar** altında saat, tarih, pil, ağ, ses, pencere önizlemesi ve oyun kumandasını, **Kullanım** altında orta düğme basılıyken yapılan hareketi açabilirsiniz. Dokunma, kalem ve ekran okuyucular ayarsız çalışır.
+
 ## Renkler ve okunabilirlik
 
-**Ayarlar > Görünüm** altında altı tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
+**Ayarlar > Görünüm** altında yedi tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
 
 ## Diller
 
@@ -51,11 +61,15 @@ Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce ve Türkçe. GirAncora 
 
 ## İnternet
 
-GirAncora yalnızca izninizle günde bir kez GitHub'a yeni sürüm olup olmadığını sorar. Kendiliğinden bir şey kurmaz ve kullanım verisi göndermez.
+GirAncora yalnızca izninizle günde bir kez GitHub'a yeni sürüm olup olmadığını sorar. Kendiliğinden bir şey kurmaz ve kullanım verisi göndermez. Yine yalnızca izninizle, Avrupa Merkez Bankası döviz kurlarını günde bir kez indirir.
+
+## Kuruluşlar için
+
+Yöneticiler dock'ları, ayarları ve kısıtlamaları Grup İlkesi veya bir dosyayla belirleyebilir: [yöneticiler için kılavuz, İngilizce](https://github.com/itmkoeln/GirAncora/blob/master/ADMIN.en.md).
 
 ## Sorun bildirme
 
-Dock'un ortasına sağ tıklayın, **Sorun bildir…**. Raporu önce görür ve [forma](https://github.com/itmkoeln/GirAncora/issues/new?template=fehler.yml) kendiniz yapıştırırsınız.
+Dock'un ortasına sağ tıklayın, **Yardım > Sorun bildir…**. Raporu önce görür ve [forma](https://github.com/itmkoeln/GirAncora/issues/new?template=fehler.yml) kendiniz yapıştırırsınız.
 
 ## Derleme
 
@@ -66,8 +80,8 @@ Dock'un ortasına sağ tıklayın, **Sorun bildir…**. Raporu önce görür ve 
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.9.0
-git push origin v1.9.0
+git tag v1.12.0
+git push origin v1.12.0
 ```
 
 ## Çeviri

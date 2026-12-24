@@ -49,17 +49,22 @@ namespace GirAncora
     /// </summary>
     internal sealed class MiddleMouseHook : IDisposable
     {
-        private readonly bool _needCtrl;
-        private readonly Action _pressed;
+        private static readonly IntPtr Own = new IntPtr(0x47414E43); // selbst erzeugte Klicks nicht noch einmal abfangen
+        private const int HoldMs = 220;
+        private readonly bool _needCtrl, _gesture;
+        private readonly Action _pressed, _released;
+        private System.Threading.Timer _hold;
+        private volatile bool _holding;
         private readonly SynchronizationContext _ui;
         private readonly Thread _thread;
         private int _threadId;
         private IntPtr _hook;
         private bool _swallowUp;
 
-        public MiddleMouseHook(bool needCtrl, SynchronizationContext ui, Action pressed)
+        /// <summary>Mit released: pressed erst nach kurzem Halten, released beim Loslassen; ein kurzer Klick geht normal weiter.</summary>
+        public MiddleMouseHook(bool needCtrl, SynchronizationContext ui, Action pressed, Action released = null)
         {
-            _needCtrl = needCtrl; _ui = ui; _pressed = pressed;
+            _needCtrl = needCtrl; _ui = ui; _pressed = pressed; _released = released; _gesture = released != null;
             using (var ready = new ManualResetEvent(false))
             {
                 _thread = new Thread(() => Run(ready)) { IsBackground = true, Name = "Maus-Hook" };
@@ -81,16 +86,33 @@ namespace GirAncora
 
         private IntPtr OnMouse(int code, IntPtr wParam, IntPtr lParam)
         {
-            if (code >= 0)
+            if (code >= 0 && Marshal.ReadIntPtr(lParam, 24 - (IntPtr.Size == 4 ? 4 : 0)) != Own)
             {
                 int msg = (int)wParam;
                 if (msg == Native.WM_MBUTTONDOWN && (!_needCtrl || Native.IsKeyDown(Native.VK_CONTROL)))
                 {
                     _swallowUp = true;
+                    if (_gesture)
+                    {
+                        _holding = false;
+                        _hold?.Dispose();
+                        _hold = new System.Threading.Timer(_ => { if (!_swallowUp) return; _holding = true; _ui.Post(x => _pressed(), null); }, null, HoldMs, Timeout.Infinite);
+                        return new IntPtr(1);
+                    }
                     _ui.Post(_ => _pressed(), null);
                     return new IntPtr(1);
                 }
-                if (msg == Native.WM_MBUTTONUP && _swallowUp) { _swallowUp = false; return new IntPtr(1); }
+                if (msg == Native.WM_MBUTTONUP && _swallowUp) 
+                {
+                    _swallowUp = false;
+                    if (_gesture)
+                    {
+                        _hold?.Dispose();
+                        if (_holding) _ui.Post(_ => _released(), null);
+                        else ThreadPool.QueueUserWorkItem(_ => { Native.mouse_event(0x20, 0, 0, 0, Own); Native.mouse_event(0x40, 0, 0, 0, Own); }); // war ein gewöhnlicher Mittelklick
+                    }
+                    return new IntPtr(1);
+                }
             }
             return Native.CallNextHookEx(_hook, code, wParam, lParam);
         }

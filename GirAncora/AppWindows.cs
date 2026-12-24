@@ -8,12 +8,12 @@ using System.Text;
 
 namespace GirAncora
 {
-    internal sealed class AppWindow { public IntPtr Handle; public string Title = ""; }
+    internal sealed class AppWindow { public System.Drawing.Bitmap Preview; public IntPtr Handle; public string Title = ""; }
 
     /// <summary>Findet offene Fenster zu einem Dockeintrag, damit ein Klick dorthin wechselt statt neu zu starten.</summary>
     internal static class AppWindows
     {
-        private sealed class Identity { public string Exe = "", AppId = ""; }
+        internal sealed class Identity { public string Exe = "", AppId = ""; }
 
         /// <summary>Muss in einem STA-Thread laufen (Shell-Objekte).</summary>
         public static List<AppWindow> Find(DockItem item)
@@ -32,6 +32,39 @@ namespace GirAncora
                 bool match = id.Exe.Length > 0 && ProcessPath(process).Equals(id.Exe, StringComparison.OrdinalIgnoreCase)
                     || id.AppId.Length > 0 && (AppIdOfWindow(window).Equals(id.AppId, StringComparison.OrdinalIgnoreCase) || AppIdOfProcess(process).Equals(id.AppId, StringComparison.OrdinalIgnoreCase));
                 if (match) result.Add(new AppWindow { Handle = window, Title = TitleOf(window) });
+                return true;
+            }, IntPtr.Zero);
+            return result;
+        }
+
+        private static readonly Dictionary<string, Identity> Known = new Dictionary<string, Identity>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Zahl der offenen Fenster je Eintrag. Ein Durchgang über alle Fenster; läuft in einem STA-Thread.</summary>
+        public static Dictionary<DockItem, int> CountWindows(IEnumerable<DockItem> items)
+        {
+            var wanted = new List<KeyValuePair<DockItem, Identity>>();
+            lock (Known)
+                foreach (DockItem item in items.Where(i => i.Kind == ItemKind.Shortcut && !i.IsUrl))
+                {
+                    string key = item.ExpandedTarget + "|" + item.Arguments;
+                    if (!Known.TryGetValue(key, out Identity id)) Known[key] = id = Resolve(item); // Verknüpfungen nur einmal auflösen
+                    if (id != null) wanted.Add(new KeyValuePair<DockItem, Identity>(item, id));
+                }
+            var result = new Dictionary<DockItem, int>();
+            if (wanted.Count == 0) return result;
+            bool byId = wanted.Any(w => w.Value.Exe.Length == 0);
+            int self = Environment.ProcessId;
+            Native.EnumWindows((window, _) =>
+            {
+                if (!Native.IsWindowVisible(window)) return true;
+                Native.GetWindowThreadProcessId(window, out int process);
+                if (process == self || !IsAppWindow(window)) return true;
+                string exe = ProcessPath(process), appId = byId ? AppIdOfWindow(window) : "";
+                if (byId && appId.Length == 0) appId = AppIdOfProcess(process);
+                if (Path.GetFileName(exe).Equals("explorer.exe", StringComparison.OrdinalIgnoreCase) && Native.ClassOf(window) != "CabinetWClass") return true;
+                foreach (KeyValuePair<DockItem, Identity> w in wanted)
+                    if (w.Value.Exe.Length > 0 && w.Value.Exe.Equals(exe, StringComparison.OrdinalIgnoreCase) || w.Value.AppId.Length > 0 && w.Value.AppId.Equals(appId, StringComparison.OrdinalIgnoreCase))
+                        result[w.Key] = result.TryGetValue(w.Key, out int n) ? n + 1 : 1;
                 return true;
             }, IntPtr.Zero);
             return result;
@@ -56,7 +89,7 @@ namespace GirAncora
         }
 
         /// <summary>null: Eintrag ohne eigenes Programmfenster (Dokument, Webadresse, Aufruf mit Argumenten).</summary>
-        private static Identity Resolve(DockItem item)
+        internal static Identity Resolve(DockItem item)
         {
             string target = item.ExpandedTarget;
             // Mit Argumenten ist ein bestimmter Aufruf gemeint, nicht "irgendein Fenster dieses Programms".
@@ -82,7 +115,7 @@ namespace GirAncora
         }
 
         /// <summary>Klassische Programme in der App-Liste kennen ihre EXE, Store-Apps nicht.</summary>
-        private static string ExeOfApp(string appId)
+        internal static string ExeOfApp(string appId)
         {
             try
             {
@@ -195,6 +228,27 @@ namespace GirAncora
             }) { IsBackground = true, Name = "App-Liste" };
             thread.SetApartmentState(System.Threading.ApartmentState.STA);
             thread.Start();
+        }
+
+        /// <summary>EXE zu App-Kennung für klassische Programme; dauert, deshalb nur im Hintergrund.</summary>
+        public static Dictionary<string, string> IdsByExe()
+        {
+            var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            object shell = Activator.CreateInstance(Type.GetTypeFromProgID("Shell.Application", true));
+            object folder = IconLoader.ComGet(shell, "NameSpace", BindingFlags.InvokeMethod, "shell:AppsFolder");
+            object items = folder == null ? null : IconLoader.ComGet(folder, "Items", BindingFlags.InvokeMethod);
+            int count = items == null ? 0 : (int)IconLoader.ComGet(items, "Count");
+            for (int i = 0; i < count; i++)
+                try
+                {
+                    object app = IconLoader.ComGet(items, "Item", BindingFlags.InvokeMethod, i);
+                    if (!(IconLoader.ComGet(app, "Path") is string id)) continue;
+                    if (!(IconLoader.ComGet(app, "ExtendedProperty", BindingFlags.InvokeMethod, "System.Link.TargetParsingPath") is string exe) || !exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (IconLoader.ComGet(app, "ExtendedProperty", BindingFlags.InvokeMethod, "System.Link.Arguments") is string args && args.Trim().Length > 0) continue;
+                    if (!map.ContainsKey(exe)) map[exe] = id;
+                }
+                catch (Exception ex) when (ex is TargetInvocationException || ex is COMException) { }
+            return map;
         }
 
         public static List<DockItem> Read()

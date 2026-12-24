@@ -20,11 +20,13 @@ namespace GirAncora
         private readonly SynchronizationContext _ui;
         private readonly RegisteredWaitHandle _showWait, _quitWait;
         private readonly System.Windows.Forms.Timer _daily = new System.Windows.Forms.Timer { Interval = 60 * 60 * 1000 }; // prüft stündlich, ob die tägliche Abfrage fällig ist
-        private bool _updateNotice;
+        private Action _balloonClick; // was ein Klick auf den aktuellen Hinweis tut
         private readonly System.Threading.Timer _sync;
         private int _checking;
         private readonly DockSwitcher _switcher;
+        private readonly System.Threading.Timer _policyTimer;
         private MiddleMouseHook _mouse;
+        private GamepadWatcher _gamepad;
         private EdgeWatcher _edge;
 
         public static Icon AppIcon { get; } = LoadIcon();
@@ -36,6 +38,8 @@ namespace GirAncora
             _ui = SynchronizationContext.Current;
 
             _config = ConfigStore.Load(out bool firstRun, out string warning);
+            Policy.Current.ApplyTo(_config.Settings, firstRun);
+            Policy.Current.ApplyToMachine(LocalState.Current, firstRun);
             L.Apply(_config.Settings.Language);
             _icons = new IconLoader(_ui);
             _dock = new DockForm(_config, _icons, _ui);
@@ -47,7 +51,7 @@ namespace GirAncora
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _dock.ShowDock(); };
 
-            _hotkey.Pressed += id => { if (id == 1) _dock.Toggle(); else _dock.ToggleDock(_config.DockIds().ElementAtOrDefault(id - 2) ?? ""); };
+            _hotkey.Pressed += id => { if (id == 1) _dock.Toggle(); else _dock.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
             _dock.DocksChanged += () => { ApplyTriggers(); _switcher.Reset(); };
             _switcher = new DockSwitcher(() => _config, _ui, id => { if (!_dock.IsDisposed) _dock.SwitchWhenIdle(id); });
             ApplyTriggers();
@@ -60,18 +64,25 @@ namespace GirAncora
             Autostart.RepairPath();
             SystemEvents.DisplaySettingsChanged += OnScreensChanged;
             int before = _config.Upgrade();
-            if (firstRun || before < 3) _dock.SaveConfig();
+            if (firstRun || before < 4) _dock.SaveConfig();
             _sync = new System.Threading.Timer(CheckDataFolder, null, 4000, 4000);
-            _tray.BalloonTipClicked += (s, e) => { if (_updateNotice) Updates.OpenPage(); };
-            _daily.Tick += (s, e) => CheckUpdates();
+            _tray.BalloonTipClicked += (s, e) => { Action click = _balloonClick; _balloonClick = null; click?.Invoke(); };
+            _daily.Tick += (s, e) => { CheckUpdates(); ShowTip(); };
+            _policyTimer = new System.Threading.Timer(CheckPolicy, null, TimeSpan.FromMinutes(10), TimeSpan.FromMinutes(10));
             _daily.Start();
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
+            else if (!firstRun && before < 4 && LocalState.Current.TourSeen == TourForm.Edition) { var keys = new ShortcutMap(_config.Settings.Shortcuts); _tray.ShowBalloonTip(15000, L.T("KeysChangedTitle"), L.T("KeysChanged", keys[DockAction.Search], keys[DockAction.EditItem], keys[DockAction.RemoveItem]), ToolTipIcon.Info); }
             else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", HotkeyText()), ToolTipIcon.Info);
             if (!startHidden || _config.Settings.ShowAtStartup) _ui.Post(_ =>
             {
                 _dock.ShowDock(quiet: startHidden);
                 // Nicht beim Windows-Start stören, sondern erst, wenn der Benutzer das Programm selbst öffnet.
                 if (!startHidden && !LocalState.Current.SetupDone) _dock.RunSetup(firstRun);
+                if (LocalState.Current.TourSeen != TourForm.Edition)
+                {
+                    if (!startHidden) _dock.ShowTour();
+                    else { _balloonClick = _dock.ShowTour; _tray.ShowBalloonTip(12000, L.T("TourTitle"), L.T("TourOffer"), ToolTipIcon.Info); }
+                }
                 CheckUpdates();
             }, null);
         }
@@ -114,7 +125,10 @@ namespace GirAncora
 
             _mouse?.Dispose();
             _mouse = s.MiddleMouse == MiddleMouseMode.Off ? null
+                : s.MiddleMouse == MiddleMouseMode.Gesture ? new MiddleMouseHook(false, _ui, _dock.StartGesture, _dock.EndGesture)
                 : new MiddleMouseHook(s.MiddleMouse == MiddleMouseMode.WithCtrl, _ui, _dock.Toggle);
+            _gamepad?.Dispose();
+            _gamepad = s.Gamepad ? new GamepadWatcher(_ui, _dock.OnGamepad) : null;
             _edge?.Dispose();
             _edge = s.Edge == EdgeMode.Off ? null : new EdgeWatcher(s.Edge, _dock.Toggle);
         }
@@ -123,7 +137,7 @@ namespace GirAncora
         {
             _hotkey.Unregister();
             var keys = new List<Shortcut> { new ShortcutMap(_config.Settings.Shortcuts)[DockAction.ToggleDock], _config.MainShortcut };
-            keys.AddRange(_config.Docks.Select(d => d.Shortcut));
+            keys.AddRange(_config.Pages.Select(d => d.Shortcut));
             for (int i = 0; i < keys.Count; i++)
                 if (!_hotkey.Register(i + 1, keys[i])) // 1 = öffnen, ab 2 = die Docks der Reihe nach
                     _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", keys[i].ToString()), ToolTipIcon.Warning);
@@ -150,13 +164,27 @@ namespace GirAncora
             _ui.Post(_ => { _checking = 0; if (!_dock.IsDisposed) _dock.Synchronize(changed); }, null);
         }
 
+        /// <summary>Vorgaben alle zehn Minuten neu lesen, im Hintergrund wegen langsamer Netzlaufwerke.</summary>
+        private void CheckPolicy(object state)
+        {
+            try { if (Policy.Reload(out Policy fresh)) _ui.Post(_ => { if (_dock.IsDisposed || _dock.DialogOpen) return; Policy.Use(fresh); _dock.PolicyChanged(); }, null); }
+            catch (Exception ex) { ErrorLog.Write(ex); }
+        }
+
+        private void ShowTip()
+        {
+            if (!_dock.Visible || _dock.DialogOpen || !(Tips.Next(_config.Settings) is string tip)) return; // unsichtbar heißt auch: gerade Vollbild
+            _balloonClick = null;
+            _tray.ShowBalloonTip(12000, L.T("TipTitle"), tip, ToolTipIcon.Info);
+        }
+
         private async void CheckUpdates()
         {
             Version version = await Updates.CheckIfDue();
             if (_dock.IsDisposed) return;
             _dock.ShowUpdateDot();
             if (version == null) return;
-            _updateNotice = true;
+            _balloonClick = Updates.OpenPage;
             _tray.ShowBalloonTip(10000, L.T("UpdateAvailable", version), L.T("UpdateClick"), ToolTipIcon.Info);
         }
 
@@ -195,6 +223,7 @@ namespace GirAncora
         {
             SystemEvents.DisplaySettingsChanged -= OnScreensChanged;
             SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
+            _policyTimer.Dispose();
             _switcher.Dispose();
             _daily.Dispose();
             _sync.Dispose();
@@ -202,6 +231,7 @@ namespace GirAncora
             _quitWait.Unregister(null);
             _tray.Visible = false;
             _mouse?.Dispose();
+            _gamepad?.Dispose();
             _edge?.Dispose();
             _hotkey.Dispose();
             _icons.Dispose();

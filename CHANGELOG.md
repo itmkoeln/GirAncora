@@ -2,6 +2,38 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.12.0 (2026-12-24)
+
+- Kurze Tour mit fünf Karten, ab und zu ein Tipp und „Was ist neu“ im Menü unter Hilfe; Tipps lassen sich abschalten / A quick tour with five cards, a tip now and then and “What's new” in the menu under Help; tips can be turned off
+- Punkte zeigen, welche Programme laufen / Dots show which programs are running
+- Auf Wunsch in der Mitte: Uhr, Datum, Akku, Netzwerk und Lautstärke / Optionally in the center: time, date, battery, network and volume
+- Auf Wunsch Vorschaubilder offener Fenster im Fensterring / Optional previews of open windows in the window ring
+- Mausgeste: mittlere Taste halten, Richtung ziehen, loslassen; ein kurzer Mittelklick funktioniert weiter wie gewohnt / Mouse gesture: hold the middle button, drag in a direction, release; a short middle click still works as usual
+- Touch und Stift: Wischen dreht den Ring mit Schwung / Touch and pen: swiping spins the ring with momentum
+- Gamepad, ab Werk aus; ohne Fokus reagiert das Dock nicht / Gamepad, off by default; the dock does not react without focus
+- Screenreader lesen das Dock vor, Menütaste oder Umschalt+F10 öffnet das Menü eines Eintrags / Screen readers can read the dock; the menu key or Shift+F10 opens an item's menu
+
+## 1.11.0 (2026-12-24, intern)
+
+- Vorgaben für Firmen per Gruppenrichtlinie (ADMX-Vorlage liegt bei), Datei auf dem Netzlaufwerk oder Datei neben dem Programm / Policies for organizations via Group Policy (ADMX template included), a file on a network share or a file next to the program
+- Firmen-Docks, auf Wunsch nur für bestimmte AD-Gruppen, zusätzlich zu eigenen Docks oder als einzige / Company docks, optionally only for certain AD groups, in addition to own docks or as the only ones
+- Einstellungen sperren, Startbelegung vorgeben, Funktionen abschalten; ohne Netzlaufwerk gilt der letzte bekannte Stand / Lock settings, provide an initial dock, turn off features; without the network share the last known state applies
+- Anleitung für Administratoren: ADMIN.md / Guide for administrators: ADMIN.en.md
+
+## 1.10.0 (2026-12-24, intern)
+
+- Zuletzt benutzte Dateien eines Programms: im Rechtsklick-Menü und als Ring nach langem Druck, je Programm abschaltbar / Recent files of a program: in the right-click menu and as a ring after a long press; can be turned off per program
+- Dateien auf ein Programm ziehen öffnet sie damit; auf einen Ordner gezogen, fragt das Dock nach Kopieren oder Verschieben / Drag files onto a program to open them with it; dropped on a folder, the dock asks whether to copy or move
+- Die Suche rechnet (12*7, 200+10%), rechnet Einheiten um (5 km in mi) und findet Seiten der Windows-Einstellungen / Search calculates (12*7, 200+10%), converts units (5 km in mi) and finds pages of Windows Settings
+- Währungen mit Tageskursen der Europäischen Zentralbank, erst nach deiner Zustimmung / Currencies with daily rates of the European Central Bank, only with your consent
+
+## 1.9.1 (2026-12-24, intern)
+
+- Behoben: Das Dock bekam ungefragt den Fokus, zum Beispiel nach dem Schließen eines Fensters; jetzt nur noch, wenn du es per Tastenkombination oder Klick in die Mitte holst / Fixed: the dock could take the focus on its own, for example after closing a window; now it only does so when you call it with the shortcut or click its center
+- Die Suche beginnt mit Strg+Umschalt+F oder einem Klick in die Mitte, versehentliches Tippen löst nichts mehr aus / Search starts with Ctrl+Shift+F or a click on the center; accidental typing no longer does anything
+- Bearbeiten, Entfernen und Einstellungen brauchen jetzt Strg+Umschalt; selbst geänderte Tasten bleiben / Edit, remove and settings now need Ctrl+Shift; shortcuts you changed yourself are kept
+- Ein Klick auf ein Symbol nimmt dem aktiven Programm nicht mehr den Fokus / Clicking an icon no longer takes the focus from the active program
+
 ## 1.9.0 (2026-12-24)
 
 - Die Einrichtung fragt auch nach dem Design und zeigt es sofort am Dock / Setup also asks for the design and shows it on the dock right away
