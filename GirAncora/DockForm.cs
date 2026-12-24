@@ -236,8 +236,7 @@ namespace GirAncora
         {
             if (m.Msg == Native.WM_DPICHANGED) return; // Größe wird hier selbst berechnet
             if (m.Msg == 0x21) { m.Result = new IntPtr(3); return; } // WM_MOUSEACTIVATE: Klick ausführen, ohne dem anderen Programm den Fokus zu nehmen
-            // UI Automation: null heißt, Windows baut den Baum aus DockAccessible. Der eigene Anbieter von WinForms kennt dessen Kinder nicht.
-            if (m.Msg == 0x3D && unchecked((int)(long)m.LParam) == -25) { m.Result = IntPtr.Zero; return; }
+            if (Automation.Answer(ref m)) return;
             base.WndProc(ref m);
         }
 
@@ -2574,6 +2573,9 @@ namespace GirAncora
 
         protected override AccessibleObject CreateAccessibilityInstance() { return new DockAccessible(this); }
 
+        private UiaDock _automation;
+        private UiaDock Automation => _automation ?? (_automation = new UiaDock(this, i => i == 0 ? this : (object)_cells[i - 1].Item));
+
         private void AccessibilityChanged() { if (IsHandleCreated && Visible) AccessibilityNotifyClients(AccessibleEvents.Reorder, -1); }
 
         private void AnnounceSelection()
@@ -2582,11 +2584,12 @@ namespace GirAncora
             if (i < 0) return;
             AccessibilityNotifyClients(AccessibleEvents.Focus, i + 1);
             AccessibilityNotifyClients(AccessibleEvents.Selection, i + 1);
+            Automation.FocusChanged(i + 1);
         }
 
         private void Announce(string text)
         {
-            if (Visible && !string.IsNullOrEmpty(text)) AccessibilityObject.RaiseAutomationNotification(System.Windows.Forms.Automation.AutomationNotificationKind.Other, System.Windows.Forms.Automation.AutomationNotificationProcessing.MostRecent, text);
+            if (Visible && !string.IsNullOrEmpty(text)) Automation.Say(text);
         }
 
         private Rectangle ScreenBox(PointF at, float half) { return new Rectangle((int)(_center.X + at.X - half), (int)(_center.Y + at.Y - half), (int)(half * 2), (int)(half * 2)); }
