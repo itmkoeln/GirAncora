@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 
 namespace GirAncora
@@ -34,7 +35,9 @@ namespace GirAncora
             AddPage(nav, L.T("PageLayout"), FillShape);
             AddPage(nav, L.T("PageControl"), FillControl);
             AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
+            Controls.Add(_managed);
             Controls.Add(Dialogs.OkCancel(this));
+            _managed.BringToFront();
             ClientSize = new Size(650, 525);
             ThemedControls.Apply(this);
             ShowPage(0);
@@ -76,7 +79,7 @@ namespace GirAncora
         private void FillShape(TableLayoutPanel t)
         {
             Combo(t, L.T("Shape"), Result.Shape, v => Result.Shape = (DockShape)v,
-                new Choice { Value = DockShape.Circle, Text = L.T("ShapeCircle") }, new Choice { Value = DockShape.Ellipse, Text = L.T("ShapeEllipse") }, new Choice { Value = DockShape.Spiral, Text = L.T("ShapeSpiral") });
+                new[] { new Choice { Value = DockShape.Circle, Text = L.T("ShapeCircle") }, new Choice { Value = DockShape.Ellipse, Text = L.T("ShapeEllipse") }, new Choice { Value = DockShape.Spiral, Text = L.T("ShapeSpiral") } });
             Number(t, L.T("IconSize"), Result.IconSize, 24, 160, v => Result.IconSize = v);
             Number(t, L.T("InnerRadius"), Result.InnerRadius, 60, 500, v => Result.InnerRadius = v);
             Number(t, L.T("IconSpacing"), Result.IconSpacing, 0, 100, v => Result.IconSpacing = v);
@@ -93,8 +96,8 @@ namespace GirAncora
             ComboBox design = Combo(t, L.T("Design"), Result.Design, v => Result.Design = (DockDesign)v,
                 Enum.GetValues(typeof(DockDesign)).Cast<DockDesign>().Select(d => new Choice { Value = d, Text = Designs.Name(d) }).ToArray());
             Combo(t, L.T("Colors"), Result.Theme, v => Result.Theme = (ThemeMode)v,
-                new Choice { Value = ThemeMode.System, Text = L.T("LanguageSystem") }, new Choice { Value = ThemeMode.Dark, Text = L.T("ThemeDark") },
-                new Choice { Value = ThemeMode.Light, Text = L.T("ThemeLight") }, new Choice { Value = ThemeMode.Custom, Text = L.T("ThemeCustom") });
+                new[] { new Choice { Value = ThemeMode.System, Text = L.T("LanguageSystem") }, new Choice { Value = ThemeMode.Dark, Text = L.T("ThemeDark") },
+                new Choice { Value = ThemeMode.Light, Text = L.T("ThemeLight") }, new Choice { Value = ThemeMode.Custom, Text = L.T("ThemeCustom") } });
             ColorRow(t, "   " + L.T("CustomBackground"), Result.BackColorRgb, v => Result.BackColorRgb = v);
             ColorRow(t, "   " + L.T("CustomAccent"), Result.AccentColorRgb, v => Result.AccentColorRgb = v);
             var slider = new TrackBar { Minimum = 0, Maximum = 100, TickStyle = TickStyle.None, SmallChange = 1, LargeChange = 10, Value = 100 - Result.BackOpacity, Width = 190, AutoSize = false, Height = 28, Margin = new Padding(0, 4, 0, 0) };
@@ -102,7 +105,7 @@ namespace GirAncora
             slider.ValueChanged += (s, e) => { percent.Text = slider.Value + " %"; TransparencyChanged?.Invoke(slider.Value); };
             var transparency = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
             transparency.Controls.Add(slider); transparency.Controls.Add(percent);
-            Row(t, L.T("Transparency"), transparency);
+            if (Allow("BackOpacity", slider)) Row(t, L.T("Transparency"), transparency);
             _apply.Add(() => Result.BackOpacity = 100 - slider.Value);
             design.SelectedIndexChanged += (s, e) =>
             {
@@ -120,14 +123,14 @@ namespace GirAncora
             };
             var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
             row.Controls.Add(image); row.Controls.Add(browse);
-            Row(t, L.T("BackgroundImage"), row);
+            if (Allow("BackgroundImage", image, browse)) Row(t, L.T("BackgroundImage"), row);
             _apply.Add(() => Result.BackgroundImage = image.Text.Trim().Trim('"').Length == 0 ? null : image.Text.Trim().Trim('"'));
 
             Combo(t, L.T("Labels"), Result.Labels, v => Result.Labels = (LabelMode)v,
-                new Choice { Value = LabelMode.Hover, Text = L.T("LabelsHover") }, new Choice { Value = LabelMode.Always, Text = L.T("Always") }, new Choice { Value = LabelMode.Never, Text = L.T("Never") });
+                new[] { new Choice { Value = LabelMode.Hover, Text = L.T("LabelsHover") }, new Choice { Value = LabelMode.Always, Text = L.T("Always") }, new Choice { Value = LabelMode.Never, Text = L.T("Never") } });
             Combo(t, L.T("SystemIconStyle"), Result.SystemIcons, v => Result.SystemIcons = (SystemIconStyle)v,
-                new Choice { Value = SystemIconStyle.Auto, Text = L.T("LanguageSystem") }, new Choice { Value = SystemIconStyle.Windows11, Text = "Windows 11" }, new Choice { Value = SystemIconStyle.Windows10, Text = "Windows 10" },
-                new Choice { Value = SystemIconStyle.Windows8, Text = "Windows 8" }, new Choice { Value = SystemIconStyle.Windows7, Text = "Windows 7" });
+                new[] { new Choice { Value = SystemIconStyle.Auto, Text = L.T("LanguageSystem") }, new Choice { Value = SystemIconStyle.Windows11, Text = "Windows 11" }, new Choice { Value = SystemIconStyle.Windows10, Text = "Windows 10" },
+                new Choice { Value = SystemIconStyle.Windows8, Text = "Windows 8" }, new Choice { Value = SystemIconStyle.Windows7, Text = "Windows 7" } });
             Check(t, L.T("CheckContrast"), Result.CheckContrast, v => Result.CheckContrast = v);
             Check(t, L.T("Animations"), Result.Animations, v => Result.Animations = v);
         }
@@ -135,24 +138,24 @@ namespace GirAncora
         private void FillControl(TableLayoutPanel t)
         {
             Combo(t, L.T("Layer"), Result.Layer, v => Result.Layer = (DockLayer)v,
-                new Choice { Value = DockLayer.Front, Text = L.T("LayerFront") }, new Choice { Value = DockLayer.Desktop, Text = L.T("LayerDesktop") });
+                new[] { new Choice { Value = DockLayer.Front, Text = L.T("LayerFront") }, new Choice { Value = DockLayer.Desktop, Text = L.T("LayerDesktop") } });
             Combo(t, L.T("OpenAt"), Result.OpenAt, v => Result.OpenAt = (OpenPosition)v,
-                new Choice { Value = OpenPosition.Last, Text = L.T("OpenAtLast") }, new Choice { Value = OpenPosition.Mouse, Text = L.T("OpenAtMouse") }, new Choice { Value = OpenPosition.Center, Text = L.T("OpenAtCenter") });
+                new[] { new Choice { Value = OpenPosition.Last, Text = L.T("OpenAtLast") }, new Choice { Value = OpenPosition.Mouse, Text = L.T("OpenAtMouse") }, new Choice { Value = OpenPosition.Center, Text = L.T("OpenAtCenter") } });
             Combo(t, L.T("MiddleButton"), Result.MiddleMouse, v => Result.MiddleMouse = (MiddleMouseMode)v,
-                new Choice { Value = MiddleMouseMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = MiddleMouseMode.Plain, Text = L.T("OpensDock") }, new Choice { Value = MiddleMouseMode.WithCtrl, Text = L.T("CtrlOpensDock") });
+                new[] { new Choice { Value = MiddleMouseMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = MiddleMouseMode.Plain, Text = L.T("OpensDock") }, new Choice { Value = MiddleMouseMode.WithCtrl, Text = L.T("CtrlOpensDock") } });
             Combo(t, L.T("ScreenEdge"), Result.Edge, v => Result.Edge = (EdgeMode)v,
-                new Choice { Value = EdgeMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = EdgeMode.Left, Text = L.T("EdgeLeft") }, new Choice { Value = EdgeMode.Right, Text = L.T("EdgeRight") },
-                new Choice { Value = EdgeMode.Top, Text = L.T("EdgeTop") }, new Choice { Value = EdgeMode.Bottom, Text = L.T("EdgeBottom") }, new Choice { Value = EdgeMode.Any, Text = L.T("EdgeAny") });
+                new[] { new Choice { Value = EdgeMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = EdgeMode.Left, Text = L.T("EdgeLeft") }, new Choice { Value = EdgeMode.Right, Text = L.T("EdgeRight") },
+                new Choice { Value = EdgeMode.Top, Text = L.T("EdgeTop") }, new Choice { Value = EdgeMode.Bottom, Text = L.T("EdgeBottom") }, new Choice { Value = EdgeMode.Any, Text = L.T("EdgeAny") } });
             Check(t, L.T("SwitchToWindow"), Result.SwitchToWindow, v => Result.SwitchToWindow = v);
             Check(t, L.T("HideInFullscreen"), Result.HideInFullscreen, v => Result.HideInFullscreen = v);
             Check(t, L.T("HideAfterLaunch"), Result.HideAfterLaunch, v => Result.HideAfterLaunch = v);
             Check(t, L.T("HideOnClickOutside"), Result.HideOnFocusLoss, v => Result.HideOnFocusLoss = v);
             Check(t, L.T("KeepOnScreen"), Result.KeepOnScreen, v => Result.KeepOnScreen = v);
             _autostart.Checked = Autostart.Enabled;
-            Wide(t, _autostart);
+            if (Allow("Autostart", _autostart)) Wide(t, _autostart);
             Check(t, L.T("ShowAtStartup"), Result.ShowAtStartup, v => Result.ShowAtStartup = v);
-            Check(t, L.T("UpdateCheck"), LocalState.Current.CheckUpdates == true, v => { LocalState.Current.CheckUpdates = v; LocalState.Current.Save(); });
-            Check(t, L.T("RatesCheck"), LocalState.Current.CurrencyRates == true, v => { if (v || LocalState.Current.CurrencyRates != null) { LocalState.Current.CurrencyRates = v; LocalState.Current.Save(); } });
+            if (!Policy.Current.IsOff(Policy.Updates)) Check(t, L.T("UpdateCheck"), LocalState.Current.CheckUpdates == true, v => { LocalState.Current.CheckUpdates = v; LocalState.Current.Save(); });
+            if (!Policy.Current.IsOff(Policy.Currency)) Check(t, L.T("RatesCheck"), LocalState.Current.CurrencyRates == true, v => { if (v || LocalState.Current.CurrencyRates != null) { LocalState.Current.CurrencyRates = v; LocalState.Current.Save(); } });
         }
 
         private readonly Dictionary<DockAction, ShortcutBox> _shortcuts = new Dictionary<DockAction, ShortcutBox>();
@@ -200,6 +203,20 @@ namespace GirAncora
         }
 
 
+        /// <summary>Name der Einstellung aus dem Ausdruck im Aufruf, etwa "Result.Shape" oder "LocalState.Current.CheckUpdates == true".</summary>
+        private static string NameIn(string expression) { return expression.Split(' ')[0].Split('.').Last(); }
+
+        /// <summary>Von der Organisation gesperrt: grau oder, wenn so vorgegeben, gar nicht vorhanden (dann false).</summary>
+        private bool Allow(string expression, params Control[] input)
+        {
+            if (!Policy.Current.IsLocked(NameIn(expression))) return true;
+            _managed.Visible = true;
+            foreach (Control c in input) c.Enabled = false;
+            return !Policy.Current.HideLocked;
+        }
+
+        private readonly Label _managed = new Label { Text = L.T("Managed"), AutoSize = true, Tag = "hinweis", Visible = false, Location = new Point(14, 492) };
+
         private static void Row(TableLayoutPanel t, string caption, Control input)
         {
             t.Controls.Add(Dialogs.Caption(caption), 0, t.RowCount);
@@ -214,31 +231,31 @@ namespace GirAncora
             t.RowCount++;
         }
 
-        private void Number(TableLayoutPanel t, string caption, int value, int min, int max, Action<int> set)
+        private void Number(TableLayoutPanel t, string caption, int value, int min, int max, Action<int> set, [CallerArgumentExpression("value")] string name = "")
         {
             var box = new NumericUpDown { Minimum = min, Maximum = max, Value = Math.Max(min, Math.Min(max, value)), Width = 80 };
-            Row(t, caption, box);
+            if (Allow(name, box)) Row(t, caption, box);
             _apply.Add(() => set((int)box.Value));
         }
 
-        private void Check(TableLayoutPanel t, string caption, bool value, Action<bool> set)
+        private void Check(TableLayoutPanel t, string caption, bool value, Action<bool> set, [CallerArgumentExpression("value")] string name = "")
         {
             var box = new CheckBox { Text = caption, Checked = value, AutoSize = true };
-            Wide(t, box);
+            if (Allow(name, box)) Wide(t, box);
             _apply.Add(() => set(box.Checked));
         }
 
-        private ComboBox Combo(TableLayoutPanel t, string caption, object value, Action<object> set, params Choice[] choices)
+        private ComboBox Combo(TableLayoutPanel t, string caption, object value, Action<object> set, Choice[] choices, [CallerArgumentExpression("value")] string name = "")
         {
             var box = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 190 };
             box.Items.AddRange(choices);
             box.SelectedIndex = Math.Max(0, Array.FindIndex(choices, c => c.Value.Equals(value)));
-            Row(t, caption, box);
+            if (Allow(name, box)) Row(t, caption, box);
             _apply.Add(() => set(((Choice)box.SelectedItem).Value));
             return box;
         }
 
-        private void ColorRow(TableLayoutPanel t, string caption, int rgb, Action<int> set)
+        private void ColorRow(TableLayoutPanel t, string caption, int rgb, Action<int> set, [CallerArgumentExpression("rgb")] string name = "")
         {
             var button = new Button { Tag = "farbe", Width = 80, Height = 26, BackColor = Color.FromArgb(255, Color.FromArgb(rgb)), FlatStyle = FlatStyle.Flat };
             button.Click += (s, e) =>
@@ -246,7 +263,7 @@ namespace GirAncora
                 using (var dialog = new ColorDialog { Color = button.BackColor, FullOpen = true })
                     if (dialog.ShowDialog(this) == DialogResult.OK) button.BackColor = dialog.Color;
             };
-            Row(t, caption, button);
+            if (Allow(name, button)) Row(t, caption, button);
             _apply.Add(() => set(button.BackColor.ToArgb() & 0xFFFFFF));
         }
 

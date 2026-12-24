@@ -171,10 +171,17 @@ namespace GirAncora
         [XmlIgnore] public string MainName => string.IsNullOrWhiteSpace(Root.Name) || Root.Name == "Dock" ? L.T("DockMain") : Root.Name;
         [XmlIgnore] public IEnumerable<DockItem> Roots => new[] { Root }.Concat(Docks.Select(d => d.Root));
 
+        /// <summary>Alle zusätzlichen Docks, die der Firma zuerst.</summary>
+        [XmlIgnore] public IEnumerable<DockPage> Pages => Policy.Current.OwnDocks ? Policy.Current.Docks.Concat(Docks) : Policy.Current.Docks;
+        /// <summary>Alles, was der Benutzer sehen kann.</summary>
+        [XmlIgnore] public IEnumerable<DockItem> VisibleRoots => (Policy.Current.OwnDocks ? new[] { Root } : new DockItem[0]).Concat(Pages.Select(d => d.Root));
+        /// <summary>Dock, das ohne Wahl und ohne passende Bedingung erscheint.</summary>
+        [XmlIgnore] public string DefaultId => Policy.Current.OwnDocks ? "" : Policy.Current.Docks[0].Id;
+
         /// <summary>Wurzel eines Docks; "" oder unbekannt = Standard-Dock.</summary>
-        public DockItem RootOf(string id) { return Docks.FirstOrDefault(d => d.Id == id)?.Root ?? Root; }
-        public string NameOf(string id) { return Docks.FirstOrDefault(d => d.Id == id)?.Name ?? MainName; }
-        public List<string> DockIds() { return new[] { "" }.Concat(Docks.Select(d => d.Id)).ToList(); }
+        public DockItem RootOf(string id) { return Pages.FirstOrDefault(d => d.Id == id)?.Root ?? (Policy.Current.OwnDocks ? Root : Policy.Current.Docks[0].Root); }
+        public string NameOf(string id) { return Pages.FirstOrDefault(d => d.Id == id)?.Name ?? MainName; }
+        public List<string> DockIds() { return (Policy.Current.OwnDocks ? new[] { "" } : new string[0]).Concat(Pages.Select(d => d.Id)).ToList(); }
 
         /// <summary>Passt Dateien älterer Versionen einmalig an und liefert deren Stand; 4 = aktuell.</summary>
         public int Upgrade()

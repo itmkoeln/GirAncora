@@ -24,6 +24,7 @@ namespace GirAncora
         private readonly System.Threading.Timer _sync;
         private int _checking;
         private readonly DockSwitcher _switcher;
+        private readonly System.Threading.Timer _policyTimer;
         private MiddleMouseHook _mouse;
         private EdgeWatcher _edge;
 
@@ -36,6 +37,8 @@ namespace GirAncora
             _ui = SynchronizationContext.Current;
 
             _config = ConfigStore.Load(out bool firstRun, out string warning);
+            Policy.Current.ApplyTo(_config.Settings, firstRun);
+            Policy.Current.ApplyToMachine(LocalState.Current, firstRun);
             L.Apply(_config.Settings.Language);
             _icons = new IconLoader(_ui);
             _dock = new DockForm(_config, _icons, _ui);
@@ -47,7 +50,7 @@ namespace GirAncora
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _dock.ShowDock(); };
 
-            _hotkey.Pressed += id => { if (id == 1) _dock.Toggle(); else _dock.ToggleDock(_config.DockIds().ElementAtOrDefault(id - 2) ?? ""); };
+            _hotkey.Pressed += id => { if (id == 1) _dock.Toggle(); else _dock.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
             _dock.DocksChanged += () => { ApplyTriggers(); _switcher.Reset(); };
             _switcher = new DockSwitcher(() => _config, _ui, id => { if (!_dock.IsDisposed) _dock.SwitchWhenIdle(id); });
             ApplyTriggers();
@@ -64,6 +67,7 @@ namespace GirAncora
             _sync = new System.Threading.Timer(CheckDataFolder, null, 4000, 4000);
             _tray.BalloonTipClicked += (s, e) => { if (_updateNotice) Updates.OpenPage(); };
             _daily.Tick += (s, e) => CheckUpdates();
+            _policyTimer = new System.Threading.Timer(CheckPolicy, null, TimeSpan.FromMinutes(10), TimeSpan.FromMinutes(10));
             _daily.Start();
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
             else if (!firstRun && before < 4) { var keys = new ShortcutMap(_config.Settings.Shortcuts); _tray.ShowBalloonTip(15000, L.T("KeysChangedTitle"), L.T("KeysChanged", keys[DockAction.Search], keys[DockAction.EditItem], keys[DockAction.RemoveItem]), ToolTipIcon.Info); }
@@ -124,7 +128,7 @@ namespace GirAncora
         {
             _hotkey.Unregister();
             var keys = new List<Shortcut> { new ShortcutMap(_config.Settings.Shortcuts)[DockAction.ToggleDock], _config.MainShortcut };
-            keys.AddRange(_config.Docks.Select(d => d.Shortcut));
+            keys.AddRange(_config.Pages.Select(d => d.Shortcut));
             for (int i = 0; i < keys.Count; i++)
                 if (!_hotkey.Register(i + 1, keys[i])) // 1 = öffnen, ab 2 = die Docks der Reihe nach
                     _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", keys[i].ToString()), ToolTipIcon.Warning);
@@ -149,6 +153,13 @@ namespace GirAncora
             try { changed = ConfigStore.ChangedElsewhere(); }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
             _ui.Post(_ => { _checking = 0; if (!_dock.IsDisposed) _dock.Synchronize(changed); }, null);
+        }
+
+        /// <summary>Vorgaben alle zehn Minuten neu lesen, im Hintergrund wegen langsamer Netzlaufwerke.</summary>
+        private void CheckPolicy(object state)
+        {
+            try { if (Policy.Reload(out Policy fresh)) _ui.Post(_ => { if (_dock.IsDisposed || _dock.DialogOpen) return; Policy.Use(fresh); _dock.PolicyChanged(); }, null); }
+            catch (Exception ex) { ErrorLog.Write(ex); }
         }
 
         private async void CheckUpdates()
@@ -196,6 +207,7 @@ namespace GirAncora
         {
             SystemEvents.DisplaySettingsChanged -= OnScreensChanged;
             SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
+            _policyTimer.Dispose();
             _switcher.Dispose();
             _daily.Dispose();
             _sync.Dispose();

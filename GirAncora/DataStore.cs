@@ -37,7 +37,7 @@ namespace GirAncora
         public static string DefaultDir => LocalState.Portable ? LocalState.Folder
             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GirAncora");
 
-        static ConfigStore() { SetDataDir(!LocalState.Portable && !string.IsNullOrEmpty(LocalState.Current.DataFolder) ? LocalState.Current.DataFolder : DefaultDir); }
+        static ConfigStore() { SetDataDir(Policy.Current.FixedDataFolder ?? (!LocalState.Portable && !string.IsNullOrEmpty(LocalState.Current.DataFolder) && !Policy.Current.IsOff(Policy.DataFolder) ? LocalState.Current.DataFolder : DefaultDir)); }
 
         private static void SetDataDir(string folder)
         {
@@ -73,7 +73,7 @@ namespace GirAncora
             if (firstRun)
             {
                 var fresh = new DockConfig();
-                DefaultItems.Fill(fresh.Root);
+                if (Policy.Current.StartDock != null) fresh.Root.Children = Policy.Current.StartDock.Copy().Children; else DefaultItems.Fill(fresh.Root);
                 return fresh;
             }
 

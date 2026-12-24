@@ -1,0 +1,62 @@
+# GirAncora für Administratoren
+
+[English](ADMIN.en.md)
+
+Vorgaben können aus drei Quellen kommen. Bei Widersprüchen gewinnt die erste:
+
+1. **Gruppenrichtlinie**, Computer vor Benutzer
+2. **Vorgabedatei auf einem Netzlaufwerk**
+3. **`GirAncora.policy.xml` neben dem Programm**
+
+GirAncora liest sie beim Start und danach alle zehn Minuten.
+
+## Gruppenrichtlinie
+
+1. Den Inhalt des Ordners [Richtlinien](Richtlinien) nach `C:\Windows\PolicyDefinitions` oder in den zentralen Speicher der Domäne kopieren: `GirAncora.admx` und die Ordner `de-DE` und `en-US`.
+2. Im Gruppenrichtlinien-Editor unter **Administrative Vorlagen > GirAncora** einstellen.
+
+Firmen-Docks und Startbelegung stehen in einer Vorgabedatei. Deren Pfad trägst du unter **Vorgabedatei** ein.
+
+## Vorgabedatei
+
+Beginne mit [Beispiel.policy.xml](Richtlinien/Beispiel.policy.xml). Ohne Domäne legst du die Datei als `GirAncora.policy.xml` neben `GirAncora.exe`. Soll sie nur auf ein Netzlaufwerk verweisen, genügt:
+
+```xml
+<GirAncoraPolicy Source="\\server\freigabe\GirAncora.policy.xml" />
+```
+
+| Angabe | Bedeutung |
+|---|---|
+| `OwnDocks="false"` | Nur die Firmen-Docks erscheinen |
+| `LockedSettings="Hidden"` | Gesperrte Einstellungen fehlen ganz, sonst sind sie grau |
+| `Disable="…"` | Abgeschaltete Funktionen, mit Semikolon getrennt: `Import`, `CustomItems`, `Updates`, `Currency`, `DataFolder`, `System` (alle Systemaktionen) oder einzeln, zum Beispiel `System:Shutdown` |
+| `<Setting Name="…" Value="…" />` | Gesperrte Einstellung. Mit `Locked="false"` nur ein Startwert für neue Nutzer |
+| `<StartDock>` | Startbelegung für neue Nutzer, danach frei änderbar |
+| `<Dock Id="…" Groups="…">` | Firmen-Dock. Ohne `Groups` für alle. Nutzer können es nicht ändern |
+
+`Name` ist der Name der Einstellung aus der `GirAncora.xml` eines Nutzers, zum Beispiel `Design`, `Theme`, `IconSize` oder `HideInFullscreen`. Dazu kommen `Autostart`, `CheckUpdates`, `CurrencyRates`, `BackupFolder`, `DataFolder` und `Setup`.
+
+**Tipp:** Stelle ein Dock in GirAncora zusammen und kopiere den Abschnitt `<Children>` aus `%APPDATA%\GirAncora\GirAncora.xml` in die Vorgabedatei.
+
+## AD-Gruppen
+
+`Groups` nimmt Namen wie `FIRMA\Buchhaltung` oder SIDs, mit Semikolon getrennt. Verschachtelte Gruppen zählen mit. Eine neue Mitgliedschaft wirkt nach der nächsten Anmeldung.
+
+## Unterwegs
+
+Ist das Netzlaufwerk nicht erreichbar, gilt der letzte bekannte Stand. GirAncora merkt sich dafür die Vorgabedatei und die SIDs der Gruppen unter `%LOCALAPPDATA%\GirAncora`.
+
+## Installieren
+
+```
+GirAncora-Setup-x.y.z-x64.exe /VERYSILENT /ALLUSERS /NORESTART
+```
+
+## Grenzen
+
+- Nutzer dürfen die Vorgabedateien nur lesen können, sonst können sie sie ändern.
+- Die Vorgaben sorgen für einheitliche PCs. Wer verhindern will, dass andere Programme starten, braucht zusätzlich AppLocker oder App Control for Business.
+
+## Prüfen
+
+**Rechtsklick auf die Dockmitte > Fehler melden…** zeigt unter `Policy:`, welche Quellen gelten. Fehler in einer Vorgabedatei stehen in `%LOCALAPPDATA%\GirAncora\Fehler.log`.

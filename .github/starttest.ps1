@@ -425,6 +425,34 @@ if ($netz) {
     Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 5; DockIst 'netz' "Bedingung Netzwerk '$netz'"; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 25 | Write-Host; Beenden
 }
 
+# Vorgaben für Firmen: Datei neben dem Programm verweist aufs "Netzlaufwerk", Gruppen, Sperren, offline, Richtlinie
+$neben = Join-Path (Split-Path (Resolve-Path $Exe)) 'GirAncora.policy.xml'; $netzdatei = Join-Path $env:TEMP 'girancora-vorgabe.xml'
+$ich = [Security.Principal.WindowsIdentity]::GetCurrent().Groups | Where-Object { $_.Value -eq 'S-1-5-32-544' } | Select-Object -First 1
+Set-Content $neben "<GirAncoraPolicy Source=`"$netzdatei`" />" -Encoding utf8
+Set-Content $netzdatei ('<GirAncoraPolicy OwnDocks="false" Disable="System:Mute"><Setting Name="Design" Value="Flat" /><Setting Name="Language" Value="es" /><Docks><Dock Id="fremd" Groups="S-1-5-21-1-2-3-4"><Root Kind="Group" Name="Fremd"><Children>' + $notiz + '</Children></Root></Dock><Dock Id="alle" Groups="Administrators;S-1-5-32-544"><Root Kind="Group" Name="Firma"><Children>' + $notiz + '<DockItem Kind="System" Name="Stumm"><Target>Mute</Target></DockItem></Children></Root></Dock></Docks></GirAncoraPolicy>') -Encoding utf8
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Design>Glow</Design></Settings><Root Kind="Group" Name="Dock" /></GirAncora>' -Encoding utf8
+Starten; Bild 'firma-1'; InsLog 'firma-1'
+$bericht = ''; Menue 6; $titel = Text 'es' 'ReportTitle'
+if ([Test.Maus]::FindWindow([NullString]::Value, $titel) -ne [IntPtr]::Zero) { $bericht = [Test.Maus]::TextIn((Fenster $titel)) } else { Mangel 'Firma: Menü oder Sprache nicht wie vorgegeben.' }
+Zu; Write-Host ([regex]::Match($bericht, 'Policy: .*').Value)
+if ($bericht -notmatch 'Flat') { Mangel 'Firma: vorgegebenes Design gilt nicht.' }
+DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Start-Sleep 3
+if ((Zeichentabellen).Count -ne 1) { Mangel 'Firma: Das Firmen-Dock startet nichts.' } else { Write-Host 'OK: Firmen-Dock nach Gruppe' }
+Get-Process charmap -ErrorAction Ignore | Stop-Process -Force
+Beenden
+if ((Get-Content $datei -Raw) -match 'Firma') { Mangel 'Firma: Das Firmen-Dock wurde beim Benutzer gespeichert.' }
+Remove-Item $netzdatei; Starten; Bild 'firma-2-offline'; Menue 6
+$da = [Test.Maus]::FindWindow([NullString]::Value, $titel); if ($da -eq [IntPtr]::Zero -or [Test.Maus]::TextIn($da) -notmatch 'offline') { Mangel 'Firma: Ohne Netzlaufwerk gilt der letzte Stand nicht.' } else { Write-Host 'OK: Vorgaben offline' }
+Zu; Beenden
+# Richtlinie gewinnt vor der Datei
+$rl = 'HKCU:\Software\Policies\itmkoeln\GirAncora'
+New-Item "$rl\Settings" -Force | Out-Null; Set-ItemProperty "$rl\Settings" Language 'it'; Set-ItemProperty $rl DisableUpdates 1 -Type DWord
+Starten; Menue 6
+if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'it' 'ReportTitle')) -eq [IntPtr]::Zero) { Mangel 'Firma: Die Gruppenrichtlinie gewinnt nicht vor der Datei.' } else { Write-Host 'OK: Gruppenrichtlinie' }
+Zu; Menue 3; Pruefen 'firma-3-einstellungen'; InsLog 'firma-3-einstellungen'; Zu
+Beenden
+Remove-Item 'HKCU:\Software\Policies\itmkoeln' -Recurse -Force; Remove-Item $neben -Force; Remove-Item $lokal -Recurse -Force
+
 # Glas: was sich hinter dem Dock ändert, scheint unscharf durch, und das Dock bleibt auf Bildschirmfotos
 function Farbe($x, $y) { $b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($x, $y, 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); $c }
 function WartenAuf($titel) { foreach ($i in 1..30) { Start-Sleep 1; $f = [Test.Maus]::FindWindow([NullString]::Value, $titel); if ($f -ne [IntPtr]::Zero) { [Test.Maus]::ShowWindow($f, 5) | Out-Null; Write-Host "Fenster $titel nach $i s, sichtbar $([Test.Maus]::IsWindowVisible($f))"; return $f } }; Write-Host "Fenster $titel fehlt" }

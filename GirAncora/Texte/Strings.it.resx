@@ -326,6 +326,7 @@
   <data name="RatesYes" xml:space="preserve"><value>Consenti e carica</value></data>
   <data name="RatesFailed" xml:space="preserve"><value>Tassi non disponibili</value></data>
   <data name="RatesCheck" xml:space="preserve"><value>Carica i tassi BCE per le conversioni</value></data>
+  <data name="Managed" xml:space="preserve"><value>Alcune opzioni sono gestite dalla tua organizzazione.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policyDefinitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <policyNamespaces><target prefix="girancora" namespace="itmkoeln.Policies.GirAncora" /></policyNamespaces>
+  <resources minRequiredRevision="1.0" />
+  <supportedOn><definitions><definition name="Win10" displayName="$(string.Win10)" /></definitions></supportedOn>
+  <categories>
+    <category name="GirAncora" displayName="$(string.GirAncora)" />
+    <category name="General" displayName="$(string.General)"><parentCategory ref="GirAncora" /></category>
+    <category name="Features" displayName="$(string.Features)"><parentCategory ref="GirAncora" /></category>
+    <category name="Settings" displayName="$(string.Settings)"><parentCategory ref="GirAncora" /></category>
+  </categories>
+  <policies>
+    <policy name="PolicyFile" class="Both" displayName="$(string.PolicyFile)" explainText="$(string.PolicyFile_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" presentation="$(presentation.PolicyFile)">
+      <parentCategory ref="General" />
+      <supportedOn ref="Win10" />
+      <elements><text id="PolicyFile" valueName="PolicyFile" required="true" expandable="true" maxLength="1000" /></elements>
+    </policy>
+    <policy name="OwnDocks" class="Both" displayName="$(string.OwnDocks)" explainText="$(string.OwnDocks_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="OwnDocks">
+      <parentCategory ref="General" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="LockedSettings" class="Both" displayName="$(string.LockedSettings)" explainText="$(string.LockedSettings_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="LockedSettings">
+      <parentCategory ref="General" />
+      <supportedOn ref="Win10" />
+      <enabledValue><string>Hidden</string></enabledValue>
+      <disabledValue><string>Gray</string></disabledValue>
+    </policy>
+    <policy name="DisableImport" class="Both" displayName="$(string.DisableImport)" explainText="$(string.DisableImport_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableImport">
+      <parentCategory ref="Features" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><delete /></disabledValue>
+    </policy>
+    <policy name="DisableCustomItems" class="Both" displayName="$(string.DisableCustomItems)" explainText="$(string.DisableCustomItems_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableCustomItems">
+      <parentCategory ref="Features" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><delete /></disabledValue>
+    </policy>
+    <policy name="DisableUpdates" class="Both" displayName="$(string.DisableUpdates)" explainText="$(string.DisableUpdates_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableUpdates">
+      <parentCategory ref="Features" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><delete /></disabledValue>
+    </policy>
+    <policy name="DisableCurrency" class="Both" displayName="$(string.DisableCurrency)" explainText="$(string.DisableCurrency_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableCurrency">
+      <parentCategory ref="Features" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><delete /></disabledValue>
+    </policy>
+    <policy name="DisableDataFolder" class="Both" displayName="$(string.DisableDataFolder)" explainText="$(string.DisableDataFolder_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableDataFolder">
+      <parentCategory ref="Features" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><delete /></disabledValue>
+    </policy>
+    <policy name="DisableSystemActions" class="Both" displayName="$(string.DisableSystemActions)" explainText="$(string.DisableSystemActions_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" presentation="$(presentation.DisableSystemActions)">
+      <parentCategory ref="Features" />
+      <supportedOn ref="Win10" />
+      <elements><text id="DisableSystemActions" valueName="DisableSystemActions" required="true" expandable="true" maxLength="1000" /></elements>
+    </policy>
+    <policy name="Design" class="Both" displayName="$(string.Design)" explainText="$(string.Design_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" presentation="$(presentation.Design)">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <elements><enum id="Design" valueName="Design" required="true">
+        <item displayName="$(string.Design_Standard)"><value><string>Standard</string></value></item>
+        <item displayName="$(string.Design_Windows11)"><value><string>Windows11</string></value></item>
+        <item displayName="$(string.Design_Aero)"><value><string>Aero</string></value></item>
+        <item displayName="$(string.Design_Flat)"><value><string>Flat</string></value></item>
+        <item displayName="$(string.Design_Glow)"><value><string>Glow</string></value></item>
+        <item displayName="$(string.Design_Aqua)"><value><string>Aqua</string></value></item>
+        <item displayName="$(string.Design_Liquid)"><value><string>Liquid</string></value></item>
+      </enum></elements>
+    </policy>
+    <policy name="Theme" class="Both" displayName="$(string.Theme)" explainText="$(string.Theme_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" presentation="$(presentation.Theme)">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <elements><enum id="Theme" valueName="Theme" required="true">
+        <item displayName="$(string.Theme_System)"><value><string>System</string></value></item>
+        <item displayName="$(string.Theme_Light)"><value><string>Light</string></value></item>
+        <item displayName="$(string.Theme_Dark)"><value><string>Dark</string></value></item>
+      </enum></elements>
+    </policy>
+    <policy name="Layer" class="Both" displayName="$(string.Layer)" explainText="$(string.Layer_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" presentation="$(presentation.Layer)">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <elements><enum id="Layer" valueName="Layer" required="true">
+        <item displayName="$(string.Layer_Front)"><value><string>Front</string></value></item>
+        <item displayName="$(string.Layer_Desktop)"><value><string>Desktop</string></value></item>
+      </enum></elements>
+    </policy>
+    <policy name="Language" class="Both" displayName="$(string.Language)" explainText="$(string.Language_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" presentation="$(presentation.Language)">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <elements><enum id="Language" valueName="Language" required="true">
+        <item displayName="$(string.Language_de)"><value><string>de</string></value></item>
+        <item displayName="$(string.Language_en)"><value><string>en</string></value></item>
+        <item displayName="$(string.Language_es)"><value><string>es</string></value></item>
+        <item displayName="$(string.Language_it)"><value><string>it</string></value></item>
+        <item displayName="$(string.Language_pt)"><value><string>pt</string></value></item>
+        <item displayName="$(string.Language_tr)"><value><string>tr</string></value></item>
+      </enum></elements>
+    </policy>
+    <policy name="Autostart" class="Both" displayName="$(string.Autostart)" explainText="$(string.Autostart_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" valueName="Autostart">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="CheckUpdates" class="Both" displayName="$(string.CheckUpdates)" explainText="$(string.CheckUpdates_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" valueName="CheckUpdates">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="HideInFullscreen" class="Both" displayName="$(string.HideInFullscreen)" explainText="$(string.HideInFullscreen_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" valueName="HideInFullscreen">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="Setup" class="Both" displayName="$(string.Setup)" explainText="$(string.Setup_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" valueName="Setup">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="DataFolder" class="Both" displayName="$(string.DataFolder)" explainText="$(string.DataFolder_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" presentation="$(presentation.DataFolder)">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <elements><text id="DataFolder" valueName="DataFolder" required="true" expandable="true" maxLength="1000" /></elements>
+    </policy>
+    <policy name="BackupFolder" class="Both" displayName="$(string.BackupFolder)" explainText="$(string.BackupFolder_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" presentation="$(presentation.BackupFolder)">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <elements><text id="BackupFolder" valueName="BackupFolder" required="true" expandable="true" maxLength="1000" /></elements>
+    </policy>
+  </policies>
+</policyDefinitions>

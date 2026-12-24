@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.11.0 (2026-12-24, intern)
+
+- Vorgaben für Firmen per Gruppenrichtlinie (ADMX-Vorlage liegt bei), Datei auf dem Netzlaufwerk oder Datei neben dem Programm / Policies for organizations via Group Policy (ADMX template included), a file on a network share or a file next to the program
+- Firmen-Docks, auf Wunsch nur für bestimmte AD-Gruppen, zusätzlich zu eigenen Docks oder als einzige / Company docks, optionally only for certain AD groups, in addition to own docks or as the only ones
+- Einstellungen sperren, Startbelegung vorgeben, Funktionen abschalten; ohne Netzlaufwerk gilt der letzte bekannte Stand / Lock settings, provide an initial dock, turn off features; without the network share the last known state applies
+- Anleitung für Administratoren: ADMIN.md / Guide for administrators: ADMIN.en.md
+
 ## 1.10.0 (2026-12-24, intern)
 
 - Zuletzt benutzte Dateien eines Programms: im Rechtsklick-Menü und als Ring nach langem Druck, je Programm abschaltbar / Recent files of a program: in the right-click menu and as a ring after a long press; can be turned off per program
@@ -9,7 +16,7 @@ Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum
 - Die Suche rechnet (12*7, 200+10%), rechnet Einheiten um (5 km in mi) und findet Seiten der Windows-Einstellungen / Search calculates (12*7, 200+10%), converts units (5 km in mi) and finds pages of Windows Settings
 - Währungen mit Tageskursen der Europäischen Zentralbank, erst nach deiner Zustimmung / Currencies with daily rates of the European Central Bank, only with your consent
 
-## 1.9.1 (2026-12-24)
+## 1.9.1 (2026-12-24, intern)
 
 - Behoben: Das Dock bekam ungefragt den Fokus, zum Beispiel nach dem Schließen eines Fensters; jetzt nur noch, wenn du es per Tastenkombination oder Klick in die Mitte holst / Fixed: the dock could take the focus on its own, for example after closing a window; now it only does so when you call it with the shortcut or click its center
 - Die Suche beginnt mit Strg+Umschalt+F oder einem Klick in die Mitte, versehentliches Tippen löst nichts mehr aus / Search starts with Ctrl+Shift+F or a click on the center; accidental typing no longer does anything

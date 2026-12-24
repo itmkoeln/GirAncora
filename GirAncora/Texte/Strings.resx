@@ -326,6 +326,7 @@
   <data name="RatesYes" xml:space="preserve"><value>Allow and load</value></data>
   <data name="RatesFailed" xml:space="preserve"><value>Rates not available</value></data>
   <data name="RatesCheck" xml:space="preserve"><value>Load ECB exchange rates for conversions</value></data>
+  <data name="Managed" xml:space="preserve"><value>Some of this is managed by your organization.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

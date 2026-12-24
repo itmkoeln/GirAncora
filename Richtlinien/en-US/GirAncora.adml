@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <displayName>GirAncora</displayName>
+  <description>GirAncora</description>
+  <resources>
+    <stringTable>
+      <string id="GirAncora">GirAncora</string>
+      <string id="Win10">Windows 10 1607, Windows Server 2016 or later</string>
+      <string id="General">General</string>
+      <string id="Features">Features</string>
+      <string id="Settings">Settings</string>
+      <string id="PolicyFile">Policy file</string>
+      <string id="PolicyFile_Hilfe">Path to a policy file, for example \\server\share\GirAncora.policy.xml. It holds company docks, the initial dock and further policies. If the file cannot be reached, the last known state applies.</string>
+      <string id="OwnDocks">Allow own docks</string>
+      <string id="OwnDocks_Hilfe">Disabled: only the company docks from the policy file are shown. If there are none, the user's own dock stays visible.</string>
+      <string id="LockedSettings">Hide locked settings</string>
+      <string id="LockedSettings_Hilfe">Enabled: locked settings are not shown at all. Otherwise they are greyed out with a note.</string>
+      <string id="DisableImport">Turn off export, import and restore</string>
+      <string id="DisableImport_Hilfe">Users cannot save their dock to a file or replace it. Automatic backups continue.</string>
+      <string id="DisableCustomItems">Turn off changes to docks</string>
+      <string id="DisableCustomItems_Hilfe">Users cannot add, change or remove items or docks.</string>
+      <string id="DisableUpdates">Turn off checks for new versions</string>
+      <string id="DisableUpdates_Hilfe">GirAncora never asks GitHub.</string>
+      <string id="DisableCurrency">Turn off exchange rates</string>
+      <string id="DisableCurrency_Hilfe">GirAncora does not load rates from the European Central Bank.</string>
+      <string id="DisableDataFolder">Turn off choosing the data folder</string>
+      <string id="DisableDataFolder_Hilfe">The data folder stays in the user profile unless one is set.</string>
+      <string id="DisableSystemActions">Turn off system actions</string>
+      <string id="DisableSystemActions_Hilfe">Separated by semicolons: Lock, SignOut, Restart, Shutdown, VolumeUp, VolumeDown, Mute, PlayPause, NextTrack, PreviousTrack, RecycleBin, Screenshot. Example: Restart;Shutdown</string>
+      <string id="Design">Design</string>
+      <string id="Design_Hilfe">Look of the dock for all users.</string>
+      <string id="Design_Standard">Default</string>
+      <string id="Design_Windows11">Windows 11 glass</string>
+      <string id="Design_Aero">Windows 7 Aero</string>
+      <string id="Design_Flat">Plain and flat</string>
+      <string id="Design_Glow">Dark with glowing edge</string>
+      <string id="Design_Aqua">Like Mac OS X</string>
+      <string id="Design_Liquid">Like macOS Golden Gate</string>
+      <string id="Theme">Colors</string>
+      <string id="Theme_Hilfe">Light, dark or same as Windows.</string>
+      <string id="Theme_System">Same as Windows</string>
+      <string id="Theme_Light">Light</string>
+      <string id="Theme_Dark">Dark</string>
+      <string id="Layer">Layer</string>
+      <string id="Layer_Hilfe">Where the permanently open dock is placed.</string>
+      <string id="Layer_Front">In front of all windows</string>
+      <string id="Layer_Desktop">On the desktop</string>
+      <string id="Language">Language</string>
+      <string id="Language_Hilfe">Without this policy GirAncora follows the Windows language.</string>
+      <string id="Language_de">Deutsch</string>
+      <string id="Language_en">English</string>
+      <string id="Language_es">Español</string>
+      <string id="Language_it">Italiano</string>
+      <string id="Language_pt">Português</string>
+      <string id="Language_tr">Türkçe</string>
+      <string id="Autostart">Start with Windows</string>
+      <string id="Autostart_Hilfe">Turns autostart per user on or off.</string>
+      <string id="CheckUpdates">Check for new versions</string>
+      <string id="CheckUpdates_Hilfe">Enabled: the notice appears without asking the user. Nothing is ever installed.</string>
+      <string id="HideInFullscreen">Hide during full screen</string>
+      <string id="HideInFullscreen_Hilfe">The dock disappears during presentations and videos.</string>
+      <string id="Setup">Setup at first start</string>
+      <string id="Setup_Hilfe">Disabled: the questions at first start are skipped.</string>
+      <string id="DataFolder">Data folder</string>
+      <string id="DataFolder_Hilfe">For example \\server\profiles\%USERNAME%\GirAncora</string>
+      <string id="BackupFolder">Backup folder</string>
+      <string id="BackupFolder_Hilfe">For example \\server\backup\%USERNAME%</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="PolicyFile"><textBox refId="PolicyFile"><label>Policy file</label></textBox></presentation>
+      <presentation id="DisableSystemActions"><textBox refId="DisableSystemActions"><label>Turn off system actions</label></textBox></presentation>
+      <presentation id="Design"><dropdownList refId="Design" noSort="true" defaultItem="0">Design</dropdownList></presentation>
+      <presentation id="Theme"><dropdownList refId="Theme" noSort="true" defaultItem="0">Colors</dropdownList></presentation>
+      <presentation id="Layer"><dropdownList refId="Layer" noSort="true" defaultItem="0">Layer</dropdownList></presentation>
+      <presentation id="Language"><dropdownList refId="Language" noSort="true" defaultItem="0">Language</dropdownList></presentation>
+      <presentation id="DataFolder"><textBox refId="DataFolder"><label>Data folder</label></textBox></presentation>
+      <presentation id="BackupFolder"><textBox refId="BackupFolder"><label>Backup folder</label></textBox></presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

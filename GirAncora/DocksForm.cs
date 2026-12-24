@@ -31,6 +31,7 @@ namespace GirAncora
         {
             _config = config;
             // Arbeitskopien: Abbrechen verwirft alles. Die Einträge selbst (Root.Children) bleiben dieselben Listen.
+            // Firmen-Docks stehen hier nicht: Sie lassen sich nur in der Vorgabedatei ändern.
             _pages = new[] { new DockPage { Id = "", Shortcut = config.MainShortcut, Root = new DockItem { Kind = ItemKind.Group, Name = config.MainName } } }
                 .Concat(config.Docks.Select(p => new DockPage { Id = p.Id, Shortcut = p.Shortcut, All = p.All, Design = p.Design, Opacity = p.Opacity, Rules = p.Rules.Select(r => r.Clone()).ToList(), Root = new DockItem { Kind = ItemKind.Group, Name = p.Name, Children = p.Root.Children } })).ToList();
 

@@ -117,7 +117,7 @@ namespace GirAncora
         private readonly SequenceRunner _runner = new SequenceRunner();
         private DateTime _resumeAt;      // Bildschirmfoto: so lange ausgeblendet bleiben
         private DockItem Root => _config.RootOf(_dockId);
-        private bool ManyDocks => _config.Docks.Count > 0;
+        private bool ManyDocks => _config.DockIds().Count > 1;
         private static LocalState Local => LocalState.Current;
         private DockItem Current => _path[_path.Count - 1];
         private bool InLiveFolder => Current.Kind == ItemKind.LiveFolder;
@@ -129,7 +129,7 @@ namespace GirAncora
         private IntPtr _giveBack;        // Fenster, das nach dem Menü wieder aktiv wird
         private DateTime _giveBackAt;
         /// <summary>Ansichten, deren Einträge nicht zum Dock gehören: Ordnerinhalt, Suchtreffer, Fensterliste.</summary>
-        private bool ReadOnlyView => InLiveFolder || Searching || Current.Kind == ItemKind.WindowList;
+        private bool ReadOnlyView => InLiveFolder || Searching || Managed || Current.Kind == ItemKind.WindowList;
         private LabelMode Labels => Current.Kind == ItemKind.WindowList && !Searching ? LabelMode.Always : S.Labels;
         // Über Remotedesktop kostet jede Animation Bandbreite, deshalb dort aus.
         private bool UseAnimation => S.Animations && !SystemInformation.TerminalServerSession;
@@ -150,7 +150,10 @@ namespace GirAncora
         private DockDesign? _previewDesign;
         private DockDesign Design => _colors != null && _colors.HighContrast ? DockDesign.Standard : _previewDesign ?? OwnLook?.Design ?? S.Design;
         /// <summary>Das gezeigte Dock, falls es ein eigenes Design hat.</summary>
-        public DockPage OwnLook => _config.Docks.FirstOrDefault(d => d.Id == _dockId && d.Design != null);
+        public DockPage OwnLook => _config.Pages.FirstOrDefault(d => d.Id == _dockId && d.Design != null);
+        /// <summary>Firmen-Dock: ansehen und starten, aber nicht ändern.</summary>
+        private bool Managed => Policy.Current.Docks.Any(d => d.Id == _dockId) || Policy.Current.IsOff(Policy.CustomItems);
+        private static bool IsManaged(DockItem item) { return Policy.Current.IsOff(Policy.CustomItems) || Policy.Current.Docks.Any(d => AllItems(d.Root).Contains(item)); }
         private int Opacity100
         {
             get => _previewOpacity ?? OwnLook?.EffectiveOpacity ?? S.BackOpacity;
@@ -490,7 +493,17 @@ namespace GirAncora
             try { dialog(); }
             finally { _dialogOpen = false; }
             // Fokus dorthin zurück, wo er vorher war; ans Dock nur, wenn es ihn schon hatte.
-            if (before != IntPtr.Zero && Native.IsWindowVisible(before)) Native.ForceForeground(before);
+            if (before == Handle) { if (Visible) TakeFocus(); }
+            else if (before != IntPtr.Zero && Native.IsWindowVisible(before)) Native.ForceForeground(before);
+        }
+
+        /// <summary>Neue Vorgaben der Organisation übernehmen.</summary>
+        public void PolicyChanged()
+        {
+            Policy.Current.ApplyTo(S, false);
+            Policy.Current.ApplyToMachine(Local, false);
+            ReloadDock();
+            Replaced?.Invoke();
         }
 
         // ------------------------------------------------------------------ Mehrere Docks
@@ -511,7 +524,7 @@ namespace GirAncora
         private void SwitchDock(string id)
         {
             _nextDock = null;
-            if (!_config.DockIds().Contains(id)) id = "";
+            if (!_config.DockIds().Contains(id)) id = _config.DefaultId;
             if (id == _dockId) return;
             _dockId = id;
             Local.ActiveDock = id;
@@ -521,7 +534,7 @@ namespace GirAncora
 
         private void ReloadDock()
         {
-            if (!_config.DockIds().Contains(_dockId)) _dockId = "";
+            if (!_config.DockIds().Contains(_dockId)) _dockId = _config.DefaultId;
             CancelDrag();
             _offer = null;
             _path.Clear();
@@ -558,7 +571,7 @@ namespace GirAncora
             bool ok = false;
             RunDialog(() => { using (var form = new DocksForm(_config, _dockId, addNew)) ok = form.ShowDialog(Visible ? this : null) == DialogResult.OK; });
             if (!ok) return;
-            if (addNew && ManyDocks) { _dockId = _config.Docks[_config.Docks.Count - 1].Id; Local.ActiveDock = _dockId; Local.Save(); }
+            if (addNew && _config.Docks.Count > 0) { _dockId = _config.Docks[_config.Docks.Count - 1].Id; Local.ActiveDock = _dockId; Local.Save(); }
             SaveConfig();
             ReloadDock();
             DocksChanged?.Invoke();
@@ -582,7 +595,7 @@ namespace GirAncora
                 {
                     form.DesignChanged += d => { PreviewTransparency(Designs.Transparency(d)); PreviewDesign(d); };
                     form.Load += (s, e) => PlaceBeside(form);
-                    if (form.ShowDialog(Visible ? this : null) == DialogResult.OK) SaveConfig();
+                    if (form.ShowDialog(Visible ? this : null) == DialogResult.OK) { Policy.Current.ApplyTo(S, false); Policy.Current.ApplyToMachine(Local, false); SaveConfig(); }
                 }
             });
             PreviewTransparency(null);
@@ -601,11 +614,12 @@ namespace GirAncora
         public void ReplaceWith(DockConfig other)
         {
             other.Upgrade();
+            Policy.Current.ApplyTo(other.Settings, false);
             _config.Settings = other.Settings;
             _config.Root = other.Root;
             _config.Docks = other.Docks;
             _config.MainShortcut = other.MainShortcut;
-            if (!_config.DockIds().Contains(_dockId)) _dockId = "";
+            if (!_config.DockIds().Contains(_dockId)) _dockId = _config.DefaultId;
             _path.Clear();
             _path.Add(Root);
             _search = "";
@@ -701,6 +715,7 @@ namespace GirAncora
         /// <summary>Strg + Mausrad: Transparenz direkt am Dock ändern.</summary>
         private void ChangeTransparency(int delta)
         {
+            if (Policy.Current.IsLocked("BackOpacity")) return;
             Opacity100 = Math.Max(0, Math.Min(100, Opacity100 - delta));
             _opacityChanged = true;
             _hint = L.T("Transparency") + "\n" + (100 - Opacity100) + " %";
@@ -950,6 +965,7 @@ namespace GirAncora
             string text = Answers.For(_search, Currency.Rates, out bool needsRates);
             if (needsRates)
             {
+                if (Policy.Current.IsOff(Policy.Currency) || Policy.Current.IsLocked("CurrencyRates") && Local.CurrencyRates != true) return null;
                 if (Local.CurrencyRates != true) return new DockItem { Kind = ItemKind.Answer, Name = L.T("RatesOffer") };
                 RefreshRates();
                 return null;
@@ -1030,7 +1046,7 @@ namespace GirAncora
         private void AfterLaunch(DockItem started)
         {
             // Über die Suche gestartet und noch nicht im Dock: Anheften anbieten
-            if (started != null && Searching && !InDock(started)) { _offer = started; _offerUntil = DateTime.UtcNow.AddSeconds(12); }
+            if (started != null && Searching && !InDock(started) && !Managed) { _offer = started; _offerUntil = DateTime.UtcNow.AddSeconds(12); }
             _searchMode = false;
             if (Searching) { _search = ""; Rebuild(); }
             if (!S.HideAfterLaunch) { Render(); return; }
@@ -1059,7 +1075,7 @@ namespace GirAncora
         /// <summary>Ohne die Schritte von Abläufen: Sie sind keine eigenen Einträge.</summary>
         private static IEnumerable<DockItem> AllItems(DockItem root) { return root.Kind == ItemKind.Sequence ? Enumerable.Empty<DockItem>() : root.Children.SelectMany(c => new[] { c }.Concat(AllItems(c))); }
         /// <summary>Einträge aller Docks, die des gezeigten zuerst.</summary>
-        private IEnumerable<DockItem> Everything => AllItems(Root).Concat(_config.Roots.Where(r => r != Root).SelectMany(AllItems));
+        private IEnumerable<DockItem> Everything => AllItems(Root).Concat(_config.VisibleRoots.Where(r => r != Root).SelectMany(AllItems));
 
         private DockItem ParentOf(DockItem item) { return _config.Roots.Select(r => FindParent(r, item)).FirstOrDefault(p => p != null); }
 
@@ -1881,8 +1897,8 @@ namespace GirAncora
                 case DockAction.Start: if (_hot != null) ClickCell(_hot); break;
                 case DockAction.StartAsAdmin: if (_hot != null && _hot.Item.Kind == ItemKind.Shortcut) ClickCell(_hot, true); break;
                 case DockAction.Back: GoBack(); break;
-                case DockAction.EditItem: if (_hot != null && InDock(_hot.Item)) Edit(_hot.Item); break;
-                case DockAction.RemoveItem: if (_hot != null && InDock(_hot.Item)) Remove(_hot.Item); break;
+                case DockAction.EditItem: if (_hot != null && InDock(_hot.Item) && !IsManaged(_hot.Item)) Edit(_hot.Item); break;
+                case DockAction.RemoveItem: if (_hot != null && InDock(_hot.Item) && !IsManaged(_hot.Item)) Remove(_hot.Item); break;
                 case DockAction.NextDock: StepDock(1); break;
                 case DockAction.PreviousDock: StepDock(-1); break;
                 case DockAction.Search: OpenSearch(); break;
@@ -2150,16 +2166,17 @@ namespace GirAncora
             if ((item.Kind == ItemKind.Shortcut || item.Kind == ItemKind.LiveFolder) && (File.Exists(target) || Directory.Exists(target)))
                 AddEntry(L.T("ShowInExplorer"), () => { Launcher.ShowInExplorer(target); if (S.HideAfterLaunch) HideDock(); });
             if (item.ForceNew || item.OpenWith != null) return;
+            if (IsManaged(item)) return;
             if (!InDock(item))
             {
-                if (isFile) AddEntry(L.T("AddToDock"), () => { SetSearch(""); _path.RemoveRange(1, _path.Count - 1); AddItems(new List<DockItem> { File.Exists(target) ? ItemFactory.FromFile(target) : new DockItem { Name = item.Name, Target = item.Target } }); });
+                if (isFile && !Managed) AddEntry(L.T("AddToDock"), () => { SetSearch(""); _path.RemoveRange(1, _path.Count - 1); AddItems(new List<DockItem> { File.Exists(target) ? ItemFactory.FromFile(target) : new DockItem { Name = item.Name, Target = item.Target } }); });
                 return;
             }
             _menu.Items.Add(new ToolStripSeparator());
             if (ManyDocks)
             {
                 ToolStripMenuItem move = AddSubmenu(L.T("MoveToDock"));
-                foreach (string id in _config.DockIds().Where(d => d != _dockId))
+                foreach (string id in _config.DockIds().Where(d => d != _dockId && !Policy.Current.Docks.Any(m => m.Id == d)))
                     move.DropDownItems.Add(Entry(_config.NameOf(id), () => { ParentOf(item)?.Children.Remove(item); _config.RootOf(id).Children.Add(item); SaveConfig(); Rebuild(); StartAnimation(); }));
             }
             if (item.Kind == ItemKind.Shortcut && FileActions.TakesFiles(item)) AddEntry(L.T("RecentShow"), () => { item.HideRecent = !item.HideRecent; SaveConfig(); }, !item.HideRecent);
@@ -2192,11 +2209,17 @@ namespace GirAncora
             }
             ToolStripItemCollection docks = AddSubmenu(L.T("DocksMenu")).DropDownItems;
             foreach (string id in _config.DockIds()) docks.Add(Entry(_config.NameOf(id), () => SwitchDock(id), id == _dockId));
-            docks.Add(new ToolStripSeparator());
-            docks.Add(Entry(L.T("DockNewMenu"), () => EditDocks(true)));
-            docks.Add(Entry(L.T("DocksEdit"), () => EditDocks(false)));
+            if (Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems))
+            {
+                docks.Add(new ToolStripSeparator());
+                docks.Add(Entry(L.T("DockNewMenu"), () => EditDocks(true)));
+                docks.Add(Entry(L.T("DocksEdit"), () => EditDocks(false)));
+            }
+            if (!Policy.Current.IsLocked("Layer") && !Policy.Current.IsLocked("HideOnFocusLoss"))
+            {
             AddEntry(L.T("KeepInFront"), () => SetLayer(DockLayer.Front), S.AlwaysOpen && S.Layer == DockLayer.Front);
             AddEntry(L.T("KeepBehind"), () => SetLayer(DockLayer.Desktop), OnDesktop);
+            }
             AddEntry(L.T("SettingsMenu"), () => SettingsRequested?.Invoke());
             AddEntry(L.T("DataMenu"), () => RunDialog(() => { using (var form = new DataForm(_config, ReplaceWith)) form.ShowDialog(this); }));
             AddEntry(L.T("AboutMenu"), () => RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(Visible ? this : null); }));

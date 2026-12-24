@@ -326,6 +326,7 @@
   <data name="RatesYes" xml:space="preserve"><value>Erlauben und laden</value></data>
   <data name="RatesFailed" xml:space="preserve"><value>Kurse nicht erreichbar</value></data>
   <data name="RatesCheck" xml:space="preserve"><value>Tageskurse der EZB für die Umrechnung laden</value></data>
+  <data name="Managed" xml:space="preserve"><value>Einiges wird von deiner Organisation verwaltet.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

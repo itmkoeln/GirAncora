@@ -326,6 +326,7 @@
   <data name="RatesYes" xml:space="preserve"><value>İzin ver ve yükle</value></data>
   <data name="RatesFailed" xml:space="preserve"><value>Kurlara ulaşılamıyor</value></data>
   <data name="RatesCheck" xml:space="preserve"><value>Çevirme için AMB kurlarını yükle</value></data>
+  <data name="Managed" xml:space="preserve"><value>Bazı ayarları kuruluşunuz yönetiyor.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

@@ -32,7 +32,12 @@ namespace GirAncora
                         DockItem step = steps[i];
                         progress(i + 1, steps.Count);
                         if (!Wait(Math.Max(step.Delay * 1000, i == 0 ? 0 : 250))) break; // kurze Lücke, damit die Fenster in der Reihenfolge erscheinen
-                        if (step.Kind == ItemKind.System) { SystemActions.Run(step.Target, null); continue; }
+                        if (step.Kind == ItemKind.System)
+                        {
+                            try { SystemActions.Run(step.Target, null); }
+                            catch (Exception ex) when (ex is System.IO.IOException || ex is System.ComponentModel.Win32Exception) { error(ex.Message); }
+                            continue;
+                        }
                         if (skipRunning && step.Kind == ItemKind.Shortcut && IsRunning(step)) continue;
                         Launcher.Run(step, false, error);
                     }
