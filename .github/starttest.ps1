@@ -317,6 +317,17 @@ if ((Get-Content (Join-Path $wolke 'GirAncora.xml') -Raw) -notmatch '<Layer>Desk
 Beenden; Lokal ''
 Write-Host 'OK: Datenordner nicht erreichbar'
 
+
+# Update-Hinweis: ohne Zustimmung keine Abfrage, mit Zustimmung steht die neueste Version im Menü
+Set-Content $datei '<GirAncora><Settings><Revision>3</Revision><Language>de</Language></Settings></GirAncora>' -Encoding utf8
+Lokal '<CheckUpdates>false</CheckUpdates>'; Starten; Start-Sleep 3; Beenden
+if ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -match 'LatestVersion|<LastCheck>2') { Mangel 'Ohne Zustimmung wurde nach neuen Versionen gesucht.' }
+Lokal '<CheckUpdates>true</CheckUpdates>'; Starten; Start-Sleep 5
+$neueste = [regex]::Match((Get-Content (Join-Path $lokal 'Local.xml') -Raw), '<LatestVersion>(.+?)<').Groups[1].Value
+Write-Host "Neueste Version laut GitHub: '$neueste'"
+if ($neueste) { Menue; Pruefen 'update-hinweis'; InsLog 'update-hinweis'; Zu } else { Write-Host '::warning::Update-Abfrage ohne Ergebnis (GitHub begrenzt Abfragen je Adresse).' }
+Beenden; Lokal ''
+
 if ($maengel) { throw "$($maengel.Count) Mängel: $($maengel -join ' | ')" }
 
 # 2. Jede Sprache: App-Liste, Einstellungen, Info und Lizenzen
