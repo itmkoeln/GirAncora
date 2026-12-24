@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.9.1 (2026-12-24)
+
+- Behoben: Das Dock bekam ungefragt den Fokus, zum Beispiel nach dem Schließen eines Fensters; jetzt nur noch, wenn du es per Tastenkombination oder Klick in die Mitte holst / Fixed: the dock could take the focus on its own, for example after closing a window; now it only does so when you call it with the shortcut or click its center
+- Die Suche beginnt mit Strg+Umschalt+F oder einem Klick in die Mitte, versehentliches Tippen löst nichts mehr aus / Search starts with Ctrl+Shift+F or a click on the center; accidental typing no longer does anything
+- Bearbeiten, Entfernen und Einstellungen brauchen jetzt Strg+Umschalt; selbst geänderte Tasten bleiben / Edit, remove and settings now need Ctrl+Shift; shortcuts you changed yourself are kept
+- Ein Klick auf ein Symbol nimmt dem aktiven Programm nicht mehr den Fokus / Clicking an icon no longer takes the focus from the active program
+
 ## 1.9.0 (2026-12-24)
 
 - Die Einrichtung fragt auch nach dem Design und zeigt es sofort am Dock / Setup also asks for the design and shows it on the dock right away

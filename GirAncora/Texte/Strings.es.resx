@@ -307,6 +307,10 @@
   <data name="SystemIconStyle" xml:space="preserve"><value>Iconos de las acciones</value></data>
   <data name="SetupDesign" xml:space="preserve"><value>¿Qué aspecto debe tener?</value></data>
   <data name="DockLookSame" xml:space="preserve"><value>Como en la configuración</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Abrir búsqueda</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Escribe para buscar</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>Nuevas teclas en el dock</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>Para evitar accidentes: buscar con {0} o clic en el centro, editar {1}, quitar {2}. Tus atajos se conservan.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

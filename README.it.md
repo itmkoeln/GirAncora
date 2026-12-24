@@ -21,15 +21,15 @@ Il nome unisce *giro* e *ancora*: l'ancora a cui si aggancia un dock, ma anche Â
 | Clic | Avvia un elemento, apre un gruppo o una cartella |
 | Clic su un programma in esecuzione | Passa alla sua finestra; piÃ¹ finestre appaiono ad anello |
 | Clic centrale | Gruppo: avvia tutto. Programma: nuova finestra |
-| Clic al centro, Esc | Torna indietro; al livello principale chiude il dock |
-| Digitare, poi Invio | Cerca e avvia qualsiasi app installata; la freccia destra completa |
+| Clic al centro di un gruppo, Esc | Torna indietro; Esc chiude il dock al livello principale |
+| Ctrl+Maiusc+F o clic al centro, poi digitare | Cerca e avvia qualsiasi app installata; la freccia destra completa |
 | Ctrl+Maiusc+Invio | Avvia come amministratore |
 | Tab | Seleziona un'icona con la tastiera |
 | Trascinare file, cartelle o link | Aggiunge |
 | Trascinare un'icona | Riordina, sposta in un gruppo, sul centro = un livello su |
 | Trascinare il centro o un'area libera | Sposta il dock |
 | Clic destro | Menu con tutte le funzioni |
-| F2, Canc | Modifica, rimuove |
+| Ctrl+Maiusc+E, Ctrl+Maiusc+Canc | Modifica, rimuove |
 
 Tutti i tasti si possono cambiare in **Impostazioni > Scorciatoie**. Il dock si avvia con Windows, appare nell'ultima posizione e resta a scelta in primo piano oppure sullo sfondo, dietro le finestre e davanti al desktop. Si cambia con un clic destro o in **Controlli**.
 
@@ -66,8 +66,8 @@ Apri `GirAncora.slnx` in Visual Studio 2026 (carico di lavoro **Sviluppo per des
 Inserisci le modifiche in `CHANGELOG.md`, poi invia un tag. GitHub compila i file EXE, li prova su Windows in tutte le lingue e li pubblica in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Serve un secret `RELEASES_TOKEN` valido.
 
 ```
-git tag v1.9.0
-git push origin v1.9.0
+git tag v1.9.1
+git push origin v1.9.1
 ```
 
 ## Traduzioni

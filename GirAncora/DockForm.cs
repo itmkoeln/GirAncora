@@ -105,7 +105,7 @@ namespace GirAncora
             _anim = new FramePacer(ui);
             _anim.Tick += Animate;
             _watch.Tick += (s, e) => WatchOutsideClick();
-            _menu.Closed += (s, e) => _menuOpen = false;
+            _menu.Closed += (s, e) => { _menuOpen = false; _giveBackAt = DateTime.UtcNow.AddMilliseconds(400); };
             IntPtr force = Handle; // Fenster sofort anlegen, damit Post/Invoke von Anfang an funktionieren
         }
 
@@ -121,6 +121,10 @@ namespace GirAncora
         private DockItem Current => _path[_path.Count - 1];
         private bool InLiveFolder => Current.Kind == ItemKind.LiveFolder;
         private bool Searching => _search.Length > 0;
+        private bool _searchMode;        // Suche ist geöffnet; erst dann zählen getippte Zeichen
+        private bool HasFocus => Native.GetForegroundWindow() == Handle;
+        private IntPtr _giveBack;        // Fenster, das nach dem Menü wieder aktiv wird
+        private DateTime _giveBackAt;
         /// <summary>Ansichten, deren Einträge nicht zum Dock gehören: Ordnerinhalt, Suchtreffer, Fensterliste.</summary>
         private bool ReadOnlyView => InLiveFolder || Searching || Current.Kind == ItemKind.WindowList;
         private LabelMode Labels => Current.Kind == ItemKind.WindowList && !Searching ? LabelMode.Always : S.Labels;
@@ -132,7 +136,8 @@ namespace GirAncora
             get
             {
                 CreateParams p = base.CreateParams;
-                p.ExStyle |= Native.WS_EX_LAYERED | Native.WS_EX_TOOLWINDOW | Native.WS_EX_TOPMOST;
+                p.ExStyle |= Native.WS_EX_LAYERED | Native.WS_EX_TOOLWINDOW | Native.WS_EX_TOPMOST
+                    | 0x08000000; // WS_EX_NOACTIVATE: Windows gibt dem Dock nie von sich aus den Fokus, etwa wenn ein anderes Fenster schließt
                 return p;
             }
         }
@@ -223,6 +228,7 @@ namespace GirAncora
         protected override void WndProc(ref Message m)
         {
             if (m.Msg == Native.WM_DPICHANGED) return; // Größe wird hier selbst berechnet
+            if (m.Msg == 0x21) { m.Result = new IntPtr(3); return; } // WM_MOUSEACTIVATE: Klick ausführen, ohne dem anderen Programm den Fokus zu nehmen
             base.WndProc(ref m);
         }
 
@@ -331,6 +337,7 @@ namespace GirAncora
             _hot = null; _hubHot = false;
             _center = _anchor = center;
             _hideWhenDone = false;
+            _searchMode = false;
             ReadColors();
             if (!Visible) CaptureBeforeShow(center);
             if (!Visible && S.CheckContrast) _probe.Capture(Screen.FromPoint(center).Bounds);
@@ -357,9 +364,12 @@ namespace GirAncora
             SaveTransparency();
         }
 
+        protected override void OnActivated(EventArgs e) { base.OnActivated(e); if (Visible) Render(); }
+
         protected override void OnDeactivate(EventArgs e)
         {
             base.OnDeactivate(e);
+            if (Visible && !Disposing && !Searching) { _searchMode = false; Render(); }
             if (!Visible || Disposing) return;
             // Erst nach den anstehenden Nachrichten entscheiden: Ein Menüpunkt öffnet evtl. gerade einen Dialog.
             BeginInvoke(new Action(() =>
@@ -379,12 +389,17 @@ namespace GirAncora
                 Render();
                 SaveTransparency();
             }
+            if (_giveBack != IntPtr.Zero && DateTime.UtcNow > _giveBackAt && !_menuOpen && !DialogOpen)
+            {
+                if (HasFocus) Native.SetForegroundWindow(_giveBack);
+                _giveBack = IntPtr.Zero;
+            }
             FollowForeground();
             if (_suspended) return;
             TrySwitch();
             RefreshBackdrop();
             if (_offer != null && DateTime.UtcNow > _offerUntil) { _offer = null; Render(); }
-            if (Searching && (DateTime.UtcNow - _searchTime).TotalSeconds > 12 && Native.GetForegroundWindow() != Handle) SetSearch("");
+            if (Searching && (DateTime.UtcNow - _searchTime).TotalSeconds > 12 && Native.GetForegroundWindow() != Handle) CloseSearch();
             _watch.Interval = S.HideOnFocusLoss || _hint != null ? 60 : 200; // dauerhaft offen: Prozessor schonen
             bool down = Native.IsKeyDown(Native.VK_LBUTTON) || Native.IsKeyDown(Native.VK_RBUTTON);
             bool pressedNow = down && !_buttonWasDown;
@@ -445,9 +460,12 @@ namespace GirAncora
         {
             if (DialogOpen) return;
             _dialogOpen = true;
+            IntPtr before = _giveBack != IntPtr.Zero ? _giveBack : Native.GetForegroundWindow();
+            _giveBack = IntPtr.Zero;
             try { dialog(); }
             finally { _dialogOpen = false; }
-            if (Visible) Native.ForceForeground(Handle);
+            // Fokus dorthin zurück, wo er vorher war; ans Dock nur, wenn es ihn schon hatte.
+            if (before != IntPtr.Zero && Native.IsWindowVisible(before)) Native.ForceForeground(before);
         }
 
         // ------------------------------------------------------------------ Mehrere Docks
@@ -770,6 +788,7 @@ namespace GirAncora
         {
             _search = "";
             _rotation = _targetRotation = 0;
+            _searchMode = false;
             _enter = UseAnimation ? 0 : 1;
             _fromExtent = _layout == null ? SizeF.Empty : _layout.Extent;
             Rebuild();
@@ -889,6 +908,7 @@ namespace GirAncora
         {
             // Über die Suche gestartet und noch nicht im Dock: Anheften anbieten
             if (started != null && Searching && !InDock(started)) { _offer = started; _offerUntil = DateTime.UtcNow.AddSeconds(12); }
+            _searchMode = false;
             if (Searching) { _search = ""; Rebuild(); }
             if (!S.HideAfterLaunch) { Render(); return; }
             if (_offer != null) _offerUntil = DateTime.UtcNow.AddMinutes(10); // beim nächsten Öffnen zeigen
@@ -1346,12 +1366,14 @@ namespace GirAncora
             using (var brush = new SolidBrush(dropOut || offer ? Accent(255) : back))
                 g.FillEllipse(brush, -r, -r, r * 2, r * 2);
             Designs.Hub(g, Design, r, _colors, _scale, dropOut || offer);
+            if (HasFocus && !dropOut && !offer) using (var focus = new Pen(Accent(255), 2 * _scale)) g.DrawEllipse(focus, -r, -r, r * 2, r * 2); // Tasten gehen gerade ans Dock
 
             if (Updates.Available != null && !offer) DrawUpdateDot(g, r);
             bool named = ManyDocks && !deep && !_hubHot && _cells.Count > 0;
             string text;
             if (_hint != null) text = _hint;
             else if (Searching) { DrawSearchText(g, r, text2); return; }
+            else if (_searchMode) { DrawFittedText(g, L.T("TypeToSearch"), new RectangleF(-r * 0.86f, -r * 0.5f, r * 1.72f, r), 13 * _scale, Color.FromArgb(170, text2)); return; }
             else if (_offer != null) text = L.T("PinOffer", _offer.Name);
             else if (_dragging && deep) text = L.T("OneLevelUp");
             else if (deep) text = Current.Name;
@@ -1433,6 +1455,12 @@ namespace GirAncora
                 {
                     g.DrawLine(pen, -s, y, s, y);
                     g.DrawLines(pen, new[] { new PointF(-s * 0.35f, y - s * 0.65f), new PointF(-s, y), new PointF(-s * 0.35f, y + s * 0.65f) });
+                }
+                else if (_hubHot && !HasFocus)
+                {
+                    // Lupe: Ein Klick holt das Dock und öffnet die Suche.
+                    g.DrawEllipse(pen, -s * 0.95f, -s * 0.95f, s * 1.35f, s * 1.35f);
+                    g.DrawLine(pen, s * 0.22f, s * 0.22f, s * 0.9f, s * 0.9f);
                 }
                 else if (_hubHot)
                 {
@@ -1598,7 +1626,9 @@ namespace GirAncora
                 {
                     if (pressed != null && HitTest(p) == pressed) ClickCell(pressed);
                     else if (hub && OverHub(p) && _offer != null && !Searching) AcceptOffer();
-                    else if (hub && OverHub(p) && Searching) SetSearch("");
+                    else if (hub && OverHub(p) && (Searching || _searchMode)) CloseSearch();
+                    // Klick in die Mitte holt das Dock: Es bekommt den Fokus und öffnet die Suche.
+                    else if (hub && OverHub(p) && _path.Count == 1 && !HasFocus) { BringToFront(); OpenSearch(); }
                     else if (hub && OverHub(p)) GoBack();
                 }
             }
@@ -1695,7 +1725,7 @@ namespace GirAncora
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             // In der Suche haben Esc und Rücktaste Vorrang.
-            if (Searching && keyData == Keys.Escape) { SetSearch(""); return true; }
+            if ((Searching || _searchMode) && keyData == Keys.Escape) { CloseSearch(); return true; }
             // Autovervollständigung übernehmen
             if (Searching && (keyData == Keys.Right || keyData == Keys.End) && Completion.Length > _search.Length) { SetSearch(Completion); return true; }
             if (_search.Length > 0 && keyData == Keys.Back) { SetSearch(_search.Substring(0, _search.Length - 1)); return true; }
@@ -1727,18 +1757,32 @@ namespace GirAncora
                 case DockAction.RemoveItem: if (_hot != null && InDock(_hot.Item)) Remove(_hot.Item); break;
                 case DockAction.NextDock: StepDock(1); break;
                 case DockAction.PreviousDock: StepDock(-1); break;
+                case DockAction.Search: OpenSearch(); break;
                 case DockAction.OpenSettings: SettingsRequested?.Invoke(); break;
             }
         }
 
         protected override void OnKeyPress(KeyPressEventArgs e)
         {
-            if (!char.IsControl(e.KeyChar) && !(e.KeyChar == ' ' && _search.Length == 0))
+            if (_searchMode && !char.IsControl(e.KeyChar) && !(e.KeyChar == ' ' && _search.Length == 0))
             {
                 SetSearch(_search + e.KeyChar);
                 e.Handled = true;
             }
             base.OnKeyPress(e);
+        }
+
+        private void OpenSearch()
+        {
+            _searchMode = true;
+            _searchTime = DateTime.UtcNow;
+            Render();
+        }
+
+        private void CloseSearch()
+        {
+            _searchMode = false;
+            if (Searching) SetSearch(""); else Render();
         }
 
         private void SetSearch(string text)
@@ -1895,6 +1939,10 @@ namespace GirAncora
             if (cell != null) AddItemEntries(cell.Item);
             else AddDockEntries();
             _menuOpen = true;
+            // Ein Menü braucht den Fokus, sonst schließt es beim Klick daneben nicht. Danach bekommt ihn das vorige Fenster zurück.
+            IntPtr front = Native.GetForegroundWindow();
+            _giveBack = front == Handle ? IntPtr.Zero : front;
+            if (front != Handle) Native.ForceForeground(Handle);
             _menu.Show(Cursor.Position);
         }
 

@@ -21,15 +21,15 @@ El nombre une las palabras italianas *giro* (círculo) y *ancora* (ancla); «gir
 | Clic | Iniciar un elemento, abrir un grupo o carpeta |
 | Clic en un programa abierto | Cambiar a su ventana; si hay varias, aparecen en anillo |
 | Clic central | Grupo: iniciar todo. Programa: ventana nueva |
-| Clic en el centro, Esc | Volver; en el nivel superior cierra el dock |
-| Escribir y pulsar Intro | Buscar e iniciar cualquier aplicación instalada; la flecha derecha completa |
+| Clic en el centro de un grupo, Esc | Volver; Esc cierra el dock en el nivel superior |
+| Ctrl+Mayús+F o clic en el centro, luego escribir | Buscar e iniciar cualquier aplicación instalada; la flecha derecha completa |
 | Ctrl+Mayús+Intro | Iniciar como administrador |
 | Tab | Elegir un icono con el teclado |
 | Arrastrar archivos, carpetas o enlaces | Añadir |
 | Arrastrar un icono | Reordenar, soltar en un grupo, en el centro = un nivel arriba |
 | Arrastrar el centro o una zona libre | Mover el dock |
 | Clic derecho | Menú con todas las funciones |
-| F2, Supr | Editar, quitar |
+| Ctrl+Mayús+E, Ctrl+Mayús+Supr | Editar, quitar |
 
 Todas las teclas se pueden cambiar en **Configuración > Atajos**. El dock se inicia con Windows, aparece en su última posición y permanece, a elección, en primer plano o al fondo, detrás de las ventanas y delante del escritorio. Se cambia con un clic derecho o en **Control**.
 
@@ -66,8 +66,8 @@ Abre `GirAncora.slnx` en Visual Studio 2026 (carga de trabajo **Desarrollo de es
 Anota los cambios en `CHANGELOG.md` y envía una etiqueta. GitHub compila los archivos EXE, los prueba en Windows en todos los idiomas y los publica en [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Hace falta un secreto `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.9.0
-git push origin v1.9.0
+git tag v1.9.1
+git push origin v1.9.1
 ```
 
 ## Traducir

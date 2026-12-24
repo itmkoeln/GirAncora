@@ -123,7 +123,7 @@ function InsLog($name) {
     for ($i = 0; $i -lt $text.Length; $i += 900) { Write-Host "BILD $name $($text.Substring($i, [Math]::Min(900, $text.Length - $i)))" }
 }
 function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
-function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2 }
+function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2; [Test.Maus]::Kuerzel([byte[]](0x11, 0x10, 0x46)); Start-Sleep 1 } # holen und Suche öffnen
 function Tippen($text) { [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
 function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone>$inhalt</LocalState>" -Encoding utf8 }
 
@@ -211,6 +211,7 @@ if ($terminal) {
     # Per Suche starten, wie es ein Benutzer täte. Der Build-Rechner benutzt evtl. selbst ein Terminal: nur neue Prozesse zählen.
     $vorhanden = @(Get-Process WindowsTerminal -ErrorAction Ignore | ForEach-Object Id)
     [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2
+    [Test.Maus]::Kuerzel([byte[]](0x11, 0x10, 0x46)); Start-Sleep 1
     [System.Windows.Forms.SendKeys]::SendWait('terminal'); Start-Sleep 1; Bild 'terminal-2-suche'
     [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 8; Pruefen 'terminal-3-gestartet'
     $neue = @(Get-Process WindowsTerminal -ErrorAction Ignore | Where-Object Id -notin $vorhanden)
@@ -243,6 +244,22 @@ Tippen '{TAB}'; Tippen '{ENTER}'; Pruefen 'fenster-3-gewaehlt'
 if ((Zeichentabellen).Count -ne 2 -or (Vorn) -notin (Zeichentabellen).Id) { Mangel 'Die Auswahl im Fensterring holt das Fenster nicht nach vorn.' }
 Get-Process charmap | Stop-Process -Force; Start-Sleep 1
 Write-Host 'OK: Fensterwechsel'
+
+# Fokus: nie von selbst. Ein Fenster schließt, ein Symbol wird angeklickt: Das Dock bleibt inaktiv, Tippen löst nichts aus.
+$alt = Start-Process charmap.exe -PassThru; Start-Sleep 3
+[Test.Maus]::ShowWindow($alt.MainWindowHandle, 5) | Out-Null
+Stop-Process $alt -Force; Start-Sleep 2; Bild 'fokus-1'
+if ((Vorn) -eq $prozess.Id) { Mangel 'Das Dock bekommt den Fokus, wenn ein Fenster schließt.' }
+[Test.Maus]::SetCursorPos($mitteX + 100, $mitteY + 30) | Out-Null; Start-Sleep 1
+[Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1
+if ((Vorn) -eq $prozess.Id) { Mangel 'Ein Klick neben die Symbole gibt dem Dock den Fokus.' }
+[Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep 1
+[Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1; Bild 'fokus-2-mitte'
+if ((Vorn) -ne $prozess.Id) { Mangel 'Ein Klick in die Mitte holt das Dock nicht.' }
+Tippen 'zeichent'; Tippen '{ENTER}'; Start-Sleep 3
+if ((Zeichentabellen).Count -ne 1) { Mangel 'Suche nach Klick in die Mitte startet nichts.' }
+Get-Process charmap -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
+Write-Host 'OK: Fokus'
 
 # Suche findet installierte Apps, die nicht im Dock sind, und bietet danach das Anheften an
 $vorhanden = @(Get-Process msinfo32 -ErrorAction Ignore).Count

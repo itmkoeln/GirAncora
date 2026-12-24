@@ -307,6 +307,10 @@
   <data name="SystemIconStyle" xml:space="preserve"><value>Symbole der Systemaktionen</value></data>
   <data name="SetupDesign" xml:space="preserve"><value>Wie soll es aussehen?</value></data>
   <data name="DockLookSame" xml:space="preserve"><value>Wie in den Einstellungen</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Suche öffnen</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Tippen zum Suchen</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>Neue Tasten im Dock</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>Damit nichts versehentlich passiert: Suche mit {0} oder Klick in die Mitte, Bearbeiten {1}, Entfernen {2}. Eigene Tasten bleiben.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

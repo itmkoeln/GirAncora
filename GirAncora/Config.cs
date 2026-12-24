@@ -172,7 +172,7 @@ namespace GirAncora
         public string NameOf(string id) { return Docks.FirstOrDefault(d => d.Id == id)?.Name ?? MainName; }
         public List<string> DockIds() { return new[] { "" }.Concat(Docks.Select(d => d.Id)).ToList(); }
 
-        /// <summary>Passt Dateien älterer Versionen einmalig an und liefert deren Stand; 3 = aktuell.</summary>
+        /// <summary>Passt Dateien älterer Versionen einmalig an und liefert deren Stand; 4 = aktuell.</summary>
         public int Upgrade()
         {
             int before = Settings.Revision;
@@ -182,7 +182,7 @@ namespace GirAncora
             if (before < 3) DefaultItems.AddTerminal(Root);
             LocalState local = LocalState.Current;
             if (local.LastX == null && Settings.LastX != null) { local.LastX = Settings.LastX; local.LastY = Settings.LastY; local.Save(); }
-            Settings.Revision = 3;
+            Settings.Revision = 4; // 1.9.1: neue Tasten, siehe TrayApp
             return before;
         }
     }

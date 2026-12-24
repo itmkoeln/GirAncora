@@ -307,6 +307,10 @@
   <data name="SystemIconStyle" xml:space="preserve"><value>Sistem işlemi simgeleri</value></data>
   <data name="SetupDesign" xml:space="preserve"><value>Nasıl görünsün?</value></data>
   <data name="DockLookSame" xml:space="preserve"><value>Ayarlardaki gibi</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Aramayı aç</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Aramak için yazın</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>Dock'ta yeni tuşlar</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>Yanlışlıkla bir şey olmaması için: arama {0} veya ortaya tıklama, düzenleme {1}, kaldırma {2}. Kendi kısayollarınız korunur.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

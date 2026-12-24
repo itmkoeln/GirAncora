@@ -307,6 +307,10 @@
   <data name="SystemIconStyle" xml:space="preserve"><value>Icons of system actions</value></data>
   <data name="SetupDesign" xml:space="preserve"><value>What should it look like?</value></data>
   <data name="DockLookSame" xml:space="preserve"><value>As in the settings</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Open search</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Type to search</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>New shortcuts in the dock</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>So that nothing happens by accident: search with {0} or a click on the center, edit {1}, remove {2}. Your own shortcuts are kept.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

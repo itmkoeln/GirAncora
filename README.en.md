@@ -21,15 +21,15 @@ The name combines the Italian words *giro* (circle) and *ancora* (anchor); “gi
 | Click | Start an item, open a group or folder |
 | Click a running program | Switch to its window; several windows appear as a ring |
 | Middle click | Group: start everything in it. Program: new window |
-| Click the center, Esc | Go back; closes the dock at the top level |
-| Type, then Enter | Search and start any installed app; the right arrow completes |
+| Click the center of a group, Esc | Go back; Esc closes the dock at the top level |
+| Ctrl+Shift+F or click the center, then type | Search and start any installed app; the right arrow completes |
 | Ctrl+Shift+Enter | Start as administrator |
 | Tab | Select an icon with the keyboard |
 | Drag in files, folders or links | Add |
 | Drag an icon | Reorder, drop into a group, drop on the center = one level up |
 | Drag the center or an empty area | Move the dock |
 | Right-click | Menu with all functions |
-| F2, Del | Edit, remove |
+| Ctrl+Shift+E, Ctrl+Shift+Del | Edit, remove |
 
 All keys can be changed under **Settings > Shortcuts**. The dock starts with Windows, appears at its last position and stays either in front of all windows or in the background, behind the windows and in front of the desktop. Switch with a right-click or under **Controls**.
 
@@ -66,8 +66,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.9.0
-git push origin v1.9.0
+git tag v1.9.1
+git push origin v1.9.1
 ```
 
 ## Translating

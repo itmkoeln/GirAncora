@@ -21,15 +21,15 @@ Der Name verbindet italienisch *giro* (Kreis) und *ancora* (Anker); „gira anco
 | Klick | Starten, Gruppe oder Ordner öffnen |
 | Klick auf ein laufendes Programm | Zu seinem Fenster wechseln; mehrere Fenster erscheinen als Ring |
 | Mittelklick | Gruppe: alles darin starten. Programm: neues Fenster |
-| Klick in die Mitte, Esc | Zurück, auf oberster Ebene schließen |
-| Tippen, dann Eingabe | Alle installierten Apps durchsuchen und starten; Pfeil rechts vervollständigt |
+| Klick in die Mitte einer Gruppe, Esc | Zurück; Esc schließt auf oberster Ebene |
+| Strg+Umschalt+F oder Klick in die Mitte, dann tippen | Alle installierten Apps durchsuchen und starten; Pfeil rechts vervollständigt |
 | Strg+Umschalt+Eingabe | Als Administrator starten |
 | Tab | Symbol per Tastatur wählen |
 | Dateien, Ordner oder Links hineinziehen | Hinzufügen |
 | Symbol ziehen | Umsortieren, in eine Gruppe legen, auf die Mitte = eine Ebene höher |
 | Mitte oder freie Fläche ziehen | Dock verschieben |
 | Rechtsklick | Menü mit allen Funktionen |
-| F2, Entf | Bearbeiten, entfernen |
+| Strg+Umschalt+E, Strg+Umschalt+Entf | Bearbeiten, entfernen |
 
 Alle Tasten lassen sich unter **Einstellungen > Tastenkürzel** ändern. Das Dock startet mit Windows, erscheint an seiner letzten Position und bleibt wahlweise im Vordergrund oder im Hintergrund, also hinter den Fenstern und vor dem Desktop. Umschalten per Rechtsklick oder unter **Bedienung**.
 
@@ -66,8 +66,8 @@ Rechtsklick auf die Dockmitte, **Fehler melden…**. Du siehst den Bericht vorhe
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.9.0
-git push origin v1.9.0
+git tag v1.9.1
+git push origin v1.9.1
 ```
 
 ## Übersetzen

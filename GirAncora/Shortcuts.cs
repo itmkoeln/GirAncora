@@ -8,7 +8,7 @@ using System.Xml.Serialization;
 namespace GirAncora
 {
     /// <summary>Alles, was sich mit einer Tastenkombination auslösen lässt.</summary>
-    public enum DockAction { ToggleDock, RotateLeft, RotateRight, NextIcon, PreviousIcon, Start, StartAsAdmin, Back, EditItem, RemoveItem, OpenSettings, NextDock, PreviousDock }
+    public enum DockAction { ToggleDock, RotateLeft, RotateRight, NextIcon, PreviousIcon, Start, StartAsAdmin, Back, EditItem, RemoveItem, OpenSettings, NextDock, PreviousDock, Search }
 
     /// <summary>Eine vom Standard abweichende Belegung in der Konfigurationsdatei.</summary>
     public class ShortcutBinding
@@ -105,11 +105,12 @@ namespace GirAncora
                 case DockAction.Start: return new Shortcut(Keys.Return);
                 case DockAction.StartAsAdmin: return new Shortcut(Keys.Control | Keys.Shift | Keys.Return);
                 case DockAction.Back: return new Shortcut(Keys.Escape);
-                case DockAction.EditItem: return new Shortcut(Keys.F2);
-                case DockAction.RemoveItem: return new Shortcut(Keys.Delete);
+                case DockAction.EditItem: return new Shortcut(Keys.Control | Keys.Shift | Keys.E);
+                case DockAction.RemoveItem: return new Shortcut(Keys.Control | Keys.Shift | Keys.Delete);
                 case DockAction.NextDock: return new Shortcut(Keys.Control | Keys.PageDown);
                 case DockAction.PreviousDock: return new Shortcut(Keys.Control | Keys.PageUp);
-                default: return new Shortcut(Keys.Control | Keys.Oemcomma);
+                case DockAction.Search: return new Shortcut(Keys.Control | Keys.Shift | Keys.F);
+                default: return new Shortcut(Keys.Control | Keys.Shift | Keys.Oemcomma);
             }
         }
 
@@ -143,6 +144,7 @@ namespace GirAncora
                 case DockAction.RemoveItem: return L.T("ActionRemove");
                 case DockAction.NextDock: return L.T("ActionNextDock");
                 case DockAction.PreviousDock: return L.T("ActionPreviousDock");
+                case DockAction.Search: return L.T("ActionSearch");
                 default: return L.T("ActionSettings");
             }
         }

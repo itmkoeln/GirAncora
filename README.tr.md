@@ -21,15 +21,15 @@ Adı İtalyanca *giro* (daire) ve *ancora* (çapa) sözcüklerinden gelir; “gi
 | Tıklama | Öğeyi başlatır, grubu veya klasörü açar |
 | Çalışan bir programa tıklama | Penceresine geçer; birden çok pencere halka olarak görünür |
 | Orta tıklama | Grup: içindekilerin tümünü başlatır. Program: yeni pencere |
-| Ortaya tıklama, Esc | Geri döner; en üst düzeyde dock'u kapatır |
-| Yazıp Enter'a basma | Yüklü tüm uygulamaları arar ve başlatır; sağ ok tamamlar |
+| Grubun ortasına tıklama, Esc | Geri döner; Esc en üst düzeyde dock'u kapatır |
+| Ctrl+Shift+F veya ortaya tıklama, sonra yazma | Yüklü tüm uygulamaları arar ve başlatır; sağ ok tamamlar |
 | Ctrl+Shift+Enter | Yönetici olarak başlatır |
 | Tab | Klavyeyle simge seçer |
 | Dosya, klasör veya bağlantı sürükleme | Ekler |
 | Simgeyi sürükleme | Sıralar, gruba bırakır, ortaya bırakma = bir üst düzey |
 | Ortayı veya boş alanı sürükleme | Dock'u taşır |
 | Sağ tıklama | Tüm işlevleri içeren menü |
-| F2, Del | Düzenler, kaldırır |
+| Ctrl+Shift+E, Ctrl+Shift+Del | Düzenler, kaldırır |
 
 Tüm tuşlar **Ayarlar > Kısayollar** bölümünden değiştirilebilir. Dock Windows ile başlar, son konumunda açılır ve isteğe göre önde veya arka planda, pencerelerin arkasında ve masaüstünün önünde kalır. Sağ tıklamayla veya **Kullanım** bölümünden değiştirilir.
 
@@ -66,8 +66,8 @@ Dock'un ortasına sağ tıklayın, **Sorun bildir…**. Raporu önce görür ve 
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.9.0
-git push origin v1.9.0
+git tag v1.9.1
+git push origin v1.9.1
 ```
 
 ## Çeviri

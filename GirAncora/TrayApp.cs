@@ -60,12 +60,13 @@ namespace GirAncora
             Autostart.RepairPath();
             SystemEvents.DisplaySettingsChanged += OnScreensChanged;
             int before = _config.Upgrade();
-            if (firstRun || before < 3) _dock.SaveConfig();
+            if (firstRun || before < 4) _dock.SaveConfig();
             _sync = new System.Threading.Timer(CheckDataFolder, null, 4000, 4000);
             _tray.BalloonTipClicked += (s, e) => { if (_updateNotice) Updates.OpenPage(); };
             _daily.Tick += (s, e) => CheckUpdates();
             _daily.Start();
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
+            else if (!firstRun && before < 4) { var keys = new ShortcutMap(_config.Settings.Shortcuts); _tray.ShowBalloonTip(15000, L.T("KeysChangedTitle"), L.T("KeysChanged", keys[DockAction.Search], keys[DockAction.EditItem], keys[DockAction.RemoveItem]), ToolTipIcon.Info); }
             else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", HotkeyText()), ToolTipIcon.Info);
             if (!startHidden || _config.Settings.ShowAtStartup) _ui.Post(_ =>
             {
