@@ -1,0 +1,99 @@
+# Baut GirAncora bei jedem Push. Ein Tag wie v1.0.0 veröffentlicht die EXE-Dateien
+# zusätzlich in itmkoeln/GirAncora-Releases (benötigt das Secret RELEASES_TOKEN).
+name: Bauen und veröffentlichen
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bauen:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Version bestimmen
+        id: version
+        shell: pwsh
+        run: |
+          $version = '0.0.0-test'
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $version = $env:GITHUB_REF_NAME.Substring(1)
+            if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$') { throw "Ungültiges Versions-Tag '$env:GITHUB_REF_NAME'. Erwartet wird z. B. v1.0.0 oder v1.1.0-beta." }
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Solution bauen
+        run: dotnet build GirAncora.slnx -c Release
+
+      - name: EXE-Dateien erzeugen
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          New-Item -ItemType Directory ausgabe | Out-Null
+          foreach ($ziel in @(
+              @{ Profil = 'Eigenstaendig-x64';   Rid = 'win-x64';   Name = 'GirAncora-x64.exe' },
+              @{ Profil = 'Eigenstaendig-ARM64'; Rid = 'win-arm64'; Name = 'GirAncora-ARM64.exe' },
+              @{ Profil = 'Klein-x64';           Rid = 'win-x64';   Name = 'GirAncora-x64-klein.exe' })) {
+            dotnet publish GirAncora/GirAncora.csproj -c Release -f net10.0-windows -r $ziel.Rid "-p:PublishProfile=$($ziel.Profil)" "-p:Version=$env:VERSION" -o "publish/$($ziel.Profil)"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            Copy-Item "publish/$($ziel.Profil)/GirAncora.exe" "ausgabe/$($ziel.Name)"
+          }
+          Get-ChildItem ausgabe -Filter *.exe | ForEach-Object { "$((Get-FileHash $_.FullName).Hash.ToLower())  $($_.Name)" } | Set-Content ausgabe/SHA256SUMS.txt
+          Get-ChildItem ausgabe | Format-Table Name, Length
+
+      - name: Starttest auf Windows
+        shell: pwsh
+        run: ./.github/starttest.ps1 -Exe ausgabe/GirAncora-x64.exe -Bilder starttest
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: starttest
+          path: starttest
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GirAncora
+          path: ausgabe
+
+  veroeffentlichen:
+    needs: bauen
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: GirAncora
+          path: ausgabe
+
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::error::Das Secret RELEASES_TOKEN fehlt."; exit 1; fi
+          vorab=()
+          case "$TAG" in *-*) vorab=(--prerelease) ;; esac
+          cat > text.md <<'TEXT'
+          | Datei | Für |
+          |---|---|
+          | **GirAncora-x64.exe** | Windows 10/11 und Windows Server ab 2016. Keine Installation nötig. |
+          | GirAncora-ARM64.exe | Windows auf ARM-Geräten |
+          | GirAncora-x64-klein.exe | Kleine Variante, braucht die .NET Desktop Runtime 10 |
+          TEXT
+          gh release create "$TAG" ausgabe/* --repo itmkoeln/GirAncora-Releases --title "GirAncora ${TAG#v}" --notes-file text.md "${vorab[@]}"
