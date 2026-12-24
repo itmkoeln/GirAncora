@@ -106,6 +106,17 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: ./.github/starttest.ps1 -Exe "ausgabe/GirAncora-$env:VERSION-x64.exe" -Setup "ausgabe/GirAncora-Setup-$env:VERSION-x64.exe" -Bilder starttest
 
+      - name: WinGet-Dateien prüfen
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          bash .github/winget.sh "$env:VERSION" ausgabe winget
+          if ($LASTEXITCODE) { exit 1 }
+          if (-not (Get-Command winget -ErrorAction Ignore)) { Write-Host '::warning::winget fehlt auf dem Build-Rechner, Dateien ungeprüft.'; exit 0 }
+          winget validate --manifest winget --disable-interactivity
+          if ($LASTEXITCODE) { exit 1 }
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -153,4 +164,7 @@ jobs:
           | GirAncora-$version-ARM64.exe | Portable: ARM |
           | GirAncora-$version-x64-klein.exe | Portable: x64 + [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0) |
           TEXT
+          # Dateien für WinGet zum Einreichen beiliegen
+          bash .github/winget.sh "$version" ausgabe winget
+          (cd winget && zip -q "../ausgabe/GirAncora-$version-winget.zip" *)
           gh release create "$TAG" ausgabe/* --repo itmkoeln/GirAncora-Releases --title "GirAncora ${TAG#v}" --notes-file text.md "${vorab[@]}"

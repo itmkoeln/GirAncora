@@ -6,7 +6,7 @@ Kreisförmiger Programmstarter für Windows 10, 11 und Windows Server 2016 bis 2
 
 **Schnellzugriff statt überladenem Startmenü:** Deine wichtigsten Programme, Ordner und Links liegen in einem Kreis, eine Taste entfernt. Keine Werbung, keine Vorschläge, kein Konto.
 
-**[Neueste Version herunterladen](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
+**[Neueste Version herunterladen](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)** · [Webseite](https://itmkoeln.github.io/GirAncora/)
 
 Der Name verbindet italienisch *giro* (Kreis) und *ancora* (Anker); „gira ancora“ heißt „dreht sich weiter“. Die Idee stammt von Circle Dock, der Code ist vollständig neu.
 
@@ -15,10 +15,12 @@ Der Name verbindet italienisch *giro* (Kreis) und *ancora* (Anker); „gira anco
 | Aktion | Wirkung |
 |---|---|
 | Strg+Alt+Leertaste | Dock öffnen oder schließen |
+| Mausrad auf der Mitte, Strg+Bild ab/auf | Dock wechseln, wenn es mehrere gibt |
 | Mausrad, Pfeiltasten | Drehen |
 | Strg+Mausrad | Transparenz ändern |
 | Klick | Starten, Gruppe oder Ordner öffnen |
 | Klick auf ein laufendes Programm | Zu seinem Fenster wechseln; mehrere Fenster erscheinen als Ring |
+| Mittelklick | Gruppe: alles darin starten. Programm: neues Fenster |
 | Klick in die Mitte, Esc | Zurück, auf oberster Ebene schließen |
 | Tippen, dann Eingabe | Alle installierten Apps durchsuchen und starten; Pfeil rechts vervollständigt |
 | Strg+Umschalt+Eingabe | Als Administrator starten |
@@ -31,9 +33,13 @@ Der Name verbindet italienisch *giro* (Kreis) und *ancora* (Anker); „gira anco
 
 Alle Tasten lassen sich unter **Einstellungen > Tastenkürzel** ändern. Das Dock startet mit Windows, erscheint an seiner letzten Position und bleibt wahlweise im Vordergrund oder im Hintergrund, also hinter den Fenstern und vor dem Desktop. Umschalten per Rechtsklick oder unter **Bedienung**.
 
+## Docks, Abläufe und Systemaktionen
+
+Rechtsklick auf die Mitte: Unter **Docks** legst du weitere an, zum Beispiel für Arbeit und Privat. Jedes kann eine eigene Taste haben oder von selbst erscheinen: nach Uhrzeit und Wochentag, aktivem Programm, Netzwerk, Zahl der Monitore, Remotedesktop, Akkubetrieb oder einer vorhandenen Datei, auch kombiniert. Unter **Hinzufügen** findest du außerdem **Ablauf** (mehrere Programme nacheinander, mit Pausen) und **Systemaktionen** wie Sperren, Lautstärke oder Bildschirmfoto.
+
 ## Farben und Erkennbarkeit
 
-Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
+Sechs Designs, darunter Windows 11 Glas, Windows 7 Aero und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
 
 ## Sprachen
 
@@ -60,8 +66,8 @@ Rechtsklick auf die Dockmitte, **Fehler melden…**. Du siehst den Bericht vorhe
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.6.0
-git push origin v1.6.0
+git tag v1.9.0
+git push origin v1.9.0
 ```
 
 ## Übersetzen

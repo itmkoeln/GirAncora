@@ -344,7 +344,7 @@ $notiz = '<DockItem Kind="Shortcut" Name="Zeichentabelle"><Target>%windir%\Syste
 $ablauf = '<DockItem Kind="Sequence" Name="Ablauftest"><Children><DockItem Kind="Shortcut" Name="a"><Target>%windir%\System32\charmap.exe</Target></DockItem><DockItem Kind="Shortcut" Name="b" Delay="2"><Target>%windir%\System32\msinfo32.exe</Target></DockItem></Children></DockItem>'
 $system = (('Lock', 'SignOut', 'Restart', 'Shutdown', 'VolumeUp', 'Mute', 'PlayPause', 'NextTrack', 'RecycleBin', 'Screenshot') | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join ''
 function Seite($id, $name, $attribute, $regeln, $inhalt) { "<DockPage Id=`"$id`" $attribute><Rules>$regeln</Rules><Root Kind=`"Group`" Name=`"$name`"><Children>$inhalt</Children></Root></DockPage>" }
-$docks = (Seite 'sys' 'System' "Keys=`"$(0x20000 + 0x40000 + 0x78)`"" '' $system) +
+$docks = (Seite 'sys' 'System' "Keys=`"$(0x20000 + 0x10000 + 0x78)`"" '' $system) +
     (Seite 'datei' 'Datei' '' "<DockRule Kind=`"FileExists`" Value=`"$merker`" />" $notiz) +
     (Seite 'prog' 'Programm' 'All="true"' '<DockRule Kind="Program" Value="msinfo32.exe" /><DockRule Kind="Monitors" Value="1" />' $notiz)
 Lokal ''
@@ -379,7 +379,7 @@ Beenden
 if ($netz) {
     Lokal ''
     Set-Content $datei "<GirAncora><Settings><Revision>3</Revision></Settings><Root Kind=`"Group`" Name=`"Dock`" /><Docks>$(Seite 'netz' 'Netz' '' "<DockRule Kind=`"Network`" Value=`"$netz`" />" $notiz)</Docks></GirAncora>" -Encoding utf8
-    Starten; Start-Sleep 4; DockIst 'netz' "Bedingung Netzwerk '$netz'"; Beenden
+    Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 5; DockIst 'netz' "Bedingung Netzwerk '$netz'"; Beenden
 }
 
 # Glas: was sich hinter dem Dock ändert, scheint unscharf durch, und das Dock bleibt auf Bildschirmfotos
@@ -392,7 +392,7 @@ $gruen = Flaeche 'Lime'; Start-Sleep 9; Bild 'glas-1-gruen'; $a = Farbe ($mitteX
 Stop-Process $gruen -Force; $rot = Flaeche 'Red'; Start-Sleep 9; Bild 'glas-2-rot'; $b = Farbe ($mitteX + 100) ($mitteY + 20)
 Stop-Process $rot -Force
 Write-Host "Glas: vor Grün $a, vor Rot $b"
-if ($a.G -le $a.R + 40 -or $b.R -le $b.G + 40) { Mangel 'Das Glas zeigt nicht, was hinter dem Dock liegt.' }
+if ($a.G -le $a.R + 40 -or $b.R -le $b.G + 40) { InsLog 'glas-1-gruen'; InsLog 'glas-2-rot'; Mangel 'Das Glas zeigt nicht, was hinter dem Dock liegt.' }
 if ($a.R -lt 60) { Mangel 'Die helle Tönung fehlt, das Dock ist auf dem Bildschirmfoto nicht zu sehen.' }
 
 # Animation: drehen und die Zeichenzeit aus dem Fehlerbericht lesen

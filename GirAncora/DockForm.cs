@@ -82,7 +82,7 @@ namespace GirAncora
         public bool DialogOpen => _dialogOpen;
         private bool _dialogOpen;
 
-        public DockForm(DockConfig config, IconLoader icons)
+        public DockForm(DockConfig config, IconLoader icons, System.Threading.SynchronizationContext ui)
         {
             _config = config;
             _icons = icons;
@@ -102,7 +102,7 @@ namespace GirAncora
             TopMost = true;
             AllowDrop = true;
 
-            _anim = new FramePacer(System.Threading.SynchronizationContext.Current);
+            _anim = new FramePacer(ui);
             _anim.Tick += Animate;
             _watch.Tick += (s, e) => WatchOutsideClick();
             _menu.Closed += (s, e) => _menuOpen = false;

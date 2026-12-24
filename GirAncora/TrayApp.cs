@@ -38,7 +38,7 @@ namespace GirAncora
             _config = ConfigStore.Load(out bool firstRun, out string warning);
             L.Apply(_config.Settings.Language);
             _icons = new IconLoader(_ui);
-            _dock = new DockForm(_config, _icons);
+            _dock = new DockForm(_config, _icons, _ui);
             _dock.SettingsRequested += OpenSettings;
             _dock.ExitRequested += ExitThread;
             _dock.Replaced += ApplyAll;

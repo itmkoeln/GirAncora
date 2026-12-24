@@ -6,7 +6,7 @@ Lançador circular de programas para Windows 10, 11 e Windows Server 2016 a 2025
 
 **Acesso rápido em vez de um menu Iniciar sobrecarregado:** os seus programas, pastas e ligações mais importantes estão num círculo, à distância de uma tecla. Sem publicidade, sem sugestões, sem conta.
 
-**[Transferir a versão mais recente](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
+**[Transferir a versão mais recente](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)** · [Site](https://itmkoeln.github.io/GirAncora/pt/)
 
 O nome junta as palavras italianas *giro* (círculo) e *ancora* (âncora); «gira ancora» significa «continua a girar». A ideia vem do Circle Dock, o código é totalmente novo.
 
@@ -15,10 +15,12 @@ O nome junta as palavras italianas *giro* (círculo) e *ancora* (âncora); «gir
 | Ação | Efeito |
 |---|---|
 | Ctrl+Alt+Espaço | Abre ou fecha o dock |
+| Roda do rato no centro, Ctrl+Page Down/Up | Mudar de dock, se houver vários |
 | Roda do rato, setas | Rodar |
 | Ctrl+roda do rato | Alterar a transparência |
 | Clique | Iniciar um item, abrir um grupo ou pasta |
 | Clique num programa em execução | Mudar para a janela; se houver várias, aparecem em anel |
+| Clique do meio | Grupo: iniciar tudo. Programa: nova janela |
 | Clique no centro, Esc | Voltar; no nível superior fecha o dock |
 | Escrever e premir Enter | Procurar e iniciar qualquer aplicação instalada; a seta para a direita completa |
 | Ctrl+Shift+Enter | Iniciar como administrador |
@@ -31,9 +33,13 @@ O nome junta as palavras italianas *giro* (círculo) e *ancora* (âncora); «gir
 
 Todas as teclas podem ser alteradas em **Definições > Atalhos**. O dock inicia com o Windows, aparece na última posição e fica, à escolha, em primeiro plano ou no fundo, atrás das janelas e à frente do ambiente de trabalho. Altera-se com o botão direito ou em **Controlos**.
 
+## Docks, sequências e ações do sistema
+
+Clique com o botão direito no centro: em **Docks** cria mais, por exemplo para trabalho e casa. Cada um pode ter um atalho próprio ou aparecer sozinho: por hora e dia, programa ativo, rede, número de monitores, Ambiente de Trabalho Remoto, bateria ou ficheiro existente, também combinados. Em **Adicionar** encontra ainda **Sequência** (vários programas por ordem, com pausas) e **Ações do sistema** como bloquear, volume ou captura.
+
 ## Cores e legibilidade
 
-O modo claro/escuro, a cor de destaque e os temas de contraste vêm do Windows. Ao abrir, o dock verifica as cores por trás (só na memória, nada é guardado) e coloca uma base atrás de textos e ícones difíceis de ver. A transparência é regulável de 0 a 100 %.
+Em **Definições > Aspeto** escolhe um dos seis designs, entre eles vidro Windows 11, Windows 7 Aero e um como o macOS. O modo claro/escuro, a cor de destaque e os temas de contraste vêm do Windows. Ao abrir, o dock verifica as cores por trás (só na memória, nada é guardado) e coloca uma base atrás de textos e ícones difíceis de ver. A transparência é regulável de 0 a 100 %.
 
 ## Idiomas
 
@@ -60,8 +66,8 @@ Abra `GirAncora.slnx` no Visual Studio 2026 (carga de trabalho **Desenvolvimento
 Registe as alterações em `CHANGELOG.md` e envie uma etiqueta. O GitHub compila os ficheiros EXE, testa-os no Windows em todos os idiomas e publica-os em [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). É necessário um segredo `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.6.0
-git push origin v1.6.0
+git tag v1.9.0
+git push origin v1.9.0
 ```
 
 ## Traduzir
