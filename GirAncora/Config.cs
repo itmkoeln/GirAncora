@@ -37,6 +37,8 @@ namespace GirAncora
         [DefaultValue(false)] public bool HideRecent { get; set; }
         /// <summary>Ablauf: auch starten, was schon läuft.</summary>
         [DefaultValue(false)] public bool StartAgain { get; set; }
+        /// <summary>Fester Platz des Fensters beim Start; null = das Programm entscheidet.</summary>
+        public WindowPlace Place { get; set; }
         public List<DockItem> Children { get; set; } = new List<DockItem>();
         public bool ShouldSerializeChildren() { return Children != null && Children.Count > 0; }
 
@@ -56,6 +58,7 @@ namespace GirAncora
         {
             var copy = (DockItem)MemberwiseClone();
             copy.Children = Children.Select(c => c.Copy()).ToList();
+            copy.Place = Place?.Copy();
             return copy;
         }
 
@@ -115,6 +118,12 @@ namespace GirAncora
         public bool HideInFullscreen { get; set; } = true;
         /// <summary>Punkt unter Programmen, die gerade laufen.</summary>
         public bool ShowRunning { get; set; } = true;
+        /// <summary>Ungelesenes aus dem Fenstertitel als Zahl am Symbol.</summary>
+        public bool BadgeUnread { get; set; } = true;
+        /// <summary>Hinweis am Symbol, wenn das Programm in der Taskleiste blinkt.</summary>
+        public bool BadgeAttention { get; set; } = true;
+        /// <summary>Ab zwei Fenstern deren Zahl statt der Punkte.</summary>
+        public bool BadgeWindows { get; set; } = true;
         /// <summary>Kleine Bilder der Fenster im Fensterring.</summary>
         public bool ShowPreviews { get; set; }
         // Anzeigen in der Mitte

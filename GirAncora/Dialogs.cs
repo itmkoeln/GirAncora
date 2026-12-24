@@ -86,6 +86,8 @@ namespace GirAncora
             _args = new TextBox { Width = 340 }, _dir = new TextBox { Width = 340 }, _icon = new TextBox { Width = 340 };
         private readonly CheckBox _admin = new CheckBox { Text = L.T("AlwaysAdmin"), AutoSize = true };
 
+        private readonly PlaceBox _place = new PlaceBox();
+
         public ItemForm(DockItem item, string title, IconLoader icons)
         {
             _item = item;
@@ -103,13 +105,14 @@ namespace GirAncora
             AddRow(table, L.T("CustomIcon"), _icon, () => { string icon = Dialogs.PickIcon(this, _item); if (icon != null) _icon.Text = icon; });
             if (item.Kind == ItemKind.Shortcut && !item.IsUrl)
             {
+                AddRow(table, L.T("WindowPlace"), _place, null);
                 table.Controls.Add(_admin, 1, table.RowCount);
                 table.RowCount++;
             }
             table.Controls.Add(new Label { Text = L.T("IconHint"), AutoSize = true, Tag = "hinweis", Margin = new Padding(3, 6, 3, 3) }, 1, table.RowCount);
 
             _name.Text = item.Name; _target.Text = item.Target; _args.Text = item.Arguments;
-            _dir.Text = item.WorkingDirectory; _icon.Text = item.IconPath; _admin.Checked = item.RunAsAdmin;
+            _dir.Text = item.WorkingDirectory; _icon.Text = item.IconPath; _admin.Checked = item.RunAsAdmin; _place.Place = item.Place;
             Controls.Add(table);
             Controls.Add(Dialogs.OkCancel(this));
             AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
@@ -162,6 +165,7 @@ namespace GirAncora
             _item.WorkingDirectory = NullIfEmpty(_dir.Text);
             _item.IconPath = NullIfEmpty(_icon.Text);
             _item.RunAsAdmin = _admin.Checked;
+            _item.Place = _item.Kind == ItemKind.Shortcut && !_item.IsUrl ? _place.Place : null;
         }
 
         private static string NullIfEmpty(string text) { return string.IsNullOrWhiteSpace(text) ? null : text.Trim(); }

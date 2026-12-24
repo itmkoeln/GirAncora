@@ -361,6 +361,36 @@
   <data name="TipTitle" xml:space="preserve"><value>Sugestão</value></data>
   <data name="ShowTips" xml:space="preserve"><value>Mostrar uma sugestão de vez em quando</value></data>
   <data name="Tips" xml:space="preserve"><value>Clique do meio num grupo para iniciar tudo;Shift+clique abre uma nova janela em vez da existente;Ctrl+roda do rato altera a transparência;Uma sequência inicia vários programas por ordem: clique direito no centro, Adicionar;A procura converte moedas: 20 usd in eur;Cada dock pode ter o seu design: Gerir docks;Guarde tudo num ficheiro: Dados e cópia de segurança, Exportar;Bloquear, volume ou captura no dock: Adicionar, Ações do sistema</value></data>
+  <data name="BadgeWindows" xml:space="preserve"><value>Número de janelas abertas no ícone</value></data>
+  <data name="BadgeUnread" xml:space="preserve"><value>Não lidos no ícone (do título da janela)</value></data>
+  <data name="BadgeAttention" xml:space="preserve"><value>Aviso quando um programa pisca na barra de tarefas</value></data>
+  <data name="AccessUnread" xml:space="preserve"><value>{0} não lidos</value></data>
+  <data name="AccessAttention" xml:space="preserve"><value>requer atenção</value></data>
+  <data name="WindowPlace" xml:space="preserve"><value>Posição da janela</value></data>
+  <data name="PlaceNone" xml:space="preserve"><value>O programa decide</value></data>
+  <data name="PlaceMax" xml:space="preserve"><value>Maximizada</value></data>
+  <data name="PlaceLeft" xml:space="preserve"><value>Metade esquerda</value></data>
+  <data name="PlaceRight" xml:space="preserve"><value>Metade direita</value></data>
+  <data name="PlaceTop" xml:space="preserve"><value>Metade superior</value></data>
+  <data name="PlaceBottom" xml:space="preserve"><value>Metade inferior</value></data>
+  <data name="PlaceTopLeft" xml:space="preserve"><value>Quarto superior esquerdo</value></data>
+  <data name="PlaceTopRight" xml:space="preserve"><value>Quarto superior direito</value></data>
+  <data name="PlaceBottomLeft" xml:space="preserve"><value>Quarto inferior esquerdo</value></data>
+  <data name="PlaceBottomRight" xml:space="preserve"><value>Quarto inferior direito</value></data>
+  <data name="PlaceThird1" xml:space="preserve"><value>Terço esquerdo</value></data>
+  <data name="PlaceThird2" xml:space="preserve"><value>Terço central</value></data>
+  <data name="PlaceThird3" xml:space="preserve"><value>Terço direito</value></data>
+  <data name="PlaceCenter" xml:space="preserve"><value>Centrada</value></data>
+  <data name="PlaceOwn" xml:space="preserve"><value>Medidas próprias…</value></data>
+  <data name="PlaceMonitor" xml:space="preserve"><value>Monitor {0}</value></data>
+  <data name="PlaceMonitorMouse" xml:space="preserve"><value>Monitor com o rato</value></data>
+  <data name="PlaceX" xml:space="preserve"><value>Esquerda</value></data>
+  <data name="PlaceY" xml:space="preserve"><value>Topo</value></data>
+  <data name="PlaceW" xml:space="preserve"><value>Largura</value></data>
+  <data name="PlaceH" xml:space="preserve"><value>Altura</value></data>
+  <data name="PlaceRemember" xml:space="preserve"><value>Memorizar a posição atual da janela</value></data>
+  <data name="PlaceForget" xml:space="preserve"><value>Esquecer a posição da janela</value></data>
+  <data name="SeqCapture" xml:space="preserve"><value>Adicionar as janelas abertas com a posição</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

@@ -25,6 +25,7 @@ namespace GirAncora
             string args = Environment.ExpandEnvironmentVariables(item.Arguments ?? "");
             string dir = Environment.ExpandEnvironmentVariables(item.WorkingDirectory ?? "");
             bool admin = asAdmin || item.RunAsAdmin;
+            var before = item.Place == null ? null : new System.Collections.Generic.HashSet<IntPtr>(System.Linq.Enumerable.Select(AppWindows.All(), w => w.Handle));
             try
             {
                 var info = new ProcessStartInfo(target, args) { UseShellExecute = true };
@@ -32,6 +33,7 @@ namespace GirAncora
                 else if (Path.IsPathRooted(target) && File.Exists(target)) info.WorkingDirectory = Path.GetDirectoryName(target);
                 if (admin) info.Verb = "runas";
                 using (Process.Start(info)) { }
+                if (before != null) WindowPlacer.PlaceNew(item, before);
             }
             catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) { /* UAC-Abfrage abgebrochen */ }
             catch (Exception ex) { onError(L.T("StartFailed", item.Name) + "\n\n" + ex.Message); }

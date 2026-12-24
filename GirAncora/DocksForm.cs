@@ -356,6 +356,7 @@ namespace GirAncora
         private readonly CheckBox _skip = new CheckBox { Text = L.T("SeqSkipRunning"), AutoSize = true };
         private readonly TextBox _icon = new TextBox { Width = 330 };
         private readonly IconLoader _icons;
+        private readonly PlaceBox _place = new PlaceBox { Enabled = false };
         private bool _loading;
 
         public SequenceForm(DockItem item, IEnumerable<DockItem> dock, IconLoader icons)
@@ -366,8 +367,9 @@ namespace GirAncora
             Dialogs.Setup(this, L.T("SequenceTitle"));
             SuspendLayout();
             _name.Text = item.Name; _skip.Checked = !item.StartAgain; _icon.Text = item.IconPath;
-            _list.Columns.Add("", 300);
-            _list.Columns.Add("", 100, HorizontalAlignment.Right);
+            _list.Columns.Add("", 180);
+            _list.Columns.Add("", 160);
+            _list.Columns.Add("", 70, HorizontalAlignment.Right);
             TableLayoutPanel t = Dialogs.Table(1);
             t.Controls.Add(Labeled(L.T("Name"), _name));
             t.Controls.Add(new Label { Text = L.T("SequenceHint"), AutoSize = true, Tag = "hinweis", MaximumSize = new Size(430, 0), Margin = new Padding(3, 6, 3, 6) });
@@ -376,6 +378,7 @@ namespace GirAncora
             var row = Labeled(L.T("SeqPauseBefore"), _delay);
             row.Controls.Add(Small("↑", () => MoveBy(-1))); row.Controls.Add(Small("↓", () => MoveBy(1))); row.Controls.Add(Small("✕", Delete));
             t.Controls.Add(row);
+            t.Controls.Add(Labeled(L.T("WindowPlace"), _place));
 
             row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
             List<DockItem> from = dock.Where(d => d.Kind == ItemKind.Shortcut || d.Kind == ItemKind.LiveFolder || d.Kind == ItemKind.System && !SystemActions.NeedsQuestion(d.Target)).ToList();
@@ -390,6 +393,7 @@ namespace GirAncora
             row.Controls.Add(Wide(L.T("SeqApp"), AddApps));
             row.Controls.Add(Wide(L.T("SeqFile"), AddFiles));
             t.Controls.Add(row);
+            t.Controls.Add(Wide(L.T("SeqCapture"), CaptureWindows));
             _skip.Margin = new Padding(3, 10, 3, 4);
             t.Controls.Add(_skip);
             row = Labeled(L.T("CustomIcon"), _icon); _icon.Width = 260;
@@ -400,12 +404,27 @@ namespace GirAncora
             AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
             ThemedControls.Apply(this);
             ResumeLayout(true);
-            _list.SelectedIndexChanged += (s, e) => { _loading = true; _delay.Enabled = Index >= 0; if (Index >= 0) _delay.Value = Math.Min(600, _steps[Index].Delay); _loading = false; };
-            _delay.ValueChanged += (s, e) => { if (_loading || Index < 0) return; _steps[Index].Delay = (int)_delay.Value; _list.Items[Index].SubItems[1].Text = Pause(_steps[Index]); };
+            _list.SelectedIndexChanged += (s, e) => { _loading = true; _delay.Enabled = Index >= 0; if (Index >= 0) _delay.Value = Math.Min(600, _steps[Index].Delay); _place.Enabled = Index >= 0 && CanPlace(_steps[Index]); _place.Place = Index >= 0 ? _steps[Index].Place : null; _loading = false; };
+            _place.Changed += () => { if (_loading || Index < 0) return; _steps[Index].Place = _place.Place; _list.Items[Index].SubItems[1].Text = PlaceOf(_steps[Index]); };
+            _delay.ValueChanged += (s, e) => { if (_loading || Index < 0) return; _steps[Index].Delay = (int)_delay.Value; _list.Items[Index].SubItems[2].Text = Pause(_steps[Index]); };
             Fill(-1);
         }
 
         private int Index => _list.SelectedIndices.Count == 0 ? -1 : _list.SelectedIndices[0];
+        private static bool CanPlace(DockItem step) { return step.Kind == ItemKind.Shortcut && !step.IsUrl; }
+        private static string PlaceOf(DockItem step) { return step.Place == null ? "" : step.Place.Describe(); }
+
+        /// <summary>Den ganzen Arbeitsplatz übernehmen: alles, was gerade offen ist, mit seinem Platz.</summary>
+        private void CaptureWindows()
+        {
+            foreach (DockItem step in WindowPlacer.Capture())
+            {
+                DockItem same = _steps.FirstOrDefault(s => string.Equals(s.ExpandedTarget, step.ExpandedTarget, StringComparison.OrdinalIgnoreCase));
+                if (same != null) same.Place = step.Place; else _steps.Add(step);
+            }
+            Fill(_steps.Count - 1);
+        }
+
         private static string Pause(DockItem step) { return step.Delay == 0 ? "–" : L.T("SeqSeconds", step.Delay); }
 
         private static FlowLayoutPanel Labeled(string caption, Control input)
@@ -422,10 +441,10 @@ namespace GirAncora
         {
             _list.BeginUpdate();
             _list.Items.Clear();
-            foreach (DockItem s in _steps) _list.Items.Add(new ListViewItem(new[] { s.Name, Pause(s) }));
+            foreach (DockItem s in _steps) _list.Items.Add(new ListViewItem(new[] { s.Name, PlaceOf(s), Pause(s) }));
             _list.EndUpdate();
             if (select >= 0 && select < _steps.Count) { _list.Items[select].Selected = true; _list.EnsureVisible(select); }
-            else _delay.Enabled = false;
+            else _delay.Enabled = _place.Enabled = false;
         }
 
         private void Add(DockItem step) { _steps.Add(step); Fill(_steps.Count - 1); }

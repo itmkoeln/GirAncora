@@ -165,6 +165,9 @@ namespace GirAncora
             void Head(string text) => Wide(t, new Label { Text = text, AutoSize = true, Font = new Font(SystemFonts.MessageBoxFont, FontStyle.Bold), Margin = new Padding(3, t.RowCount == 0 ? 2 : 14, 3, 2) });
             Head(L.T("ExtrasItems"));
             Check(t, L.T("ShowRunning"), Result.ShowRunning, v => Result.ShowRunning = v);
+            Check(t, L.T("BadgeWindows"), Result.BadgeWindows, v => Result.BadgeWindows = v);
+            Check(t, L.T("BadgeUnread"), Result.BadgeUnread, v => Result.BadgeUnread = v);
+            Check(t, L.T("BadgeAttention"), Result.BadgeAttention, v => Result.BadgeAttention = v);
             Check(t, L.T("ShowPreviews"), Result.ShowPreviews, v => Result.ShowPreviews = v);
             Head(L.T("ExtrasHub"));
             Check(t, L.T("HubClock"), Result.HubClock, v => Result.HubClock = v);

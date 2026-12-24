@@ -361,6 +361,36 @@
   <data name="TipTitle" xml:space="preserve"><value>Tip</value></data>
   <data name="ShowTips" xml:space="preserve"><value>Show a tip now and then</value></data>
   <data name="Tips" xml:space="preserve"><value>Middle-click a group to start everything in it;Shift+click opens a new window instead of the existing one;Ctrl+mouse wheel changes the transparency;A sequence starts several programs in order: right-click the center, Add;Search converts currencies: 20 usd in eur;Every dock can have its own design: Manage docks;Save everything to one file: Data and backup, Export;Put lock, volume or screenshot in the dock: Add, System actions</value></data>
+  <data name="BadgeWindows" xml:space="preserve"><value>Number of open windows on the icon</value></data>
+  <data name="BadgeUnread" xml:space="preserve"><value>Unread count on the icon (from the window title)</value></data>
+  <data name="BadgeAttention" xml:space="preserve"><value>Alert when a program flashes in the taskbar</value></data>
+  <data name="AccessUnread" xml:space="preserve"><value>{0} unread</value></data>
+  <data name="AccessAttention" xml:space="preserve"><value>needs attention</value></data>
+  <data name="WindowPlace" xml:space="preserve"><value>Window position</value></data>
+  <data name="PlaceNone" xml:space="preserve"><value>Program decides</value></data>
+  <data name="PlaceMax" xml:space="preserve"><value>Maximized</value></data>
+  <data name="PlaceLeft" xml:space="preserve"><value>Left half</value></data>
+  <data name="PlaceRight" xml:space="preserve"><value>Right half</value></data>
+  <data name="PlaceTop" xml:space="preserve"><value>Top half</value></data>
+  <data name="PlaceBottom" xml:space="preserve"><value>Bottom half</value></data>
+  <data name="PlaceTopLeft" xml:space="preserve"><value>Top left quarter</value></data>
+  <data name="PlaceTopRight" xml:space="preserve"><value>Top right quarter</value></data>
+  <data name="PlaceBottomLeft" xml:space="preserve"><value>Bottom left quarter</value></data>
+  <data name="PlaceBottomRight" xml:space="preserve"><value>Bottom right quarter</value></data>
+  <data name="PlaceThird1" xml:space="preserve"><value>Left third</value></data>
+  <data name="PlaceThird2" xml:space="preserve"><value>Middle third</value></data>
+  <data name="PlaceThird3" xml:space="preserve"><value>Right third</value></data>
+  <data name="PlaceCenter" xml:space="preserve"><value>Centered</value></data>
+  <data name="PlaceOwn" xml:space="preserve"><value>Custom size…</value></data>
+  <data name="PlaceMonitor" xml:space="preserve"><value>Monitor {0}</value></data>
+  <data name="PlaceMonitorMouse" xml:space="preserve"><value>Monitor with the mouse</value></data>
+  <data name="PlaceX" xml:space="preserve"><value>Left</value></data>
+  <data name="PlaceY" xml:space="preserve"><value>Top</value></data>
+  <data name="PlaceW" xml:space="preserve"><value>Width</value></data>
+  <data name="PlaceH" xml:space="preserve"><value>Height</value></data>
+  <data name="PlaceRemember" xml:space="preserve"><value>Remember current window position</value></data>
+  <data name="PlaceForget" xml:space="preserve"><value>Forget window position</value></data>
+  <data name="SeqCapture" xml:space="preserve"><value>Add open windows with their positions</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

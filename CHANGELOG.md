@@ -2,6 +2,14 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.13.0 (2026-12-24)
+
+- Der Ring dreht mit Schwung, federt leicht nach und rastet weich ein / The ring turns with momentum, springs back slightly and settles softly
+- Unter der Maus wächst das Symbol federnd und leuchtet in seiner Farbe, die Nachbarn machen Platz, der Name gleitet ein / Under the mouse the icon grows with a spring and glows in its own color, neighbors make room and the name slides in
+- Zahlen am Symbol: offene Fenster und Ungelesenes (sofern das Programm es in den Fenstertitel schreibt), dazu ein Hinweis, wenn ein Programm in der Taskleiste blinkt; einzeln abschaltbar unter Extras / Numbers on the icon: open windows and unread messages (if the program puts them in the window title), plus an alert when a program flashes in the taskbar; each can be turned off under Extras
+- Fester Fensterplatz je Programm: Hälften, Viertel, Drittel oder eigene Maße auf dem gewünschten Monitor, oder per Rechtsklick den aktuellen Platz merken / Fixed window position per program: halves, quarters, thirds or a custom size on the monitor you choose, or right-click to remember the current position
+- Ein Ablauf stellt den ganzen Arbeitsplatz her und übernimmt auf Wunsch alle offenen Fenster samt Platz / A sequence restores your whole workspace and can take over all open windows with their positions
+
 ## 1.12.1 (2026-12-24)
 
 - Behoben: Dunkle Symbole mit eigener Kachel und farbigem Motiv bekamen einen weißen Rahmen / Fixed: dark icons with their own tile and a colorful motif got a white frame

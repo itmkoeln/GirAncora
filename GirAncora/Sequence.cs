@@ -38,7 +38,11 @@ namespace GirAncora
                             catch (Exception ex) when (ex is System.IO.IOException || ex is System.ComponentModel.Win32Exception) { error(ex.Message); }
                             continue;
                         }
-                        if (skipRunning && step.Kind == ItemKind.Shortcut && IsRunning(step)) continue;
+                        if (skipRunning && step.Kind == ItemKind.Shortcut && IsRunning(step, out IntPtr window))
+                        {
+                            if (step.Place != null) WindowPlacer.Apply(window, step.Place); // läuft schon: nur an seinen Platz
+                            continue;
+                        }
                         Launcher.Run(step, false, error);
                     }
                 }
@@ -48,9 +52,10 @@ namespace GirAncora
             _thread.Start();
         }
 
-        private static bool IsRunning(DockItem step)
+        private static bool IsRunning(DockItem step, out IntPtr window)
         {
-            try { return AppWindows.Find(step).Any(); }
+            window = IntPtr.Zero;
+            try { window = AppWindows.Find(step).Select(w => w.Handle).FirstOrDefault(); return window != IntPtr.Zero; }
             catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex.Message); return false; }
         }
 

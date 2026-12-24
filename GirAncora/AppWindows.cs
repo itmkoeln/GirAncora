@@ -39,8 +39,35 @@ namespace GirAncora
 
         private static readonly Dictionary<string, Identity> Known = new Dictionary<string, Identity>(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>Alle Programmfenster wie in der Taskleiste, ohne GirAncora selbst.</summary>
+        public static List<AppWindow> All()
+        {
+            var result = new List<AppWindow>();
+            int self = Environment.ProcessId;
+            Native.EnumWindows((window, _) =>
+            {
+                Native.GetWindowThreadProcessId(window, out int process);
+                if (process != self && IsAppWindow(window)) result.Add(new AppWindow { Handle = window, Title = TitleOf(window) });
+                return true;
+            }, IntPtr.Zero);
+            return result;
+        }
+
+        /// <summary>Eintrag, der das Programm dieses Fensters startet; null, wenn es sich nicht zuordnen lässt.</summary>
+        public static DockItem ItemOf(IntPtr window)
+        {
+            Native.GetWindowThreadProcessId(window, out int process);
+            string exe = ProcessPath(process), file = Path.GetFileName(exe);
+            if (exe.Length == 0) return null; // läuft mit höheren Rechten
+            if (file.Equals("explorer.exe", StringComparison.OrdinalIgnoreCase) && Native.ClassOf(window) != "CabinetWClass") return null;
+            string appId = AppIdOfProcess(process); // nur bei Store-Apps
+            if (file.Equals("ApplicationFrameHost.exe", StringComparison.OrdinalIgnoreCase)) appId = AppIdOfWindow(window);
+            if (appId.Contains("!")) return new DockItem { Name = AppCatalog.NameOf(appId) ?? TitleOf(window), Target = @"shell:AppsFolder\" + appId };
+            return ItemFactory.FromFile(exe);
+        }
+
         /// <summary>Zahl der offenen Fenster je Eintrag. Ein Durchgang über alle Fenster; läuft in einem STA-Thread.</summary>
-        public static Dictionary<DockItem, int> CountWindows(IEnumerable<DockItem> items)
+        public static Dictionary<DockItem, RunInfo> CountWindows(IEnumerable<DockItem> items)
         {
             var wanted = new List<KeyValuePair<DockItem, Identity>>();
             lock (Known)
@@ -50,7 +77,7 @@ namespace GirAncora
                     if (!Known.TryGetValue(key, out Identity id)) Known[key] = id = Resolve(item); // Verknüpfungen nur einmal auflösen
                     if (id != null) wanted.Add(new KeyValuePair<DockItem, Identity>(item, id));
                 }
-            var result = new Dictionary<DockItem, int>();
+            var result = new Dictionary<DockItem, RunInfo>();
             if (wanted.Count == 0) return result;
             bool byId = wanted.Any(w => w.Value.Exe.Length == 0);
             int self = Environment.ProcessId;
@@ -64,7 +91,12 @@ namespace GirAncora
                 if (Path.GetFileName(exe).Equals("explorer.exe", StringComparison.OrdinalIgnoreCase) && Native.ClassOf(window) != "CabinetWClass") return true;
                 foreach (KeyValuePair<DockItem, Identity> w in wanted)
                     if (w.Value.Exe.Length > 0 && w.Value.Exe.Equals(exe, StringComparison.OrdinalIgnoreCase) || w.Value.AppId.Length > 0 && w.Value.AppId.Equals(appId, StringComparison.OrdinalIgnoreCase))
-                        result[w.Key] = result.TryGetValue(w.Key, out int n) ? n + 1 : 1;
+                    {
+                        if (!result.TryGetValue(w.Key, out RunInfo info)) result[w.Key] = info = new RunInfo();
+                        info.Count++;
+                        info.Windows.Add(window);
+                        info.Unread = Math.Max(info.Unread, RunInfo.UnreadIn(TitleOf(window)));
+                    }
                 return true;
             }, IntPtr.Zero);
             return result;
@@ -215,6 +247,8 @@ namespace GirAncora
 
         /// <summary>Bisher bekannte Apps; leer, solange noch nichts gelesen wurde.</summary>
         public static IReadOnlyList<DockItem> Known => (IReadOnlyList<DockItem>)_apps ?? Array.Empty<DockItem>();
+
+        public static string NameOf(string appId) { return Known.FirstOrDefault(a => (a.Target ?? "").EndsWith("\\" + appId, StringComparison.OrdinalIgnoreCase))?.Name; }
 
         /// <summary>Liest bei Bedarf neu und meldet sich danach; der Aufruf kommt aus dem UI-Thread.</summary>
         public static void Refresh(Action<Action> toUi, Action done)

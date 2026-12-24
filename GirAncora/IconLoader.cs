@@ -34,6 +34,7 @@ namespace GirAncora
                     Color c = bmp.GetPixel((2 * x + 1) * bmp.Width / 48, (2 * y + 1) * bmp.Height / 48);
                     if (c.A > 128) _sample.Add(Color.FromArgb(c.R, c.G, c.B));
                 }
+            GlowColor = FindGlow();
         }
 
         /// <summary>
@@ -46,6 +47,21 @@ namespace GirAncora
             if (_plateNeeded.TryGetValue(back, out bool needed)) return needed;
             if (_plateNeeded.Count > 64) _plateNeeded.Clear();
             return _plateNeeded[back] = _sample.Count > 0 && VisibleShare(back) < (_sample.Count > 24 * 24 * 0.6 ? 0.05 : 0.25);
+        }
+
+        /// <summary>Kräftigste Farbe des Symbols für das Leuchten; null bei grauen Symbolen.</summary>
+        public Color? GlowColor { get; private set; }
+
+        private Color? FindGlow()
+        {
+            double r = 0, g = 0, b = 0, sum = 0;
+            foreach (Color c in _sample)
+            {
+                double w = (Math.Max(c.R, Math.Max(c.G, c.B)) - Math.Min(c.R, Math.Min(c.G, c.B))) / 255.0;
+                w *= w;
+                r += c.R * w; g += c.G * w; b += c.B * w; sum += w;
+            }
+            return _sample.Count == 0 || sum / _sample.Count < 0.03 ? (Color?)null : Color.FromArgb((int)(r / sum), (int)(g / sum), (int)(b / sum));
         }
 
         private static bool Different(Color a, Color b)
