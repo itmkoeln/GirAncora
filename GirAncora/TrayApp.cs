@@ -48,6 +48,10 @@ namespace GirAncora
             _dock.Replaced += ApplyAll;
             Backups.Failed += folder => _ui.Post(_ => _tray.ShowBalloonTip(8000, "GirAncora", L.T("BackupFailed", folder), ToolTipIcon.Warning), null);
 
+            Helpers.Ui = _ui;
+            Alarms.Start();
+            _ui.Post(_ => NoteStore.Start(), null);
+
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _dock.ShowDock(); };
 
@@ -223,6 +227,7 @@ namespace GirAncora
         {
             SystemEvents.DisplaySettingsChanged -= OnScreensChanged;
             SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
+            NoteStore.Save();
             _policyTimer.Dispose();
             _switcher.Dispose();
             _daily.Dispose();

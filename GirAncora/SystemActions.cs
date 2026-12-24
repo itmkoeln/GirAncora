@@ -19,6 +19,10 @@ namespace GirAncora
         {
             switch (action)
             {
+                case Helpers.Timer: return L.T("HelperTimer");
+                case Helpers.Notes: return L.T("HelperNotes");
+                case Helpers.Picker: return L.T("HelperPicker");
+                case Helpers.Ruler: return L.T("HelperRuler");
                 case Lock: return L.T("SysLock");
                 case SignOut: return L.T("SysSignOut");
                 case Restart: return L.T("SysRestart");
@@ -46,6 +50,7 @@ namespace GirAncora
         public static void Run(string action, Func<string, bool> confirm)
         {
             if (Policy.Current.IsOff(Policy.SystemPrefix + action)) throw new IOException(L.T("Managed"));
+            if (Helpers.Has(action)) { Helpers.Open(action); return; }
             if (action.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal)) { Open("ms-settings:" + action.Substring(WindowsSettings.Prefix.Length)); return; }
             if (NeedsQuestion(action) && (confirm == null || !confirm(action))) return;
             switch (action)
@@ -89,14 +94,14 @@ namespace GirAncora
         private readonly List<string> _actions;
         public List<DockItem> Chosen => _list.CheckedIndices.Cast<int>().Select(i => SystemActions.Item(_actions[i])).ToList();
 
-        public SystemActionsForm(ICollection<string> existing)
+        public SystemActionsForm(ICollection<string> existing, bool helpers = false)
         {
-            Dialogs.Setup(this, L.T("SystemTitle"));
+            Dialogs.Setup(this, helpers ? L.T("HelpersTitle") : L.T("SystemTitle"));
             SuspendLayout();
-            _actions = SystemActions.All.Where(a => !existing.Contains(a) && !Policy.Current.IsOff(Policy.SystemPrefix + a)).ToList();
+            _actions = (helpers ? Helpers.All : SystemActions.All).Where(a => !existing.Contains(a) && !Policy.Current.IsOff(Policy.SystemPrefix + a)).ToList();
             foreach (string action in _actions) _list.Items.Add(SystemActions.Name(action));
             TableLayoutPanel table = Dialogs.Table(1);
-            table.Controls.Add(new Label { Text = L.T("SystemHint"), AutoSize = true, MaximumSize = new System.Drawing.Size(380, 0), Margin = new Padding(3, 2, 3, 8) });
+            table.Controls.Add(new Label { Text = helpers ? L.T("HelpersHint") : L.T("SystemHint"), AutoSize = true, MaximumSize = new System.Drawing.Size(380, 0), Margin = new Padding(3, 2, 3, 8) });
             table.Controls.Add(_list);
             Controls.Add(table);
             Controls.Add(Dialogs.OkCancel(this, L.T("Add")));

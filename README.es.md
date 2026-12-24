@@ -47,6 +47,10 @@ Clic derecho en el centro: en **Docks** puedes crear más, por ejemplo para trab
 
 Cada programa puede abrirse en una posición fija: mitad, cuarto, tercio o medidas propias en el monitor que elijas. Se ajusta en las propiedades del elemento (clic derecho), o coloca la ventana y elige **Recordar la posición actual de la ventana**. Una **secuencia** restaura así todo tu espacio de trabajo con un clic.
 
+## Mini herramientas
+
+En **Añadir > Mini herramientas** hay temporizador y alarma, notas adhesivas, un cuentagotas (clic copia `#RRGGBB`, con Mayús `rgb()`) y una regla de pantalla (Espacio la gira). Los temporizadores y las notas se quedan en este PC. Mientras suena música o un vídeo, el centro muestra el título y botones.
+
 ## Extras
 
 Los puntos muestran qué programas están abiertos. En **Configuración > Extras** puedes activar hora, fecha, batería, red, volumen, vistas previas de ventanas y mando, y en **Control** el gesto con el botón central pulsado. Los números en el icono muestran las ventanas abiertas y los mensajes no leídos, si el programa los indica en el título de la ventana. El tacto, el lápiz y los lectores de pantalla funcionan sin configurar nada.
@@ -84,8 +88,8 @@ Abre `GirAncora.slnx` en Visual Studio 2026 (carga de trabajo **Desarrollo de es
 Anota los cambios en `CHANGELOG.md` y envía una etiqueta. GitHub compila los archivos EXE, los prueba en Windows en todos los idiomas y los publica en [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Hace falta un secreto `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.13.0
-git push origin v1.13.0
+git tag v1.14.0
+git push origin v1.14.0
 ```
 
 ## Traducir

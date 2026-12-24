@@ -34,6 +34,7 @@ namespace GirAncora
             AddPage(nav, L.T("PageLook"), FillLook);
             AddPage(nav, L.T("PageLayout"), FillShape);
             AddPage(nav, L.T("PageControl"), FillControl);
+            AddPage(nav, L.T("PageAnimation"), FillAnimation);
             AddPage(nav, L.T("PageExtras"), FillExtras);
             AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
             Controls.Add(_managed);
@@ -133,7 +134,6 @@ namespace GirAncora
                 new[] { new Choice { Value = SystemIconStyle.Auto, Text = L.T("LanguageSystem") }, new Choice { Value = SystemIconStyle.Windows11, Text = "Windows 11" }, new Choice { Value = SystemIconStyle.Windows10, Text = "Windows 10" },
                 new Choice { Value = SystemIconStyle.Windows8, Text = "Windows 8" }, new Choice { Value = SystemIconStyle.Windows7, Text = "Windows 7" } });
             Check(t, L.T("CheckContrast"), Result.CheckContrast, v => Result.CheckContrast = v);
-            Check(t, L.T("Animations"), Result.Animations, v => Result.Animations = v);
         }
 
         private void FillControl(TableLayoutPanel t)
@@ -160,6 +160,19 @@ namespace GirAncora
             if (!Policy.Current.IsOff(Policy.Currency)) Check(t, L.T("RatesCheck"), LocalState.Current.CurrencyRates == true, v => { if (v || LocalState.Current.CurrencyRates != null) { LocalState.Current.CurrencyRates = v; LocalState.Current.Save(); } });
         }
 
+        private void FillAnimation(TableLayoutPanel t)
+        {
+            Check(t, L.T("Animations"), Result.Animations, v => Result.Animations = v);
+            Combo(t, L.T("Opening"), Result.Opening, v => Result.Opening = (OpenStyle)v,
+                new[] { new Choice { Value = OpenStyle.Grow, Text = L.T("OpeningGrow") }, new Choice { Value = OpenStyle.Fan, Text = L.T("OpeningFan") }, new Choice { Value = OpenStyle.Design, Text = L.T("OpeningDesign") } });
+            Combo(t, L.T("AnimationLevel"), Result.AnimationLevel, v => Result.AnimationLevel = (AnimationLevel)v,
+                new[] { new Choice { Value = AnimationLevel.Subtle, Text = L.T("LevelSubtle") }, new Choice { Value = AnimationLevel.Normal, Text = L.T("LevelNormal") }, new Choice { Value = AnimationLevel.Lively, Text = L.T("LevelLively") } });
+            Check(t, L.T("AnimateTurn"), Result.AnimateTurn, v => Result.AnimateTurn = v);
+            Check(t, L.T("AnimateHover"), Result.AnimateHover, v => Result.AnimateHover = v);
+            Check(t, L.T("AnimateRoom"), Result.AnimateRoom, v => Result.AnimateRoom = v);
+            Check(t, L.T("AnimateGlow"), Result.AnimateGlow, v => Result.AnimateGlow = v);
+        }
+
         private void FillExtras(TableLayoutPanel t)
         {
             void Head(string text) => Wide(t, new Label { Text = text, AutoSize = true, Font = new Font(SystemFonts.MessageBoxFont, FontStyle.Bold), Margin = new Padding(3, t.RowCount == 0 ? 2 : 14, 3, 2) });
@@ -174,6 +187,7 @@ namespace GirAncora
             Check(t, L.T("HubDate"), Result.HubDate, v => Result.HubDate = v);
             Check(t, L.T("HubBattery"), Result.HubBattery, v => Result.HubBattery = v);
             Check(t, L.T("HubNetwork"), Result.HubNetwork, v => Result.HubNetwork = v);
+            Check(t, L.T("HubMedia"), Result.HubMedia, v => Result.HubMedia = v);
             Check(t, L.T("HubVolume"), Result.HubVolume, v => Result.HubVolume = v);
             Head(L.T("ExtrasInput"));
             Check(t, L.T("Gamepad"), Result.Gamepad, v => Result.Gamepad = v);

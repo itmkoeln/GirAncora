@@ -40,6 +40,9 @@ namespace GirAncora
         public string LatestVersion { get; set; }
         public string NotifiedVersion { get; set; }
 
+        /// <summary>Gestellte Timer und Wecker.</summary>
+        public System.Collections.Generic.List<Alarm> Alarms { get; set; } = new System.Collections.Generic.List<Alarm>();
+
         [XmlIgnore] public static bool Portable { get; } = Directory.Exists(Path.Combine(AppContext.BaseDirectory, "Data"));
         [XmlIgnore] public static string Folder { get; } = Portable ? Path.Combine(AppContext.BaseDirectory, "Data")
             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GirAncora");

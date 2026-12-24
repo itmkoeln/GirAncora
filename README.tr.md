@@ -47,6 +47,10 @@ Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenileri
 
 Her program sabit bir konumda açılabilir: seçtiğiniz monitörde yarı, çeyrek, üçte bir veya özel ölçüler. Öğenin özelliklerinden (sağ tıklama) ayarlayın ya da pencereyi yerleştirip **Geçerli pencere konumunu anımsa** seçeneğini kullanın. Bir **dizi** böylece tüm çalışma alanınızı tek tıklamayla geri getirir.
 
+## Mini araçlar
+
+**Ekle > Mini araçlar** altında zamanlayıcı ve alarm, yapışkan notlar, renk seçici (tıklama `#RRGGBB`, Shift ile `rgb()` kopyalar) ve ekran cetveli (Boşluk döndürür) bulunur. Zamanlayıcılar ve notlar bu bilgisayarda kalır. Müzik veya video çalarken ortada başlık ve düğmeler görünür.
+
 ## Ekstralar
 
 Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar** altında saat, tarih, pil, ağ, ses, pencere önizlemesi ve oyun kumandasını, **Kullanım** altında orta düğme basılıyken yapılan hareketi açabilirsiniz. Simgedeki sayılar açık pencereleri ve program pencere başlığına yazıyorsa okunmamış iletileri gösterir. Dokunma, kalem ve ekran okuyucular ayarsız çalışır.
@@ -84,8 +88,8 @@ Dock'un ortasına sağ tıklayın, **Yardım > Sorun bildir…**. Raporu önce g
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.13.0
-git push origin v1.13.0
+git tag v1.14.0
+git push origin v1.14.0
 ```
 
 ## Çeviri
