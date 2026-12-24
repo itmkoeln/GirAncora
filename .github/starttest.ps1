@@ -276,7 +276,8 @@ if ($staende.Count -gt 5) { Mangel "Zu viele Sicherungen: $($staende.Count)." }
 # Import über den Dialog: Sicherung des spanischen Stands zurückholen
 $export = Join-Path $lokal 'import.girancora'
 Copy-Item ($staende | Where-Object { (Stand $_.FullName) -match '<Language>es<' } | Select-Object -First 1).FullName $export
-DockNachVorn; Menue 8; Fenster (Text 'it' 'DataTitle') | Out-Null
+[Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2 # liegt jetzt auf der Desktop-Ebene: nach vorn holen
+Menue 8; Bild 'daten-4-dialog'; Fenster (Text 'it' 'DataTitle') | Out-Null
 Tippen '+{TAB}'; Tippen ' '; Start-Sleep 2; Bild 'daten-4-oeffnen'
 Tippen ($export -replace '([+^%~(){}\[\]])', '{$1}'); Tippen '{ENTER}'; Start-Sleep 2; Bild 'daten-5-rueckfrage'; Tippen '{ENTER}'; Bild 'daten-6-importiert'
 if ((Get-Content $datei -Raw) -notmatch '<Language>es<') { Mangel 'Der Import hat das Dock nicht ersetzt.' }

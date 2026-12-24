@@ -149,6 +149,7 @@ namespace GirAncora
             if (window == IntPtr.Zero || !Native.IsWindowVisible(window)) return false;
             switch (Native.ClassOf(window))
             {
+                case "#32769": // der Desktop selbst, z. B. nach dem Minimieren des letzten Fensters
                 case "Progman": case "WorkerW": case "Shell_TrayWnd": case "Shell_SecondaryTrayWnd": case "": return false;
                 // Startmenü, Suche und Umschalter legen sich ebenfalls bildschirmfüllend darüber
                 case "Windows.UI.Core.CoreWindow": case "XamlExplorerHostIslandWindow": case "MultitaskingViewFrame": case "ForegroundStaging": return false;
