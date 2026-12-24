@@ -47,8 +47,10 @@ namespace GirAncora
         private Rectangle _list;
         private int _thumbGrab = -1;
 
-        public AboutForm()
+        /// <summary>news: gleich mit der Liste der Änderungen öffnen.</summary>
+        public AboutForm(bool news = false)
         {
+            _licensesTab = !news;
             Assembly assembly = typeof(AboutForm).Assembly;
             _version = (assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "").Split('+')[0];
             _copyright = assembly.GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright ?? "";

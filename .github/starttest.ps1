@@ -101,11 +101,12 @@ function Fenster($titel) {
     $f
 }
 # Menü über der Dockmitte öffnen; $eintrag zählt ab 0, Trennlinien nicht mitgezählt
+# 60 bis 69: Untermenü Hilfe
 function Menue([int]$eintrag = -1) {
     [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep -Milliseconds 400
     [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1
     if ($eintrag -ge 0) {
-        [System.Windows.Forms.SendKeys]::SendWait($(if ($eintrag) { '{HOME}' + '{DOWN}' * $eintrag } else { '{HOME}{RIGHT}' })); Start-Sleep -Milliseconds 300 # 0 = Hinzufügen > Installierte App
+        [System.Windows.Forms.SendKeys]::SendWait($(if ($eintrag -ge 60) { '{END}{UP}{UP}{RIGHT}' + '{DOWN}' * ($eintrag - 60) } elseif ($eintrag) { '{HOME}' + '{DOWN}' * $eintrag } else { '{HOME}{RIGHT}' })); Start-Sleep -Milliseconds 300 # 0 = Hinzufügen > Installierte App
         [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 3
     }
 }
@@ -136,7 +137,7 @@ function InsLog($name) {
 function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
 function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2; [Test.Maus]::Kuerzel([byte[]](0x11, 0x10, 0x46)); Start-Sleep 1 } # holen und Suche öffnen
 function Tippen($text) { [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
-function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone>$inhalt</LocalState>" -Encoding utf8 }
+function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen>$inhalt</LocalState>" -Encoding utf8 }
 
 # 1. Erststart mit Standardeinträgen in der Sprache von Windows
 Remove-Item $daten, $lokal -Recurse -Force -ErrorAction Ignore
@@ -147,9 +148,9 @@ if ($windows -notin 'de', 'en', 'it', 'es', 'pt', 'tr') { $windows = 'en' }
 Pruefen 'start-0-einrichtung'
 Fenster (Text $windows 'SetupTitle') | Out-Null
 if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostart ist schon vor der Antwort eingeschaltet.' }
-Tippen '{ENTER}'
+Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'start-0-tour'; InsLog 'start-0-tour'; Fenster (Text $windows 'TourTitle') | Out-Null; Tippen '{ENTER}{ENTER}{ENTER}{ENTER}'; Bild 'start-0-tour-ende'; Tippen '{ENTER}'
 $antworten = Get-Content (Join-Path $lokal 'Local.xml') -Raw
-if ($antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
+if ($antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
 $sicherung = [regex]::Match($antworten, '<BackupFolder>(.+?)</BackupFolder>').Groups[1].Value
 if (-not (Get-ChildItem $sicherung -Filter '*.girancora' -ErrorAction Ignore)) { throw "Keine Sicherung in '$sicherung'." }
 Write-Host "Einrichtung geprüft, Sicherung in $sicherung"
@@ -442,7 +443,7 @@ Set-Content $neben "<GirAncoraPolicy Source=`"$netzdatei`" />" -Encoding utf8
 Set-Content $netzdatei ('<GirAncoraPolicy OwnDocks="false" Disable="System:Mute"><Setting Name="Design" Value="Flat" /><Setting Name="Language" Value="es" /><Docks><Dock Id="fremd" Groups="S-1-5-21-1-2-3-4"><Root Kind="Group" Name="Fremd"><Children>' + $notiz + '</Children></Root></Dock><Dock Id="alle" Groups="Administrators;S-1-5-32-544"><Root Kind="Group" Name="Firma"><Children>' + $notiz + '<DockItem Kind="System" Name="Stumm"><Target>Mute</Target></DockItem></Children></Root></Dock></Docks></GirAncoraPolicy>') -Encoding utf8
 Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Design>Glow</Design></Settings><Root Kind="Group" Name="Dock" /></GirAncora>' -Encoding utf8
 Starten; Bild 'firma-1'; InsLog 'firma-1'
-$bericht = ''; Menue 6; $titel = Text 'es' 'ReportTitle'
+$bericht = ''; Menue 61; $titel = Text 'es' 'ReportTitle'
 if ([Test.Maus]::FindWindow([NullString]::Value, $titel) -ne [IntPtr]::Zero) { $bericht = [Test.Maus]::TextIn((Fenster $titel)) } else { Mangel 'Firma: Menü oder Sprache nicht wie vorgegeben.' }
 Zu; Write-Host ([regex]::Match($bericht, 'Policy: .*').Value)
 if ($bericht -notmatch 'Flat') { Mangel 'Firma: vorgegebenes Design gilt nicht.' }
@@ -451,15 +452,17 @@ if ((Zeichentabellen).Count -ne 1) { Mangel 'Firma: Das Firmen-Dock startet nich
 Get-Process charmap -ErrorAction Ignore | Stop-Process -Force
 Beenden
 if ((Get-Content $datei -Raw) -match 'Firma') { Mangel 'Firma: Das Firmen-Dock wurde beim Benutzer gespeichert.' }
-Remove-Item $netzdatei; Starten; Bild 'firma-2-offline'; Menue 6
+Remove-Item $netzdatei; Starten; Bild 'firma-2-offline'; Menue 61
 $da = [Test.Maus]::FindWindow([NullString]::Value, $titel); if ($da -eq [IntPtr]::Zero -or [Test.Maus]::TextIn($da) -notmatch 'offline') { Mangel 'Firma: Ohne Netzlaufwerk gilt der letzte Stand nicht.' } else { Write-Host 'OK: Vorgaben offline' }
 Zu; Beenden
 # Richtlinie gewinnt vor der Datei
 $rl = 'HKCU:\Software\Policies\itmkoeln\GirAncora'
 New-Item "$rl\Settings" -Force | Out-Null; Set-ItemProperty "$rl\Settings" Language 'it'; Set-ItemProperty $rl DisableUpdates 1 -Type DWord
-Starten; Menue 6
+Starten; Menue 61
 if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'it' 'ReportTitle')) -eq [IntPtr]::Zero) { Mangel 'Firma: Die Gruppenrichtlinie gewinnt nicht vor der Datei.' } else { Write-Host 'OK: Gruppenrichtlinie' }
-Zu; Menue 3; Pruefen 'firma-3-einstellungen'; InsLog 'firma-3-einstellungen'; Zu
+# ohne Hinzufügen ist 3 = Einstellungen; das zeigt zugleich, dass sich das Firmen-Dock nicht ändern lässt
+Zu; Menue 3; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'it' 'SettingsTitle')) -eq [IntPtr]::Zero) { Mangel 'Firma: Das Firmen-Dock lässt sich ändern.' } else { Write-Host 'OK: Firmen-Dock gesperrt' }
+Pruefen 'firma-3-einstellungen'; InsLog 'firma-3-einstellungen'; Zu
 Beenden
 Remove-Item 'HKCU:\Software\Policies\itmkoeln' -Recurse -Force; Remove-Item $neben -Force; Remove-Item $lokal -Recurse -Force
 
@@ -513,7 +516,7 @@ if ($a.R -lt 60) { Mangel 'Die helle Tönung fehlt, das Dock ist auf dem Bildsch
 # Animation: drehen und die Zeichenzeit aus dem Fehlerbericht lesen
 [Test.Maus]::SetCursorPos($mitteX + 100, $mitteY + 20) | Out-Null
 foreach ($i in 1..12) { [Test.Maus]::mouse_event(0x800, 0, 0, -120, 0); Start-Sleep -Milliseconds 150 }
-Start-Sleep 1; Menue 7
+Start-Sleep 1; Menue 61
 $bericht = [Test.Maus]::TextIn((Fenster (Text $windows 'ReportTitle'))); Zu
 Write-Host ([regex]::Match($bericht, 'Frame: .*').Value)
 Beenden
@@ -564,8 +567,8 @@ foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr') {
     Zu
     Menue 4; Pruefen "$sprache-2-einstellungen"; Fenster (Text $sprache 'SettingsTitle') | Out-Null; Zu
     Menue 5; Pruefen "$sprache-3-daten"; Fenster (Text $sprache 'DataTitle') | Out-Null; Zu
-    Menue 7; Pruefen "$sprache-4-fehlerbericht"; Fenster (Text $sprache 'ReportTitle') | Out-Null; Zu
-    Menue 6; Pruefen "$sprache-5-lizenzen"; Fenster (Text $sprache 'AboutTitle') | Out-Null; Zu
+    Menue 61; Pruefen "$sprache-4-fehlerbericht"; Fenster (Text $sprache 'ReportTitle') | Out-Null; Zu
+    Menue 60; Pruefen "$sprache-5-lizenzen"; Fenster (Text $sprache 'AboutTitle') | Out-Null; Zu
     Stop-Process $prozess; $prozess.WaitForExit()
 }
 Write-Host "Alle Sprachen geprüft, $apps Apps gefunden."
@@ -588,7 +591,7 @@ foreach ($datei in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'L
 }
 if (-not (Get-ItemProperty $run).GirAncora) { throw 'Der Autostart-Eintrag fehlt.' }
 $Exe = Join-Path $ordner 'GirAncora.exe'
-Starten; Menue 6; Pruefen 'setup-2-installiert'; Zu
+Starten; Menue 60; Pruefen 'setup-2-installiert'; Zu
 Still (Resolve-Path $Setup) '/CURRENTUSER'
 if (-not $prozess.WaitForExit(3000)) { throw 'Das laufende Dock wurde beim Update nicht beendet.' }
 Starten; Pruefen 'setup-3-nach-update'

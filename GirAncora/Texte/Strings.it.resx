@@ -343,6 +343,24 @@
   <data name="MiddleGesture" xml:space="preserve"><value>Tieni, trascina, rilascia</value></data>
   <data name="AccessHelp" xml:space="preserve"><value>Tab seleziona, Invio avvia, il tasto menu apre il menu, {0} cerca.</value></data>
   <data name="AccessRunning" xml:space="preserve"><value>in esecuzione</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Aiuto</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Novità…</value></data>
+  <data name="News" xml:space="preserve"><value>Novità</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Breve tour…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>Breve tour di GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora ha delle novità. Fai clic qui per cinque brevi schede.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Salta</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Indietro</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Avanti</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Clic al centro e digita;Anche i file;Più dock;Rendilo tuo;Ancora più veloce</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Oppure {0}. La ricerca trova tutte le app e le pagine delle impostazioni di Windows. Sa anche calcolare: 12*7 o 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Tieni premuto un programma e i suoi file recenti appaiono ad anello. Trascina un file su un programma per aprirlo lì.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>Uno per il lavoro, uno per casa: clic destro sul centro, poi Dock. Si cambia con la rotellina sul centro o automaticamente.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Trovi sette design in Impostazioni &gt; Aspetto. Ora, batteria e volume al centro si attivano in Extra.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Tieni premuto il tasto centrale, trascina in una direzione, rilascia. Lo trovi, con il bordo dello schermo, in Impostazioni &gt; Controlli.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Suggerimento</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Mostra un suggerimento ogni tanto</value></data>
+  <data name="Tips" xml:space="preserve"><value>Clic centrale su un gruppo per avviare tutto;Maiusc+clic apre una nuova finestra invece di quella esistente;Ctrl+rotellina cambia la trasparenza;Una sequenza avvia più programmi in ordine: clic destro sul centro, Aggiungi;La ricerca converte le valute: 20 usd in eur;Ogni dock può avere il proprio design: Gestisci i dock;Salva tutto in un file: Dati e backup, Esporta;Blocco, volume o schermata nel dock: Aggiungi, Azioni di sistema</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

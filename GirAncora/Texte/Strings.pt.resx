@@ -343,6 +343,24 @@
   <data name="MiddleGesture" xml:space="preserve"><value>Manter, arrastar, largar</value></data>
   <data name="AccessHelp" xml:space="preserve"><value>Tab seleciona, Enter inicia, a tecla de menu abre o menu, {0} procura.</value></data>
   <data name="AccessRunning" xml:space="preserve"><value>em execução</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Ajuda</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Novidades…</value></data>
+  <data name="News" xml:space="preserve"><value>Novidades</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Visita rápida…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>Visita rápida ao GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>O GirAncora tem novidades. Clique aqui para cinco cartões curtos.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Saltar</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Anterior</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Seguinte</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Clique no centro e escreva;Os ficheiros também;Vários docks;Torne-o seu;Ainda mais rápido</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Ou {0}. A procura encontra todas as aplicações e as páginas das definições do Windows. Também calcula: 12*7 ou 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Mantenha premido um programa e os seus ficheiros recentes aparecem em anel. Arraste um ficheiro para um programa para o abrir com ele.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>Um para o trabalho, outro para casa: clique direito no centro, depois Docks. Mudam com a roda do rato no centro ou sozinhos.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Há sete designs em Definições &gt; Aspeto. Hora, bateria e volume no centro ativam-se em Extras.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Mantenha o botão do meio, arraste numa direção e largue. Encontra isto e a margem do ecrã em Definições &gt; Controlos.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Sugestão</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Mostrar uma sugestão de vez em quando</value></data>
+  <data name="Tips" xml:space="preserve"><value>Clique do meio num grupo para iniciar tudo;Shift+clique abre uma nova janela em vez da existente;Ctrl+roda do rato altera a transparência;Uma sequência inicia vários programas por ordem: clique direito no centro, Adicionar;A procura converte moedas: 20 usd in eur;Cada dock pode ter o seu design: Gerir docks;Guarde tudo num ficheiro: Dados e cópia de segurança, Exportar;Bloquear, volume ou captura no dock: Adicionar, Ações do sistema</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

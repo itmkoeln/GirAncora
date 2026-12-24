@@ -20,7 +20,7 @@ namespace GirAncora
         private readonly SynchronizationContext _ui;
         private readonly RegisteredWaitHandle _showWait, _quitWait;
         private readonly System.Windows.Forms.Timer _daily = new System.Windows.Forms.Timer { Interval = 60 * 60 * 1000 }; // prüft stündlich, ob die tägliche Abfrage fällig ist
-        private bool _updateNotice;
+        private Action _balloonClick; // was ein Klick auf den aktuellen Hinweis tut
         private readonly System.Threading.Timer _sync;
         private int _checking;
         private readonly DockSwitcher _switcher;
@@ -66,18 +66,23 @@ namespace GirAncora
             int before = _config.Upgrade();
             if (firstRun || before < 4) _dock.SaveConfig();
             _sync = new System.Threading.Timer(CheckDataFolder, null, 4000, 4000);
-            _tray.BalloonTipClicked += (s, e) => { if (_updateNotice) Updates.OpenPage(); };
-            _daily.Tick += (s, e) => CheckUpdates();
+            _tray.BalloonTipClicked += (s, e) => { Action click = _balloonClick; _balloonClick = null; click?.Invoke(); };
+            _daily.Tick += (s, e) => { CheckUpdates(); ShowTip(); };
             _policyTimer = new System.Threading.Timer(CheckPolicy, null, TimeSpan.FromMinutes(10), TimeSpan.FromMinutes(10));
             _daily.Start();
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
-            else if (!firstRun && before < 4) { var keys = new ShortcutMap(_config.Settings.Shortcuts); _tray.ShowBalloonTip(15000, L.T("KeysChangedTitle"), L.T("KeysChanged", keys[DockAction.Search], keys[DockAction.EditItem], keys[DockAction.RemoveItem]), ToolTipIcon.Info); }
+            else if (!firstRun && before < 4 && LocalState.Current.TourSeen == TourForm.Edition) { var keys = new ShortcutMap(_config.Settings.Shortcuts); _tray.ShowBalloonTip(15000, L.T("KeysChangedTitle"), L.T("KeysChanged", keys[DockAction.Search], keys[DockAction.EditItem], keys[DockAction.RemoveItem]), ToolTipIcon.Info); }
             else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", HotkeyText()), ToolTipIcon.Info);
             if (!startHidden || _config.Settings.ShowAtStartup) _ui.Post(_ =>
             {
                 _dock.ShowDock(quiet: startHidden);
                 // Nicht beim Windows-Start stören, sondern erst, wenn der Benutzer das Programm selbst öffnet.
                 if (!startHidden && !LocalState.Current.SetupDone) _dock.RunSetup(firstRun);
+                if (LocalState.Current.TourSeen != TourForm.Edition)
+                {
+                    if (!startHidden) _dock.ShowTour();
+                    else { _balloonClick = _dock.ShowTour; _tray.ShowBalloonTip(12000, L.T("TourTitle"), L.T("TourOffer"), ToolTipIcon.Info); }
+                }
                 CheckUpdates();
             }, null);
         }
@@ -166,13 +171,20 @@ namespace GirAncora
             catch (Exception ex) { ErrorLog.Write(ex); }
         }
 
+        private void ShowTip()
+        {
+            if (!_dock.Visible || _dock.DialogOpen || !(Tips.Next(_config.Settings) is string tip)) return; // unsichtbar heißt auch: gerade Vollbild
+            _balloonClick = null;
+            _tray.ShowBalloonTip(12000, L.T("TipTitle"), tip, ToolTipIcon.Info);
+        }
+
         private async void CheckUpdates()
         {
             Version version = await Updates.CheckIfDue();
             if (_dock.IsDisposed) return;
             _dock.ShowUpdateDot();
             if (version == null) return;
-            _updateNotice = true;
+            _balloonClick = Updates.OpenPage;
             _tray.ShowBalloonTip(10000, L.T("UpdateAvailable", version), L.T("UpdateClick"), ToolTipIcon.Info);
         }
 

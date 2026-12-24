@@ -343,6 +343,24 @@
   <data name="MiddleGesture" xml:space="preserve"><value>Hold, drag, release</value></data>
   <data name="AccessHelp" xml:space="preserve"><value>Tab selects, Enter starts, the menu key opens the menu, {0} searches.</value></data>
   <data name="AccessRunning" xml:space="preserve"><value>running</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Help</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>What's new…</value></data>
+  <data name="News" xml:space="preserve"><value>What's new</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Quick tour…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>A quick tour of GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora has learned new things. Click here for five short cards.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Skip</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Back</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Next</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Click the center and type;Files belong to it;Several docks;Make it yours;Even faster</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Or {0}. Search finds all apps and the pages of Windows Settings. It also calculates: 12*7 or 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Press and hold a program and its recent files appear as a ring. Drag a file onto a program to open it there.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>One for work, one for home: right-click the center, then Docks. Switch with the mouse wheel over the center or automatically.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>You will find seven designs under Settings &gt; Appearance. Turn on clock, battery and volume in the center under Extras.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Hold the middle mouse button, drag in a direction, release. You will find this and the screen edge under Settings &gt; Controls.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Tip</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Show a tip now and then</value></data>
+  <data name="Tips" xml:space="preserve"><value>Middle-click a group to start everything in it;Shift+click opens a new window instead of the existing one;Ctrl+mouse wheel changes the transparency;A sequence starts several programs in order: right-click the center, Add;Search converts currencies: 20 usd in eur;Every dock can have its own design: Manage docks;Save everything to one file: Data and backup, Export;Put lock, volume or screenshot in the dock: Add, System actions</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

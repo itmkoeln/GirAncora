@@ -215,7 +215,7 @@ namespace GirAncora
             if (IsOff(Currency)) Set(local.CurrencyRates, false, v => local.CurrencyRates = v);
             else if (Value("CurrencyRates") is string c) Set(local.CurrencyRates, IsTrue(c), v => local.CurrencyRates = v);
             if (Value("BackupFolder") is string b) Set(local.BackupFolder, Environment.ExpandEnvironmentVariables(b), v => local.BackupFolder = v);
-            if (Value("Setup") is string setup && !IsTrue(setup)) Set(local.SetupDone, true, v => local.SetupDone = v);
+            if (Value("Setup") is string setup && !IsTrue(setup)) { Set(local.SetupDone, true, v => local.SetupDone = v); Set(local.TourSeen, TourForm.Edition, v => local.TourSeen = v); }
             if (changed) local.Save();
             if (Value("Autostart") is string a)
                 try { if (Autostart.Enabled != IsTrue(a)) Autostart.Enabled = IsTrue(a); }

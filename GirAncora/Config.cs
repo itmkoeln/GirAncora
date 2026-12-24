@@ -124,6 +124,8 @@ namespace GirAncora
         public bool HubNetwork { get; set; }
         public bool HubVolume { get; set; }
         public bool Gamepad { get; set; }
+        /// <summary>Ab und zu einen Tipp zeigen.</summary>
+        public bool ShowTips { get; set; } = true;
 
         /// <summary>Mausrad auf der Mitte wechselt das Dock (nur bei mehreren).</summary>
         public bool WheelSwitches { get; set; } = true;

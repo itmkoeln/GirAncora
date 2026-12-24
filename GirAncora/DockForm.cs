@@ -88,6 +88,7 @@ namespace GirAncora
             _icons = icons;
             _icons.Loaded += () => { if (Visible) Render(); };
             _dockId = Local.ActiveDock ?? "";
+            if (!_config.DockIds().Contains(_dockId)) _dockId = _config.DefaultId; // gelöscht, oder es gibt nur Firmen-Docks
             _path.Add(Root);
             _shortcuts = new ShortcutMap(S.Shortcuts);
             ReadColors();
@@ -605,6 +606,25 @@ namespace GirAncora
             Local.SetupDone = true;
             Local.Save();
             if (Visible) { if (OnDesktop) SendBehind(); else Native.KeepOnTop(Handle); Render(); }
+        }
+
+        private void ShowAbout(bool news) { RunDialog(() => { using (var form = new AboutForm(news)) form.ShowDialog(Visible ? this : null); }); }
+
+        public void ShowTour()
+        {
+            bool news = false;
+            RunDialog(() =>
+            {
+                using (var form = new TourForm(_shortcuts))
+                {
+                    form.Load += (s, e) => PlaceBeside(form);
+                    form.ShowDialog(Visible ? this : null);
+                    news = form.WantsNews;
+                }
+            });
+            Local.TourSeen = TourForm.Edition;
+            Local.Save();
+            if (news) ShowAbout(true);
         }
 
         private bool _conflict;
@@ -2427,8 +2447,11 @@ namespace GirAncora
             }
             AddEntry(L.T("SettingsMenu"), () => SettingsRequested?.Invoke());
             AddEntry(L.T("DataMenu"), () => RunDialog(() => { using (var form = new DataForm(_config, ReplaceWith)) form.ShowDialog(this); }));
-            AddEntry(L.T("AboutMenu"), () => RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(Visible ? this : null); }));
-            AddEntry(L.T("ReportMenu"), () => RunDialog(() => { using (var form = new ReportForm(S)) form.ShowDialog(this); }));
+            ToolStripItemCollection help = AddSubmenu(L.T("HelpMenu")).DropDownItems;
+            help.Add(Entry(L.T("AboutMenu"), () => ShowAbout(false)));
+            help.Add(Entry(L.T("ReportMenu"), () => RunDialog(() => { using (var form = new ReportForm(S)) form.ShowDialog(this); })));
+            help.Add(Entry(L.T("NewsMenu"), () => ShowAbout(true)));
+            help.Add(Entry(L.T("TourMenu"), ShowTour));
             _menu.Items.Add(new ToolStripSeparator());
             AddEntry(L.T("Hide"), HideDock);
             AddEntry(L.T("ExitApp"), () => ExitRequested?.Invoke());

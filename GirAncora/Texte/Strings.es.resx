@@ -343,6 +343,24 @@
   <data name="MiddleGesture" xml:space="preserve"><value>Mantener, arrastrar, soltar</value></data>
   <data name="AccessHelp" xml:space="preserve"><value>Tab selecciona, Intro inicia, la tecla de menú abre el menú, {0} busca.</value></data>
   <data name="AccessRunning" xml:space="preserve"><value>en ejecución</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Ayuda</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Novedades…</value></data>
+  <data name="News" xml:space="preserve"><value>Novedades</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Recorrido rápido…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>Recorrido rápido por GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora tiene novedades. Haz clic aquí para ver cinco tarjetas breves.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Omitir</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Atrás</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Clic en el centro y escribe;También los archivos;Varios docks;Hazlo tuyo;Aún más rápido</value></data>
+  <data name="Tour1" xml:space="preserve"><value>O {0}. La búsqueda encuentra todas las aplicaciones y las páginas de la configuración de Windows. También calcula: 12*7 o 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Mantén pulsado un programa y sus archivos recientes aparecen en anillo. Arrastra un archivo a un programa para abrirlo con él.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>Uno para el trabajo, otro para casa: clic derecho en el centro y luego Docks. Cambian con la rueda en el centro o solos.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Hay siete diseños en Configuración &gt; Apariencia. La hora, la batería y el volumen en el centro se activan en Extras.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Mantén el botón central, arrastra en una dirección y suelta. Está, junto con el borde de la pantalla, en Configuración &gt; Control.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Consejo</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Mostrar un consejo de vez en cuando</value></data>
+  <data name="Tips" xml:space="preserve"><value>Clic central en un grupo para iniciarlo todo;Mayús+clic abre una ventana nueva en lugar de la existente;Ctrl+rueda cambia la transparencia;Una secuencia inicia varios programas en orden: clic derecho en el centro, Añadir;La búsqueda convierte monedas: 20 usd in eur;Cada dock puede tener su propio diseño: Administrar docks;Guarda todo en un archivo: Datos y copia de seguridad, Exportar;Bloquear, volumen o captura en el dock: Añadir, Acciones del sistema</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

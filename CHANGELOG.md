@@ -4,6 +4,7 @@ Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum
 
 ## 1.12.0 (2026-12-24)
 
+- Kurze Tour mit fünf Karten, ab und zu ein Tipp und „Was ist neu“ im Menü unter Hilfe; Tipps lassen sich abschalten / A quick tour with five cards, a tip now and then and “What's new” in the menu under Help; tips can be turned off
 - Punkte zeigen, welche Programme laufen / Dots show which programs are running
 - Auf Wunsch in der Mitte: Uhr, Datum, Akku, Netzwerk und Lautstärke / Optionally in the center: time, date, battery, network and volume
 - Auf Wunsch Vorschaubilder offener Fenster im Fensterring / Optional previews of open windows in the window ring

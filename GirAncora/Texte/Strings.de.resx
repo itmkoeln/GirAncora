@@ -343,6 +343,24 @@
   <data name="MiddleGesture" xml:space="preserve"><value>Halten, ziehen, loslassen</value></data>
   <data name="AccessHelp" xml:space="preserve"><value>Tab wählt, Eingabe startet, Menütaste öffnet das Menü, {0} sucht.</value></data>
   <data name="AccessRunning" xml:space="preserve"><value>läuft</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Hilfe</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Was ist neu…</value></data>
+  <data name="News" xml:space="preserve"><value>Was ist neu</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Kurze Tour…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>Kurze Tour durch GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora kann Neues. Hier klicken für fünf kurze Karten.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Überspringen</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Zurück</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Weiter</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Klick in die Mitte und tippen;Dateien gehören dazu;Mehrere Docks;Mach es zu deinem;Noch schneller</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Oder {0}. Die Suche findet alle Apps und die Seiten der Windows-Einstellungen. Sie rechnet auch: 12*7 oder 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Halte ein Programm gedrückt, und seine zuletzt benutzten Dateien erscheinen als Ring. Ziehst du eine Datei auf ein Programm, öffnet sie sich damit.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>Eins für die Arbeit, eins für zu Hause: Rechtsklick auf die Mitte, dann Docks. Sie wechseln per Mausrad auf der Mitte oder von selbst.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Sieben Designs findest du unter Einstellungen &gt; Aussehen. Uhr, Akku und Lautstärke in der Mitte schaltest du unter Extras ein.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Mittlere Maustaste halten, in die Richtung ziehen, loslassen. Das und die Taste am Bildschirmrand findest du unter Einstellungen &gt; Bedienung.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Tipp</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Ab und zu einen Tipp zeigen</value></data>
+  <data name="Tips" xml:space="preserve"><value>Mittelklick auf eine Gruppe startet alles darin;Umschalt+Klick öffnet ein neues Fenster statt des vorhandenen;Strg+Mausrad ändert die Transparenz;Ein Ablauf startet mehrere Programme nacheinander: Rechtsklick auf die Mitte, Hinzufügen;Die Suche rechnet Währungen um: 20 usd in eur;Jedes Dock kann ein eigenes Design haben: Docks verwalten;Alles in eine Datei sichern: Daten und Sicherung, Exportieren;Sperren, Lautstärke oder Bildschirmfoto ins Dock holen: Hinzufügen, Systemaktionen</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>
