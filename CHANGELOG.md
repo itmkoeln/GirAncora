@@ -2,6 +2,16 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.12.0 (2026-12-24)
+
+- Punkte zeigen, welche Programme laufen / Dots show which programs are running
+- Auf Wunsch in der Mitte: Uhr, Datum, Akku, Netzwerk und Lautstärke / Optionally in the center: time, date, battery, network and volume
+- Auf Wunsch Vorschaubilder offener Fenster im Fensterring / Optional previews of open windows in the window ring
+- Mausgeste: mittlere Taste halten, Richtung ziehen, loslassen; ein kurzer Mittelklick funktioniert weiter wie gewohnt / Mouse gesture: hold the middle button, drag in a direction, release; a short middle click still works as usual
+- Touch und Stift: Wischen dreht den Ring mit Schwung / Touch and pen: swiping spins the ring with momentum
+- Gamepad, ab Werk aus; ohne Fokus reagiert das Dock nicht / Gamepad, off by default; the dock does not react without focus
+- Screenreader lesen das Dock vor, Menütaste oder Umschalt+F10 öffnet das Menü eines Eintrags / Screen readers can read the dock; the menu key or Shift+F10 opens an item's menu
+
 ## 1.11.0 (2026-12-24, intern)
 
 - Vorgaben für Firmen per Gruppenrichtlinie (ADMX-Vorlage liegt bei), Datei auf dem Netzlaufwerk oder Datei neben dem Programm / Policies for organizations via Group Policy (ADMX template included), a file on a network share or a file next to the program

@@ -327,6 +327,22 @@
   <data name="RatesFailed" xml:space="preserve"><value>Kurse nicht erreichbar</value></data>
   <data name="RatesCheck" xml:space="preserve"><value>Tageskurse der EZB für die Umrechnung laden</value></data>
   <data name="Managed" xml:space="preserve"><value>Einiges wird von deiner Organisation verwaltet.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Extras</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Einträge</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>In der Mitte anzeigen</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Bedienung</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Punkt unter laufenden Programmen</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Vorschaubilder im Fensterring</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Uhrzeit</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Datum</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Akku</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>WLAN und Netzwerk</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Lautstärke</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Gamepad verwenden</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>Ansicht- und Menütaste zusammen holen das Dock. A startet, B geht zurück, LB und RB wechseln das Dock. Ohne Fokus reagiert es nicht, Spiele bleiben ungestört.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Halten, ziehen, loslassen</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab wählt, Eingabe startet, Menütaste öffnet das Menü, {0} sucht.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>läuft</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

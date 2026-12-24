@@ -26,6 +26,7 @@ namespace GirAncora
         private readonly DockSwitcher _switcher;
         private readonly System.Threading.Timer _policyTimer;
         private MiddleMouseHook _mouse;
+        private GamepadWatcher _gamepad;
         private EdgeWatcher _edge;
 
         public static Icon AppIcon { get; } = LoadIcon();
@@ -119,7 +120,10 @@ namespace GirAncora
 
             _mouse?.Dispose();
             _mouse = s.MiddleMouse == MiddleMouseMode.Off ? null
+                : s.MiddleMouse == MiddleMouseMode.Gesture ? new MiddleMouseHook(false, _ui, _dock.StartGesture, _dock.EndGesture)
                 : new MiddleMouseHook(s.MiddleMouse == MiddleMouseMode.WithCtrl, _ui, _dock.Toggle);
+            _gamepad?.Dispose();
+            _gamepad = s.Gamepad ? new GamepadWatcher(_ui, _dock.OnGamepad) : null;
             _edge?.Dispose();
             _edge = s.Edge == EdgeMode.Off ? null : new EdgeWatcher(s.Edge, _dock.Toggle);
         }
@@ -215,6 +219,7 @@ namespace GirAncora
             _quitWait.Unregister(null);
             _tray.Visible = false;
             _mouse?.Dispose();
+            _gamepad?.Dispose();
             _edge?.Dispose();
             _hotkey.Dispose();
             _icons.Dispose();

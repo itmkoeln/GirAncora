@@ -422,13 +422,15 @@ namespace GirAncora
                 if (HasFocus) Native.SetForegroundWindow(_giveBack);
                 _giveBack = IntPtr.Zero;
             }
+            if (_gesture) { UpdateHot(PointToDock(Cursor.Position)); return; }
             FollowForeground();
             if (_suspended) return;
             TrySwitch();
+            RefreshInfo();
             RefreshBackdrop();
             if (_offer != null && DateTime.UtcNow > _offerUntil) { _offer = null; Render(); }
             if (Searching && (DateTime.UtcNow - _searchTime).TotalSeconds > 12 && Native.GetForegroundWindow() != Handle) CloseSearch();
-            _watch.Interval = S.HideOnFocusLoss || _hint != null ? 60 : 200; // dauerhaft offen: Prozessor schonen
+            _watch.Interval = S.HideOnFocusLoss || _hint != null || S.MiddleMouse == MiddleMouseMode.Gesture ? 60 : 200; // dauerhaft offen: Prozessor schonen
             bool down = Native.IsKeyDown(Native.VK_LBUTTON) || Native.IsKeyDown(Native.VK_RBUTTON);
             bool pressedNow = down && !_buttonWasDown;
             _buttonWasDown = down;
@@ -743,12 +745,15 @@ namespace GirAncora
             _hot = null; _dropTarget = null;
             IEnumerable<DockItem> items = Searching ? FindMatches() : InLiveFolder ? ReadLiveFolder(Current) : Current.Children;
             foreach (DockItem item in items) _cells.Add(new Cell { Item = item });
+            _scanAt = DateTime.MinValue; // laufende Programme gleich nachsehen
+            AccessibilityChanged();
 
             _center = _anchor;
             Rectangle area = Screen.FromPoint(_center).WorkingArea;
             _dpi = _scale = Native.ScaleAt(_center);
             Size size = Size.Empty;
             Settings look = Labels == S.Labels ? S : S.WithLabels();
+            if (_cells.Any(c => c.Item.Preview != null)) { look = look.Clone(); look.IconSize = Math.Min(200, look.IconSize * 2); look.InnerRadius = Math.Max(look.InnerRadius, 150); }
             for (int pass = 0; pass < 3; pass++)
             {
                 _layout = new DockLayout(_cells.Count, look, _scale);
@@ -863,7 +868,11 @@ namespace GirAncora
             var thread = new System.Threading.Thread(() =>
             {
                 var windows = new List<AppWindow>();
-                try { windows = AppWindows.Find(item); }
+                try
+                {
+                    windows = AppWindows.Find(item);
+                    if (S.ShowPreviews && windows.Count > 1) foreach (AppWindow w in windows.Take(20)) w.Preview = WindowPreview.Capture(w.Handle, 320);
+                }
                 catch (Exception ex) { Debug.WriteLine(ex.Message); } // dann eben neu starten
                 if (IsDisposed) return;
                 BeginInvoke(new Action(() =>
@@ -934,6 +943,7 @@ namespace GirAncora
         {
             _hint = text;
             _hintUntil = DateTime.UtcNow.AddSeconds(seconds);
+            Announce(text);
             Render();
         }
 
@@ -980,6 +990,157 @@ namespace GirAncora
             if (await Currency.Refresh() && !IsDisposed && Searching) SetSearch(_search);
         }
 
+        // ------------------------------------------------------------------ Laufende Programme, Uhr und Status
+
+        private Dictionary<DockItem, int> _running = new Dictionary<DockItem, int>();
+        private HubStatus _status = new HubStatus();
+        private DateTime _scanAt;
+        private bool _scanning;
+        private int _minute = -1;
+        private bool HubInfo => S.HubClock || S.HubDate || S.HubBattery || S.HubNetwork || S.HubVolume;
+
+        /// <summary>Alle paar Sekunden im Hintergrund nachsehen; gezeichnet wird nur bei Änderungen.</summary>
+        private void RefreshInfo()
+        {
+            if ((S.HubClock || S.HubDate) && DateTime.Now.Minute != _minute) { _minute = DateTime.Now.Minute; Render(); }
+            bool status = S.HubBattery || S.HubNetwork || S.HubVolume;
+            if (_scanning || DateTime.UtcNow < _scanAt || !S.ShowRunning && !status) return;
+            _scanning = true;
+            List<DockItem> items = S.ShowRunning && Current.Kind != ItemKind.WindowList ? _cells.Select(c => c.Item).ToList() : new List<DockItem>();
+            bool battery = S.HubBattery, network = S.HubNetwork, volume = S.HubVolume;
+            var thread = new System.Threading.Thread(() =>
+            {
+                var running = new Dictionary<DockItem, int>();
+                HubStatus now = null;
+                try { running = AppWindows.CountWindows(items); now = HubStatus.Read(battery, network, volume); }
+                catch (Exception ex) { Debug.WriteLine(ex.Message); }
+                if (IsDisposed) return;
+                BeginInvoke(new Action(() =>
+                {
+                    _scanning = false;
+                    _scanAt = DateTime.UtcNow.AddSeconds(2);
+                    bool same = running.Count == _running.Count && running.All(r => _running.TryGetValue(r.Key, out int n) && n == r.Value) && (now == null || now.SameAs(_status));
+                    _running = running;
+                    if (now != null) _status = now;
+                    if (!same && Visible) Render();
+                }));
+            }) { IsBackground = true, Name = "Status" };
+            thread.SetApartmentState(System.Threading.ApartmentState.STA);
+            thread.Start();
+        }
+
+        /// <summary>Ein Punkt je offenem Fenster, höchstens drei.</summary>
+        private void DrawRunning(Graphics g, Cell c)
+        {
+            if (!S.ShowRunning || _dragging || !_running.TryGetValue(c.Item, out int count)) return;
+            count = Math.Min(3, count);
+            float d = Math.Max(3, 5 * _scale), gap = d * 1.6f, y = c.Pos.Y + _layout.Icon * (0.5f + Designs.Zoom(Design) * c.Zoom * 0.5f) + d * 0.9f;
+            for (int i = 0; i < count; i++)
+            {
+                float x = c.Pos.X + (i - (count - 1) / 2f) * gap;
+                // heller und dunkler Ring darum: auf jedem Hintergrund zu sehen
+                using (var ring = new SolidBrush(Color.FromArgb((int)(150 * _contentOpacity), _colors.Back))) g.FillEllipse(ring, x - d * 0.75f, y - d * 0.75f, d * 1.5f, d * 1.5f);
+                using (var dot = new SolidBrush(Accent((int)(255 * _contentOpacity)))) g.FillEllipse(dot, x - d / 2, y - d / 2, d, d);
+            }
+        }
+
+        /// <summary>Uhr, Datum und Status, wenn die Mitte sonst nichts Wichtigeres zeigt.</summary>
+        private void DrawHubInfo(Graphics g, float r, Color color)
+        {
+            bool status = S.HubNetwork || S.HubVolume && _status.Volume >= 0 || S.HubBattery && _status.Battery >= 0;
+            float y = status || ManyDocks ? -r * 0.16f : 0;
+            DateTime now = DateTime.Now;
+            if (S.HubClock) DrawFittedText(g, now.ToString("t"), new RectangleF(-r, y - r * (S.HubDate ? 0.42f : 0.28f), r * 2, r * 0.56f), r * 0.44f, color);
+            if (S.HubDate) DrawFittedText(g, now.ToString(S.HubClock ? "ddd d. MMM" : "ddd\nd. MMM", L.Culture), new RectangleF(-r * 0.9f, S.HubClock ? y + r * 0.08f : y - r * 0.3f, r * 1.8f, S.HubClock ? r * 0.3f : r * 0.6f), r * (S.HubClock ? 0.19f : 0.24f), Color.FromArgb(200, color));
+            if (status) _status.Draw(g, S.HubClock || S.HubDate ? r * 0.40f : 0, r * (S.HubClock || S.HubDate ? 0.20f : 0.28f), color, S);
+        }
+
+        // ------------------------------------------------------------------ Mausgeste
+
+        private bool _gesture;
+        private Point? _gestureBack;  // Ort eines dauerhaft offenen Docks, zu dem es zurückkehrt
+
+        /// <summary>Mittlere Taste wird gehalten: Dock an den Mauszeiger holen.</summary>
+        public void StartGesture()
+        {
+            if (DialogOpen || _menuOpen || _gesture || _dragging) return;
+            Point mouse = Cursor.Position;
+            _gestureBack = Visible ? _anchor : (Point?)null;
+            _gesture = true;
+            if (Visible) { _path.RemoveRange(1, _path.Count - 1); _anchor = mouse; if (_raised || !OnDesktop) Native.KeepOnTop(Handle); AfterNavigate(); RefreshBackdrop(true); }
+            else ShowAt(mouse, true);
+            Native.KeepOnTop(Handle);
+            _hot = null;
+            Render();
+        }
+
+        /// <summary>Losgelassen: starten, was in dieser Richtung liegt. In der Mitte losgelassen heißt abbrechen.</summary>
+        public void EndGesture()
+        {
+            if (!_gesture) return;
+            _gesture = false;
+            Cell chosen = Nearest(PointToDock(Cursor.Position));
+            Point? back = _gestureBack;
+            if (chosen != null && (chosen.Item.Kind == ItemKind.Group || chosen.Item.Kind == ItemKind.LiveFolder)) { ClickCell(chosen); return; } // Gruppe bleibt offen, dort normal klicken
+            if (chosen != null) ClickCell(chosen);
+            if (back == null) { if (_anim.Enabled && chosen != null) _hideWhenDone = true; else HideDock(); return; }
+            var timer = new Timer { Interval = chosen == null ? 1 : 420 }; // erst die Klick-Animation zeigen
+            timer.Tick += (s, e) => { timer.Dispose(); if (IsDisposed || !Visible || _path.Count > 1) return; _anchor = back.Value; Rebuild(); RefreshBackdrop(true); if (OnDesktop) SendBehind(); };
+            timer.Start();
+        }
+
+        private Cell Nearest(PointF p) { return OverHub(p) || _cells.Count == 0 ? null : _cells.OrderBy(c => Distance(c.Pos, p)).First(); }
+
+        // ------------------------------------------------------------------ Gamepad
+
+        public void OnGamepad(GamepadWatcher.Button button)
+        {
+            if (DialogOpen || _menuOpen) return;
+            if (button == GamepadWatcher.Button.Toggle) { if (Visible && HasFocus && !S.AlwaysOpen) HideDock(); else if (Visible) BringToFront(); else ShowDock(true); return; }
+            if (!Visible || !HasFocus) return; // nie in ein Spiel hineinfunken
+            switch (button)
+            {
+                case GamepadWatcher.Button.Left: MoveSelection(-1); break;
+                case GamepadWatcher.Button.Right: MoveSelection(1); break;
+                case GamepadWatcher.Button.Start: Run(DockAction.Start); break;
+                case GamepadWatcher.Button.Back: if (_path.Count > 1) GoBack(); else if (S.AlwaysOpen) Native.SetForegroundWindow(_previousWindow); else HideDock(); break;
+                case GamepadWatcher.Button.NextDock: StepDock(1); break;
+                case GamepadWatcher.Button.PreviousDock: StepDock(-1); break;
+                case GamepadWatcher.Button.Menu: ShowMenuAtSelection(); break;
+            }
+        }
+
+        // ------------------------------------------------------------------ Touch und Stift
+
+        private bool _touch, _spinning;
+        private double _spinAngle, _spinSpeed;
+        private long _spinTime;
+
+        /// <summary>Windows schickt für Finger und Stift Mausnachrichten mit dieser Kennung.</summary>
+        private static bool FromTouch => ((long)Native.GetMessageExtraInfo() & 0xFFFFFF00) == 0xFF515700;
+
+        private static double AngleOf(PointF p) { return Math.Atan2(p.Y, p.X); }
+
+        /// <summary>Wischen auf dem Ring dreht ihn mit dem Finger.</summary>
+        private void Spin(PointF p)
+        {
+            double angle = AngleOf(p), step = angle - _spinAngle;
+            if (step > Math.PI) step -= Math.PI * 2; else if (step < -Math.PI) step += Math.PI * 2;
+            long now = _clock.ElapsedMilliseconds;
+            if (now > _spinTime) _spinSpeed = _spinSpeed * 0.6 + step / (now - _spinTime) * 0.4;
+            _spinTime = now; _spinAngle = angle;
+            _rotation = _targetRotation = _rotation + step;
+            Render();
+        }
+
+        /// <summary>Mit Schwung ausrollen und auf einem Symbol einrasten.</summary>
+        private void EndSpin()
+        {
+            double coast = _clock.ElapsedMilliseconds - _spinTime > 80 ? 0 : _spinSpeed * 220;
+            _targetRotation = Math.Round((_rotation + coast) / _layout.Step) * _layout.Step;
+            StartAnimation();
+        }
+
         // ------------------------------------------------------------------ Zuletzt benutzte Dateien
 
         private readonly Timer _longPress = new Timer { Interval = 550 };
@@ -1020,7 +1181,7 @@ namespace GirAncora
         {
             var list = new DockItem { Kind = ItemKind.WindowList, Name = item.Name };
             foreach (AppWindow w in windows.Take(20))
-                list.Children.Add(new DockItem { Kind = ItemKind.Window, Name = w.Title, Window = w.Handle, Target = item.Target, IconPath = item.IconPath });
+                list.Children.Add(new DockItem { Kind = ItemKind.Window, Name = w.Title, Window = w.Handle, Preview = w.Preview, Target = item.Target, IconPath = item.IconPath });
             list.Children.Add(new DockItem { Name = L.T("NewWindow"), Target = item.Target, WorkingDirectory = item.WorkingDirectory, IconPath = item.IconPath, ForceNew = true });
             bool byKey = _keyboardFocus;
             Navigate(list);
@@ -1374,6 +1535,7 @@ namespace GirAncora
                 size *= 1 + 0.24f * (float)(Math.Exp(-5.2 * t) * Math.Sin(t * 15));
             }
             DrawIcon(g, c.Item, c.Pos, size, still && c.Zoom <= 0.01f && c.Press <= 0.01f && c.Clicked < 0, opacity);
+            DrawRunning(g, c);
         }
 
         /// <summary>Fokusrahmen von Windows 11: außen 2 px kräftig, innen 1 px in Gegenfarbe.</summary>
@@ -1401,6 +1563,7 @@ namespace GirAncora
         {
             var box = new RectangleF(pos.X - size / 2, pos.Y - size / 2, size, size);
             bool ownIcon = !string.IsNullOrWhiteSpace(item.IconPath);
+            if (item.Preview != null) { DrawPreview(g, item, box, opacity); return; }
             if (!ownIcon && DrawBuiltIn(g, item, box, opacity)) return;
 
             IconImage icon = _icons.Get(item);
@@ -1423,6 +1586,28 @@ namespace GirAncora
             }
             else if (size > _layout.Icon * 1.005f) g.DrawImage(icon.Zoomed((int)Math.Ceiling(_layout.Icon * (1 + Designs.Zoom(Design)))), box); // einmal fein verkleinert, dann nur noch leicht skaliert
             else g.DrawImage(icon.Scaled((int)Math.Round(_layout.Icon)), box);
+        }
+
+        /// <summary>Fensterbild mit abgerundeten Ecken, das Programmsymbol klein in der Ecke.</summary>
+        private void DrawPreview(Graphics g, DockItem item, RectangleF box, float opacity)
+        {
+            float f = Math.Min(box.Width / item.Preview.Width, box.Height / item.Preview.Height), w = item.Preview.Width * f, h = item.Preview.Height * f;
+            var r = new RectangleF(box.X + (box.Width - w) / 2, box.Y + (box.Height - h) / 2, w, h);
+            using (GraphicsPath path = RoundRect(r, 5 * _scale))
+            using (var attr = new ImageAttributes())
+            {
+                attr.SetColorMatrix(new ColorMatrix { Matrix33 = opacity });
+                using (var brush = new TextureBrush(item.Preview, new Rectangle(0, 0, item.Preview.Width, item.Preview.Height), attr))
+                {
+                    brush.TranslateTransform(r.X, r.Y);
+                    brush.ScaleTransform(f, f);
+                    g.FillPath(brush, path);
+                }
+                using (var pen = new Pen(Color.FromArgb((int)(90 * opacity), TextColor), Math.Max(1, _scale))) g.DrawPath(pen, path);
+            }
+            IconImage icon = _icons.Get(item);
+            float s = box.Width * 0.26f;
+            if (icon.Source != null && opacity >= 1) IconImage.Draw(g, icon.Source, new RectangleF(r.Right - s * 0.8f, r.Bottom - s * 0.8f, s, s));
         }
 
         /// <summary>Selbst gezeichnete Symbole für Gruppen, Abläufe und Systemaktionen.</summary>
@@ -1519,6 +1704,7 @@ namespace GirAncora
             else if (_dragging && deep) text = L.T("OneLevelUp");
             else if (deep) text = Current.Name;
             else if (_cells.Count == 0) text = L.T("DropFilesHere");
+            else if (HubInfo && !_hubHot) { DrawHubInfo(g, r, text2); if (ManyDocks) DrawDockDots(g, r, text2); return; }
             else if (named) text = _config.NameOf(_dockId);
             else text = null;
 
@@ -1536,7 +1722,7 @@ namespace GirAncora
         private void DrawDockDots(Graphics g, float r, Color color)
         {
             List<string> ids = _config.DockIds();
-            float d = Math.Min(r * 0.10f, r * 1.1f / ids.Count * 0.6f), gap = d * 1.75f, y = r * 0.66f;
+            float d = Math.Min(r * 0.10f, r * 1.1f / ids.Count * 0.6f), gap = d * 1.75f, y = r * (HubInfo ? 0.76f : 0.66f);
             for (int i = 0; i < ids.Count; i++)
             {
                 bool on = ids[i] == _dockId;
@@ -1689,7 +1875,7 @@ namespace GirAncora
             // Windows meldet Mausbewegungen auch, wenn sich nur das Fenster unter dem ruhenden Zeiger ändert.
             // Die Auswahl per Tastatur (Suche, Tab) darf dadurch nicht verloren gehen.
             if (animate && _keyboardFocus && Cursor.Position == _mouseAtKey) return;
-            Cell hot = HitTest(p);
+            Cell hot = _gesture ? Nearest(p) : HitTest(p);
             bool hub = hot == null && OverHub(p);
             if (hot == _hot && hub == _hubHot) return;
             _hot = hot; _hubHot = hub; _keyboardFocus = false;
@@ -1701,6 +1887,8 @@ namespace GirAncora
             PointF p = PointToDock(Cursor.Position);
             if (e.Button == MouseButtons.Left)
             {
+                _touch = FromTouch;
+                _spinning = false;
                 _pressed = HitTest(p);
                 _pressedHub = _pressed == null && OverHub(p);
                 _pressPoint = Cursor.Position;
@@ -1721,7 +1909,12 @@ namespace GirAncora
             {
                 bool moved = Math.Abs(screen.X - _pressPoint.X) > SystemInformation.DragSize.Width * 1.5
                           || Math.Abs(screen.Y - _pressPoint.Y) > SystemInformation.DragSize.Height * 1.5;
-                if (_pressed != null)
+                if (_touch && !_pressedHub && (moved || _spinning))
+                {
+                    if (!_spinning) { _spinning = true; _longPress.Stop(); _pressed = null; _spinAngle = AngleOf(p); _spinTime = _clock.ElapsedMilliseconds; _spinSpeed = 0; }
+                    Spin(p);
+                }
+                else if (_pressed != null)
                 {
                     if (moved && !ReadOnlyView) _dragging = true;
                     if (_dragging)
@@ -1755,7 +1948,8 @@ namespace GirAncora
                 if (dragged) FinishDrag(pressed, p);
                 CancelDrag();
                 StartAnimation(); // Symbol federt aus dem gedrückten Zustand zurück
-                if (moved)
+                if (_spinning) { _spinning = false; EndSpin(); }
+                else if (moved)
                 {
                     // Nach dem Verschieben auf einen Monitor mit anderer Skalierung neu aufbauen
                     // und auf Wunsch wieder ganz auf den Bildschirm holen.
@@ -1872,6 +2066,7 @@ namespace GirAncora
             if ((Searching || _searchMode) && keyData == Keys.Escape) { CloseSearch(); return true; }
             // Autovervollständigung übernehmen
             if (Searching && (keyData == Keys.Right || keyData == Keys.End) && Completion.Length > _search.Length) { SetSearch(Completion); return true; }
+            if (keyData == Keys.Apps || keyData == (Keys.Shift | Keys.F10)) { ShowMenuAtSelection(); return true; }
             if (_search.Length > 0 && keyData == Keys.Back) { SetSearch(_search.Substring(0, _search.Length - 1)); return true; }
 
             DockAction? action = _shortcuts.Find(keyData);
@@ -1920,6 +2115,7 @@ namespace GirAncora
         {
             _searchMode = true;
             _searchTime = DateTime.UtcNow;
+            Announce(L.T("TypeToSearch"));
             Render();
         }
 
@@ -1935,6 +2131,7 @@ namespace GirAncora
             _searchTime = DateTime.UtcNow;
             _rotation = _targetRotation = 0;
             Rebuild();
+            if (Searching) Announce(_cells.Count == 0 ? L.T("NothingFound") : _cells[0].Item.Name);
             if (Searching) { _hot = _cells.FirstOrDefault(); _hubHot = false; _keyboardFocus = true; _mouseAtKey = Cursor.Position; }
             Render();
             StartAnimation();
@@ -1947,6 +2144,7 @@ namespace GirAncora
             _keyboardFocus = true;
             _mouseAtKey = Cursor.Position;
             _hot = _cells[(i + step + _cells.Count) % _cells.Count];
+            AnnounceSelection();
             Render();
             StartAnimation();
         }
@@ -2105,7 +2303,14 @@ namespace GirAncora
             form.Location = new Point(x, Math.Max(area.Top, Math.Min(area.Bottom - form.Height, _center.Y - form.Height / 2)));
         }
 
-        private void ShowMenu(Cell cell)
+        /// <summary>Menütaste, Umschalt+F10 oder Gamepad: Menü beim gewählten Eintrag.</summary>
+        private void ShowMenuAtSelection()
+        {
+            Cell cell = _hot;
+            ShowMenu(cell, cell == null ? _center : new Point(_center.X + (int)cell.Pos.X, _center.Y + (int)cell.Pos.Y));
+        }
+
+        private void ShowMenu(Cell cell, Point? at = null)
         {
             _menu.Items.Clear();
             if (cell != null && cell.Item.Kind == ItemKind.Answer) { ClickCell(cell); return; }
@@ -2116,7 +2321,7 @@ namespace GirAncora
             IntPtr front = Native.GetForegroundWindow();
             _giveBack = front == Handle ? IntPtr.Zero : front;
             if (front != Handle) TakeFocus();
-            _menu.Show(Cursor.Position);
+            _menu.Show(at ?? Cursor.Position);
         }
 
         private void AddEntry(string text, Action action, bool isChecked = false, bool enabled = true)
@@ -2331,6 +2536,115 @@ namespace GirAncora
             if (!_config.Roots.Any(r => UsesLink(r, item))) ItemFactory.DeleteCopiedLinks(item);
             SaveConfig();
             Rebuild();
+        }
+
+        // ------------------------------------------------------------------ Screenreader
+
+        protected override AccessibleObject CreateAccessibilityInstance() { return new DockAccessible(this); }
+
+        private void AccessibilityChanged() { if (IsHandleCreated && Visible) AccessibilityNotifyClients(AccessibleEvents.Reorder, -1); }
+
+        private void AnnounceSelection()
+        {
+            int i = _cells.IndexOf(_hot);
+            if (i < 0) return;
+            AccessibilityNotifyClients(AccessibleEvents.Focus, i + 1);
+            AccessibilityNotifyClients(AccessibleEvents.Selection, i + 1);
+        }
+
+        private void Announce(string text)
+        {
+            if (Visible && !string.IsNullOrEmpty(text)) AccessibilityObject.RaiseAutomationNotification(System.Windows.Forms.Automation.AutomationNotificationKind.Other, System.Windows.Forms.Automation.AutomationNotificationProcessing.MostRecent, text);
+        }
+
+        private Rectangle ScreenBox(PointF at, float half) { return new Rectangle((int)(_center.X + at.X - half), (int)(_center.Y + at.Y - half), (int)(half * 2), (int)(half * 2)); }
+
+        /// <summary>Das Dock ist gezeichnet, nicht aus Steuerelementen gebaut; hier steht, was ein Screenreader davon wissen muss.</summary>
+        private sealed class DockAccessible : ControlAccessibleObject
+        {
+            private readonly DockForm _dock;
+            public DockAccessible(DockForm dock) : base(dock) { _dock = dock; }
+            public override AccessibleRole Role => AccessibleRole.List;
+            public override string Name { get => "GirAncora, " + (_dock._path.Count > 1 ? _dock.Current.Name : _dock._config.NameOf(_dock._dockId)); set { } }
+            public override string Description => L.T("AccessHelp", _dock._shortcuts[DockAction.Search]);
+            public override int GetChildCount() { return _dock._cells.Count + 1; }
+            public override AccessibleObject GetChild(int index)
+            {
+                if (index == 0) return new HubAccessible(_dock, this);
+                return index <= _dock._cells.Count ? new CellAccessible(_dock, this, _dock._cells[index - 1], index) : null;
+            }
+            public override AccessibleObject GetFocused() { int i = _dock._cells.IndexOf(_dock._hot); return i < 0 ? GetChild(0) : GetChild(i + 1); }
+            public override AccessibleObject GetSelected() { int i = _dock._cells.IndexOf(_dock._hot); return i < 0 ? null : GetChild(i + 1); }
+            public override AccessibleObject HitTest(int x, int y)
+            {
+                PointF p = _dock.PointToDock(new Point(x, y));
+                Cell c = _dock.HitTest(p);
+                return c != null ? GetChild(_dock._cells.IndexOf(c) + 1) : _dock.OverHub(p) ? GetChild(0) : this;
+            }
+        }
+
+        /// <summary>Mitte: zurück, suchen oder schließen, dazu Uhr und Status.</summary>
+        private sealed class HubAccessible : AccessibleObject
+        {
+            private readonly DockForm _dock;
+            private readonly AccessibleObject _parent;
+            public HubAccessible(DockForm dock, AccessibleObject parent) { _dock = dock; _parent = parent; }
+            public override AccessibleObject Parent => _parent;
+            public override AccessibleRole Role => AccessibleRole.PushButton;
+            public override AccessibleStates State => AccessibleStates.Focusable;
+            public override string Name { get => _dock._path.Count > 1 ? L.T("ActionBack") : _dock.HubSearches ? L.T("ActionSearch") : L.T("Hide"); set { } }
+            public override string Value
+            {
+                get
+                {
+                    Settings s = _dock.S;
+                    return string.Join(", ", new[] { s.HubClock ? DateTime.Now.ToString("t") : "", s.HubDate ? DateTime.Now.ToString("D", L.Culture) : "", _dock._status.Describe(s) }.Where(t => t.Length > 0));
+                }
+                set { }
+            }
+            public override string DefaultAction => Name;
+            public override Rectangle Bounds { get { return _dock.ScreenBox(PointF.Empty, _dock._layout.HubRadius); } }
+            public override void DoDefaultAction() { _dock.BeginInvoke(new Action(() => { if (_dock.HubSearches) { _dock.BringToFront(); _dock.OpenSearch(); } else _dock.GoBack(); })); }
+            public override AccessibleObject Navigate(AccessibleNavigation to) { return to == AccessibleNavigation.Next || to == AccessibleNavigation.Right || to == AccessibleNavigation.Down ? _parent.GetChild(1) : null; }
+        }
+
+        private sealed class CellAccessible : AccessibleObject
+        {
+            private readonly DockForm _dock;
+            private readonly AccessibleObject _parent;
+            private readonly Cell _cell;
+            private readonly int _index;
+            public CellAccessible(DockForm dock, AccessibleObject parent, Cell cell, int index) { _dock = dock; _parent = parent; _cell = cell; _index = index; }
+            public override AccessibleObject Parent => _parent;
+            public override AccessibleRole Role => AccessibleRole.ListItem;
+            public override string Name { get => _cell.Item.Name; set { } }
+            public override string Description
+            {
+                get
+                {
+                    if (_cell.Item.Kind == ItemKind.Group || _cell.Item.Kind == ItemKind.LiveFolder) return L.T("Group") + (_cell.Item.Kind == ItemKind.Group ? ", " + _cell.Item.Children.Count : "");
+                    return _dock._running.ContainsKey(_cell.Item) ? L.T("AccessRunning") : "";
+                }
+            }
+            public override AccessibleStates State
+            {
+                get
+                {
+                    AccessibleStates s = AccessibleStates.Focusable | AccessibleStates.Selectable;
+                    if (_dock._hot == _cell) s |= AccessibleStates.Selected | (_dock.HasFocus ? AccessibleStates.Focused : 0);
+                    return s;
+                }
+            }
+            public override Rectangle Bounds { get { return _dock.ScreenBox(_cell.Pos, _dock._layout.Icon / 2); } }
+            public override string DefaultAction => L.T("Open");
+            public override void DoDefaultAction() { _dock.BeginInvoke(new Action(() => { if (_dock._cells.Contains(_cell)) _dock.ClickCell(_cell); })); }
+            public override void Select(AccessibleSelection flags) { _dock.BeginInvoke(new Action(() => { if (!_dock._cells.Contains(_cell)) return; _dock._hot = _cell; _dock._keyboardFocus = true; _dock._mouseAtKey = Cursor.Position; _dock.Render(); })); }
+            public override AccessibleObject Navigate(AccessibleNavigation to)
+            {
+                if (to == AccessibleNavigation.Next || to == AccessibleNavigation.Right || to == AccessibleNavigation.Down) return _parent.GetChild(_index + 1);
+                if (to == AccessibleNavigation.Previous || to == AccessibleNavigation.Left || to == AccessibleNavigation.Up) return _parent.GetChild(_index - 1);
+                return null;
+            }
         }
     }
 }

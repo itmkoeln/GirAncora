@@ -327,6 +327,22 @@
   <data name="RatesFailed" xml:space="preserve"><value>Taxas indisponíveis</value></data>
   <data name="RatesCheck" xml:space="preserve"><value>Carregar taxas do BCE para conversões</value></data>
   <data name="Managed" xml:space="preserve"><value>Algumas opções são geridas pela sua organização.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Extras</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Itens</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>Mostrar no centro</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Controlos</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Ponto sob programas em execução</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Pré-visualizações no anel de janelas</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Hora</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Data</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Bateria</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>Wi-Fi e rede</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Usar comando</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>Os botões Ver e Menu juntos chamam o dock. A inicia, B volta, LB e RB mudam de dock. Sem foco não reage e não perturba os jogos.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Manter, arrastar, largar</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab seleciona, Enter inicia, a tecla de menu abre o menu, {0} procura.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>em execução</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

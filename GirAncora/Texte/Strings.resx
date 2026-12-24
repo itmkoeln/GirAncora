@@ -327,6 +327,22 @@
   <data name="RatesFailed" xml:space="preserve"><value>Rates not available</value></data>
   <data name="RatesCheck" xml:space="preserve"><value>Load ECB exchange rates for conversions</value></data>
   <data name="Managed" xml:space="preserve"><value>Some of this is managed by your organization.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Extras</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Items</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>Show in the center</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Controls</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Dot under running programs</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Previews in the window ring</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Time</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Date</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Battery</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>Wi-Fi and network</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Use gamepad</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>View and Menu buttons together call the dock. A starts, B goes back, LB and RB switch docks. Without focus it does not react, so games are not disturbed.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Hold, drag, release</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab selects, Enter starts, the menu key opens the menu, {0} searches.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>running</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

@@ -327,6 +327,22 @@
   <data name="RatesFailed" xml:space="preserve"><value>Kurlara ulaşılamıyor</value></data>
   <data name="RatesCheck" xml:space="preserve"><value>Çevirme için AMB kurlarını yükle</value></data>
   <data name="Managed" xml:space="preserve"><value>Bazı ayarları kuruluşunuz yönetiyor.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Ekstralar</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Öğeler</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>Ortada göster</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Kullanım</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Çalışan programların altında nokta</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Pencere halkasında önizleme</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Saat</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Tarih</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Pil</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>Wi-Fi ve ağ</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Ses düzeyi</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Oyun kumandası kullan</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>Görünüm ve Menü düğmeleri birlikte dock'u çağırır. A başlatır, B geri döner, LB ve RB dock değiştirir. Odak yokken tepki vermez, oyunları bölmez.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Basılı tut, sürükle, bırak</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab seçer, Enter başlatır, menü tuşu menüyü açar, {0} arar.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>çalışıyor</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

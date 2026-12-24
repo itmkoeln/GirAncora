@@ -327,6 +327,22 @@
   <data name="RatesFailed" xml:space="preserve"><value>Tassi non disponibili</value></data>
   <data name="RatesCheck" xml:space="preserve"><value>Carica i tassi BCE per le conversioni</value></data>
   <data name="Managed" xml:space="preserve"><value>Alcune opzioni sono gestite dalla tua organizzazione.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Extra</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Elementi</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>Mostra al centro</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Controlli</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Punto sotto i programmi in esecuzione</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Anteprime nell'anello delle finestre</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Ora</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Data</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Batteria</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>Wi-Fi e rete</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Usa gamepad</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>I pulsanti Visualizza e Menu insieme richiamano il dock. A avvia, B torna indietro, LB e RB cambiano dock. Senza focus non reagisce, i giochi non vengono disturbati.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Tieni, trascina, rilascia</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab seleziona, Invio avvia, il tasto menu apre il menu, {0} cerca.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>in esecuzione</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

@@ -34,6 +34,7 @@ namespace GirAncora
             AddPage(nav, L.T("PageLook"), FillLook);
             AddPage(nav, L.T("PageLayout"), FillShape);
             AddPage(nav, L.T("PageControl"), FillControl);
+            AddPage(nav, L.T("PageExtras"), FillExtras);
             AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
             Controls.Add(_managed);
             Controls.Add(Dialogs.OkCancel(this));
@@ -142,7 +143,7 @@ namespace GirAncora
             Combo(t, L.T("OpenAt"), Result.OpenAt, v => Result.OpenAt = (OpenPosition)v,
                 new[] { new Choice { Value = OpenPosition.Last, Text = L.T("OpenAtLast") }, new Choice { Value = OpenPosition.Mouse, Text = L.T("OpenAtMouse") }, new Choice { Value = OpenPosition.Center, Text = L.T("OpenAtCenter") } });
             Combo(t, L.T("MiddleButton"), Result.MiddleMouse, v => Result.MiddleMouse = (MiddleMouseMode)v,
-                new[] { new Choice { Value = MiddleMouseMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = MiddleMouseMode.Plain, Text = L.T("OpensDock") }, new Choice { Value = MiddleMouseMode.WithCtrl, Text = L.T("CtrlOpensDock") } });
+                new[] { new Choice { Value = MiddleMouseMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = MiddleMouseMode.Plain, Text = L.T("OpensDock") }, new Choice { Value = MiddleMouseMode.WithCtrl, Text = L.T("CtrlOpensDock") }, new Choice { Value = MiddleMouseMode.Gesture, Text = L.T("MiddleGesture") } });
             Combo(t, L.T("ScreenEdge"), Result.Edge, v => Result.Edge = (EdgeMode)v,
                 new[] { new Choice { Value = EdgeMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = EdgeMode.Left, Text = L.T("EdgeLeft") }, new Choice { Value = EdgeMode.Right, Text = L.T("EdgeRight") },
                 new Choice { Value = EdgeMode.Top, Text = L.T("EdgeTop") }, new Choice { Value = EdgeMode.Bottom, Text = L.T("EdgeBottom") }, new Choice { Value = EdgeMode.Any, Text = L.T("EdgeAny") } });
@@ -156,6 +157,23 @@ namespace GirAncora
             Check(t, L.T("ShowAtStartup"), Result.ShowAtStartup, v => Result.ShowAtStartup = v);
             if (!Policy.Current.IsOff(Policy.Updates)) Check(t, L.T("UpdateCheck"), LocalState.Current.CheckUpdates == true, v => { LocalState.Current.CheckUpdates = v; LocalState.Current.Save(); });
             if (!Policy.Current.IsOff(Policy.Currency)) Check(t, L.T("RatesCheck"), LocalState.Current.CurrencyRates == true, v => { if (v || LocalState.Current.CurrencyRates != null) { LocalState.Current.CurrencyRates = v; LocalState.Current.Save(); } });
+        }
+
+        private void FillExtras(TableLayoutPanel t)
+        {
+            void Head(string text) => Wide(t, new Label { Text = text, AutoSize = true, Font = new Font(SystemFonts.MessageBoxFont, FontStyle.Bold), Margin = new Padding(3, t.RowCount == 0 ? 2 : 14, 3, 2) });
+            Head(L.T("ExtrasItems"));
+            Check(t, L.T("ShowRunning"), Result.ShowRunning, v => Result.ShowRunning = v);
+            Check(t, L.T("ShowPreviews"), Result.ShowPreviews, v => Result.ShowPreviews = v);
+            Head(L.T("ExtrasHub"));
+            Check(t, L.T("HubClock"), Result.HubClock, v => Result.HubClock = v);
+            Check(t, L.T("HubDate"), Result.HubDate, v => Result.HubDate = v);
+            Check(t, L.T("HubBattery"), Result.HubBattery, v => Result.HubBattery = v);
+            Check(t, L.T("HubNetwork"), Result.HubNetwork, v => Result.HubNetwork = v);
+            Check(t, L.T("HubVolume"), Result.HubVolume, v => Result.HubVolume = v);
+            Head(L.T("ExtrasInput"));
+            Check(t, L.T("Gamepad"), Result.Gamepad, v => Result.Gamepad = v);
+            Wide(t, new Label { Text = L.T("GamepadHint"), AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(20, 0, 3, 3) });
         }
 
         private readonly Dictionary<DockAction, ShortcutBox> _shortcuts = new Dictionary<DockAction, ShortcutBox>();

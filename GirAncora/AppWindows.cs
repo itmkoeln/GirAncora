@@ -8,7 +8,7 @@ using System.Text;
 
 namespace GirAncora
 {
-    internal sealed class AppWindow { public IntPtr Handle; public string Title = ""; }
+    internal sealed class AppWindow { public System.Drawing.Bitmap Preview; public IntPtr Handle; public string Title = ""; }
 
     /// <summary>Findet offene Fenster zu einem Dockeintrag, damit ein Klick dorthin wechselt statt neu zu starten.</summary>
     internal static class AppWindows
@@ -32,6 +32,39 @@ namespace GirAncora
                 bool match = id.Exe.Length > 0 && ProcessPath(process).Equals(id.Exe, StringComparison.OrdinalIgnoreCase)
                     || id.AppId.Length > 0 && (AppIdOfWindow(window).Equals(id.AppId, StringComparison.OrdinalIgnoreCase) || AppIdOfProcess(process).Equals(id.AppId, StringComparison.OrdinalIgnoreCase));
                 if (match) result.Add(new AppWindow { Handle = window, Title = TitleOf(window) });
+                return true;
+            }, IntPtr.Zero);
+            return result;
+        }
+
+        private static readonly Dictionary<string, Identity> Known = new Dictionary<string, Identity>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Zahl der offenen Fenster je Eintrag. Ein Durchgang über alle Fenster; läuft in einem STA-Thread.</summary>
+        public static Dictionary<DockItem, int> CountWindows(IEnumerable<DockItem> items)
+        {
+            var wanted = new List<KeyValuePair<DockItem, Identity>>();
+            lock (Known)
+                foreach (DockItem item in items.Where(i => i.Kind == ItemKind.Shortcut && !i.IsUrl))
+                {
+                    string key = item.ExpandedTarget + "|" + item.Arguments;
+                    if (!Known.TryGetValue(key, out Identity id)) Known[key] = id = Resolve(item); // Verknüpfungen nur einmal auflösen
+                    if (id != null) wanted.Add(new KeyValuePair<DockItem, Identity>(item, id));
+                }
+            var result = new Dictionary<DockItem, int>();
+            if (wanted.Count == 0) return result;
+            bool byId = wanted.Any(w => w.Value.Exe.Length == 0);
+            int self = Environment.ProcessId;
+            Native.EnumWindows((window, _) =>
+            {
+                if (!Native.IsWindowVisible(window)) return true;
+                Native.GetWindowThreadProcessId(window, out int process);
+                if (process == self || !IsAppWindow(window)) return true;
+                string exe = ProcessPath(process), appId = byId ? AppIdOfWindow(window) : "";
+                if (byId && appId.Length == 0) appId = AppIdOfProcess(process);
+                if (Path.GetFileName(exe).Equals("explorer.exe", StringComparison.OrdinalIgnoreCase) && Native.ClassOf(window) != "CabinetWClass") return true;
+                foreach (KeyValuePair<DockItem, Identity> w in wanted)
+                    if (w.Value.Exe.Length > 0 && w.Value.Exe.Equals(exe, StringComparison.OrdinalIgnoreCase) || w.Value.AppId.Length > 0 && w.Value.AppId.Equals(appId, StringComparison.OrdinalIgnoreCase))
+                        result[w.Key] = result.TryGetValue(w.Key, out int n) ? n + 1 : 1;
                 return true;
             }, IntPtr.Zero);
             return result;

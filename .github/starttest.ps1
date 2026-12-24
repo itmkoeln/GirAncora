@@ -5,7 +5,7 @@ param([Parameter(Mandatory)][string]$Exe, [Parameter(Mandatory)][string]$Setup, 
 $ErrorActionPreference = 'Stop'
 if (-not $env:GITHUB_ACTIONS) { throw 'Nur für GitHub Actions: Der Test löscht %APPDATA%\GirAncora.' }
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-Add-Type -Namespace Test -Name Maus -MemberDefinition @'
+Add-Type -Namespace Test -Name Maus -UsingNamespace System.Runtime.InteropServices -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
 [DllImport("user32.dll")] public static extern void mouse_event(int flags, int dx, int dy, int data, System.IntPtr extra);
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern System.IntPtr FindWindow(string klasse, string titel);
@@ -16,6 +16,16 @@ public struct RECT { public int L, T, R, B; }
 [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] public static extern int GetWindowLong(System.IntPtr fenster, int index);
 [DllImport("user32.dll")] public static extern System.IntPtr GetWindow(System.IntPtr fenster, int art);
 [DllImport("user32.dll")] public static extern System.IntPtr GetForegroundWindow();
+[StructLayout(LayoutKind.Sequential)] struct PTI { public int type; public uint id, frame; public int flags; public System.IntPtr dev, wnd; public int x, y, hx, hy, rx, ry, hrx, hry; public uint time, hist; public int input; public uint keys; public ulong perf; public int change; }
+[StructLayout(LayoutKind.Sequential)] struct TI { public PTI p; public int flags, mask; public RECT contact, raw; public uint orient, pressure; }
+[DllImport("user32.dll", SetLastError = true)] static extern bool InitializeTouchInjection(uint n, uint mode);
+[DllImport("user32.dll", SetLastError = true)] static extern bool InjectTouchInput(uint n, [In] TI[] c);
+static bool Finger(int x, int y, int flags) { var t = new TI(); t.p.type = 2; t.p.id = 0; t.p.x = x; t.p.y = y; t.p.flags = flags; t.mask = 7; t.contact = new RECT { L = x - 2, T = y - 2, R = x + 2, B = y + 2 }; t.orient = 90; t.pressure = 32000; return InjectTouchInput(1, new[] { t }); }
+public static string Wischen(int cx, int cy, int radius, double von, double bis) {
+    if (!InitializeTouchInjection(1, 1)) return "kein Touch (" + Marshal.GetLastWin32Error() + ")";
+    for (int i = 0; i <= 24; i++) { double w = von + (bis - von) * i / 24; if (!Finger(cx + (int)(System.Math.Cos(w) * radius), cy + (int)(System.Math.Sin(w) * radius), i == 0 ? 0x10006 : 0x20006)) return "Fehler " + Marshal.GetLastWin32Error() + " bei " + i; System.Threading.Thread.Sleep(25); }
+    return Finger(cx + (int)(System.Math.Cos(bis) * radius), cy + (int)(System.Math.Sin(bis) * radius), 0x40000) ? "" : "Fehler beim Abheben";
+}
 [DllImport("user32.dll")] public static extern bool SetForegroundWindow(System.IntPtr fenster);
 [DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr fenster, int art);
 [DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr fenster);
@@ -452,6 +462,39 @@ if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'it' 'ReportTitle')) -eq 
 Zu; Menue 3; Pruefen 'firma-3-einstellungen'; InsLog 'firma-3-einstellungen'; Zu
 Beenden
 Remove-Item 'HKCU:\Software\Policies\itmkoeln' -Recurse -Force; Remove-Item $neben -Force; Remove-Item $lokal -Recurse -Force
+
+# Anzeigen: Punkte bei laufenden Programmen, Uhr, Status, Vorschau im Fensterring
+Lokal ''
+Set-Content $datei ('<GirAncora><Settings><Revision>4</Revision><Language>de</Language><HubClock>true</HubClock><HubDate>true</HubDate><HubNetwork>true</HubNetwork><HubVolume>true</HubVolume><HubBattery>true</HubBattery><ShowPreviews>true</ShowPreviews><MiddleMouse>Gesture</MiddleMouse></Settings><Root Kind="Group" Name="Dock"><Children>' + $notiz + '<DockItem Kind="Shortcut" Name="Info"><Target>%windir%\System32\msinfo32.exe</Target></DockItem><DockItem Kind="Shortcut" Name="Rechner"><Target>%windir%\regedit.exe</Target></DockItem><DockItem Kind="Shortcut" Name="Paint"><Target>%windir%\System32\cmd.exe</Target></DockItem></Children></Root></GirAncora>') -Encoding utf8
+Start-Process charmap.exe; Start-Process charmap.exe; Start-Sleep 3
+Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 5; Pruefen 'anzeige-1-punkte'; InsLog 'anzeige-1-punkte'
+
+# Screenreader: Einträge, Zustand und Starten über UI Automation
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+$ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'))
+$teile = @($ui.FindAll('Children', [Windows.Automation.Condition]::TrueCondition)); $namen = $teile | ForEach-Object { $_.Current.Name }
+Write-Host "Screenreader: '$($ui.Current.Name)' mit: $($namen -join ' | ')"
+if ($namen -notcontains 'Zeichentabelle' -or $namen -notcontains 'Info') { Mangel 'Screenreader sieht die Einträge nicht.' } else { Write-Host 'OK: Screenreader' }
+
+DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'anzeige-2-vorschau'; InsLog 'anzeige-2-vorschau'
+Get-Process charmap | Stop-Process -Force; Start-Sleep 1; Zu
+
+# Mausgeste: mittlere Taste halten, nach rechts zum zweiten Eintrag ziehen, loslassen
+[Test.Maus]::SetCursorPos(400, 420) | Out-Null; Start-Sleep 1
+[Test.Maus]::mouse_event(0x20, 0, 0, 0, 0); Start-Sleep 1; Bild 'geste-1'; InsLog 'geste-1'
+[Test.Maus]::SetCursorPos(515, 420) | Out-Null; Start-Sleep 1; [Test.Maus]::mouse_event(0x40, 0, 0, 0, 0); Start-Sleep 6
+if (-not (Get-Process msinfo32 -ErrorAction Ignore)) { Mangel 'Die Mausgeste hat nichts gestartet.' } else { Write-Host 'OK: Mausgeste' }
+Get-Process msinfo32 -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
+$ort = [Test.Maus]::Lage([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')); if ($ort -ne "$mitteX,$mitteY") { Mangel "Nach der Geste steht das Dock bei $ort statt $mitteX,$mitteY." }
+
+# Touch: Wischen auf dem Ring dreht ihn um etwa ein Viertel, das Dock bleibt stehen
+$vorher = $ui.FindFirst('Children', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, 'Info')).Current.BoundingRectangle
+$touch = [Test.Maus]::Wischen($mitteX, $mitteY, 120, 0.4, 2.0); Start-Sleep 2; Bild 'touch-1'
+$danach = $ui.FindFirst('Children', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, 'Info')).Current.BoundingRectangle
+Write-Host "Touch: '$touch', Info vorher $vorher, danach $danach"
+if ($touch) { Write-Host "::warning::Touch auf dem Build-Rechner nicht prüfbar: $touch" } elseif ($vorher -eq $danach) { Mangel 'Wischen dreht den Ring nicht.' } else { Write-Host 'OK: Touch' }
+Menue 4; Pruefen 'extras-1'; Zu
+Beenden
 
 # Glas: was sich hinter dem Dock ändert, scheint unscharf durch, und das Dock bleibt auf Bildschirmfotos
 function Farbe($x, $y) { $b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($x, $y, 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); $c }
