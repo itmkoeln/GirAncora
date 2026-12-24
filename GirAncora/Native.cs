@@ -103,6 +103,16 @@ namespace GirAncora
         public interface IShellItemImageFactory { [PreserveSig] int GetImage(SIZE size, int flags, out IntPtr hbitmap); }
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         public static extern int SHCreateItemFromParsingName(string path, IntPtr ctx, ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out IShellItemImageFactory item);
+
+        /// <summary>Gibt es dieses Objekt der Windows-Shell, z. B. eine installierte Store-App?</summary>
+        public static bool ShellItemExists(string path)
+        {
+            Guid iid = typeof(IShellItemImageFactory).GUID;
+            if (SHCreateItemFromParsingName(path, IntPtr.Zero, ref iid, out IShellItemImageFactory item) != 0 || item == null) return false;
+            Marshal.ReleaseComObject(item);
+            return true;
+        }
+
         public const int LOAD_AS_DATAFILE = 0x2, LOAD_AS_IMAGE_RESOURCE = 0x20;
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] public static extern IntPtr LoadLibraryEx(string file, IntPtr reserved, int flags);
         [DllImport("kernel32.dll")] public static extern bool FreeLibrary(IntPtr module);

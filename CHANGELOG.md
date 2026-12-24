@@ -2,6 +2,10 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Format je Zeile: `- Deutsch / English` (genau ein ` / `).
 
+## 1.3.0 (2026-12-24)
+
+- Windows Terminal ist im Dock, sofern es installiert ist; auch bestehende Docks bekommen es einmalig ergänzt / Windows Terminal is in the dock if it is installed; existing docks get it added once
+
 ## 1.2.0 (2026-12-24)
 
 - Das Dock kann dauerhaft im Hintergrund laufen: hinter allen Fenstern, vor dem Desktop / The dock can stay in the background: behind all windows, in front of the desktop

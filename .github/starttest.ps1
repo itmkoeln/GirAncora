@@ -106,6 +106,12 @@ Zu
 $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 if (-not (Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostart wurde beim ersten Start nicht eingeschaltet.' }
 
+# Windows Terminal: im Dock, wenn installiert; ältere Konfiguration bekommt es einmalig ergänzt
+$terminal = [bool](Get-StartApps | Where-Object AppID -eq 'Microsoft.WindowsTerminal_8wekyb3d8bbwe!App')
+function TerminalImDock { ([regex]::Matches((Get-Content (Join-Path $daten 'GirAncora.xml') -Raw), 'WindowsTerminal_8wekyb3d8bbwe!App')).Count }
+Write-Host "Windows Terminal installiert: $terminal, im Dock: $(TerminalImDock)"
+if ((TerminalImDock) -ne [int]$terminal) { throw 'Windows Terminal: Dock passt nicht zur Installation.' }
+
 # Andere App öffnen: Dock bleibt sichtbar und oberstes Fenster
 $dock = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')
 $andere = Start-Process notepad.exe -PassThru; Start-Sleep 5; Bild 'start-3-mit-anderer-app'
@@ -151,6 +157,22 @@ if (-not [Test.Maus]::IsWindowVisible($dock)) { throw 'Das Dock verschwindet bei
 Get-Process notepad -ErrorAction Ignore | Stop-Process -Force
 Stop-Process $prozess; $prozess.WaitForExit()
 Write-Host 'OK: Desktop-Ebene'
+
+# Dock aus 1.2.0 ohne Terminal: wird ergänzt, Autostart bleibt wie vom Benutzer gewählt (aus)
+Remove-ItemProperty $run GirAncora -ErrorAction Ignore
+Set-Content (Join-Path $daten 'GirAncora.xml') '<GirAncora><Settings><Revision>2</Revision></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="Shortcut" Name="cmd"><Target>%windir%\System32\cmd.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Pruefen 'terminal-1-ergaenzt'
+if ((TerminalImDock) -ne [int]$terminal) { throw 'Windows Terminal wurde beim Update nicht ergänzt.' }
+if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Das Update hat den abgeschalteten Autostart wieder eingeschaltet.' }
+if ($terminal) {
+    # Per Suche starten, wie es ein Benutzer täte
+    [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2
+    [System.Windows.Forms.SendKeys]::SendWait('terminal'); Start-Sleep 1; Bild 'terminal-2-suche'
+    [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 8; Pruefen 'terminal-3-gestartet'
+    if (-not (Get-Process WindowsTerminal -ErrorAction Ignore)) { throw 'Windows Terminal ist nicht gestartet.' }
+    Get-Process WindowsTerminal | Stop-Process -Force
+}
+Stop-Process $prozess; $prozess.WaitForExit()
 
 # 2. Jede Sprache: App-Liste, Einstellungen, Info und Lizenzen
 foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr') {

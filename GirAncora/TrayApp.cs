@@ -49,8 +49,9 @@ namespace GirAncora
             Autostart.ImportKreisDock();
             Autostart.RepairPath();
             SystemEvents.DisplaySettingsChanged += OnScreensChanged;
-            bool upgraded = _config.Settings.Upgrade();
-            if (firstRun || upgraded) { Autostart.EnableOnce(); _dock.SaveConfig(); }
+            int before = _config.Upgrade();
+            if (before < 2) Autostart.EnableOnce();
+            if (firstRun || before < 3) _dock.SaveConfig();
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
             else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", HotkeyText()), ToolTipIcon.Info);
             if (!startHidden || _config.Settings.ShowAtStartup) _ui.Post(_ => _dock.ShowDock(quiet: startHidden), null);

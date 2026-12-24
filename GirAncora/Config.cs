@@ -108,15 +108,6 @@ namespace GirAncora
             set { HideAfterLaunch = HideOnFocusLoss = !value; }
         }
 
-        /// <summary>Bis 1.0.0 waren beide Ausblende-Optionen an; ab 1.1.0 bleibt das Dock standardmäßig offen.</summary>
-        public bool Upgrade()
-        {
-            if (Revision >= 2) return false;
-            Revision = 2;
-            AlwaysOpen = true;
-            return true;
-        }
-
         public Settings Clone() { return (Settings)MemberwiseClone(); }
         private static int Clamp(int v, int min, int max) { return Math.Max(min, Math.Min(max, v)); }
     }
@@ -126,6 +117,18 @@ namespace GirAncora
     {
         public Settings Settings { get; set; } = new Settings();
         public DockItem Root { get; set; } = new DockItem { Kind = ItemKind.Group, Name = "Dock" };
+
+        /// <summary>Passt Dateien älterer Versionen einmalig an und liefert deren Stand; 3 = aktuell.</summary>
+        public int Upgrade()
+        {
+            int before = Settings.Revision;
+            // Bis 1.0.0 waren beide Ausblende-Optionen an; ab 1.1.0 bleibt das Dock standardmäßig offen.
+            if (before < 2) Settings.AlwaysOpen = true;
+            // 1.3.0: Windows Terminal ergänzen, falls installiert und noch nicht im Dock
+            if (before < 3) DefaultItems.AddTerminal(Root);
+            Settings.Revision = 3;
+            return before;
+        }
     }
 
     /// <summary>Lädt und speichert die Konfiguration.</summary>
@@ -254,6 +257,7 @@ namespace GirAncora
             Add(root, L.T("ItemTaskManager"), @"%windir%\System32\Taskmgr.exe");
             Add(root, L.T("ItemCmd"), @"%windir%\System32\cmd.exe");
             Add(root, "PowerShell", @"%windir%\System32\WindowsPowerShell\v1.0\powershell.exe");
+            AddTerminal(root);
             Add(root, L.T("ItemRemoteDesktop"), @"%windir%\System32\mstsc.exe");
             Add(root, L.T("ItemServerManager"), @"%windir%\System32\ServerManager.exe");
 
@@ -269,6 +273,27 @@ namespace GirAncora
 
             AddFolder(root, L.T("ItemDesktop"), Environment.SpecialFolder.DesktopDirectory);
             AddFolder(root, L.T("ItemDocuments"), Environment.SpecialFolder.MyDocuments);
+        }
+
+        private const string TerminalPackage = "Microsoft.WindowsTerminal_8wekyb3d8bbwe";
+
+        /// <summary>
+        /// Windows Terminal ist eine Store-App ohne feste EXE; die App-Kennung funktioniert unabhängig
+        /// von der Version und liefert das große Symbol. Neben PowerShell bzw. Eingabeaufforderung einsortiert.
+        /// </summary>
+        public static void AddTerminal(DockItem root)
+        {
+            const string target = @"shell:AppsFolder\" + TerminalPackage + "!App";
+            if (Contains(root, "WindowsTerminal") || Contains(root, @"\wt.exe") || !Native.ShellItemExists(target)) return;
+            int after = root.Children.FindLastIndex(i => EndsWith(i, "powershell.exe") || EndsWith(i, "cmd.exe"));
+            root.Children.Insert(after < 0 ? root.Children.Count : after + 1, new DockItem { Name = "Windows Terminal", Target = target });
+        }
+
+        private static bool EndsWith(DockItem item, string file) { return (item.Target ?? "").EndsWith(file, StringComparison.OrdinalIgnoreCase); }
+
+        private static bool Contains(DockItem item, string part)
+        {
+            return (item.Target ?? "").IndexOf(part, StringComparison.OrdinalIgnoreCase) >= 0 || item.Children.Any(c => Contains(c, part));
         }
 
         private static void Add(DockItem parent, string name, string target)
