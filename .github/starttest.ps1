@@ -225,7 +225,7 @@ if ((Zeichentabellen).Count -ne 1) { Mangel 'Die Zeichentabelle wurde nicht gest
 $eins = (Zeichentabellen)[0]
 [Test.Maus]::ShowWindow($eins.MainWindowHandle, 6) | Out-Null; Start-Sleep 1
 Write-Host "Nach dem Minimieren: vorn $((Get-Process -Id (Vorn)).Name), $([Test.Maus]::Fensterliste($eins.Id))"
-DockNachVorn; Tippen 'zeichent'; Write-Host "Vor Eingabe: vorn $((Get-Process -Id (Vorn)).Name)"; Bild 'fenster-1-suche'; InsLog 'fenster-1-suche'; Tippen '{ENTER}'; foreach ($i in 1..6) { Write-Host "  +$(2 * $i)s: minimiert $([Test.Maus]::IsIconic($eins.MainWindowHandle)), vorn $((Get-Process -Id (Vorn)).Name)"; Start-Sleep 2 }; Bild 'fenster-1-wechsel'
+DockNachVorn; Tippen 'zeichent'; Write-Host "Vor Eingabe: vorn $((Get-Process -Id (Vorn)).Name)"; Bild 'fenster-1-suche'; Tippen '{ENTER}'; Bild 'fenster-1-wechsel'
 Write-Host "Zeichentabellen: $((Zeichentabellen).Count) (alle $(@(Get-Process charmap).Count)), minimiert $([Test.Maus]::IsIconic($eins.MainWindowHandle)), vorn $(Vorn) = $((Get-Process -Id (Vorn)).Name), Fenster $($eins.MainWindowHandle), Besitzer $([Test.Maus]::GetWindow($eins.MainWindowHandle, 4))"
 if ((Zeichentabellen).Count -ne 1 -or [Test.Maus]::IsIconic($eins.MainWindowHandle) -or (Vorn) -ne $eins.Id) { Mangel 'Der Klick auf ein laufendes Programm wechselt nicht zu dessen Fenster.' }
 Start-Process charmap.exe; Start-Sleep 3
@@ -253,8 +253,8 @@ if ($app) {
 # Vollbild: Dock verschwindet und kommt danach zurück
 $dock = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')
 $voll = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.FormBorderStyle = 'None'; `$f.StartPosition = 'Manual'; `$f.Bounds = [Windows.Forms.Screen]::PrimaryScreen.Bounds; `$f.Text = 'Vollbild'; `$f.Add_Shown({ `$f.Activate() }); `$f.ShowDialog()"
-Start-Sleep 6
-$f = [Test.Maus]::FindWindow([NullString]::Value, 'Vollbild'); Write-Host "Vollbildfenster $f, vorn $([Test.Maus]::GetForegroundWindow())"
+foreach ($i in 1..30) { Start-Sleep 1; $f = [Test.Maus]::FindWindow([NullString]::Value, 'Vollbild'); if ($f -ne [IntPtr]::Zero) { break } }
+Start-Sleep 3; Write-Host "Vollbildfenster $f, vorn $([Test.Maus]::GetForegroundWindow())"
 if ([Test.Maus]::GetForegroundWindow() -ne $f) { [Test.Maus]::SetCursorPos(5, 5) | Out-Null; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 3 }
 Bild 'vollbild-1'
 if ([Test.Maus]::IsWindowVisible($dock)) { Mangel 'Das Dock bleibt bei Vollbild sichtbar.' }
