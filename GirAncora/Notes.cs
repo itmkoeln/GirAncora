@@ -168,52 +168,17 @@ namespace GirAncora
                 if (gone.Remote != 0)
                 {
                     CloudNote r = await server.Get(gone.Remote);
-                    if (r != null && r.ETag == gone.ETag) await server.Delete(gone.Remote);
+                    if (r != null && r.ETag == gone.ETag && !r.ReadOnly) await server.Delete(gone.Remote);
                 }
                 mine.Gone.Remove(gone);
             }
             List<CloudNote> all = await server.List();
             if (stop()) return;
+            DavException refused = null;
             foreach (Note n in mine.Notes.Where(x => x.Place == NotePlace.Cloud).ToList())
             {
-                string id = n.Id; // ändert sich, wenn der Zettel inzwischen woanders hingelegt wird
-                if (!Here(mine, n, id)) continue;
-                CloudNote r = n.Remote == 0 ? null : all.Find(x => x.Id == n.Remote);
-                if (n.Remote != 0 && r == null)
-                {
-                    r = await server.Get(n.Remote); // die Liste allein genügt nicht, um einen Zettel verschwinden zu lassen
-                    if (!Here(mine, n, id)) continue;
-                    if (r != null && r.Category == Category) { all.Add(r); }
-                    else
-                    {
-                        if (n.Dirty) copy(n);
-                        mine.Notes.Remove(n); continue;
-                    }
-                }
-                if (r == null)
-                {
-                    if (n.Text.Trim().Length == 0) continue;
-                    // Kam beim letzten Mal die Antwort nicht an, liegt der Zettel schon dort.
-                    r = all.Find(x => x.Text == n.Text && mine.Notes.All(o => o.Remote != x.Id));
-                    string sent = n.Text;
-                    if (r == null) all.Add(r = await server.Create(Title(sent), sent));
-                    if (!Here(mine, n, id)) { mine.Gone.Add(new Note { Place = NotePlace.Cloud, Remote = r.Id, ETag = r.ETag }); continue; }
-                    n.Remote = r.Id;
-                    Took(n, r, sent);
-                }
-                else if (r.ETag != n.ETag && r.Text != n.Base)
-                {
-                    if (n.Dirty && n.Text != r.Text) copy(n);
-                    n.Text = r.Text; Took(n, r, r.Text);
-                }
-                else if (n.Dirty && !r.ReadOnly)
-                {
-                    string sent = n.Text;
-                    CloudNote saved = await server.Update(r.Id, r.ETag, Title(sent) == Title(n.Base) ? null : Title(sent), sent);
-                    if (saved != null && !Here(mine, n, id)) { foreach (Note g in mine.Gone.Where(g => g.Remote == saved.Id)) g.ETag = saved.ETag; continue; }
-                    if (saved != null) Took(n, saved, sent); // null = im selben Moment woanders geändert: beim nächsten Abgleich klären
-                }
-                else { n.ETag = r.ETag; n.ReadOnly = r.ReadOnly; }
+                try { await One(mine, n, all, server, copy); }
+                catch (DavException ex) when (ex.Changed) { refused = refused ?? ex; } // die übrigen Zettel trotzdem abgleichen
                 if (stop()) return;
             }
             foreach (CloudNote r in all.Where(r => r.Category == Category && mine.Notes.All(n => n.Remote != r.Id) && mine.Gone.All(g => g.Remote != r.Id)).ToList())
@@ -222,6 +187,49 @@ namespace GirAncora
                 Took(n, r, r.Text);
                 mine.Notes.Add(n);
             }
+            if (refused != null) throw refused;
+        }
+
+        private static async Task One(NoteFile mine, Note n, List<CloudNote> all, NoteServer server, Action<Note> copy)
+        {
+            string id = n.Id; // ändert sich, wenn der Zettel inzwischen woanders hingelegt wird
+            if (!Here(mine, n, id)) return;
+            CloudNote r = n.Remote == 0 ? null : all.Find(x => x.Id == n.Remote);
+            if (n.Remote != 0 && r == null)
+            {
+                r = await server.Get(n.Remote); // die Liste allein genügt nicht, um einen Zettel verschwinden zu lassen
+                if (!Here(mine, n, id)) return;
+                if (r != null && r.Category == Category) { all.Add(r); }
+                else
+                {
+                    if (n.Dirty) copy(n);
+                    mine.Notes.Remove(n); return;
+                }
+            }
+            if (r == null)
+            {
+                if (n.Text.Trim().Length == 0) return;
+                // Kam beim letzten Mal die Antwort nicht an, liegt der Zettel schon dort.
+                r = all.Find(x => x.Text == n.Text && mine.Notes.All(o => o.Remote != x.Id));
+                string sent = n.Text;
+                if (r == null) all.Add(r = await server.Create(Title(sent), sent));
+                if (!Here(mine, n, id)) { mine.Gone.Add(new Note { Place = NotePlace.Cloud, Remote = r.Id, ETag = r.ETag }); return; }
+                n.Remote = r.Id;
+                Took(n, r, sent);
+            }
+            else if (r.ETag != n.ETag && r.Text != n.Base)
+            {
+                if (n.Dirty && n.Text != r.Text) copy(n);
+                n.Text = r.Text; Took(n, r, r.Text);
+            }
+            else if (n.Dirty && !r.ReadOnly)
+            {
+                string sent = n.Text;
+                CloudNote saved = await server.Update(r.Id, r.ETag, Title(sent) == Title(n.Base) ? null : Title(sent), sent);
+                if (saved != null && !Here(mine, n, id)) { foreach (Note g in mine.Gone.Where(g => g.Remote == saved.Id)) g.ETag = saved.ETag; return; }
+                if (saved != null) Took(n, saved, sent); // null = im selben Moment woanders geändert: beim nächsten Abgleich klären
+            }
+            else { n.ETag = r.ETag; n.ReadOnly = r.ReadOnly; }
         }
 
         /// <summary>Während auf den Server gewartet wurde, kann der Zettel gelöscht oder verschoben worden sein.</summary>
@@ -273,8 +281,8 @@ namespace GirAncora
             if (status == HttpStatusCode.NotFound && path.StartsWith("/", StringComparison.Ordinal) || status == HttpStatusCode.PreconditionFailed) return null;
             if (method == "DELETE" && (int)status < 300) return null;
             if (status == HttpStatusCode.NotFound || (int)status < 400 && !Json(text)) throw new DavException(L.T("NoteNoApp"));
-            if (status == HttpStatusCode.Forbidden) throw new DavException(L.T("NoteReadOnly"));
-            if ((int)status >= 300) throw new DavException(L.T("CalendarUnreachable") + " (" + (int)status + ")");
+            if (status == HttpStatusCode.Forbidden) throw new DavException(L.T("NoteReadOnly"), changed: true);
+            if ((int)status >= 300) throw new DavException(L.T("CalendarUnreachable") + " (" + (int)status + ")", changed: (int)status < 500 || (int)status == 507); // nur dieser Zettel wurde abgelehnt
             try { using (JsonDocument doc = JsonDocument.Parse(text)) return read(doc.RootElement); }
             catch (Exception ex) when (ex is JsonException || ex is InvalidOperationException || ex is KeyNotFoundException || ex is FormatException) { throw new DavException(L.T("NoteNoApp")); }
         }
