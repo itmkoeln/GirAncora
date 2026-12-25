@@ -36,6 +36,13 @@ public static System.IntPtr Oben(int x, int y) { return GetAncestor(WindowFromPo
 [DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr fenster);
 [DllImport("user32.dll")] public static extern void keybd_event(byte taste, byte scan, int flags, System.IntPtr extra);
 // Macht, was beim Arbeiten mit Fenstern passiert, und zählt, wie oft dabei das Dock zu sehen ist. Beide Fenster sind maximiert.
+[DllImport("user32.dll")] public static extern bool MoveWindow(System.IntPtr fenster, int x, int y, int b, int h, bool neu);
+public static void AnDenRand(System.IntPtr f) {
+    ShowWindow(f, 9); System.Threading.Thread.Sleep(200); MoveWindow(f, 150, 120, 600, 400, true); SetForegroundWindow(f); System.Threading.Thread.Sleep(200);
+    SetCursorPos(450, 136); System.Threading.Thread.Sleep(80); mouse_event(2, 0, 0, 0, System.IntPtr.Zero);
+    for (int s = 0; s <= 30; s++) { SetCursorPos(450 - 15 * s, 136 + 8 * s); System.Threading.Thread.Sleep(20); }
+    System.Threading.Thread.Sleep(500); mouse_event(4, 0, 0, 0, System.IntPtr.Zero); System.Threading.Thread.Sleep(1200);
+}
 public static string Blitzen(int art, System.IntPtr dock, System.IntPtr a, System.IntPtr b, int x, int y) {
     int oben = 0, gesamt = 0, male = 0; bool vorher = false, ende = false;
     var t = new System.Threading.Thread(() => { while (!ende) { bool jetzt = Oben(x, y) == dock; gesamt++; if (jetzt) { oben++; if (!vorher) male++; } vorher = jetzt; } });
@@ -48,6 +55,7 @@ public static string Blitzen(int art, System.IntPtr dock, System.IntPtr a, Syste
         if (art == 3) SetForegroundWindow(g ? FindWindow("Shell_TrayWnd", null) : b);
         if (art == 4) { if (g) SetForegroundWindow(a); System.Threading.Thread.Sleep(100); Kuerzel(0x5B, g ? (byte)0x25 : (byte)0x26); }
         if (art == 5) ShowWindow(a, g ? 6 : 3);
+        if (art == 6) { if (g) AnDenRand(b); else SetForegroundWindow(a); }
         System.Threading.Thread.Sleep(art == 4 ? 900 : 330);
     }
     ende = true; t.Join(); return male + "x sichtbar (" + oben + " von " + gesamt + " Proben)";
@@ -253,19 +261,23 @@ Write-Host 'OK: Desktop-Ebene'
 
 # Beim Fensterwechsel darf das Dock auch nicht für ein einzelnes Bild aufblitzen
 $eigene = $Exe; $ganzalt = Join-Path $env:TEMP 'GirAncora-1.18.0-x64.exe'; Invoke-WebRequest 'https://github.com/itmkoeln/GirAncora-Releases/releases/download/v1.18.0/GirAncora-1.18.0-x64.exe' -OutFile $ganzalt # Gegenprobe: 1.18.0 blitzt noch auf
-foreach ($wer in $ganzalt, $eigene) {
+$n19 = Join-Path $env:TEMP 'GirAncora-1.19.0-x64.exe'; Invoke-WebRequest 'https://github.com/itmkoeln/GirAncora-Releases/releases/download/v1.19.0/GirAncora-1.19.0-x64.exe' -OutFile $n19
+foreach ($wer in $ganzalt, $n19, $eigene) {
     $Exe = $wer; Starten; $dock = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')
     Start-Process notepad.exe; Start-Sleep 4; $a = [Test.Maus]::GetForegroundWindow(); [Test.Maus]::ShowWindow($a, 3) | Out-Null
     $f = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.WindowState = 'Maximized'; `$f.Text = 'Wechselfenster'; `$f.ShowDialog()"
     foreach ($i in 1..30) { Start-Sleep 1; $b = [Test.Maus]::FindWindow([NullString]::Value, 'Wechselfenster'); if ($b -ne [IntPtr]::Zero) { break } }; [Test.Maus]::ShowWindow($b, 3) | Out-Null; Start-Sleep 2
-    $art = -1; foreach ($name in 'Fensterwechsel', 'Fokus aufs Dock', 'Desktop aktiv', 'Taskleiste aktiv', 'Anheften', 'Minimieren') {
+    $art = -1; foreach ($name in 'Fensterwechsel', 'Fokus aufs Dock', 'Desktop aktiv', 'Taskleiste aktiv', 'Anheften', 'Minimieren', 'An den Rand ziehen') {
         $art++; $erg = [Test.Maus]::Blitzen($art, $dock, $a, $b, $mitteX, $mitteY); Write-Host "Blitzen $(Split-Path $wer -Leaf), ${name}: $erg"
+        if ($art -eq 6) { Write-Host "  angeheftet: $([Test.Maus]::Lage($b))"; Bild 'blitzen-rand' }
         if ($wer -eq $eigene -and $erg -notlike '0x*') { Mangel "Das Dock blitzt auf bei ${name}: $erg" }
         [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1; [Test.Maus]::ShowWindow($a, 3) | Out-Null; [Test.Maus]::ShowWindow($b, 3) | Out-Null; Start-Sleep 1
     }
     Stop-Process $f -Force; Get-Process notepad -ErrorAction Ignore | Stop-Process -Force; Stop-Process $prozess; $prozess.WaitForExit(); Start-Sleep 1
 }
 $Exe = $eigene
+Write-Host 'EBENE:'; Get-Content (Join-Path $lokal 'Ebene.log') -ErrorAction Ignore | Select-Object -Last 40 | ForEach-Object { Write-Host "EBENE $_" }
+throw 'PROBE'
 
 # Dock aus 1.2.0 ohne Terminal: wird ergänzt, Autostart bleibt wie vom Benutzer gewählt (aus)
 Remove-ItemProperty $run GirAncora -ErrorAction Ignore

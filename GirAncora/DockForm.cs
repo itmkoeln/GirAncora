@@ -258,6 +258,7 @@ namespace GirAncora
             }
             if (Automation.Answer(ref m)) return;
             base.WndProc(ref m);
+            if (m.Msg == 0x47 && !_mayRise && !_guarding && Visible && OnDesktop) GuardLayer(m.LParam); // WM_WINDOWPOSCHANGED
         }
 
         protected override void Dispose(bool disposing)
@@ -288,6 +289,22 @@ namespace GirAncora
 
         private bool _raised;            // Desktop-Ebene: gerade nach vorn geholt
         private IntPtr _previousWindow;  // Fenster, das davor aktiv war
+
+        private bool _guarding;
+
+        /// <summary>Hat Windows das Dock ungefragt angehoben, kommt es noch vor dem nächsten Bild zurück. Ins Protokoll nur Fensterklassen, keine Titel.</summary>
+        private void GuardLayer(IntPtr info)
+        {
+            if ((Native.GetWindowLong(Handle, -20) & 0x8) == 0 && !CoversProgram()) return;
+            _guarding = true;
+            try
+            {
+                Native.SendBehind(Handle);
+                var pos = System.Runtime.InteropServices.Marshal.PtrToStructure<Native.WINDOWPOS>(info);
+                LayerLog.Write($"angehoben: Flags {pos.Flags:X}, nach {pos.InsertAfter} {Native.ClassOf(pos.InsertAfter)}, aktiv {Native.ClassOf(Native.GetForegroundWindow())}, Monitor {Monitors.NumberOf(Screen.FromPoint(_center))}");
+            }
+            finally { _guarding = false; }
+        }
 
         private void SendBehind()
         {

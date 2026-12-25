@@ -102,4 +102,22 @@ namespace GirAncora
             using (Process.Start(new ProcessStartInfo(NewIssue) { UseShellExecute = true })) { } // Inhalt nur über die Zwischenablage, nie in der Adresse
         }
     }
+
+    /// <summary>Hält fest, wenn Windows das Dock auf der Desktop-Ebene ungefragt anhebt; höchstens 200 Zeilen je Start.</summary>
+    internal static class LayerLog
+    {
+        private static int _lines;
+
+        public static void Write(string line)
+        {
+            if (_lines++ >= 200) return;
+            string path = Path.Combine(LocalState.Folder, "Ebene.log");
+            try
+            {
+                if (_lines == 1 && File.Exists(path) && new FileInfo(path).Length > 200000) File.Delete(path);
+                File.AppendAllText(path, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff} {line}{Environment.NewLine}");
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
+        }
+    }
 }
