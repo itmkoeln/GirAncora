@@ -114,8 +114,8 @@ Apri `GirAncora.slnx` in Visual Studio 2026 (carico di lavoro **Sviluppo per des
 Inserisci le modifiche in `CHANGELOG.md`, poi invia un tag. GitHub compila i file EXE, li prova su Windows in tutte le lingue e li pubblica in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Serve un secret `RELEASES_TOKEN` valido.
 
 ```
-git tag v1.17.0
-git push origin v1.17.0
+git tag v1.17.1
+git push origin v1.17.1
 ```
 
 ## Traduzioni

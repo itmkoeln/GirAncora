@@ -171,7 +171,8 @@ namespace GirAncora
             Combo(t, L.T("AnimationLevel"), Result.AnimationLevel, v => Result.AnimationLevel = (AnimationLevel)v,
                 new[] { new Choice { Value = AnimationLevel.Subtle, Text = L.T("LevelSubtle") }, new Choice { Value = AnimationLevel.Normal, Text = L.T("LevelNormal") }, new Choice { Value = AnimationLevel.Lively, Text = L.T("LevelLively") } });
             Check(t, L.T("AnimateTurn"), Result.AnimateTurn, v => Result.AnimateTurn = v);
-            Check(t, L.T("AnimateHover"), Result.AnimateHover, v => Result.AnimateHover = v);
+            Combo(t, L.T("HoverStyle"), Result.HoverShrinks ? 1 : Result.AnimateHover ? 0 : 2, v => { Result.HoverShrinks = (int)v == 1; Result.AnimateHover = (int)v != 2; },
+                new[] { new Choice { Value = 0, Text = L.T("HoverGrow") }, new Choice { Value = 1, Text = L.T("HoverShrink") }, new Choice { Value = 2, Text = L.T("HoverNone") } });
             Check(t, L.T("AnimateRoom"), Result.AnimateRoom, v => Result.AnimateRoom = v);
             Check(t, L.T("AnimateGlow"), Result.AnimateGlow, v => Result.AnimateGlow = v);
         }

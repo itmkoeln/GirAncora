@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.17.1 (2026-12-25)
+
+- Untermenüs öffnen sich am Bildschirmrand auf demselben Monitor statt auf dem daneben / At the edge of the screen, submenus open on the same monitor instead of the one next to it
+- Unter der Maus können Symbole jetzt auch leicht kleiner werden statt zu wachsen: Einstellungen, Animationen / Icons can now shrink slightly under the mouse instead of growing: Settings, Animations
+
 ## 1.17.0 (2026-12-25)
 
 - Notizzettel auf allen PCs: je Zettel wählst du, ob er nur hier liegt, im Datenordner oder in der Notizen-App deines Nextcloud, dort auch fürs Handy / Sticky notes on all PCs: for each note you choose whether it stays here, in the data folder or in the Notes app of your Nextcloud, where your phone sees it too
