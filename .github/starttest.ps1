@@ -118,6 +118,7 @@ function Menue([int]$eintrag = -1) {
 }
 function Zu { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1 }
 function Starten {
+    Get-Process msedge -ErrorAction Ignore | Stop-Process -Force -ErrorAction Ignore # die Edge-Begrüßung nimmt sonst mitten im Test den Fokus
     [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null
     $script:prozess = Start-Process (Resolve-Path $Exe) -PassThru
     Start-Sleep 8
@@ -566,7 +567,7 @@ if ($mitte -match 'Testlied' -and $mitte -match 'Die Probeband') { Write-Host 'O
 foreach ($i in 1..20) { $klingel = [Test.Maus]::FindWindow([NullString]::Value, 'Timer'); if ($klingel -ne [IntPtr]::Zero) { break }; Start-Sleep 1 }
 Bild 'helfer-1-timer'; InsLog 'helfer-1-timer'
 if ($klingel -eq [IntPtr]::Zero) { Mangel 'Der Timer klingelt nicht.' } else { Write-Host 'OK: Timer'; [Test.Maus]::SendMessage($klingel, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
-Druecken 'Zettel'; Tippen 'Milch{ENTER}Brot'; Druecken 'Lineal'; Bild 'helfer-2-zettel'; InsLog 'helfer-2-zettel'
+Get-Process msedge -ErrorAction Ignore | Stop-Process -Force -ErrorAction Ignore; Druecken 'Zettel'; Tippen 'Milch{ENTER}Brot'; Druecken 'Lineal'; Bild 'helfer-2-zettel'; InsLog 'helfer-2-zettel'
 if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HelperRuler')) -eq [IntPtr]::Zero) { Mangel 'Das Lineal erscheint nicht.' }
 Druecken 'Lineal'
 if ((Get-Content (Join-Path $lokal 'Notes.xml') -Raw -ErrorAction Ignore) -notmatch 'Milch\s+Brot') { Mangel 'Der Notizzettel wurde nicht gespeichert.' } else { Write-Host 'OK: Notizzettel' }
