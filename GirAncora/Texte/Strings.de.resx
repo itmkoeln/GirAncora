@@ -557,6 +557,20 @@
   <data name="HoverGrow" xml:space="preserve"><value>wächst</value></data>
   <data name="HoverShrink" xml:space="preserve"><value>wird leicht kleiner</value></data>
   <data name="HoverNone" xml:space="preserve"><value>bleibt gleich groß</value></data>
+  <data name="PageMonitors" xml:space="preserve"><value>Monitore</value></data>
+  <data name="MonitorsMode" xml:space="preserve"><value>Docks anzeigen</value></data>
+  <data name="MonitorsOne" xml:space="preserve"><value>ein Dock, frei beweglich</value></data>
+  <data name="MonitorsAll" xml:space="preserve"><value>auf jedem Monitor</value></data>
+  <data name="MonitorsChosen" xml:space="preserve"><value>nur auf ausgewählten Monitoren</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>Je Monitor wählst du, welches Dock dort liegt: überall dasselbe oder verschiedene. Weitere Docks legst du im Menü des Docks unter „Docks“ an. Steckst du einen Monitor ab, wandert sein Dock so lange auf den Hauptmonitor.</value></data>
+  <data name="MonitorAuto" xml:space="preserve"><value>automatisch (nach Bedingungen)</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>Hauptmonitor</value></data>
+  <data name="MonitorTaken" xml:space="preserve"><value>Auf Monitor {0} liegt schon ein Dock</value></data>
+  <data name="MonitorsMenu" xml:space="preserve"><value>Auf Monitore verteilen…</value></data>
+  <data name="OpenHere" xml:space="preserve"><value>Programme auf dem Monitor des Docks öffnen</value></data>
+  <data name="RunningHere" xml:space="preserve"><value>Punkte nur für Fenster auf diesem Monitor</value></data>
+  <data name="MoveWindow" xml:space="preserve"><value>Fenster verschieben</value></data>
+  <data name="ActionNextMonitor" xml:space="preserve"><value>Fenster auf den nächsten Monitor (überall)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

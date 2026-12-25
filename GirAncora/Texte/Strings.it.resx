@@ -557,6 +557,20 @@
   <data name="HoverGrow" xml:space="preserve"><value>cresce</value></data>
   <data name="HoverShrink" xml:space="preserve"><value>si riduce leggermente</value></data>
   <data name="HoverNone" xml:space="preserve"><value>resta uguale</value></data>
+  <data name="PageMonitors" xml:space="preserve"><value>Monitor</value></data>
+  <data name="MonitorsMode" xml:space="preserve"><value>Mostra i dock</value></data>
+  <data name="MonitorsOne" xml:space="preserve"><value>un dock, spostabile liberamente</value></data>
+  <data name="MonitorsAll" xml:space="preserve"><value>su ogni monitor</value></data>
+  <data name="MonitorsChosen" xml:space="preserve"><value>solo sui monitor scelti</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>Per ogni monitor scegli quale dock appare: lo stesso ovunque o diversi. Altri dock si creano nel menu del dock in «Dock». Se scolleghi un monitor, il suo dock passa intanto sul monitor principale.</value></data>
+  <data name="MonitorAuto" xml:space="preserve"><value>automatico (secondo le condizioni)</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>principale</value></data>
+  <data name="MonitorTaken" xml:space="preserve"><value>Sul monitor {0} c'è già un dock</value></data>
+  <data name="MonitorsMenu" xml:space="preserve"><value>Distribuisci sui monitor…</value></data>
+  <data name="OpenHere" xml:space="preserve"><value>Apri i programmi sul monitor del dock</value></data>
+  <data name="RunningHere" xml:space="preserve"><value>Punti solo per le finestre su questo monitor</value></data>
+  <data name="MoveWindow" xml:space="preserve"><value>Sposta finestra</value></data>
+  <data name="ActionNextMonitor" xml:space="preserve"><value>Finestra sul monitor successivo (ovunque)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

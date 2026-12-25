@@ -17,6 +17,11 @@ namespace GirAncora
         public string BackupFolder { get; set; }
         public int? LastX { get; set; }
         public int? LastY { get; set; }
+        /// <summary>Docks auf mehreren Monitoren.</summary>
+        public MonitorMode Monitors { get; set; }
+        public System.Collections.Generic.List<MonitorDock> MonitorDocks { get; set; } = new System.Collections.Generic.List<MonitorDock>();
+        /// <summary>Zuletzt angeschlossene Monitore.</summary>
+        public System.Collections.Generic.List<string> MonitorsSeen { get; set; } = new System.Collections.Generic.List<string>();
         /// <summary>Zuletzt gezeigtes Dock; leer = Standard-Dock.</summary>
         public string ActiveDock { get; set; }
         /// <summary>Prüfsumme des Stands, den dieser PC zuletzt gelesen oder geschrieben hat.</summary>

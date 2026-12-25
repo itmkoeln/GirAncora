@@ -43,6 +43,15 @@ A procura encontra aplicações e páginas das definições do Windows. Calcula 
 
 Clique com o botão direito no centro: em **Docks** cria mais, por exemplo para trabalho e casa. Cada um pode ter um atalho próprio ou aparecer sozinho: por hora e dia, programa ativo, rede, número de monitores, Ambiente de Trabalho Remoto, bateria ou ficheiro existente, também combinados. Em **Adicionar** encontra ainda **Sequência** (vários programas por ordem, com pausas) e **Ações do sistema** como bloquear, volume ou captura.
 
+## Vários monitores
+
+Em **Definições > Monitores** escolhe entre um dock de movimento livre, um em cada monitor ou só nos monitores escolhidos. Para cada monitor escolhe o dock: o mesmo em todos ou diferentes. Crie mais docks com um clique direito no centro, em **Docks**.
+
+- Se desligar um monitor, o dock dele passa para o monitor principal e volta quando o ligar.
+- Se quiser, os programas abrem no monitor do dock e os pontos mostram apenas as janelas desse monitor.
+- **Mover janelas:** clique direito no ícone ou, em qualquer lugar, `Ctrl+Alt+Shift+M` para o monitor seguinte.
+
+
 ## Posição das janelas
 
 Cada programa pode abrir numa posição fixa: metade, quarto, terço ou medidas próprias no monitor que escolher. Defina-a nas propriedades do item (clique direito), ou coloque a janela e escolha **Memorizar a posição atual da janela**. Uma **sequência** repõe assim todo o seu espaço de trabalho com um clique.
@@ -114,8 +123,8 @@ Abra `GirAncora.slnx` no Visual Studio 2026 (carga de trabalho **Desenvolvimento
 Registe as alterações em `CHANGELOG.md` e envie uma etiqueta. O GitHub compila os ficheiros EXE, testa-os no Windows em todos os idiomas e publica-os em [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). É necessário um segredo `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.17.1
-git push origin v1.17.1
+git tag v1.18.0
+git push origin v1.18.0
 ```
 
 ## Traduzir

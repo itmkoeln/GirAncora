@@ -13,10 +13,13 @@ namespace GirAncora
     internal sealed class TrayApp : ApplicationContext
     {
         private readonly DockConfig _config;
-        private readonly DockForm _dock;
+        private readonly DockGroup _docks;
+        /// <summary>Das Dock, das immer da ist; Dialoge des Infobereichs gehören zu ihm.</summary>
+        private DockForm _dock => _docks.Main;
+        private readonly System.Windows.Forms.Timer _screens = new System.Windows.Forms.Timer { Interval = 1200 };
         private readonly IconLoader _icons;
         private readonly NotifyIcon _tray;
-        private const int TaskKey = 1000;
+        private const int TaskKey = 1000, MoveKey = 1001;
         private readonly HotkeyWindow _hotkey = new HotkeyWindow();
         private readonly SynchronizationContext _ui;
         private readonly RegisteredWaitHandle _showWait, _quitWait;
@@ -43,11 +46,19 @@ namespace GirAncora
             Policy.Current.ApplyToMachine(LocalState.Current, firstRun);
             L.Apply(_config.Settings.Language);
             _icons = new IconLoader(_ui);
-            _dock = new DockForm(_config, _icons, _ui);
-            _dock.SettingsRequested += () => OpenSettings(null);
-            _dock.SettingsPageRequested += page => _ui.Post(_ => OpenSettings(page), null);
-            _dock.ExitRequested += ExitThread;
-            _dock.Replaced += ApplyAll;
+            _docks = new DockGroup(_config, () =>
+            {
+                var dock = new DockForm(_config, _icons, _ui);
+                dock.SettingsRequested += () => OpenSettings(null, dock);
+                dock.SettingsPageRequested += page => _ui.Post(_ => OpenSettings(page, dock), null);
+                dock.ExitRequested += ExitThread;
+                dock.Replaced += ApplyAll;
+                dock.DocksChanged += () => { ApplyTriggers(); _switcher.Reset(); };
+                return dock;
+            });
+            _docks.Arrange();
+            Helpers.Place = f => { DockForm near = _docks.AtMouse; if (near.Visible) near.PlaceBeside(f); };
+            Helpers.Copied += text => _docks.AtMouse.ShowHint(L.T("ColorCopied", text), 2.5);
             Backups.Failed += folder => _ui.Post(_ => _tray.ShowBalloonTip(8000, "GirAncora", L.T("BackupFailed", folder), ToolTipIcon.Warning), null);
 
             Helpers.Ui = _ui;
@@ -57,14 +68,18 @@ namespace GirAncora
             _ui.Post(_ => NoteStore.Start(), null);
 
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
-            _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _dock.ShowDock(); };
+            _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _docks.ShowAll(); };
 
-            _hotkey.Pressed += id => { if (id == TaskKey) TaskForm.Open(true); else if (id == 1) _dock.Toggle(); else _dock.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
-            _dock.DocksChanged += () => { ApplyTriggers(); _switcher.Reset(); };
-            _switcher = new DockSwitcher(() => _config, _ui, id => { if (!_dock.IsDisposed) _dock.SwitchWhenIdle(id); });
+            _hotkey.Pressed += id => { if (id == TaskKey) TaskForm.Open(true); else if (id == MoveKey) WindowPlacer.ToNextMonitor(); else if (id == 1) _docks.Toggle(); else _docks.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
+            _switcher = new DockSwitcher(() => _config, _ui, id =>
+            {
+                // Bei Docks auf mehreren Monitoren folgen nur die, die auf "automatisch" stehen.
+                if (LocalState.Current.Monitors != MonitorMode.One) { LocalState.Current.ActiveDock = id; LocalState.Current.Save(); }
+                _docks.Each(d => d.SwitchWhenIdle(id));
+            });
             ApplyTriggers();
             _showWait = ThreadPool.RegisterWaitForSingleObject(showEvent,
-                (s, t) => _ui.Post(_ => _dock.ShowDock(), null), null, Timeout.Infinite, false);
+                (s, t) => _ui.Post(_ => _docks.ShowAll(), null), null, Timeout.Infinite, false);
             _quitWait = ThreadPool.RegisterWaitForSingleObject(quitEvent, (s, t) => _ui.Post(_ => ExitThread(), null), null, Timeout.Infinite, true);
 
             SystemEvents.UserPreferenceChanged += OnPreferenceChanged;
@@ -78,12 +93,13 @@ namespace GirAncora
             _daily.Tick += (s, e) => { CheckUpdates(); ShowTip(); };
             _policyTimer = new System.Threading.Timer(CheckPolicy, null, TimeSpan.FromMinutes(10), TimeSpan.FromMinutes(10));
             _daily.Start();
+            _screens.Tick += (s, e) => { if (_dock.DialogOpen) return; _screens.Stop(); if (!_dock.IsDisposed) _docks.Arrange(); };
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
             else if (!firstRun && before < 4 && LocalState.Current.TourSeen == TourForm.Edition) { var keys = new ShortcutMap(_config.Settings.Shortcuts); _tray.ShowBalloonTip(15000, L.T("KeysChangedTitle"), L.T("KeysChanged", keys[DockAction.Search], keys[DockAction.EditItem], keys[DockAction.RemoveItem]), ToolTipIcon.Info); }
             else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", HotkeyText()), ToolTipIcon.Info);
             if (!startHidden || _config.Settings.ShowAtStartup) _ui.Post(_ =>
             {
-                _dock.ShowDock(quiet: startHidden);
+                _docks.ShowAll(startHidden);
                 // Nicht beim Windows-Start stören, sondern erst, wenn der Benutzer das Programm selbst öffnet.
                 if (!startHidden && !LocalState.Current.SetupDone) _dock.RunSetup(firstRun);
                 if (LocalState.Current.TourSeen != TourForm.Edition)
@@ -100,18 +116,19 @@ namespace GirAncora
         {
             if (e.Category == UserPreferenceCategory.General || e.Category == UserPreferenceCategory.Color
                 || e.Category == UserPreferenceCategory.VisualStyle || e.Category == UserPreferenceCategory.Accessibility)
-                _ui.Post(_ => { if (!_dock.IsDisposed) _dock.ThemeChanged(); }, null);
+                _ui.Post(_ => _docks.Each(d => d.ThemeChanged()), null);
         }
 
         private string HotkeyText() { return new ShortcutMap(_config.Settings.Shortcuts)[DockAction.ToggleDock].ToString(); }
 
-        private void OnScreensChanged(object sender, EventArgs e) { _ui.Post(_ => { if (!_dock.IsDisposed) _dock.ScreensChanged(); }, null); }
+        /// <summary>Gleich und noch einmal kurz darauf: Beim An- und Abstecken meldet Windows die Monitore in mehreren Schritten.</summary>
+        private void OnScreensChanged(object sender, EventArgs e) { _ui.Post(_ => { if (_dock.IsDisposed) return; _docks.Arrange(); _screens.Stop(); _screens.Start(); }, null); }
 
         private ContextMenuStrip BuildMenu()
         {
             var menu = new ContextMenuStrip();
             ThemedControls.Style(menu);
-            ToolStripItem show = menu.Items.Add(L.T("ShowDock"), null, (s, e) => _dock.ShowDock());
+            ToolStripItem show = menu.Items.Add(L.T("ShowDock"), null, (s, e) => _docks.ShowAll());
             show.Font = new Font(show.Font, FontStyle.Bold);
             menu.Items.Add(L.T("SettingsMenu"), null, (s, e) => OpenSettings());
             menu.Items.Add(L.T("AboutMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(); }));
@@ -133,12 +150,12 @@ namespace GirAncora
 
             _mouse?.Dispose();
             _mouse = s.MiddleMouse == MiddleMouseMode.Off ? null
-                : s.MiddleMouse == MiddleMouseMode.Gesture ? new MiddleMouseHook(false, _ui, _dock.StartGesture, _dock.EndGesture)
-                : new MiddleMouseHook(s.MiddleMouse == MiddleMouseMode.WithCtrl, _ui, _dock.Toggle);
+                : s.MiddleMouse == MiddleMouseMode.Gesture ? new MiddleMouseHook(false, _ui, _docks.StartGesture, _docks.EndGesture)
+                : new MiddleMouseHook(s.MiddleMouse == MiddleMouseMode.WithCtrl, _ui, _docks.Toggle);
             _gamepad?.Dispose();
-            _gamepad = s.Gamepad ? new GamepadWatcher(_ui, _dock.OnGamepad) : null;
+            _gamepad = s.Gamepad ? new GamepadWatcher(_ui, button => _docks.AtMouse.OnGamepad(button)) : null;
             _edge?.Dispose();
-            _edge = s.Edge == EdgeMode.Off ? null : new EdgeWatcher(s.Edge, _dock.Toggle);
+            _edge = s.Edge == EdgeMode.Off ? null : new EdgeWatcher(s.Edge, _docks.Toggle);
         }
 
         private void RegisterHotkeys()
@@ -149,10 +166,16 @@ namespace GirAncora
             for (int i = 0; i < keys.Count; i++)
                 if (!_hotkey.Register(i + 1, keys[i])) // 1 = öffnen, ab 2 = die Docks der Reihe nach
                     _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", keys[i].ToString()), ToolTipIcon.Warning);
-            // Ist nur die Voreinstellung belegt, stört eine Warnung mehr, als sie nützt.
-            Shortcut task = new ShortcutMap(_config.Settings.Shortcuts)[DockAction.NewTask];
-            if (TaskStore.Allowed && !_hotkey.Register(TaskKey, task) && !task.Equals(ShortcutMap.Default(DockAction.NewTask)))
-                _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", task.ToString()), ToolTipIcon.Warning);
+            if (TaskStore.Allowed) RegisterExtra(TaskKey, DockAction.NewTask);
+            if (Screen.AllScreens.Length > 1) RegisterExtra(MoveKey, DockAction.NextMonitor);
+        }
+
+        /// <summary>Ist nur die Voreinstellung belegt, stört eine Warnung mehr, als sie nützt.</summary>
+        private void RegisterExtra(int id, DockAction action)
+        {
+            Shortcut keys = new ShortcutMap(_config.Settings.Shortcuts)[action];
+            if (!_hotkey.Register(id, keys) && !keys.Equals(ShortcutMap.Default(action)))
+                _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", keys.ToString()), ToolTipIcon.Warning);
         }
 
         /// <summary>Übernimmt alle Einstellungen, auch nachdem das Dock ersetzt wurde.</summary>
@@ -163,7 +186,8 @@ namespace GirAncora
             _tray.ContextMenuStrip = BuildMenu();
             oldMenu?.Dispose();
             ApplyTriggers();
-            _dock.SettingsChanged();
+            _docks.Each(d => d.SettingsChanged());
+            _docks.Arrange();
         }
 
         /// <summary>Alle vier Sekunden außerhalb des UI-Threads: Hat ein anderer PC das Dock geändert?</summary>
@@ -185,7 +209,7 @@ namespace GirAncora
 
         private void ShowTip()
         {
-            if (!_dock.Visible || _dock.DialogOpen || !(Tips.Next(_config.Settings) is string tip)) return; // unsichtbar heißt auch: gerade Vollbild
+            if (!_docks.Visible || _dock.DialogOpen || !(Tips.Next(_config.Settings) is string tip)) return; // unsichtbar heißt auch: gerade Vollbild
             _balloonClick = null;
             _tray.ShowBalloonTip(12000, L.T("TipTitle"), tip, ToolTipIcon.Info);
         }
@@ -194,43 +218,46 @@ namespace GirAncora
         {
             Version version = await Updates.CheckIfDue();
             if (_dock.IsDisposed) return;
-            _dock.ShowUpdateDot();
+            _docks.Each(d => d.ShowUpdateDot());
             if (version == null) return;
             _balloonClick = Updates.OpenPage;
             _tray.ShowBalloonTip(10000, L.T("UpdateAvailable", version), L.T("UpdateClick"), ToolTipIcon.Info);
         }
 
-        private void OpenSettings(string page = null)
+        private void OpenSettings(string page = null, DockForm from = null)
         {
             if (_dock.DialogOpen) return;
+            DockForm dock = from != null && !from.IsDisposed ? from : _docks.AtMouse;
             _hotkey.Unregister(); // sonst ließe sich die aktuelle Kombination nicht erneut eingeben
-            _dock.RunDialog(() =>
+            dock.RunDialog(() =>
             {
                 // Hat das gezeigte Dock ein eigenes Design, bearbeitet die Seite "Aussehen" dieses.
-                DockPage own = _dock.OwnLook;
+                DockPage own = dock.OwnLook;
                 Settings shown = _config.Settings.Clone();
                 if (own != null) { shown.Design = own.Design.Value; shown.BackOpacity = own.EffectiveOpacity; }
-                using (var form = new SettingsForm(shown))
+                using (var form = new SettingsForm(shown, _config))
                 {
-                    form.TransparencyChanged += percent => _dock.PreviewTransparency(percent);
-                    form.DesignChanged += design => _dock.PreviewDesign(design);
-                    _dock.PlaceBeside(form);
+                    form.TransparencyChanged += percent => Preview(own, d => d.PreviewTransparency(percent));
+                    form.DesignChanged += design => Preview(own, d => d.PreviewDesign(design));
+                    dock.PlaceBeside(form);
                     if (page != null) form.Open(page);
-                    bool ok = form.ShowDialog(_dock.Visible ? _dock : null) == DialogResult.OK;
-                    if (!ok) { _dock.PreviewDesign(null); _dock.PreviewTransparency(null); RegisterHotkeys(); return; }
+                    bool ok = form.ShowDialog(dock.Visible ? dock : null) == DialogResult.OK;
+                    if (!ok) { Preview(own, d => { d.PreviewDesign(null); d.PreviewTransparency(null); }); RegisterHotkeys(); return; }
                     if (own != null)
                     {
                         own.Design = form.Result.Design; own.Opacity = form.Result.BackOpacity;
                         form.Result.Design = _config.Settings.Design; form.Result.BackOpacity = _config.Settings.BackOpacity;
                     }
                     _config.Settings = form.Result;
-                    _dock.PreviewDesign(null);
-                    _dock.PreviewTransparency(null);
-                    _dock.SaveConfig();
+                    Preview(own, d => { d.PreviewDesign(null); d.PreviewTransparency(null); });
+                    dock.SaveConfig();
                     ApplyAll();
                 }
             });
         }
+
+        /// <summary>Vorschau auf allen Docks, die dasselbe Aussehen teilen.</summary>
+        private void Preview(DockPage own, Action<DockForm> show) { _docks.Each(d => { if (d.OwnLook == own) show(d); }); }
 
         protected override void ExitThreadCore()
         {
@@ -249,7 +276,8 @@ namespace GirAncora
             _edge?.Dispose();
             _hotkey.Dispose();
             _icons.Dispose();
-            _dock.Dispose();
+            _screens.Dispose();
+            _docks.Dispose();
             _tray.Dispose();
             base.ExitThreadCore();
         }

@@ -43,6 +43,15 @@ Die Suche findet Apps und Seiten der Windows-Einstellungen. Sie rechnet (`12*7`,
 
 Rechtsklick auf die Mitte: Unter **Docks** legst du weitere an, zum Beispiel für Arbeit und Privat. Jedes kann eine eigene Taste haben oder von selbst erscheinen: nach Uhrzeit und Wochentag, aktivem Programm, Netzwerk, Zahl der Monitore, Remotedesktop, Akkubetrieb oder einer vorhandenen Datei, auch kombiniert. Unter **Hinzufügen** findest du außerdem **Ablauf** (mehrere Programme nacheinander, mit Pausen) und **Systemaktionen** wie Sperren, Lautstärke oder Bildschirmfoto.
 
+## Mehrere Monitore
+
+Unter **Einstellungen > Monitore** legst du fest, ob ein Dock frei beweglich ist, auf jedem Monitor eines liegt oder nur auf ausgewählten. Je Monitor wählst du das Dock: überall dasselbe oder verschiedene. Weitere Docks legst du per Rechtsklick auf die Mitte unter **Docks** an.
+
+- Steckst du einen Monitor ab, wandert sein Dock auf den Hauptmonitor und kehrt beim Anstecken zurück.
+- Auf Wunsch öffnen Programme auf dem Monitor des Docks, und die Punkte zeigen nur Fenster auf diesem Monitor.
+- **Fenster verschieben:** Rechtsklick auf das Symbol oder überall `Strg+Alt+Umschalt+M` für den nächsten Monitor.
+
+
 ## Fensterplätze
 
 Jedes Programm kann an einem festen Platz öffnen: Hälfte, Viertel, Drittel oder eigene Maße auf einem Monitor deiner Wahl. Einstellen unter **Rechtsklick > Eigenschaften**, oder das Fenster zurechtschieben und **Aktuellen Fensterplatz merken** wählen. Ein **Ablauf** stellt so mit einem Klick den ganzen Arbeitsplatz her.
@@ -114,8 +123,8 @@ Rechtsklick auf die Dockmitte, **Hilfe > Fehler melden…**. Du siehst den Beric
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.17.1
-git push origin v1.17.1
+git tag v1.18.0
+git push origin v1.18.0
 ```
 
 ## Übersetzen

@@ -9,23 +9,23 @@ namespace GirAncora
     /// <summary>Startet Einträge außerhalb des UI-Threads, damit langsame Netzlaufwerke das Dock nicht blockieren.</summary>
     internal static class Launcher
     {
-        public static void Start(DockItem item, bool asAdmin, Action<string> onError)
+        public static void Start(DockItem item, bool asAdmin, Action<string> onError, int monitor = 0)
         {
             Native.AllowSetForegroundWindow(-1);
-            var thread = new Thread(() => Run(item, asAdmin, onError)) { IsBackground = true };
+            var thread = new Thread(() => Run(item, asAdmin, onError, monitor)) { IsBackground = true };
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
         }
 
         /// <summary>Startet im aufrufenden Thread (STA).</summary>
-        public static void Run(DockItem item, bool asAdmin, Action<string> onError)
+        public static void Run(DockItem item, bool asAdmin, Action<string> onError, int monitor = 0)
         {
             string target = item.ExpandedTarget;
             if (target.Length == 0) { onError(L.T("NoTarget", item.Name)); return; }
             string args = Environment.ExpandEnvironmentVariables(item.Arguments ?? "");
             string dir = Environment.ExpandEnvironmentVariables(item.WorkingDirectory ?? "");
             bool admin = asAdmin || item.RunAsAdmin;
-            var before = item.Place == null ? null : new System.Collections.Generic.HashSet<IntPtr>(System.Linq.Enumerable.Select(AppWindows.All(), w => w.Handle));
+            var before = item.Place == null && monitor == 0 ? null : new System.Collections.Generic.HashSet<IntPtr>(System.Linq.Enumerable.Select(AppWindows.All(), w => w.Handle));
             try
             {
                 var info = new ProcessStartInfo(target, args) { UseShellExecute = true };
@@ -33,7 +33,7 @@ namespace GirAncora
                 else if (Path.IsPathRooted(target) && File.Exists(target)) info.WorkingDirectory = Path.GetDirectoryName(target);
                 if (admin) info.Verb = "runas";
                 using (Process.Start(info)) { }
-                if (before != null) WindowPlacer.PlaceNew(item, before);
+                if (before != null) WindowPlacer.PlaceNew(item, before, monitor);
             }
             catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) { /* UAC-Abfrage abgebrochen */ }
             catch (Exception ex) { onError(L.T("StartFailed", item.Name) + "\n\n" + ex.Message); }

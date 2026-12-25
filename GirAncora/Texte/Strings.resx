@@ -557,6 +557,20 @@
   <data name="HoverGrow" xml:space="preserve"><value>grows</value></data>
   <data name="HoverShrink" xml:space="preserve"><value>shrinks slightly</value></data>
   <data name="HoverNone" xml:space="preserve"><value>stays the same size</value></data>
+  <data name="PageMonitors" xml:space="preserve"><value>Monitors</value></data>
+  <data name="MonitorsMode" xml:space="preserve"><value>Show docks</value></data>
+  <data name="MonitorsOne" xml:space="preserve"><value>one dock, freely movable</value></data>
+  <data name="MonitorsAll" xml:space="preserve"><value>on every monitor</value></data>
+  <data name="MonitorsChosen" xml:space="preserve"><value>only on selected monitors</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>For each monitor you choose which dock appears there: the same everywhere or different ones. Create more docks in the dock's menu under “Docks”. If you unplug a monitor, its dock moves to the main monitor in the meantime.</value></data>
+  <data name="MonitorAuto" xml:space="preserve"><value>automatic (by conditions)</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>main monitor</value></data>
+  <data name="MonitorTaken" xml:space="preserve"><value>Monitor {0} already has a dock</value></data>
+  <data name="MonitorsMenu" xml:space="preserve"><value>Spread across monitors…</value></data>
+  <data name="OpenHere" xml:space="preserve"><value>Open programs on the dock's monitor</value></data>
+  <data name="RunningHere" xml:space="preserve"><value>Dots only for windows on this monitor</value></data>
+  <data name="MoveWindow" xml:space="preserve"><value>Move window</value></data>
+  <data name="ActionNextMonitor" xml:space="preserve"><value>Window to the next monitor (anywhere)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>
