@@ -76,6 +76,7 @@ namespace GirAncora
         private static readonly string FontName = new[] { "Segoe Fluent Icons", "Segoe MDL2 Assets" }.FirstOrDefault(n => FontFamily.Families.Any(f => f.Name == n));
         private static Dictionary<string, char> _map;
         private static string _language;
+        private static Font _font;
 
         private static Dictionary<string, char> Build()
         {
@@ -103,8 +104,8 @@ namespace GirAncora
             if (_map == null || _language != language) { _map = Build(); _language = language; }
             if (!_map.TryGetValue(item.Text, out char glyph)) return;
             float size = item.Height * 0.52f;
-            using (var font = new Font(FontName, size, FontStyle.Regular, GraphicsUnit.Pixel))
-                TextRenderer.DrawText(g, glyph.ToString(), font, new Rectangle(0, 0, (int)(item.Height * 1.15f), item.Height), color, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
+            if (_font == null || _font.Size != size) _font = new Font(FontName, size, FontStyle.Regular, GraphicsUnit.Pixel); // je Skalierung einmal
+            TextRenderer.DrawText(g, glyph.ToString(), _font, new Rectangle(0, 0, (int)(item.Height * 1.15f), item.Height), color, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
         }
     }
 }

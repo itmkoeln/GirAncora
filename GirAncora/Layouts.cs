@@ -405,12 +405,12 @@ namespace GirAncora
         private readonly TextBox _name = new TextBox { Width = 434 };
         private readonly ShortcutBox _key = new ShortcutBox(true) { Width = 200 };
         private readonly Button _auto = new Button { Width = 434, Height = 30, TextAlign = ContentAlignment.MiddleLeft, UseMnemonic = false };
-        private readonly LayoutPreview _preview = new LayoutPreview { Width = 434, Height = 130, Margin = new Padding(3, 8, 3, 6) };
+        private readonly LayoutPreview _preview = new LayoutPreview { Width = 434, Height = 118, Margin = new Padding(3, 8, 3, 6) };
         private readonly TextBox _open = new TextBox { Width = 380 };
         private readonly ComboBox _profile = new ComboBox { Width = 200 };
         private readonly Label _openHead = Head(""), _openHint = Hint("");
         private readonly FlowLayoutPanel _openRow = Row(), _profileRow = Row();
-        private readonly ListBox _windows = new ListBox { Width = 434, Height = 92, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle };
+        private readonly ListBox _windows = new ListBox { Width = 434, Height = 70, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle };
         private readonly FlowLayoutPanel _right = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.TopDown, WrapContents = false, Margin = Padding.Empty };
         private readonly Button _remove, _up, _down, _drop, _refresh, _place, _browse;
         private bool _loading;

@@ -619,7 +619,7 @@ $neu = ([xml](Get-Content (Join-Path $lokal 'Local.xml') -Raw)).LocalState.Layou
 if (@($neu.Window.Name) -match '\\') { Mangel "Im Layout steht ein Fenstertitel: $($neu.Window.Name -join ', ')" }
 if (-not $neu -or @($neu.Window | Where-Object Target -match 'msinfo32|regedit').Count -ne 2) { Mangel 'Das neue Layout wurde nicht gespeichert.' } else { Write-Host 'OK: Layout gespeichert' }
 # Inhalte: Der Explorer mit dem falschen Ordner bleibt, der richtige kommt dazu; Zeitplan startet von selbst
-$soll = Join-Path $env:TEMP 'Layoutordner'; New-Item -ItemType Directory -Force $soll | Out-Null; Beenden
+$soll = Join-Path $env:PUBLIC 'Layoutordner'; New-Item -ItemType Directory -Force $soll | Out-Null; Beenden
 $um = (Get-Date).AddMinutes(1).ToString('HH:mm'); $explorerZahl = { @((New-Object -ComObject Shell.Application).Windows()).Count }
 Lokal "<Layouts><WindowLayout Id=`"buero`" Name=`"Büro`" Time=`"$um`" Days=`"127`" AutoStart=`"true`"><Window Name=`"Explorer`" Target=`"C:\Windows\explorer.exe`"><Place Monitor=`"1`" Left=`"0`" Top=`"0`" Width=`"50`" Height=`"100`" /><Open>$soll</Open></Window><Window Name=`"Registry`" Target=`"C:\Windows\regedit.exe`"><Place Monitor=`"1`" Left=`"50`" Top=`"0`" Width=`"50`" Height=`"100`" /></Window></WindowLayout><WindowLayout Id=`"werk`" Name=`"Werkstatt`"><Window Name=`"Info`" Target=`"C:\Windows\System32\msinfo32.exe`"><Place Monitor=`"1`" Left=`"0`" Top=`"0`" Width=`"50`" Height=`"100`" /></Window><Window Name=`"Registry`" Target=`"C:\Windows\regedit.exe`"><Place Monitor=`"1`" Left=`"50`" Top=`"0`" Width=`"50`" Height=`"100`" /></Window></WindowLayout></Layouts>"
 Start-Process explorer.exe $env:windir; Start-Sleep 4; $vorher = & $explorerZahl; Starten; Start-Sleep 95; Bild 'layout-5-zeitplan'; InsLog 'layout-5-zeitplan'
@@ -628,7 +628,7 @@ if ($ordner1.Count -ne 1 -or (& $explorerZahl) -ne $vorher + 1) { Mangel "Der Ze
     $r = [Test.Maus+RECT]::new(); [Test.Maus]::GetWindowRect([IntPtr]$ordner1[0].HWND, [ref]$r) | Out-Null; Write-Host "Layout Ordner: $($r.L)-$($r.R)"
     if ([Math]::Abs($r.L - $flaeche.Left) -gt 12 -or [Math]::Abs($r.R - $flaeche.Left - $halb) -gt 12) { Mangel 'Der Ordner steht nicht in der linken Hälfte.' } else { Write-Host 'OK: Layout nach Zeitplan mit Ordner' } }
 MenueMitte2 '{HOME}{DOWN}{DOWN}{RIGHT}{UP}{ENTER}'; Bild 'layout-6-verwalten'; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'LayoutsTitle')); if ($h -eq [IntPtr]::Zero) { Mangel 'Die Layout-Verwaltung geht nicht auf.' }
-Tippen '{TAB 9} '; InsLog 'layout-6-verwalten'; Zu; Zu
+InsLog 'layout-6-verwalten'; Zu; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'LayoutsTitle')) -ne [IntPtr]::Zero) { Mangel 'Esc schließt die Layout-Verwaltung nicht.' }
 (New-Object -ComObject Shell.Application).Windows() | ForEach-Object { $_.Quit() }; Start-Sleep 1
 # Suche: Layout als Treffer, Anfangsbuchstaben; das Gewählte wird gemerkt
 Start-Process msinfo32.exe; WartenAuf 'System Information' | Out-Null
