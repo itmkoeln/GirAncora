@@ -121,7 +121,7 @@ namespace GirAncora
             Weather.Changed += AgendaChanged;
             Agenda.Changed += AgendaChanged;
             TaskStore.Changed += AgendaChanged;
-            _menu.Closed += (s, e) => { _menuOpen = false; _giveBackAt = DateTime.UtcNow.AddMilliseconds(400); };
+            _menu.Closed += (s, e) => { _menuOpen = false; _menuClosed = DateTime.UtcNow; _giveBackAt = DateTime.UtcNow.AddMilliseconds(400); };
             IntPtr force = Handle; // Fenster sofort anlegen, damit Post/Invoke von Anfang an funktionieren
         }
 
@@ -830,6 +830,7 @@ namespace GirAncora
 
         private static bool _conflict;
         private static DateTime _askAgain;
+        private DateTime _menuClosed;
 
         /// <summary>Dock wurde durch ein anderes ersetzt (Import, Ordnerwechsel, anderer PC).</summary>
         public event Action Replaced;
@@ -858,7 +859,7 @@ namespace GirAncora
         /// </summary>
         public void Synchronize(bool changed)
         {
-            if (DialogOpen || _menuOpen || _dragging || DateTime.UtcNow < _askAgain) return;
+            if (DialogOpen || _menuOpen || _dragging || DateTime.UtcNow < _askAgain || DateTime.UtcNow < _menuClosed.AddSeconds(2)) return; // der gewählte Menüpunkt wird erst nach dem Schließen ausgeführt
             if (!_conflict && changed && Local.Unsaved) { SaveConfig(); if (!_conflict) return; } // offline Geändertes nachtragen
             if (!_conflict)
             {
