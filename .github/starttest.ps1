@@ -253,7 +253,8 @@ Write-Host 'OK: Desktop-Ebene'
 
 # Beim Fensterwechsel darf das Dock auch nicht für ein einzelnes Bild aufblitzen
 $eigene = $Exe; $alt = Join-Path $env:TEMP 'GirAncora-1.19.0-x64.exe'; Invoke-WebRequest 'https://github.com/itmkoeln/GirAncora-Releases/releases/download/v1.19.0/GirAncora-1.19.0-x64.exe' -OutFile $alt
-foreach ($wer in $alt, $eigene) {
+$ganzalt = Join-Path $env:TEMP 'GirAncora-1.18.0-x64.exe'; Invoke-WebRequest 'https://github.com/itmkoeln/GirAncora-Releases/releases/download/v1.18.0/GirAncora-1.18.0-x64.exe' -OutFile $ganzalt
+foreach ($wer in $ganzalt, $alt) {
     $Exe = $wer; Starten; $dock = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')
     Start-Process notepad.exe; Start-Sleep 4; $a = [Test.Maus]::GetForegroundWindow(); [Test.Maus]::ShowWindow($a, 3) | Out-Null
     $f = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.WindowState = 'Maximized'; `$f.Text = 'Wechselfenster'; `$f.ShowDialog()"
