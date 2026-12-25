@@ -306,12 +306,12 @@ namespace GirAncora
         /// <summary>
         /// Der Desktop ist aktiv. Hoch muss das Dock nur, wenn der Desktop es wirklich verdeckt (Win+D); aktiv wird er auch kurz,
         /// wenn eine Benachrichtigung oder ein Fenster verschwindet, und dann läge das Dock sonst über allen Programmen.
-        /// Gefragt wird, was an der Stelle zu sehen ist: Die Fensterliste nennt bei "Desktop anzeigen" eine andere Reihenfolge.
         /// </summary>
         private void FollowDesktop()
         {
-            if (!_mayRise) { if (IsDesktop(TopAt(_center))) StayOnTop(); return; }
-            if (_raised) return;
+            // Auch ein schon angehobenes Dock: Windows legt den Desktop bei Win+D mitunter erst danach darüber.
+            if (DesktopAbove() && IsDesktop(TopAt(_center))) { StayOnTop(); return; }
+            if (!_mayRise || _raised) return;
             // Sind rund ums Dock wieder Programme zu sehen, gehört es dahinter.
             Rectangle b = DockBounds;
             foreach (Point corner in new[] { new Point(b.Left + 2, b.Top + 2), new Point(b.Right - 3, b.Top + 2), new Point(b.Left + 2, b.Bottom - 3), new Point(b.Right - 3, b.Bottom - 3) })
@@ -319,6 +319,15 @@ namespace GirAncora
                 IntPtr top = TopAt(corner);
                 if (top != IntPtr.Zero && top != Handle && !IsDesktop(top) && AppWindows.IsAppWindow(top)) { SendBehind(); return; }
             }
+        }
+
+        /// <summary>Liegt der Desktop in der Fensterreihenfolge über dem Dock?</summary>
+        private bool DesktopAbove()
+        {
+            int left = 3000;
+            for (IntPtr h = Native.GetWindow(Handle, 3); h != IntPtr.Zero && left-- > 0; h = Native.GetWindow(h, 3))
+                if (Native.IsWindowVisible(h) && IsDesktop(h) && Native.GetWindowRect(h, out Native.RECT r) && Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom).Contains(_center)) return true;
+            return false;
         }
 
         private static IntPtr TopAt(Point p) { return Native.GetAncestor(Native.WindowFromPoint(new Native.POINT(p.X, p.Y)), 2); }
@@ -572,7 +581,7 @@ namespace GirAncora
             }
             if (front != _allowedOver && front != Handle) _allowedOver = IntPtr.Zero;
             // "Desktop anzeigen" hebt den Desktop oft erst nach dem Fokuswechsel, und danach kommen Fenster auch ohne Fokus zurück.
-            if (OnDesktop && !_raised && front == _lastForeground && !DialogOpen && !_menuOpen && Native.ClassOf(front) is string shell && (shell == "Progman" || shell == "WorkerW")) FollowDesktop();
+            if (OnDesktop && front == _lastForeground && !DialogOpen && !_menuOpen && Native.ClassOf(front) is string shell && (shell == "Progman" || shell == "WorkerW")) FollowDesktop();
             if (front != _lastForeground)
             {
                 _lastForeground = front;
