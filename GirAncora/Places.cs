@@ -132,8 +132,9 @@ namespace GirAncora
         }
 
         /// <summary>Wartet bis zu 20 s auf das Fenster, das nach dem Start neu dazukommt, und setzt es an seinen Platz. Eigener STA-Thread.</summary>
-        public static void PlaceNew(DockItem item, HashSet<IntPtr> before)
+        public static void PlaceNew(DockItem item, HashSet<IntPtr> before, int monitor = 0)
         {
+            if (item.Place == null) { BringNew(item, before, monitor); return; }
             WindowPlace place = item.Place.Copy();
             if (place.Monitor == 0) { Screen here = Screen.FromPoint(Cursor.Position); place.Monitor = Screens().FindIndex(s => s.DeviceName == here.DeviceName) + 1; } // gemeint ist der Moment des Klicks
             var thread = new Thread(() =>
@@ -160,6 +161,57 @@ namespace GirAncora
                 }
                 catch (Exception ex) { ErrorLog.Write(ex); }
             }) { IsBackground = true, Name = "Fensterplatz" };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+        }
+
+        /// <summary>Ohne festen Platz: Das neue Fenster behält seine Größe im Verhältnis und kommt nur auf den Monitor des Docks.</summary>
+        private static void BringNew(DockItem item, HashSet<IntPtr> before, int monitor)
+        {
+            InBackground(() =>
+            {
+                if (AppWindows.Resolve(item) == null) return; // Dokument oder Webadresse: Welches Fenster gemeint ist, lässt sich nicht sagen
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                while (clock.ElapsedMilliseconds < 15000)
+                {
+                    Thread.Sleep(120);
+                    IntPtr window = AppWindows.Find(item).Select(w => w.Handle).FirstOrDefault(w => !before.Contains(w) && (clock.ElapsedMilliseconds > 6000 || (Native.GetWindowLong(w, -16) & 0x40000) != 0));
+                    if (window == IntPtr.Zero) continue;
+                    for (int i = 0; i < 2; i++) // manche Programme springen kurz danach an ihren gemerkten Platz
+                    {
+                        if (Monitors.NumberOf(Screen.FromHandle(window)) != monitor) Move(window, monitor);
+                        Thread.Sleep(700);
+                    }
+                    return;
+                }
+            });
+        }
+
+        /// <summary>Verschiebt ein Fenster auf den Monitor mit dieser Nummer, Lage und Größe im Verhältnis; maximiert bleibt maximiert.</summary>
+        public static void MoveTo(IntPtr window, int monitor) { InBackground(() => { Move(window, monitor); AppWindows.Activate(window); }); }
+
+        private static void Move(IntPtr window, int monitor)
+        {
+            if (Native.IsIconic(window)) { Native.ShowWindow(window, 9); Thread.Sleep(200); }
+            WindowPlace place = Read(window);
+            if (place == null) return;
+            place.Monitor = monitor;
+            Apply(window, place);
+        }
+
+        /// <summary>Das aktive Fenster einen Monitor weiter nach rechts, vom letzten wieder zum ersten.</summary>
+        public static void ToNextMonitor()
+        {
+            if (Screen.AllScreens.Length < 2) return;
+            IntPtr window = AppWindows.All().Select(w => w.Handle).FirstOrDefault(w => !Native.IsIconic(w)); // von oben nach unten
+            if (window == IntPtr.Zero) return;
+            int now = Monitors.NumberOf(Screen.FromHandle(window));
+            MoveTo(window, now % Screen.AllScreens.Length + 1);
+        }
+
+        private static void InBackground(Action work)
+        {
+            var thread = new Thread(() => { try { work(); } catch (Exception ex) { ErrorLog.Write(ex); } }) { IsBackground = true, Name = "Fensterplatz" };
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
         }

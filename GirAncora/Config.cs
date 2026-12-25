@@ -179,6 +179,11 @@ namespace GirAncora
         /// <summary>Nachbarn rücken zur Seite.</summary>
         public bool AnimateRoom { get; set; } = true;
 
+        /// <summary>Neue Fenster auf den Monitor holen, auf dem das Dock liegt.</summary>
+        public bool OpenHere { get; set; }
+        /// <summary>Punkte und Fensterwahl nur für Fenster auf dem Monitor des Docks.</summary>
+        public bool RunningHere { get; set; }
+
         /// <summary>Hält auch von Hand geänderte Werte in brauchbaren Grenzen.</summary>
         public void Normalize()
         {

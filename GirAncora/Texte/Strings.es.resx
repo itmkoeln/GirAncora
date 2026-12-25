@@ -557,6 +557,20 @@
   <data name="HoverGrow" xml:space="preserve"><value>crece</value></data>
   <data name="HoverShrink" xml:space="preserve"><value>se reduce ligeramente</value></data>
   <data name="HoverNone" xml:space="preserve"><value>no cambia de tamaño</value></data>
+  <data name="PageMonitors" xml:space="preserve"><value>Monitores</value></data>
+  <data name="MonitorsMode" xml:space="preserve"><value>Mostrar docks</value></data>
+  <data name="MonitorsOne" xml:space="preserve"><value>un dock, de movimiento libre</value></data>
+  <data name="MonitorsAll" xml:space="preserve"><value>en cada monitor</value></data>
+  <data name="MonitorsChosen" xml:space="preserve"><value>solo en los monitores elegidos</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>Para cada monitor eliges qué dock aparece: el mismo en todos o distintos. Crea más docks en el menú del dock, en «Docks». Si desconectas un monitor, su dock pasa mientras tanto al monitor principal.</value></data>
+  <data name="MonitorAuto" xml:space="preserve"><value>automático (según condiciones)</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>principal</value></data>
+  <data name="MonitorTaken" xml:space="preserve"><value>En el monitor {0} ya hay un dock</value></data>
+  <data name="MonitorsMenu" xml:space="preserve"><value>Repartir entre monitores…</value></data>
+  <data name="OpenHere" xml:space="preserve"><value>Abrir los programas en el monitor del dock</value></data>
+  <data name="RunningHere" xml:space="preserve"><value>Puntos solo para ventanas de este monitor</value></data>
+  <data name="MoveWindow" xml:space="preserve"><value>Mover ventana</value></data>
+  <data name="ActionNextMonitor" xml:space="preserve"><value>Ventana al siguiente monitor (en cualquier lugar)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

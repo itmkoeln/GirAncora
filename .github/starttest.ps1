@@ -704,6 +704,30 @@ if (-not $ort) { Mangel 'Am Zettel fehlt der Knopf für den Ablageort.' } else {
 }
 Beenden; if (-not $server.HasExited) { Stop-Process $server -Force }; Remove-Item (Join-Path $lokal 'Notes.xml*'), (Join-Path $daten 'SharedNotes.xml*') -Force -ErrorAction Ignore
 
+# Monitore: auf dem Build-Rechner gibt es nur einen, also Verteilung mit fehlenden Monitoren, Gast und Einstellungsseite
+$kennung = '\\?\DISPLAY#WEG#1'
+$seiten = "<Docks>$(Seite 'm' 'Medien' '' '' '<DockItem Kind="System" Name="Lineal"><Target>Ruler</Target></DockItem>')</Docks>"
+Set-Content $datei $agendadock.Replace('</GirAncora>', "$seiten</GirAncora>") -Encoding utf8
+Lokal "<Monitors>All</Monitors><MonitorDocks><MonitorDock Key=`"$kennung`" On=`"true`" Dock=`"m`" X=`"50`" Y=`"50`" /></MonitorDocks>"
+Starten; Bild 'monitor-1-alle'; $stand = Get-Content (Join-Path $lokal 'Local.xml') -Raw; Write-Host ([regex]::Match($stand, '(?s)<MonitorDocks>.*</MonitorsSeen>').Value)
+$echt = [regex]::Matches($stand, '<string>(.*?)</string>') | ForEach-Object { $_.Groups[1].Value }
+if (@($echt).Count -ne [System.Windows.Forms.Screen]::AllScreens.Count -or $echt -notlike '*DISPLAY#*') { Mangel "Kennung des Monitors fehlt oder ist unbrauchbar: $echt" } else { Write-Host 'OK: Kennung des Monitors' }
+if ([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora 2') -ne [IntPtr]::Zero) { Mangel 'Ein nie gesehener Monitor bringt ein zweites Dock.' }
+Beenden
+Lokal "<Monitors>Chosen</Monitors><MonitorDocks><MonitorDock Key=`"$echt`" On=`"true`" Dock=`"`" X=`"30`" Y=`"45`" /><MonitorDock Key=`"$kennung`" On=`"true`" Dock=`"m`" X=`"50`" Y=`"50`" /></MonitorDocks><MonitorsSeen><string>$echt</string><string>$kennung</string></MonitorsSeen>"
+Starten; Bild 'monitor-2-gast'; InsLog 'monitor-2-gast'
+$zwei = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora 2')
+if ($zwei -eq [IntPtr]::Zero) { Mangel 'Das Dock des abgesteckten Monitors ist nicht auf dem Hauptmonitor.' } else {
+    $r = [Test.Maus+RECT]::new(); [Test.Maus]::GetWindowRect($zwei, [ref]$r) | Out-Null; [Test.Maus]::SetCursorPos([int](($r.L + $r.R) / 2), [int](($r.T + $r.B) / 2)) | Out-Null; Start-Sleep 1
+    Write-Host 'OK: Dock eines abgesteckten Monitors' }
+$ui = Oberflaeche; $r = $ui.Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep 1
+[Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Bild 'monitor-3-menue'; [System.Windows.Forms.SendKeys]::SendWait('{HOME}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{ENTER}'); Start-Sleep 3
+$f = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle'))
+if ($f -eq [IntPtr]::Zero) { Bild 'monitor-4-fehlt'; InsLog 'monitor-4-fehlt'; Mangel 'Die Einstellungen gehen bei verteilten Docks nicht auf.' } else {
+    Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($f)) (Text 'de' 'PageMonitors')); Pruefen 'monitor-4-einstellungen'; InsLog 'monitor-4-einstellungen'; Tippen '{ENTER}'; Start-Sleep 2
+    $stand = Get-Content (Join-Path $lokal 'Local.xml') -Raw; if ($stand -notmatch '<Monitors>Chosen' -or $stand -notmatch 'Dock="m"') { Mangel 'Die Monitor-Einstellungen gehen beim Speichern verloren.' } else { Write-Host 'OK: Monitor-Einstellungen' } }
+Beenden
+
 # Tempo und Speicher, zum Vergleich auch die vorige Version und andere Einstellungen der Laufzeit
 function Messen($name, $programm, $umgebung) {
     Lokal ''; Set-Content $datei $agendadock -Encoding utf8

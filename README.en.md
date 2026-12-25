@@ -43,6 +43,15 @@ Search finds apps and pages of Windows Settings. It calculates (`12*7`, `200+10%
 
 Right-click the center: under **Docks** you can create more, for example for work and private use. Each can have its own shortcut or appear by itself: by time and weekday, active program, network, number of monitors, Remote Desktop, battery or an existing file, also combined. Under **Add** you will also find **Sequence** (several programs in order, with pauses) and **System actions** such as lock, volume or screenshot.
 
+## Multiple monitors
+
+Under **Settings > Monitors** you choose between one freely movable dock, one on every monitor, or docks on selected monitors only. For each monitor you pick the dock: the same everywhere or different ones. Create more docks by right-clicking the center, under **Docks**.
+
+- If you unplug a monitor, its dock moves to the main monitor and returns when you plug it back in.
+- Optionally, programs open on the dock's monitor, and dots only show windows on that monitor.
+- **Moving windows:** right-click the icon, or press `Ctrl+Alt+Shift+M` anywhere for the next monitor.
+
+
 ## Window positions
 
 Every program can open in a fixed position: half, quarter, third or a custom size on the monitor you choose. Set it under **Right-click > Properties**, or arrange the window and choose **Remember current window position**. A **sequence** then restores your whole workspace with one click.
@@ -114,8 +123,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.17.1
-git push origin v1.17.1
+git tag v1.18.0
+git push origin v1.18.0
 ```
 
 ## Translating

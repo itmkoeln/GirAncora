@@ -557,6 +557,20 @@
   <data name="HoverGrow" xml:space="preserve"><value>cresce</value></data>
   <data name="HoverShrink" xml:space="preserve"><value>diminui ligeiramente</value></data>
   <data name="HoverNone" xml:space="preserve"><value>mantém o tamanho</value></data>
+  <data name="PageMonitors" xml:space="preserve"><value>Monitores</value></data>
+  <data name="MonitorsMode" xml:space="preserve"><value>Mostrar docks</value></data>
+  <data name="MonitorsOne" xml:space="preserve"><value>um dock, de movimento livre</value></data>
+  <data name="MonitorsAll" xml:space="preserve"><value>em cada monitor</value></data>
+  <data name="MonitorsChosen" xml:space="preserve"><value>só nos monitores escolhidos</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>Para cada monitor escolhe que dock aparece: o mesmo em todos ou diferentes. Crie mais docks no menu do dock, em «Docks». Se desligar um monitor, o dock dele passa entretanto para o monitor principal.</value></data>
+  <data name="MonitorAuto" xml:space="preserve"><value>automático (conforme as condições)</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>principal</value></data>
+  <data name="MonitorTaken" xml:space="preserve"><value>O monitor {0} já tem um dock</value></data>
+  <data name="MonitorsMenu" xml:space="preserve"><value>Distribuir pelos monitores…</value></data>
+  <data name="OpenHere" xml:space="preserve"><value>Abrir programas no monitor do dock</value></data>
+  <data name="RunningHere" xml:space="preserve"><value>Pontos só para janelas neste monitor</value></data>
+  <data name="MoveWindow" xml:space="preserve"><value>Mover janela</value></data>
+  <data name="ActionNextMonitor" xml:space="preserve"><value>Janela para o monitor seguinte (em qualquer lugar)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

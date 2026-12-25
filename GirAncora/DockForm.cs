@@ -87,13 +87,13 @@ namespace GirAncora
         public event Action<string> SettingsPageRequested;
         public event Action ExitRequested;
         public bool DialogOpen => _dialogOpen;
-        private bool _dialogOpen;
+        private static bool _dialogOpen; // gilt für alle Docks gemeinsam
 
         public DockForm(DockConfig config, IconLoader icons, System.Threading.SynchronizationContext ui)
         {
             _config = config;
             _icons = icons;
-            _icons.Loaded += () => { if (Visible) Render(); };
+            _icons.Loaded += Redraw;
             _dockId = Local.ActiveDock ?? "";
             if (!_config.DockIds().Contains(_dockId)) _dockId = _config.DefaultId; // gelöscht, oder es gibt nur Firmen-Docks
             _path.Add(Root);
@@ -115,14 +115,12 @@ namespace GirAncora
             _watch.Tick += (s, e) => { WatchOutsideClick(); WatchPointer(); };
             _longPress.Tick += (s, e) => OnLongPress();
             _attention.Changed += AttentionChanged;
-            _media = new MediaWatcher(ui);
-            _media.Changed += () => { if (Visible) Render(); };
+            _media = _media ?? new MediaWatcher(ui);
+            _media.Changed += Redraw;
             Alarms.Tick += TimerTick;
             Weather.Changed += AgendaChanged;
             Agenda.Changed += AgendaChanged;
             TaskStore.Changed += AgendaChanged;
-            Helpers.Place = f => { if (Visible) PlaceBeside(f); };
-            Helpers.Copied += text => ShowHint(L.T("ColorCopied", text), 2.5);
             _menu.Closed += (s, e) => { _menuOpen = false; _giveBackAt = DateTime.UtcNow.AddMilliseconds(400); };
             IntPtr force = Handle; // Fenster sofort anlegen, damit Post/Invoke von Anfang an funktionieren
         }
@@ -261,7 +259,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Dispose(); Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
+                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
@@ -329,6 +327,7 @@ namespace GirAncora
         private Point InitialCenter(bool atMouse)
         {
             Point mouse = Cursor.Position;
+            if (Slot != null) return S.OpenAt == OpenPosition.Mouse && atMouse && Screen.FromPoint(mouse).DeviceName == Home.DeviceName ? mouse : SlotCenter();
             if (S.OpenAt == OpenPosition.Mouse && atMouse) return mouse;
             if (S.OpenAt == OpenPosition.Last && Local.LastX.HasValue && Local.LastY.HasValue)
             {
@@ -339,8 +338,61 @@ namespace GirAncora
             return new Point(r.X + r.Width / 2, r.Y + r.Height / 2);
         }
 
+        // ------------------------------------------------------------------ Fester Monitor
+
+        /// <summary>Gesetzt, wenn Docks auf mehreren Monitoren liegen; null = das eine, frei bewegliche Dock.</summary>
+        public MonitorDock Slot { get; private set; }
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)] public DockGroup Group { get; set; }
+        public string DockId => _dockId;
+        public Point Center => _anchor;
+        public bool IsGuest => Slot != null && Slot.Guest;
+        /// <summary>Monitor, zu dem dieses Dock gehört.</summary>
+        public Screen Home => Slot == null ? Screen.FromPoint(_anchor) : Slot.Guest ? Screen.PrimaryScreen : Monitors.Find(Slot.Key) ?? Screen.PrimaryScreen;
+
+        private Point SlotCenter() { return IsGuest && Group != null ? Group.GuestCenter(this) : Slot.Center(Home.Bounds); }
+
+        public void Assign(MonitorDock slot)
+        {
+            if (Slot == slot) return;
+            Slot = slot;
+            _dockId = slot?.Dock ?? Local.ActiveDock ?? "";
+            ReloadDock();
+        }
+
+        /// <summary>In den Einstellungen wurde diesem Monitor ein anderes Dock zugeteilt.</summary>
+        public void SyncSlot()
+        {
+            string id = Slot?.Dock ?? Local.ActiveDock ?? "";
+            if (Slot == null || id == _dockId || !_config.DockIds().Contains(id)) return;
+            _dockId = id;
+            ReloadDock();
+        }
+
+        public void GoHome() { if (Slot == null) return; _anchor = SlotCenter(); if (Visible) { Rebuild(); RefreshBackdrop(true); Render(); } }
+
+        /// <summary>Ein anderes Dock hat den gemeinsamen Inhalt geändert.</summary>
+        public void ContentChanged()
+        {
+            if (!_config.DockIds().Contains(_dockId) || _path[0] != Root) { ReloadDock(); return; }
+            if (_path.Count > 1 || Searching || _dragging) return;
+            if (!Visible) return;
+            ReadColors();
+            Rebuild();
+            Render();
+        }
+
         private void RememberPosition()
         {
+            if (Slot != null)
+            {
+                Screen now = Screen.FromPoint(_anchor);
+                if (now.DeviceName != Home.DeviceName) { Group?.Moved(this, _anchor); return; }
+                if (IsGuest || S.OpenAt == OpenPosition.Mouse) return;
+                double x = Slot.X, y = Slot.Y;
+                Slot.Remember(_anchor, now.Bounds);
+                if (Slot.X != x || Slot.Y != y) Local.Save();
+                return;
+            }
             if (Local.LastX == _anchor.X && Local.LastY == _anchor.Y) return;
             Local.LastX = _anchor.X;
             Local.LastY = _anchor.Y;
@@ -350,13 +402,22 @@ namespace GirAncora
         /// <summary>Auflösung, Taskleiste oder Monitore haben sich geändert.</summary>
         public void ScreensChanged()
         {
-            if (!Visible || DialogOpen) return;
-            if (!Screen.AllScreens.Any(s => s.Bounds.Contains(_anchor))) _anchor = InitialCenter(false);
+            if (!Visible) return;
+            if (Slot != null) { GoHome(); return; }
+            // Ist der Monitor weg, auf den Hauptmonitor; kommt er wieder, zurück an den alten Platz.
+            bool here = Screen.AllScreens.Any(s => s.Bounds.Contains(_anchor)), away = _away;
+            _away = !here || away && !Screen.AllScreens.Any(s => Local.LastX.HasValue && Local.LastY.HasValue && s.Bounds.Contains(new Point(Local.LastX.Value, Local.LastY.Value)));
+            if (!here || away && !_away) _anchor = InitialCenter(false);
             Rebuild();
+            RefreshBackdrop(true);
+            Render();
         }
+
+        private bool _away; // Monitor des Docks ist abgesteckt
 
         private void ShowAt(Point center, bool quiet)
         {
+            if (Slot != null) { string own = Slot.Dock ?? Local.ActiveDock ?? ""; if (own != _dockId && _config.DockIds().Contains(own)) { _dockId = own; _path.Clear(); _path.Add(Root); } }
             _path.RemoveRange(1, _path.Count - 1);
             _rotation = _targetRotation = _turnSpeed = 0;
             _search = "";
@@ -501,8 +562,9 @@ namespace GirAncora
 
         private bool CoversDock(IntPtr window) { return AppWindows.IsFullscreen(window, Screen.FromPoint(_center).Bounds); }
 
-        private bool IsOverDock(Point screen)
+        public bool IsOverDock(Point screen)
         {
+            if (!Visible || _layout == null) return false;
             float x = (screen.X - _center.X) / _layout.Extent.Width, y = (screen.Y - _center.Y) / _layout.Extent.Height;
             return x * x + y * y <= 1;
         }
@@ -526,6 +588,7 @@ namespace GirAncora
             Policy.Current.ApplyTo(S, false);
             Policy.Current.ApplyToMachine(Local, false);
             ReloadDock();
+            Group?.ContentChanged(this);
             Replaced?.Invoke();
         }
 
@@ -539,18 +602,20 @@ namespace GirAncora
         {
             if (DialogOpen) return;
             if (Visible && id == _dockId) { Toggle(); return; }
-            SwitchDock(id);
+            SwitchDock(id, false);
             if (Visible) BringToFront();
             else { if (_suspended) _allowedOver = Native.GetForegroundWindow(); ShowDock(true); }
         }
 
-        private void SwitchDock(string id)
+        /// <summary>keep: auf diesem Monitor dauerhaft, sonst nur bis zum nächsten Öffnen.</summary>
+        private void SwitchDock(string id, bool keep = true)
         {
             _nextDock = null;
             if (!_config.DockIds().Contains(id)) id = _config.DefaultId;
-            if (id == _dockId) return;
+            if (Slot != null && keep) Slot.Dock = id;
+            if (id == _dockId) { if (Slot != null && keep) Local.Save(); return; }
             _dockId = id;
-            Local.ActiveDock = id;
+            if (Slot == null) Local.ActiveDock = id;
             Local.Save();
             ReloadDock();
         }
@@ -578,6 +643,7 @@ namespace GirAncora
         /// <summary>Wechsel durch die Automatik; stört nie, während jemand das Dock benutzt.</summary>
         public void SwitchWhenIdle(string id)
         {
+            if (Slot != null && Slot.Dock != null) return; // hier fest gewählt
             _nextDock = id;
             TrySwitch();
         }
@@ -586,7 +652,7 @@ namespace GirAncora
         {
             if (_nextDock == null) return;
             if (Visible && (DialogOpen || _menuOpen || _pressed != null || _dragging || _movingDock || Searching || _path.Count > 1 || _runner.Running || IsOverDock(Cursor.Position))) return;
-            SwitchDock(_nextDock);
+            SwitchDock(_nextDock, false);
         }
 
         private void EditDocks(bool addNew)
@@ -594,7 +660,7 @@ namespace GirAncora
             bool ok = false;
             RunDialog(() => { using (var form = new DocksForm(_config, _dockId, addNew)) ok = form.ShowDialog(Visible ? this : null) == DialogResult.OK; });
             if (!ok) return;
-            if (addNew && _config.Docks.Count > 0) { _dockId = _config.Docks[_config.Docks.Count - 1].Id; Local.ActiveDock = _dockId; Local.Save(); }
+            if (addNew && _config.Docks.Count > 0) { _dockId = _config.Docks[_config.Docks.Count - 1].Id; if (Slot != null) Slot.Dock = _dockId; else Local.ActiveDock = _dockId; Local.Save(); }
             SaveConfig();
             ReloadDock();
             DocksChanged?.Invoke();
@@ -602,6 +668,7 @@ namespace GirAncora
 
         public void SaveConfig()
         {
+            Group?.ContentChanged(this);
             try { if (ConfigStore.Save(_config) == SaveResult.Conflict) _conflict = true; } // Rückfrage kommt über Synchronize
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
@@ -647,8 +714,8 @@ namespace GirAncora
             if (news) ShowAbout(true);
         }
 
-        private bool _conflict;
-        private DateTime _askAgain;
+        private static bool _conflict;
+        private static DateTime _askAgain;
 
         /// <summary>Dock wurde durch ein anderes ersetzt (Import, Ordnerwechsel, anderer PC).</summary>
         public event Action Replaced;
@@ -666,6 +733,7 @@ namespace GirAncora
             _path.Add(Root);
             _search = "";
             _offer = null;
+            Group?.ContentChanged(this);
             Replaced?.Invoke();
         }
 
@@ -907,6 +975,7 @@ namespace GirAncora
             if (!S.SwitchToWindow || asAdmin || forceNew || item.ForceNew || item.RunAsAdmin || item.IsUrl || (ModifierKeys & Keys.Shift) != 0) { Launch(item, asAdmin); return; }
 
             // Offene Fenster suchen; außerhalb des UI-Threads, weil Verknüpfungen auf Netzlaufwerken liegen können.
+            string here = S.RunningHere ? Screen.FromPoint(_center).DeviceName : null;
             Native.AllowSetForegroundWindow(-1);
             var thread = new System.Threading.Thread(() =>
             {
@@ -914,6 +983,7 @@ namespace GirAncora
                 try
                 {
                     windows = AppWindows.Find(item);
+                    if (here != null && windows.Where(w => Screen.FromHandle(w.Handle).DeviceName == here).ToList() is List<AppWindow> near && near.Count > 0) windows = near;
                     if (S.ShowPreviews && windows.Count > 1) foreach (AppWindow w in windows.Take(20)) w.Preview = WindowPreview.Capture(w.Handle, 320);
                 }
                 catch (Exception ex) { Debug.WriteLine(ex.Message); } // dann eben neu starten
@@ -998,7 +1068,7 @@ namespace GirAncora
         private void RunSystem(DockItem item)
         {
             string action = item.Target;
-            if (action == SystemActions.Screenshot) SuspendFor(1.5);
+            if (action == SystemActions.Screenshot) { if (Group == null) SuspendFor(1.5); else Group.Each(d => d.SuspendFor(1.5)); }
             try
             {
                 SystemActions.Run(action, a =>
@@ -1048,7 +1118,7 @@ namespace GirAncora
             if (!IsDisposed) BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(Visible ? this : null, message))));
         }
 
-        private void ShowHint(string text, double seconds = 1.8)
+        public void ShowHint(string text, double seconds = 1.8)
         {
             _hint = text;
             _hintUntil = DateTime.UtcNow.AddSeconds(seconds);
@@ -1133,12 +1203,13 @@ namespace GirAncora
             if (_scanning || DateTime.UtcNow < _scanAt || !watch && !status) return;
             _scanning = true;
             List<DockItem> items = watch && Current.Kind != ItemKind.WindowList ? _cells.SelectMany(c => c.Item.Kind == ItemKind.Group ? AllItems(c.Item) : new[] { c.Item }).Distinct().ToList() : new List<DockItem>();
+            string here = S.RunningHere ? Screen.FromPoint(_center).DeviceName : null;
             bool battery = S.HubBattery, network = S.HubNetwork, volume = S.HubVolume;
             var thread = new System.Threading.Thread(() =>
             {
                 var running = new Dictionary<DockItem, RunInfo>();
                 HubStatus now = null;
-                try { running = AppWindows.CountWindows(items); now = HubStatus.Read(battery, network, volume); }
+                try { running = AppWindows.CountWindows(items); if (here != null) foreach (RunInfo run in running.Values) run.Count = run.Windows.Count(w => Screen.FromHandle(w).DeviceName == here); now = HubStatus.Read(battery, network, volume); }
                 catch (Exception ex) { Debug.WriteLine(ex.Message); }
                 if (IsDisposed) return;
                 BeginInvoke(new Action(() =>
@@ -1155,7 +1226,8 @@ namespace GirAncora
             thread.Start();
         }
 
-        private readonly MediaWatcher _media;
+        private static MediaWatcher _media; // einer für alle Docks, lebt bis zum Programmende
+        private void Redraw() { if (Visible) Render(); }
         private int _mediaHot = -1; // 0 = zurück, 1 = Pause, 2 = weiter
         private string _timerText = Alarms.Remaining();
         private static readonly string[] MediaActions = { SystemActions.PreviousTrack, SystemActions.PlayPause, SystemActions.NextTrack };
@@ -1567,7 +1639,7 @@ namespace GirAncora
         private void Launch(DockItem item, bool asAdmin)
         {
             Launcher.Start(item, asAdmin, message =>
-                BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(Visible ? this : null, message)))));
+                BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(Visible ? this : null, message)))), S.OpenHere ? Monitors.NumberOf(Screen.FromPoint(_center)) : 0);
             if (item.ForceNew) GoBackTo(item);
             AfterLaunch(item);
         }
@@ -2917,7 +2989,8 @@ namespace GirAncora
             string target = item.ExpandedTarget;
             bool isFile = item.Kind == ItemKind.Shortcut && !item.IsUrl;
             AddEntry(L.T("Open"), () => Activate(item));
-            if (item.Kind == ItemKind.Window || item.Kind == ItemKind.Info) return;
+            if (item.Kind == ItemKind.Window) { AddMoveEntries(item.Window); return; }
+            if (item.Kind == ItemKind.Info) return;
             if (item.Kind == ItemKind.System && item.Target == Helpers.Tasks) AddEntry(S.AgendaRing ? L.T("AgendaAsWindow") : L.T("AgendaAsRing"), () => OpenTasks(!S.AgendaRing));
             if (item.Kind == ItemKind.System && (item.Target == Helpers.Weather || item.Target == Helpers.Calendar))
             {
@@ -2928,6 +3001,7 @@ namespace GirAncora
             if (item.Kind == ItemKind.System && item.Target == SystemActions.RecycleBin) AddEntry(L.T("SysEmptyBin"), () => SystemActions.EmptyRecycleBin(Handle));
             if (isFile) AddEntry(L.T("NewWindow"), () => Activate(item, false, true));
             if (isFile) AddEntry(L.T("RunAsAdmin"), () => Activate(item, true));
+            if (_running.TryGetValue(item, out RunInfo open) && open.Windows.Count > 0) AddMoveEntries(open.Windows[0]); // das zuletzt benutzte
             if ((item.Kind == ItemKind.Shortcut || item.Kind == ItemKind.LiveFolder) && (File.Exists(target) || Directory.Exists(target)))
                 AddEntry(L.T("ShowInExplorer"), () => { Launcher.ShowInExplorer(target); if (S.HideAfterLaunch) HideDock(); });
             if (item.ForceNew || item.OpenWith != null) return;
@@ -2950,6 +3024,15 @@ namespace GirAncora
             AddEntry(L.T("ChangeIcon"), () => ChangeIcon(item));
             AddEntry(L.T("PropertiesMenu"), () => Edit(item));
             AddEntry(L.T("Remove"), () => Remove(item));
+        }
+
+        /// <summary>Fenster auf einen anderen Monitor schieben.</summary>
+        private void AddMoveEntries(IntPtr window)
+        {
+            if (Screen.AllScreens.Length < 2) return;
+            string now = Screen.FromHandle(window).DeviceName;
+            ToolStripMenuItem move = AddSubmenu(L.T("MoveWindow"));
+            foreach (Screen s in WindowPlacer.Screens()) { int to = Monitors.NumberOf(s); move.DropDownItems.Add(Entry(Monitors.Describe(s), () => WindowPlacer.MoveTo(window, to), s.DeviceName == now, s.DeviceName != now)); }
         }
 
         private void AddDockEntries()
@@ -2976,7 +3059,9 @@ namespace GirAncora
                 _menu.Items.Insert(1, new ToolStripSeparator());
             }
             ToolStripItemCollection docks = AddSubmenu(L.T("DocksMenu")).DropDownItems;
-            foreach (string id in _config.DockIds()) docks.Add(Entry(_config.NameOf(id), () => SwitchDock(id), id == _dockId));
+            foreach (string id in _config.DockIds()) docks.Add(Entry(_config.NameOf(id), () => SwitchDock(id), id == _dockId && (Slot == null || Slot.Dock != null)));
+            if (Slot != null) docks.Insert(0, Entry(L.T("MonitorAuto"), () => { Slot.Dock = null; Local.Save(); _nextDock = Local.ActiveDock ?? ""; TrySwitch(); }, Slot.Dock == null));
+            if (Screen.AllScreens.Length > 1) docks.Add(Entry(L.T("MonitorsMenu"), () => SettingsPageRequested?.Invoke(L.T("PageMonitors"))));
             if (Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems))
             {
                 docks.Add(new ToolStripSeparator());

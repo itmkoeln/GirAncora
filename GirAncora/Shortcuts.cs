@@ -8,7 +8,7 @@ using System.Xml.Serialization;
 namespace GirAncora
 {
     /// <summary>Alles, was sich mit einer Tastenkombination auslösen lässt.</summary>
-    public enum DockAction { ToggleDock, RotateLeft, RotateRight, NextIcon, PreviousIcon, Start, StartAsAdmin, Back, EditItem, RemoveItem, OpenSettings, NextDock, PreviousDock, Search, NewTask }
+    public enum DockAction { ToggleDock, RotateLeft, RotateRight, NextIcon, PreviousIcon, Start, StartAsAdmin, Back, EditItem, RemoveItem, OpenSettings, NextDock, PreviousDock, Search, NewTask, NextMonitor }
 
     /// <summary>Eine vom Standard abweichende Belegung in der Konfigurationsdatei.</summary>
     public class ShortcutBinding
@@ -109,6 +109,7 @@ namespace GirAncora
                 case DockAction.RemoveItem: return new Shortcut(Keys.Control | Keys.Shift | Keys.Delete);
                 case DockAction.NextDock: return new Shortcut(Keys.Control | Keys.PageDown);
                 case DockAction.PreviousDock: return new Shortcut(Keys.Control | Keys.PageUp);
+                case DockAction.NextMonitor: return new Shortcut(Keys.Control | Keys.Alt | Keys.Shift | Keys.M);
                 case DockAction.NewTask: return new Shortcut(Keys.Control | Keys.Alt | Keys.Shift | Keys.T);
                 case DockAction.Search: return new Shortcut(Keys.Control | Keys.Shift | Keys.F);
                 default: return new Shortcut(Keys.Control | Keys.Shift | Keys.Oemcomma);
@@ -116,7 +117,7 @@ namespace GirAncora
         }
 
         /// <summary>Gilt systemweit, nicht nur im Dock.</summary>
-        public static bool Global(DockAction action) { return action == DockAction.ToggleDock || action == DockAction.NewTask; }
+        public static bool Global(DockAction action) { return action == DockAction.ToggleDock || action == DockAction.NewTask || action == DockAction.NextMonitor; }
 
         public DockAction? Find(Keys keys)
         {
@@ -150,6 +151,7 @@ namespace GirAncora
                 case DockAction.PreviousDock: return L.T("ActionPreviousDock");
                 case DockAction.Search: return L.T("ActionSearch");
                 case DockAction.NewTask: return L.T("ActionNewTask");
+                case DockAction.NextMonitor: return L.T("ActionNextMonitor");
                 default: return L.T("ActionSettings");
             }
         }

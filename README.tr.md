@@ -43,6 +43,15 @@ Arama, uygulamaları ve Windows Ayarları sayfalarını bulur. Hesaplar (`12*7`,
 
 Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenilerini oluşturun. Her birinin kendi kısayolu olabilir veya kendiliğinden görünebilir: saat ve güne, etkin programa, ağa, monitör sayısına, Uzak Masaüstü'ne, pile veya var olan bir dosyaya göre, birleştirilerek de. **Ekle** altında ayrıca **Dizi** (sırayla, bekleyerek birden çok program) ve kilitleme, ses, ekran görüntüsü gibi **Sistem işlemleri** bulunur.
 
+## Birden çok monitör
+
+**Ayarlar > Monitörler** altında serbestçe taşınan tek dock, her monitörde bir dock veya yalnızca seçilen monitörlerde dock arasında seçim yaparsınız. Her monitör için dock'u seçersiniz: her yerde aynısı veya farklıları. Ortaya sağ tıklayıp **Dock'lar** altında yeni dock oluşturun.
+
+- Bir monitörü çıkarırsanız dock'u ana monitöre geçer ve yeniden taktığınızda döner.
+- İsterseniz programlar dock'un monitöründe açılır ve noktalar yalnızca o monitördeki pencereleri gösterir.
+- **Pencere taşıma:** simgeye sağ tıklayın veya her yerde sonraki monitör için `Ctrl+Alt+Shift+M` tuşlarına basın.
+
+
 ## Pencere konumları
 
 Her program sabit bir konumda açılabilir: seçtiğiniz monitörde yarı, çeyrek, üçte bir veya özel ölçüler. Öğenin özelliklerinden (sağ tıklama) ayarlayın ya da pencereyi yerleştirip **Geçerli pencere konumunu anımsa** seçeneğini kullanın. Bir **dizi** böylece tüm çalışma alanınızı tek tıklamayla geri getirir.
@@ -114,8 +123,8 @@ Dock'un ortasına sağ tıklayın, **Yardım > Sorun bildir…**. Raporu önce g
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.17.1
-git push origin v1.17.1
+git tag v1.18.0
+git push origin v1.18.0
 ```
 
 ## Çeviri

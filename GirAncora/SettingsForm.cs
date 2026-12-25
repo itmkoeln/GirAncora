@@ -23,8 +23,11 @@ namespace GirAncora
             public override string ToString() { return Text; }
         }
 
-        public SettingsForm(Settings settings)
+        private readonly DockConfig _config;
+
+        public SettingsForm(Settings settings, DockConfig config = null)
         {
+            _config = config;
             Result = settings;
             Dialogs.Setup(this, L.T("SettingsTitle"));
             SuspendLayout();
@@ -34,6 +37,7 @@ namespace GirAncora
             AddPage(nav, L.T("PageLook"), FillLook);
             AddPage(nav, L.T("PageLayout"), FillShape);
             AddPage(nav, L.T("PageControl"), FillControl);
+            if (_config != null) AddPage(nav, L.T("PageMonitors"), FillMonitors);
             AddPage(nav, L.T("PageAnimation"), FillAnimation);
             AddPage(nav, L.T("PageExtras"), FillExtras);
             if (Weather.Allowed || Agenda.Allowed) AddPage(nav, L.T("PageAgenda"), FillAgenda);
@@ -161,6 +165,55 @@ namespace GirAncora
             Check(t, L.T("ShowTips"), Result.ShowTips, v => Result.ShowTips = v);
             if (!Policy.Current.IsOff(Policy.Updates)) Check(t, L.T("UpdateCheck"), LocalState.Current.CheckUpdates == true, v => { LocalState.Current.CheckUpdates = v; LocalState.Current.Save(); });
             if (!Policy.Current.IsOff(Policy.Currency)) Check(t, L.T("RatesCheck"), LocalState.Current.CurrencyRates == true, v => { if (v || LocalState.Current.CurrencyRates != null) { LocalState.Current.CurrencyRates = v; LocalState.Current.Save(); } });
+        }
+
+        /// <summary>Welches Dock auf welchem Monitor liegt. Gilt nur für diesen PC und wird erst mit OK übernommen.</summary>
+        private void FillMonitors(TableLayoutPanel t)
+        {
+            LocalState local = LocalState.Current;
+            var modes = new[] { new Choice { Value = MonitorMode.One, Text = L.T("MonitorsOne") }, new Choice { Value = MonitorMode.All, Text = L.T("MonitorsAll") }, new Choice { Value = MonitorMode.Chosen, Text = L.T("MonitorsChosen") } };
+            ComboBox mode = Combo(t, L.T("MonitorsMode"), local.Monitors, v => local.Monitors = (MonitorMode)v, modes);
+            mode.Width = 230;
+            var docks = new List<Choice> { new Choice { Value = "*", Text = L.T("MonitorAuto") } };
+            docks.AddRange(_config.DockIds().Select(id => new Choice { Value = id, Text = _config.NameOf(id) }));
+            var rows = new List<(CheckBox On, ComboBox Dock)>();
+            foreach (Screen screen in WindowPlacer.Screens())
+            {
+                string key = Monitors.KeyOf(screen);
+                MonitorDock slot = local.MonitorDocks.Find(m => m.Key == key);
+                var on = new CheckBox { Text = Monitors.Describe(screen), AutoSize = true, Checked = slot != null ? slot.On : screen.Primary, Margin = new Padding(3, 5, 6, 3) };
+                var dock = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 170, AccessibleName = Monitors.Describe(screen) };
+                dock.Items.AddRange(docks.ToArray());
+                dock.SelectedIndex = Math.Max(0, docks.FindIndex(d => (string)d.Value == (slot?.Dock ?? "*")));
+                t.Controls.Add(on, 0, t.RowCount); t.Controls.Add(dock, 1, t.RowCount); t.RowCount++;
+                rows.Add((on, dock));
+                on.Tag = on.Checked; // die eigene Auswahl, auch solange "auf jedem Monitor" alle ankreuzt
+                _apply.Add(() =>
+                {
+                    MonitorDock m = Monitors.SlotOf(key);
+                    m.On = (bool)on.Tag;
+                    string id = (string)((Choice)dock.SelectedItem).Value;
+                    m.Dock = id == "*" ? null : id;
+                });
+            }
+            Wide(t, new Label { Text = L.T("MonitorsHint"), AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(3, 4, 3, 8) });
+            Check(t, L.T("OpenHere"), Result.OpenHere, v => Result.OpenHere = v);
+            Check(t, L.T("RunningHere"), Result.RunningHere, v => Result.RunningHere = v);
+            void Update2()
+            {
+                var now = (MonitorMode)((Choice)mode.SelectedItem).Value;
+                foreach ((CheckBox on, ComboBox dock) in rows) 
+                {
+                    on.Enabled = now != MonitorMode.One;
+                    on.AutoCheck = now == MonitorMode.Chosen;
+                    on.Checked = now == MonitorMode.All || (bool)on.Tag;
+                    dock.Enabled = now != MonitorMode.One && on.Checked;
+                }
+            }
+            mode.SelectedIndexChanged += (s, e) => Update2();
+            foreach ((CheckBox on, ComboBox dock) in rows) on.Click += (s, e) => { if (on.AutoCheck) { on.Tag = on.Checked; Update2(); } };
+            Update2();
+            _apply.Add(local.Save);
         }
 
         private void FillAnimation(TableLayoutPanel t)

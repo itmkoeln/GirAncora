@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.18.0 (2026-12-25)
+
+- Mehrere Monitore: das Dock auf jedem Monitor oder nur auf ausgewählten, je Monitor mit demselben oder einem anderen Dock, etwa links Arbeit, Mitte Medien, rechts Arbeit / Multiple monitors: the dock on every monitor or only on selected ones, with the same or a different dock on each, such as work on the left, media in the middle and work on the right
+- Jeder Monitor merkt sich den Platz seines Docks. Beim Abstecken wandert es auf den Hauptmonitor, beim Anstecken zurück / Each monitor remembers where its dock sits. When unplugged, the dock moves to the main monitor and returns when you plug it back in
+- Programme auf Wunsch auf dem Monitor des Docks öffnen, und Punkte nur für die Fenster dort zeigen / Optionally open programs on the dock's monitor, and show dots only for windows there
+- Fenster auf einen anderen Monitor schieben: per Rechtsklick auf das Symbol oder überall mit Strg+Alt+Umschalt+M / Move windows to another monitor: right-click the icon, or press Ctrl+Alt+Shift+M anywhere
+
 ## 1.17.1 (2026-12-25)
 
 - Untermenüs öffnen sich am Bildschirmrand auf demselben Monitor statt auf dem daneben / At the edge of the screen, submenus open on the same monitor instead of the one next to it

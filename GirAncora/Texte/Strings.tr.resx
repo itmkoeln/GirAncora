@@ -557,6 +557,20 @@
   <data name="HoverGrow" xml:space="preserve"><value>büyür</value></data>
   <data name="HoverShrink" xml:space="preserve"><value>biraz küçülür</value></data>
   <data name="HoverNone" xml:space="preserve"><value>aynı boyda kalır</value></data>
+  <data name="PageMonitors" xml:space="preserve"><value>Monitörler</value></data>
+  <data name="MonitorsMode" xml:space="preserve"><value>Dock'ları göster</value></data>
+  <data name="MonitorsOne" xml:space="preserve"><value>tek dock, serbestçe taşınır</value></data>
+  <data name="MonitorsAll" xml:space="preserve"><value>her monitörde</value></data>
+  <data name="MonitorsChosen" xml:space="preserve"><value>yalnızca seçilen monitörlerde</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>Her monitör için hangi dock'un görüneceğini seçersiniz: her yerde aynısı veya farklıları. Dock menüsündeki “Dock'lar” altında yeni dock oluşturun. Bir monitörü çıkarırsanız dock'u bu sürede ana monitöre geçer.</value></data>
+  <data name="MonitorAuto" xml:space="preserve"><value>otomatik (koşullara göre)</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>ana monitör</value></data>
+  <data name="MonitorTaken" xml:space="preserve"><value>Monitör {0} üzerinde zaten bir dock var</value></data>
+  <data name="MonitorsMenu" xml:space="preserve"><value>Monitörlere dağıt…</value></data>
+  <data name="OpenHere" xml:space="preserve"><value>Programları dock'un monitöründe aç</value></data>
+  <data name="RunningHere" xml:space="preserve"><value>Noktalar yalnızca bu monitördeki pencereler için</value></data>
+  <data name="MoveWindow" xml:space="preserve"><value>Pencereyi taşı</value></data>
+  <data name="ActionNextMonitor" xml:space="preserve"><value>Pencereyi sonraki monitöre (her yerde)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

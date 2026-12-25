@@ -203,6 +203,26 @@ namespace GirAncora
         [DllImport("shell32.dll", EntryPoint = "#62", CharSet = CharSet.Unicode)]
         public static extern int PickIconDlg(IntPtr owner, StringBuilder path, int capacity, ref int index);
 
+        // ---- Monitore ----
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct DISPLAY_DEVICE
+        {
+            public int Size;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceString;
+            public int StateFlags;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceID;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceKey;
+        }
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "EnumDisplayDevicesW")] private static extern bool EnumDisplayDevices(string device, int index, ref DISPLAY_DEVICE info, int flags);
+
+        /// <summary>Gerätepfad des Bildschirms (Modell und Anschluss). Der Name DISPLAY1 allein wechselt beim Umstecken.</summary>
+        public static string MonitorId(string display)
+        {
+            var info = new DISPLAY_DEVICE { Size = Marshal.SizeOf<DISPLAY_DEVICE>() };
+            return EnumDisplayDevices(display, 0, ref info, 1) ? info.DeviceID : null; // 1 = Gerätepfad statt Treiberkennung
+        }
+
         // ---- DPI ----
         [DllImport("user32.dll")] private static extern IntPtr MonitorFromPoint(POINT pt, int flags);
         [DllImport("shcore.dll")] private static extern int GetDpiForMonitor(IntPtr monitor, int type, out int x, out int y);
