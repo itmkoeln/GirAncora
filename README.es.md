@@ -48,6 +48,8 @@ Clic derecho en el centro: en **Docks** puedes crear más, por ejemplo para trab
 En **Configuración > Monitores** eliges entre un dock de movimiento libre, uno en cada monitor o solo en los monitores elegidos. Para cada monitor eliges el dock: el mismo en todos o distintos. Crea más docks con un clic derecho en el centro, en **Docks**.
 
 - Si desconectas un monitor, su dock pasa al monitor principal y vuelve al conectarlo.
+- **Combinación:** escríbela o elígela de izquierda a derecha, por ejemplo `1/2` para dos, `1/2/1` para tres o `1/2/3/4` para cuatro monitores. `0` significa sin dock, `a` automático según condiciones. GirAncora crea los docks que falten.
+- **Perfiles:** la distribución vale exactamente para los monitores conectados. Configúrala una vez en la oficina y otra en casa, y GirAncora cambia solo. Varios perfiles para los mismos monitores se cambian en el menú del dock.
 - Si quieres, los programas se abren en el monitor del dock y los puntos solo muestran las ventanas de ese monitor.
 - **Mover ventanas:** clic derecho en el icono o, en cualquier lugar, `Ctrl+Alt+Mayús+M` para el siguiente monitor.
 

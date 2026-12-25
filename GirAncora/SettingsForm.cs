@@ -167,54 +167,142 @@ namespace GirAncora
             if (!Policy.Current.IsOff(Policy.Currency)) Check(t, L.T("RatesCheck"), LocalState.Current.CurrencyRates == true, v => { if (v || LocalState.Current.CurrencyRates != null) { LocalState.Current.CurrencyRates = v; LocalState.Current.Save(); } });
         }
 
-        /// <summary>Welches Dock auf welchem Monitor liegt. Gilt nur für diesen PC und wird erst mit OK übernommen.</summary>
+        /// <summary>
+        /// Welches Dock auf welchem Monitor liegt, je Kombination angeschlossener Monitore in einem oder mehreren Profilen.
+        /// Bearbeitet werden Kopien; erst OK übernimmt sie. Gilt nur für diesen PC.
+        /// </summary>
         private void FillMonitors(TableLayoutPanel t)
         {
             LocalState local = LocalState.Current;
-            var modes = new[] { new Choice { Value = MonitorMode.One, Text = L.T("MonitorsOne") }, new Choice { Value = MonitorMode.All, Text = L.T("MonitorsAll") }, new Choice { Value = MonitorMode.Chosen, Text = L.T("MonitorsChosen") } };
-            ComboBox mode = Combo(t, L.T("MonitorsMode"), local.Monitors, v => local.Monitors = (MonitorMode)v, modes);
-            mode.Width = 230;
+            List<Screen> screens = WindowPlacer.Screens();
+            List<string> keys = screens.Select(Monitors.KeyOf).ToList();
+            List<MonitorProfile> profiles = Monitors.ProfilesFor(local, keys).Select(p => p.Copy()).ToList();
+            foreach (MonitorProfile p in profiles) p.Docks = keys.Select(k => p.Docks.Find(d => d.Key == k)).ToList();
+            if (profiles.Count == 0)
+                profiles.Add(new MonitorProfile
+                {
+                    Name = L.T("MonitorProfileName", 1), Mode = local.Monitors, Active = true,
+                    Docks = screens.Select((s, i) => local.MonitorDocks.Find(m => m.Key == keys[i])?.Copy() ?? new MonitorDock { Key = keys[i], On = s.Primary }).ToList()
+                });
+            int at = Math.Max(0, profiles.FindIndex(p => p.Active));
+            bool touched = false, filling = false;
+
+            // Docks der Reihe nach mit Nummer; gibt es weniger als Monitore, lassen sich neue gleich mit anlegen.
+            List<string> ids = _config.DockIds();
+            int fresh = Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems) ? Math.Max(0, screens.Count - ids.Count) : 0;
             var docks = new List<Choice> { new Choice { Value = "*", Text = L.T("MonitorAuto") } };
-            docks.AddRange(_config.DockIds().Select(id => new Choice { Value = id, Text = _config.NameOf(id) }));
+            docks.AddRange(ids.Select((id, i) => new Choice { Value = id, Text = i + 1 + "  " + _config.NameOf(id) }));
+            for (int i = 0; i < fresh; i++) docks.Add(new Choice { Value = "+" + (ids.Count + i + 1), Text = ids.Count + i + 1 + "  " + L.T("MonitorNewDock") });
+
+            var profile = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 150 };
+            var line = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+            Button Tool(string text, string tip, Action click) { var b = new Button { Text = text, Size = new Size(28, 26), Margin = new Padding(2, 2, 0, 0), AccessibleName = tip }; _tips.SetToolTip(b, tip); b.Click += (s, e) => click(); line.Controls.Add(b); return b; }
+            line.Controls.Add(profile);
+            Row(t, L.T("MonitorProfile"), line);
+            var mode = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 230 };
+            mode.Items.AddRange(new object[] { L.T("MonitorsOne"), L.T("MonitorsAll"), L.T("MonitorsChosen") });
+            Row(t, L.T("MonitorsMode"), mode);
+            var mix = new ComboBox { Width = 150, MaxDropDownItems = 12 };
+            mix.Items.AddRange(MonitorPattern.Suggest(screens.Count, ids.Count + fresh).ToArray<object>());
+            Row(t, L.T("MonitorMix"), mix);
+            Wide(t, new Label { Text = L.T("MonitorMixHint"), AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(3, 0, 3, 6) });
+
             var rows = new List<(CheckBox On, ComboBox Dock)>();
-            foreach (Screen screen in WindowPlacer.Screens())
+            foreach (Screen screen in screens)
             {
-                string key = Monitors.KeyOf(screen);
-                MonitorDock slot = local.MonitorDocks.Find(m => m.Key == key);
-                var on = new CheckBox { Text = Monitors.Describe(screen), AutoSize = true, Checked = slot != null ? slot.On : screen.Primary, Margin = new Padding(3, 5, 6, 3) };
+                var on = new CheckBox { Text = Monitors.Describe(screen), AutoSize = true, Margin = new Padding(3, 5, 6, 3) };
                 var dock = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 170, AccessibleName = Monitors.Describe(screen) };
                 dock.Items.AddRange(docks.ToArray());
-                dock.SelectedIndex = Math.Max(0, docks.FindIndex(d => (string)d.Value == (slot?.Dock ?? "*")));
                 t.Controls.Add(on, 0, t.RowCount); t.Controls.Add(dock, 1, t.RowCount); t.RowCount++;
                 rows.Add((on, dock));
-                on.Tag = on.Checked; // die eigene Auswahl, auch solange "auf jedem Monitor" alle ankreuzt
-                _apply.Add(() =>
-                {
-                    MonitorDock m = Monitors.SlotOf(key);
-                    m.On = (bool)on.Tag;
-                    string id = (string)((Choice)dock.SelectedItem).Value;
-                    m.Dock = id == "*" ? null : id;
-                });
             }
+
+            MonitorProfile Now() => profiles[at];
+            string Mix() => MonitorPattern.Text(Now().Docks.Select(d => Now().Mode == MonitorMode.Chosen && !d.On ? 0 : d.Dock == null ? -1 : Math.Max(1, docks.FindIndex(c => (string)c.Value == d.Dock))));
+            void Show2(bool withMix = true)
+            {
+                filling = true;
+                MonitorProfile p = Now();
+                mode.SelectedIndex = (int)p.Mode;
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    (CheckBox on, ComboBox dock) = rows[i];
+                    on.Enabled = p.Mode != MonitorMode.One;
+                    on.AutoCheck = p.Mode == MonitorMode.Chosen;
+                    on.Checked = p.Mode == MonitorMode.All || p.Docks[i].On;
+                    dock.Enabled = p.Mode != MonitorMode.One && on.Checked;
+                    dock.SelectedIndex = Math.Max(0, docks.FindIndex(c => (string)c.Value == (p.Docks[i].Dock ?? "*")));
+                }
+                if (withMix) mix.Text = p.Mode == MonitorMode.One ? "" : Mix();
+                filling = false;
+            }
+            void Names()
+            {
+                filling = true;
+                profile.Items.Clear();
+                profile.Items.AddRange(profiles.Select(p => p.Name).ToArray<object>());
+                profile.SelectedIndex = at;
+                filling = false;
+            }
+            void Edit(Action change, bool withMix = true) { if (filling) return; touched = true; change(); Show2(withMix); }
+
+            Tool("+", L.T("MonitorProfileNew"), () =>
+            {
+                string name = NameForm.Ask(this, L.T("MonitorProfileNew"), L.T("MonitorProfileName", profiles.Count + 1));
+                if (name == null) return;
+                MonitorProfile copy = Now().Copy(); copy.Name = name;
+                profiles.Add(copy); at = profiles.Count - 1; touched = true; Names(); Show2();
+            });
+            Tool("✎", L.T("MonitorProfileRename"), () => { string name = NameForm.Ask(this, L.T("MonitorProfileRename"), Now().Name); if (name == null) return; Now().Name = name; touched = true; Names(); });
+            Tool("✕", L.T("MonitorProfileDelete"), () => { if (profiles.Count < 2) return; profiles.RemoveAt(at); at = Math.Max(0, at - 1); touched = true; Names(); Show2(); });
+            profile.SelectedIndexChanged += (s, e) => { if (filling) return; at = profile.SelectedIndex; touched = true; Show2(); };
+            mode.SelectedIndexChanged += (s, e) => Edit(() => Now().Mode = (MonitorMode)mode.SelectedIndex);
+            for (int i = 0; i < rows.Count; i++)
+            {
+                int n = i;
+                rows[n].On.Click += (s, e) => { if (rows[n].On.AutoCheck) Edit(() => Now().Docks[n].On = rows[n].On.Checked); };
+                rows[n].Dock.SelectedIndexChanged += (s, e) => Edit(() => { string id = (string)((Choice)rows[n].Dock.SelectedItem).Value; Now().Docks[n].Dock = id == "*" ? null : id; });
+            }
+            mix.TextChanged += (s, e) =>
+            {
+                if (filling) return;
+                int[] wanted = MonitorPattern.Parse(mix.Text, rows.Count, docks.Count - 1);
+                if (wanted == null) return; // noch nicht fertig getippt
+                Edit(() =>
+                {
+                    MonitorProfile p = Now();
+                    p.Mode = wanted.Contains(0) ? MonitorMode.Chosen : MonitorMode.All;
+                    for (int i = 0; i < wanted.Length; i++) { p.Docks[i].On = wanted[i] != 0; if (wanted[i] != 0) p.Docks[i].Dock = wanted[i] < 0 ? null : (string)docks[wanted[i]].Value; }
+                }, false); // Schreibmarke im Feld nicht versetzen
+            };
+            mix.Leave += (s, e) => Show2();
+            Names(); Show2();
+
             Wide(t, new Label { Text = L.T("MonitorsHint"), AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(3, 4, 3, 8) });
             Check(t, L.T("OpenHere"), Result.OpenHere, v => Result.OpenHere = v);
             Check(t, L.T("RunningHere"), Result.RunningHere, v => Result.RunningHere = v);
-            void Update2()
+
+            _apply.Add(() =>
             {
-                var now = (MonitorMode)((Choice)mode.SelectedItem).Value;
-                foreach ((CheckBox on, ComboBox dock) in rows) 
+                if (!touched) return;
+                // Neu gewünschte Docks anlegen, leer wie über das Menü
+                foreach (string mark in Now().Docks.Where((d, i) => Now().Mode == MonitorMode.All || Now().Mode == MonitorMode.Chosen && d.On).Select(d => d.Dock).Where(d => d != null && d.StartsWith("+", StringComparison.Ordinal)).Distinct().OrderBy(d => d).ToList())
                 {
-                    on.Enabled = now != MonitorMode.One;
-                    on.AutoCheck = now == MonitorMode.Chosen;
-                    on.Checked = now == MonitorMode.All || (bool)on.Tag;
-                    dock.Enabled = now != MonitorMode.One && on.Checked;
+                    var page = new DockPage { Root = new DockItem { Kind = ItemKind.Group, Name = L.T("DockNewName", mark.Substring(1)) } };
+                    _config.Docks.Add(page);
+                    foreach (MonitorDock d in profiles.SelectMany(p => p.Docks).Where(d => d.Dock == mark)) d.Dock = page.Id;
                 }
-            }
-            mode.SelectedIndexChanged += (s, e) => Update2();
-            foreach ((CheckBox on, ComboBox dock) in rows) on.Click += (s, e) => { if (on.AutoCheck) { on.Tag = on.Checked; Update2(); } };
-            Update2();
-            _apply.Add(local.Save);
+                foreach (MonitorDock d in profiles.SelectMany(p => p.Docks).Where(d => d.Dock != null && d.Dock.StartsWith("+", StringComparison.Ordinal))) d.Dock = null; // abgeschaltet und nie angelegt
+                local.MonitorProfiles.RemoveAll(p => p.Fits(keys));
+                List<MonitorProfile> saved = profiles.Select(p => p.Copy()).ToList();
+                local.MonitorProfiles.AddRange(saved);
+                local.MonitorsSeen = keys.ToList();
+                Monitors.Use(local, saved[at]);
+                local.Save();
+            });
         }
+
+        private readonly ToolTip _tips = new ToolTip();
 
         private void FillAnimation(TableLayoutPanel t)
         {

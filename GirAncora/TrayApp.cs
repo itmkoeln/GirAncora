@@ -187,7 +187,7 @@ namespace GirAncora
             oldMenu?.Dispose();
             ApplyTriggers();
             _docks.Each(d => d.SettingsChanged());
-            _docks.Arrange();
+            _ui.Post(_ => { if (!_dock.IsDisposed) _docks.Arrange(); }, null); // erst nach dem Dialog, der gerade noch offen sein kann
         }
 
         /// <summary>Alle vier Sekunden außerhalb des UI-Threads: Hat ein anderer PC das Dock geändert?</summary>

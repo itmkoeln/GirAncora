@@ -562,7 +562,7 @@
   <data name="MonitorsOne" xml:space="preserve"><value>un dock, de movimiento libre</value></data>
   <data name="MonitorsAll" xml:space="preserve"><value>en cada monitor</value></data>
   <data name="MonitorsChosen" xml:space="preserve"><value>solo en los monitores elegidos</value></data>
-  <data name="MonitorsHint" xml:space="preserve"><value>Para cada monitor eliges qué dock aparece: el mismo en todos o distintos. Crea más docks en el menú del dock, en «Docks». Si desconectas un monitor, su dock pasa mientras tanto al monitor principal.</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>GirAncora recuerda estos ajustes para exactamente estos monitores. Con otros, por ejemplo en la oficina o de viaje, configúralos una vez y después cambia solo. Sin ajustes propios, el dock de un monitor desconectado pasa al monitor principal.</value></data>
   <data name="MonitorAuto" xml:space="preserve"><value>automático (según condiciones)</value></data>
   <data name="MonitorMain" xml:space="preserve"><value>principal</value></data>
   <data name="MonitorTaken" xml:space="preserve"><value>En el monitor {0} ya hay un dock</value></data>
@@ -571,6 +571,15 @@
   <data name="RunningHere" xml:space="preserve"><value>Puntos solo para ventanas de este monitor</value></data>
   <data name="MoveWindow" xml:space="preserve"><value>Mover ventana</value></data>
   <data name="ActionNextMonitor" xml:space="preserve"><value>Ventana al siguiente monitor (en cualquier lugar)</value></data>
+  <data name="MonitorProfile" xml:space="preserve"><value>Perfil</value></data>
+  <data name="MonitorProfileMenu" xml:space="preserve"><value>Perfil de monitores</value></data>
+  <data name="MonitorProfileName" xml:space="preserve"><value>Perfil {0}</value></data>
+  <data name="MonitorProfileNew" xml:space="preserve"><value>Perfil nuevo</value></data>
+  <data name="MonitorProfileRename" xml:space="preserve"><value>Renombrar perfil</value></data>
+  <data name="MonitorProfileDelete" xml:space="preserve"><value>Eliminar perfil</value></data>
+  <data name="MonitorMix" xml:space="preserve"><value>Combinación</value></data>
+  <data name="MonitorMixHint" xml:space="preserve"><value>De izquierda a derecha, por ejemplo 1/2/1. 0 = sin dock, a = automático.</value></data>
+  <data name="MonitorNewDock" xml:space="preserve"><value>(dock nuevo)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

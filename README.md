@@ -48,6 +48,8 @@ Rechtsklick auf die Mitte: Unter **Docks** legst du weitere an, zum Beispiel fü
 Unter **Einstellungen > Monitore** legst du fest, ob ein Dock frei beweglich ist, auf jedem Monitor eines liegt oder nur auf ausgewählten. Je Monitor wählst du das Dock: überall dasselbe oder verschiedene. Weitere Docks legst du per Rechtsklick auf die Mitte unter **Docks** an.
 
 - Steckst du einen Monitor ab, wandert sein Dock auf den Hauptmonitor und kehrt beim Anstecken zurück.
+- **Kombination:** von links nach rechts eintippen oder auswählen, zum Beispiel `1/2` für zwei, `1/2/1` für drei oder `1/2/3/4` für vier Monitore. `0` heißt kein Dock, `a` automatisch nach den Bedingungen. Fehlende Docks legt GirAncora an.
+- **Profile:** Die Verteilung gilt für genau die angeschlossenen Monitore. Richtest du sie im Büro und zu Hause je einmal ein, wechselt GirAncora danach von selbst. Mehrere Profile für dieselben Monitore schaltest du im Menü des Docks um.
 - Auf Wunsch öffnen Programme auf dem Monitor des Docks, und die Punkte zeigen nur Fenster auf diesem Monitor.
 - **Fenster verschieben:** Rechtsklick auf das Symbol oder überall `Strg+Alt+Umschalt+M` für den nächsten Monitor.
 
