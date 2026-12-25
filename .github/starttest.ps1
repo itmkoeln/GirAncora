@@ -35,12 +35,21 @@ public static System.IntPtr Oben(int x, int y) { return GetAncestor(WindowFromPo
 [DllImport("user32.dll")] public static extern bool FlashWindow(System.IntPtr fenster, bool an);
 [DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr fenster);
 [DllImport("user32.dll")] public static extern void keybd_event(byte taste, byte scan, int flags, System.IntPtr extra);
-// Wechselt wie beim Arbeiten zwischen Fenstern und zählt, wie oft dabei das Dock zu sehen ist.
-public static string Blitzen(System.IntPtr dock, System.IntPtr a, System.IntPtr b, int x, int y) {
+// Macht, was beim Arbeiten mit Fenstern passiert, und zählt, wie oft dabei das Dock zu sehen ist. Beide Fenster sind maximiert.
+public static string Blitzen(int art, System.IntPtr dock, System.IntPtr a, System.IntPtr b, int x, int y) {
     int oben = 0, gesamt = 0, male = 0; bool vorher = false, ende = false;
     var t = new System.Threading.Thread(() => { while (!ende) { bool jetzt = Oben(x, y) == dock; gesamt++; if (jetzt) { oben++; if (!vorher) male++; } vorher = jetzt; } });
     t.Start();
-    for (int i = 0; i < 40; i++) { SetForegroundWindow(i % 2 == 0 ? a : b); System.Threading.Thread.Sleep(260); }
+    for (int i = 0; i < 12; i++) {
+        bool g = i % 2 == 0;
+        if (art == 0) SetForegroundWindow(g ? a : b);
+        if (art == 1) SetForegroundWindow(g ? dock : b);
+        if (art == 2) SetForegroundWindow(g ? FindWindow("Progman", null) : b);
+        if (art == 3) SetForegroundWindow(g ? FindWindow("Shell_TrayWnd", null) : b);
+        if (art == 4) { if (g) SetForegroundWindow(a); System.Threading.Thread.Sleep(100); Kuerzel(0x5B, g ? (byte)0x25 : (byte)0x26); }
+        if (art == 5) ShowWindow(a, g ? 6 : 3);
+        System.Threading.Thread.Sleep(art == 4 ? 900 : 330);
+    }
     ende = true; t.Join(); return male + "x sichtbar (" + oben + " von " + gesamt + " Proben)";
 }
 public static bool LiegtUnter(System.IntPtr unten, System.IntPtr oben) {
@@ -249,11 +258,15 @@ foreach ($wer in $alt, $eigene) {
     Start-Process notepad.exe; Start-Sleep 4; $a = [Test.Maus]::GetForegroundWindow(); [Test.Maus]::ShowWindow($a, 3) | Out-Null
     $f = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.WindowState = 'Maximized'; `$f.Text = 'Wechselfenster'; `$f.ShowDialog()"
     foreach ($i in 1..30) { Start-Sleep 1; $b = [Test.Maus]::FindWindow([NullString]::Value, 'Wechselfenster'); if ($b -ne [IntPtr]::Zero) { break } }; [Test.Maus]::ShowWindow($b, 3) | Out-Null; Start-Sleep 2
-    $erg = [Test.Maus]::Blitzen($dock, $a, $b, $mitteX, $mitteY); Write-Host "Blitzen $(Split-Path $wer -Leaf): $erg"
-    if ($wer -eq $eigene -and $erg -notlike '0x*') { Mangel "Beim Fensterwechsel blitzt das Dock auf: $erg" }
+    $art = -1; foreach ($name in 'Fensterwechsel', 'Fokus aufs Dock', 'Desktop aktiv', 'Taskleiste aktiv', 'Anheften', 'Minimieren') {
+        $art++; $erg = [Test.Maus]::Blitzen($art, $dock, $a, $b, $mitteX, $mitteY); Write-Host "Blitzen $(Split-Path $wer -Leaf), ${name}: $erg"
+        if ($wer -eq $eigene -and $erg -notlike '0x*') { Mangel "Das Dock blitzt auf bei ${name}: $erg" }
+        [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1; [Test.Maus]::ShowWindow($a, 3) | Out-Null; [Test.Maus]::ShowWindow($b, 3) | Out-Null; Start-Sleep 1
+    }
     Stop-Process $f -Force; Get-Process notepad -ErrorAction Ignore | Stop-Process -Force; Stop-Process $prozess; $prozess.WaitForExit(); Start-Sleep 1
 }
 $Exe = $eigene
+throw 'PROBE'
 
 # Dock aus 1.2.0 ohne Terminal: wird ergänzt, Autostart bleibt wie vom Benutzer gewählt (aus)
 Remove-ItemProperty $run GirAncora -ErrorAction Ignore
