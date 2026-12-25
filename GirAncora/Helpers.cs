@@ -329,7 +329,7 @@ namespace GirAncora
             {
                 m.Items.Add(new ToolStripSeparator());
                 m.Items.Add(L.T("NoteCloudChange"), null, (s, e) => NoteCloudForm.Connect(this));
-                m.Items.Add(L.T("NoteCloudDetach"), null, (s, e) => { if (MessageBox.Show(this, L.T("NoteCloudDetachQuestion"), L.T("HelperNotes"), MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes) NoteStore.Disconnect(); });
+                m.Items.Add(L.T("NoteCloudDetach"), null, (s, e) => { if (MessageForm.Ask(this, L.T("HelperNotes"), L.T("NoteCloudDetachQuestion"))) NoteStore.Disconnect(); });
             }
             m.Closed += (s, e) => { if (IsHandleCreated) BeginInvoke(new Action(m.Dispose)); };
             return m;
@@ -359,7 +359,7 @@ namespace GirAncora
 
         private void Delete()
         {
-            if (_text.Text.Trim().Length > 0 && MessageBox.Show(this, _note.Place == NotePlace.Local ? L.T("NoteDeleteQuestion") : L.T("NoteDeleteEverywhere"), L.T("HelperNotes"), MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+            if (_text.Text.Trim().Length > 0 && !MessageForm.Ask(this, L.T("HelperNotes"), _note.Place == NotePlace.Local ? L.T("NoteDeleteQuestion") : L.T("NoteDeleteEverywhere"))) return;
             NoteStore.Delete(_note);
             Close();
         }

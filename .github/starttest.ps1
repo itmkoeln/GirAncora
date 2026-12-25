@@ -127,7 +127,7 @@ function Pruefen($schritt) {
         Get-WinEvent -LogName Application -MaxEvents 30 | Where-Object ProviderName -in '.NET Runtime', 'Application Error' | Select-Object -First 3 | ForEach-Object { Write-Host $_.Message }
         throw "GirAncora ist bei '$schritt' beendet worden (Code $($prozess.ExitCode))."
     }
-    if ([Test.Maus]::FindWindow('#32770', 'GirAncora') -ne [IntPtr]::Zero) { throw "GirAncora zeigt bei '$schritt' eine Fehlermeldung (siehe Bild)." }
+    if ([Test.Maus]::FindWindow('#32770', 'GirAncora') -ne [IntPtr]::Zero -or ('Hinweis', 'Notice', 'Avviso', 'Aviso', 'Uyarı' | Where-Object { [Test.Maus]::FindWindow([NullString]::Value, $_) -ne [IntPtr]::Zero })) { throw "GirAncora zeigt bei '$schritt' eine Fehlermeldung (siehe Bild)." }
     Write-Host "OK: $schritt"
 }
 function Fenster($titel) {
@@ -604,6 +604,7 @@ Get-Process msinfo32, regedit -ErrorAction Ignore | Stop-Process -Force
 Lokal '<Layouts><WindowLayout Id="buero" Name="Büro" Keys="458828"><Window Name="Info" Target="C:\Windows\System32\msinfo32.exe"><Place Monitor="1" Left="0" Top="0" Width="50" Height="100" /></Window><Window Name="Registry" Target="C:\Windows\regedit.exe"><Place Monitor="1" Left="50" Top="0" Width="50" Height="100" /></Window></WindowLayout></Layouts>'
 Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Büro"><Target>Layout:buero</Target></DockItem><DockItem Kind="System" Name="Lineal"><Target>Ruler</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
 Start-Process msinfo32.exe; WartenAuf 'System Information' | Out-Null; Starten
+function MenueMitte2($tasten) { Menue; [System.Windows.Forms.SendKeys]::SendWait($tasten); Start-Sleep 3 }
 function Seiten($wann) {
     $i = Rahmen 'System Information'; $g = Rahmen 'Registry Editor'; Write-Host "Layout ${wann}: Info $($i.L)-$($i.R), Registry $($g.L)-$($g.R)"
     [Math]::Abs($i.L - $flaeche.Left) -le 12 -and [Math]::Abs($i.R - $flaeche.Left - $halb) -le 12 -and [Math]::Abs($g.L - $flaeche.Left - $halb) -le 12 -and [Math]::Abs($g.R - $flaeche.Right) -le 12
@@ -617,7 +618,20 @@ Menue; Tippen '{HOME}{DOWN}{DOWN}{RIGHT}'; Bild 'layout-3-menue'; InsLog 'layout
 $neu = ([xml](Get-Content (Join-Path $lokal 'Local.xml') -Raw)).LocalState.Layouts.WindowLayout | Where-Object Name -eq 'Werkstatt'
 if (@($neu.Window.Name) -match '\\') { Mangel "Im Layout steht ein Fenstertitel: $($neu.Window.Name -join ', ')" }
 if (-not $neu -or @($neu.Window | Where-Object Target -match 'msinfo32|regedit').Count -ne 2) { Mangel 'Das neue Layout wurde nicht gespeichert.' } else { Write-Host 'OK: Layout gespeichert' }
+# Inhalte: Der Explorer mit dem falschen Ordner bleibt, der richtige kommt dazu; Zeitplan startet von selbst
+$soll = Join-Path $env:TEMP 'Layoutordner'; New-Item -ItemType Directory -Force $soll | Out-Null; Beenden
+$um = (Get-Date).AddMinutes(1).ToString('HH:mm'); $explorerZahl = { @((New-Object -ComObject Shell.Application).Windows()).Count }
+Lokal "<Layouts><WindowLayout Id=`"buero`" Name=`"Büro`" Time=`"$um`" Days=`"127`" AutoStart=`"true`"><Window Name=`"Explorer`" Target=`"C:\Windows\explorer.exe`"><Place Monitor=`"1`" Left=`"0`" Top=`"0`" Width=`"50`" Height=`"100`" /><Open>$soll</Open></Window><Window Name=`"Registry`" Target=`"C:\Windows\regedit.exe`"><Place Monitor=`"1`" Left=`"50`" Top=`"0`" Width=`"50`" Height=`"100`" /></Window></WindowLayout><WindowLayout Id=`"werk`" Name=`"Werkstatt`"><Window Name=`"Info`" Target=`"C:\Windows\System32\msinfo32.exe`"><Place Monitor=`"1`" Left=`"0`" Top=`"0`" Width=`"50`" Height=`"100`" /></Window><Window Name=`"Registry`" Target=`"C:\Windows\regedit.exe`"><Place Monitor=`"1`" Left=`"50`" Top=`"0`" Width=`"50`" Height=`"100`" /></Window></WindowLayout></Layouts>"
+Start-Process explorer.exe $env:windir; Start-Sleep 4; $vorher = & $explorerZahl; Starten; Start-Sleep 95; Bild 'layout-5-zeitplan'; InsLog 'layout-5-zeitplan'
+$ordner1 = @((New-Object -ComObject Shell.Application).Windows() | Where-Object { $_.Document.Folder.Self.Path -eq $soll })
+if ($ordner1.Count -ne 1 -or (& $explorerZahl) -ne $vorher + 1) { Mangel "Der Zeitplan öffnet den Ordner nicht genau einmal ($($ordner1.Count), Fenster $vorher -> $(& $explorerZahl))." } else {
+    $r = [Test.Maus+RECT]::new(); [Test.Maus]::GetWindowRect([IntPtr]$ordner1[0].HWND, [ref]$r) | Out-Null; Write-Host "Layout Ordner: $($r.L)-$($r.R)"
+    if ([Math]::Abs($r.L - $flaeche.Left) -gt 12 -or [Math]::Abs($r.R - $flaeche.Left - $halb) -gt 12) { Mangel 'Der Ordner steht nicht in der linken Hälfte.' } else { Write-Host 'OK: Layout nach Zeitplan mit Ordner' } }
+MenueMitte2 '{HOME}{DOWN}{DOWN}{RIGHT}{UP}{ENTER}'; Bild 'layout-6-verwalten'; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'LayoutsTitle')); if ($h -eq [IntPtr]::Zero) { Mangel 'Die Layout-Verwaltung geht nicht auf.' }
+Tippen '{TAB 9} '; InsLog 'layout-6-verwalten'; Zu; Zu
+(New-Object -ComObject Shell.Application).Windows() | ForEach-Object { $_.Quit() }; Start-Sleep 1
 # Suche: Layout als Treffer, Anfangsbuchstaben; das Gewählte wird gemerkt
+Start-Process msinfo32.exe; WartenAuf 'System Information' | Out-Null
 [Test.Maus]::ShowWindow([Test.Maus]::FindWindow([NullString]::Value, 'System Information'), 3) | Out-Null
 DockNachVorn; Tippen 'werks'; Bild 'suche-1-layout'; InsLog 'suche-1-layout'; Tippen '{ENTER}'; Start-Sleep 5
 if (-not (Seiten 'per Suche')) { Mangel 'Die Suche findet das Layout nicht.' } else { Write-Host 'OK: Layout per Suche' }
@@ -916,7 +930,7 @@ if ($env:GITHUB_REF_NAME -notlike 'v*') {
     foreach ($i in 1..5) { $f = [Test.Maus]::FindWindow('#32770', [NullString]::Value); if ($f -ne [IntPtr]::Zero -and [Test.Maus]::IsWindowVisible($f)) { [Test.Maus]::SendMessage($f, 0x10, 0, 0) | Out-Null; Start-Sleep 1 } }
     $apps = ('File Explorer', '%windir%\explorer.exe'), ('Terminal', 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'), ('Notepad', '%windir%\System32\notepad.exe'), ('Paint', '%windir%\System32\mspaint.exe'), ('Remote Desktop', '%windir%\System32\mstsc.exe'), ('Task Manager', '%windir%\System32\Taskmgr.exe'), ('Registry', '%windir%\regedit.exe') | ForEach-Object { "<DockItem Kind=`"Shortcut`" Name=`"$($_[0])`"><Target>$($_[1])</Target></DockItem>" }
     $gruppe = "<DockItem Kind=`"Group`" Name=`"Tools`"><Children>$notiz<DockItem Kind=`"Shortcut`" Name=`"i`"><Target>%windir%\System32\msinfo32.exe</Target></DockItem><DockItem Kind=`"System`" Name=`"l`"><Target>Lock</Target></DockItem></Children></DockItem>"
-    foreach ($d in @('Standard', 90, 'Dark'), @('Windows11', 55, 'Light'), @('Aero', 40, 'Dark'), @('Flat', 100, 'Light'), @('Glow', 92, 'Dark'), @('Aqua', 78, 'Light'), @('Liquid', 26, 'Light'), @('Luna', 100, 'Light'), @('LunaOlive', 100, 'Light'), @('LunaSilver', 100, 'Light'), @('Royale', 100, 'Light'), @('RoyaleNoir', 100, 'Light'), @('Zune', 100, 'Light'), @('System', 60, 'Dark')) {
+    foreach ($d in @('Standard', 90, 'Dark'), @('Windows11', 55, 'Light'), @('Aero', 40, 'Dark'), @('Flat', 100, 'Light'), @('Glow', 92, 'Dark'), @('Aqua', 78, 'Light'), @('Liquid', 26, 'Light'), @('Luna', 100, 'Light'), @('LunaOlive', 100, 'Light'), @('LunaSilver', 100, 'Light'), @('Plex', 100, 'Light'), @('Slate', 100, 'Light'), @('Jade', 60, 'Light'), @('Royale', 100, 'Light'), @('RoyaleNoir', 100, 'Light'), @('Zune', 100, 'Light'), @('System', 60, 'Dark')) {
         $name = $d[0]; $design = if ($name -eq 'System') { 'Windows11' } else { $name }
         Lokal $(if ($name -eq 'System') { '<ActiveDock>sys</ActiveDock>' })
         Set-Content $datei "<GirAncora><Settings><Revision>3</Revision><Language>en</Language><Design>$design</Design><Theme>$($d[2])</Theme><BackOpacity>$($d[1])</BackOpacity></Settings><Root Kind=`"Group`" Name=`"Work`"><Children>$apps$gruppe$ablauf</Children></Root><Docks>$(Seite 'sys' 'System' '' '' $system)</Docks></GirAncora>" -Encoding utf8
@@ -963,6 +977,7 @@ function Still($datei, $argumente) {
     if ($p.ExitCode) { throw "$datei meldet Fehler $($p.ExitCode)." }
 }
 $ordner = Join-Path $env:LOCALAPPDATA 'Programs\GirAncora'
+$p = Start-Process (Resolve-Path $Setup) -ArgumentList '/CURRENTUSER', '/LANG=de' -PassThru; Start-Sleep 8; Bild 'installer-1'; InsLog 'installer-1'; [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 2; Bild 'installer-2'; InsLog 'installer-2'; Get-Process 'GirAncora-Setup*' -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
 Still (Resolve-Path $Setup) '/CURRENTUSER', '/TASKS=autostart'
 foreach ($teil in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'Licenses\Inno Setup *.txt') {
     if (-not (Test-Path (Join-Path $ordner $teil))) { throw "Nach der Installation fehlt $teil." }

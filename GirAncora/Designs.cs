@@ -5,12 +5,12 @@ using System.Windows.Forms;
 
 namespace GirAncora
 {
-    public enum DockDesign { Standard, Windows11, Aero, Flat, Glow, Aqua, Liquid, Luna, LunaOlive, LunaSilver, Royale, RoyaleNoir, Zune }
+    public enum DockDesign { Standard, Windows11, Aero, Flat, Glow, Aqua, Liquid, Luna, LunaOlive, LunaSilver, Royale, RoyaleNoir, Zune, Plex, Slate, Jade }
 
     /// <summary>Fertige Designs: Fläche, Mitte und Verhalten der Symbole. Farben kommen weiter aus der Palette.</summary>
     internal static class Designs
     {
-        public static bool IsGlass(DockDesign d) { return d == DockDesign.Windows11 || d == DockDesign.Aero || d == DockDesign.Liquid; }
+        public static bool IsGlass(DockDesign d) { return d == DockDesign.Windows11 || d == DockDesign.Aero || d == DockDesign.Liquid || d == DockDesign.Jade; }
         public static bool IsXp(DockDesign d) { return d >= DockDesign.Luna; }
         /// <summary>Symbole wachsen samt Nachbarn und bekommen keine Kachel.</summary>
         public static bool Magnifies(DockDesign d) { return d == DockDesign.Aqua || d == DockDesign.Liquid; }
@@ -27,6 +27,7 @@ namespace GirAncora
                 case DockDesign.Glow: return 8;
                 case DockDesign.Aqua: return 22;
                 case DockDesign.Liquid: return 70;
+                case DockDesign.Jade: return 40;
                 default: return IsXp(d) ? 0 : 10;
             }
         }
@@ -47,6 +48,9 @@ namespace GirAncora
                 case DockDesign.Royale: return L.T("DesignRoyale");
                 case DockDesign.RoyaleNoir: return L.T("DesignRoyaleNoir");
                 case DockDesign.Zune: return L.T("DesignZune");
+                case DockDesign.Plex: return L.T("DesignPlex");
+                case DockDesign.Slate: return L.T("DesignSlate");
+                case DockDesign.Jade: return L.T("DesignJade");
                 default: return L.T("DesignStandard");
             }
         }
@@ -118,6 +122,7 @@ namespace GirAncora
                     using (Pen light = Line(Color.White, p.Dark ? 30 : 190, line)) g.DrawEllipse(light, Grow(r, -line));
                     break;
                 case DockDesign.Liquid: Rim(g, r, p, s, 1); break;
+                case DockDesign.Plex: case DockDesign.Slate: case DockDesign.Jade: Longhorn(g, d, r, p, line); break;
                 case DockDesign.Luna:
                 case DockDesign.LunaOlive:
                 case DockDesign.LunaSilver:
@@ -155,6 +160,44 @@ namespace GirAncora
             }
         }
 
+        /// <summary>Im Stil der frühen Longhorn-Versionen: Plex weich und hellblau, Slate matt wie Schiefer, Jade als grünes Glas mit Lichtbögen.</summary>
+        private static void Longhorn(Graphics g, DockDesign d, RectangleF r, Palette p, float line)
+        {
+            InEllipse(g, r, () =>
+            {
+                if (d == DockDesign.Plex)
+                {
+                    using (var bar = new LinearGradientBrush(Grow(r, 1), Color.White, Color.White, 90f) { InterpolationColors = new ColorBlend(5)
+                    {
+                        Positions = new[] { 0f, 0.08f, 0.46f, 0.52f, 1f },
+                        Colors = new[] { Color.FromArgb(170, Color.White), Color.FromArgb(105, Color.White), Color.FromArgb(28, Color.White), Color.FromArgb(0, Color.White), Color.FromArgb(70, 10, 30, 70) }
+                    } }) g.FillRectangle(bar, r);
+                    using (var side = new LinearGradientBrush(Grow(r, 1), Color.FromArgb(75, 190, 225, 255), Color.FromArgb(0, 190, 225, 255), 0f)) g.FillRectangle(side, r);
+                }
+                else if (d == DockDesign.Slate)
+                {
+                    using (Pen grain = Line(Color.White, 9, line)) for (float y = r.Y; y < r.Bottom; y += 3 * line) g.DrawLine(grain, r.X, y, r.Right, y);
+                    using (var top = new LinearGradientBrush(new RectangleF(r.X, r.Y - 1, r.Width, r.Height * 0.5f + 2), Color.FromArgb(82, Color.White), Color.FromArgb(24, Color.White), 90f)) g.FillRectangle(top, r.X, r.Y, r.Width, r.Height * 0.5f);
+                    using (var low = new LinearGradientBrush(new RectangleF(r.X, r.Y + r.Height * 0.5f - 1, r.Width, r.Height * 0.5f + 2), Color.FromArgb(52, Color.Black), Color.FromArgb(0, Color.Black), 90f)) g.FillRectangle(low, r.X, r.Y + r.Height * 0.5f, r.Width, r.Height * 0.5f);
+                }
+                else
+                {
+                    Color light = Contrast.Mix(p.Accent, Color.White, 0.35f);
+                    // drei weiche Lichtbögen quer durch das Glas
+                    foreach (var arc in new[] { new { Y = 0.30f, H = 0.62f, A = 46 }, new { Y = 0.46f, H = 0.70f, A = 34 }, new { Y = 0.64f, H = 0.60f, A = 40 } })
+                        for (int i = 5; i >= 1; i--) using (Pen soft = Line(light, arc.A / 5, line * i * 5f)) g.DrawArc(soft, r.X - r.Width * 0.35f, r.Y + r.Height * arc.Y, r.Width * 1.7f, r.Height * arc.H, 195, 120);
+                    using (var glow = new GraphicsPath())
+                    {
+                        glow.AddEllipse(r.X, r.Y + r.Height * 0.55f, r.Width, r.Height * 0.85f);
+                        using (var brush = new PathGradientBrush(glow) { CenterColor = Color.FromArgb(120, light), SurroundColors = new[] { Color.FromArgb(0, p.Accent) } }) g.FillPath(brush, glow);
+                    }
+                    using (var top = new LinearGradientBrush(new RectangleF(r.X, r.Y - 1, r.Width, r.Height * 0.34f), Color.FromArgb(95, Color.White), Color.FromArgb(0, Color.White), 90f)) g.FillRectangle(top, r.X, r.Y, r.Width, r.Height * 0.34f - 2);
+                }
+            });
+            using (Pen edge = Line(Contrast.Mix(p.Back, Color.Black, d == DockDesign.Plex ? 0.42f : 0.62f), 255, line)) g.DrawEllipse(edge, r);
+            using (Pen light = Line(d == DockDesign.Jade ? Contrast.Mix(p.Accent, Color.White, 0.5f) : Color.White, d == DockDesign.Slate ? 90 : 165, line)) g.DrawEllipse(light, Grow(r, -line));
+        }
+
         /// <summary>Die Mitte über ihrer Grundfläche.</summary>
         public static void Hub(Graphics g, DockDesign d, float radius, Palette p, float s, bool filled)
         {
@@ -177,6 +220,7 @@ namespace GirAncora
                 case DockDesign.Liquid: Rim(g, r, p, s, 0.8f); return;
                 case DockDesign.Luna: case DockDesign.LunaOlive: case DockDesign.LunaSilver:
                 case DockDesign.Royale: case DockDesign.RoyaleNoir: case DockDesign.Zune:
+                case DockDesign.Plex: case DockDesign.Slate: case DockDesign.Jade:
                     // Mitte in der Farbe des alten Startknopfs; bei Royale mit harter Glanzkante
                     bool luna = d <= DockDesign.LunaSilver;
                     Color button = Xp.Of(d).Button, bright = Contrast.Mix(button, Color.White, 0.42f), deep = Contrast.Mix(button, Color.Black, 0.18f);
@@ -245,6 +289,9 @@ namespace GirAncora
                 case DockDesign.Royale: return new Xp { Back = C(0x1B5CB4), Button = C(0x26782B), Accent = C(0xFFC24A), Window = C(0xEBE9ED), Title = C(0x2A5FB8), Border = C(0x335EA8) };
                 case DockDesign.RoyaleNoir: return new Xp { Back = C(0x22222C), Button = C(0x26782B), Accent = C(0xFFA03C), Window = C(0xEBE9ED), Title = C(0x2B2B38), Border = C(0x44445A) };
                 case DockDesign.Zune: return new Xp { Back = C(0x3A3633), Button = C(0xBE5208), Accent = C(0xFF9A3C), Window = C(0xEBE9E6), Title = C(0x3F3B38), Border = C(0x6A625C) };
+                case DockDesign.Plex: return new Xp { Back = C(0x4F78A8), Button = C(0x2F5E96), Accent = C(0xFFD27A), Window = C(0xEDF3FA), Title = C(0x5E86B8), Border = C(0x5B7FA9) };
+                case DockDesign.Slate: return new Xp { Back = C(0x46545A), Button = C(0x2E6F78), Accent = C(0x8FDCE2), Window = C(0xE9EDEE), Title = C(0x5F7278), Border = C(0x64777D) };
+                case DockDesign.Jade: return new Xp { Back = C(0x0C4A48), Button = C(0x12766C), Accent = C(0x7FF0D0), Window = C(0xE8F3F0), Title = C(0x1B7A71), Border = C(0x2F8279) };
                 default: return new Xp { Back = C(0x245BD8), Button = C(0x2C7C2C), Accent = C(0xFFB33C), Window = C(0xECE9D8), Title = C(0x0A56E0), Border = C(0x003C74) };
             }
         }

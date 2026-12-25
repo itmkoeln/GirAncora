@@ -12,7 +12,7 @@ namespace GirAncora
     {
         public static void Error(IWin32Window owner, string text)
         {
-            MessageBox.Show(owner, text, "GirAncora", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageForm.Tell(owner, text);
         }
 
         /// <summary>Bilddatei oder Symbol aus EXE/DLL wählen. null = abgebrochen.</summary>

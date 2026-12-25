@@ -172,7 +172,7 @@ namespace GirAncora
             return TitleOf(window).Length > 0;
         }
 
-        private static string TitleOf(IntPtr window)
+        internal static string TitleOf(IntPtr window)
         {
             var text = new StringBuilder(300);
             return Native.GetWindowText(window, text, text.Capacity) > 0 ? text.ToString() : "";

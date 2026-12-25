@@ -324,7 +324,7 @@ namespace GirAncora
                 if (IsDisposed || !Visible) return;
                 _state.Text = ex.Message;
                 if (ex.Login) { _password.Focus(); _password.SelectAll(); }
-                if (ex.Certificate != null && MessageBox.Show(this, L.T("DavTrustQuestion", DavForm.Fingerprint(ex.Certificate)).Replace("\\n", "\n"), Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes) { _trusted = ex.Certificate; Test(); return; }
+                if (ex.Certificate != null && MessageForm.Ask(this, Text, L.T("DavTrustQuestion", DavForm.Fingerprint(ex.Certificate)).Replace("\\n", "\n"))) { _trusted = ex.Certificate; Test(); return; }
             }
             _busy = false;
         }

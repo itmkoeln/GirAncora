@@ -183,6 +183,7 @@ namespace GirAncora
         {
             _config = config; _create = create;
             Main = Add();
+            _settle.Tick += (s, e) => ApplyDockLayout();
         }
 
         public DockForm Main { get; }
@@ -260,7 +261,32 @@ namespace GirAncora
         {
             List<string> now = Layouts.MonitorsNow();
             WindowLayout layout = Layouts.ForMonitors(Layouts.All, now, Monitors.ProfilesFor(Local, now).Find(p => p.Active)?.Name ?? "");
-            if (layout != null) Main.ApplyLayout(layout, false);
+            if (layout != null) Main.ApplyLayout(layout, layout.AutoStart, true);
+        }
+
+        private readonly System.Windows.Forms.Timer _settle = new System.Windows.Forms.Timer { Interval = 1500 };
+        private string _reached;
+
+        /// <summary>Erst wenn das Dock stehen bleibt: Beim Blättern mit dem Mausrad soll nicht jedes seine Fenster ordnen.</summary>
+        public void DockReached(string id) { _reached = id; _settle.Stop(); if (Layouts.All.Any(l => l.Dock == id)) _settle.Start(); }
+
+        private void ApplyDockLayout()
+        {
+            _settle.Stop();
+            WindowLayout layout = Layouts.All.Find(l => l.Dock == _reached);
+            if (layout != null) Main.ApplyLayout(layout, layout.AutoStart, true);
+        }
+
+        /// <summary>Zeitpläne; während einer Präsentation oder eines Films wartet das Layout, solange es noch fällig ist.</summary>
+        public void RunSchedule()
+        {
+            WindowLayout layout = Layouts.Due(Layouts.All, DateTime.Now);
+            if (layout == null || Main.DialogOpen) return;
+            IntPtr front = Native.GetForegroundWindow();
+            if (front != IntPtr.Zero && AppWindows.IsFullscreen(front, Screen.FromHandle(front).Bounds)) return;
+            layout.LastRun = DateTime.Now;
+            Local.Save();
+            Main.ApplyLayout(layout, layout.AutoStart, true);
         }
 
         private void Remove(DockForm d) { _docks.Remove(d); d.Group = null; d.HideDock(); d.Dispose(); }
@@ -320,6 +346,6 @@ namespace GirAncora
 
         public void Each(Action<DockForm> action) { foreach (DockForm d in _docks.ToList()) if (!d.IsDisposed) action(d); }
 
-        public void Dispose() { foreach (DockForm d in _docks) { d.Group = null; d.Dispose(); } }
+        public void Dispose() { _settle.Dispose(); foreach (DockForm d in _docks) { d.Group = null; d.Dispose(); } }
     }
 }

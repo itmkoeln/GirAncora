@@ -58,7 +58,9 @@ Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenileri
 
 Pencerelerinizi yerleştirin, sonra ortaya sağ tıklayın: **Pencere düzenleri > Şimdiki düzeni kaydet**. Bir düzeni aynı menüden, dock'ta simge olarak, kendi kısayoluyla veya aramadan açabilirsiniz. GirAncora eksik programları başlatır, diğer pencerelere dokunmaz.
 
-**Otomatik uygula** ile düzen, tam olarak bu monitörler bağlandığında veya bir monitör profili etkinleştiğinde kullanılır; bu durumda yalnızca açık pencereler düzenlenir. Düzenler bu bilgisayar için geçerlidir, pencere başlıkları kaydedilmez.
+**Otomatik uygula** ile düzen, tam olarak bu monitörler bağlandığında veya bir monitör profili etkinleştiğinde kullanılır; başlatmayı açmadığınız sürece yalnızca açık pencereler düzenlenir. Düzenler bu bilgisayar için geçerlidir, pencere başlıkları kaydedilmez.
+
+**İçerik:** **Düzenleri yönet** altında her pencereye bir klasör, web sayfaları, bir dosya veya bir terminal profili verebilirsiniz. Gezgin klasörleri kaydederken kendiliğinden alınır. Önizlemede pencereleri fareyle taşırsınız. Monitörlerin yanı sıra bir dock veya zamanlama da düzeni başlatabilir.
 
 
 ## Dock paylaşma ve güncelleme
@@ -108,7 +110,7 @@ Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar
 
 ## Renkler ve okunabilirlik
 
-**Ayarlar > Görünüm** altında on üç tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero, Windows XP Luna ile Royale ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
+**Ayarlar > Görünüm** altında on altı tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero, Windows XP Luna ile Royale, Longhorn ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
 
 ## Diller
 
@@ -139,8 +141,8 @@ Dock'un ortasına sağ tıklayın, **Yardım > Sorun bildir…**. Raporu önce g
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.20.0
-git push origin v1.20.0
+git tag v1.21.0
+git push origin v1.21.0
 ```
 
 ## Çeviri

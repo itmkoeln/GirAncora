@@ -58,7 +58,9 @@ Unter **Einstellungen > Monitore** legst du fest, ob ein Dock frei beweglich ist
 
 Ordne deine Fenster an, dann Rechtsklick auf die Mitte: **Fensterlayouts > Jetzige Anordnung speichern**. Aufrufen kannst du ein Layout im selben Menü, als Symbol im Dock, mit eigener Tastenkombination oder über die Suche. GirAncora startet fehlende Programme und lässt andere Fenster in Ruhe.
 
-Unter **Automatisch anwenden** gilt ein Layout, sobald genau diese Monitore angeschlossen sind oder ein Monitorprofil aktiv wird; dann werden nur offene Fenster geordnet. Layouts gelten für diesen PC, Fenstertitel werden nicht gespeichert.
+Unter **Automatisch anwenden** gilt ein Layout, sobald genau diese Monitore angeschlossen sind oder ein Monitorprofil aktiv wird; von selbst werden dabei nur offene Fenster geordnet, außer du schaltest das Starten ein. Layouts gelten für diesen PC, Fenstertitel werden nicht gespeichert.
+
+**Inhalte:** Zu jedem Fenster kannst du unter **Layouts verwalten** einen Ordner, Webseiten, eine Datei oder ein Terminal-Profil eintragen. Explorer-Ordner übernimmt GirAncora beim Speichern selbst. In der Vorschau verschiebst du Fenster mit der Maus. Neben Monitoren lösen auf Wunsch auch ein Dock oder ein Zeitplan ein Layout aus.
 
 
 ## Docks teilen und aktualisieren
@@ -108,7 +110,7 @@ Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schalte
 
 ## Farben und Erkennbarkeit
 
-Dreizehn Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
+Sechzehn Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale, Longhorn und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
 
 ## Sprachen
 
@@ -139,8 +141,8 @@ Rechtsklick auf die Dockmitte, **Hilfe > Fehler melden…**. Du siehst den Beric
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.20.0
-git push origin v1.20.0
+git tag v1.21.0
+git push origin v1.21.0
 ```
 
 ## Übersetzen

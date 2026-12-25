@@ -2,7 +2,15 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
-## 1.20.0 (2026-12-25)
+## 1.21.0 (2026-12-26)
+
+- Fensterlayouts öffnen jetzt auch Inhalte: Explorer mit Ordner, Browser mit Webseiten, Programme mit einer Datei und Windows Terminal mit Ordner und Profil / Window layouts now open content too: Explorer with a folder, browsers with web pages, programs with a file and Windows Terminal with a folder and profile
+- Plätze in der Vorschau mit der Maus ziehen und in der Größe ändern, auch auf einen anderen Monitor; sie rasten an Hälften, Dritteln und Vierteln ein. Doppelklick maximiert / Drag and resize windows in the preview, also onto another monitor; they snap to halves, thirds and quarters. Double-click maximizes
+- Layouts zusammen mit einem Dock oder nach Zeitplan anwenden, etwa werktags um 8 Uhr. Auf Wunsch startet GirAncora dabei auch fehlende Programme / Apply layouts together with a dock or on a schedule, such as weekdays at 8. If you like, GirAncora also starts missing programs then
+- Drei Designs im Stil von Windows Longhorn vor dem Neustart 2004: Plex, Slate und Jade, mit passenden Fenstern / Three designs in the style of Windows Longhorn before the 2004 reset: Plex, Slate and Jade, with matching windows
+- Rechtsklick-Menüs mit Symbolen, mehr Abstand und runder Markierung; Meldungen, Rückfragen und der Installer im Stil der übrigen Dialoge / Context menus with icons, more spacing and rounded selection; messages, questions and the installer in the style of the other dialogs
+
+## 1.20.0 (2026-12-25, intern)
 
 - Fensterlayouts: Die Anordnung aller offenen Fenster speichern und wiederherstellen, auch über mehrere Monitore. Aufruf im Menü des Docks, als Symbol, mit eigener Taste oder über die Suche; fehlende Programme werden gestartet / Window layouts: save and restore the arrangement of all open windows, even across several monitors. Open them from the dock menu, as an icon, with their own hotkey or from the search; missing programs are started
 - Layouts auf Wunsch automatisch, sobald bestimmte Monitore angeschlossen werden oder ein Monitorprofil aktiv wird. Dabei werden nur offene Fenster geordnet / Layouts can apply automatically when certain monitors are connected or a monitor profile becomes active. Only open windows are arranged then

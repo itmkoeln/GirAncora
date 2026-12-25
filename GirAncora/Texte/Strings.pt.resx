@@ -607,7 +607,7 @@
   <data name="LayoutAutoOff" xml:space="preserve"><value>Nunca, só manualmente</value></data>
   <data name="LayoutAutoMonitors" xml:space="preserve"><value>Quando forem ligados exatamente estes monitores ({0})</value></data>
   <data name="LayoutAutoProfile" xml:space="preserve"><value>Com o perfil de monitores “{0}”</value></data>
-  <data name="LayoutAutoHint" xml:space="preserve"><value>Automaticamente só são organizadas as janelas abertas. O GirAncora inicia os programas em falta quando és tu a abrir a disposição.</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>Sem esta opção só são organizadas sozinhas as janelas abertas. Com os monitores aplica-se também após a suspensão.</value></data>
   <data name="LayoutDrop" xml:space="preserve"><value>Remover</value></data>
   <data name="LayoutRefresh" xml:space="preserve"><value>Captar de novo</value></data>
   <data name="LayoutToDock" xml:space="preserve"><value>Adicionar ao dock</value></data>
@@ -625,6 +625,25 @@
   <data name="TaskMoveToday" xml:space="preserve"><value>Mover para hoje</value></data>
   <data name="TaskMoveTomorrow" xml:space="preserve"><value>Mover para amanhã</value></data>
   <data name="TaskMoveWeek" xml:space="preserve"><value>Mover para segunda-feira</value></data>
+  <data name="DesignPlex" xml:space="preserve"><value>Longhorn Plex (azul-claro)</value></data>
+  <data name="DesignSlate" xml:space="preserve"><value>Longhorn Slate (ardósia)</value></data>
+  <data name="DesignJade" xml:space="preserve"><value>Longhorn Jade (vidro verde)</value></data>
+  <data name="LayoutTimed" xml:space="preserve"><value>Às</value></data>
+  <data name="LayoutSchedule" xml:space="preserve"><value>Horário</value></data>
+  <data name="LayoutDock" xml:space="preserve"><value>Juntamente com um dock</value></data>
+  <data name="LayoutDockNone" xml:space="preserve"><value>Nenhum</value></data>
+  <data name="LayoutWithDock" xml:space="preserve"><value>com o dock “{0}”</value></data>
+  <data name="LayoutAutoStart" xml:space="preserve"><value>Iniciar também os programas em falta</value></data>
+  <data name="LayoutProfile" xml:space="preserve"><value>Perfil</value></data>
+  <data name="LayoutOpenFolder" xml:space="preserve"><value>Abre esta pasta</value></data>
+  <data name="LayoutOpenWeb" xml:space="preserve"><value>Abre estas páginas</value></data>
+  <data name="LayoutOpenFile" xml:space="preserve"><value>Abre este ficheiro</value></data>
+  <data name="LayoutOpenFolderHint" xml:space="preserve"><value>Deixe vazio se a pasta não importar.</value></data>
+  <data name="LayoutOpenWebHint" xml:space="preserve"><value>Separe vários endereços com espaços. Abrem numa nova janela se ainda faltar uma do navegador.</value></data>
+  <data name="LayoutOpenFileHint" xml:space="preserve"><value>Deixe vazio para abrir só o programa.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Aviso</value></data>
+  <data name="Yes" xml:space="preserve"><value>Sim</value></data>
+  <data name="No" xml:space="preserve"><value>Não</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

@@ -24,6 +24,7 @@ namespace GirAncora
         private readonly HotkeyWindow _hotkey = new HotkeyWindow();
         private readonly SynchronizationContext _ui;
         private readonly RegisteredWaitHandle _showWait, _quitWait;
+        private readonly System.Windows.Forms.Timer _minute = new System.Windows.Forms.Timer { Interval = 30000 };
         private readonly System.Windows.Forms.Timer _daily = new System.Windows.Forms.Timer { Interval = 60 * 60 * 1000 }; // prüft stündlich, ob die tägliche Abfrage fällig ist
         private Action _balloonClick; // was ein Klick auf den aktuellen Hinweis tut
         private readonly System.Threading.Timer _sync;
@@ -97,6 +98,8 @@ namespace GirAncora
             _daily.Tick += (s, e) => { CheckUpdates(); ShowTip(); };
             _policyTimer = new System.Threading.Timer(CheckPolicy, null, TimeSpan.FromMinutes(10), TimeSpan.FromMinutes(10));
             _daily.Start();
+            _minute.Tick += (s, e) => { if (Layouts.All.Any(l => l.Time != null)) _docks.RunSchedule(); };
+            _minute.Start();
             _screens.Tick += (s, e) => { if (_dock.DialogOpen) return; _screens.Stop(); if (_dock.IsDisposed) return; _docks.Arrange(); string now = MonitorSet(); if (now == _monitorsBefore) return; _monitorsBefore = now; _docks.AutoLayout(); };
             _monitorsBefore = MonitorSet();
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
@@ -282,6 +285,7 @@ namespace GirAncora
             _policyTimer.Dispose();
             _switcher.Dispose();
             _daily.Dispose();
+            _minute.Dispose();
             _sync.Dispose();
             _showWait.Unregister(null);
             _quitWait.Unregister(null);

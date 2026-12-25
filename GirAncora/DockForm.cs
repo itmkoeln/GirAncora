@@ -692,6 +692,7 @@ namespace GirAncora
             if (Slot == null) Local.ActiveDock = id;
             Local.Save();
             ReloadDock();
+            Group?.DockReached(id);
         }
 
         private void ReloadDock()
@@ -1139,11 +1140,11 @@ namespace GirAncora
 
         /// <summary>Offene Aufgaben als Ring: ein Klick hakt ab. Der letzte Eintrag öffnet das Fenster.</summary>
         /// <summary>start: fehlende Programme öffnen; von selbst (neue Monitore) wird nur geordnet, was offen ist.</summary>
-        public void ApplyLayout(WindowLayout layout, bool start = true)
+        public void ApplyLayout(WindowLayout layout, bool start = true, bool bySelf = false)
         {
             if (layout == null) { ShowHint(L.T("LayoutMissing"), 4); return; }
             Layouts.Apply(layout, start, text => { if (!IsDisposed) BeginInvoke(new Action(() => { if (Visible) ShowHint(text, 3); })); });
-            if (start) AfterLaunch(null);
+            if (start && !bySelf) AfterLaunch(null);
         }
 
         private void EditLayouts(bool addNew)
@@ -1884,7 +1885,7 @@ namespace GirAncora
                 switch (Design)
                 {
                     case DockDesign.Windows11: p.Spread = 0.94f + 0.06f * e; p.Turn = 0; p.Rise = (1 - e) * 22 * _scale; break; // steigt auf wie das Startmenü
-                    case DockDesign.Luna: case DockDesign.LunaOlive: case DockDesign.LunaSilver: case DockDesign.Royale: case DockDesign.RoyaleNoir: case DockDesign.Zune:
+                    case DockDesign.Luna: case DockDesign.LunaOlive: case DockDesign.LunaSilver: case DockDesign.Royale: case DockDesign.RoyaleNoir: case DockDesign.Zune: case DockDesign.Plex: case DockDesign.Slate: case DockDesign.Jade:
                     case DockDesign.Aero: p.Spread = 0.75f + 0.25f * Back(t, 1.4f * Strength); p.Turn = 0; p.Alpha = Ease(t * 1.8f); break;
                     case DockDesign.Flat: p.Spread = 1; p.Turn = 0; break; // blendet nur ein
                     case DockDesign.Glow: p.Spread = 0.7f + 0.3f * e; p.Turn = -(1 - e) * 1.8f * Strength; break; // wirbelt herein
@@ -3339,8 +3340,7 @@ namespace GirAncora
             string question = item.Kind == ItemKind.Group && item.Children.Count > 0
                 ? L.T("RemoveGroupQuestion", item.Name, item.Children.Count)
                 : L.T("RemoveQuestion", item.Name);
-            RunDialog(() => ok = MessageBox.Show(this, question + "\n\n" + L.T("RemoveNote"), "GirAncora",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes);
+            RunDialog(() => ok = MessageForm.Ask(this, L.T("Remove"), question + "\n\n" + L.T("RemoveNote"), true));
             if (!ok) return;
             ParentOf(item)?.Children.Remove(item);
             // Kopierte Verknüpfungen nur löschen, wenn kein Ablauf und kein anderes Dock sie noch benutzt.

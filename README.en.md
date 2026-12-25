@@ -58,7 +58,9 @@ Under **Settings > Monitors** you choose between one freely movable dock, one on
 
 Arrange your windows, then right-click the center: **Window layouts > Save current arrangement**. Open a layout from the same menu, as an icon in the dock, with its own hotkey or from the search. GirAncora starts missing programs and leaves other windows alone.
 
-With **Apply automatically**, a layout is used as soon as exactly these monitors are connected or a monitor profile becomes active; only open windows are arranged then. Layouts apply to this PC, and window titles are not stored.
+With **Apply automatically**, a layout is used as soon as exactly these monitors are connected or a monitor profile becomes active; only open windows are arranged then unless you turn on starting programs. Layouts apply to this PC, and window titles are not stored.
+
+**Content:** under **Manage layouts**, you can give each window a folder, web pages, a file or a terminal profile. GirAncora captures Explorer folders by itself when saving. Move windows in the preview with the mouse. Besides monitors, a dock or a schedule can also trigger a layout.
 
 
 ## Sharing docks and updating
@@ -108,7 +110,7 @@ Dots show which programs are running. Under **Settings > Extras** you can turn o
 
 ## Colors and legibility
 
-Choose one of thirteen designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero, Windows XP Luna and Royale and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
+Choose one of sixteen designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero, Windows XP Luna and Royale, Longhorn and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
 
 ## Languages
 
@@ -139,8 +141,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.20.0
-git push origin v1.20.0
+git tag v1.21.0
+git push origin v1.21.0
 ```
 
 ## Translating

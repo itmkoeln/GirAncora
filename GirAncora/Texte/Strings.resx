@@ -607,7 +607,7 @@
   <data name="LayoutAutoOff" xml:space="preserve"><value>Never, only manually</value></data>
   <data name="LayoutAutoMonitors" xml:space="preserve"><value>When exactly these monitors are connected ({0})</value></data>
   <data name="LayoutAutoProfile" xml:space="preserve"><value>With the monitor profile “{0}”</value></data>
-  <data name="LayoutAutoHint" xml:space="preserve"><value>Automatically, only open windows are arranged. GirAncora starts missing programs when you open the layout yourself.</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>Without this switch, only open windows are arranged automatically. With monitors, it also applies after standby.</value></data>
   <data name="LayoutDrop" xml:space="preserve"><value>Remove</value></data>
   <data name="LayoutRefresh" xml:space="preserve"><value>Capture again</value></data>
   <data name="LayoutToDock" xml:space="preserve"><value>Add to dock</value></data>
@@ -625,6 +625,25 @@
   <data name="TaskMoveToday" xml:space="preserve"><value>Move to today</value></data>
   <data name="TaskMoveTomorrow" xml:space="preserve"><value>Move to tomorrow</value></data>
   <data name="TaskMoveWeek" xml:space="preserve"><value>Move to Monday</value></data>
+  <data name="DesignPlex" xml:space="preserve"><value>Longhorn Plex (light blue)</value></data>
+  <data name="DesignSlate" xml:space="preserve"><value>Longhorn Slate (slate gray)</value></data>
+  <data name="DesignJade" xml:space="preserve"><value>Longhorn Jade (green glass)</value></data>
+  <data name="LayoutTimed" xml:space="preserve"><value>At</value></data>
+  <data name="LayoutSchedule" xml:space="preserve"><value>Schedule</value></data>
+  <data name="LayoutDock" xml:space="preserve"><value>Together with a dock</value></data>
+  <data name="LayoutDockNone" xml:space="preserve"><value>None</value></data>
+  <data name="LayoutWithDock" xml:space="preserve"><value>with the dock “{0}”</value></data>
+  <data name="LayoutAutoStart" xml:space="preserve"><value>Also start missing programs</value></data>
+  <data name="LayoutProfile" xml:space="preserve"><value>Profile</value></data>
+  <data name="LayoutOpenFolder" xml:space="preserve"><value>Opens this folder</value></data>
+  <data name="LayoutOpenWeb" xml:space="preserve"><value>Opens these pages</value></data>
+  <data name="LayoutOpenFile" xml:space="preserve"><value>Opens this file</value></data>
+  <data name="LayoutOpenFolderHint" xml:space="preserve"><value>Leave empty if the folder does not matter.</value></data>
+  <data name="LayoutOpenWebHint" xml:space="preserve"><value>Separate several addresses with spaces. They open in a new window if a browser window is still missing.</value></data>
+  <data name="LayoutOpenFileHint" xml:space="preserve"><value>Leave empty to open only the program.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Notice</value></data>
+  <data name="Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="No" xml:space="preserve"><value>No</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

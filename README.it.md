@@ -58,7 +58,9 @@ In **Impostazioni > Monitor** scegli tra un dock spostabile liberamente, uno su 
 
 Disponi le finestre, poi clic destro al centro: **Layout delle finestre > Salva la disposizione attuale**. Apri un layout dallo stesso menu, come icona nel dock, con una scorciatoia propria o dalla ricerca. GirAncora avvia i programmi mancanti e lascia stare le altre finestre.
 
-Con **Applica automaticamente** il layout vale appena sono collegati esattamente questi monitor o si attiva un profilo monitor; in quel caso vengono disposte solo le finestre aperte. I layout valgono per questo PC e i titoli delle finestre non vengono salvati.
+Con **Applica automaticamente** il layout vale appena sono collegati esattamente questi monitor o si attiva un profilo monitor; in quel caso vengono disposte solo le finestre aperte, a meno che tu non attivi l'avvio. I layout valgono per questo PC e i titoli delle finestre non vengono salvati.
+
+**Contenuti:** in **Gestisci layout** puoi assegnare a ogni finestra una cartella, pagine web, un file o un profilo del terminale. Le cartelle di Esplora file vengono acquisite da sole al salvataggio. Nell'anteprima sposti le finestre con il mouse. Oltre ai monitor, anche un dock o una pianificazione può attivare un layout.
 
 
 ## Condividere i dock e aggiornare
@@ -108,7 +110,7 @@ I punti mostrano quali programmi sono in esecuzione. In **Impostazioni > Extra**
 
 ## Colori e leggibilità
 
-In **Impostazioni > Aspetto** scegli uno dei tredici design, tra cui vetro Windows 11, Windows 7 Aero, Windows XP Luna e Royale e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.
+In **Impostazioni > Aspetto** scegli uno dei sedici design, tra cui vetro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.
 
 ## Lingue
 
@@ -139,8 +141,8 @@ Apri `GirAncora.slnx` in Visual Studio 2026 (carico di lavoro **Sviluppo per des
 Inserisci le modifiche in `CHANGELOG.md`, poi invia un tag. GitHub compila i file EXE, li prova su Windows in tutte le lingue e li pubblica in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Serve un secret `RELEASES_TOKEN` valido.
 
 ```
-git tag v1.20.0
-git push origin v1.20.0
+git tag v1.21.0
+git push origin v1.21.0
 ```
 
 ## Traduzioni

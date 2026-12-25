@@ -607,7 +607,7 @@
   <data name="LayoutAutoOff" xml:space="preserve"><value>Asla, yalnızca elle</value></data>
   <data name="LayoutAutoMonitors" xml:space="preserve"><value>Tam olarak bu monitörler bağlandığında ({0})</value></data>
   <data name="LayoutAutoProfile" xml:space="preserve"><value>“{0}” monitör profiliyle</value></data>
-  <data name="LayoutAutoHint" xml:space="preserve"><value>Otomatik olarak yalnızca açık pencereler düzenlenir. Eksik programları GirAncora, düzeni siz açtığınızda başlatır.</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>Bu seçenek olmadan yalnızca açık pencereler kendiliğinden düzenlenir. Monitörlerde bekleme modundan sonra da geçerlidir.</value></data>
   <data name="LayoutDrop" xml:space="preserve"><value>Kaldır</value></data>
   <data name="LayoutRefresh" xml:space="preserve"><value>Yeniden al</value></data>
   <data name="LayoutToDock" xml:space="preserve"><value>Dock'a ekle</value></data>
@@ -625,6 +625,25 @@
   <data name="TaskMoveToday" xml:space="preserve"><value>Bugüne taşı</value></data>
   <data name="TaskMoveTomorrow" xml:space="preserve"><value>Yarına taşı</value></data>
   <data name="TaskMoveWeek" xml:space="preserve"><value>Pazartesiye taşı</value></data>
+  <data name="DesignPlex" xml:space="preserve"><value>Longhorn Plex (açık mavi)</value></data>
+  <data name="DesignSlate" xml:space="preserve"><value>Longhorn Slate (arduvaz)</value></data>
+  <data name="DesignJade" xml:space="preserve"><value>Longhorn Jade (yeşil cam)</value></data>
+  <data name="LayoutTimed" xml:space="preserve"><value>Saat</value></data>
+  <data name="LayoutSchedule" xml:space="preserve"><value>Zamanlama</value></data>
+  <data name="LayoutDock" xml:space="preserve"><value>Bir dock ile birlikte</value></data>
+  <data name="LayoutDockNone" xml:space="preserve"><value>Hiçbiri</value></data>
+  <data name="LayoutWithDock" xml:space="preserve"><value>“{0}” dock'uyla</value></data>
+  <data name="LayoutAutoStart" xml:space="preserve"><value>Eksik programları da başlat</value></data>
+  <data name="LayoutProfile" xml:space="preserve"><value>Profil</value></data>
+  <data name="LayoutOpenFolder" xml:space="preserve"><value>Bu klasörü açar</value></data>
+  <data name="LayoutOpenWeb" xml:space="preserve"><value>Bu sayfaları açar</value></data>
+  <data name="LayoutOpenFile" xml:space="preserve"><value>Bu dosyayı açar</value></data>
+  <data name="LayoutOpenFolderHint" xml:space="preserve"><value>Klasör önemli değilse boş bırakın.</value></data>
+  <data name="LayoutOpenWebHint" xml:space="preserve"><value>Birden çok adresi boşlukla ayırın. Tarayıcının bir penceresi eksikse yeni pencerede açılır.</value></data>
+  <data name="LayoutOpenFileHint" xml:space="preserve"><value>Yalnızca programı açmak için boş bırakın.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Uyarı</value></data>
+  <data name="Yes" xml:space="preserve"><value>Evet</value></data>
+  <data name="No" xml:space="preserve"><value>Hayır</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

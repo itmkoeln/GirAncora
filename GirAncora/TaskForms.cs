@@ -193,7 +193,7 @@ namespace GirAncora
             {
                 m.Items.Add(new ToolStripSeparator());
                 Item(L.T("TaskListRename"), () => { string name = NameForm.Ask(this, L.T("TaskListName"), list.Name); if (name != null) TaskStore.Rename(list, name); });
-                Item(list.Place == TaskPlace.Dav ? L.T("TaskListDetach") : L.T("TaskListDelete"), () => { if (MessageBox.Show(this, list.Place == TaskPlace.Dav ? L.T("TaskListDetachQuestion", list.Name) : L.T("TaskListDeleteQuestion", list.Name), L.T("HelperTasks"), MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes) TaskStore.RemoveList(list); });
+                Item(list.Place == TaskPlace.Dav ? L.T("TaskListDetach") : L.T("TaskListDelete"), () => { if (MessageForm.Ask(this, L.T("HelperTasks"), list.Place == TaskPlace.Dav ? L.T("TaskListDetachQuestion", list.Name) : L.T("TaskListDeleteQuestion", list.Name))) TaskStore.RemoveList(list); });
             }
             m.Closed += (s, e) => BeginInvoke(new Action(m.Dispose));
             return m;
@@ -369,7 +369,7 @@ namespace GirAncora
                 if (IsDisposed) return;
                 _state.Text = ex.Message;
                 if (ex.Login) { _password.Focus(); _password.SelectAll(); }
-                if (ex.Certificate != null && MessageBox.Show(this, L.T("DavTrustQuestion", Fingerprint(ex.Certificate)).Replace("\\n", "\n"), L.T("DavTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes) { _trusted = ex.Certificate; _search.Enabled = true; Search(); return; }
+                if (ex.Certificate != null && MessageForm.Ask(this, L.T("DavTitle"), L.T("DavTrustQuestion", Fingerprint(ex.Certificate)).Replace("\\n", "\n"))) { _trusted = ex.Certificate; _search.Enabled = true; Search(); return; }
             }
             catch (Exception ex) when (ex is UriFormatException || ex is InvalidOperationException) { _state.Text = L.T("DavBadAddress"); }
             _search.Enabled = true;

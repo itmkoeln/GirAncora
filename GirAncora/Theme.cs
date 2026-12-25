@@ -315,8 +315,10 @@ namespace GirAncora
 
         private static void WatchSubmenus(ToolStripItemCollection items)
         {
+            foreach (ToolStripMenuItem item in items.OfType<ToolStripMenuItem>()) item.Padding = new Padding(item.Padding.Left, 4, item.Padding.Right, 4);
             foreach (ToolStripMenuItem item in items.OfType<ToolStripMenuItem>().Where(i => i.HasDropDownItems))
             {
+                if (item.DropDown is ToolStripDropDown drop && drop.Tag == null) { drop.Tag = "rund"; drop.HandleCreated += (s, e) => { int round = 2; Native.DwmSetWindowAttribute(drop.Handle, 33, ref round, 4); }; }
                 item.DropDownOpening -= ChooseSide; item.DropDownOpening += ChooseSide;
                 item.DropDownOpened -= KeepOnMonitor; item.DropDownOpened += KeepOnMonitor;
                 WatchSubmenus(item.DropDownItems);
@@ -348,9 +350,20 @@ namespace GirAncora
             private readonly Palette _p;
             public MenuRenderer(Palette p) : base(new MenuColors(p)) { _p = p; RoundedEdges = false; }
 
+            protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e)
+            {
+                if (!e.Item.Selected && !e.Item.Pressed || !e.Item.Enabled) return;
+                e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                Color hover = Contrast.Mix(_p.Control, _p.Text, 0.10f);
+                Modern.Box(e.Graphics, new Rectangle(4, 1, e.Item.Width - 7, e.Item.Height - 2), Math.Max(4, e.Item.Height / 5), hover, hover);
+            }
+
             protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
             {
+                if (e.Text == e.Item.Text) MenuGlyphs.Draw(e.Graphics, e.Item, e.Item.Enabled ? _p.Accent : _p.SecondaryText); // nicht noch einmal bei der Tastenanzeige
                 e.TextColor = e.Item.Enabled ? _p.Text : _p.SecondaryText;
+                e.TextRectangle = new Rectangle(e.TextRectangle.X, 0, e.TextRectangle.Width, e.Item.Height);
+                e.TextFormat = e.TextFormat & ~TextFormatFlags.Bottom | TextFormatFlags.VerticalCenter;
                 base.OnRenderItemText(e);
             }
 

@@ -58,8 +58,11 @@ PrivilegesRequiredOverridesAllowed=dialog commandline
 Compression=lzma2/ultra64
 SolidCompression=yes
 CloseApplications=no
-; Immer dunkel
-WizardStyle=modern dark
+; Immer dunkel, in den Farben der Dialoge im Programm
+WizardStyle=modern dark windows11 hidebevels includetitlebar
+WizardBackColor=#0a0a0b
+WizardImageBackColor=#0a0a0b
+WizardSmallImageBackColor=#0a0a0b
 WizardImageFile=Bilder\Seite-*.png
 WizardSmallImageFile=Bilder\Symbol-*.png
 SetupIconFile=..\GirAncora\GirAncora.ico
