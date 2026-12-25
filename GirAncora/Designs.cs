@@ -1,15 +1,17 @@
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Windows.Forms;
 
 namespace GirAncora
 {
-    public enum DockDesign { Standard, Windows11, Aero, Flat, Glow, Aqua, Liquid }
+    public enum DockDesign { Standard, Windows11, Aero, Flat, Glow, Aqua, Liquid, Luna, LunaOlive, LunaSilver, Royale, RoyaleNoir, Zune }
 
     /// <summary>Fertige Designs: Fläche, Mitte und Verhalten der Symbole. Farben kommen weiter aus der Palette.</summary>
     internal static class Designs
     {
         public static bool IsGlass(DockDesign d) { return d == DockDesign.Windows11 || d == DockDesign.Aero || d == DockDesign.Liquid; }
+        public static bool IsXp(DockDesign d) { return d >= DockDesign.Luna; }
         /// <summary>Symbole wachsen samt Nachbarn und bekommen keine Kachel.</summary>
         public static bool Magnifies(DockDesign d) { return d == DockDesign.Aqua || d == DockDesign.Liquid; }
         public static float Zoom(DockDesign d) { return Magnifies(d) ? 0.46f : 0.24f; }
@@ -25,7 +27,7 @@ namespace GirAncora
                 case DockDesign.Glow: return 8;
                 case DockDesign.Aqua: return 22;
                 case DockDesign.Liquid: return 70;
-                default: return 10;
+                default: return IsXp(d) ? 0 : 10;
             }
         }
 
@@ -39,6 +41,12 @@ namespace GirAncora
                 case DockDesign.Glow: return L.T("DesignGlow");
                 case DockDesign.Aqua: return L.T("DesignAqua");
                 case DockDesign.Liquid: return L.T("DesignLiquid");
+                case DockDesign.Luna: return L.T("DesignLuna");
+                case DockDesign.LunaOlive: return L.T("DesignLunaOlive");
+                case DockDesign.LunaSilver: return L.T("DesignLunaSilver");
+                case DockDesign.Royale: return L.T("DesignRoyale");
+                case DockDesign.RoyaleNoir: return L.T("DesignRoyaleNoir");
+                case DockDesign.Zune: return L.T("DesignZune");
                 default: return L.T("DesignStandard");
             }
         }
@@ -49,6 +57,7 @@ namespace GirAncora
         /// <summary>Farben für die Dockfläche; Dialoge behalten die neutralen.</summary>
         public static Palette Colors(Palette p, DockDesign d)
         {
+            if (IsXp(d) && !p.HighContrast) return Xp.Of(d).Dock();
             if (p.HighContrast || d != DockDesign.Aero && d != DockDesign.Glow) return p;
             var q = new Palette { Dark = p.Dark, Accent = p.Accent };
             if (d == DockDesign.Glow) { q.Dark = true; q.Back = Color.FromArgb(0x0D, 0x0E, 0x14); }
@@ -109,6 +118,40 @@ namespace GirAncora
                     using (Pen light = Line(Color.White, p.Dark ? 30 : 190, line)) g.DrawEllipse(light, Grow(r, -line));
                     break;
                 case DockDesign.Liquid: Rim(g, r, p, s, 1); break;
+                case DockDesign.Luna:
+                case DockDesign.LunaOlive:
+                case DockDesign.LunaSilver:
+                    // Verlauf der Taskleiste: helle Kante oben, darunter kurz dunkler, unten tiefes Blau
+                    using (var bar = new LinearGradientBrush(Grow(r, 1), Color.White, Color.White, 90f) { InterpolationColors = new ColorBlend(6)
+                    {
+                        Positions = new[] { 0f, 0.05f, 0.13f, 0.30f, 0.86f, 1f },
+                        Colors = new[] { Color.FromArgb(150, Color.White), Color.FromArgb(70, Color.White), Color.FromArgb(18, Color.Black), Color.FromArgb(0, Color.Black), Color.FromArgb(0, Color.Black), Color.FromArgb(95, 0, 0, 40) }
+                    } }) g.FillEllipse(bar, r);
+                    using (Pen edge = Line(Contrast.Mix(p.Back, Color.Black, 0.45f), 255, line)) g.DrawEllipse(edge, r);
+                    using (Pen light = Line(Contrast.Mix(p.Back, Color.White, 0.55f), 210, line * 1.4f)) g.DrawEllipse(light, Grow(r, -line * 1.2f));
+                    break;
+                case DockDesign.Royale:
+                case DockDesign.RoyaleNoir:
+                case DockDesign.Zune:
+                    InEllipse(g, r, () =>
+                    {
+                        // harte Glanzkante in der Mitte und ein Leuchten von unten
+                        using (var gloss = new GraphicsPath())
+                        {
+                            gloss.AddRectangle(new RectangleF(r.X, r.Y, r.Width, r.Height * 0.36f));
+                            gloss.AddEllipse(r.X - r.Width * 0.3f, r.Y + r.Height * 0.24f, r.Width * 1.6f, r.Height * 0.22f);
+                            gloss.FillMode = FillMode.Winding;
+                            using (var brush = new LinearGradientBrush(new RectangleF(r.X, r.Y - 1, r.Width, r.Height * 0.48f), Color.FromArgb(135, Color.White), Color.FromArgb(38, Color.White), 90f)) g.FillPath(brush, gloss);
+                        }
+                        using (var glow = new GraphicsPath())
+                        {
+                            glow.AddEllipse(r.X + r.Width * 0.05f, r.Y + r.Height * 0.62f, r.Width * 0.9f, r.Height * 0.76f);
+                            using (var brush = new PathGradientBrush(glow) { CenterColor = Color.FromArgb(120, Contrast.Mix(p.Back, Color.White, 0.55f)), SurroundColors = new[] { Color.FromArgb(0, p.Back) } }) g.FillPath(brush, glow);
+                        }
+                    });
+                    using (Pen edge = Line(Contrast.Mix(p.Back, Color.Black, 0.6f), 255, line)) g.DrawEllipse(edge, r);
+                    using (Pen light = Line(Color.White, 120, line)) g.DrawEllipse(light, Grow(r, -line));
+                    break;
             }
         }
 
@@ -132,6 +175,20 @@ namespace GirAncora
                     using (Pen core = Line(p.Accent, 230, line * 1.2f)) g.DrawEllipse(core, r);
                     return;
                 case DockDesign.Liquid: Rim(g, r, p, s, 0.8f); return;
+                case DockDesign.Luna: case DockDesign.LunaOlive: case DockDesign.LunaSilver:
+                case DockDesign.Royale: case DockDesign.RoyaleNoir: case DockDesign.Zune:
+                    // Mitte in der Farbe des alten Startknopfs; bei Royale mit harter Glanzkante
+                    bool luna = d <= DockDesign.LunaSilver;
+                    Color button = Xp.Of(d).Button, bright = Contrast.Mix(button, Color.White, 0.42f), deep = Contrast.Mix(button, Color.Black, 0.18f);
+                    if (!filled)
+                        using (var body = new LinearGradientBrush(Grow(r, 1), Color.White, Color.White, 90f) { InterpolationColors = new ColorBlend(4)
+                        {
+                            Positions = new[] { 0f, luna ? 0.14f : 0.28f, luna ? 0.40f : 0.30f, 1f },
+                            Colors = luna ? new[] { bright, Contrast.Mix(button, Color.White, 0.08f), button, deep } : new[] { bright, Contrast.Mix(button, Color.White, 0.14f), deep, button }
+                        } }) g.FillEllipse(body, r);
+                    using (Pen edge = Line(Contrast.Mix(button, Color.Black, 0.55f), 220, line)) g.DrawEllipse(edge, r);
+                    using (Pen light = Line(Color.White, 95, line)) g.DrawEllipse(light, Grow(r, -line));
+                    return;
                 default:
                     using (Pen edge = Line(p.Text, 45, Math.Max(1, 1.2f * s))) g.DrawEllipse(edge, r);
                     return;
@@ -170,5 +227,77 @@ namespace GirAncora
         }
 
         public static RectangleF Grow(RectangleF r, float by) { return new RectangleF(r.X - by, r.Y - by, r.Width + by * 2, r.Height + by * 2); }
+    }
+
+    /// <summary>Farben im Stil von Windows XP: Dock, Mitte und Fenster gehören zusammen.</summary>
+    internal sealed class Xp
+    {
+        public Color Back, Button, Accent, Window, Title, Border;
+
+        private static Color C(int rgb) { return Palette.Rgb(rgb); }
+
+        public static Xp Of(DockDesign d)
+        {
+            switch (d)
+            {
+                case DockDesign.LunaOlive: return new Xp { Back = C(0x66753F), Button = C(0xAE5324), Accent = C(0xFFC25A), Window = C(0xECE9D8), Title = C(0x7C8B52), Border = C(0x37620A) };
+                case DockDesign.LunaSilver: return new Xp { Back = C(0xC6C7D8), Button = C(0x2C7C2C), Accent = C(0xB85C00), Window = C(0xE0DFE3), Title = C(0x77779A), Border = C(0x5B5B7A) };
+                case DockDesign.Royale: return new Xp { Back = C(0x1B5CB4), Button = C(0x26782B), Accent = C(0xFFC24A), Window = C(0xEBE9ED), Title = C(0x2A5FB8), Border = C(0x335EA8) };
+                case DockDesign.RoyaleNoir: return new Xp { Back = C(0x22222C), Button = C(0x26782B), Accent = C(0xFFA03C), Window = C(0xEBE9ED), Title = C(0x2B2B38), Border = C(0x44445A) };
+                case DockDesign.Zune: return new Xp { Back = C(0x3A3633), Button = C(0xBE5208), Accent = C(0xFF9A3C), Window = C(0xEBE9E6), Title = C(0x3F3B38), Border = C(0x6A625C) };
+                default: return new Xp { Back = C(0x245BD8), Button = C(0x2C7C2C), Accent = C(0xFFB33C), Window = C(0xECE9D8), Title = C(0x0A56E0), Border = C(0x003C74) };
+            }
+        }
+
+        private static Palette Make(Color back, Color accent)
+        {
+            var p = new Palette { Dark = Contrast.Ratio(back, Color.White) >= Contrast.Ratio(back, Color.Black), Back = back, Accent = accent };
+            p.Finish();
+            return p;
+        }
+
+        public Palette Dock() { return Make(Back, Accent); }
+        public Palette Hub() { return Make(Button, Accent); }
+
+        /// <summary>Fenster waren unter XP immer hell, auch bei den dunklen Designs.</summary>
+        public Palette Windows()
+        {
+            var p = new Palette { Back = Window, Control = Color.White, Accent = Title, Look = this };
+            p.Finish();
+            return p;
+        }
+
+        /// <summary>Zeichnet eine Schaltfläche komplett neu: heller Verlauf, dunkler Rand, orange unter der Maus.</summary>
+        public void PaintButton(Button b, Graphics g)
+        {
+            bool over = b.Enabled && b.ClientRectangle.Contains(b.PointToClient(Cursor.Position)), down = over && b.Capture;
+            var r = new RectangleF(0.5f, 0.5f, b.Width - 2, b.Height - 2);
+            g.Clear(b.Parent?.BackColor ?? Window);
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            Color low = Contrast.Mix(Window, Color.White, 0.25f);
+            using (GraphicsPath path = Round(r, 3))
+            using (var fill = new LinearGradientBrush(Designs.Grow(r, 1), down ? low : Color.White, down ? Contrast.Mix(low, Color.Black, 0.06f) : low, 90f))
+            using (var edge = new Pen(b.Enabled ? Border : Contrast.Mix(Window, Color.Black, 0.25f)))
+            {
+                g.FillPath(fill, path);
+                bool standard = b.DialogResult == DialogResult.OK || b.Focused;
+                if (over && !down || standard)
+                    using (GraphicsPath ring = Round(Designs.Grow(r, -1.5f), 2))
+                    using (var pen = new Pen(over && !down ? Color.FromArgb(0xF8, 0xB3, 0x3C) : Contrast.Mix(Title, Color.White, 0.45f), 2)) g.DrawPath(pen, ring);
+                g.DrawPath(edge, path);
+            }
+            bool left = b.TextAlign == ContentAlignment.MiddleLeft;
+            TextRenderer.DrawText(g, b.Text, b.Font, new Rectangle(left ? 6 : 2, 1, b.Width - (left ? 12 : 4), b.Height - 2), b.Enabled ? Color.Black : Color.FromArgb(0x80, 0x7F, 0x78),
+                (left ? TextFormatFlags.Left : TextFormatFlags.HorizontalCenter) | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | (b.UseMnemonic ? 0 : TextFormatFlags.NoPrefix));
+            if (b.Focused) ControlPaint.DrawFocusRectangle(g, Rectangle.Inflate(b.ClientRectangle, -4, -4));
+        }
+
+        private static GraphicsPath Round(RectangleF r, float c)
+        {
+            var p = new GraphicsPath(); float d = c * 2;
+            p.AddArc(r.X, r.Y, d, d, 180, 90); p.AddArc(r.Right - d, r.Y, d, d, 270, 90); p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90); p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
+            p.CloseFigure();
+            return p;
+        }
     }
 }

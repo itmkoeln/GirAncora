@@ -55,13 +55,24 @@ En **Añadir > Mini herramientas** hay temporizador y alarma, notas adhesivas, u
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.
 
+## Tareas
+
+Añade el icono **Tareas** en **Añadir > Mini herramientas**. Muestra cuántas vencen hoy y abre las pendientes como anillo: un clic las marca como hechas.
+
+- **Añadir:** en la búsqueda del dock con `+ Dentista mañana 14:00`, en la ventana de tareas o en cualquier lugar con `Ctrl+Alt+Mayús+T`.
+- **Vencimientos:** con o sin hora, también periódicos. GirAncora avisa a esa hora o, si no hay, a las 9.
+- **Listas:** cada una está solo en este PC, en la carpeta de datos para todos tus PC o en un servidor CalDAV como Nextcloud o Synology.
+
+**Conectar CalDAV:** los calendarios en **Ajustes > Tiempo, calendario**; las listas, en la ventana de tareas, en **Listas**. Usa una contraseña de aplicación: se guarda cifrada en el PC. Las citas solo se leen. Con iCloud funcionan los calendarios; Apple no ofrece los Recordatorios por esta vía.
+
+
 ## Extras
 
 Los puntos muestran qué programas están abiertos. En **Configuración > Extras** puedes activar hora, fecha, batería, red, volumen, vistas previas de ventanas y mando, y en **Control** el gesto con el botón central pulsado. Los números en el icono muestran las ventanas abiertas y los mensajes no leídos, si el programa los indica en el título de la ventana. El tacto, el lápiz y los lectores de pantalla funcionan sin configurar nada.
 
 ## Colores y legibilidad
 
-En **Configuración > Apariencia** eliges uno de los siete diseños, entre ellos cristal Windows 11, Windows 7 Aero y uno como macOS. El modo claro/oscuro, el color de énfasis y los temas de contraste vienen de Windows. Al abrirse, el dock comprueba los colores del fondo (solo en memoria, no se guarda nada) y pone una base detrás de los textos e iconos difíciles de ver. La transparencia se ajusta de 0 a 100 %.
+En **Configuración > Apariencia** eliges uno de los trece diseños, entre ellos cristal Windows 11, Windows 7 Aero, Windows XP Luna y Royale y uno como macOS. El modo claro/oscuro, el color de énfasis y los temas de contraste vienen de Windows. Al abrirse, el dock comprueba los colores del fondo (solo en memoria, no se guarda nada) y pone una base detrás de los textos e iconos difíciles de ver. La transparencia se ajusta de 0 a 100 %.
 
 ## Idiomas
 
@@ -92,8 +103,8 @@ Abre `GirAncora.slnx` en Visual Studio 2026 (carga de trabajo **Desarrollo de es
 Anota los cambios en `CHANGELOG.md` y envía una etiqueta. GitHub compila los archivos EXE, los prueba en Windows en todos los idiomas y los publica en [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Hace falta un secreto `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.15.0
-git push origin v1.15.0
+git tag v1.16.0
+git push origin v1.16.0
 ```
 
 ## Traducir

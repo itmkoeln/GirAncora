@@ -55,13 +55,24 @@ Unter **Hinzufügen > Mini-Helfer** findest du Timer und Wecker, Notizzettel, ei
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.
 
+## Aufgaben
+
+Das Symbol **Aufgaben** fügst du unter **Hinzufügen > Mini-Helfer** hinzu. Es zeigt, wie viel heute fällig ist, und öffnet die offenen Aufgaben als Ring: Ein Klick hakt ab.
+
+- **Eintragen:** in der Dock-Suche mit `+ Zahnarzt morgen 14:00`, im Aufgabenfenster oder überall mit `Strg+Alt+Umschalt+T`.
+- **Fälliges:** mit oder ohne Uhrzeit, auf Wunsch wiederkehrend. GirAncora erinnert zur Uhrzeit, ohne Uhrzeit um 9 Uhr.
+- **Listen:** jede liegt entweder nur auf diesem PC, im Datenordner für alle deine PCs oder auf einem CalDAV-Server wie Nextcloud oder Synology.
+
+**CalDAV verbinden:** Kalender unter **Einstellungen > Wetter, Kalender**, Aufgabenlisten im Aufgabenfenster unter **Listen**. Verwende ein App-Kennwort, es liegt verschlüsselt auf dem PC. Termine werden nur gelesen. Bei iCloud funktionieren die Kalender; Erinnerungen gibt Apple auf diesem Weg nicht frei.
+
+
 ## Extras
 
 Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schaltest du bei Bedarf Uhr, Datum, Akku, Netzwerk, Lautstärke, Fenstervorschau und Gamepad ein, unter **Bedienung** die Geste mit gehaltener mittlerer Maustaste. Zahlen am Symbol zeigen offene Fenster und Ungelesenes, wenn das Programm es in den Fenstertitel schreibt. Touch, Stift und Screenreader funktionieren ohne Einstellung.
 
 ## Farben und Erkennbarkeit
 
-Sieben Designs, darunter Windows 11 Glas, Windows 7 Aero und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
+Dreizehn Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
 
 ## Sprachen
 
@@ -92,8 +103,8 @@ Rechtsklick auf die Dockmitte, **Hilfe > Fehler melden…**. Du siehst den Beric
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.15.0
-git push origin v1.15.0
+git tag v1.16.0
+git push origin v1.16.0
 ```
 
 ## Übersetzen

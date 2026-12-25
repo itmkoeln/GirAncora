@@ -51,6 +51,8 @@ namespace GirAncora
         /// <summary>Hält ein Fenster über allen anderen, ohne ihnen den Fokus zu nehmen.</summary>
         public static void KeepOnTop(IntPtr hwnd) { SetWindowPos(hwnd, new IntPtr(-1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10); }
 
+        public static void PlaceBelow(IntPtr hwnd, IntPtr above) { SetWindowPos(hwnd, above, 0, 0, 0, 0, 0x1 | 0x2 | 0x10); }
+
         /// <summary>Legt ein Fenster hinter alle anderen, aber vor den Desktop.</summary>
         public static void SendBehind(IntPtr hwnd)
         {

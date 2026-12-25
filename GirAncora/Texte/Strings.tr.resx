@@ -303,6 +303,12 @@
   <data name="DesignFlat" xml:space="preserve"><value>Sade ve düz</value></data>
   <data name="DesignGlow" xml:space="preserve"><value>Parlak kenarlı koyu</value></data>
   <data name="DesignAqua" xml:space="preserve"><value>Mac OS X gibi</value></data>
+  <data name="DesignLuna" xml:space="preserve"><value>Windows XP Luna mavi</value></data>
+  <data name="DesignLunaOlive" xml:space="preserve"><value>Windows XP Luna zeytin yeşili</value></data>
+  <data name="DesignLunaSilver" xml:space="preserve"><value>Windows XP Luna gümüş</value></data>
+  <data name="DesignRoyale" xml:space="preserve"><value>Windows XP Royale mavi</value></data>
+  <data name="DesignRoyaleNoir" xml:space="preserve"><value>Windows XP Royale Noir</value></data>
+  <data name="DesignZune" xml:space="preserve"><value>Windows XP Zune</value></data>
   <data name="DesignLiquid" xml:space="preserve"><value>macOS Golden Gate gibi</value></data>
   <data name="SystemIconStyle" xml:space="preserve"><value>Sistem işlemi simgeleri</value></data>
   <data name="SetupDesign" xml:space="preserve"><value>Nasıl görünsün?</value></data>

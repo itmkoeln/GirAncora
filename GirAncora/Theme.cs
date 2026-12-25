@@ -54,6 +54,8 @@ namespace GirAncora
     internal sealed class Palette
     {
         public bool Dark, HighContrast;
+        /// <summary>Gesetzt, wenn auch Fenster im Stil von Windows XP erscheinen sollen.</summary>
+        public Xp Look;
         public Color Back, Control, Text, SecondaryText, Accent, OnAccent;
 
         private const string Personalize = @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
@@ -222,7 +224,8 @@ namespace GirAncora
             form.BackColor = p.Back;
             form.ForeColor = p.Text;
             ApplyTo(form, p);
-            form.HandleCreated += (s, e) => TitleBar(form.Handle, p.Dark);
+            form.HandleCreated += (s, e) => TitleBar(form.Handle, p);
+            if (form.IsHandleCreated) TitleBar(form.Handle, p);
         }
 
         private static void ApplyTo(Control parent, Palette p)
@@ -233,6 +236,14 @@ namespace GirAncora
                 {
                     case Button b:
                         if (b.Tag as string == "farbe") break;
+                        if (p.Look != null)
+                        {
+                            b.FlatStyle = FlatStyle.Flat; b.FlatAppearance.BorderSize = 0; b.UseVisualStyleBackColor = false; b.BackColor = p.Control; b.ForeColor = p.Text;
+                            if (Painted.TryGetValue(b, out _)) break;
+                            Painted.Add(b, p.Look);
+                            b.Paint += (s, e) => p.Look.PaintButton((Button)s, e.Graphics);
+                            break;
+                        }
                         bool primary = b.DialogResult == DialogResult.OK;
                         b.FlatStyle = FlatStyle.Flat;
                         b.UseVisualStyleBackColor = false;
@@ -262,11 +273,19 @@ namespace GirAncora
             catch (EntryPointNotFoundException) { }
         }
 
-        private static void TitleBar(IntPtr hwnd, bool dark)
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Button, Xp> Painted = new System.Runtime.CompilerServices.ConditionalWeakTable<Button, Xp>();
+
+        private static void TitleBar(IntPtr hwnd, Palette p)
         {
-            int on = dark ? 1 : 0;
+            int on = p.Dark ? 1 : 0;
             // 20 ab Windows 10 2004, 19 davor; ältere Systeme lehnen beides folgenlos ab.
             if (Native.DwmSetWindowAttribute(hwnd, 20, ref on, 4) != 0) Native.DwmSetWindowAttribute(hwnd, 19, ref on, 4);
+            if (p.Look == null) return;
+            // Titelleiste einfärben geht ab Windows 11, sonst bleibt sie, wie sie ist.
+            int title = ColorTranslator.ToWin32(p.Look.Title), text = 0xFFFFFF;
+            Native.DwmSetWindowAttribute(hwnd, 35, ref title, 4);
+            Native.DwmSetWindowAttribute(hwnd, 34, ref title, 4);
+            Native.DwmSetWindowAttribute(hwnd, 36, ref text, 4);
         }
 
         public static void Style(ContextMenuStrip menu)

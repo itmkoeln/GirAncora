@@ -185,8 +185,8 @@ namespace GirAncora
         private void ReadColors()
         {
             Palette p = Palette.Read(S);
-            ThemedControls.Current = p;
             _colors = p; // Design fragt den Kontrastmodus ab
+            ThemedControls.Current = Designs.IsXp(Design) ? Xp.Of(Design).Windows() : p;
             _colors = Designs.Colors(p, Design);
         }
 
@@ -293,7 +293,7 @@ namespace GirAncora
             IntPtr front = Native.GetForegroundWindow();
             if (front != Handle) _previousWindow = front;
             _raised = true;
-            Native.KeepOnTop(Handle);
+            StayOnTop();
             if (force) TakeFocus();
             _lastForeground = Native.GetForegroundWindow();
         }
@@ -305,11 +305,11 @@ namespace GirAncora
         /// </summary>
         private void ApplyLayer(IntPtr front)
         {
-            if (!OnDesktop) { Native.KeepOnTop(Handle); return; }
+            if (!OnDesktop) { StayOnTop(); return; }
             if (front == Handle) return; // wird gerade benutzt
             switch (Native.ClassOf(front))
             {
-                case "Progman": case "WorkerW": Native.KeepOnTop(Handle); break;
+                case "Progman": case "WorkerW": StayOnTop(); break;
                 case "Shell_TrayWnd": case "Shell_SecondaryTrayWnd": case "": break; // Taskleiste: Zustand beibehalten
                 default: SendBehind(); break;
             }
@@ -625,7 +625,7 @@ namespace GirAncora
             PreviewDesign(null);
             Local.SetupDone = true;
             Local.Save();
-            if (Visible) { if (OnDesktop) SendBehind(); else Native.KeepOnTop(Handle); Render(); }
+            if (Visible) { if (OnDesktop) SendBehind(); else StayOnTop(); Render(); }
         }
 
         private void ShowAbout(bool news) { RunDialog(() => { using (var form = new AboutForm(news)) form.ShowDialog(Visible ? this : null); }); }
@@ -1370,7 +1370,7 @@ namespace GirAncora
         {
             DrawTile(g, box, opacity);
             float s = box.Width; int a = (int)(255 * opacity);
-            Color red = _colors.Dark ? Color.FromArgb(a, 0xFF, 0x7B, 0x72) : Color.FromArgb(a, 0xC4, 0x2B, 0x1C);
+            Color red = Color.FromArgb(a, Contrast.Ensure(_colors.Dark ? Color.FromArgb(0xFF, 0x7B, 0x72) : Color.FromArgb(0xC4, 0x2B, 0x1C), _colors.Back, _colors.Text, Contrast.Graphic));
             DrawLine(g, DateTime.Today.ToString("ddd", L.Culture).ToUpper(L.Culture), new RectangleF(box.X, box.Y + s * 0.07f, s, s * 0.26f), s * 0.19f, red, true);
             DrawLine(g, DateTime.Today.Day.ToString(), new RectangleF(box.X, box.Y + s * 0.27f, s, s * 0.62f), s * 0.50f, Color.FromArgb(a, TextColor), false);
         }
@@ -1397,7 +1397,7 @@ namespace GirAncora
             else if (data is TaskItem task)
             {
                 float d = s * 0.30f, x = box.X + (s - d) / 2, y = box.Y + s * 0.10f;
-                Color line = task.Overdue ? _colors.Dark ? Color.FromArgb(a, 0xFF, 0x7B, 0x72) : Color.FromArgb(a, 0xC4, 0x2B, 0x1C) : Color.FromArgb(a, _colors.Accent);
+                Color line = task.Overdue ? Color.FromArgb(a, Contrast.Ensure(_colors.Dark ? Color.FromArgb(0xFF, 0x7B, 0x72) : Color.FromArgb(0xC4, 0x2B, 0x1C), _colors.Back, _colors.Text, Contrast.Graphic)) : Color.FromArgb(a, _colors.Accent);
                 if (task.Done)
                 {
                     using (var b = new SolidBrush(line)) g.FillEllipse(b, x, y, d, d);
@@ -1433,9 +1433,9 @@ namespace GirAncora
             Point mouse = Cursor.Position;
             _gestureBack = Visible ? _anchor : (Point?)null;
             _gesture = true;
-            if (Visible) { _path.RemoveRange(1, _path.Count - 1); _anchor = mouse; if (_raised || !OnDesktop) Native.KeepOnTop(Handle); AfterNavigate(); RefreshBackdrop(true); }
+            if (Visible) { _path.RemoveRange(1, _path.Count - 1); _anchor = mouse; if (_raised || !OnDesktop) StayOnTop(); AfterNavigate(); RefreshBackdrop(true); }
             else ShowAt(mouse, true);
-            Native.KeepOnTop(Handle);
+            StayOnTop();
             _hot = null;
             Render();
         }
@@ -1662,7 +1662,7 @@ namespace GirAncora
         private struct Pose { public float Spread, X, Y, Turn, Alpha, Rise; public bool Fan; }
         private OpenStyle Opening => S.Opening;
         private bool Fans => Opening == OpenStyle.Fan || Opening == OpenStyle.Design && Design == DockDesign.Aqua;
-        private float OpenSeconds => (Fans ? 0.46f : Opening != OpenStyle.Design ? 0.22f : Design == DockDesign.Liquid ? 0.5f : Design == DockDesign.Glow || Design == DockDesign.Aero ? 0.34f : 0.22f) * (S.AnimationLevel == AnimationLevel.Subtle ? 0.8f : 1);
+        private float OpenSeconds => (Fans ? 0.46f : Opening != OpenStyle.Design ? 0.22f : Design == DockDesign.Liquid ? 0.5f : Design == DockDesign.Glow || Design == DockDesign.Aero || Designs.IsXp(Design) ? 0.34f : 0.22f) * (S.AnimationLevel == AnimationLevel.Subtle ? 0.8f : 1);
 
         private static float Ease(float t) { t = 1 - Math.Max(0, Math.Min(1, t)); return 1 - t * t * t; }
         /// <summary>Schießt ein wenig über das Ziel hinaus.</summary>
@@ -1677,6 +1677,7 @@ namespace GirAncora
                 switch (Design)
                 {
                     case DockDesign.Windows11: p.Spread = 0.94f + 0.06f * e; p.Turn = 0; p.Rise = (1 - e) * 22 * _scale; break; // steigt auf wie das Startmenü
+                    case DockDesign.Luna: case DockDesign.LunaOlive: case DockDesign.LunaSilver: case DockDesign.Royale: case DockDesign.RoyaleNoir: case DockDesign.Zune:
                     case DockDesign.Aero: p.Spread = 0.75f + 0.25f * Back(t, 1.4f * Strength); p.Turn = 0; p.Alpha = Ease(t * 1.8f); break;
                     case DockDesign.Flat: p.Spread = 1; p.Turn = 0; break; // blendet nur ein
                     case DockDesign.Glow: p.Spread = 0.7f + 0.3f * e; p.Turn = -(1 - e) * 1.8f * Strength; break; // wirbelt herein
@@ -2193,6 +2194,16 @@ namespace GirAncora
         }
 
         private void DrawHub(Graphics g)
+        {
+            if (!Designs.IsXp(Design)) { DrawHubIn(g); return; }
+            // Die Mitte hat hier eine andere Farbe als das Dock, also auch eigene lesbare Schriftfarben.
+            Palette dock = _colors;
+            _colors = Xp.Of(Design).Hub();
+            try { DrawHubIn(g); }
+            finally { _colors = dock; }
+        }
+
+        private void DrawHubIn(Graphics g)
         {
             float r = _layout.HubRadius;
             bool deep = _path.Count > 1;
@@ -2819,6 +2830,19 @@ namespace GirAncora
 
         // ------------------------------------------------------------------ Kontextmenü und Bearbeiten
 
+        /// <summary>Oberstes Fenster, nur eigene Fenster dürfen darüber liegen: Auf kleinen Bildschirmen verdeckt das Dock sonst ihre Knöpfe.</summary>
+        private void StayOnTop()
+        {
+            List<IntPtr> own = Application.OpenForms.Cast<Form>().Where(f => f != this && f.Visible && f.TopMost && f.FormBorderStyle != FormBorderStyle.None && f.Bounds.IntersectsWith(Bounds)).Select(f => f.Handle).ToList();
+            IntPtr lowest = IntPtr.Zero;
+            if (own.Count > 0)
+            {
+                int left = 5000; // die Reihenfolge kann sich währenddessen ändern
+                for (IntPtr h = Native.GetWindow(Handle, 0); h != IntPtr.Zero && left-- > 0; h = Native.GetWindow(h, 2)) if (own.Contains(h)) lowest = h;
+            }
+            if (lowest == IntPtr.Zero) Native.KeepOnTop(Handle); else Native.PlaceBelow(Handle, lowest);
+        }
+
         /// <summary>Stellt einen Dialog neben das Dock, damit die Vorschau sichtbar bleibt.</summary>
         public void PlaceBeside(Form form)
         {
@@ -2984,7 +3008,7 @@ namespace GirAncora
             S.Layer = layer;
             SaveConfig();
             if (!Visible) return;
-            if (OnDesktop) SendBehind(); else Native.KeepOnTop(Handle);
+            if (OnDesktop) SendBehind(); else StayOnTop();
         }
 
         private void AddInstalledApps()

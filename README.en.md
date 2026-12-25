@@ -55,13 +55,24 @@ Under **Add > Mini tools** you will find a timer and alarm, sticky notes, a colo
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.
 
+## Tasks
+
+Add the **Tasks** icon under **Add > Mini tools**. It shows how many tasks are due today and opens the open ones as a ring: one click ticks a task off.
+
+- **Adding:** in the dock search with `+ Dentist tomorrow 14:00`, in the task window or anywhere with `Ctrl+Alt+Shift+T`.
+- **Due dates:** with or without a time, repeating if you like. GirAncora reminds you at that time, or at 9:00 if there is none.
+- **Lists:** each one is kept only on this PC, in the data folder for all your PCs, or on a CalDAV server such as Nextcloud or Synology.
+
+**Connecting CalDAV:** calendars under **Settings > Weather, calendar**, task lists in the task window under **Lists**. Use an app password; it is stored encrypted on the PC. Events are only read. With iCloud, calendars work; Apple does not offer Reminders this way.
+
+
 ## Extras
 
 Dots show which programs are running. Under **Settings > Extras** you can turn on time, date, battery, network, volume, window previews and gamepad, and under **Controls** the gesture with the middle mouse button held down. Numbers on the icon show open windows and unread messages if the program puts them in the window title. Touch, pen and screen readers work without any setup.
 
 ## Colors and legibility
 
-Choose one of seven designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
+Choose one of thirteen designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero, Windows XP Luna and Royale and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
 
 ## Languages
 
@@ -92,8 +103,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.15.0
-git push origin v1.15.0
+git tag v1.16.0
+git push origin v1.16.0
 ```
 
 ## Translating

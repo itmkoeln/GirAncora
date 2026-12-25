@@ -685,6 +685,7 @@ function Messen($name, $programm, $umgebung) {
 }
 $jetzt = Messen 'diese Version' $Exe @{}
 if ($jetzt.Leerlauf -gt 3 -or $jetzt.Gdi -gt 60) { Mangel 'Zu viel Last im Leerlauf oder GDI-Objekte bleiben liegen.' }
+if ($env:MESSREIHE) {
 try {
     $alt = Join-Path $env:TEMP 'alt.exe'; Invoke-WebRequest 'https://github.com/itmkoeln/GirAncora-Releases/releases/download/v1.15.0/GirAncora-1.15.0-x64.exe' -OutFile $alt -TimeoutSec 120
     Messen '1.15.0' $alt @{} | Out-Null
@@ -692,6 +693,8 @@ try {
 Messen 'ohne parallelen GC' $Exe @{ DOTNET_gcConcurrent = '0' } | Out-Null
 Messen 'sparsam 5' $Exe @{ DOTNET_gcConcurrent = '0'; DOTNET_GCConserveMemory = '5' } | Out-Null
 Messen 'ohne PGO' $Exe @{ DOTNET_gcConcurrent = '0'; DOTNET_TieredPGO = '0' } | Out-Null
+Messen 'alles' $Exe @{ DOTNET_gcConcurrent = '0'; DOTNET_TieredPGO = '0'; DOTNET_GCConserveMemory = '5'; DOTNET_GCgen0size = '400000' } | Out-Null
+}
 
 # Glas: was sich hinter dem Dock ändert, scheint unscharf durch, und das Dock bleibt auf Bildschirmfotos
 function Farbe($x, $y) { $b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($x, $y, 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); $c }
@@ -731,7 +734,7 @@ if ($env:GITHUB_REF_NAME -notlike 'v*') {
     foreach ($i in 1..5) { $f = [Test.Maus]::FindWindow('#32770', [NullString]::Value); if ($f -ne [IntPtr]::Zero -and [Test.Maus]::IsWindowVisible($f)) { [Test.Maus]::SendMessage($f, 0x10, 0, 0) | Out-Null; Start-Sleep 1 } }
     $apps = ('File Explorer', '%windir%\explorer.exe'), ('Terminal', 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'), ('Notepad', '%windir%\System32\notepad.exe'), ('Paint', '%windir%\System32\mspaint.exe'), ('Remote Desktop', '%windir%\System32\mstsc.exe'), ('Task Manager', '%windir%\System32\Taskmgr.exe'), ('Registry', '%windir%\regedit.exe') | ForEach-Object { "<DockItem Kind=`"Shortcut`" Name=`"$($_[0])`"><Target>$($_[1])</Target></DockItem>" }
     $gruppe = "<DockItem Kind=`"Group`" Name=`"Tools`"><Children>$notiz<DockItem Kind=`"Shortcut`" Name=`"i`"><Target>%windir%\System32\msinfo32.exe</Target></DockItem><DockItem Kind=`"System`" Name=`"l`"><Target>Lock</Target></DockItem></Children></DockItem>"
-    foreach ($d in @('Standard', 90, 'Dark'), @('Windows11', 55, 'Light'), @('Aero', 40, 'Dark'), @('Flat', 100, 'Light'), @('Glow', 92, 'Dark'), @('Aqua', 78, 'Light'), @('Liquid', 26, 'Light'), @('System', 60, 'Dark')) {
+    foreach ($d in @('Standard', 90, 'Dark'), @('Windows11', 55, 'Light'), @('Aero', 40, 'Dark'), @('Flat', 100, 'Light'), @('Glow', 92, 'Dark'), @('Aqua', 78, 'Light'), @('Liquid', 26, 'Light'), @('Luna', 100, 'Light'), @('LunaOlive', 100, 'Light'), @('LunaSilver', 100, 'Light'), @('Royale', 100, 'Light'), @('RoyaleNoir', 100, 'Light'), @('Zune', 100, 'Light'), @('System', 60, 'Dark')) {
         $name = $d[0]; $design = if ($name -eq 'System') { 'Windows11' } else { $name }
         Lokal $(if ($name -eq 'System') { '<ActiveDock>sys</ActiveDock>' })
         Set-Content $datei "<GirAncora><Settings><Revision>3</Revision><Language>en</Language><Design>$design</Design><Theme>$($d[2])</Theme><BackOpacity>$($d[1])</BackOpacity></Settings><Root Kind=`"Group`" Name=`"Work`"><Children>$apps$gruppe$ablauf</Children></Root><Docks>$(Seite 'sys' 'System' '' '' $system)</Docks></GirAncora>" -Encoding utf8

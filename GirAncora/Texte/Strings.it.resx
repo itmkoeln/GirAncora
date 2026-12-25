@@ -303,6 +303,12 @@
   <data name="DesignFlat" xml:space="preserve"><value>Semplice e piatto</value></data>
   <data name="DesignGlow" xml:space="preserve"><value>Scuro con bordo luminoso</value></data>
   <data name="DesignAqua" xml:space="preserve"><value>Come Mac OS X</value></data>
+  <data name="DesignLuna" xml:space="preserve"><value>Windows XP Luna blu</value></data>
+  <data name="DesignLunaOlive" xml:space="preserve"><value>Windows XP Luna verde oliva</value></data>
+  <data name="DesignLunaSilver" xml:space="preserve"><value>Windows XP Luna argento</value></data>
+  <data name="DesignRoyale" xml:space="preserve"><value>Windows XP Royale blu</value></data>
+  <data name="DesignRoyaleNoir" xml:space="preserve"><value>Windows XP Royale Noir</value></data>
+  <data name="DesignZune" xml:space="preserve"><value>Windows XP Zune</value></data>
   <data name="DesignLiquid" xml:space="preserve"><value>Come macOS Golden Gate</value></data>
   <data name="SystemIconStyle" xml:space="preserve"><value>Icone delle azioni di sistema</value></data>
   <data name="SetupDesign" xml:space="preserve"><value>Che aspetto deve avere?</value></data>
