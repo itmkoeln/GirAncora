@@ -309,9 +309,15 @@ namespace GirAncora
         /// </summary>
         private bool DesktopCovers()
         {
-            IntPtr top = Native.GetAncestor(Native.WindowFromPoint(new Native.POINT(_center.X, _center.Y)), 2);
-            string name = top == IntPtr.Zero ? "" : Native.ClassOf(top);
-            return name == "Progman" || name == "WorkerW";
+            int left = 3000;
+            for (IntPtr h = Native.GetWindow(Handle, 0); h != IntPtr.Zero && h != Handle && left-- > 0; h = Native.GetWindow(h, 2)) // von oben nach unten bis zum Dock
+            {
+                if (!Native.IsWindowVisible(h) || Native.IsIconic(h) || !Native.GetWindowRect(h, out Native.RECT r)) continue;
+                string name = Native.ClassOf(h);
+                if ((name == "Progman" || name == "WorkerW") && r.Left <= _center.X && r.Right > _center.X && r.Top <= _center.Y && r.Bottom > _center.Y) return true;
+                if (Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom).IntersectsWith(DockBounds) && AppWindows.IsAppWindow(h)) return false; // darüber liegt ein Programm
+            }
+            return false;
         }
 
         /// <summary>

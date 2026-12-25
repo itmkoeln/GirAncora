@@ -225,7 +225,9 @@ foreach ($i in 1..12) { Start-Sleep -Milliseconds 250; if (Oberstes -or -not [Te
 if (Oberstes -or -not [Test.Maus]::LiegtUnter($dock, $andere)) { Bild 'ebene-2c-fokus'; InsLog 'ebene-2c-fokus'; Mangel 'Nach ungefragtem Fokus bleibt das Dock über dem Programm.' } else { Write-Host 'OK: Dock drängelt sich nicht vor' }
 [Test.Maus]::SetForegroundWindow($andere) | Out-Null; Start-Sleep 1
 (New-Object -ComObject Shell.Application).ToggleDesktop(); Start-Sleep 3; Bild 'ebene-3-desktop-anzeigen'; InsLog 'ebene-3-desktop-anzeigen'
-$oben = [Test.Maus]::Oben($mitteX, $mitteY); if ($oben -ne $dock) { Mangel "Bei 'Desktop anzeigen' liegt etwas anderes über dem Dock." }
+$oben = [Test.Maus]::Oben($mitteX, $mitteY); if ($oben -ne $dock) { Mangel "Bei 'Desktop anzeigen' liegt etwas anderes über dem Dock."; $n = [Text.StringBuilder]::new(200); [Test.Maus]::GetClassName($oben, $n, 200) | Out-Null; Write-Host "  oben: $oben $n, aktiv: $([Test.Maus]::GetForegroundWindow())" } else { Write-Host 'OK: Desktop anzeigen' }
+(New-Object -ComObject Shell.Application).ToggleDesktop(); Start-Sleep 3; if (Oberstes) { Bild 'ebene-4-zurueck'; InsLog 'ebene-4-zurueck'; Mangel 'Nach dem Zurückholen der Fenster bleibt das Dock oben.' }
+(New-Object -ComObject Shell.Application).ToggleDesktop(); Start-Sleep 3
 Write-Host "Desktop anzeigen: aktiv ist $([Test.Maus]::GetForegroundWindow()), Dock sichtbar $([Test.Maus]::IsWindowVisible($dock)), oberstes $(Oberstes)"
 if (-not [Test.Maus]::IsWindowVisible($dock)) { throw 'Das Dock verschwindet bei "Desktop anzeigen".' }
 Get-Process notepad -ErrorAction Ignore | Stop-Process -Force
