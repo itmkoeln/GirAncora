@@ -669,6 +669,41 @@ if (-not $da) { Write-Host '::warning::Der CalDAV-Testserver läuft nicht, CalDA
 }
 if ($server -and -not $server.HasExited) { Stop-Process $server -Force }; Remove-Item (Join-Path $daten 'Tasks.xml'), (Join-Path $lokal 'LocalTasks.xml') -Force -ErrorAction Ignore
 
+# Notizzettel: Datenordner in beide Richtungen, Konflikt, Nextcloud gegen einen nachgebauten Server
+Lokal ''; Remove-Item (Join-Path $lokal 'Notes.xml*'), (Join-Path $daten 'SharedNotes.xml*') -Force -ErrorAction Ignore
+$zetteldock = $agendadock.Replace('Name="Lineal"><Target>Ruler', 'Name="Zettel"><Target>Notes'); Set-Content $datei $zetteldock -Encoding utf8
+$ordner = Join-Path $daten 'SharedNotes.xml'
+Set-Content $ordner '<SharedNotes><Note Id="a" Color="1" Changed="2026-01-01T00:00:00Z" Rev="r1"><Text>Vom Laptop</Text></Note></SharedNotes>' -Encoding utf8
+Starten; Start-Sleep 3; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HelperNotes')); Bild 'zettel-1-ordner'; InsLog 'zettel-1-ordner'
+if ($h -eq [IntPtr]::Zero) { Mangel 'Der Zettel aus dem Datenordner erscheint nicht.' } else {
+    $feld = [Windows.Automation.AutomationElement]::FromHandle($h).FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Document))
+    if (-not $feld) { $feld = [Windows.Automation.AutomationElement]::FromHandle($h).FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Edit)) }
+    Klick $feld; Tippen '^{END}{ENTER}und zurück'; Start-Sleep 5
+    $stand = Get-Content $ordner -Raw; if ($stand -notmatch 'Vom Laptop\s+und zurück' -or $stand -notmatch 'Past="r1"') { Mangel "Die Änderung am Zettel kommt nicht im Datenordner an: $stand" } else { Write-Host 'OK: Zettel im Datenordner' }
+    Tippen ' von hier'; Set-Content $ordner '<SharedNotes><Note Id="a" Color="1" Changed="2026-01-02T00:00:00Z" Rev="r2" Past="r1"><Text>Andere Fassung</Text></Note></SharedNotes>' -Encoding utf8; Start-Sleep 6
+    $eigene = Get-Content (Join-Path $lokal 'Notes.xml') -Raw; Bild 'zettel-2-konflikt'; InsLog 'zettel-2-konflikt'
+    if ($eigene -notmatch 'Andere Fassung' -or $eigene -notmatch 'zurück von hier') { Mangel "Beim Konflikt geht eine Fassung verloren: $eigene" } else { Write-Host 'OK: Zettel-Konflikt' }
+}
+Beenden
+$server = Start-Process python -ArgumentList (Join-Path $PSScriptRoot 'notizen-testserver.py') -PassThru -WindowStyle Hidden; Start-Sleep 4
+$nc = 'http://127.0.0.1:5240/nc/index.php/apps/notes/api/v1/notes'
+Invoke-RestMethod $nc -Method Post -Headers $kopf -ContentType 'application/json' -Body '{"title":"Handy","content":"Vom Handy","category":"GirAncora"}' | Out-Null
+Invoke-RestMethod $nc -Method Post -Headers $kopf -ContentType 'application/json' -Body '{"title":"Tagebuch","content":"Geht niemanden an","category":"Privat"}' | Out-Null
+Lokal ''; Remove-Item (Join-Path $lokal 'Notes.xml*'), (Join-Path $daten 'SharedNotes.xml*') -Force -ErrorAction Ignore
+Set-Content (Join-Path $lokal 'Notes.xml') '<NoteFile Visible="true"><Note X="600" Y="60" Width="260" Height="220" Color="0"><Text>Vom PC</Text></Note></NoteFile>' -Encoding utf8
+Starten; $f = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'HelperNotes')))
+$ort = @($f.FindAll('Descendants', [Windows.Automation.Condition]::TrueCondition)) | Where-Object { $_.Current.Name -like "$(Text 'de' 'NotePlace')*" } | Select-Object -First 1
+if (-not $ort) { Mangel 'Am Zettel fehlt der Knopf für den Ablageort.' } else {
+    Klick $ort; Tippen '{DOWN}{DOWN}{DOWN}{ENTER}'; Fenster (Text 'de' 'NoteCloudTitle') | Out-Null
+    Tippen '^a'; Tippen 'http://127.0.0.1:5240/nc/{TAB}itm{TAB}falsch{ENTER}'; Start-Sleep 2; Pruefen 'zettel-3-anmeldung'; InsLog 'zettel-3-anmeldung'
+    Tippen 'geheim{ENTER}'; Start-Sleep 6; Bild 'zettel-4-nextcloud'; InsLog 'zettel-4-nextcloud'
+    $dort = Invoke-RestMethod $nc -Headers $kopf; $eigene = Get-Content (Join-Path $lokal 'Notes.xml') -Raw
+    if (-not ($dort | Where-Object { $_.content -eq 'Vom PC' -and $_.category -eq 'GirAncora' })) { Mangel 'Der Zettel kommt nicht auf Nextcloud an.' } else { Write-Host 'OK: Zettel zu Nextcloud' }
+    if ($eigene -notmatch 'Vom Handy' -or $eigene -match 'niemanden') { Mangel 'Von Nextcloud kommen nicht genau die Zettel der Kategorie.' } else { Write-Host 'OK: Zettel von Nextcloud' }
+    if ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -match 'geheim') { Mangel 'Das Nextcloud-Kennwort steht im Klartext in der Datei.' }
+}
+Beenden; if (-not $server.HasExited) { Stop-Process $server -Force }; Remove-Item (Join-Path $lokal 'Notes.xml*'), (Join-Path $daten 'SharedNotes.xml*') -Force -ErrorAction Ignore
+
 # Tempo und Speicher, zum Vergleich auch die vorige Version und andere Einstellungen der Laufzeit
 function Messen($name, $programm, $umgebung) {
     Lokal ''; Set-Content $datei $agendadock -Encoding utf8

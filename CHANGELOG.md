@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.17.0 (2026-12-25)
+
+- Notizzettel auf allen PCs: je Zettel wählst du, ob er nur hier liegt, im Datenordner oder in der Notizen-App deines Nextcloud, dort auch fürs Handy / Sticky notes on all PCs: for each note you choose whether it stays here, in the data folder or in the Notes app of your Nextcloud, where your phone sees it too
+- Ohne Netz sind alle Zettel da und lassen sich ändern; der Abgleich folgt von selbst / Without a network all notes are still there and can be edited; they sync by themselves later
+- Zwei Fassungen gehen nie verloren: Hast du gleichzeitig woanders geändert, bleibt deine als eigener Zettel / No version is ever lost: if a note was changed elsewhere at the same time, yours stays as a separate note
+
 ## 1.16.0 (2026-12-25)
 
 - Aufgaben: mehrere Listen auf diesem PC, im Datenordner oder auf einem CalDAV-Server wie Nextcloud und Synology, mit Fälligkeit, Wiederholung und Erinnerung / Tasks: several lists on this PC, in the data folder or on a CalDAV server such as Nextcloud and Synology, with due dates, repetition and reminders

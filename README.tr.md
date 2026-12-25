@@ -49,11 +49,22 @@ Her program sabit bir konumda açılabilir: seçtiğiniz monitörde yarı, çeyr
 
 ## Mini araçlar
 
-**Ekle > Mini araçlar** altında zamanlayıcı ve alarm, yapışkan notlar, renk seçici (tıklama `#RRGGBB`, Shift ile `rgb()` kopyalar) ve ekran cetveli (Boşluk döndürür) bulunur. Zamanlayıcılar ve notlar bu bilgisayarda kalır. Müzik veya video çalarken ortada başlık ve düğmeler görünür.
+**Ekle > Mini araçlar** altında zamanlayıcı ve alarm, yapışkan notlar, renk seçici (tıklama `#RRGGBB`, Shift ile `rgb()` kopyalar) ve ekran cetveli (Boşluk döndürür) bulunur. Zamanlayıcılar bu bilgisayarda kalır. Müzik veya video çalarken ortada başlık ve düğmeler görünür.
 
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.
+
+## Yapışkan notlar
+
+Notun sağ üstündeki düğme nerede duracağını belirler:
+
+- **Yalnızca bu bilgisayarda**
+- **Tüm bilgisayarlarda:** veri klasöründe. Not, aynı veri klasörünü kullanan her bilgisayarda görünür.
+- **Nextcloud'da:** Notlar uygulamasında, “GirAncora” kategorisinde. Bu kategorideki notlar bilgisayarda ve telefonda görünür; diğer notlara dokunulmaz. Uygulama parolası kullanın; bilgisayarda şifreli saklanır.
+
+Ağ olmadan yazmaya devam edebilirsiniz. Bir not aynı anda başka yerde değiştirildiyse sizin sürümünüz ayrı bir not olarak kalır.
+
 
 ## Görevler
 
@@ -103,8 +114,8 @@ Dock'un ortasına sağ tıklayın, **Yardım > Sorun bildir…**. Raporu önce g
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.16.0
-git push origin v1.16.0
+git tag v1.17.0
+git push origin v1.17.0
 ```
 
 ## Çeviri

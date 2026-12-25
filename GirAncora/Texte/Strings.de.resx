@@ -540,6 +540,20 @@
   <data name="DavChanged" xml:space="preserve"><value>Die Aufgabe wurde inzwischen woanders geändert. Jetzt siehst du den neuen Stand.</value></data>
   <data name="DavReadOnly" xml:space="preserve"><value>Diese Liste lässt sich nur lesen.</value></data>
   <data name="DavApple" xml:space="preserve"><value>Apples Erinnerungen sind auf diesem Weg nicht erreichbar.</value></data>
+  <data name="NotePlace" xml:space="preserve"><value>Ablageort</value></data>
+  <data name="NoteLocal" xml:space="preserve"><value>Nur auf diesem PC</value></data>
+  <data name="NoteShared" xml:space="preserve"><value>Auf allen PCs (Datenordner)</value></data>
+  <data name="NoteCloud" xml:space="preserve"><value>In Nextcloud (App Notizen)</value></data>
+  <data name="NoteCloudTitle" xml:space="preserve"><value>Mit Nextcloud-Notizen verbinden</value></data>
+  <data name="NoteCloudHint" xml:space="preserve"><value>GirAncora verwendet auf deinem Nextcloud nur die Kategorie „GirAncora“ der App Notizen. Was dort liegt, erscheint als Zettel, auch vom Handy. Lege unter Einstellungen &gt; Sicherheit ein App-Passwort an.</value></data>
+  <data name="NoteCloudChange" xml:space="preserve"><value>Anmeldung ändern…</value></data>
+  <data name="NoteCloudDetach" xml:space="preserve"><value>Nextcloud trennen…</value></data>
+  <data name="NoteCloudDetachQuestion" xml:space="preserve"><value>Nextcloud trennen? Die Zettel bleiben auf dem Server und verschwinden von diesem PC.</value></data>
+  <data name="NoteNoApp" xml:space="preserve"><value>Hier antwortet keine Notizen-App. Stimmt die Adresse, und ist die App „Notizen“ (Notes) in deinem Nextcloud installiert?</value></data>
+  <data name="NoteReadOnly" xml:space="preserve"><value>Dieser Zettel lässt sich nur lesen.</value></data>
+  <data name="NoteNoFolder" xml:space="preserve"><value>Der Datenordner ist gerade nicht erreichbar. Deine Änderungen kommen später dorthin.</value></data>
+  <data name="NoteConflict" xml:space="preserve"><value>Gleichzeitig woanders geändert. Das ist deine Fassung:</value></data>
+  <data name="NoteDeleteEverywhere" xml:space="preserve"><value>Diesen Zettel überall löschen, auch auf deinen anderen Geräten?</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

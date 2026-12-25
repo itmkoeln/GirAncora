@@ -88,7 +88,7 @@ namespace GirAncora
         public static void Start(Func<Settings> settings)
         {
             _settings = settings;
-            Clock.Tick += async (s, e) => { Remind(); await Weather.Refresh(); await Refresh(false); await TaskStore.Tick(); };
+            Clock.Tick += async (s, e) => { Remind(); await Weather.Refresh(); await Refresh(false); await TaskStore.Tick(); await NoteStore.Tick(); };
             Clock.Start();
         }
 

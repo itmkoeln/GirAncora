@@ -107,6 +107,15 @@ namespace GirAncora
             throw new DavException(L.T("CalendarUnreachable"));
         }
 
+        public void WantJson() { _http.DefaultRequestHeaders.Accept.ParseAdd("application/json"); }
+
+        /// <summary>Für die Notizen-App von Nextcloud: gleicher Schutz für Kennwort und Zertifikat.</summary>
+        public async Task<(HttpStatusCode Status, string Text)> Json(string method, Uri address, string body, string ifMatch)
+        {
+            var a = await Send(method, address, body, ifMatch: ifMatch, type: "application/json").ConfigureAwait(false);
+            return (a.Status, a.Text);
+        }
+
         private static XElement Parse(string text)
         {
             try { using (XmlReader r = XmlReader.Create(new StringReader(text), new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null })) return XDocument.Load(r).Root; }

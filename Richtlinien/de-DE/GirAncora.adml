@@ -29,6 +29,8 @@
       <string id="DisableCalendar_Hilfe">GirAncora liest keine Termine aus Links oder Outlook.</string>
       <string id="DisableTasks">Aufgaben abschalten</string>
       <string id="DisableTasks_Hilfe">GirAncora bietet keine Aufgabenlisten an und verbindet sich dafür mit keinem Server.</string>
+      <string id="DisableNoteSharing">Notizzettel nur lokal</string>
+      <string id="DisableNoteSharing_Hilfe">Notizzettel bleiben auf dem PC und lassen sich weder in den Datenordner noch zu Nextcloud legen.</string>
       <string id="DisableDataFolder">Freie Wahl des Datenordners abschalten</string>
       <string id="DisableDataFolder_Hilfe">Der Datenordner bleibt im Benutzerprofil, sofern keiner vorgegeben ist.</string>
       <string id="DisableSystemActions">Systemaktionen abschalten</string>

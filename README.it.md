@@ -49,11 +49,22 @@ Ogni programma può aprirsi in una posizione fissa: metà, quarto, terzo o misur
 
 ## Mini strumenti
 
-In **Aggiungi > Mini strumenti** trovi timer e sveglia, note adesive, un contagocce (clic copia `#RRGGBB`, con Maiusc `rgb()`) e un righello per lo schermo (Spazio lo ruota). Timer e note restano su questo PC. Durante la riproduzione di musica o video, il centro mostra titolo e pulsanti.
+In **Aggiungi > Mini strumenti** trovi timer e sveglia, note adesive, un contagocce (clic copia `#RRGGBB`, con Maiusc `rgb()`) e un righello per lo schermo (Spazio lo ruota). I timer restano su questo PC. Durante la riproduzione di musica o video, il centro mostra titolo e pulsanti.
 
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.
+
+## Note adesive
+
+Il pulsante in alto a destra della nota stabilisce dove si trova:
+
+- **Solo su questo PC**
+- **Su tutti i PC:** nella cartella dati. La nota appare su ogni PC che usa la stessa cartella dati.
+- **In Nextcloud:** nell'app Note, categoria «GirAncora». Le note di questa categoria appaiono sul PC e sul telefono, le altre non vengono toccate. Usa una password per app: viene salvata cifrata sul PC.
+
+Puoi continuare a scrivere senza rete. Se una nota è stata modificata contemporaneamente altrove, la tua versione resta come nota separata.
+
 
 ## Attività
 
@@ -103,8 +114,8 @@ Apri `GirAncora.slnx` in Visual Studio 2026 (carico di lavoro **Sviluppo per des
 Inserisci le modifiche in `CHANGELOG.md`, poi invia un tag. GitHub compila i file EXE, li prova su Windows in tutte le lingue e li pubblica in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Serve un secret `RELEASES_TOKEN` valido.
 
 ```
-git tag v1.16.0
-git push origin v1.16.0
+git tag v1.17.0
+git push origin v1.17.0
 ```
 
 ## Traduzioni
