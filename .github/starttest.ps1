@@ -758,7 +758,8 @@ if (-not (Test-Path $geteilt)) { Bild 'teilen-2-fehlt'; InsLog 'teilen-2-fehlt';
         if (([regex]::Matches((Get-Content $datei -Raw), 'Name="Dokumente"')).Count -ne 2) { Mangel 'Das eingefügte Dock fehlt in der Konfiguration.' } else { Write-Host 'OK: Dock eingefügt' } } }
 Beenden
 
-# Update per Klick: von dieser Testversion (0.0.0) auf das echte Release 1.18.0
+# Update per Klick: von dieser Testversion (0.0.0) auf das echte Release 1.18.0. Ein Build mit echter Version ist schon neuer und bietet es zu Recht nicht an.
+$aelter = (Split-Path $Exe -Leaf) -match '0\.0\.0'; if (-not $aelter) { Write-Host 'Update per Klick: übersprungen, dieser Build ist neuer als 1.18.0' }
 function Aktualisieren($exe) {
     Lokal "<CheckUpdates>true</CheckUpdates><LastCheck>$((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'))</LastCheck><LatestVersion>1.18.0</LatestVersion>"
     Set-Content $datei $agendadock -Encoding utf8
@@ -770,7 +771,7 @@ function Aktualisieren($exe) {
 }
 $tragbar = Join-Path $env:TEMP 'GirAncora portabel'; Remove-Item $tragbar -Recurse -Force -ErrorAction Ignore; New-Item -ItemType Directory $tragbar | Out-Null
 $alteExe = Join-Path $tragbar (Split-Path $Exe -Leaf); Copy-Item $Exe $alteExe
-if (Aktualisieren $alteExe) {
+if ($aelter -and (Aktualisieren $alteExe)) {
     Start-Sleep 10; $neueExe = Join-Path $tragbar ((Split-Path $Exe -Leaf) -replace '0\.0\.0', '1.18.0'); Get-ChildItem $tragbar | ForEach-Object { Write-Host "  $($_.Name) $($_.VersionInfo.FileVersion)" }
     $laeuft = Get-Process | Where-Object Path -eq $neueExe
     if (-not (Test-Path $neueExe) -or (Get-Item $neueExe).VersionInfo.FileVersion -notlike '1.18.0*' -or -not $laeuft -or (Test-Path $alteExe)) { Bild 'update-2-portabel'; InsLog 'update-2-portabel'; Mangel 'Das portable Update hat die EXE nicht ausgetauscht.' } else { Write-Host 'OK: Update portabel' }
@@ -904,7 +905,7 @@ Starten; Pruefen 'setup-3-nach-update'
 $p = Start-Process (Resolve-Path $Setup) -ArgumentList '/SILENT', '/SP-', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', '/UPDATE=1' -PassThru; if (-not $p.WaitForExit(120000)) { throw 'Der Installer hängt beim Update.' }
 Start-Sleep 5; if (-not (Get-Process GirAncora -ErrorAction Ignore | Where-Object Path -eq $Exe)) { Mangel 'Nach dem Update startet das Programm nicht wieder.' } else { Write-Host 'OK: Neustart nach Update' }
 Get-Process GirAncora -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
-if (Aktualisieren $Exe) { foreach ($i in 1..40) { Start-Sleep 2; if ((Get-Item $Exe -ErrorAction Ignore).VersionInfo.FileVersion -like '1.18.0*') { break } }
+if ($aelter -and (Aktualisieren $Exe)) { foreach ($i in 1..40) { Start-Sleep 2; if ((Get-Item $Exe -ErrorAction Ignore).VersionInfo.FileVersion -like '1.18.0*') { break } }
     if ((Get-Item $Exe).VersionInfo.FileVersion -notlike '1.18.0*') { Bild 'update-3-installiert'; InsLog 'update-3-installiert'; Mangel 'Das Update der installierten Version kam nicht an.' } else { Write-Host 'OK: Update installiert' }
     Start-Sleep 5 }
 Get-Process 'GirAncora*' -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1

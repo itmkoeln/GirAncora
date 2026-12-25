@@ -27,8 +27,10 @@ jobs:
       - name: Version bestimmen
         id: version
         shell: pwsh
+        env:
+          ECHTE_VERSION: ${{ contains(github.event.head_commit.message, '[version]') && '1' || '' }} # wie ein Release prüfen, ohne zu veröffentlichen
         run: |
-          $version = '0.0.0-test'
+          $version = if ($env:ECHTE_VERSION) { ([xml](Get-Content GirAncora/GirAncora.csproj)).SelectSingleNode('//Version').InnerText } else { '0.0.0-test' }
           if ($env:GITHUB_REF_TYPE -eq 'tag') {
             $version = $env:GITHUB_REF_NAME.Substring(1)
             if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$') { throw "Ungültiges Versions-Tag '$env:GITHUB_REF_NAME'. Erwartet wird z. B. v1.0.0 oder v1.1.0-beta." }
