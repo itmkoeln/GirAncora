@@ -101,11 +101,18 @@ Root: HKCU; Subkey: "Software\GirAncora"; ValueType: dword; ValueName: "Autostar
 
 [Run]
 Filename: "{app}\GirAncora.exe"; Description: "{cm:LaunchProgram,GirAncora}"; Flags: nowait postinstall skipifsilent
+; Update aus dem Programm heraus (/SILENT /UPDATE=1): danach wieder starten, nicht als Administrator
+Filename: "{app}\GirAncora.exe"; Flags: nowait runasoriginaluser; Check: IstUpdate
 
 [UninstallRun]
 Filename: "{app}\GirAncora.exe"; Parameters: "--quit"; RunOnceId: "Beenden"; Flags: waituntilterminated
 
 [Code]
+function IstUpdate: Boolean;
+begin
+  Result := WizardSilent and (ExpandConstant('{param:UPDATE|0}') = '1');
+end;
+
 { Laufendes Dock vor einem Update beenden, sonst ist die EXE gesperrt }
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var

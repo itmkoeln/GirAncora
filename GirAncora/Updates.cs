@@ -9,7 +9,7 @@ namespace GirAncora
 {
     /// <summary>
     /// Fragt GitHub nach der neuesten Version, nur mit Zustimmung und höchstens einmal täglich.
-    /// Es wird nichts heruntergeladen oder installiert: Der Hinweis öffnet die Release-Seite.
+    /// Geladen und installiert wird erst nach einem Klick im Update-Fenster (siehe Updater).
     /// Gemeldet wird höchstens einmal pro Woche, außer der Release-Text enthält "[wichtig]".
     /// </summary>
     internal static class Updates
@@ -20,6 +20,22 @@ namespace GirAncora
         public static Version Installed { get; } = Trim(Assembly.GetExecutingAssembly().GetName().Version);
         /// <summary>Neuere Version, falls bekannt.</summary>
         public static Version Available => LocalState.Current.CheckUpdates == true && Version.TryParse(LocalState.Current.LatestVersion, out Version v) && v > Installed ? v : null;
+
+        /// <summary>Neuerungen aus dem Release-Text in der eigenen Sprache.</summary>
+        public static string News { get; private set; } = "";
+
+        private static string ReadNews(string text)
+        {
+            bool german = L.Culture.TwoLetterISOLanguageName == "de";
+            var lines = new System.Collections.Generic.List<string>();
+            foreach (string line in text.Replace("\r", "").Split('\n'))
+            {
+                if (!line.StartsWith("- ", StringComparison.Ordinal)) continue;
+                string[] parts = line.Substring(2).Split(new[] { " / " }, StringSplitOptions.None);
+                lines.Add("• " + (parts.Length == 2 ? parts[german ? 0 : 1] : line.Substring(2)));
+            }
+            return string.Join(Environment.NewLine + Environment.NewLine, lines);
+        }
 
         public static void OpenPage() { using (Process.Start(new ProcessStartInfo(Page) { UseShellExecute = true })) { } }
 
@@ -54,6 +70,7 @@ namespace GirAncora
                 {
                     string tag = json.RootElement.GetProperty("tag_name").GetString() ?? "";
                     string text = json.RootElement.TryGetProperty("body", out JsonElement body) ? body.GetString() ?? "" : "";
+                    News = ReadNews(text);
                     if (Version.TryParse(tag.TrimStart('v'), out Version latest))
                     {
                         LocalState.Current.LatestVersion = Trim(latest).ToString();

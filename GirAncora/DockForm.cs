@@ -251,6 +251,11 @@ namespace GirAncora
         {
             if (m.Msg == Native.WM_DPICHANGED) return; // Größe wird hier selbst berechnet
             if (m.Msg == 0x21) { m.Result = new IntPtr(3); return; } // WM_MOUSEACTIVATE: Klick ausführen, ohne dem anderen Programm den Fokus zu nehmen
+            if (m.Msg == 0x46 && !_mayRise && IsHandleCreated && OnDesktop) // WM_WINDOWPOSCHANGING
+            {
+                var pos = System.Runtime.InteropServices.Marshal.PtrToStructure<Native.WINDOWPOS>(m.LParam);
+                if ((pos.Flags & 0x4) == 0 && pos.InsertAfter != new IntPtr(1)) { pos.InsertAfter = new IntPtr(1); System.Runtime.InteropServices.Marshal.StructureToPtr(pos, m.LParam, false); }
+            }
             if (Automation.Answer(ref m)) return;
             base.WndProc(ref m);
         }
@@ -284,7 +289,9 @@ namespace GirAncora
         private bool _raised;            // Desktop-Ebene: gerade nach vorn geholt
         private IntPtr _previousWindow;  // Fenster, das davor aktiv war
 
-        private void SendBehind() { _raised = false; Native.SendBehind(Handle); }
+        private void SendBehind() { _raised = _mayRise = false; Native.SendBehind(Handle); }
+
+        private bool _mayRise = true; // Desktop-Ebene: sonst hebt Windows das Dock bei jedem ungefragten Fokuswechsel nach oben
 
         private void BringToFront(bool force = true)
         {
@@ -297,6 +304,36 @@ namespace GirAncora
         }
 
         /// <summary>
+        /// Der Desktop ist aktiv. Hoch muss das Dock nur, wenn der Desktop es wirklich verdeckt (Win+D); aktiv wird er auch kurz,
+        /// wenn eine Benachrichtigung oder ein Fenster verschwindet, und dann läge das Dock sonst über allen Programmen.
+        /// </summary>
+        private void FollowDesktop()
+        {
+            // Auch ein schon angehobenes Dock: Windows legt den Desktop bei Win+D mitunter erst danach darüber.
+            if (DesktopAbove() && IsDesktop(TopAt(_center))) { StayOnTop(); return; }
+            if (!_mayRise || _raised) return;
+            // Sind rund ums Dock wieder Programme zu sehen, gehört es dahinter.
+            Rectangle b = DockBounds;
+            foreach (Point corner in new[] { new Point(b.Left + 2, b.Top + 2), new Point(b.Right - 3, b.Top + 2), new Point(b.Left + 2, b.Bottom - 3), new Point(b.Right - 3, b.Bottom - 3) })
+            {
+                IntPtr top = TopAt(corner);
+                if (top != IntPtr.Zero && top != Handle && !IsDesktop(top) && AppWindows.IsAppWindow(top)) { SendBehind(); return; }
+            }
+        }
+
+        /// <summary>Liegt der Desktop in der Fensterreihenfolge über dem Dock?</summary>
+        private bool DesktopAbove()
+        {
+            int left = 3000;
+            for (IntPtr h = Native.GetWindow(Handle, 3); h != IntPtr.Zero && left-- > 0; h = Native.GetWindow(h, 3))
+                if (Native.IsWindowVisible(h) && IsDesktop(h) && Native.GetWindowRect(h, out Native.RECT r) && Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom).Contains(_center)) return true;
+            return false;
+        }
+
+        private static IntPtr TopAt(Point p) { return Native.GetAncestor(Native.WindowFromPoint(new Native.POINT(p.X, p.Y)), 2); }
+        private static bool IsDesktop(IntPtr window) { if (window == IntPtr.Zero) return false; string name = Native.ClassOf(window); return name == "Progman" || name == "WorkerW"; }
+
+        /// <summary>
         /// Ordnet das Dock passend zum gerade aktiven Fenster ein. Auf der Desktop-Ebene liegt es
         /// hinter allem; zeigt Windows den Desktop (Win+D), muss es kurz "oberstes" sein, weil
         /// Windows sonst den Desktop darüberlegt.
@@ -307,7 +344,7 @@ namespace GirAncora
             if (front == Handle) return; // wird gerade benutzt
             switch (Native.ClassOf(front))
             {
-                case "Progman": case "WorkerW": StayOnTop(); break;
+                case "Progman": case "WorkerW": FollowDesktop(); break;
                 case "Shell_TrayWnd": case "Shell_SecondaryTrayWnd": case "": break; // Taskleiste: Zustand beibehalten
                 default: SendBehind(); break;
             }
@@ -543,6 +580,8 @@ namespace GirAncora
                 return;
             }
             if (front != _allowedOver && front != Handle) _allowedOver = IntPtr.Zero;
+            // "Desktop anzeigen" hebt den Desktop oft erst nach dem Fokuswechsel, und danach kommen Fenster auch ohne Fokus zurück.
+            if (OnDesktop && front == _lastForeground && !DialogOpen && !_menuOpen && Native.ClassOf(front) is string shell && (shell == "Progman" || shell == "WorkerW")) FollowDesktop();
             if (front != _lastForeground)
             {
                 _lastForeground = front;
@@ -655,6 +694,44 @@ namespace GirAncora
             SwitchDock(_nextDock, false);
         }
 
+        /// <summary>Dieses Dock als Datei zum Weitergeben speichern.</summary>
+        private void ShareDock()
+        {
+            DockPage page = _config.Pages.FirstOrDefault(p => p.Id == _dockId) ?? new DockPage { Root = Root };
+            string name = string.Concat(_config.NameOf(_dockId).Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
+            RunDialog(() =>
+            {
+                using (var dialog = new SaveFileDialog { FileName = name + DockFile.Extension, Filter = DockFile.Filter, InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) })
+                {
+                    if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                    try { DockFile.Write(dialog.FileName, page); }
+                    catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { Dialogs.Error(this, ex.Message); return; }
+                    Launcher.ShowInExplorer(dialog.FileName);
+                }
+            });
+        }
+
+        /// <summary>file null = fragen. Das neue Dock erscheint gleich hier.</summary>
+        private void ImportDock(string file)
+        {
+            DockPage page = null;
+            RunDialog(() =>
+            {
+                if (file == null)
+                    using (var dialog = new OpenFileDialog { Filter = DockFile.Filter })
+                    {
+                        if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                        file = dialog.FileName;
+                    }
+                page = DockImportForm.Ask(this, file);
+            });
+            if (page == null) return;
+            _config.Docks.Add(page);
+            SaveConfig();
+            SwitchDock(page.Id);
+            DocksChanged?.Invoke();
+        }
+
         private void EditDocks(bool addNew)
         {
             bool ok = false;
@@ -694,6 +771,8 @@ namespace GirAncora
             Local.Save();
             if (Visible) { if (OnDesktop) SendBehind(); else StayOnTop(); Render(); }
         }
+
+        private void ShowUpdate() { if (Updates.Available is Version v) RunDialog(() => { using (var form = new UpdateForm(v)) form.ShowDialog(Visible ? this : null); }); }
 
         private void ShowAbout(bool news) { RunDialog(() => { using (var form = new AboutForm(news)) form.ShowDialog(Visible ? this : null); }); }
 
@@ -2812,6 +2891,11 @@ namespace GirAncora
                 BeginInvoke(new Action(() => GiveFiles(taker.Item, given))); // erst nach dem Drop, sonst wartet das Quellprogramm
                 return;
             }
+            if (e.Data.GetData(DataFormats.FileDrop) is string[] one && one.Length == 1 && DockFile.Extension.Equals(Path.GetExtension(one[0]), StringComparison.OrdinalIgnoreCase) && Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems) && !Policy.Current.IsOff(Policy.Import))
+            {
+                BeginInvoke(new Action(() => ImportDock(one[0])));
+                return;
+            }
             var added = new List<DockItem>();
             if (e.Data.GetData(DataFormats.FileDrop) is string[] files) AddFiles(files, added);
             else if (DroppedUrl(e.Data) is string url) added.Add(ItemFactory.FromUrl(url));
@@ -2905,6 +2989,7 @@ namespace GirAncora
         /// <summary>Oberstes Fenster, nur eigene Fenster dürfen darüber liegen: Auf kleinen Bildschirmen verdeckt das Dock sonst ihre Knöpfe.</summary>
         private void StayOnTop()
         {
+            _mayRise = true;
             List<IntPtr> own = Application.OpenForms.Cast<Form>().Where(f => f != this && f.Visible && f.TopMost && f.FormBorderStyle != FormBorderStyle.None && f.Bounds.IntersectsWith(Bounds)).Select(f => f.Handle).ToList();
             IntPtr lowest = IntPtr.Zero;
             if (own.Count > 0)
@@ -3055,7 +3140,7 @@ namespace GirAncora
             }
             if (Updates.Available != null)
             {
-                _menu.Items.Insert(0, new ToolStripMenuItem(L.T("UpdateAvailable", Updates.Available), null, (s, e) => Updates.OpenPage()) { Font = new Font(_menu.Font, FontStyle.Bold) });
+                _menu.Items.Insert(0, new ToolStripMenuItem(L.T("UpdateAvailable", Updates.Available), null, (s, e) => BeginInvoke(new Action(ShowUpdate))) { Font = new Font(_menu.Font, FontStyle.Bold) });
                 _menu.Items.Insert(1, new ToolStripSeparator());
             }
             ToolStripItemCollection docks = AddSubmenu(L.T("DocksMenu")).DropDownItems;
@@ -3073,6 +3158,9 @@ namespace GirAncora
                 docks.Add(new ToolStripSeparator());
                 docks.Add(Entry(L.T("DockNewMenu"), () => EditDocks(true)));
                 docks.Add(Entry(L.T("DocksEdit"), () => EditDocks(false)));
+                docks.Add(new ToolStripSeparator());
+                if (!Managed) docks.Add(Entry(L.T("DockShare"), ShareDock));
+                if (!Policy.Current.IsOff(Policy.Import)) docks.Add(Entry(L.T("DockImportMenu"), () => ImportDock(null)));
             }
             if (!Policy.Current.IsLocked("Layer") && !Policy.Current.IsLocked("HideOnFocusLoss"))
             {

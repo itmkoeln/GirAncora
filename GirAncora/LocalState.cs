@@ -44,6 +44,8 @@ namespace GirAncora
         public DateTime LastCheck { get; set; }
         public DateTime LastNotice { get; set; }
         public string LatestVersion { get; set; }
+        /// <summary>Durch ein Update ersetzte EXE, die beim nächsten Start gelöscht wird.</summary>
+        public string OldExe { get; set; }
         public string NotifiedVersion { get; set; }
 
         /// <summary>Wetter laden; null = noch nicht gefragt.</summary>

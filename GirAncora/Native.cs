@@ -48,10 +48,13 @@ namespace GirAncora
         [DllImport("user32.dll", EntryPoint = "MapVirtualKeyW")] public static extern int MapVirtualKey(int code, int type);
         [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int w, int h, int flags);
 
-        /// <summary>Hält ein Fenster über allen anderen, ohne ihnen den Fokus zu nehmen.</summary>
-        public static void KeepOnTop(IntPtr hwnd) { SetWindowPos(hwnd, new IntPtr(-1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10); }
+        /// <summary>
+        /// Hält ein Fenster über allen anderen, ohne ihnen den Fokus zu nehmen. 0x200 (SWP_NOOWNERZORDER): Fenster ohne Taskleistenknopf
+        /// haben ein unsichtbares Besitzerfenster; soll das mit umsortiert werden, übergeht Windows den Aufruf bei "Desktop anzeigen".
+        /// </summary>
+        public static void KeepOnTop(IntPtr hwnd) { SetWindowPos(hwnd, new IntPtr(-1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10 | 0x200); }
 
-        public static void PlaceBelow(IntPtr hwnd, IntPtr above) { SetWindowPos(hwnd, above, 0, 0, 0, 0, 0x1 | 0x2 | 0x10); }
+        public static void PlaceBelow(IntPtr hwnd, IntPtr above) { SetWindowPos(hwnd, above, 0, 0, 0, 0, 0x1 | 0x2 | 0x10 | 0x200); }
 
         /// <summary>Legt ein Fenster hinter alle anderen, aber vor den Desktop.</summary>
         public static void SendBehind(IntPtr hwnd)
@@ -62,6 +65,8 @@ namespace GirAncora
 
         [DllImport("user32.dll", EntryPoint = "GetClassNameW", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hwnd, StringBuilder name, int length);
         [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT p);
+        [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr hwnd, int which);
+        [StructLayout(LayoutKind.Sequential)] public struct WINDOWPOS { public IntPtr Hwnd, InsertAfter; public int X, Y, Width, Height, Flags; }
 
         public delegate bool EnumProc(IntPtr hwnd, IntPtr param);
         [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }

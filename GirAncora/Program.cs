@@ -61,6 +61,10 @@ namespace GirAncora
 
                 GC.KeepAlive(mutex);
             }
+            // Erst jetzt ist die Sperre für eine zweite Instanz frei.
+            if (Updater.AfterExit != null)
+                try { using (System.Diagnostics.Process.Start(Updater.AfterExit)) { } }
+                catch (System.ComponentModel.Win32Exception ex) { ErrorLog.Write(ex); }
         }
     }
 }

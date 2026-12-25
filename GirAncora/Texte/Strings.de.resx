@@ -221,7 +221,7 @@
   <data name="SetupDone" xml:space="preserve"><value>Los geht's</value></data>
   <data name="UpdateCheck" xml:space="preserve"><value>Nach neuen Versionen suchen</value></data>
   <data name="UpdateAvailable" xml:space="preserve"><value>Version {0} ist da</value></data>
-  <data name="UpdateClick" xml:space="preserve"><value>Hier klicken, um die Download-Seite zu öffnen.</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Hier klicken, um sie anzusehen und zu installieren.</value></data>
   <data name="ReportMenu" xml:space="preserve"><value>Fehler melden…</value></data>
   <data name="ReportTitle" xml:space="preserve"><value>Fehler melden</value></data>
   <data name="ReportHint" xml:space="preserve"><value>Diese Angaben helfen bei der Suche. Lies sie durch und lösche, was du nicht teilen möchtest. Sie kommen in die Zwischenablage; füge sie im Formular auf GitHub ein. Der Bericht ist dort öffentlich.</value></data>
@@ -580,6 +580,22 @@
   <data name="MonitorMix" xml:space="preserve"><value>Kombination</value></data>
   <data name="MonitorMixHint" xml:space="preserve"><value>Von links nach rechts, zum Beispiel 1/2/1. 0 = kein Dock, a = automatisch.</value></data>
   <data name="MonitorNewDock" xml:space="preserve"><value>(neues Dock)</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Neue Version</value></data>
+  <data name="UpdateInstalled" xml:space="preserve"><value>Installiert ist {0}</value></data>
+  <data name="UpdateHow" xml:space="preserve"><value>GirAncora lädt die neue Version von GitHub, prüft sie anhand der Prüfsumme und startet neu. Deine Docks und Einstellungen bleiben.</value></data>
+  <data name="UpdateManual" xml:space="preserve"><value>Der Ordner des Programms ist schreibgeschützt. Lade die neue Version bitte von der Download-Seite.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Jetzt aktualisieren</value></data>
+  <data name="UpdatePage" xml:space="preserve"><value>Download-Seite</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Später</value></data>
+  <data name="UpdateLoading" xml:space="preserve"><value>Wird geladen…</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>Wird installiert…</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Das hat nicht geklappt, es wurde nichts geändert.</value></data>
+  <data name="UpdateNoFile" xml:space="preserve"><value>Für {0} gibt es keine Prüfsumme.</value></data>
+  <data name="UpdateBroken" xml:space="preserve"><value>Die Datei passt nicht zur Prüfsumme des Releases und wurde verworfen.</value></data>
+  <data name="DockShare" xml:space="preserve"><value>Dieses Dock teilen…</value></data>
+  <data name="DockImportMenu" xml:space="preserve"><value>Dock aus Datei einfügen…</value></data>
+  <data name="DockImport" xml:space="preserve"><value>Dock einfügen</value></data>
+  <data name="DockImportHint" xml:space="preserve"><value>Füge nur Docks von Leuten ein, denen du vertraust: Ein Klick auf einen Eintrag startet genau das, was hier steht. „Als Administrator“ wird nicht übernommen.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

@@ -162,7 +162,7 @@ namespace GirAncora
         }
 
         /// <summary>Dieselben Regeln wie für die Taskleiste.</summary>
-        private static bool IsAppWindow(IntPtr window)
+        internal static bool IsAppWindow(IntPtr window)
         {
             if (!Native.IsWindowVisible(window)) return false;
             int style = Native.GetWindowLong(window, -20);

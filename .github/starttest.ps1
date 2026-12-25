@@ -27,6 +27,10 @@ public static string Wischen(int cx, int cy, int radius, double von, double bis)
     return Finger(cx + (int)(System.Math.Cos(bis) * radius), cy + (int)(System.Math.Sin(bis) * radius), 0x40000) ? "" : "Fehler beim Abheben";
 }
 [DllImport("user32.dll")] public static extern bool SetForegroundWindow(System.IntPtr fenster);
+public struct PUNKT { public int X, Y; }
+[DllImport("user32.dll")] static extern System.IntPtr WindowFromPoint(PUNKT p);
+[DllImport("user32.dll")] static extern System.IntPtr GetAncestor(System.IntPtr fenster, int art);
+public static System.IntPtr Oben(int x, int y) { return GetAncestor(WindowFromPoint(new PUNKT { X = x, Y = y }), 2); }
 [DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr fenster, int art);
 [DllImport("user32.dll")] public static extern bool FlashWindow(System.IntPtr fenster, bool an);
 [DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr fenster);
@@ -213,7 +217,17 @@ if (-not [Test.Maus]::LiegtUnter($dock, $andere)) { throw 'Das Dock liegt nicht 
 if (-not (Oberstes)) { throw 'Die Tastenkombination holt das Dock nicht nach vorn.' }
 [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2
 if (Oberstes) { throw 'Die Tastenkombination schickt das Dock nicht wieder nach hinten.' }
-(New-Object -ComObject Shell.Application).ToggleDesktop(); Start-Sleep 3; Bild 'ebene-3-desktop-anzeigen'
+# Verschwindet eine Benachrichtigung, ist kurz der Desktop aktiv; auch ein ungefragter Fokus darf das Dock nicht über andere Programme heben.
+[Test.Maus]::ShowWindow($andere, 3) | Out-Null; [Test.Maus]::SetForegroundWindow($andere) | Out-Null; Start-Sleep 2
+[Test.Maus]::SetForegroundWindow([Test.Maus]::FindWindow('Progman', [NullString]::Value)) | Out-Null
+foreach ($i in 1..12) { Start-Sleep -Milliseconds 250; if (Oberstes -or -not [Test.Maus]::LiegtUnter($dock, $andere)) { Bild 'ebene-2b-draengelt'; InsLog 'ebene-2b-draengelt'; Mangel "Bei aktivem Desktop legt sich das Dock über ein offenes Programm (nach $($i * 250) ms)."; break } }
+[Test.Maus]::SetForegroundWindow($andere) | Out-Null; Start-Sleep 1; [Test.Maus]::SetForegroundWindow($dock) | Out-Null; Start-Sleep 2
+if (Oberstes -or -not [Test.Maus]::LiegtUnter($dock, $andere)) { Bild 'ebene-2c-fokus'; InsLog 'ebene-2c-fokus'; Mangel 'Nach ungefragtem Fokus bleibt das Dock über dem Programm.' } else { Write-Host 'OK: Dock drängelt sich nicht vor' }
+[Test.Maus]::SetForegroundWindow($andere) | Out-Null; Start-Sleep 1
+(New-Object -ComObject Shell.Application).ToggleDesktop(); foreach ($i in 1..12) { Start-Sleep -Milliseconds 250; Write-Host "  nach $($i * 250) ms: oben $([Test.Maus]::Oben($mitteX, $mitteY)), aktiv $([Test.Maus]::GetForegroundWindow()), Dock $dock oberstes $(Oberstes)" }; Bild 'ebene-3-desktop-anzeigen'; InsLog 'ebene-3-desktop-anzeigen'
+$oben = [Test.Maus]::Oben($mitteX, $mitteY); if ($oben -ne $dock) { Mangel "Bei 'Desktop anzeigen' liegt etwas anderes über dem Dock."; $n = [Text.StringBuilder]::new(200); [Test.Maus]::GetClassName($oben, $n, 200) | Out-Null; Write-Host "  oben: $oben $n, aktiv: $([Test.Maus]::GetForegroundWindow())"; $h = [Test.Maus]::GetWindow($dock, 0); foreach ($i in 1..400) { if ($h -eq [IntPtr]::Zero) { break }; if ([Test.Maus]::IsWindowVisible($h)) { [Test.Maus]::GetClassName($h, $n, 200) | Out-Null; Write-Host "    $h $n$(if ($h -eq $dock) { ' <- Dock' })" }; $h = [Test.Maus]::GetWindow($h, 2) }; throw 'Das Dock liegt bei "Desktop anzeigen" unter dem Desktop.' } else { Write-Host 'OK: Desktop anzeigen' }
+(New-Object -ComObject Shell.Application).ToggleDesktop(); Start-Sleep 3; if (Oberstes) { Bild 'ebene-4-zurueck'; InsLog 'ebene-4-zurueck'; Mangel 'Nach dem Zurückholen der Fenster bleibt das Dock oben.' }
+(New-Object -ComObject Shell.Application).ToggleDesktop(); Start-Sleep 3
 Write-Host "Desktop anzeigen: aktiv ist $([Test.Maus]::GetForegroundWindow()), Dock sichtbar $([Test.Maus]::IsWindowVisible($dock)), oberstes $(Oberstes)"
 if (-not [Test.Maus]::IsWindowVisible($dock)) { throw 'Das Dock verschwindet bei "Desktop anzeigen".' }
 Get-Process notepad -ErrorAction Ignore | Stop-Process -Force
@@ -572,7 +586,7 @@ if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HelperRuler')) -eq 
 Druecken 'Lineal'
 if ((Get-Content (Join-Path $lokal 'Notes.xml') -Raw -ErrorAction Ignore) -notmatch 'Milch\s+Brot') { Mangel 'Der Notizzettel wurde nicht gespeichert.' } else { Write-Host 'OK: Notizzettel' }
 $f = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.StartPosition = 'Manual'; `$f.SetBounds(20, 40, 200, 200); `$f.TopMost = `$true; `$f.BackColor = 'Lime'; `$f.Text = 'Farbfeld'; `$f.ShowDialog()"
-$h = WartenAuf 'Farbfeld'; Set-Clipboard 'leer'; Druecken 'Pipette'; [Test.Maus]::SetCursorPos(110, 150) | Out-Null; Start-Sleep 1; Bild 'helfer-3-pipette'; InsLog 'helfer-3-pipette'
+$h = WartenAuf 'Farbfeld'; Start-Sleep 2; Set-Clipboard 'leer'; Druecken 'Pipette'; [Test.Maus]::SetCursorPos(110, 150) | Out-Null; Start-Sleep 1; Bild 'helfer-3-pipette'; InsLog 'helfer-3-pipette'
 [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1; $farbe = Get-Clipboard; Write-Host "Pipette: $farbe"
 if ($farbe -ne '#00FF00') { Mangel "Die Farbpipette kopiert '$farbe' statt #00FF00." } else { Write-Host 'OK: Farbpipette' }
 Pruefen 'helfer-4-danach'; Stop-Process $f -Force; Stop-Process $medien -Force -ErrorAction Ignore; Beenden; Remove-Item (Join-Path $lokal 'Notes.xml*') -Force -ErrorAction Ignore
@@ -728,6 +742,41 @@ if ($f -eq [IntPtr]::Zero) { Bild 'monitor-4-fehlt'; InsLog 'monitor-4-fehlt'; M
     $stand = Get-Content (Join-Path $lokal 'Local.xml') -Raw; if ($stand -notmatch '<Monitors>Chosen' -or $stand -notmatch 'Dock="m"') { Mangel 'Die Monitor-Einstellungen gehen beim Speichern verloren.' } else { Write-Host 'OK: Monitor-Einstellungen' } }
 Beenden
 
+# Docks teilen: speichern, prüfen, was drinsteht, und eine fremde Datei einfügen
+function MenueMitte($tasten) { [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep -Milliseconds 400; [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; [System.Windows.Forms.SendKeys]::SendWait($tasten); Start-Sleep 3 }
+Lokal ''; $unter = Join-Path $env:USERPROFILE 'Documents'; $geteilt = Join-Path $env:TEMP 'Mein Dock.girdock'; Remove-Item $geteilt -Force -ErrorAction Ignore
+Set-Content $datei $agendadock.Replace('<DockItem Kind="System" Name="Lineal">', "<DockItem Kind=`"LiveFolder`" Name=`"Dokumente`"><Target>$unter</Target></DockItem><DockItem Kind=`"System`" Name=`"Lineal`">") -Encoding utf8
+Starten; MenueMitte '{HOME}{DOWN}{DOWN}{RIGHT}'; Bild 'teilen-1-menue'; InsLog 'teilen-1-menue'; [System.Windows.Forms.SendKeys]::SendWait('{UP}{UP}{ENTER}'); Start-Sleep 4
+Tippen ('^a' + ($geteilt -replace '([+^%~(){}\[\]])', '{$1}')); Tippen '{ENTER}'; Start-Sleep 3
+if (-not (Test-Path $geteilt)) { Bild 'teilen-2-fehlt'; InsLog 'teilen-2-fehlt'; Mangel 'Das Dock ließ sich nicht als Datei speichern.' } else {
+    $z = [IO.Compression.ZipFile]::OpenRead($geteilt); $inhalt = [IO.StreamReader]::new($z.GetEntry('Dock.xml').Open()).ReadToEnd(); $z.Dispose()
+    if ($inhalt -match [regex]::Escape($env:USERNAME) -or $inhalt -notmatch '%USERPROFILE%') { Mangel "In der geteilten Datei steht der Benutzername: $inhalt" } else { Write-Host 'OK: Dock geteilt' }
+    Get-Process explorer -ErrorAction Ignore | Where-Object MainWindowTitle | ForEach-Object { $_.CloseMainWindow() | Out-Null }; Start-Sleep 1
+    MenueMitte '{HOME}{DOWN}{DOWN}{RIGHT}{UP}{ENTER}'; Start-Sleep 1; Tippen ('^a' + ($geteilt -replace '([+^%~(){}\[\]])', '{$1}')); Tippen '{ENTER}'; Start-Sleep 2
+    $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'DockImport')); Bild 'teilen-3-einfuegen'; InsLog 'teilen-3-einfuegen'
+    if ($h -eq [IntPtr]::Zero) { Mangel 'Die Übersicht vor dem Einfügen fehlt.' } else { Tippen '{ENTER}'; Start-Sleep 3
+        if (([regex]::Matches((Get-Content $datei -Raw), 'Name="Dokumente"')).Count -ne 2) { Mangel 'Das eingefügte Dock fehlt in der Konfiguration.' } else { Write-Host 'OK: Dock eingefügt' } } }
+Beenden
+
+# Update per Klick: von dieser Testversion (0.0.0) auf das echte Release 1.18.0
+function Aktualisieren($exe) {
+    Lokal "<CheckUpdates>true</CheckUpdates><LastCheck>$((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'))</LastCheck><LatestVersion>1.18.0</LatestVersion>"
+    Set-Content $datei $agendadock -Encoding utf8
+    $script:prozess = Start-Process $exe -PassThru; Start-Sleep 8; MenueMitte '{HOME}{ENTER}'
+    $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'UpdateTitle')); if ($h -eq [IntPtr]::Zero) { Bild 'update-fehlt'; InsLog 'update-fehlt'; Mangel 'Das Update-Fenster geht nicht auf.'; return $false }
+    Bild 'update-1-fenster'; InsLog 'update-1-fenster'; Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'UpdateNow'))
+    if (-not $prozess.WaitForExit(120000)) { Bild 'update-haengt'; InsLog 'update-haengt'; Mangel 'Das Update beendet die alte Version nicht.'; return $false }
+    return $true
+}
+$tragbar = Join-Path $env:TEMP 'GirAncora portabel'; Remove-Item $tragbar -Recurse -Force -ErrorAction Ignore; New-Item -ItemType Directory $tragbar | Out-Null
+$alteExe = Join-Path $tragbar (Split-Path $Exe -Leaf); Copy-Item $Exe $alteExe
+if (Aktualisieren $alteExe) {
+    Start-Sleep 10; $neueExe = Join-Path $tragbar ((Split-Path $Exe -Leaf) -replace '0\.0\.0', '1.18.0'); Get-ChildItem $tragbar | ForEach-Object { Write-Host "  $($_.Name) $($_.VersionInfo.FileVersion)" }
+    $laeuft = Get-Process | Where-Object Path -eq $neueExe
+    if (-not (Test-Path $neueExe) -or (Get-Item $neueExe).VersionInfo.FileVersion -notlike '1.18.0*' -or -not $laeuft -or (Test-Path $alteExe)) { Bild 'update-2-portabel'; InsLog 'update-2-portabel'; Mangel 'Das portable Update hat die EXE nicht ausgetauscht.' } else { Write-Host 'OK: Update portabel' }
+    $laeuft | Stop-Process -Force; Start-Sleep 2 }
+Beenden; Get-Process 'GirAncora*' -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
+
 # Tempo und Speicher, zum Vergleich auch die vorige Version und andere Einstellungen der Laufzeit
 function Messen($name, $programm, $umgebung) {
     Lokal ''; Set-Content $datei $agendadock -Encoding utf8
@@ -842,8 +891,8 @@ function Still($datei, $argumente) {
 }
 $ordner = Join-Path $env:LOCALAPPDATA 'Programs\GirAncora'
 Still (Resolve-Path $Setup) '/CURRENTUSER', '/TASKS=autostart'
-foreach ($datei in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'Licenses\Inno Setup *.txt') {
-    if (-not (Test-Path (Join-Path $ordner $datei))) { throw "Nach der Installation fehlt $datei." }
+foreach ($teil in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'Licenses\Inno Setup *.txt') {
+    if (-not (Test-Path (Join-Path $ordner $teil))) { throw "Nach der Installation fehlt $teil." }
 }
 if (-not (Get-ItemProperty $run).GirAncora) { throw 'Der Autostart-Eintrag fehlt.' }
 $Exe = Join-Path $ordner 'GirAncora.exe'
@@ -851,8 +900,17 @@ Starten; Menue 60; Pruefen 'setup-2-installiert'; Zu
 Still (Resolve-Path $Setup) '/CURRENTUSER'
 if (-not $prozess.WaitForExit(3000)) { throw 'Das laufende Dock wurde beim Update nicht beendet.' }
 Starten; Pruefen 'setup-3-nach-update'
+# So ruft das Programm den Installer beim Update auf: danach muss es von selbst wieder laufen
+$p = Start-Process (Resolve-Path $Setup) -ArgumentList '/SILENT', '/SP-', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', '/UPDATE=1' -PassThru; if (-not $p.WaitForExit(120000)) { throw 'Der Installer hängt beim Update.' }
+Start-Sleep 5; if (-not (Get-Process GirAncora -ErrorAction Ignore | Where-Object Path -eq $Exe)) { Mangel 'Nach dem Update startet das Programm nicht wieder.' } else { Write-Host 'OK: Neustart nach Update' }
+Get-Process GirAncora -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
+if (Aktualisieren $Exe) { foreach ($i in 1..40) { Start-Sleep 2; if ((Get-Item $Exe -ErrorAction Ignore).VersionInfo.FileVersion -like '1.18.0*') { break } }
+    if ((Get-Item $Exe).VersionInfo.FileVersion -notlike '1.18.0*') { Bild 'update-3-installiert'; InsLog 'update-3-installiert'; Mangel 'Das Update der installierten Version kam nicht an.' } else { Write-Host 'OK: Update installiert' }
+    Start-Sleep 5 }
+Get-Process 'GirAncora*' -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
 Still (Join-Path $ordner 'unins000.exe')
 Start-Sleep 3
 if (Test-Path (Join-Path $ordner 'GirAncora.exe')) { throw 'Die Deinstallation hat GirAncora.exe nicht entfernt.' }
 if ((Get-ItemProperty $run).GirAncora) { throw 'Die Deinstallation hat den Autostart-Eintrag nicht entfernt.' }
 Write-Host 'Installer geprüft: Installation, Update bei laufendem Dock, Deinstallation.'
+if ($maengel) { throw "$($maengel.Count) Mängel: $($maengel -join ' | ')" }
