@@ -17,7 +17,7 @@ namespace GirAncora
         public static SystemIconStyle StyleFor(Settings s, DockDesign design)
         {
             if (s.SystemIcons != SystemIconStyle.Auto) return s.SystemIcons;
-            if (design == DockDesign.Aero) return SystemIconStyle.Windows7;
+            if (design == DockDesign.Aero || Designs.IsXp(design)) return SystemIconStyle.Windows7;
             if (Designs.Magnifies(design)) return SystemIconStyle.Windows11; // runde Kacheln passen besser
             return Environment.OSVersion.Version.Build >= 22000 ? SystemIconStyle.Windows11 : SystemIconStyle.Windows10;
         }
@@ -40,6 +40,7 @@ namespace GirAncora
                 case Helpers.Timer: return Color.FromArgb(0xC2, 0x50, 0x1A);
                 case Helpers.Notes: return Color.FromArgb(0xA8, 0x7D, 0x00);
                 case Helpers.Picker: return Color.FromArgb(0xA0, 0x35, 0xA8);
+                case Helpers.Tasks: return Color.FromArgb(0x2A, 0x86, 0x4E);
                 case Helpers.Ruler: return Color.FromArgb(0x1E, 0x7B, 0xA0);
                 default: return action.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal) ? Color.FromArgb(0x5A, 0x66, 0x78) : Color.FromArgb(0x1F, 0x86, 0x5A); // sonst Lautstärke
             }
@@ -168,6 +169,8 @@ namespace GirAncora
                     case Helpers.Picker:
                         g.DrawLines(pen, new[] { P(-25, 25), P(-19, 11), P(3, -11), P(11, -3), P(-11, 19), P(-25, 25) });
                         g.DrawLine(pen, -1, -17, 17, 1); Shape(P(8, -16), P(18, -26), P(26, -18), P(16, -8)); break;
+                    case Helpers.Tasks:
+                        for (int i = 0; i < 3; i++) { float y = -18 + i * 18; g.DrawLines(pen, new[] { P(-25, y), P(-20, y + 5), P(-11, y - 6) }); g.DrawLine(pen, 0, y, 25, y); } break;
                     case Helpers.Ruler:
                         g.DrawPolygon(pen, new[] { P(-28, 12), P(12, -28), P(28, -12), P(-12, 28) });
                         for (int i = 0; i < 4; i++) g.DrawLine(pen, -18 + i * 9, 2 - i * 9, -12 + i * 9 + (i % 2) * 3, 8 - i * 9 + (i % 2) * 3); break;

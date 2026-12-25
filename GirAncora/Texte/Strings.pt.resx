@@ -303,6 +303,12 @@
   <data name="DesignFlat" xml:space="preserve"><value>Simples e plano</value></data>
   <data name="DesignGlow" xml:space="preserve"><value>Escuro com contorno luminoso</value></data>
   <data name="DesignAqua" xml:space="preserve"><value>Como o Mac OS X</value></data>
+  <data name="DesignLuna" xml:space="preserve"><value>Windows XP Luna azul</value></data>
+  <data name="DesignLunaOlive" xml:space="preserve"><value>Windows XP Luna verde-azeitona</value></data>
+  <data name="DesignLunaSilver" xml:space="preserve"><value>Windows XP Luna prateado</value></data>
+  <data name="DesignRoyale" xml:space="preserve"><value>Windows XP Royale azul</value></data>
+  <data name="DesignRoyaleNoir" xml:space="preserve"><value>Windows XP Royale Noir</value></data>
+  <data name="DesignZune" xml:space="preserve"><value>Windows XP Zune</value></data>
   <data name="DesignLiquid" xml:space="preserve"><value>Como o macOS Golden Gate</value></data>
   <data name="SystemIconStyle" xml:space="preserve"><value>Ícones das ações do sistema</value></data>
   <data name="SetupDesign" xml:space="preserve"><value>Que aspeto deve ter?</value></data>
@@ -481,6 +487,59 @@
   <data name="MinutesBefore" xml:space="preserve"><value>{0} min antes</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>Evento</value></data>
   <data name="ReminderText" xml:space="preserve"><value>Evento às {0}</value></data>
+  <data name="HelperTasks" xml:space="preserve"><value>Tarefas</value></data>
+  <data name="ActionNewTask" xml:space="preserve"><value>Adicionar uma tarefa (em qualquer lugar)</value></data>
+  <data name="TaskNew" xml:space="preserve"><value>Nova tarefa</value></data>
+  <data name="TaskAdd" xml:space="preserve"><value>Adicionar</value></data>
+  <data name="TaskHint" xml:space="preserve"><value>Com prazo: «Ligar ao dentista amanhã 14:00». Na procura do dock, uma tarefa começa por +.</value></data>
+  <data name="TaskAll" xml:space="preserve"><value>Todas as listas</value></data>
+  <data name="TaskLists" xml:space="preserve"><value>Listas…</value></data>
+  <data name="TaskOnPc" xml:space="preserve"><value>este PC</value></data>
+  <data name="TaskInFolder" xml:space="preserve"><value>pasta de dados</value></data>
+  <data name="TaskListPc" xml:space="preserve"><value>Nova lista neste PC…</value></data>
+  <data name="TaskListFolder" xml:space="preserve"><value>Nova lista na pasta de dados (todos os PC)…</value></data>
+  <data name="TaskListDav" xml:space="preserve"><value>Nextcloud, Synology ou outro servidor…</value></data>
+  <data name="TaskListName" xml:space="preserve"><value>Nome da lista</value></data>
+  <data name="TaskListRename" xml:space="preserve"><value>Mudar o nome da lista…</value></data>
+  <data name="TaskListDelete" xml:space="preserve"><value>Eliminar lista…</value></data>
+  <data name="TaskListDetach" xml:space="preserve"><value>Desligar lista…</value></data>
+  <data name="TaskListDeleteQuestion" xml:space="preserve"><value>Eliminar «{0}» e todas as suas tarefas?</value></data>
+  <data name="TaskListDetachQuestion" xml:space="preserve"><value>Remover «{0}» do GirAncora? No servidor fica tudo.</value></data>
+  <data name="TaskListGone" xml:space="preserve"><value>Esta lista já não existe.</value></data>
+  <data name="TaskShowDone" xml:space="preserve"><value>Mostrar concluídas</value></data>
+  <data name="TaskReminders" xml:space="preserve"><value>Lembrar prazos</value></data>
+  <data name="TaskNone" xml:space="preserve"><value>Nada para fazer.</value></data>
+  <data name="TaskEdit" xml:space="preserve"><value>Editar tarefa</value></data>
+  <data name="TaskDue" xml:space="preserve"><value>Prazo</value></data>
+  <data name="TaskTime" xml:space="preserve"><value>Hora</value></data>
+  <data name="TaskRepeat" xml:space="preserve"><value>Repetir</value></data>
+  <data name="TaskRules" xml:space="preserve"><value>nunca;todos os dias;de segunda a sexta;todas as semanas;de duas em duas semanas;todos os meses;todos os anos</value></data>
+  <data name="TaskRuleOther" xml:space="preserve"><value>outra (do servidor)</value></data>
+  <data name="TaskDelete" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="TaskDueTitle" xml:space="preserve"><value>Tarefa a vencer</value></data>
+  <data name="TaskDone" xml:space="preserve"><value>Feito</value></data>
+  <data name="TaskLater" xml:space="preserve"><value>Daqui a 1 hora</value></data>
+  <data name="TaskNext" xml:space="preserve"><value>Próxima vez: {0}</value></data>
+  <data name="TaskWindow" xml:space="preserve"><value>Janela de tarefas</value></data>
+  <data name="TaskAdded" xml:space="preserve"><value>Adicionada a {0}</value></data>
+  <data name="CalendarAddDav" xml:space="preserve"><value>Servidor CalDAV…</value></data>
+  <data name="DavTitle" xml:space="preserve"><value>Ligar a um servidor CalDAV</value></data>
+  <data name="DavHint" xml:space="preserve"><value>Use uma palavra-passe de aplicação em vez da normal: Nextcloud em Definições &gt; Segurança, iCloud em account.apple.com &gt; Palavras-passe específicas de apps. É guardada cifrada neste PC.</value></data>
+  <data name="DavServer" xml:space="preserve"><value>Servidor</value></data>
+  <data name="DavUser" xml:space="preserve"><value>Nome de utilizador</value></data>
+  <data name="DavPassword" xml:space="preserve"><value>Palavra-passe de aplicação</value></data>
+  <data name="DavSearch" xml:space="preserve"><value>Procurar</value></data>
+  <data name="DavSearching" xml:space="preserve"><value>A procurar…</value></data>
+  <data name="DavChoose" xml:space="preserve"><value>O que deve o GirAncora usar? Os eventos são apenas lidos, as tarefas também são alteradas.</value></data>
+  <data name="DavNothing" xml:space="preserve"><value>Não foram encontrados calendários nem listas de tarefas aqui.</value></data>
+  <data name="DavBadAddress" xml:space="preserve"><value>O endereço tem de começar por https://, senão a palavra-passe poderia ser lida na rede.</value></data>
+  <data name="DavLogin" xml:space="preserve"><value>Nome de utilizador ou palavra-passe incorretos.</value></data>
+  <data name="DavOtherServer" xml:space="preserve"><value>O servidor redireciona para {0}. O GirAncora não envia para lá a sua palavra-passe.</value></data>
+  <data name="DavCertificate" xml:space="preserve"><value>O Windows não confia no certificado deste servidor.</value></data>
+  <data name="DavTrustQuestion" xml:space="preserve"><value>O Windows não confia no certificado deste servidor. É normal num NAS da própria rede, mas um sinal de alerta num servidor na Internet.\n\nImpressão digital (SHA-256):\n{0}\n\nConfiar exatamente neste certificado?</value></data>
+  <data name="DavChanged" xml:space="preserve"><value>Entretanto, a tarefa foi alterada noutro local. Agora vê o novo estado.</value></data>
+  <data name="DavReadOnly" xml:space="preserve"><value>Esta lista é só de leitura.</value></data>
+  <data name="DavApple" xml:space="preserve"><value>Os Lembretes da Apple não são acessíveis desta forma.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

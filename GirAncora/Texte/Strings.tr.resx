@@ -303,6 +303,12 @@
   <data name="DesignFlat" xml:space="preserve"><value>Sade ve düz</value></data>
   <data name="DesignGlow" xml:space="preserve"><value>Parlak kenarlı koyu</value></data>
   <data name="DesignAqua" xml:space="preserve"><value>Mac OS X gibi</value></data>
+  <data name="DesignLuna" xml:space="preserve"><value>Windows XP Luna mavi</value></data>
+  <data name="DesignLunaOlive" xml:space="preserve"><value>Windows XP Luna zeytin yeşili</value></data>
+  <data name="DesignLunaSilver" xml:space="preserve"><value>Windows XP Luna gümüş</value></data>
+  <data name="DesignRoyale" xml:space="preserve"><value>Windows XP Royale mavi</value></data>
+  <data name="DesignRoyaleNoir" xml:space="preserve"><value>Windows XP Royale Noir</value></data>
+  <data name="DesignZune" xml:space="preserve"><value>Windows XP Zune</value></data>
   <data name="DesignLiquid" xml:space="preserve"><value>macOS Golden Gate gibi</value></data>
   <data name="SystemIconStyle" xml:space="preserve"><value>Sistem işlemi simgeleri</value></data>
   <data name="SetupDesign" xml:space="preserve"><value>Nasıl görünsün?</value></data>
@@ -481,6 +487,59 @@
   <data name="MinutesBefore" xml:space="preserve"><value>{0} dk önce</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>Etkinlik</value></data>
   <data name="ReminderText" xml:space="preserve"><value>Etkinlik: {0}</value></data>
+  <data name="HelperTasks" xml:space="preserve"><value>Görevler</value></data>
+  <data name="ActionNewTask" xml:space="preserve"><value>Görev ekle (her yerde)</value></data>
+  <data name="TaskNew" xml:space="preserve"><value>Yeni görev</value></data>
+  <data name="TaskAdd" xml:space="preserve"><value>Ekle</value></data>
+  <data name="TaskHint" xml:space="preserve"><value>Tarihle: “Dişçiyi ara yarın 14:00”. Dock aramasında görev + ile başlar.</value></data>
+  <data name="TaskAll" xml:space="preserve"><value>Tüm listeler</value></data>
+  <data name="TaskLists" xml:space="preserve"><value>Listeler…</value></data>
+  <data name="TaskOnPc" xml:space="preserve"><value>bu bilgisayar</value></data>
+  <data name="TaskInFolder" xml:space="preserve"><value>veri klasörü</value></data>
+  <data name="TaskListPc" xml:space="preserve"><value>Bu bilgisayarda yeni liste…</value></data>
+  <data name="TaskListFolder" xml:space="preserve"><value>Veri klasöründe yeni liste (tüm bilgisayarlar)…</value></data>
+  <data name="TaskListDav" xml:space="preserve"><value>Nextcloud, Synology veya başka sunucu…</value></data>
+  <data name="TaskListName" xml:space="preserve"><value>Liste adı</value></data>
+  <data name="TaskListRename" xml:space="preserve"><value>Listeyi yeniden adlandır…</value></data>
+  <data name="TaskListDelete" xml:space="preserve"><value>Listeyi sil…</value></data>
+  <data name="TaskListDetach" xml:space="preserve"><value>Listenin bağlantısını kes…</value></data>
+  <data name="TaskListDeleteQuestion" xml:space="preserve"><value>“{0}” ve tüm görevleri silinsin mi?</value></data>
+  <data name="TaskListDetachQuestion" xml:space="preserve"><value>“{0}” GirAncora'dan kaldırılsın mı? Sunucudaki her şey kalır.</value></data>
+  <data name="TaskListGone" xml:space="preserve"><value>Bu liste artık yok.</value></data>
+  <data name="TaskShowDone" xml:space="preserve"><value>Tamamlananları göster</value></data>
+  <data name="TaskReminders" xml:space="preserve"><value>Zamanı geleni anımsat</value></data>
+  <data name="TaskNone" xml:space="preserve"><value>Yapılacak bir şey yok.</value></data>
+  <data name="TaskEdit" xml:space="preserve"><value>Görevi düzenle</value></data>
+  <data name="TaskDue" xml:space="preserve"><value>Son tarih</value></data>
+  <data name="TaskTime" xml:space="preserve"><value>Saat</value></data>
+  <data name="TaskRepeat" xml:space="preserve"><value>Yinele</value></data>
+  <data name="TaskRules" xml:space="preserve"><value>hiçbir zaman;her gün;pazartesiden cumaya;her hafta;iki haftada bir;her ay;her yıl</value></data>
+  <data name="TaskRuleOther" xml:space="preserve"><value>diğer (sunucudan)</value></data>
+  <data name="TaskDelete" xml:space="preserve"><value>Sil</value></data>
+  <data name="TaskDueTitle" xml:space="preserve"><value>Görev zamanı</value></data>
+  <data name="TaskDone" xml:space="preserve"><value>Tamam</value></data>
+  <data name="TaskLater" xml:space="preserve"><value>1 saat sonra</value></data>
+  <data name="TaskNext" xml:space="preserve"><value>Sonraki: {0}</value></data>
+  <data name="TaskWindow" xml:space="preserve"><value>Görev penceresi</value></data>
+  <data name="TaskAdded" xml:space="preserve"><value>{0} listesine eklendi</value></data>
+  <data name="CalendarAddDav" xml:space="preserve"><value>CalDAV sunucusu…</value></data>
+  <data name="DavTitle" xml:space="preserve"><value>CalDAV sunucusuna bağlan</value></data>
+  <data name="DavHint" xml:space="preserve"><value>Normal parolanız yerine uygulama parolası kullanın: Nextcloud Ayarlar &gt; Güvenlik, iCloud account.apple.com &gt; Uygulamaya özel parolalar. Bu bilgisayarda şifreli saklanır.</value></data>
+  <data name="DavServer" xml:space="preserve"><value>Sunucu</value></data>
+  <data name="DavUser" xml:space="preserve"><value>Kullanıcı adı</value></data>
+  <data name="DavPassword" xml:space="preserve"><value>Uygulama parolası</value></data>
+  <data name="DavSearch" xml:space="preserve"><value>Ara</value></data>
+  <data name="DavSearching" xml:space="preserve"><value>Aranıyor…</value></data>
+  <data name="DavChoose" xml:space="preserve"><value>GirAncora neyi kullansın? Etkinlikler yalnızca okunur, görevler değiştirilir.</value></data>
+  <data name="DavNothing" xml:space="preserve"><value>Burada takvim veya görev listesi bulunamadı.</value></data>
+  <data name="DavBadAddress" xml:space="preserve"><value>Adres https:// ile başlamalıdır, yoksa parola ağda okunabilir.</value></data>
+  <data name="DavLogin" xml:space="preserve"><value>Kullanıcı adı veya parola yanlış.</value></data>
+  <data name="DavOtherServer" xml:space="preserve"><value>Sunucu {0} adresine yönlendiriyor. GirAncora parolanızı oraya göndermez.</value></data>
+  <data name="DavCertificate" xml:space="preserve"><value>Windows bu sunucunun sertifikasına güvenmiyor.</value></data>
+  <data name="DavTrustQuestion" xml:space="preserve"><value>Windows bu sunucunun sertifikasına güvenmiyor. Kendi ağınızdaki bir NAS için olağandır, internetteki bir sunucu için uyarı işaretidir.\n\nParmak izi (SHA-256):\n{0}\n\nTam olarak bu sertifikaya güvenilsin mi?</value></data>
+  <data name="DavChanged" xml:space="preserve"><value>Görev bu arada başka yerde değiştirildi. Şimdi yeni durumu görüyorsunuz.</value></data>
+  <data name="DavReadOnly" xml:space="preserve"><value>Bu liste salt okunur.</value></data>
+  <data name="DavApple" xml:space="preserve"><value>Apple Anımsatıcılar'a bu yolla erişilemez.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

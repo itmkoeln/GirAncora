@@ -14,7 +14,7 @@ permissions:
 jobs:
   bauen:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -104,6 +104,7 @@ jobs:
         shell: pwsh
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          MESSREIHE: ${{ contains(github.event.head_commit.message, '[messen]') && '1' || '' }} # Speicher und Tempo mit anderen Einstellungen vergleichen
         run: ./.github/starttest.ps1 -Exe "ausgabe/GirAncora-$env:VERSION-x64.exe" -Setup "ausgabe/GirAncora-Setup-$env:VERSION-x64.exe" -Bilder starttest
 
       - name: WinGet-Dateien prüfen

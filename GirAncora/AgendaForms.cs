@@ -220,11 +220,11 @@ namespace GirAncora
         private readonly Button _title;
         private readonly Timer _watch = new Timer { Interval = 150 };
 
-        public EventRow(CalendarEvent e)
+        public EventRow(CalendarEvent e, string whenText = null)
         {
             _event = e;
             AutoSize = true; WrapContents = false; Margin = new Padding(0, 0, 0, 2);
-            var when = new Label { Text = Agenda.When(e), AutoSize = false, Size = new Size(168, 30), TextAlign = ContentAlignment.MiddleLeft, Margin = new Padding(3, 0, 3, 0) };
+            var when = new Label { Text = whenText ?? Agenda.When(e), AutoSize = false, Size = new Size(168, 30), TextAlign = ContentAlignment.MiddleLeft, Margin = new Padding(3, 0, 3, 0) };
             _title = new Button { Text = "•••", TextAlign = ContentAlignment.MiddleLeft, Size = new Size(e.Join == null ? 226 : 138, 30), Margin = Padding.Empty, UseMnemonic = false, AccessibleName = Full() };
             Controls.Add(when); Controls.Add(_title);
             if (e.Join != null)

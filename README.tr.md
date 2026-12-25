@@ -55,13 +55,24 @@ Her program sabit bir konumda açılabilir: seçtiğiniz monitörde yarı, çeyr
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.
 
+## Görevler
+
+**Görevler** simgesini **Ekle > Mini araçlar** altında eklersiniz. Bugün kaç görevin zamanı geldiğini gösterir ve açık görevleri halka olarak açar: bir tıklama görevi tamamlar.
+
+- **Ekleme:** dock aramasında `+ Dişçi yarın 14:00`, görev penceresinde veya her yerde `Ctrl+Alt+Shift+T`.
+- **Son tarih:** saatli veya saatsiz, istenirse yinelenen. GirAncora o saatte, saat yoksa 9.00'da anımsatır.
+- **Listeler:** her biri yalnızca bu bilgisayarda, tüm bilgisayarlarınız için veri klasöründe veya Nextcloud ya da Synology gibi bir CalDAV sunucusunda durur.
+
+**CalDAV bağlama:** takvimler **Ayarlar > Hava, takvim** altında, görev listeleri görev penceresindeki **Listeler** altında. Uygulama parolası kullanın; bilgisayarda şifreli saklanır. Etkinlikler yalnızca okunur. iCloud ile takvimler çalışır; Apple Anımsatıcılar'ı bu yolla sunmaz.
+
+
 ## Ekstralar
 
 Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar** altında saat, tarih, pil, ağ, ses, pencere önizlemesi ve oyun kumandasını, **Kullanım** altında orta düğme basılıyken yapılan hareketi açabilirsiniz. Simgedeki sayılar açık pencereleri ve program pencere başlığına yazıyorsa okunmamış iletileri gösterir. Dokunma, kalem ve ekran okuyucular ayarsız çalışır.
 
 ## Renkler ve okunabilirlik
 
-**Ayarlar > Görünüm** altında yedi tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
+**Ayarlar > Görünüm** altında on üç tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero, Windows XP Luna ile Royale ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
 
 ## Diller
 
@@ -92,8 +103,8 @@ Dock'un ortasına sağ tıklayın, **Yardım > Sorun bildir…**. Raporu önce g
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.15.0
-git push origin v1.15.0
+git tag v1.16.0
+git push origin v1.16.0
 ```
 
 ## Çeviri

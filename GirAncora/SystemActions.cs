@@ -25,6 +25,7 @@ namespace GirAncora
                 case Helpers.Ruler: return L.T("HelperRuler");
                 case Helpers.Weather: return L.T("HelperWeather");
                 case Helpers.Calendar: return L.T("HelperCalendar");
+                case Helpers.Tasks: return L.T("HelperTasks");
                 case Lock: return L.T("SysLock");
                 case SignOut: return L.T("SysSignOut");
                 case Restart: return L.T("SysRestart");
@@ -100,7 +101,7 @@ namespace GirAncora
         {
             Dialogs.Setup(this, helpers ? L.T("HelpersTitle") : L.T("SystemTitle"));
             SuspendLayout();
-            _actions = (helpers ? Helpers.All : SystemActions.All).Where(a => !existing.Contains(a) && !Policy.Current.IsOff(Policy.SystemPrefix + a) && !(a == Helpers.Weather && Policy.Current.IsOff(Policy.Weather)) && !(a == Helpers.Calendar && Policy.Current.IsOff(Policy.Calendar))).ToList();
+            _actions = (helpers ? Helpers.All : SystemActions.All).Where(a => !existing.Contains(a) && !Policy.Current.IsOff(Policy.SystemPrefix + a) && !(a == Helpers.Weather && Policy.Current.IsOff(Policy.Weather)) && !(a == Helpers.Calendar && Policy.Current.IsOff(Policy.Calendar)) && !(a == Helpers.Tasks && Policy.Current.IsOff(Policy.Tasks))).ToList();
             foreach (string action in _actions) _list.Items.Add(SystemActions.Name(action));
             TableLayoutPanel table = Dialogs.Table(1);
             table.Controls.Add(new Label { Text = helpers ? L.T("HelpersHint") : L.T("SystemHint"), AutoSize = true, MaximumSize = new System.Drawing.Size(380, 0), Margin = new Padding(3, 2, 3, 8) });

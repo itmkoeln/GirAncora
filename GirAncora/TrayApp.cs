@@ -16,6 +16,7 @@ namespace GirAncora
         private readonly DockForm _dock;
         private readonly IconLoader _icons;
         private readonly NotifyIcon _tray;
+        private const int TaskKey = 1000;
         private readonly HotkeyWindow _hotkey = new HotkeyWindow();
         private readonly SynchronizationContext _ui;
         private readonly RegisteredWaitHandle _showWait, _quitWait;
@@ -52,13 +53,13 @@ namespace GirAncora
             Helpers.Ui = _ui;
             Alarms.Start();
             Agenda.Start(() => _config.Settings);
-            _ui.Post(async _ => { await Weather.Refresh(); await Agenda.Refresh(true); }, null);
+            _ui.Post(async _ => { await Weather.Refresh(); await Agenda.Refresh(true); await TaskStore.Tick(true); }, null);
             _ui.Post(_ => NoteStore.Start(), null);
 
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _dock.ShowDock(); };
 
-            _hotkey.Pressed += id => { if (id == 1) _dock.Toggle(); else _dock.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
+            _hotkey.Pressed += id => { if (id == TaskKey) TaskForm.Open(true); else if (id == 1) _dock.Toggle(); else _dock.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
             _dock.DocksChanged += () => { ApplyTriggers(); _switcher.Reset(); };
             _switcher = new DockSwitcher(() => _config, _ui, id => { if (!_dock.IsDisposed) _dock.SwitchWhenIdle(id); });
             ApplyTriggers();
@@ -148,6 +149,10 @@ namespace GirAncora
             for (int i = 0; i < keys.Count; i++)
                 if (!_hotkey.Register(i + 1, keys[i])) // 1 = öffnen, ab 2 = die Docks der Reihe nach
                     _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", keys[i].ToString()), ToolTipIcon.Warning);
+            // Ist nur die Voreinstellung belegt, stört eine Warnung mehr, als sie nützt.
+            Shortcut task = new ShortcutMap(_config.Settings.Shortcuts)[DockAction.NewTask];
+            if (TaskStore.Allowed && !_hotkey.Register(TaskKey, task) && !task.Equals(ShortcutMap.Default(DockAction.NewTask)))
+                _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", task.ToString()), ToolTipIcon.Warning);
         }
 
         /// <summary>Übernimmt alle Einstellungen, auch nachdem das Dock ersetzt wurde.</summary>

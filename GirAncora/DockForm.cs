@@ -120,6 +120,7 @@ namespace GirAncora
             Alarms.Tick += TimerTick;
             Weather.Changed += AgendaChanged;
             Agenda.Changed += AgendaChanged;
+            TaskStore.Changed += AgendaChanged;
             Helpers.Place = f => { if (Visible) PlaceBeside(f); };
             Helpers.Copied += text => ShowHint(L.T("ColorCopied", text), 2.5);
             _menu.Closed += (s, e) => { _menuOpen = false; _giveBackAt = DateTime.UtcNow.AddMilliseconds(400); };
@@ -184,8 +185,8 @@ namespace GirAncora
         private void ReadColors()
         {
             Palette p = Palette.Read(S);
-            ThemedControls.Current = p;
             _colors = p; // Design fragt den Kontrastmodus ab
+            ThemedControls.Current = Designs.IsXp(Design) ? Xp.Of(Design).Windows() : p;
             _colors = Designs.Colors(p, Design);
         }
 
@@ -260,7 +261,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Dispose(); Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged;
+                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Dispose(); Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
@@ -292,7 +293,7 @@ namespace GirAncora
             IntPtr front = Native.GetForegroundWindow();
             if (front != Handle) _previousWindow = front;
             _raised = true;
-            Native.KeepOnTop(Handle);
+            StayOnTop();
             if (force) TakeFocus();
             _lastForeground = Native.GetForegroundWindow();
         }
@@ -304,11 +305,11 @@ namespace GirAncora
         /// </summary>
         private void ApplyLayer(IntPtr front)
         {
-            if (!OnDesktop) { Native.KeepOnTop(Handle); return; }
+            if (!OnDesktop) { StayOnTop(); return; }
             if (front == Handle) return; // wird gerade benutzt
             switch (Native.ClassOf(front))
             {
-                case "Progman": case "WorkerW": Native.KeepOnTop(Handle); break;
+                case "Progman": case "WorkerW": StayOnTop(); break;
                 case "Shell_TrayWnd": case "Shell_SecondaryTrayWnd": case "": break; // Taskleiste: Zustand beibehalten
                 default: SendBehind(); break;
             }
@@ -624,7 +625,7 @@ namespace GirAncora
             PreviewDesign(null);
             Local.SetupDone = true;
             Local.Save();
-            if (Visible) { if (OnDesktop) SendBehind(); else Native.KeepOnTop(Handle); Render(); }
+            if (Visible) { if (OnDesktop) SendBehind(); else StayOnTop(); Render(); }
         }
 
         private void ShowAbout(bool news) { RunDialog(() => { using (var form = new AboutForm(news)) form.ShowDialog(Visible ? this : null); }); }
@@ -891,6 +892,7 @@ namespace GirAncora
             if (item.Kind == ItemKind.Window) { AppWindows.Activate(item.Window); GoBackTo(item); AfterLaunch(null); return; }
             if (item.Kind == ItemKind.Answer) { UseAnswer(item); return; }
             if (item.Kind == ItemKind.Info) { OpenInfo(item); return; }
+            if (item.Kind == ItemKind.System && item.Target == Helpers.Tasks) { OpenTasks(S.AgendaRing); return; }
             if (item.Kind == ItemKind.System && (item.Target == Helpers.Weather || item.Target == Helpers.Calendar)) { OpenAgenda(item.Target, S.AgendaRing); return; }
             if (item.OpenWith != null)
             {
@@ -948,8 +950,40 @@ namespace GirAncora
             if (byKey) MoveSelection(1);
         }
 
+        /// <summary>Offene Aufgaben als Ring: ein Klick hakt ab. Der letzte Eintrag öffnet das Fenster.</summary>
+        private void OpenTasks(bool ring)
+        {
+            if (!TaskStore.Allowed) { ShowHint(L.T("Managed"), 3); return; }
+            List<TaskItem> open = TaskStore.Open();
+            if (!ring || open.Count == 0) { TaskForm.Open(); AfterLaunch(null); return; }
+            bool byKey = _keyboardFocus;
+            var list = new DockItem { Kind = ItemKind.InfoList, Name = L.T("HelperTasks") };
+            list.Children.AddRange(open.Take(15).Select(t => new DockItem { Kind = ItemKind.Info, Data = t, Name = t.Title + (t.Due == null ? "" : ", " + TaskStore.When(t)) }));
+            list.Children.Add(new DockItem { Kind = ItemKind.Info, Data = "+", Name = L.T("TaskWindow") });
+            Navigate(list);
+            if (byKey) MoveSelection(1);
+        }
+
+        private async void CheckTask(DockItem item, TaskItem task)
+        {
+            bool repeats = !task.Done && !string.IsNullOrEmpty(task.Rule);
+            item.Data = new TaskItem { Id = task.Id, List = task.List, Title = task.Title, Due = task.Due, HasTime = task.HasTime, Rule = task.Rule, Done = !task.Done, Raw = task.Raw, ETag = task.ETag, Address = task.Address };
+            Render();
+            Announce(task.Title + ", " + L.T("TaskDone"));
+            string error = await TaskStore.Toggle(task);
+            if (IsDisposed) return;
+            // Der Eintrag bleibt stehen, bis man zurückgeht: So lässt sich ein Versehen gleich zurücknehmen.
+            TaskItem now = TaskStore.ListOf(task) is TaskList l ? TaskStore.Items(l).FirstOrDefault(t => t.Id == task.Id) : null;
+            if (now != null && !repeats) item.Data = now;
+            if (error != null) { item.Data = now ?? task; ShowHint(error, 4); }
+            else if (repeats && now != null) ShowHint(L.T("TaskNext", TaskStore.When(now)), 2.5);
+            else if (Visible) Render();
+        }
+
         private void OpenInfo(DockItem item)
         {
+            if (item.Data is TaskItem task) { if (!(task.Done && !string.IsNullOrEmpty(task.Rule))) CheckTask(item, task); return; }
+            if (item.Data is string) { TaskForm.Open(); AfterLaunch(null); return; }
             if (item.Data is WeatherDay day) WeatherForm.Open(day.Date);
             else if (item.Data is CalendarEvent e)
             {
@@ -1025,6 +1059,14 @@ namespace GirAncora
         /// <summary>Ergebnis in die Zwischenablage; bei Währungen ohne Kurse zuerst um Erlaubnis fragen.</summary>
         private async void UseAnswer(DockItem answer)
         {
+            if (answer.Data is QuickTask quick)
+            {
+                CloseSearch();
+                TaskList list = TaskStore.DefaultList();
+                string error = await TaskStore.Add(list, quick.Title, quick.Due, quick.HasTime);
+                if (!IsDisposed) ShowHint(error ?? L.T("TaskAdded", list.Name), error == null ? 1.8 : 4);
+                return;
+            }
             if (!string.IsNullOrEmpty(answer.Target))
             {
                 try { Clipboard.SetText(answer.Target); }
@@ -1055,7 +1097,14 @@ namespace GirAncora
                 RefreshRates();
                 return null;
             }
-            if (text == null) return null;
+            if (text == null)
+            {
+                // "+ Milch kaufen morgen" trägt eine Aufgabe ein
+                if (!_search.TrimStart().StartsWith("+", StringComparison.Ordinal) || !TaskStore.Allowed) return null;
+                QuickTask q = TaskStore.Quick(_search.Trim().TrimStart('+'));
+                if (string.IsNullOrEmpty(q.Title)) return null;
+                return new DockItem { Kind = ItemKind.Answer, Data = q, Name = q.Title + (q.Due == null ? "" : ", " + TaskStore.When(new TaskItem { Due = q.Due, HasTime = q.HasTime })) };
+            }
             if (Currency.Rates != null) RefreshRates();
             return new DockItem { Kind = ItemKind.Answer, Name = "= " + text, Target = text };
         }
@@ -1202,6 +1251,8 @@ namespace GirAncora
             bool flashes = inside.Any(Flashes);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Timer && _timerText != null)
                 DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), _timerText, 14 * _scale, _colors.Accent, _colors.OnAccent);
+            if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Tasks && TaskStore.Pressing is int due1 && due1 > 0)
+                DrawBadge(g, new PointF(c.Pos.X + size / 2 - 4 * _scale, c.Pos.Y - size / 2 + 4 * _scale), due1 > 99 ? "99+" : due1.ToString(), Math.Max(14, 19 * _scale), _colors.Accent, _colors.OnAccent);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Calendar && Agenda.Next() is CalendarEvent due && due.Start.Date == DateTime.Today)
                 DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), due.Start.ToString("t"), 14 * _scale, _colors.Accent, _colors.OnAccent);
             if (_running.TryGetValue(c.Item, out RunInfo run))
@@ -1319,7 +1370,7 @@ namespace GirAncora
         {
             DrawTile(g, box, opacity);
             float s = box.Width; int a = (int)(255 * opacity);
-            Color red = _colors.Dark ? Color.FromArgb(a, 0xFF, 0x7B, 0x72) : Color.FromArgb(a, 0xC4, 0x2B, 0x1C);
+            Color red = Color.FromArgb(a, Contrast.Ensure(_colors.Dark ? Color.FromArgb(0xFF, 0x7B, 0x72) : Color.FromArgb(0xC4, 0x2B, 0x1C), _colors.Back, _colors.Text, Contrast.Graphic));
             DrawLine(g, DateTime.Today.ToString("ddd", L.Culture).ToUpper(L.Culture), new RectangleF(box.X, box.Y + s * 0.07f, s, s * 0.26f), s * 0.19f, red, true);
             DrawLine(g, DateTime.Today.Day.ToString(), new RectangleF(box.X, box.Y + s * 0.27f, s, s * 0.62f), s * 0.50f, Color.FromArgb(a, TextColor), false);
         }
@@ -1337,6 +1388,26 @@ namespace GirAncora
                 DrawLine(g, day.Date.ToString("ddd", L.Culture), new RectangleF(box.X, box.Y + s * 0.03f, s, s * 0.26f), s * 0.19f, day.Date == DateTime.Today ? Color.FromArgb(a, _colors.Accent) : soft, true);
                 WeatherArt.Draw(g, day.Symbol, new RectangleF(box.X + s * 0.27f, box.Y + s * 0.24f, s * 0.46f, s * 0.46f), _colors.Dark, opacity);
                 DrawLine(g, Weather.Degrees(day.Max) + " " + Weather.Degrees(day.Min), new RectangleF(box.X - s * 0.1f, box.Y + s * 0.69f, s * 1.2f, s * 0.26f), s * 0.20f, text, true);
+            }
+            else if (data is string) // "+"
+            {
+                using (var pen = new Pen(text, s * 0.07f) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+                { float x = box.X + s / 2, y = box.Y + s / 2, k = s * 0.18f; g.DrawLine(pen, x - k, y, x + k, y); g.DrawLine(pen, x, y - k, x, y + k); }
+            }
+            else if (data is TaskItem task)
+            {
+                float d = s * 0.30f, x = box.X + (s - d) / 2, y = box.Y + s * 0.10f;
+                Color line = task.Overdue ? Color.FromArgb(a, Contrast.Ensure(_colors.Dark ? Color.FromArgb(0xFF, 0x7B, 0x72) : Color.FromArgb(0xC4, 0x2B, 0x1C), _colors.Back, _colors.Text, Contrast.Graphic)) : Color.FromArgb(a, _colors.Accent);
+                if (task.Done)
+                {
+                    using (var b = new SolidBrush(line)) g.FillEllipse(b, x, y, d, d);
+                    using (var pen = new Pen(_colors.OnAccent, s * 0.045f) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round }) g.DrawLines(pen, new[] { new PointF(x + d * 0.28f, y + d * 0.52f), new PointF(x + d * 0.44f, y + d * 0.68f), new PointF(x + d * 0.72f, y + d * 0.34f) });
+                }
+                else using (var pen = new Pen(line, s * 0.045f)) g.DrawEllipse(pen, x, y, d, d);
+                using (var font = new Font(FontName, Math.Max(7.5f, s * 0.155f), task.Done ? FontStyle.Strikeout : FontStyle.Regular, GraphicsUnit.Pixel))
+                using (var brush = new SolidBrush(task.Done ? soft : text))
+                using (var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Near, Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.LineLimit })
+                    g.DrawString(task.Title, font, brush, new RectangleF(box.X + s * 0.03f, box.Y + s * 0.47f, s * 0.94f, s * 0.48f), format);
             }
             else if (data is CalendarEvent e)
             {
@@ -1362,9 +1433,9 @@ namespace GirAncora
             Point mouse = Cursor.Position;
             _gestureBack = Visible ? _anchor : (Point?)null;
             _gesture = true;
-            if (Visible) { _path.RemoveRange(1, _path.Count - 1); _anchor = mouse; if (_raised || !OnDesktop) Native.KeepOnTop(Handle); AfterNavigate(); RefreshBackdrop(true); }
+            if (Visible) { _path.RemoveRange(1, _path.Count - 1); _anchor = mouse; if (_raised || !OnDesktop) StayOnTop(); AfterNavigate(); RefreshBackdrop(true); }
             else ShowAt(mouse, true);
-            Native.KeepOnTop(Handle);
+            StayOnTop();
             _hot = null;
             Render();
         }
@@ -1591,7 +1662,7 @@ namespace GirAncora
         private struct Pose { public float Spread, X, Y, Turn, Alpha, Rise; public bool Fan; }
         private OpenStyle Opening => S.Opening;
         private bool Fans => Opening == OpenStyle.Fan || Opening == OpenStyle.Design && Design == DockDesign.Aqua;
-        private float OpenSeconds => (Fans ? 0.46f : Opening != OpenStyle.Design ? 0.22f : Design == DockDesign.Liquid ? 0.5f : Design == DockDesign.Glow || Design == DockDesign.Aero ? 0.34f : 0.22f) * (S.AnimationLevel == AnimationLevel.Subtle ? 0.8f : 1);
+        private float OpenSeconds => (Fans ? 0.46f : Opening != OpenStyle.Design ? 0.22f : Design == DockDesign.Liquid ? 0.5f : Design == DockDesign.Glow || Design == DockDesign.Aero || Designs.IsXp(Design) ? 0.34f : 0.22f) * (S.AnimationLevel == AnimationLevel.Subtle ? 0.8f : 1);
 
         private static float Ease(float t) { t = 1 - Math.Max(0, Math.Min(1, t)); return 1 - t * t * t; }
         /// <summary>Schießt ein wenig über das Ziel hinaus.</summary>
@@ -1606,6 +1677,7 @@ namespace GirAncora
                 switch (Design)
                 {
                     case DockDesign.Windows11: p.Spread = 0.94f + 0.06f * e; p.Turn = 0; p.Rise = (1 - e) * 22 * _scale; break; // steigt auf wie das Startmenü
+                    case DockDesign.Luna: case DockDesign.LunaOlive: case DockDesign.LunaSilver: case DockDesign.Royale: case DockDesign.RoyaleNoir: case DockDesign.Zune:
                     case DockDesign.Aero: p.Spread = 0.75f + 0.25f * Back(t, 1.4f * Strength); p.Turn = 0; p.Alpha = Ease(t * 1.8f); break;
                     case DockDesign.Flat: p.Spread = 1; p.Turn = 0; break; // blendet nur ein
                     case DockDesign.Glow: p.Spread = 0.7f + 0.3f * e; p.Turn = -(1 - e) * 1.8f * Strength; break; // wirbelt herein
@@ -2059,6 +2131,7 @@ namespace GirAncora
                 case ItemKind.Info: DrawInfo(g, item.Data, box, opacity); return true;
                 case ItemKind.System when item.Target == Helpers.Weather: DrawWeatherTile(g, box, opacity); return true;
                 case ItemKind.System when item.Target == Helpers.Calendar: DrawCalendarTile(g, box, opacity); return true;
+                case ItemKind.Answer when item.Data is QuickTask: SystemIcons.Draw(g, Helpers.Tasks, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 case ItemKind.Answer: SystemIcons.Draw(g, SystemIcons.Answer, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 case ItemKind.System: SystemIcons.Draw(g, item.Target, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 default: return false;
@@ -2121,6 +2194,16 @@ namespace GirAncora
         }
 
         private void DrawHub(Graphics g)
+        {
+            if (!Designs.IsXp(Design)) { DrawHubIn(g); return; }
+            // Die Mitte hat hier eine andere Farbe als das Dock, also auch eigene lesbare Schriftfarben.
+            Palette dock = _colors;
+            _colors = Xp.Of(Design).Hub();
+            try { DrawHubIn(g); }
+            finally { _colors = dock; }
+        }
+
+        private void DrawHubIn(Graphics g)
         {
             float r = _layout.HubRadius;
             bool deep = _path.Count > 1;
@@ -2747,6 +2830,19 @@ namespace GirAncora
 
         // ------------------------------------------------------------------ Kontextmenü und Bearbeiten
 
+        /// <summary>Oberstes Fenster, nur eigene Fenster dürfen darüber liegen: Auf kleinen Bildschirmen verdeckt das Dock sonst ihre Knöpfe.</summary>
+        private void StayOnTop()
+        {
+            List<IntPtr> own = Application.OpenForms.Cast<Form>().Where(f => f != this && f.Visible && f.TopMost && f.FormBorderStyle != FormBorderStyle.None && f.Bounds.IntersectsWith(Bounds)).Select(f => f.Handle).ToList();
+            IntPtr lowest = IntPtr.Zero;
+            if (own.Count > 0)
+            {
+                int left = 5000; // die Reihenfolge kann sich währenddessen ändern
+                for (IntPtr h = Native.GetWindow(Handle, 0); h != IntPtr.Zero && left-- > 0; h = Native.GetWindow(h, 2)) if (own.Contains(h)) lowest = h;
+            }
+            if (lowest == IntPtr.Zero) Native.KeepOnTop(Handle); else Native.PlaceBelow(Handle, lowest);
+        }
+
         /// <summary>Stellt einen Dialog neben das Dock, damit die Vorschau sichtbar bleibt.</summary>
         public void PlaceBeside(Form form)
         {
@@ -2822,6 +2918,7 @@ namespace GirAncora
             bool isFile = item.Kind == ItemKind.Shortcut && !item.IsUrl;
             AddEntry(L.T("Open"), () => Activate(item));
             if (item.Kind == ItemKind.Window || item.Kind == ItemKind.Info) return;
+            if (item.Kind == ItemKind.System && item.Target == Helpers.Tasks) AddEntry(S.AgendaRing ? L.T("AgendaAsWindow") : L.T("AgendaAsRing"), () => OpenTasks(!S.AgendaRing));
             if (item.Kind == ItemKind.System && (item.Target == Helpers.Weather || item.Target == Helpers.Calendar))
             {
                 AddEntry(S.AgendaRing ? L.T("AgendaAsWindow") : L.T("AgendaAsRing"), () => OpenAgenda(item.Target, !S.AgendaRing));
@@ -2911,7 +3008,7 @@ namespace GirAncora
             S.Layer = layer;
             SaveConfig();
             if (!Visible) return;
-            if (OnDesktop) SendBehind(); else Native.KeepOnTop(Handle);
+            if (OnDesktop) SendBehind(); else StayOnTop();
         }
 
         private void AddInstalledApps()

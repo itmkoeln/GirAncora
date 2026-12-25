@@ -222,6 +222,7 @@ namespace GirAncora
                 Head(L.T("HelperCalendar"));
                 Hint(L.T("CalendarHint"));
                 List<CalendarSource> sources = local.Calendars.Select(c => c.Copy()).ToList();
+                var lists = new List<TaskList>();
                 bool changed = false;
                 var list = new ListBox { Width = 430, Height = 74, IntegralHeight = false };
                 void Fill() { list.Items.Clear(); foreach (CalendarSource c in sources) list.Items.Add(c.Name + (c.Problem == null ? "" : "  –  " + c.Problem)); }
@@ -230,13 +231,14 @@ namespace GirAncora
                 var row = new FlowLayoutPanel { AutoSize = true, WrapContents = true, MaximumSize = new Size(440, 0), Margin = Padding.Empty };
                 Button Small(string text, Action click) { var b = new Button { Text = text, AutoSize = true, MinimumSize = new Size(100, 28), Margin = new Padding(3, 3, 3, 3) }; b.Click += (s, e) => click(); row.Controls.Add(b); return b; }
                 Small(L.T("CalendarAddLink"), () => { using (var form = new CalendarLinkForm()) if (form.ShowDialog(this) == DialogResult.OK) { sources.Add(form.Source); changed = true; Fill(); } });
+                Small(L.T("CalendarAddDav"), () => { using (var form = new DavForm()) if (form.ShowDialog(this) == DialogResult.OK) { DavForm.Merge(sources, form.Calendars); DavForm.Merge(lists, form.TaskLists); changed = true; Fill(); } });
                 Small(L.T("CalendarAddOutlook"), () => { if (sources.Any(c => c.Kind == CalendarKind.Outlook)) return; sources.Add(new CalendarSource { Kind = CalendarKind.Outlook, Name = "Outlook" }); changed = true; Fill(); }).Enabled = OutlookCalendar.Installed;
                 Small(L.T("Remove"), () => { if (list.SelectedIndex < 0) return; sources.RemoveAt(list.SelectedIndex); changed = true; Fill(); });
                 Wide(t, row);
                 Combo(t, L.T("CalendarDays"), Result.CalendarDays, v => Result.CalendarDays = (int)v, new[] { new Choice { Value = 1, Text = L.T("DaysToday") }, new Choice { Value = 2, Text = L.T("DaysTomorrow") }, new Choice { Value = 7, Text = L.T("DaysWeek") } });
                 Combo(t, L.T("ReminderMinutes"), Result.ReminderMinutes, v => Result.ReminderMinutes = (int)v, new[] { 0, 1, 5, 10, 15, 30 }.Select(m => new Choice { Value = m, Text = m == 0 ? L.T("Never") : L.T("MinutesBefore", m) }).ToArray());
                 Check(t, L.T("HubEvent"), Result.HubEvent, v => Result.HubEvent = v);
-                _apply.Add(() => { if (!changed) return; local.Calendars = sources; local.Save(); _ = Agenda.Refresh(true); });
+                _apply.Add(() => { if (!changed) return; local.Calendars = sources; if (TaskStore.Allowed) DavForm.Merge(local.TaskLists, lists); local.Save(); _ = Agenda.Refresh(true); if (lists.Count > 0) _ = TaskStore.Tick(true); });
             }
             Combo(t, L.T("AgendaRing"), Result.AgendaRing, v => Result.AgendaRing = (bool)v, new[] { new Choice { Value = true, Text = L.T("AgendaAsRing") }, new Choice { Value = false, Text = L.T("AgendaAsWindow") } });
         }
@@ -269,7 +271,7 @@ namespace GirAncora
             var map = new ShortcutMap(Result.Shortcuts);
             foreach (DockAction action in ShortcutMap.Actions)
             {
-                var box = new ShortcutBox(action == DockAction.ToggleDock) { Width = 190, Margin = new Padding(3, 3, 3, 1) };
+                var box = new ShortcutBox(ShortcutMap.Global(action)) { Width = 190, Margin = new Padding(3, 3, 3, 1) };
                 box.SetShortcut(map[action]);
                 _shortcuts[action] = box;
                 var clear = new Button { Text = "✕", Width = 30, Height = box.PreferredSize.Height + 2, Margin = new Padding(0, 2, 0, 0), TabStop = false };
@@ -291,7 +293,7 @@ namespace GirAncora
                 Shortcut value = a.Value.GetShortcut();
                 if (value.IsEmpty) continue;
                 bool functionKey = value.Key >= Keys.F1 && value.Key <= Keys.F24;
-                if (a.Key == DockAction.ToggleDock)
+                if (ShortcutMap.Global(a.Key))
                 {
                     // Ohne Zusatztaste ließe sich diese Taste sonst nirgends mehr tippen.
                     if (!value.HasModifier && !functionKey) return L.T("HotkeyNeedsModifier");

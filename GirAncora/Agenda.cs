@@ -16,7 +16,7 @@ using System.Xml.Serialization;
 
 namespace GirAncora
 {
-    public enum CalendarKind { Link, Outlook }
+    public enum CalendarKind { Link, Outlook, Dav }
 
     public class CalendarSource
     {
@@ -25,10 +25,15 @@ namespace GirAncora
         /// <summary>Geheime Adresse des Kalenders, mit dem Windows-Konto verschlüsselt: Wer sie kennt, kann den Kalender lesen.</summary>
         [XmlAttribute] public string Secret { get; set; }
         [XmlIgnore] public string Address { get => Protector.Open(Secret); set => Secret = Protector.Lock(value); }
+        // nur für CalDAV; Key ist das verschlüsselte Kennwort
+        [XmlAttribute] public string User { get; set; }
+        [XmlAttribute] public string Key { get; set; }
+        [XmlAttribute] public string Trusted { get; set; }
         public CalendarSource Copy() { return (CalendarSource)MemberwiseClone(); }
 
         // nur zur Laufzeit
         [XmlIgnore] internal string Raw, ETag, Problem;
+        [XmlIgnore] internal List<CalendarEvent> Last;
     }
 
     /// <summary>Verschlüsselung von Windows, gebunden an Benutzer und PC.</summary>
@@ -83,7 +88,7 @@ namespace GirAncora
         public static void Start(Func<Settings> settings)
         {
             _settings = settings;
-            Clock.Tick += async (s, e) => { Remind(); await Weather.Refresh(); await Refresh(false); };
+            Clock.Tick += async (s, e) => { Remind(); await Weather.Refresh(); await Refresh(false); await TaskStore.Tick(); };
             Clock.Start();
         }
 
@@ -112,7 +117,7 @@ namespace GirAncora
                 for (int i = 0; i < sources.Count; i++)
                 {
                     CalendarSource source = sources[i];
-                    List<CalendarEvent> events = await (source.Kind == CalendarKind.Outlook ? OutlookCalendar.Read(source, from, to) : Load(source, from, to));
+                    List<CalendarEvent> events = await (source.Kind == CalendarKind.Outlook ? OutlookCalendar.Read(source, from, to) : source.Kind == CalendarKind.Dav ? LoadDav(source, from, to) : Load(source, from, to));
                     foreach (CalendarEvent e in events) { e.Color = i; e.Key = i + "|" + e.Key; }
                     all.AddRange(events);
                 }
@@ -122,6 +127,24 @@ namespace GirAncora
                 Remind();
             }
             finally { _busy = false; }
+        }
+
+        private static async Task<List<CalendarEvent>> LoadDav(CalendarSource source, DateTime from, DateTime to)
+        {
+            try
+            {
+                string address = source.Address, password = Protector.Open(source.Key);
+                if (address == null || password == null) { source.Problem = L.T("CalendarOtherPc"); return new List<CalendarEvent>(); }
+                using (var client = new DavClient(address, source.User, password, source.Trusted))
+                {
+                    List<DavResource> found = await client.Events(from, to);
+                    source.Last = await Task.Run(() => found.SelectMany(r => IcsParser.Read(r.Data, from, to)).ToList());
+                }
+                source.Problem = null;
+            }
+            catch (DavException ex) { source.Problem = ex.Message; }
+            catch (Exception ex) when (ex is ArgumentException || ex is FormatException || ex is OverflowException) { ErrorLog.Write(ex); source.Problem = L.T("CalendarUnreachable"); }
+            return source.Last?.ToList() ?? new List<CalendarEvent>(); // offline gilt der letzte Stand
         }
 
         private static async Task<List<CalendarEvent>> Load(CalendarSource source, DateTime from, DateTime to)

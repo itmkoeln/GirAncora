@@ -27,6 +27,8 @@
       <string id="DisableWeather_Hilfe">GirAncora requests no forecast and sends no location.</string>
       <string id="DisableCalendar">Turn off calendar</string>
       <string id="DisableCalendar_Hilfe">GirAncora reads no events from links or Outlook.</string>
+      <string id="DisableTasks">Turn off tasks</string>
+      <string id="DisableTasks_Hilfe">GirAncora offers no task lists and connects to no server for them.</string>
       <string id="DisableDataFolder">Turn off choosing the data folder</string>
       <string id="DisableDataFolder_Hilfe">The data folder stays in the user profile unless one is set.</string>
       <string id="DisableSystemActions">Turn off system actions</string>
