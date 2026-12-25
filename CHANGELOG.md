@@ -4,7 +4,7 @@ Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum
 
 ## 1.19.1 (2026-12-25)
 
-- Auf der Ebene „Im Hintergrund halten“ blitzt das Dock beim Wechseln oder Anordnen von Fenstern nicht mehr kurz über anderen Programmen auf / With “Keep in background”, the dock no longer flashes above other programs when you switch or snap windows
+- Schutz gegen kurzes Aufblitzen auf der Ebene „Im Hintergrund halten“: Liegt das Dock schon hinten, wird es beim Fensterwechsel nicht mehr angefasst. Hebt Windows es trotzdem an, legt GirAncora es sofort zurück und notiert den Auslöser in Ebene.log, ohne Fenstertitel / Protection against brief flashes with “Keep in background”: a dock that is already behind is no longer touched when you switch windows. If Windows raises it anyway, GirAncora puts it back at once and notes the trigger in Ebene.log, without window titles
 
 ## 1.19.0 (2026-12-25)
 

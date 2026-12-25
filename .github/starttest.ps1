@@ -261,8 +261,7 @@ Write-Host 'OK: Desktop-Ebene'
 
 # Beim Fensterwechsel darf das Dock auch nicht für ein einzelnes Bild aufblitzen
 $eigene = $Exe; $ganzalt = Join-Path $env:TEMP 'GirAncora-1.18.0-x64.exe'; Invoke-WebRequest 'https://github.com/itmkoeln/GirAncora-Releases/releases/download/v1.18.0/GirAncora-1.18.0-x64.exe' -OutFile $ganzalt # Gegenprobe: 1.18.0 blitzt noch auf
-$n19 = Join-Path $env:TEMP 'GirAncora-1.19.0-x64.exe'; Invoke-WebRequest 'https://github.com/itmkoeln/GirAncora-Releases/releases/download/v1.19.0/GirAncora-1.19.0-x64.exe' -OutFile $n19
-foreach ($wer in $ganzalt, $n19, $eigene) {
+foreach ($wer in $ganzalt, $eigene) {
     $Exe = $wer; Starten; $dock = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')
     Start-Process notepad.exe; Start-Sleep 4; $a = [Test.Maus]::GetForegroundWindow(); [Test.Maus]::ShowWindow($a, 3) | Out-Null
     $f = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.WindowState = 'Maximized'; `$f.Text = 'Wechselfenster'; `$f.ShowDialog()"
@@ -276,8 +275,6 @@ foreach ($wer in $ganzalt, $n19, $eigene) {
     Stop-Process $f -Force; Get-Process notepad -ErrorAction Ignore | Stop-Process -Force; Stop-Process $prozess; $prozess.WaitForExit(); Start-Sleep 1
 }
 $Exe = $eigene
-Write-Host 'EBENE:'; Get-Content (Join-Path $lokal 'Ebene.log') -ErrorAction Ignore | Select-Object -Last 40 | ForEach-Object { Write-Host "EBENE $_" }
-throw 'PROBE'
 
 # Dock aus 1.2.0 ohne Terminal: wird ergänzt, Autostart bleibt wie vom Benutzer gewählt (aus)
 Remove-ItemProperty $run GirAncora -ErrorAction Ignore
