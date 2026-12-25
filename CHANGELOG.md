@@ -7,6 +7,7 @@ Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum
 - Auf der Ebene „Im Hintergrund halten“ drängt sich das Dock nicht mehr nach vorn, wenn eine Benachrichtigung erscheint oder verschwindet / With “Keep in background”, the dock no longer jumps to the front when a notification appears or disappears
 - Update per Klick: GirAncora zeigt, was neu ist, lädt die Version auf Wunsch von GitHub, prüft die Prüfsumme und startet neu. Ohne deinen Klick wird nichts geladen / One-click update: GirAncora shows what is new, downloads the version from GitHub if you want, verifies the checksum and restarts. Nothing is downloaded without your click
 - Docks teilen: ein einzelnes Dock als Datei speichern und bei anderen per Menü oder durch Ziehen einfügen. Vorher siehst du, was jeder Eintrag startet / Share docks: save a single dock as a file and add it elsewhere from the menu or by dragging. You first see what each entry starts
+- „Desktop anzeigen“ (Win+D): Das Dock bleibt auf der Ebene „Im Hintergrund halten“ jetzt zuverlässig sichtbar / “Show desktop” (Win+D): with “Keep in background”, the dock now reliably stays visible
 
 ## 1.18.0 (2026-12-25)
 

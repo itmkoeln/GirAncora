@@ -891,8 +891,8 @@ function Still($datei, $argumente) {
 }
 $ordner = Join-Path $env:LOCALAPPDATA 'Programs\GirAncora'
 Still (Resolve-Path $Setup) '/CURRENTUSER', '/TASKS=autostart'
-foreach ($datei in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'Licenses\Inno Setup *.txt') {
-    if (-not (Test-Path (Join-Path $ordner $datei))) { throw "Nach der Installation fehlt $datei." }
+foreach ($teil in 'GirAncora.exe', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt', 'Licenses\Inno Setup *.txt') {
+    if (-not (Test-Path (Join-Path $ordner $teil))) { throw "Nach der Installation fehlt $teil." }
 }
 if (-not (Get-ItemProperty $run).GirAncora) { throw 'Der Autostart-Eintrag fehlt.' }
 $Exe = Join-Path $ordner 'GirAncora.exe'
