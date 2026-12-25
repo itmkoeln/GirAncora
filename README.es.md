@@ -54,6 +54,13 @@ En **Configuración > Monitores** eliges entre un dock de movimiento libre, uno 
 - **Mover ventanas:** clic derecho en el icono o, en cualquier lugar, `Ctrl+Alt+Mayús+M` para el siguiente monitor.
 
 
+## Diseños de ventanas
+
+Coloca tus ventanas y haz clic derecho en el centro: **Diseños de ventanas > Guardar la disposición actual**. Abre un diseño desde el mismo menú, como icono en el dock, con su propio atajo o desde la búsqueda. GirAncora inicia los programas que faltan y no toca las demás ventanas.
+
+Con **Aplicar automáticamente**, el diseño se usa en cuanto se conectan exactamente estos monitores o se activa un perfil de monitores; entonces solo se ordenan las ventanas abiertas. Los diseños valen para este PC y no se guardan los títulos de las ventanas.
+
+
 ## Compartir docks y actualizar
 
 **Compartir:** clic derecho en el centro, **Docks > Compartir este dock**. El archivo `.girdock` contiene entradas e iconos, pero no teclas, condiciones ni nombres de usuario en las rutas de las entradas; los accesos directos incluidos no se modifican. Para añadirlo: **Añadir dock desde archivo** o arrastra el archivo al dock. Antes GirAncora muestra qué inicia cada entrada.
@@ -132,8 +139,8 @@ Abre `GirAncora.slnx` en Visual Studio 2026 (carga de trabajo **Desarrollo de es
 Anota los cambios en `CHANGELOG.md` y envía una etiqueta. GitHub compila los archivos EXE, los prueba en Windows en todos los idiomas y los publica en [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Hace falta un secreto `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.19.0
-git push origin v1.19.0
+git tag v1.20.0
+git push origin v1.20.0
 ```
 
 ## Traducir

@@ -46,6 +46,9 @@ namespace GirAncora
             };
         }
 
+        /// <summary>Zwischenüberschrift in Listen.</summary>
+        public static Label Heading(string text) { return new Label { Text = text, AutoSize = true, Font = new Font(SystemFonts.MessageBoxFont, FontStyle.Bold), Margin = new Padding(3, 8, 3, 3) }; }
+
         public static Label Caption(string text)
         {
             return new Label { Text = text, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 6, 12, 6) };

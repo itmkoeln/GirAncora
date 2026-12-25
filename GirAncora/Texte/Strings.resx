@@ -616,6 +616,15 @@
   <data name="LayoutMissing" xml:space="preserve"><value>This layout does not exist on this PC.</value></data>
   <data name="LayoutDone" xml:space="preserve"><value>{0} arranged, {1} started</value></data>
   <data name="LayoutFailed" xml:space="preserve"><value>Not possible: {0}</value></data>
+  <data name="SettingsFind" xml:space="preserve"><value>Search</value></data>
+  <data name="TaskPartOverdue" xml:space="preserve"><value>Overdue</value></data>
+  <data name="TaskPartWeek" xml:space="preserve"><value>Next 7 days</value></data>
+  <data name="TaskPartLater" xml:space="preserve"><value>Later</value></data>
+  <data name="TaskPartNone" xml:space="preserve"><value>No date</value></data>
+  <data name="TaskPartDone" xml:space="preserve"><value>Done</value></data>
+  <data name="TaskMoveToday" xml:space="preserve"><value>Move to today</value></data>
+  <data name="TaskMoveTomorrow" xml:space="preserve"><value>Move to tomorrow</value></data>
+  <data name="TaskMoveWeek" xml:space="preserve"><value>Move to Monday</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

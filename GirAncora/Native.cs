@@ -38,6 +38,15 @@ namespace GirAncora
         public static extern bool UpdateLayeredWindow(IntPtr hwnd, IntPtr hdcDst, ref POINT dst, ref SIZE size, IntPtr hdcSrc, ref POINT src, int key, ref BLENDFUNCTION blend, int flags);
         [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
         [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+        [StructLayout(LayoutKind.Sequential)] private struct LASTINPUTINFO { public int Size; public uint Time; }
+        [DllImport("user32.dll")] private static extern bool GetLastInputInfo(ref LASTINPUTINFO info);
+
+        /// <summary>Sekunden seit der letzten Eingabe an Maus oder Tastatur.</summary>
+        public static double IdleSeconds()
+        {
+            var info = new LASTINPUTINFO { Size = 8 };
+            return GetLastInputInfo(ref info) ? unchecked((uint)Environment.TickCount - info.Time) / 1000.0 : 0;
+        }
         [DllImport("user32.dll")] public static extern int GetWindowThreadProcessId(IntPtr hwnd, IntPtr pid);
         [DllImport("user32.dll")] public static extern bool AttachThreadInput(int from, int to, bool attach);
         [DllImport("user32.dll")] public static extern bool AllowSetForegroundWindow(int pid);

@@ -54,6 +54,13 @@ Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenileri
 - **Pencere taşıma:** simgeye sağ tıklayın veya her yerde sonraki monitör için `Ctrl+Alt+Shift+M` tuşlarına basın.
 
 
+## Pencere düzenleri
+
+Pencerelerinizi yerleştirin, sonra ortaya sağ tıklayın: **Pencere düzenleri > Şimdiki düzeni kaydet**. Bir düzeni aynı menüden, dock'ta simge olarak, kendi kısayoluyla veya aramadan açabilirsiniz. GirAncora eksik programları başlatır, diğer pencerelere dokunmaz.
+
+**Otomatik uygula** ile düzen, tam olarak bu monitörler bağlandığında veya bir monitör profili etkinleştiğinde kullanılır; bu durumda yalnızca açık pencereler düzenlenir. Düzenler bu bilgisayar için geçerlidir, pencere başlıkları kaydedilmez.
+
+
 ## Dock paylaşma ve güncelleme
 
 **Paylaşma:** ortaya sağ tıklayın, **Dock'lar > Bu dock'u paylaş**. `.girdock` dosyası girdileri ve simgeleri içerir; tuşları, koşulları ve girdi yollarındaki kullanıcı adlarını içermez, eklenen kısayol dosyaları değişmez. Eklemek için: **Dosyadan dock ekle** veya dosyayı dock'a sürükleyin. GirAncora önce her girdinin neyi başlattığını gösterir.
@@ -132,8 +139,8 @@ Dock'un ortasına sağ tıklayın, **Yardım > Sorun bildir…**. Raporu önce g
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.19.0
-git push origin v1.19.0
+git tag v1.20.0
+git push origin v1.20.0
 ```
 
 ## Çeviri

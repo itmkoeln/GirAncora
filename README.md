@@ -54,6 +54,13 @@ Unter **Einstellungen > Monitore** legst du fest, ob ein Dock frei beweglich ist
 - **Fenster verschieben:** Rechtsklick auf das Symbol oder überall `Strg+Alt+Umschalt+M` für den nächsten Monitor.
 
 
+## Fensterlayouts
+
+Ordne deine Fenster an, dann Rechtsklick auf die Mitte: **Fensterlayouts > Jetzige Anordnung speichern**. Aufrufen kannst du ein Layout im selben Menü, als Symbol im Dock, mit eigener Tastenkombination oder über die Suche. GirAncora startet fehlende Programme und lässt andere Fenster in Ruhe.
+
+Unter **Automatisch anwenden** gilt ein Layout, sobald genau diese Monitore angeschlossen sind oder ein Monitorprofil aktiv wird; dann werden nur offene Fenster geordnet. Layouts gelten für diesen PC, Fenstertitel werden nicht gespeichert.
+
+
 ## Docks teilen und aktualisieren
 
 **Teilen:** Rechtsklick auf die Mitte, **Docks > Dieses Dock teilen**. Die `.girdock`-Datei enthält Einträge und Symbole, aber keine Tasten, Bedingungen und Benutzernamen in den Pfaden der Einträge; mitgegebene Verknüpfungsdateien bleiben unverändert. Einfügen: **Dock aus Datei einfügen** oder die Datei auf das Dock ziehen. Vorher zeigt GirAncora, was jeder Eintrag startet.
@@ -132,8 +139,8 @@ Rechtsklick auf die Dockmitte, **Hilfe > Fehler melden…**. Du siehst den Beric
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.19.0
-git push origin v1.19.0
+git tag v1.20.0
+git push origin v1.20.0
 ```
 
 ## Übersetzen

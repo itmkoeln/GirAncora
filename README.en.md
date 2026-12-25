@@ -54,6 +54,13 @@ Under **Settings > Monitors** you choose between one freely movable dock, one on
 - **Moving windows:** right-click the icon, or press `Ctrl+Alt+Shift+M` anywhere for the next monitor.
 
 
+## Window layouts
+
+Arrange your windows, then right-click the center: **Window layouts > Save current arrangement**. Open a layout from the same menu, as an icon in the dock, with its own hotkey or from the search. GirAncora starts missing programs and leaves other windows alone.
+
+With **Apply automatically**, a layout is used as soon as exactly these monitors are connected or a monitor profile becomes active; only open windows are arranged then. Layouts apply to this PC, and window titles are not stored.
+
+
 ## Sharing docks and updating
 
 **Sharing:** right-click the center, **Docks > Share this dock**. The `.girdock` file contains entries and icons, but no hotkeys, conditions or user names in the entries' paths; included shortcut files stay unchanged. To add one: **Add dock from file**, or drag the file onto the dock. GirAncora first shows what each entry starts.
@@ -132,8 +139,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.19.0
-git push origin v1.19.0
+git tag v1.20.0
+git push origin v1.20.0
 ```
 
 ## Translating

@@ -584,7 +584,7 @@ namespace GirAncora
             RefreshBackdrop();
             if (_offer != null && DateTime.UtcNow > _offerUntil) { _offer = null; Render(); }
             if (Searching && (DateTime.UtcNow - _searchTime).TotalSeconds > 12 && Native.GetForegroundWindow() != Handle) CloseSearch();
-            _watch.Interval = S.HideOnFocusLoss || _hint != null || S.MiddleMouse == MiddleMouseMode.Gesture ? 60 : 200; // dauerhaft offen: Prozessor schonen
+            _watch.Interval = S.HideOnFocusLoss || _hint != null || S.MiddleMouse == MiddleMouseMode.Gesture ? 60 : Native.IdleSeconds() > 60 ? 1000 : 200; // dauerhaft offen: Prozessor schonen, erst recht, wenn niemand da ist
             bool down = Native.IsKeyDown(Native.VK_LBUTTON) || Native.IsKeyDown(Native.VK_RBUTTON);
             bool pressedNow = down && !_buttonWasDown;
             _buttonWasDown = down;
@@ -1066,6 +1066,7 @@ namespace GirAncora
         private void ClickCell(Cell cell, bool asAdmin = false)
         {
             if (UseAnimation) { cell.Clicked = _clock.ElapsedMilliseconds; StartAnimation(); }
+            if (Searching) SearchRank.Chosen(cell.Item);
             Activate(cell.Item, asAdmin);
         }
 
@@ -1833,21 +1834,18 @@ namespace GirAncora
             AppCatalog.Refresh(a => { if (!IsDisposed) BeginInvoke(a); }, () => { if (Searching && Visible) SetSearch(_search); });
             int Rank(DockItem item)
             {
-                string name = item.Name ?? "", target = item.Target ?? "";
-                if (name.StartsWith(_search, StringComparison.CurrentCultureIgnoreCase)) return 0;
-                int at = name.IndexOf(_search, StringComparison.CurrentCultureIgnoreCase);
-                if (at > 0 && !char.IsLetterOrDigit(name[at - 1])) return 1;
-                if (at > 0) return 2;
-                if (target.StartsWith("shell:", StringComparison.OrdinalIgnoreCase) || item.Kind == ItemKind.System) return -1;
-                return target.Substring(target.LastIndexOfAny(new[] { '\\', '/' }) + 1).Contains(_search, StringComparison.OrdinalIgnoreCase) ? 3 : -1;
+                string target = item.Target ?? "";
+                bool noFile = target.StartsWith("shell:", StringComparison.OrdinalIgnoreCase) || item.Kind == ItemKind.System;
+                return SearchRank.Of(item.Name, noFile ? null : target.Substring(target.LastIndexOfAny(new[] { '\\', '/' }) + 1), _search);
             }
-            List<DockItem> own = Everything.Where(i => Rank(i) >= 0).ToList();
-            var names = new HashSet<string>(Everything.Select(i => i.Name ?? ""), StringComparer.CurrentCultureIgnoreCase);
-            IEnumerable<DockItem> apps = AppCatalog.Known.Concat(WindowsSettings.All()).Where(a => Rank(a) >= 0 && !names.Contains(a.Name));
-            // Bei gleichem Rang gewinnt, was schon im Dock liegt.
+            List<DockItem> mine = Everything.ToList();
+            var names = new HashSet<string>(mine.Select(i => i.Name ?? ""), StringComparer.CurrentCultureIgnoreCase);
+            IEnumerable<DockItem> others = Layouts.All.Select(Layouts.Item).Concat(AppCatalog.Known).Concat(WindowsSettings.All()).Where(a => !names.Contains(a.Name ?? ""));
+            // Bei gleichem Rang zählt, was oft gewählt wird, dann was schon im Dock liegt.
             DockItem answer = FindAnswer();
-            return (answer == null ? Enumerable.Empty<DockItem>() : new[] { answer }).Concat(own.Select(i => new { Item = i, Order = Rank(i) * 2 }).Concat(apps.Select(i => new { Item = i, Order = Rank(i) * 2 + 1 }))
-                .OrderBy(x => x.Order).ThenBy(x => x.Item.Name.Length).Take(12).Select(x => x.Item)).ToList();
+            return (answer == null ? Enumerable.Empty<DockItem>() : new[] { answer }).Concat(
+                mine.Select(i => new { Item = i, Rank = Rank(i), Foreign = 0 }).Concat(others.Select(i => new { Item = i, Rank = Rank(i), Foreign = 1 })).Where(x => x.Rank >= 0)
+                .OrderBy(x => x.Rank).ThenByDescending(x => SearchRank.Habit(x.Item)).ThenBy(x => x.Foreign).ThenBy(x => (x.Item.Name ?? "").Length).Take(12).Select(x => x.Item)).ToList();
         }
 
         /// <summary>Vollständiger Name des gewählten Treffers, wenn er mit der Eingabe beginnt.</summary>

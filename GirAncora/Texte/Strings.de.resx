@@ -616,6 +616,15 @@
   <data name="LayoutMissing" xml:space="preserve"><value>Dieses Layout gibt es auf diesem PC nicht.</value></data>
   <data name="LayoutDone" xml:space="preserve"><value>{0} geordnet, {1} gestartet</value></data>
   <data name="LayoutFailed" xml:space="preserve"><value>Nicht möglich: {0}</value></data>
+  <data name="SettingsFind" xml:space="preserve"><value>Suchen</value></data>
+  <data name="TaskPartOverdue" xml:space="preserve"><value>Überfällig</value></data>
+  <data name="TaskPartWeek" xml:space="preserve"><value>Nächste 7 Tage</value></data>
+  <data name="TaskPartLater" xml:space="preserve"><value>Später</value></data>
+  <data name="TaskPartNone" xml:space="preserve"><value>Ohne Datum</value></data>
+  <data name="TaskPartDone" xml:space="preserve"><value>Erledigt</value></data>
+  <data name="TaskMoveToday" xml:space="preserve"><value>Auf heute verschieben</value></data>
+  <data name="TaskMoveTomorrow" xml:space="preserve"><value>Auf morgen verschieben</value></data>
+  <data name="TaskMoveWeek" xml:space="preserve"><value>Auf Montag verschieben</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

@@ -2,6 +2,15 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.20.0 (2026-12-25)
+
+- Fensterlayouts: Die Anordnung aller offenen Fenster speichern und wiederherstellen, auch über mehrere Monitore. Aufruf im Menü des Docks, als Symbol, mit eigener Taste oder über die Suche; fehlende Programme werden gestartet / Window layouts: save and restore the arrangement of all open windows, even across several monitors. Open them from the dock menu, as an icon, with their own hotkey or from the search; missing programs are started
+- Layouts auf Wunsch automatisch, sobald bestimmte Monitore angeschlossen werden oder ein Monitorprofil aktiv wird. Dabei werden nur offene Fenster geordnet / Layouts can apply automatically when certain monitors are connected or a monitor profile becomes active. Only open windows are arranged then
+- Suche im Dock: findet auch mehrere Wörter und Anfangsbuchstaben (vsc für Visual Studio Code), übersieht fehlende Umlautpunkte und zeigt oft Gewähltes zuerst / Dock search: also matches several words and initials (vsc for Visual Studio Code), ignores missing accents and shows frequent choices first
+- Aufgaben und Termine sind nach Tagen gegliedert. Rechtsklick auf eine Aufgabe verschiebt sie auf heute, morgen oder Montag / Tasks and events are grouped by day. Right-click a task to move it to today, tomorrow or Monday
+- Einstellungen: Suchfeld über alle Seiten, auch mit Strg+F / Settings: search box across all pages, also with Ctrl+F
+- Weniger Last, solange niemand am PC ist / Less load while nobody is using the PC
+
 ## 1.19.1 (2026-12-25)
 
 - Schutz gegen kurzes Aufblitzen auf der Ebene „Im Hintergrund halten“: Liegt das Dock schon hinten, wird es beim Fensterwechsel nicht mehr angefasst. Hebt Windows es trotzdem an, legt GirAncora es sofort zurück und notiert den Auslöser in Ebene.log, ohne Fenstertitel / Protection against brief flashes with “Keep in background”: a dock that is already behind is no longer touched when you switch windows. If Windows raises it anyway, GirAncora puts it back at once and notes the trigger in Ebene.log, without window titles

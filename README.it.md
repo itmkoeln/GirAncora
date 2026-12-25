@@ -54,6 +54,13 @@ In **Impostazioni > Monitor** scegli tra un dock spostabile liberamente, uno su 
 - **Spostare finestre:** clic destro sull'icona oppure ovunque `Ctrl+Alt+Maiusc+M` per il monitor successivo.
 
 
+## Layout delle finestre
+
+Disponi le finestre, poi clic destro al centro: **Layout delle finestre > Salva la disposizione attuale**. Apri un layout dallo stesso menu, come icona nel dock, con una scorciatoia propria o dalla ricerca. GirAncora avvia i programmi mancanti e lascia stare le altre finestre.
+
+Con **Applica automaticamente** il layout vale appena sono collegati esattamente questi monitor o si attiva un profilo monitor; in quel caso vengono disposte solo le finestre aperte. I layout valgono per questo PC e i titoli delle finestre non vengono salvati.
+
+
 ## Condividere i dock e aggiornare
 
 **Condividere:** clic destro al centro, **Dock > Condividi questo dock**. Il file `.girdock` contiene voci e icone, ma non tasti, condizioni e nomi utente nei percorsi delle voci; i file di collegamento inclusi restano invariati. Per aggiungerlo: **Aggiungi dock da file** oppure trascina il file sul dock. Prima GirAncora mostra cosa avvia ogni voce.
@@ -132,8 +139,8 @@ Apri `GirAncora.slnx` in Visual Studio 2026 (carico di lavoro **Sviluppo per des
 Inserisci le modifiche in `CHANGELOG.md`, poi invia un tag. GitHub compila i file EXE, li prova su Windows in tutte le lingue e li pubblica in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Serve un secret `RELEASES_TOKEN` valido.
 
 ```
-git tag v1.19.0
-git push origin v1.19.0
+git tag v1.20.0
+git push origin v1.20.0
 ```
 
 ## Traduzioni

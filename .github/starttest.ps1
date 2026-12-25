@@ -138,6 +138,7 @@ function Fenster($titel) {
 # Menü über der Dockmitte öffnen; $eintrag zählt ab 0, Trennlinien nicht mitgezählt
 # 60 bis 69: Untermenü Hilfe
 function Menue([int]$eintrag = -1) {
+    if ($eintrag -ge 3 -and $eintrag -lt 60) { $eintrag++ } # Fensterlayouts
     [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep -Milliseconds 400
     [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1
     if ($eintrag -ge 0) {
@@ -400,7 +401,7 @@ Start-Sleep 9
 Menue 4; Fenster (Text 'it' 'SettingsTitle') | Out-Null; Pruefen 'daten-1-uebernommen'; Zu
 Menue
 Set-Content $datei '<GirAncora SavedBy="LAPTOP"><Settings><Revision>3</Revision><Language>es</Language></Settings></GirAncora>' -Encoding utf8
-Tippen ('{HOME}' + '{DOWN}' * 3 + '{ENTER}'); Start-Sleep 8; Bild 'daten-2-konflikt'
+Tippen ('{HOME}' + '{DOWN}' * 4 + '{ENTER}'); Start-Sleep 8; Bild 'daten-2-konflikt'
 foreach ($i in 1..12) { $frage = [Test.Maus]::FindWindow([NullString]::Value, (Text 'it' 'ConflictTitle')); if ($frage -ne [IntPtr]::Zero) { break }; Start-Sleep 1 }
 if ($frage -eq [IntPtr]::Zero) {
     Bild 'daten-2b'; InsLog 'daten-2-konflikt'; InsLog 'daten-2b'; Write-Host "Datei: $((Get-Content $datei -Raw) -replace '\s+', ' ')"; Write-Host "Lokal: $((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -replace '\s+', ' ')"
@@ -598,6 +599,34 @@ foreach ($name in 'Info', 'Arbeitsplatz') {
 }
 Beenden
 
+# Fensterlayouts: per Taste (fehlendes Programm starten), per Symbol, neu über das Menü, automatisch nach Monitoren nur zuordnen
+Get-Process msinfo32, regedit -ErrorAction Ignore | Stop-Process -Force
+Lokal '<Layouts><WindowLayout Id="buero" Name="Büro" Keys="458828"><Window Name="Info" Target="C:\Windows\System32\msinfo32.exe"><Place Monitor="1" Left="0" Top="0" Width="50" Height="100" /></Window><Window Name="Registry" Target="C:\Windows\regedit.exe"><Place Monitor="1" Left="50" Top="0" Width="50" Height="100" /></Window></WindowLayout></Layouts>'
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Büro"><Target>Layout:buero</Target></DockItem><DockItem Kind="System" Name="Lineal"><Target>Ruler</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Start-Process msinfo32.exe; WartenAuf 'System Information' | Out-Null; Starten
+function Seiten($wann) {
+    $i = Rahmen 'System Information'; $g = Rahmen 'Registry Editor'; Write-Host "Layout ${wann}: Info $($i.L)-$($i.R), Registry $($g.L)-$($g.R)"
+    [Math]::Abs($i.L - $flaeche.Left) -le 12 -and [Math]::Abs($i.R - $flaeche.Left - $halb) -le 12 -and [Math]::Abs($g.L - $flaeche.Left - $halb) -le 12 -and [Math]::Abs($g.R - $flaeche.Right) -le 12
+}
+[Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x10, 0x4C)); Start-Sleep 9; Bild 'layout-1-taste'; InsLog 'layout-1-taste'
+if (-not (Seiten 'per Taste')) { Mangel 'Das Layout ordnet die Fenster nicht oder startet das fehlende Programm nicht.' } else { Write-Host 'OK: Layout per Taste' }
+[Test.Maus]::ShowWindow([Test.Maus]::FindWindow([NullString]::Value, 'System Information'), 3) | Out-Null; [Test.Maus]::ShowWindow([Test.Maus]::FindWindow([NullString]::Value, 'Registry Editor'), 6) | Out-Null; Start-Sleep 1
+$ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')); (Eintrag 'Büro').GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 5
+if (-not (Seiten 'per Symbol') -or @(Get-Process msinfo32, regedit).Count -ne 2) { Bild 'layout-2-symbol'; InsLog 'layout-2-symbol'; Mangel 'Das Layout-Symbol stellt die Fenster nicht wieder her.' } else { Write-Host 'OK: Layout per Symbol' }
+Menue; Tippen '{HOME}{DOWN}{DOWN}{RIGHT}'; Bild 'layout-3-menue'; InsLog 'layout-3-menue'; Tippen '{UP}{UP}{ENTER}'; Start-Sleep 3; Tippen 'Werkstatt'; Pruefen 'layout-4-fenster'; InsLog 'layout-4-fenster'; Tippen '{ENTER}'; Start-Sleep 1
+$neu = ([xml](Get-Content (Join-Path $lokal 'Local.xml') -Raw)).LocalState.Layouts.WindowLayout | Where-Object Name -eq 'Werkstatt'
+if (-not $neu -or @($neu.Window | Where-Object Target -match 'msinfo32|regedit').Count -ne 2) { Mangel 'Das neue Layout wurde nicht gespeichert.' } else { Write-Host 'OK: Layout gespeichert' }
+# Suche: Layout als Treffer, Anfangsbuchstaben; das Gewählte wird gemerkt
+[Test.Maus]::ShowWindow([Test.Maus]::FindWindow([NullString]::Value, 'System Information'), 3) | Out-Null
+[Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2; Tippen 'werks'; Bild 'suche-1-layout'; InsLog 'suche-1-layout'; Tippen '{ENTER}'; Start-Sleep 5
+if (-not (Seiten 'per Suche')) { Mangel 'Die Suche findet das Layout nicht.' } else { Write-Host 'OK: Layout per Suche' }
+if ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -notmatch '<SearchUse Key="Layout:') { Mangel 'Die Suche merkt sich die Wahl nicht.' }
+# Einstellungen durchsuchen
+Menue 4; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle'))
+if ($h -ne [IntPtr]::Zero) { Tippen '^f'; Tippen 'Mauszeiger'; Bild 'einstellungen-suche'; InsLog 'einstellungen-suche'; Zu; Zu }; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle')) -ne [IntPtr]::Zero) { Mangel 'Die Einstellungen lassen sich nach der Suche nicht mit Esc schließen.' } else { Write-Host 'OK: Einstellungen durchsucht' }
+Get-Process msinfo32, regedit -ErrorAction Ignore | Stop-Process -Force
+Beenden
+
 # Mini-Helfer und Medien in der Mitte
 function Druecken($name) { (Eintrag $name).GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 2 }
 Lokal "<Alarms><Alarm Due=`"$((Get-Date).ToUniversalTime().AddSeconds(28).ToString('yyyy-MM-ddTHH:mm:ssZ'))`" Text=`"Tee ist fertig`" /></Alarms>"
@@ -777,7 +806,7 @@ if ($zwei -eq [IntPtr]::Zero) { Mangel 'Das Dock des abgesteckten Monitors ist n
     $r = [Test.Maus+RECT]::new(); [Test.Maus]::GetWindowRect($zwei, [ref]$r) | Out-Null; [Test.Maus]::SetCursorPos([int](($r.L + $r.R) / 2), [int](($r.T + $r.B) / 2)) | Out-Null; Start-Sleep 1
     Write-Host 'OK: Dock eines abgesteckten Monitors' }
 $ui = Oberflaeche; $r = $ui.Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep 1
-[Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Bild 'monitor-3-menue'; [System.Windows.Forms.SendKeys]::SendWait('{HOME}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{ENTER}'); Start-Sleep 3
+[Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Bild 'monitor-3-menue'; [System.Windows.Forms.SendKeys]::SendWait('{HOME}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{ENTER}'); Start-Sleep 3
 $f = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle'))
 if ($f -eq [IntPtr]::Zero) { Bild 'monitor-4-fehlt'; InsLog 'monitor-4-fehlt'; Mangel 'Die Einstellungen gehen bei verteilten Docks nicht auf.' } else {
     Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($f)) (Text 'de' 'PageMonitors')); Pruefen 'monitor-4-einstellungen'; InsLog 'monitor-4-einstellungen'; Tippen '{ENTER}'; Start-Sleep 2

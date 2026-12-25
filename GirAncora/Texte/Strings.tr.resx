@@ -616,6 +616,15 @@
   <data name="LayoutMissing" xml:space="preserve"><value>Bu düzen bu bilgisayarda yok.</value></data>
   <data name="LayoutDone" xml:space="preserve"><value>{0} düzenlendi, {1} başlatıldı</value></data>
   <data name="LayoutFailed" xml:space="preserve"><value>Yapılamadı: {0}</value></data>
+  <data name="SettingsFind" xml:space="preserve"><value>Ara</value></data>
+  <data name="TaskPartOverdue" xml:space="preserve"><value>Gecikmiş</value></data>
+  <data name="TaskPartWeek" xml:space="preserve"><value>Önümüzdeki 7 gün</value></data>
+  <data name="TaskPartLater" xml:space="preserve"><value>Daha sonra</value></data>
+  <data name="TaskPartNone" xml:space="preserve"><value>Tarihsiz</value></data>
+  <data name="TaskPartDone" xml:space="preserve"><value>Tamamlanan</value></data>
+  <data name="TaskMoveToday" xml:space="preserve"><value>Bugüne taşı</value></data>
+  <data name="TaskMoveTomorrow" xml:space="preserve"><value>Yarına taşı</value></data>
+  <data name="TaskMoveWeek" xml:space="preserve"><value>Pazartesiye taşı</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

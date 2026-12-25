@@ -32,7 +32,8 @@ namespace GirAncora
             Dialogs.Setup(this, L.T("SettingsTitle"));
             SuspendLayout();
             // Seitennavigation wie in den Windows-11-Einstellungen; TabControl kennt keinen Dunkelmodus.
-            var nav = new FlowLayoutPanel { Location = new Point(10, 12), Size = new Size(124, 390), FlowDirection = FlowDirection.TopDown };
+            Controls.Add(_find);
+            var nav = new FlowLayoutPanel { Location = new Point(10, 48), Size = new Size(124, 390), FlowDirection = FlowDirection.TopDown };
             Controls.Add(nav);
             AddPage(nav, L.T("PageLook"), FillLook);
             AddPage(nav, L.T("PageLayout"), FillShape);
@@ -49,6 +50,42 @@ namespace GirAncora
             ThemedControls.Apply(this);
             ShowPage(0);
             ResumeLayout(true);
+            ActiveControl = _nav[0];
+            _find.TextChanged += (s, e) => Find(false);
+        }
+
+        // ------------------------------------------------------------------ Suchen
+
+        private readonly TextBox _find = new TextBox { Location = new Point(12, 14), Width = 116, PlaceholderText = L.T("SettingsFind") };
+        private readonly List<KeyValuePair<Control, Color>> _marked = new List<KeyValuePair<Control, Color>>();
+        private int _match;
+
+        private static IEnumerable<Control> Below(Control c) { return c.Controls.Cast<Control>().SelectMany(x => new[] { x }.Concat(Below(x))); }
+
+        /// <summary>Markiert passende Zeilen auf allen Seiten und springt zur ersten, mit Enter zur nächsten.</summary>
+        private void Find(bool next)
+        {
+            foreach (KeyValuePair<Control, Color> m in _marked) m.Key.ForeColor = m.Value;
+            _marked.Clear();
+            string text = _find.Text.Trim();
+            if (text.Length < 2) return;
+            var hits = new List<KeyValuePair<int, Control>>();
+            for (int i = 0; i < _pages.Count; i++)
+                foreach (Control c in Below(_pages[i]).Where(c => c is Label || c is CheckBox || c is Button))
+                    if (SearchRank.Of(c.Text, null, text) >= 0) hits.Add(new KeyValuePair<int, Control>(i, c));
+            if (hits.Count == 0) return;
+            _match = next ? (_match + 1) % hits.Count : 0;
+            foreach (KeyValuePair<int, Control> h in hits) { _marked.Add(new KeyValuePair<Control, Color>(h.Value, h.Value.ForeColor)); if (!ThemedControls.Current.HighContrast) h.Value.ForeColor = ThemedControls.Current.Accent; }
+            ShowPage(hits[_match].Key);
+            _pages[hits[_match].Key].ScrollControlIntoView(hits[_match].Value);
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (_find.Focused && keyData == Keys.Return) { Find(true); return true; }
+            if (_find.Focused && keyData == Keys.Escape && _find.TextLength > 0) { _find.Clear(); return true; }
+            if (keyData == (Keys.Control | Keys.F)) { _find.Focus(); _find.SelectAll(); return true; }
+            return base.ProcessCmdKey(ref msg, keyData);
         }
 
         private readonly List<Panel> _pages = new List<Panel>();

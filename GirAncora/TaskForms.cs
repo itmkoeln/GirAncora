@@ -92,16 +92,45 @@ namespace GirAncora
 
         private void Fill()
         {
+            int scrolled = -_rows.AutoScrollPosition.Y;
             _rows.SuspendLayout();
             foreach (Control c in _rows.Controls.Cast<Control>().ToList()) c.Dispose();
             _rows.Controls.Clear();
             List<TaskItem> items = TaskStore.Sort((List == null ? _shown : new List<TaskList> { List }).SelectMany(TaskStore.Items)).Where(t => !t.Done || _done.Checked).Take(300).ToList();
-            foreach (TaskItem t in items) _rows.Controls.Add(Row(t));
+            string last = null;
+            foreach (TaskItem t in items)
+            {
+                string part = Part(t);
+                if (part != last) _rows.Controls.Add(Dialogs.Heading(last = part));
+                _rows.Controls.Add(Row(t));
+            }
             if (items.Count == 0) _rows.Controls.Add(new Label { Text = L.T("TaskNone"), AutoSize = true, Margin = new Padding(3, 8, 3, 8) });
             ThemedControls.Apply(this);
             _rows.ResumeLayout();
+            _rows.AutoScrollPosition = new Point(0, scrolled); // nach dem Abhaken an derselben Stelle bleiben
             _note.Text = string.Join("\n", _shown.Where(l => l.Problem != null).Select(l => l.Name + ": " + l.Problem));
             _note.Visible = _note.Text.Length > 0;
+        }
+
+        private static string Part(TaskItem t)
+        {
+            if (t.Done) return L.T("TaskPartDone");
+            if (t.Overdue) return L.T("TaskPartOverdue");
+            if (!(t.Due is DateTime d)) return L.T("TaskPartNone");
+            int days = (d.Date - DateTime.Today).Days;
+            return days <= 0 ? L.T("Today") : days == 1 ? L.T("Tomorrow") : days < 7 ? L.T("TaskPartWeek") : L.T("TaskPartLater");
+        }
+
+        /// <summary>Rechtsklick: Termin verschieben, ohne die Aufgabe zu öffnen.</summary>
+        private ContextMenuStrip MoveMenu(TaskItem t)
+        {
+            var m = new ContextMenuStrip();
+            ThemedControls.Style(m);
+            void To(string text, DateTime day) { m.Items.Add(text, null, async (s, e) => { TaskItem c = t.Copy(); c.Due = day.Date + (t.HasTime && t.Due is DateTime d ? d.TimeOfDay : TimeSpan.Zero); Report(await TaskStore.Store(TaskStore.ListOf(t), c)); }); }
+            To(L.T("TaskMoveToday"), DateTime.Today);
+            To(L.T("TaskMoveTomorrow"), DateTime.Today.AddDays(1));
+            To(L.T("TaskMoveWeek"), DateTime.Today.AddDays(((int)DayOfWeek.Monday - (int)DateTime.Today.DayOfWeek + 6) % 7 + 1));
+            return m;
         }
 
         private Control Row(TaskItem t)
@@ -112,6 +141,7 @@ namespace GirAncora
             if (t.Done) title.Font = new Font(Font, FontStyle.Strikeout);
             check.Click += async (s, e) => { check.Enabled = false; Report(await TaskStore.Toggle(t)); };
             title.Click += (s, e) => Edit(t);
+            if (!t.Done && string.IsNullOrEmpty(t.Rule)) title.MouseUp += (s, e) => { if (e.Button != MouseButtons.Right) return; ContextMenuStrip m = MoveMenu(t); m.Closed += (a, b) => BeginInvoke(new Action(m.Dispose)); m.Show(title, e.Location); };
             FlowLayoutPanel row = Line(check, title);
             if (due.Length > 0) row.Controls.Add(new Label { Text = due, AutoSize = false, Size = new Size(126, 30), TextAlign = ContentAlignment.MiddleLeft, Margin = new Padding(4, 0, 0, 0), Font = t.Overdue ? new Font(Font, FontStyle.Bold) : Font });
             return row;

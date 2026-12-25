@@ -206,7 +206,14 @@ namespace GirAncora
             foreach (Control c in _rows.Controls.Cast<Control>().ToList()) c.Dispose();
             _rows.Controls.Clear();
             List<CalendarEvent> events = Agenda.Upcoming();
-            foreach (CalendarEvent e in events) _rows.Controls.Add(new EventRow(e));
+            DateTime last = DateTime.MinValue;
+            foreach (CalendarEvent e in events)
+            {
+                DateTime day = e.Start.Date < DateTime.Today ? DateTime.Today : e.Start.Date;
+                if (day != last) _rows.Controls.Add(Dialogs.Heading(day == DateTime.Today ? L.T("Today") : day == DateTime.Today.AddDays(1) ? L.T("Tomorrow") : day.ToString("dddd, d. MMMM", L.Culture)));
+                last = day;
+                _rows.Controls.Add(new EventRow(e, e.AllDay ? L.T("AllDay") : e.Start.ToString("t") + (e.End > e.Start ? " – " + e.End.ToString("t") : "")));
+            }
             if (events.Count == 0) _rows.Controls.Add(new Label { Text = L.T("CalendarEmpty"), AutoSize = true, Margin = new Padding(3, 8, 3, 8) });
             foreach (string problem in LocalState.Current.Calendars.Where(c => c.Problem != null).Select(c => c.Name + ": " + c.Problem)) _rows.Controls.Add(new Label { Text = problem, AutoSize = true, MaximumSize = new Size(400, 0), Tag = "hinweis", Margin = new Padding(3, 6, 3, 0) });
             _rows.ResumeLayout();

@@ -54,6 +54,13 @@ Em **Definições > Monitores** escolhe entre um dock de movimento livre, um em 
 - **Mover janelas:** clique direito no ícone ou, em qualquer lugar, `Ctrl+Alt+Shift+M` para o monitor seguinte.
 
 
+## Disposições de janelas
+
+Organize as janelas e clique direito no centro: **Disposições de janelas > Guardar a disposição atual**. Abra uma disposição no mesmo menu, como ícone no dock, com um atalho próprio ou pela procura. O GirAncora inicia os programas em falta e não mexe nas outras janelas.
+
+Com **Aplicar automaticamente**, a disposição é usada assim que exatamente estes monitores forem ligados ou um perfil de monitores ficar ativo; nesse caso só são organizadas as janelas abertas. As disposições valem para este PC e os títulos das janelas não são guardados.
+
+
 ## Partilhar docks e atualizar
 
 **Partilhar:** clique direito no centro, **Docks > Partilhar este dock**. O ficheiro `.girdock` contém entradas e ícones, mas não teclas, condições nem nomes de utilizador nos caminhos das entradas; os atalhos incluídos não são alterados. Para adicionar: **Adicionar dock de ficheiro** ou arraste o ficheiro para o dock. Antes, o GirAncora mostra o que cada entrada inicia.
@@ -132,8 +139,8 @@ Abra `GirAncora.slnx` no Visual Studio 2026 (carga de trabalho **Desenvolvimento
 Registe as alterações em `CHANGELOG.md` e envie uma etiqueta. O GitHub compila os ficheiros EXE, testa-os no Windows em todos os idiomas e publica-os em [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). É necessário um segredo `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.19.0
-git push origin v1.19.0
+git tag v1.20.0
+git push origin v1.20.0
 ```
 
 ## Traduzir
