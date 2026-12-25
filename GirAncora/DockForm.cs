@@ -307,30 +307,10 @@ namespace GirAncora
         /// Der Desktop ist aktiv. Hoch muss das Dock nur, wenn der Desktop es wirklich verdeckt (Win+D); aktiv wird er auch kurz,
         /// wenn eine Benachrichtigung oder ein Fenster verschwindet, und dann läge das Dock sonst über allen Programmen.
         /// </summary>
-        private int _weg;
-        private void Wege()
-        {
-            if (++_weg > 12) return;
-            void W(string name, Action a) { if ((Native.GetWindowLong(Handle, -20) & 8) != 0 && !DesktopAbove()) return; a(); Spur($"WEG {_weg} {name} err={System.Runtime.InteropServices.Marshal.GetLastWin32Error()}"); }
-            const int f = 0x1 | 0x2 | 0x10;
-            Spur($"besitzer={Native.GetWindow(Handle, 4)} exo={Native.GetWindowLong(Native.GetWindow(Handle, 4), -20):X}");
-            switch (_weg % 6)
-            {
-                case 1: W("ohne Besitzer", () => Native.SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, f | 0x200)); break;
-                case 2: W("erst -2", () => { Native.SetWindowPos(Handle, new IntPtr(-2), 0, 0, 0, 0, f); Native.SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, f); }); break;
-                case 3: W("hinter Vorgaenger", () => Native.SetWindowPos(Handle, Native.GetWindow(Native.GetForegroundWindow(), 3), 0, 0, 0, 0, f)); break;
-                case 4: W("mit ShowWindow", () => Native.SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, f | 0x40)); break;
-                case 5: W("aus und an", () => { Native.SetWindowPos(Handle, IntPtr.Zero, 0, 0, 0, 0, f | 0x4 | 0x80); Native.SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, f | 0x40); }); break;
-                case 0: W("asynchron", () => Native.SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, f | 0x4000)); break;
-            }
-        }
-
-        private string _spur; private void Spur(string wo) { IntPtr f = Native.GetForegroundWindow(); string t = $"{wo} front={f} {Native.ClassOf(f)} last={_lastForeground} ondesk={OnDesktop} raised={_raised} may={_mayRise} dlg={DialogOpen} menu={_menuOpen} susp={_suspended} above={DesktopAbove()} top={TopAt(_center)} {Native.ClassOf(TopAt(_center))} ex={Native.GetWindowLong(Handle, -20):X} c={_center}"; if (t == _spur) return; _spur = t; try { System.IO.File.AppendAllText(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "spur.txt"), DateTime.Now.ToString("HH:mm:ss.fff ") + t + "\n"); } catch { } }
-
         private void FollowDesktop()
         {
             // Auch ein schon angehobenes Dock: Windows legt den Desktop bei Win+D mitunter erst danach darüber.
-            if (DesktopAbove() && IsDesktop(TopAt(_center))) { StayOnTop(); Spur("gehoben"); Wege(); return; }
+            if (DesktopAbove() && IsDesktop(TopAt(_center))) { StayOnTop(); return; }
             if (!_mayRise || _raised) return;
             // Sind rund ums Dock wieder Programme zu sehen, gehört es dahinter.
             Rectangle b = DockBounds;
@@ -562,7 +542,7 @@ namespace GirAncora
                 _giveBack = IntPtr.Zero;
             }
             if (_gesture) { UpdateHot(PointToDock(Cursor.Position)); return; }
-            Spur("tick"); FollowForeground(); Spur("danach");
+            FollowForeground();
             if (_suspended) return;
             TrySwitch();
             RefreshInfo();

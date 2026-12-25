@@ -48,10 +48,13 @@ namespace GirAncora
         [DllImport("user32.dll", EntryPoint = "MapVirtualKeyW")] public static extern int MapVirtualKey(int code, int type);
         [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int w, int h, int flags);
 
-        /// <summary>Hält ein Fenster über allen anderen, ohne ihnen den Fokus zu nehmen.</summary>
-        public static void KeepOnTop(IntPtr hwnd) { SetWindowPos(hwnd, new IntPtr(-1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10); }
+        /// <summary>
+        /// Hält ein Fenster über allen anderen, ohne ihnen den Fokus zu nehmen. 0x200 (SWP_NOOWNERZORDER): Fenster ohne Taskleistenknopf
+        /// haben ein unsichtbares Besitzerfenster; soll das mit umsortiert werden, übergeht Windows den Aufruf bei "Desktop anzeigen".
+        /// </summary>
+        public static void KeepOnTop(IntPtr hwnd) { SetWindowPos(hwnd, new IntPtr(-1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10 | 0x200); }
 
-        public static void PlaceBelow(IntPtr hwnd, IntPtr above) { SetWindowPos(hwnd, above, 0, 0, 0, 0, 0x1 | 0x2 | 0x10); }
+        public static void PlaceBelow(IntPtr hwnd, IntPtr above) { SetWindowPos(hwnd, above, 0, 0, 0, 0, 0x1 | 0x2 | 0x10 | 0x200); }
 
         /// <summary>Legt ein Fenster hinter alle anderen, aber vor den Desktop.</summary>
         public static void SendBehind(IntPtr hwnd)
