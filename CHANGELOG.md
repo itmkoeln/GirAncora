@@ -7,8 +7,9 @@ Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum
 - Notizzettel auf allen PCs: je Zettel wählst du, ob er nur hier liegt, im Datenordner oder in der Notizen-App deines Nextcloud, dort auch fürs Handy / Sticky notes on all PCs: for each note you choose whether it stays here, in the data folder or in the Notes app of your Nextcloud, where your phone sees it too
 - Ohne Netz sind alle Zettel da und lassen sich ändern; der Abgleich folgt von selbst / Without a network all notes are still there and can be edited; they sync by themselves later
 - Zwei Fassungen gehen nie verloren: Hast du gleichzeitig woanders geändert, bleibt deine als eigener Zettel / No version is ever lost: if a note was changed elsewhere at the same time, yours stays as a separate note
+- Ein neuer Zettel nimmt jetzt immer sofort Eingaben an / A new note now always accepts typing right away
 
-## 1.16.0 (2026-12-25)
+## 1.16.0 (2026-12-25, intern)
 
 - Aufgaben: mehrere Listen auf diesem PC, im Datenordner oder auf einem CalDAV-Server wie Nextcloud und Synology, mit Fälligkeit, Wiederholung und Erinnerung / Tasks: several lists on this PC, in the data folder or on a CalDAV server such as Nextcloud and Synology, with due dates, repetition and reminders
 - Aufgaben schnell eintragen: in der Dock-Suche mit +, im Fenster oder überall mit Strg+Alt+Umschalt+T; „Zahnarzt morgen 14:00“ wird verstanden, abgehakt wird direkt im Ring / Add tasks quickly: in the dock search with +, in the window or anywhere with Ctrl+Alt+Shift+T; “Dentist tomorrow 14:00” is understood, and you tick them off right in the ring
