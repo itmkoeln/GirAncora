@@ -303,43 +303,26 @@ namespace GirAncora
             _lastForeground = Native.GetForegroundWindow();
         }
 
-        /// <summary>Der Desktop ist aktiv: hoch, wenn er das Dock verdeckt, und wieder zurück, sobald darunter Programme liegen.</summary>
+        /// <summary>
+        /// Der Desktop ist aktiv. Hoch muss das Dock nur, wenn der Desktop es wirklich verdeckt (Win+D); aktiv wird er auch kurz,
+        /// wenn eine Benachrichtigung oder ein Fenster verschwindet, und dann läge das Dock sonst über allen Programmen.
+        /// Gefragt wird, was an der Stelle zu sehen ist: Die Fensterliste nennt bei "Desktop anzeigen" eine andere Reihenfolge.
+        /// </summary>
         private void FollowDesktop()
         {
-            if (!_mayRise) { if (DesktopCovers()) StayOnTop(); }
-            else if (!_raised && CoversProgram()) SendBehind();
+            if (!_mayRise) { if (IsDesktop(TopAt(_center))) StayOnTop(); return; }
+            if (_raised) return;
+            // Sind rund ums Dock wieder Programme zu sehen, gehört es dahinter.
+            Rectangle b = DockBounds;
+            foreach (Point corner in new[] { new Point(b.Left + 2, b.Top + 2), new Point(b.Right - 3, b.Top + 2), new Point(b.Left + 2, b.Bottom - 3), new Point(b.Right - 3, b.Bottom - 3) })
+            {
+                IntPtr top = TopAt(corner);
+                if (top != IntPtr.Zero && top != Handle && !IsDesktop(top) && AppWindows.IsAppWindow(top)) { SendBehind(); return; }
+            }
         }
 
-        /// <summary>Liegt gleich unter dem Dock ein Programmfenster, noch vor dem Desktop?</summary>
-        private bool CoversProgram()
-        {
-            int left = 3000;
-            for (IntPtr h = Native.GetWindow(Handle, 2); h != IntPtr.Zero && left-- > 0; h = Native.GetWindow(h, 2))
-            {
-                if (!Native.IsWindowVisible(h) || Native.IsIconic(h) || !Native.GetWindowRect(h, out Native.RECT r)) continue;
-                string name = Native.ClassOf(h);
-                if (name == "Progman" || name == "WorkerW") return false;
-                if (Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom).IntersectsWith(DockBounds) && AppWindows.IsAppWindow(h)) return true;
-            }
-            return false;
-        }
-
-        /// <summary>
-        /// Liegt der Desktop gerade über dem Dock (Win+D)? Nur dann muss es hoch. Dass der Desktop aktiv ist, genügt nicht:
-        /// Das kommt kurz auch vor, wenn eine Benachrichtigung oder ein Fenster verschwindet, und dann läge das Dock über allen Programmen.
-        /// </summary>
-        private bool DesktopCovers()
-        {
-            int left = 3000;
-            for (IntPtr h = Native.GetWindow(Handle, 0); h != IntPtr.Zero && h != Handle && left-- > 0; h = Native.GetWindow(h, 2)) // von oben nach unten bis zum Dock
-            {
-                if (!Native.IsWindowVisible(h) || Native.IsIconic(h) || !Native.GetWindowRect(h, out Native.RECT r)) continue;
-                string name = Native.ClassOf(h);
-                if ((name == "Progman" || name == "WorkerW") && r.Left <= _center.X && r.Right > _center.X && r.Top <= _center.Y && r.Bottom > _center.Y) return true;
-                if (Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom).IntersectsWith(DockBounds) && AppWindows.IsAppWindow(h)) return false; // darüber liegt ein Programm
-            }
-            return false;
-        }
+        private static IntPtr TopAt(Point p) { return Native.GetAncestor(Native.WindowFromPoint(new Native.POINT(p.X, p.Y)), 2); }
+        private static bool IsDesktop(IntPtr window) { if (window == IntPtr.Zero) return false; string name = Native.ClassOf(window); return name == "Progman" || name == "WorkerW"; }
 
         /// <summary>
         /// Ordnet das Dock passend zum gerade aktiven Fenster ein. Auf der Desktop-Ebene liegt es
