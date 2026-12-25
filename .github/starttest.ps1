@@ -615,10 +615,11 @@ $ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow
 if (-not (Seiten 'per Symbol') -or @(Get-Process msinfo32, regedit).Count -ne 2) { Bild 'layout-2-symbol'; InsLog 'layout-2-symbol'; Mangel 'Das Layout-Symbol stellt die Fenster nicht wieder her.' } else { Write-Host 'OK: Layout per Symbol' }
 Menue; Tippen '{HOME}{DOWN}{DOWN}{RIGHT}'; Bild 'layout-3-menue'; InsLog 'layout-3-menue'; Tippen '{UP}{UP}{ENTER}'; Start-Sleep 3; Tippen 'Werkstatt'; Pruefen 'layout-4-fenster'; InsLog 'layout-4-fenster'; Tippen '{ENTER}'; Start-Sleep 1
 $neu = ([xml](Get-Content (Join-Path $lokal 'Local.xml') -Raw)).LocalState.Layouts.WindowLayout | Where-Object Name -eq 'Werkstatt'
+if (@($neu.Window.Name) -match '\\') { Mangel "Im Layout steht ein Fenstertitel: $($neu.Window.Name -join ', ')" }
 if (-not $neu -or @($neu.Window | Where-Object Target -match 'msinfo32|regedit').Count -ne 2) { Mangel 'Das neue Layout wurde nicht gespeichert.' } else { Write-Host 'OK: Layout gespeichert' }
 # Suche: Layout als Treffer, Anfangsbuchstaben; das Gewählte wird gemerkt
 [Test.Maus]::ShowWindow([Test.Maus]::FindWindow([NullString]::Value, 'System Information'), 3) | Out-Null
-[Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2; Tippen 'werks'; Bild 'suche-1-layout'; InsLog 'suche-1-layout'; Tippen '{ENTER}'; Start-Sleep 5
+DockNachVorn; Tippen 'werks'; Bild 'suche-1-layout'; InsLog 'suche-1-layout'; Tippen '{ENTER}'; Start-Sleep 5
 if (-not (Seiten 'per Suche')) { Mangel 'Die Suche findet das Layout nicht.' } else { Write-Host 'OK: Layout per Suche' }
 if ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -notmatch '<SearchUse Key="Layout:') { Mangel 'Die Suche merkt sich die Wahl nicht.' }
 # Einstellungen durchsuchen

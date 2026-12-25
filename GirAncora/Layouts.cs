@@ -59,8 +59,17 @@ namespace GirAncora
         {
             layout.Monitors = MonitorsNow();
             layout.Windows = Open().Select(o => new { o.Item, Place = WindowPlacer.Read(o.Window) }).Where(o => o.Place != null)
-                .Select(o => new LayoutWindow { Name = o.Item.Name, Target = o.Item.Target, Place = o.Place, Monitor = layout.Monitors.ElementAtOrDefault(o.Place.Monitor - 1) ?? "" })
+                .Select(o => new LayoutWindow { Name = NameOf(o.Item), Target = o.Item.Target, Place = o.Place, Monitor = layout.Monitors.ElementAtOrDefault(o.Place.Monitor - 1) ?? "" })
                 .OrderBy(w => w.Place.Monitor).ThenBy(w => w.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+        }
+
+        /// <summary>Kennt die App-Liste ein Programm nicht, heißt der Eintrag nach dem Fenstertitel; der gehört nicht in die Datei.</summary>
+        private static string NameOf(DockItem item)
+        {
+            const string apps = @"shell:AppsFolder\";
+            if (!item.Target.StartsWith(apps, StringComparison.OrdinalIgnoreCase)) return item.Name;
+            string id = item.Target.Substring(apps.Length);
+            return AppCatalog.NameOf(id) ?? id.Split('_', '!')[0];
         }
 
         private struct Found { public DockItem Item; public IntPtr Window; }

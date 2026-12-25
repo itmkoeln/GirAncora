@@ -71,8 +71,8 @@ namespace GirAncora
             if (text.Length < 2) return;
             var hits = new List<KeyValuePair<int, Control>>();
             for (int i = 0; i < _pages.Count; i++)
-                foreach (Control c in Below(_pages[i]).Where(c => c is Label || c is CheckBox || c is Button))
-                    if (SearchRank.Of(c.Text, null, text) >= 0) hits.Add(new KeyValuePair<int, Control>(i, c));
+                foreach (Control c in Below(_pages[i]).Where(c => c is Label || c is CheckBox || c is Button || c is ComboBox))
+                    if (SearchRank.Of(c.Text, null, text) >= 0 || c is ComboBox box && box.Items.Cast<object>().Any(o => SearchRank.Of(o.ToString(), null, text) >= 0)) hits.Add(new KeyValuePair<int, Control>(i, c));
             if (hits.Count == 0) return;
             _match = next ? (_match + 1) % hits.Count : 0;
             foreach (KeyValuePair<int, Control> h in hits) { _marked.Add(new KeyValuePair<Control, Color>(h.Value, h.Value.ForeColor)); if (!ThemedControls.Current.HighContrast) h.Value.ForeColor = ThemedControls.Current.Accent; }
