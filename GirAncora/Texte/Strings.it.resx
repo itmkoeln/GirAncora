@@ -407,7 +407,6 @@
   <data name="LevelNormal" xml:space="preserve"><value>Normale</value></data>
   <data name="LevelLively" xml:space="preserve"><value>Vivace</value></data>
   <data name="AnimateTurn" xml:space="preserve"><value>Rotazione con slancio e rimbalzo</value></data>
-  <data name="AnimateHover" xml:space="preserve"><value>L'icona cresce sotto il mouse</value></data>
   <data name="AnimateRoom" xml:space="preserve"><value>Le icone vicine fanno spazio</value></data>
   <data name="AnimateGlow" xml:space="preserve"><value>Bagliore nel colore dell'icona</value></data>
   <data name="HubMedia" xml:space="preserve"><value>Contenuti multimediali con pulsanti durante la riproduzione</value></data>
@@ -554,6 +553,10 @@
   <data name="NoteNoFolder" xml:space="preserve"><value>La cartella dati non è raggiungibile al momento. Le modifiche vi arriveranno più tardi.</value></data>
   <data name="NoteConflict" xml:space="preserve"><value>Modificata contemporaneamente altrove. Questa è la tua versione:</value></data>
   <data name="NoteDeleteEverywhere" xml:space="preserve"><value>Eliminare questa nota ovunque, anche sugli altri dispositivi?</value></data>
+  <data name="HoverStyle" xml:space="preserve"><value>Icona sotto il mouse</value></data>
+  <data name="HoverGrow" xml:space="preserve"><value>cresce</value></data>
+  <data name="HoverShrink" xml:space="preserve"><value>si riduce leggermente</value></data>
+  <data name="HoverNone" xml:space="preserve"><value>resta uguale</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

@@ -114,8 +114,8 @@ Dock'un ortasına sağ tıklayın, **Yardım > Sorun bildir…**. Raporu önce g
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.17.0
-git push origin v1.17.0
+git tag v1.17.1
+git push origin v1.17.1
 ```
 
 ## Çeviri

@@ -1656,7 +1656,7 @@ namespace GirAncora
 
         private float Strength => S.AnimationLevel == AnimationLevel.Subtle ? 0.6f : S.AnimationLevel == AnimationLevel.Lively ? 1.3f : 1;
         private double Damping(double subtle, double normal, double lively) { return S.AnimationLevel == AnimationLevel.Subtle ? subtle : S.AnimationLevel == AnimationLevel.Lively ? lively : normal; }
-        private float ZoomMax => Designs.Zoom(Design) * Strength;
+        private float ZoomMax => S.HoverShrinks ? -0.10f * Strength : Designs.Zoom(Design) * Strength;
 
         // Öffnen und Schließen: t läuft von 0 nach 1, beim Schließen zurück.
         private struct Pose { public float Spread, X, Y, Turn, Alpha, Rise; public bool Fan; }
@@ -1761,9 +1761,9 @@ namespace GirAncora
         /// <summary>1 für das gewählte Symbol; bei den macOS-Designs wachsen auch die Nachbarn mit.</summary>
         private float ZoomGoal(Cell c)
         {
-            if (UseAnimation && !S.AnimateHover) return 0;
+            if (!S.AnimateHover && !S.HoverShrinks) return 0;
             if (c == _hot) return 1;
-            if (_hot == null || _dragging) return 0;
+            if (_hot == null || _dragging || S.HoverShrinks) return 0;
             float near = 1 - Distance(c.Home, _hot.Home) / (_layout.Icon * 2.6f);
             return near <= 0 ? 0 : (Magnifies ? 0.75f : 0.4f) * near;
         }
@@ -1774,7 +1774,7 @@ namespace GirAncora
         private void MakeRoom()
         {
             foreach (Cell c in _cells) c.Pos = c.Home;
-            if (!S.AnimateRoom) return;
+            if (!S.AnimateRoom || S.HoverShrinks) return; // kleiner werden braucht keinen Platz
             float reach = _layout.Icon * 2.6f;
             foreach (Cell big in _cells)
             {
@@ -2875,7 +2875,7 @@ namespace GirAncora
             IntPtr front = Native.GetForegroundWindow();
             _giveBack = front == Handle ? IntPtr.Zero : front;
             if (front != Handle) TakeFocus();
-            _menu.Show(at ?? Cursor.Position);
+            ThemedControls.ShowAt(_menu, at ?? Cursor.Position);
         }
 
         private void AddEntry(string text, Action action, bool isChecked = false, bool enabled = true)

@@ -293,12 +293,53 @@ namespace GirAncora
             menu.HandleCreated += (s, e) => { int round = 2; Native.DwmSetWindowAttribute(menu.Handle, 33, ref round, 4); };
             menu.Opening += (s, e) =>
             {
+                WatchSubmenus(menu.Items);
                 Palette p = Current;
                 if (p == null || p.HighContrast) { menu.RenderMode = ToolStripRenderMode.System; return; }
                 menu.Renderer = new MenuRenderer(p);
                 menu.BackColor = p.Control;
                 menu.ForeColor = p.Text;
             };
+        }
+
+        // ---------------- Menüs bleiben auf ihrem Monitor
+
+        /// <summary>WinForms misst am Nachbarmonitor, sobald ein Menü zum größeren Teil dort läge, und lässt es dann dort. Deshalb hier selbst rechnen.</summary>
+        public static void ShowAt(ContextMenuStrip menu, Point at)
+        {
+            Rectangle area = Screen.FromPoint(at).WorkingArea;
+            Size size = menu.GetPreferredSize(Size.Empty);
+            menu.Show(new Point(Math.Max(area.Left, Math.Min(at.X, area.Right - size.Width)), Math.Max(area.Top, Math.Min(at.Y, area.Bottom - size.Height))));
+        }
+
+        private static void WatchSubmenus(ToolStripItemCollection items)
+        {
+            foreach (ToolStripMenuItem item in items.OfType<ToolStripMenuItem>().Where(i => i.HasDropDownItems))
+            {
+                item.DropDownOpening -= ChooseSide; item.DropDownOpening += ChooseSide;
+                item.DropDownOpened -= KeepOnMonitor; item.DropDownOpened += KeepOnMonitor;
+                WatchSubmenus(item.DropDownItems);
+            }
+        }
+
+        private static void ChooseSide(object sender, EventArgs e)
+        {
+            var item = (ToolStripMenuItem)sender;
+            if (item.Owner == null) return;
+            Rectangle owner = item.Owner.Bounds, area = Screen.FromRectangle(owner).WorkingArea;
+            int width = item.DropDown.GetPreferredSize(Size.Empty).Width;
+            bool right = owner.Right + width <= area.Right || owner.Left - width < area.Left && area.Right - owner.Right >= owner.Left - area.Left;
+            item.DropDownDirection = right ? ToolStripDropDownDirection.Right : ToolStripDropDownDirection.Left;
+        }
+
+        /// <summary>Letzte Sicherung, etwa oben und unten oder wenn auf keiner Seite genug Platz ist.</summary>
+        private static void KeepOnMonitor(object sender, EventArgs e)
+        {
+            var item = (ToolStripMenuItem)sender;
+            if (item.Owner == null) return;
+            Rectangle area = Screen.FromRectangle(item.Owner.Bounds).WorkingArea, b = item.DropDown.Bounds;
+            var to = new Point(Math.Max(area.Left, Math.Min(b.X, area.Right - b.Width)), Math.Max(area.Top, Math.Min(b.Y, area.Bottom - b.Height)));
+            if (to != b.Location) item.DropDown.Location = to;
         }
 
         private sealed class MenuRenderer : ToolStripProfessionalRenderer

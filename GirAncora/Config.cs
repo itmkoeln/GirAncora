@@ -173,6 +173,8 @@ namespace GirAncora
         public bool AnimateTurn { get; set; } = true;
         /// <summary>Symbol wächst unter der Maus.</summary>
         public bool AnimateHover { get; set; } = true;
+        /// <summary>Statt zu wachsen, wird das Symbol unter der Maus leicht kleiner, wie eingedrückt.</summary>
+        public bool HoverShrinks { get; set; }
         public bool AnimateGlow { get; set; } = true;
         /// <summary>Nachbarn rücken zur Seite.</summary>
         public bool AnimateRoom { get; set; } = true;

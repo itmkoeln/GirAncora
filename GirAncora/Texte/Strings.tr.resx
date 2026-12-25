@@ -407,7 +407,6 @@
   <data name="LevelNormal" xml:space="preserve"><value>Normal</value></data>
   <data name="LevelLively" xml:space="preserve"><value>Canlı</value></data>
   <data name="AnimateTurn" xml:space="preserve"><value>İvmeli ve yaylı dönüş</value></data>
-  <data name="AnimateHover" xml:space="preserve"><value>Simge farenin altında büyür</value></data>
   <data name="AnimateRoom" xml:space="preserve"><value>Komşu simgeler yer açar</value></data>
   <data name="AnimateGlow" xml:space="preserve"><value>Simge renginde parıltı</value></data>
   <data name="HubMedia" xml:space="preserve"><value>Bir şey çalarken düğmeli medya</value></data>
@@ -554,6 +553,10 @@
   <data name="NoteNoFolder" xml:space="preserve"><value>Veri klasörüne şu anda ulaşılamıyor. Değişiklikleriniz oraya daha sonra kaydedilecek.</value></data>
   <data name="NoteConflict" xml:space="preserve"><value>Aynı anda başka yerde değiştirildi. Bu sizin sürümünüz:</value></data>
   <data name="NoteDeleteEverywhere" xml:space="preserve"><value>Bu not diğer cihazlarınız dahil her yerden silinsin mi?</value></data>
+  <data name="HoverStyle" xml:space="preserve"><value>Farenin altındaki simge</value></data>
+  <data name="HoverGrow" xml:space="preserve"><value>büyür</value></data>
+  <data name="HoverShrink" xml:space="preserve"><value>biraz küçülür</value></data>
+  <data name="HoverNone" xml:space="preserve"><value>aynı boyda kalır</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>
