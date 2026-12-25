@@ -540,6 +540,20 @@
   <data name="DavChanged" xml:space="preserve"><value>Görev bu arada başka yerde değiştirildi. Şimdi yeni durumu görüyorsunuz.</value></data>
   <data name="DavReadOnly" xml:space="preserve"><value>Bu liste salt okunur.</value></data>
   <data name="DavApple" xml:space="preserve"><value>Apple Anımsatıcılar'a bu yolla erişilemez.</value></data>
+  <data name="NotePlace" xml:space="preserve"><value>Konum</value></data>
+  <data name="NoteLocal" xml:space="preserve"><value>Yalnızca bu bilgisayarda</value></data>
+  <data name="NoteShared" xml:space="preserve"><value>Tüm bilgisayarlarda (veri klasörü)</value></data>
+  <data name="NoteCloud" xml:space="preserve"><value>Nextcloud'da (Notlar uygulaması)</value></data>
+  <data name="NoteCloudTitle" xml:space="preserve"><value>Nextcloud Notlar'a bağlan</value></data>
+  <data name="NoteCloudHint" xml:space="preserve"><value>GirAncora, Nextcloud'unuzda yalnızca Notlar uygulamasının “GirAncora” kategorisini kullanır. Oradakiler, telefondan eklenenler dahil, yapışkan not olarak görünür. Ayarlar &gt; Güvenlik altında bir uygulama parolası oluşturun.</value></data>
+  <data name="NoteCloudChange" xml:space="preserve"><value>Oturumu değiştir…</value></data>
+  <data name="NoteCloudDetach" xml:space="preserve"><value>Nextcloud bağlantısını kes…</value></data>
+  <data name="NoteCloudDetachQuestion" xml:space="preserve"><value>Nextcloud bağlantısı kesilsin mi? Notlar sunucuda kalır ve bu bilgisayardan kaybolur.</value></data>
+  <data name="NoteNoApp" xml:space="preserve"><value>Burada yanıt veren bir Notlar uygulaması yok. Adres doğru mu ve Nextcloud'unuzda “Notlar” (Notes) uygulaması kurulu mu?</value></data>
+  <data name="NoteReadOnly" xml:space="preserve"><value>Bu not salt okunur.</value></data>
+  <data name="NoteNoFolder" xml:space="preserve"><value>Veri klasörüne şu anda ulaşılamıyor. Değişiklikleriniz oraya daha sonra kaydedilecek.</value></data>
+  <data name="NoteConflict" xml:space="preserve"><value>Aynı anda başka yerde değiştirildi. Bu sizin sürümünüz:</value></data>
+  <data name="NoteDeleteEverywhere" xml:space="preserve"><value>Bu not diğer cihazlarınız dahil her yerden silinsin mi?</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

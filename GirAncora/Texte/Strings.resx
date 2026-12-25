@@ -540,6 +540,20 @@
   <data name="DavChanged" xml:space="preserve"><value>The task was changed elsewhere in the meantime. You now see the new state.</value></data>
   <data name="DavReadOnly" xml:space="preserve"><value>This list is read-only.</value></data>
   <data name="DavApple" xml:space="preserve"><value>Apple's Reminders cannot be reached this way.</value></data>
+  <data name="NotePlace" xml:space="preserve"><value>Location</value></data>
+  <data name="NoteLocal" xml:space="preserve"><value>Only on this PC</value></data>
+  <data name="NoteShared" xml:space="preserve"><value>On all PCs (data folder)</value></data>
+  <data name="NoteCloud" xml:space="preserve"><value>In Nextcloud (Notes app)</value></data>
+  <data name="NoteCloudTitle" xml:space="preserve"><value>Connect to Nextcloud Notes</value></data>
+  <data name="NoteCloudHint" xml:space="preserve"><value>On your Nextcloud, GirAncora only uses the “GirAncora” category of the Notes app. Whatever is in it appears as a sticky note, even from your phone. Create an app password under Settings &gt; Security.</value></data>
+  <data name="NoteCloudChange" xml:space="preserve"><value>Change sign-in…</value></data>
+  <data name="NoteCloudDetach" xml:space="preserve"><value>Disconnect Nextcloud…</value></data>
+  <data name="NoteCloudDetachQuestion" xml:space="preserve"><value>Disconnect Nextcloud? The notes stay on the server and disappear from this PC.</value></data>
+  <data name="NoteNoApp" xml:space="preserve"><value>No Notes app answers here. Is the address right, and is the “Notes” app installed on your Nextcloud?</value></data>
+  <data name="NoteReadOnly" xml:space="preserve"><value>This note is read-only.</value></data>
+  <data name="NoteNoFolder" xml:space="preserve"><value>The data folder cannot be reached right now. Your changes will be saved there later.</value></data>
+  <data name="NoteConflict" xml:space="preserve"><value>Changed elsewhere at the same time. This is your version:</value></data>
+  <data name="NoteDeleteEverywhere" xml:space="preserve"><value>Delete this note everywhere, including on your other devices?</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

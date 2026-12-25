@@ -51,6 +51,12 @@ namespace GirAncora
         public bool FoldFacts { get; set; }
         public bool FoldWeek { get; set; } = true;
         public System.Collections.Generic.List<CalendarSource> Calendars { get; set; } = new System.Collections.Generic.List<CalendarSource>();
+        /// <summary>Wo neue Notizzettel liegen; dazu die Anmeldung an der Notizen-App (Kennwort verschlüsselt).</summary>
+        public NotePlace NotePlace { get; set; }
+        public string NoteServer { get; set; }
+        public string NoteUser { get; set; }
+        public string NoteSecret { get; set; }
+        public string NoteTrusted { get; set; }
         /// <summary>Verbundene Aufgabenlisten auf CalDAV-Servern.</summary>
         public System.Collections.Generic.List<TaskList> TaskLists { get; set; } = new System.Collections.Generic.List<TaskList>();
         /// <summary>Zuletzt benutzte Aufgabenliste.</summary>

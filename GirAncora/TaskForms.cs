@@ -366,7 +366,7 @@ namespace GirAncora
             }
         }
 
-        private static string Fingerprint(string hex) { return string.Join(":", Enumerable.Range(0, hex.Length / 2).Select(i => hex.Substring(i * 2, 2))); }
+        internal static string Fingerprint(string hex) { return string.Join(":", Enumerable.Range(0, hex.Length / 2).Select(i => hex.Substring(i * 2, 2))); }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {

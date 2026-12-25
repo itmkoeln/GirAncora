@@ -49,11 +49,22 @@ Cada programa puede abrirse en una posición fija: mitad, cuarto, tercio o medid
 
 ## Mini herramientas
 
-En **Añadir > Mini herramientas** hay temporizador y alarma, notas adhesivas, un cuentagotas (clic copia `#RRGGBB`, con Mayús `rgb()`) y una regla de pantalla (Espacio la gira). Los temporizadores y las notas se quedan en este PC. Mientras suena música o un vídeo, el centro muestra el título y botones.
+En **Añadir > Mini herramientas** hay temporizador y alarma, notas adhesivas, un cuentagotas (clic copia `#RRGGBB`, con Mayús `rgb()`) y una regla de pantalla (Espacio la gira). Los temporizadores se quedan en este PC. Mientras suena música o un vídeo, el centro muestra el título y botones.
 
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.
+
+## Notas adhesivas
+
+El botón de arriba a la derecha de la nota decide dónde se guarda:
+
+- **Solo en este PC**
+- **En todos los PC:** en la carpeta de datos. La nota aparece en cada PC que use la misma carpeta de datos.
+- **En Nextcloud:** en la app Notas, categoría «GirAncora». Las notas de esta categoría aparecen en el PC y en el móvil; las demás no se tocan. Usa una contraseña de aplicación: se guarda cifrada en el PC.
+
+Puedes seguir escribiendo sin red. Si una nota se cambió a la vez en otro lugar, tu versión se conserva como nota aparte.
+
 
 ## Tareas
 
@@ -103,8 +114,8 @@ Abre `GirAncora.slnx` en Visual Studio 2026 (carga de trabajo **Desarrollo de es
 Anota los cambios en `CHANGELOG.md` y envía una etiqueta. GitHub compila los archivos EXE, los prueba en Windows en todos los idiomas y los publica en [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Hace falta un secreto `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.16.0
-git push origin v1.16.0
+git tag v1.17.0
+git push origin v1.17.0
 ```
 
 ## Traducir

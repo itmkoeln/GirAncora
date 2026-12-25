@@ -239,104 +239,22 @@ namespace GirAncora
 
     // ---------------------------------------------------------------------- Notizzettel
 
-    public class Note
-    {
-        public string Text { get; set; } = "";
-        [XmlAttribute] public int X { get; set; }
-        [XmlAttribute] public int Y { get; set; }
-        [XmlAttribute] public int Width { get; set; }
-        [XmlAttribute] public int Height { get; set; }
-        [XmlAttribute] public int Color { get; set; }
-    }
-
-    public class NoteFile
-    {
-        [XmlAttribute] public bool Visible { get; set; } = true;
-        [XmlElement("Note")] public List<Note> Notes { get; set; } = new List<Note>();
-    }
-
-    /// <summary>Notizen liegen nur auf diesem PC in Notes.xml, damit sie nicht ungewollt über einen geteilten Datenordner wandern.</summary>
-    internal static class NoteStore
-    {
-        private static NoteFile _file;
-        private static readonly List<NoteForm> Open = new List<NoteForm>();
-        private static readonly System.Windows.Forms.Timer Later = new System.Windows.Forms.Timer { Interval = 800 };
-        private static string FilePath => Path.Combine(LocalState.Folder, "Notes.xml");
-
-        private static NoteFile File_
-        {
-            get
-            {
-                if (_file != null) return _file;
-                foreach (string path in new[] { FilePath, FilePath + ".bak" })
-                    try { if (File.Exists(path)) using (var r = new StreamReader(path, Encoding.UTF8)) return _file = (NoteFile)new XmlSerializer(typeof(NoteFile)).Deserialize(r); }
-                    catch (Exception ex) when (ex is IOException || ex is InvalidOperationException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
-                return _file = new NoteFile();
-            }
-        }
-
-        public static void Start()
-        {
-            Later.Tick += (s, e) => { Later.Stop(); Save(); };
-            if (File.Exists(FilePath) && File_.Visible) ShowAll(false);
-        }
-
-        /// <summary>Klick auf das Symbol: alle zeigen, alle verstecken oder den ersten Zettel anlegen.</summary>
-        public static void Toggle()
-        {
-            if (File_.Notes.Count == 0) { Add(null); return; }
-            if (Open.Count > 0) { foreach (NoteForm f in Open.ToList()) f.Close(); File_.Visible = false; Save(); }
-            else { ShowAll(true); File_.Visible = true; Save(); }
-        }
-
-        private static void ShowAll(bool activate)
-        {
-            foreach (Note n in File_.Notes) { var f = new NoteForm(n); Open.Add(f); f.FormClosed += (s, e) => Open.Remove(f); f.Show(); }
-            if (activate) Open.LastOrDefault()?.Activate();
-        }
-
-        public static void Add(Note beside)
-        {
-            Rectangle work = Screen.FromPoint(Cursor.Position).WorkingArea;
-            var n = new Note { Width = 0, Color = beside?.Color ?? 0, X = beside == null ? work.Left + work.Width / 2 - 130 : beside.X + 30, Y = beside == null ? work.Top + work.Height / 2 - 110 : beside.Y + 30 };
-            File_.Notes.Add(n);
-            File_.Visible = true;
-            var f = new NoteForm(n, beside == null);
-            Open.Add(f);
-            f.FormClosed += (s, e) => Open.Remove(f);
-            f.Show(); f.Activate();
-            SaveSoon();
-        }
-
-        public static void Delete(Note note) { File_.Notes.Remove(note); Save(); }
-        public static void SaveSoon() { Later.Stop(); Later.Start(); }
-
-        public static void Save()
-        {
-            if (_file == null) return;
-            try
-            {
-                Directory.CreateDirectory(LocalState.Folder);
-                string temp = FilePath + ".tmp";
-                using (var w = new StreamWriter(temp, false, new UTF8Encoding(false))) new XmlSerializer(typeof(NoteFile)).Serialize(w, _file);
-                if (File.Exists(FilePath)) File.Copy(FilePath, FilePath + ".bak", true);
-                File.Move(temp, FilePath, true);
-            }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
-        }
-    }
-
     internal sealed class NoteForm : Form
     {
         private static readonly int[] Colors = { 0xFFF2A8, 0xFFD3E0, 0xCDE9FF, 0xD3F2C8, 0xE6D9FF, 0xEDEDED };
         private readonly Note _note;
-        private readonly TextBox _text = new TextBox { Multiline = true, BorderStyle = BorderStyle.None, Dock = DockStyle.Fill, AcceptsReturn = true, ScrollBars = ScrollBars.None, MaxLength = 20000 };
+        public Note Note => _note;
+        private readonly TextBox _text = new TextBox { Multiline = true, BorderStyle = BorderStyle.None, Dock = DockStyle.Fill, AcceptsReturn = true, ScrollBars = ScrollBars.None, MaxLength = 200000 };
         private readonly Panel _head = new Panel { Dock = DockStyle.Top, Height = 30, Cursor = Cursors.SizeAll };
         private bool _ready;
+        /// <summary>Vom Abgleich gebrachte Zettel nehmen niemandem beim Tippen den Fokus.</summary>
+        protected override bool ShowWithoutActivation => _quiet;
+        private readonly bool _quiet;
         private readonly bool _fresh; // neu und nicht neben einem anderen Zettel: neben das Dock
 
-        public NoteForm(Note note, bool fresh = false)
+        public NoteForm(Note note, bool fresh = false, bool quiet = false)
         {
+            _quiet = quiet;
             _fresh = fresh;
             _note = note;
             SuspendLayout();
@@ -350,20 +268,73 @@ namespace GirAncora
             StartPosition = FormStartPosition.Manual;
             ClientSize = new Size(260, 220);
             Padding = new Padding(1);
-            _text.Text = note.Text.Replace("\r\n", "\n").Replace("\n", Environment.NewLine); // XML kennt nur \n
+            _text.Text = note.Text.Replace("\n", Environment.NewLine); // gespeichert wird nur mit \n
+            _text.ReadOnly = note.ReadOnly;
             var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(10, 4, 10, 14) };
             body.Controls.Add(_text);
             Controls.Add(body); Controls.Add(_head);
             _head.Controls.Add(HeadButton("●", L.T("NoteColor"), DockStyle.Left, () => { _note.Color = (_note.Color + 1) % Colors.Length; Paint2(); NoteStore.SaveSoon(); }));
             _head.Controls.Add(HeadButton("+", L.T("NoteNew"), DockStyle.Left, () => NoteStore.Add(_note)));
+            _head.Controls.Add(_place = HeadButton("", L.T("NotePlace"), DockStyle.Right, () => PlaceMenu().Show(_place, new Point(0, _place.Height))));
             _head.Controls.Add(HeadButton("✕", L.T("NoteDelete"), DockStyle.Right, Delete));
+            ShowPlace();
             Paint2();
             ResumeLayout(true);
-            _text.TextChanged += (s, e) => { _note.Text = _text.Text; NoteStore.SaveSoon(); };
+            _text.TextChanged += (s, e) => { string now = Note.Lines(_text.Text); if (_note.Text == now) return; _note.Text = now; NoteStore.SaveSoon(); };
             _head.MouseDown += (s, e) => { if (e.Button == MouseButtons.Left) { _head.Capture = false; Native.SendMessage(Handle, 0xA1, new IntPtr(2), IntPtr.Zero); } };
         }
 
         private readonly ToolTip _tips = new ToolTip();
+        private readonly Label _place;
+
+        /// <summary>Zeigt, wo der Zettel liegt, und warnt, wenn der Abgleich nicht klappt.</summary>
+        public void ShowPlace()
+        {
+            string problem = NoteStore.Problem(_note.Place);
+            _place.Text = problem != null ? "⚠" : _note.Place == NotePlace.Cloud ? "☁" : _note.Place == NotePlace.Shared ? "⇄" : "⋯";
+            string where = _note.Place == NotePlace.Cloud ? L.T("NoteCloud") : _note.Place == NotePlace.Shared ? L.T("NoteShared") : L.T("NoteLocal");
+            _place.AccessibleName = L.T("NotePlace") + ": " + where + (problem == null ? "" : ". " + problem);
+            _tips.SetToolTip(_place, _place.AccessibleName);
+        }
+
+        /// <summary>Nach einem Abgleich: Text und Farbe übernehmen, die Schreibmarke bleibt stehen.</summary>
+        public void Reload()
+        {
+            if (Note.Lines(_text.Text) != _note.Text)
+            {
+                int at = _text.SelectionStart;
+                _text.Text = _note.Text.Replace("\n", Environment.NewLine);
+                _text.SelectionStart = Math.Min(at, _text.TextLength);
+            }
+            _text.ReadOnly = _note.ReadOnly;
+            Paint2(); ShowPlace();
+        }
+
+        private ContextMenuStrip PlaceMenu()
+        {
+            var m = new ContextMenuStrip();
+            ThemedControls.Style(m);
+            string problem = NoteStore.Problem(_note.Place);
+            if (problem != null) { m.Items.Add("⚠ " + problem).Enabled = false; m.Items.Add(new ToolStripSeparator()); }
+            void Place(string text, NotePlace place, Func<bool> ready = null)
+            {
+                var item = new ToolStripMenuItem(text) { Checked = _note.Place == place, Enabled = place == NotePlace.Local || NoteStore.Shares };
+                item.Click += (s, e) => { if (ready != null && !ready()) return; if (!IsDisposed) NoteStore.Move(_note, place); };
+                m.Items.Add(item);
+            }
+            Place(L.T("NoteLocal"), NotePlace.Local);
+            Place(L.T("NoteShared"), NotePlace.Shared);
+            Place(NoteStore.Connected ? L.T("NoteCloud") : L.T("NoteCloud") + "…", NotePlace.Cloud, () => NoteStore.Connected || NoteCloudForm.Connect(this));
+            if (NoteStore.Connected && NoteStore.Shares)
+            {
+                m.Items.Add(new ToolStripSeparator());
+                m.Items.Add(L.T("NoteCloudChange"), null, (s, e) => NoteCloudForm.Connect(this));
+                m.Items.Add(L.T("NoteCloudDetach"), null, (s, e) => { if (MessageBox.Show(this, L.T("NoteCloudDetachQuestion"), L.T("HelperNotes"), MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes) NoteStore.Disconnect(); });
+            }
+            m.Closed += (s, e) => { if (IsHandleCreated) BeginInvoke(new Action(m.Dispose)); };
+            return m;
+        }
+
         /// <summary>Beschriftung statt Schaltfläche: Im Dunkelmodus malt Windows Schaltflächen immer dunkel, der Zettel bleibt aber hell.</summary>
         private Label HeadButton(string text, string tip, DockStyle side, Action click)
         {
@@ -388,7 +359,7 @@ namespace GirAncora
 
         private void Delete()
         {
-            if (_text.Text.Trim().Length > 0 && MessageBox.Show(this, L.T("NoteDeleteQuestion"), L.T("HelperNotes"), MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+            if (_text.Text.Trim().Length > 0 && MessageBox.Show(this, _note.Place == NotePlace.Local ? L.T("NoteDeleteQuestion") : L.T("NoteDeleteEverywhere"), L.T("HelperNotes"), MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
             NoteStore.Delete(_note);
             Close();
         }
