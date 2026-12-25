@@ -289,7 +289,25 @@ namespace GirAncora
         private bool _raised;            // Desktop-Ebene: gerade nach vorn geholt
         private IntPtr _previousWindow;  // Fenster, das davor aktiv war
 
-        private void SendBehind() { _raised = _mayRise = false; Native.SendBehind(Handle); }
+        private void SendBehind()
+        {
+            _raised = _mayRise = false;
+            // Liegt es schon hinten, nichts anfassen: Jedes Umsortieren kann es kurz aufblitzen lassen.
+            if ((Native.GetWindowLong(Handle, -20) & 0x8) != 0 || CoversProgram()) Native.SendBehind(Handle);
+        }
+
+        /// <summary>Liegt unter dem Dock, noch vor dem Desktop, ein Programmfenster?</summary>
+        private bool CoversProgram()
+        {
+            int left = 3000;
+            for (IntPtr h = Native.GetWindow(Handle, 2); h != IntPtr.Zero && left-- > 0; h = Native.GetWindow(h, 2))
+            {
+                if (!Native.IsWindowVisible(h) || Native.IsIconic(h)) continue;
+                if (IsDesktop(h)) return false;
+                if (AppWindows.IsAppWindow(h)) return true;
+            }
+            return false;
+        }
 
         private bool _mayRise = true; // Desktop-Ebene: sonst hebt Windows das Dock bei jedem ungefragten Fokuswechsel nach oben
 

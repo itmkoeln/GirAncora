@@ -2,6 +2,10 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.19.1 (2026-12-25)
+
+- Auf der Ebene „Im Hintergrund halten“ blitzt das Dock beim Wechseln oder Anordnen von Fenstern nicht mehr kurz über anderen Programmen auf / With “Keep in background”, the dock no longer flashes above other programs when you switch or snap windows
+
 ## 1.19.0 (2026-12-25)
 
 - Auf der Ebene „Im Hintergrund halten“ drängt sich das Dock nicht mehr nach vorn, wenn eine Benachrichtigung erscheint oder verschwindet / With “Keep in background”, the dock no longer jumps to the front when a notification appears or disappears

@@ -35,6 +35,14 @@ public static System.IntPtr Oben(int x, int y) { return GetAncestor(WindowFromPo
 [DllImport("user32.dll")] public static extern bool FlashWindow(System.IntPtr fenster, bool an);
 [DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr fenster);
 [DllImport("user32.dll")] public static extern void keybd_event(byte taste, byte scan, int flags, System.IntPtr extra);
+// Wechselt wie beim Arbeiten zwischen Fenstern und zählt, wie oft dabei das Dock zu sehen ist.
+public static string Blitzen(System.IntPtr dock, System.IntPtr a, System.IntPtr b, int x, int y) {
+    int oben = 0, gesamt = 0, male = 0; bool vorher = false, ende = false;
+    var t = new System.Threading.Thread(() => { while (!ende) { bool jetzt = Oben(x, y) == dock; gesamt++; if (jetzt) { oben++; if (!vorher) male++; } vorher = jetzt; } });
+    t.Start();
+    for (int i = 0; i < 40; i++) { SetForegroundWindow(i % 2 == 0 ? a : b); System.Threading.Thread.Sleep(260); }
+    ende = true; t.Join(); return male + "x sichtbar (" + oben + " von " + gesamt + " Proben)";
+}
 public static bool LiegtUnter(System.IntPtr unten, System.IntPtr oben) {
     for (System.IntPtr f = GetWindow(oben, 2); f != System.IntPtr.Zero; f = GetWindow(f, 2)) if (f == unten) return true;
     return false;
@@ -233,6 +241,19 @@ if (-not [Test.Maus]::IsWindowVisible($dock)) { throw 'Das Dock verschwindet bei
 Get-Process notepad -ErrorAction Ignore | Stop-Process -Force
 Stop-Process $prozess; $prozess.WaitForExit()
 Write-Host 'OK: Desktop-Ebene'
+
+# Beim Fensterwechsel darf das Dock auch nicht für ein einzelnes Bild aufblitzen
+$eigene = $Exe; $alt = Join-Path $env:TEMP 'GirAncora-1.19.0-x64.exe'; Invoke-WebRequest 'https://github.com/itmkoeln/GirAncora-Releases/releases/download/v1.19.0/GirAncora-1.19.0-x64.exe' -OutFile $alt
+foreach ($wer in $alt, $eigene) {
+    $Exe = $wer; Starten; $dock = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')
+    Start-Process notepad.exe; Start-Sleep 4; $a = [Test.Maus]::GetForegroundWindow(); [Test.Maus]::ShowWindow($a, 3) | Out-Null
+    $f = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.WindowState = 'Maximized'; `$f.Text = 'Wechselfenster'; `$f.ShowDialog()"
+    foreach ($i in 1..30) { Start-Sleep 1; $b = [Test.Maus]::FindWindow([NullString]::Value, 'Wechselfenster'); if ($b -ne [IntPtr]::Zero) { break } }; [Test.Maus]::ShowWindow($b, 3) | Out-Null; Start-Sleep 2
+    $erg = [Test.Maus]::Blitzen($dock, $a, $b, $mitteX, $mitteY); Write-Host "Blitzen $(Split-Path $wer -Leaf): $erg"
+    if ($wer -eq $eigene -and $erg -notlike '0x*') { Mangel "Beim Fensterwechsel blitzt das Dock auf: $erg" }
+    Stop-Process $f -Force; Get-Process notepad -ErrorAction Ignore | Stop-Process -Force; Stop-Process $prozess; $prozess.WaitForExit(); Start-Sleep 1
+}
+$Exe = $eigene
 
 # Dock aus 1.2.0 ohne Terminal: wird ergänzt, Autostart bleibt wie vom Benutzer gewählt (aus)
 Remove-ItemProperty $run GirAncora -ErrorAction Ignore

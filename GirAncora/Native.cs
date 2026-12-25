@@ -59,8 +59,8 @@ namespace GirAncora
         /// <summary>Legt ein Fenster hinter alle anderen, aber vor den Desktop.</summary>
         public static void SendBehind(IntPtr hwnd)
         {
-            SetWindowPos(hwnd, new IntPtr(-2), 0, 0, 0, 0, 0x1 | 0x2 | 0x10); // nicht mehr "oberstes"
-            SetWindowPos(hwnd, new IntPtr(1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10);
+            // In einem Schritt; "nicht mehr oberstes" (-2) vorweg legte es für ein Bild vor alle normalen Fenster.
+            SetWindowPos(hwnd, new IntPtr(1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10 | 0x200);
         }
 
         [DllImport("user32.dll", EntryPoint = "GetClassNameW", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hwnd, StringBuilder name, int length);
