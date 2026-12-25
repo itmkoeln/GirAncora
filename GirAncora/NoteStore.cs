@@ -59,13 +59,13 @@ namespace GirAncora
 
         private static void ShowAll(bool activate)
         {
-            foreach (Note n in File_.Notes) Show(n);
+            foreach (Note n in File_.Notes) Show(n, quiet: !activate);
             if (activate) Open.LastOrDefault()?.Activate();
         }
 
-        private static NoteForm Show(Note n, bool fresh = false)
+        private static NoteForm Show(Note n, bool fresh = false, bool quiet = false)
         {
-            var f = new NoteForm(n, fresh);
+            var f = new NoteForm(n, fresh, quiet);
             Open.Add(f);
             f.FormClosed += (s, e) => Open.Remove(f);
             f.Show();
@@ -89,7 +89,9 @@ namespace GirAncora
             Settle(n, beside); n.Width = n.Height = 0;
             File_.Notes.Add(n);
             File_.Visible = true;
-            Show(n, beside == null).Activate();
+            NoteForm f = Show(n, beside == null);
+            Native.ForceForeground(f.Handle); // gleich lostippen, auch wenn der Klick aus dem Dock kam, das nie den Fokus hat
+            f.Activate();
             SaveSoon();
         }
 
@@ -258,7 +260,7 @@ namespace GirAncora
         {
             foreach (NoteForm f in Open.ToList()) if (!File_.Notes.Contains(f.Note)) f.Close(); else f.Reload();
             foreach (Note n in File_.Notes.Where(n => n.Width == 0 && n.X == 0 && n.Y == 0)) Settle(n, null);
-            if (File_.Visible) foreach (Note n in File_.Notes.Where(n => Open.All(f => f.Note != n)).ToList()) Show(n);
+            if (File_.Visible) foreach (Note n in File_.Notes.Where(n => Open.All(f => f.Note != n)).ToList()) Show(n, quiet: true);
         }
     }
 

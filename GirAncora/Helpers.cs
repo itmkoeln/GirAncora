@@ -248,11 +248,13 @@ namespace GirAncora
         private readonly Panel _head = new Panel { Dock = DockStyle.Top, Height = 30, Cursor = Cursors.SizeAll };
         private bool _ready;
         /// <summary>Vom Abgleich gebrachte Zettel nehmen niemandem beim Tippen den Fokus.</summary>
-        protected override bool ShowWithoutActivation => true;
+        protected override bool ShowWithoutActivation => _quiet;
+        private readonly bool _quiet;
         private readonly bool _fresh; // neu und nicht neben einem anderen Zettel: neben das Dock
 
-        public NoteForm(Note note, bool fresh = false)
+        public NoteForm(Note note, bool fresh = false, bool quiet = false)
         {
+            _quiet = quiet;
             _fresh = fresh;
             _note = note;
             SuspendLayout();
