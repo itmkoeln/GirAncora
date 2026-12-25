@@ -307,10 +307,12 @@ namespace GirAncora
         /// Der Desktop ist aktiv. Hoch muss das Dock nur, wenn der Desktop es wirklich verdeckt (Win+D); aktiv wird er auch kurz,
         /// wenn eine Benachrichtigung oder ein Fenster verschwindet, und dann läge das Dock sonst über allen Programmen.
         /// </summary>
+        private string _spur; private void Spur(string wo) { IntPtr f = Native.GetForegroundWindow(); string t = $"{wo} front={f} {Native.ClassOf(f)} last={_lastForeground} ondesk={OnDesktop} raised={_raised} may={_mayRise} dlg={DialogOpen} menu={_menuOpen} susp={_suspended} above={DesktopAbove()} top={TopAt(_center)} {Native.ClassOf(TopAt(_center))} ex={Native.GetWindowLong(Handle, -20):X} c={_center}"; if (t == _spur) return; _spur = t; try { System.IO.File.AppendAllText(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "spur.txt"), DateTime.Now.ToString("HH:mm:ss.fff ") + t + "\n"); } catch { } }
+
         private void FollowDesktop()
         {
             // Auch ein schon angehobenes Dock: Windows legt den Desktop bei Win+D mitunter erst danach darüber.
-            if (DesktopAbove() && IsDesktop(TopAt(_center))) { StayOnTop(); return; }
+            if (DesktopAbove() && IsDesktop(TopAt(_center))) { StayOnTop(); Spur("gehoben"); return; }
             if (!_mayRise || _raised) return;
             // Sind rund ums Dock wieder Programme zu sehen, gehört es dahinter.
             Rectangle b = DockBounds;
@@ -542,7 +544,7 @@ namespace GirAncora
                 _giveBack = IntPtr.Zero;
             }
             if (_gesture) { UpdateHot(PointToDock(Cursor.Position)); return; }
-            FollowForeground();
+            Spur("tick"); FollowForeground(); Spur("danach");
             if (_suspended) return;
             TrySwitch();
             RefreshInfo();
