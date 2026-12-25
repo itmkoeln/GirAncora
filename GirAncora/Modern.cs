@@ -234,7 +234,7 @@ namespace GirAncora
                 if (hint || row == 0) plain.Add(row);
                 if (head) plain.Add(row + 1);
                 Padding m = c.Margin;
-                if (column == 1) { c.Anchor = AnchorStyles.Right; int gap = c is FlowLayoutPanel ? 0 : 5; c.Margin = new Padding(m.Left, Math.Max(gap, m.Top), 14, Math.Max(gap, m.Bottom)); }
+                if (column == 1) { c.Anchor = AnchorStyles.Right; int gap = c is FlowLayoutPanel ? 2 : 5; c.Margin = new Padding(m.Left, Math.Max(gap, m.Top), 14, Math.Max(gap, m.Bottom)); }
                 else c.Margin = new Padding(Math.Max(16, m.Left), hint ? 0 : head ? 12 : Math.Max(7, m.Top), 16, hint ? 9 : head ? 4 : Math.Max(7, m.Bottom));
                 if (hint) c.MaximumSize = new Size(560, 0);
             }
