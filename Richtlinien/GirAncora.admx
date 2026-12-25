@@ -63,6 +63,12 @@
       <enabledValue><decimal value="1" /></enabledValue>
       <disabledValue><delete /></disabledValue>
     </policy>
+    <policy name="DisableTasks" class="Both" displayName="$(string.DisableTasks)" explainText="$(string.DisableTasks_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableTasks">
+      <parentCategory ref="Features" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><delete /></disabledValue>
+    </policy>
     <policy name="DisableDataFolder" class="Both" displayName="$(string.DisableDataFolder)" explainText="$(string.DisableDataFolder_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableDataFolder">
       <parentCategory ref="Features" />
       <supportedOn ref="Win10" />

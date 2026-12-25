@@ -612,6 +612,87 @@ if (-not (Test-Path $wetterdatei)) { Write-Host '::warning::MET Norway war vom B
 }
 Beenden; Remove-Item $ics, $wetterdatei -Force -ErrorAction Ignore
 
+# Aufgaben: per Suche eintragen, Zahl am Symbol, im Ring abhaken, Erinnerung, gemeinsame Liste, CalDAV
+Add-Type -Name Gdi -Namespace Test -MemberDefinition '[DllImport("user32.dll")] public static extern int GetGuiResources(IntPtr p, int kind);' -ErrorAction Ignore
+function Namen { @($ui.FindAll('Children', [Windows.Automation.Condition]::TrueCondition)) | ForEach-Object { $_.Current.Name } }
+function Oberflaeche { [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')) }
+function Knopf($fenster, $name) { $fenster.FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, $name)) }
+function Klick($k) { $r = $k.Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep -Milliseconds 300; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2 }
+$aufgabendock = $agendadock.Replace('Name="Lineal"><Target>Ruler', 'Name="Aufgaben"><Target>Tasks')
+Lokal ''; Remove-Item (Join-Path $daten 'Tasks.xml'), (Join-Path $lokal 'LocalTasks.xml') -Force -ErrorAction Ignore
+$gemeinsam = '<Tasks><List Id="g" Name="Familie" Place="Shared" Changed="2026-01-01T00:00:00Z" /><Task Id="g1" List="g" HasTime="false" Done="false" Changed="2026-01-01T00:00:00Z"><Title>Baum kaufen</Title></Task></Tasks>'
+Set-Content (Join-Path $daten 'Tasks.xml') $gemeinsam -Encoding utf8; Set-Content $datei $aufgabendock -Encoding utf8
+Set-Content (Join-Path $lokal 'LocalTasks.xml') '<Tasks><List Id="l" Name="Aufgaben" Place="Local" Changed="2026-01-01T00:00:00Z" /></Tasks>' -Encoding utf8
+Starten; $gleich = (Get-Date).AddMinutes(2).ToString('HH:mm')
+DockNachVorn; Tippen "{+} Ofen aus $gleich"; Bild 'aufgabe-1-suche'; InsLog 'aufgabe-1-suche'; Tippen '{ENTER}'
+$ui = Oberflaeche; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 2; Druecken 'Aufgaben'; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 1
+$offen = Namen; Write-Host "Aufgaben: $($offen -join ' | ')"; Bild 'aufgabe-2-ring'; InsLog 'aufgabe-2-ring'
+if (-not ($offen -like 'Ofen aus*') -or $offen -notcontains 'Baum kaufen') { Mangel 'Im Aufgaben-Ring fehlt etwas.' } else { Write-Host 'OK: Aufgabe über die Suche' }
+if ($offen -contains 'Baum kaufen') { Druecken 'Baum kaufen'; Start-Sleep 2; Bild 'aufgabe-3-erledigt'; InsLog 'aufgabe-3-erledigt'
+    if ((Get-Content (Join-Path $daten 'Tasks.xml') -Raw) -notmatch 'Id="g1"[^>]*Done="true"') { Mangel 'Abhaken im Ring kommt nicht im Datenordner an.' } else { Write-Host 'OK: Abhaken im Datenordner' } }
+$h = [IntPtr]::Zero; foreach ($i in 1..80) { $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'TaskDueTitle')); if ($h -ne [IntPtr]::Zero) { break }; Start-Sleep 2 }
+if ($h -eq [IntPtr]::Zero) { Mangel 'Die Erinnerung an die Aufgabe fehlt.' } else { Start-Sleep 1; Bild 'aufgabe-4-erinnerung'; InsLog 'aufgabe-4-erinnerung'; if ([Test.Maus]::Beschriftungen($h) -match 'Ofen') { Mangel 'Die Erinnerung verrät die Aufgabe ohne Maus.' } else { Write-Host 'OK: Aufgaben-Erinnerung' }
+    Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'TaskDone')); Start-Sleep 1
+    if ((Get-Content (Join-Path $lokal 'LocalTasks.xml') -Raw) -notmatch 'Done="true"') { Mangel 'Erledigt in der Erinnerung wirkt nicht.' } }
+[Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x10, 0x54)); Start-Sleep 2; Tippen 'Blumen giessen morgen 8:00{ENTER}'; Pruefen 'aufgabe-5-fenster'; InsLog 'aufgabe-5-fenster'; Fenster (Text 'de' 'HelperTasks') | Out-Null
+if ((Get-Content (Join-Path $lokal 'LocalTasks.xml') -Raw) -notmatch 'Blumen giessen</Title>\s*<Due>') { Mangel 'Die Tastenkombination führt nicht in das Eingabefeld.' } else { Write-Host 'OK: Aufgabe per Tastenkombination' }
+Beenden
+
+# CalDAV gegen einen eigenen Radicale-Server auf dem Build-Rechner
+$rad = Join-Path $env:TEMP 'radicale-test'; Remove-Item $rad -Recurse -Force -ErrorAction Ignore; New-Item -ItemType Directory -Force "$rad/col" | Out-Null
+python -m pip install --quiet --disable-pip-version-check 'radicale==3.5.4' 2>&1 | Select-Object -Last 2 | Out-Host
+Set-Content "$rad/users" 'itm:geheim' -Encoding ascii -NoNewline
+Set-Content "$rad/config" "[server]`nhosts = 127.0.0.1:5232`n[auth]`ntype = htpasswd`nhtpasswd_filename = $($rad -replace '\\','/')/users`nhtpasswd_encryption = plain`n[storage]`nfilesystem_folder = $($rad -replace '\\','/')/col" -Encoding ascii
+$server = Start-Process python -ArgumentList '-m', 'radicale', '--config', "$rad/config" -PassThru -WindowStyle Hidden; Start-Sleep 5
+$kopf = @{ Authorization = 'Basic ' + [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes('itm:geheim')) }; $u = 'http://127.0.0.1:5232/itm'
+function Dav($art, $pfad, $inhalt, $typ) { Invoke-WebRequest "$u/$pfad" -CustomMethod $art -Headers $kopf -Body $inhalt -ContentType $typ -SkipHttpErrorCheck -TimeoutSec 10 }
+$da = $false; try { $da = (Dav 'PROPFIND' '' '' 'application/xml').StatusCode -lt 500 } catch { Write-Host $_ }
+if (-not $da) { Write-Host '::warning::Der CalDAV-Testserver läuft nicht, CalDAV ungeprüft.' } else {
+    foreach ($p in @('kal', 'Privat', 'VEVENT'), @('auf', 'Einkauf', 'VTODO')) { Dav 'MKCALENDAR' "$($p[0])/" "<C:mkcalendar xmlns:D=`"DAV:`" xmlns:C=`"urn:ietf:params:xml:ns:caldav`"><D:set><D:prop><D:displayname>$($p[1])</D:displayname><C:supported-calendar-component-set><C:comp name=`"$($p[2])`"/></C:supported-calendar-component-set></D:prop></D:set></C:mkcalendar>" 'application/xml' | Out-Null }
+    Dav 'PUT' 'kal/a.ics' (@('BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:x', 'BEGIN:VEVENT', 'UID:a', "DTSTAMP:$(& $utc 0)", "DTSTART:$(& $utc 60)", "DTEND:$(& $utc 90)", 'SUMMARY:Vom Server', 'END:VEVENT', 'END:VCALENDAR', '') -join "`r`n") 'text/calendar' | Out-Null
+    Dav 'PUT' 'auf/b.ics' (@('BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:x', 'BEGIN:VTODO', 'UID:b', "DTSTAMP:$(& $utc 0)", 'SUMMARY:Brot kaufen', 'END:VTODO', 'END:VCALENDAR', '') -join "`r`n") 'text/calendar' | Out-Null
+    Lokal ''; Remove-Item (Join-Path $daten 'Tasks.xml') -Force -ErrorAction Ignore; Starten
+    [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x10, 0x54)); Start-Sleep 2
+    $f = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'HelperTasks'))); Klick (Knopf $f (Text 'de' 'TaskLists')); Tippen '{DOWN}{DOWN}{DOWN}{ENTER}'
+    Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'DavTitle')))) 'Nextcloud')
+    Tippen '^a'; Tippen 'http://127.0.0.1:5232/{TAB}itm{TAB}geheim{ENTER}'; Start-Sleep 3; Pruefen 'aufgabe-6-verbinden'; InsLog 'aufgabe-6-verbinden'; Tippen '{ENTER}'; Start-Sleep 5
+    Pruefen 'aufgabe-7-server'; InsLog 'aufgabe-7-server'; $f = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HelperTasks')); if ($f -ne [IntPtr]::Zero) { [Test.Maus]::SendMessage($f, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
+    $ui = Oberflaeche; Druecken 'Aufgaben'; $offen = Namen; Write-Host "Vom Server: $($offen -join ' | ')"
+    if ($offen -notcontains 'Brot kaufen') { Mangel 'Die Aufgabe vom CalDAV-Server fehlt.' } else {
+        Druecken 'Brot kaufen'; Start-Sleep 3
+        if ((Dav 'GET' 'auf/b.ics' $null 'text/calendar').Content -notmatch 'STATUS:COMPLETED') { Mangel 'Abhaken kommt nicht auf dem CalDAV-Server an.' } else { Write-Host 'OK: CalDAV-Aufgaben' } }
+    Zu; DockNachVorn; Tippen '{ESC}'; $ui = Oberflaeche; Druecken 'Kalender'; $termine = Namen
+    if ($termine -notcontains 'Vom Server') { Mangel "Der Termin vom CalDAV-Server fehlt: $($termine -join ' | ')" } else { Write-Host 'OK: CalDAV-Kalender' }
+    if ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -match 'geheim') { Mangel 'Das Kennwort steht im Klartext in der Datei.' }
+    Beenden
+}
+if ($server -and -not $server.HasExited) { Stop-Process $server -Force }; Remove-Item (Join-Path $daten 'Tasks.xml'), (Join-Path $lokal 'LocalTasks.xml') -Force -ErrorAction Ignore
+
+# Tempo und Speicher, zum Vergleich auch die vorige Version und andere Einstellungen der Laufzeit
+function Messen($name, $programm, $umgebung) {
+    Lokal ''; Set-Content $datei $agendadock -Encoding utf8
+    foreach ($e in $umgebung.Keys) { Set-Item "env:$e" $umgebung[$e] }
+    $uhr = [Diagnostics.Stopwatch]::StartNew(); $script:prozess = Start-Process (Resolve-Path $programm) -PassThru
+    foreach ($e in $umgebung.Keys) { Remove-Item "env:$e" }
+    while ([Test.Maus]::SichtbareFenster($prozess.Id) -lt 1 -and $uhr.ElapsedMilliseconds -lt 30000) { Start-Sleep -Milliseconds 20 }
+    $start = $uhr.ElapsedMilliseconds; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 12
+    $prozess.Refresh(); $m1 = $prozess.PrivateMemorySize64 / 1MB; $g1 = [Test.Gdi]::GetGuiResources($prozess.Handle, 0); $c = $prozess.TotalProcessorTime; Start-Sleep 20; $prozess.Refresh(); $cpu = ($prozess.TotalProcessorTime - $c).TotalMilliseconds / 200
+    foreach ($i in 1..15) { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep -Milliseconds 700 }; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2
+    foreach ($i in 1..3) { Menue 3; Zu; Zu }; Start-Sleep 12
+    $prozess.Refresh(); $m2 = $prozess.PrivateMemorySize64 / 1MB; $g2 = [Test.Gdi]::GetGuiResources($prozess.Handle, 0)
+    Write-Host ("MESSUNG {0,-22} Start {1,5} ms | Speicher {2,4:N0} MB, nach Benutzung {3,4:N0} MB | GDI {4} -> {5} | Leerlauf {6:N2} % eines Kerns | Threads {7} | Handles {8}" -f $name, $start, $m1, $m2, $g1, $g2, $cpu, $prozess.Threads.Count, $prozess.HandleCount)
+    Beenden; [pscustomobject]@{ Speicher = $m2; Leerlauf = $cpu; Gdi = $g2 - $g1 }
+}
+$jetzt = Messen 'diese Version' $Exe @{}
+if ($jetzt.Leerlauf -gt 3 -or $jetzt.Gdi -gt 60) { Mangel 'Zu viel Last im Leerlauf oder GDI-Objekte bleiben liegen.' }
+try {
+    $alt = Join-Path $env:TEMP 'alt.exe'; Invoke-WebRequest 'https://github.com/itmkoeln/GirAncora-Releases/releases/download/v1.15.0/GirAncora-1.15.0-x64.exe' -OutFile $alt -TimeoutSec 120
+    Messen '1.15.0' $alt @{} | Out-Null
+} catch { Write-Host "Vergleich mit 1.15.0 nicht möglich: $_" }
+Messen 'ohne parallelen GC' $Exe @{ DOTNET_gcConcurrent = '0' } | Out-Null
+Messen 'sparsam 5' $Exe @{ DOTNET_gcConcurrent = '0'; DOTNET_GCConserveMemory = '5' } | Out-Null
+Messen 'ohne PGO' $Exe @{ DOTNET_gcConcurrent = '0'; DOTNET_TieredPGO = '0' } | Out-Null
+
 # Glas: was sich hinter dem Dock ändert, scheint unscharf durch, und das Dock bleibt auf Bildschirmfotos
 function Farbe($x, $y) { $b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($x, $y, 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); $c }
 function Flaeche($farbe) { Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.StartPosition = 'Manual'; `$f.SetBounds(60, 20, 900, 680); `$f.BackColor = '$farbe'; `$f.Text = 'Flaeche'; `$f.Add_Shown({ `$f.Activate() }); `$f.ShowDialog()" }

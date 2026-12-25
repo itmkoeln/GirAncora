@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.16.0 (2026-12-25)
+
+- Aufgaben: mehrere Listen auf diesem PC, im Datenordner oder auf einem CalDAV-Server wie Nextcloud und Synology, mit Fälligkeit, Wiederholung und Erinnerung / Tasks: several lists on this PC, in the data folder or on a CalDAV server such as Nextcloud and Synology, with due dates, repetition and reminders
+- Aufgaben schnell eintragen: in der Dock-Suche mit +, im Fenster oder überall mit Strg+Alt+Umschalt+T; „Zahnarzt morgen 14:00“ wird verstanden, abgehakt wird direkt im Ring / Add tasks quickly: in the dock search with +, in the window or anywhere with Ctrl+Alt+Shift+T; “Dentist tomorrow 14:00” is understood, and you tick them off right in the ring
+- Kalender direkt von Nextcloud, iCloud, Synology und anderen CalDAV-Servern, nur lesend; das App-Kennwort liegt verschlüsselt auf dem PC / Calendars directly from Nextcloud, iCloud, Synology and other CalDAV servers, read-only; the app password is stored encrypted on the PC
+- Die Ortsliste fürs Wetter bleibt nicht mehr im Arbeitsspeicher / The place list for the weather no longer stays in memory
+
 ## 1.15.0 (2026-12-25)
 
 - Wetter: Temperatur in der Mitte, eigenes Symbol, 7-Tage-Ring und Fenster mit Regen, Wind, Sonne und UV; Ort selbst wählen oder von Windows, erst nach deiner Zustimmung (Daten: MET Norway) / Weather: temperature in the center, its own icon, 7-day ring and a window with rain, wind, sun and UV; choose the location yourself or use Windows, only with your consent (data: MET Norway)

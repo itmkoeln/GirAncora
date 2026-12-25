@@ -54,7 +54,7 @@ namespace GirAncora
     /// </summary>
     internal sealed class Policy
     {
-        public const string Import = "Import", CustomItems = "CustomItems", Updates = "Updates", Currency = "Currency", Weather = "Weather", Calendar = "Calendar", DataFolder = "DataFolder", SystemPrefix = "System:";
+        public const string Import = "Import", CustomItems = "CustomItems", Updates = "Updates", Currency = "Currency", Weather = "Weather", Calendar = "Calendar", Tasks = "Tasks", DataFolder = "DataFolder", SystemPrefix = "System:";
         private const string KeyPath = @"Software\Policies\itmkoeln\GirAncora";
 
         public static Policy Current { get; private set; } = Read();
@@ -124,7 +124,7 @@ namespace GirAncora
             source = source ?? Text("PolicyFile");
             var file = new PolicyFile { OwnDocks = Text("OwnDocks"), LockedSettings = Text("LockedSettings"), Disable = Text("Disable") };
             var off = new List<string> { file.Disable };
-            foreach (string feature in new[] { Import, CustomItems, Updates, Currency, Weather, Calendar, DataFolder }) if (Text("Disable" + feature) == "1") off.Add(feature);
+            foreach (string feature in new[] { Import, CustomItems, Updates, Currency, Weather, Calendar, Tasks, DataFolder }) if (Text("Disable" + feature) == "1") off.Add(feature);
             string actions = Text("DisableSystemActions");
             if (actions != null) off.AddRange(actions.Split(';').Select(a => SystemPrefix + a.Trim()));
             file.Disable = string.Join(";", off.Where(o => !string.IsNullOrWhiteSpace(o)));

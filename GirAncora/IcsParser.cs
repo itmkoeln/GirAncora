@@ -16,7 +16,7 @@ namespace GirAncora
     }
 
     /// <summary>Kalender im iCalendar-Format (RFC 5545) samt Serien, Ausnahmen und Zeitzonen.</summary>
-    internal static class IcsParser
+    internal static partial class IcsParser
     {
         private sealed class Line { public string Name, Value; public Dictionary<string, string> Args = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase); }
         private sealed class Entry

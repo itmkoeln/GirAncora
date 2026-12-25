@@ -227,13 +227,13 @@ namespace GirAncora
     internal static class CityList
     {
         private sealed class Entry { public string Name, Country; public double Lat, Lon; public string[] Other; }
-        private static List<Entry> _all;
+        private static readonly WeakReference<List<Entry>> Cached = new WeakReference<List<Entry>>(null); // braucht gut 20 MB, deshalb nicht dauerhaft halten
 
         private static List<Entry> All
         {
             get
             {
-                if (_all != null) return _all;
+                if (Cached.TryGetTarget(out List<Entry> known)) return known;
                 var list = new List<Entry>(70000);
                 using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("Orte.txt.gz"))
                 using (var r = new StreamReader(new GZipStream(s, CompressionMode.Decompress), Encoding.UTF8))
@@ -243,7 +243,8 @@ namespace GirAncora
                         if (p.Length < 4) continue;
                         list.Add(new Entry { Name = p[0], Country = p[1], Lat = double.Parse(p[2], CultureInfo.InvariantCulture), Lon = double.Parse(p[3], CultureInfo.InvariantCulture), Other = p.Length > 4 ? p[4].Split(';') : Array.Empty<string>() });
                     }
-                return _all = list;
+                Cached.SetTarget(list);
+                return list;
             }
         }
 

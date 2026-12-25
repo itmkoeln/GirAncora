@@ -481,6 +481,59 @@
   <data name="MinutesBefore" xml:space="preserve"><value>{0} min prima</value></data>
   <data name="ReminderTitle" xml:space="preserve"><value>Evento</value></data>
   <data name="ReminderText" xml:space="preserve"><value>Evento alle {0}</value></data>
+  <data name="HelperTasks" xml:space="preserve"><value>Attività</value></data>
+  <data name="ActionNewTask" xml:space="preserve"><value>Aggiungi un'attività (ovunque)</value></data>
+  <data name="TaskNew" xml:space="preserve"><value>Nuova attività</value></data>
+  <data name="TaskAdd" xml:space="preserve"><value>Aggiungi</value></data>
+  <data name="TaskHint" xml:space="preserve"><value>Con scadenza: «Chiamare il dentista domani 14:00». Nella ricerca del dock un'attività inizia con +.</value></data>
+  <data name="TaskAll" xml:space="preserve"><value>Tutti gli elenchi</value></data>
+  <data name="TaskLists" xml:space="preserve"><value>Elenchi…</value></data>
+  <data name="TaskOnPc" xml:space="preserve"><value>questo PC</value></data>
+  <data name="TaskInFolder" xml:space="preserve"><value>cartella dati</value></data>
+  <data name="TaskListPc" xml:space="preserve"><value>Nuovo elenco su questo PC…</value></data>
+  <data name="TaskListFolder" xml:space="preserve"><value>Nuovo elenco nella cartella dati (tutti i PC)…</value></data>
+  <data name="TaskListDav" xml:space="preserve"><value>Nextcloud, Synology o altro server…</value></data>
+  <data name="TaskListName" xml:space="preserve"><value>Nome dell'elenco</value></data>
+  <data name="TaskListRename" xml:space="preserve"><value>Rinomina elenco…</value></data>
+  <data name="TaskListDelete" xml:space="preserve"><value>Elimina elenco…</value></data>
+  <data name="TaskListDetach" xml:space="preserve"><value>Scollega elenco…</value></data>
+  <data name="TaskListDeleteQuestion" xml:space="preserve"><value>Eliminare «{0}» e tutte le sue attività?</value></data>
+  <data name="TaskListDetachQuestion" xml:space="preserve"><value>Rimuovere «{0}» da GirAncora? Sul server resta tutto.</value></data>
+  <data name="TaskListGone" xml:space="preserve"><value>Questo elenco non esiste più.</value></data>
+  <data name="TaskShowDone" xml:space="preserve"><value>Mostra completate</value></data>
+  <data name="TaskReminders" xml:space="preserve"><value>Ricorda le scadenze</value></data>
+  <data name="TaskNone" xml:space="preserve"><value>Niente da fare.</value></data>
+  <data name="TaskEdit" xml:space="preserve"><value>Modifica attività</value></data>
+  <data name="TaskDue" xml:space="preserve"><value>Scadenza</value></data>
+  <data name="TaskTime" xml:space="preserve"><value>Ora</value></data>
+  <data name="TaskRepeat" xml:space="preserve"><value>Ripeti</value></data>
+  <data name="TaskRules" xml:space="preserve"><value>mai;ogni giorno;dal lunedì al venerdì;ogni settimana;ogni due settimane;ogni mese;ogni anno</value></data>
+  <data name="TaskRuleOther" xml:space="preserve"><value>altro (dal server)</value></data>
+  <data name="TaskDelete" xml:space="preserve"><value>Elimina</value></data>
+  <data name="TaskDueTitle" xml:space="preserve"><value>Attività in scadenza</value></data>
+  <data name="TaskDone" xml:space="preserve"><value>Fatto</value></data>
+  <data name="TaskLater" xml:space="preserve"><value>Tra 1 ora</value></data>
+  <data name="TaskNext" xml:space="preserve"><value>Prossima volta: {0}</value></data>
+  <data name="TaskWindow" xml:space="preserve"><value>Finestra attività</value></data>
+  <data name="TaskAdded" xml:space="preserve"><value>Aggiunta a {0}</value></data>
+  <data name="CalendarAddDav" xml:space="preserve"><value>Server CalDAV…</value></data>
+  <data name="DavTitle" xml:space="preserve"><value>Connetti a un server CalDAV</value></data>
+  <data name="DavHint" xml:space="preserve"><value>Usa una password per app invece di quella normale: Nextcloud in Impostazioni &gt; Sicurezza, iCloud in account.apple.com &gt; Password specifiche per le app. Viene salvata cifrata su questo PC.</value></data>
+  <data name="DavServer" xml:space="preserve"><value>Server</value></data>
+  <data name="DavUser" xml:space="preserve"><value>Nome utente</value></data>
+  <data name="DavPassword" xml:space="preserve"><value>Password per app</value></data>
+  <data name="DavSearch" xml:space="preserve"><value>Cerca</value></data>
+  <data name="DavSearching" xml:space="preserve"><value>Ricerca…</value></data>
+  <data name="DavChoose" xml:space="preserve"><value>Cosa deve usare GirAncora? Gli eventi vengono solo letti, le attività anche modificate.</value></data>
+  <data name="DavNothing" xml:space="preserve"><value>Nessun calendario o elenco attività trovato qui.</value></data>
+  <data name="DavBadAddress" xml:space="preserve"><value>L'indirizzo deve iniziare con https://, altrimenti la password sarebbe leggibile in rete.</value></data>
+  <data name="DavLogin" xml:space="preserve"><value>Nome utente o password errati.</value></data>
+  <data name="DavOtherServer" xml:space="preserve"><value>Il server reindirizza a {0}. GirAncora non invia lì la tua password.</value></data>
+  <data name="DavCertificate" xml:space="preserve"><value>Windows non considera attendibile il certificato di questo server.</value></data>
+  <data name="DavTrustQuestion" xml:space="preserve"><value>Windows non considera attendibile il certificato di questo server. È normale per un NAS nella propria rete, ma un segnale d'allarme per un server su Internet.\n\nImpronta (SHA-256):\n{0}\n\nConsiderare attendibile proprio questo certificato?</value></data>
+  <data name="DavChanged" xml:space="preserve"><value>Nel frattempo l'attività è stata modificata altrove. Ora vedi il nuovo stato.</value></data>
+  <data name="DavReadOnly" xml:space="preserve"><value>Questo elenco è di sola lettura.</value></data>
+  <data name="DavApple" xml:space="preserve"><value>I Promemoria di Apple non sono raggiungibili in questo modo.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>
