@@ -221,7 +221,7 @@
   <data name="SetupDone" xml:space="preserve"><value>Iniziamo</value></data>
   <data name="UpdateCheck" xml:space="preserve"><value>Cerca nuove versioni</value></data>
   <data name="UpdateAvailable" xml:space="preserve"><value>È disponibile la versione {0}</value></data>
-  <data name="UpdateClick" xml:space="preserve"><value>Fai clic qui per aprire la pagina di download.</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Fai clic qui per vederla e installarla.</value></data>
   <data name="ReportMenu" xml:space="preserve"><value>Segnala un problema…</value></data>
   <data name="ReportTitle" xml:space="preserve"><value>Segnala un problema</value></data>
   <data name="ReportHint" xml:space="preserve"><value>Questi dati aiutano a trovare il problema. Leggili ed elimina ciò che non vuoi condividere. Vengono copiati negli appunti; incollali nel modulo su GitHub. La segnalazione è pubblica.</value></data>
@@ -580,6 +580,22 @@
   <data name="MonitorMix" xml:space="preserve"><value>Combinazione</value></data>
   <data name="MonitorMixHint" xml:space="preserve"><value>Da sinistra a destra, ad esempio 1/2/1. 0 = nessun dock, a = automatico.</value></data>
   <data name="MonitorNewDock" xml:space="preserve"><value>(nuovo dock)</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Nuova versione</value></data>
+  <data name="UpdateInstalled" xml:space="preserve"><value>Installata: {0}</value></data>
+  <data name="UpdateHow" xml:space="preserve"><value>GirAncora scarica la nuova versione da GitHub, la verifica con il checksum e si riavvia. Dock e impostazioni restano.</value></data>
+  <data name="UpdateManual" xml:space="preserve"><value>La cartella del programma è protetta da scrittura. Scarica la nuova versione dalla pagina di download.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Aggiorna ora</value></data>
+  <data name="UpdatePage" xml:space="preserve"><value>Pagina di download</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Più tardi</value></data>
+  <data name="UpdateLoading" xml:space="preserve"><value>Download in corso…</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>Installazione…</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Non ha funzionato, non è stato modificato nulla.</value></data>
+  <data name="UpdateNoFile" xml:space="preserve"><value>Non esiste un checksum per {0}.</value></data>
+  <data name="UpdateBroken" xml:space="preserve"><value>Il file non corrisponde al checksum della release ed è stato scartato.</value></data>
+  <data name="DockShare" xml:space="preserve"><value>Condividi questo dock…</value></data>
+  <data name="DockImportMenu" xml:space="preserve"><value>Aggiungi dock da file…</value></data>
+  <data name="DockImport" xml:space="preserve"><value>Aggiungi dock</value></data>
+  <data name="DockImportHint" xml:space="preserve"><value>Aggiungi solo dock di persone di cui ti fidi: un clic su una voce avvia proprio ciò che è indicato qui. «Esegui come amministratore» non viene ripreso.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

@@ -221,7 +221,7 @@
   <data name="SetupDone" xml:space="preserve"><value>Başlayalım</value></data>
   <data name="UpdateCheck" xml:space="preserve"><value>Yeni sürümleri denetle</value></data>
   <data name="UpdateAvailable" xml:space="preserve"><value>Sürüm {0} çıktı</value></data>
-  <data name="UpdateClick" xml:space="preserve"><value>İndirme sayfasını açmak için buraya tıklayın.</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Görmek ve yüklemek için buraya tıklayın.</value></data>
   <data name="ReportMenu" xml:space="preserve"><value>Sorun bildir…</value></data>
   <data name="ReportTitle" xml:space="preserve"><value>Sorun bildir</value></data>
   <data name="ReportHint" xml:space="preserve"><value>Bu bilgiler sorunu bulmaya yardımcı olur. Okuyun ve paylaşmak istemediklerinizi silin. Panoya kopyalanır; GitHub'daki forma yapıştırın. Rapor orada herkese açıktır.</value></data>
@@ -580,6 +580,22 @@
   <data name="MonitorMix" xml:space="preserve"><value>Birleşim</value></data>
   <data name="MonitorMixHint" xml:space="preserve"><value>Soldan sağa, örneğin 1/2/1. 0 = dock yok, a = otomatik.</value></data>
   <data name="MonitorNewDock" xml:space="preserve"><value>(yeni dock)</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Yeni sürüm</value></data>
+  <data name="UpdateInstalled" xml:space="preserve"><value>Yüklü: {0}</value></data>
+  <data name="UpdateHow" xml:space="preserve"><value>GirAncora yeni sürümü GitHub'dan indirir, sağlama toplamıyla denetler ve yeniden başlar. Dock'larınız ve ayarlarınız korunur.</value></data>
+  <data name="UpdateManual" xml:space="preserve"><value>Programın klasörü yazmaya karşı korumalı. Yeni sürümü lütfen indirme sayfasından alın.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Şimdi güncelle</value></data>
+  <data name="UpdatePage" xml:space="preserve"><value>İndirme sayfası</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Daha sonra</value></data>
+  <data name="UpdateLoading" xml:space="preserve"><value>İndiriliyor…</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>Yükleniyor…</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Olmadı, hiçbir şey değiştirilmedi.</value></data>
+  <data name="UpdateNoFile" xml:space="preserve"><value>{0} için sağlama toplamı yok.</value></data>
+  <data name="UpdateBroken" xml:space="preserve"><value>Dosya sürümün sağlama toplamıyla eşleşmiyor ve atıldı.</value></data>
+  <data name="DockShare" xml:space="preserve"><value>Bu dock'u paylaş…</value></data>
+  <data name="DockImportMenu" xml:space="preserve"><value>Dosyadan dock ekle…</value></data>
+  <data name="DockImport" xml:space="preserve"><value>Dock ekle</value></data>
+  <data name="DockImportHint" xml:space="preserve"><value>Yalnızca güvendiğiniz kişilerin dock'larını ekleyin: bir girdiye tıklamak tam olarak burada yazanı başlatır. “Yönetici olarak çalıştır” aktarılmaz.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

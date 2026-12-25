@@ -221,7 +221,7 @@
   <data name="SetupDone" xml:space="preserve"><value>Let's go</value></data>
   <data name="UpdateCheck" xml:space="preserve"><value>Check for new versions</value></data>
   <data name="UpdateAvailable" xml:space="preserve"><value>Version {0} is available</value></data>
-  <data name="UpdateClick" xml:space="preserve"><value>Click here to open the download page.</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Click here to view and install it.</value></data>
   <data name="ReportMenu" xml:space="preserve"><value>Report a problem…</value></data>
   <data name="ReportTitle" xml:space="preserve"><value>Report a problem</value></data>
   <data name="ReportHint" xml:space="preserve"><value>These details help to find the problem. Read them and delete anything you do not want to share. They are copied to the clipboard; paste them into the form on GitHub. The report is public there.</value></data>
@@ -580,6 +580,22 @@
   <data name="MonitorMix" xml:space="preserve"><value>Combination</value></data>
   <data name="MonitorMixHint" xml:space="preserve"><value>From left to right, for example 1/2/1. 0 = no dock, a = automatic.</value></data>
   <data name="MonitorNewDock" xml:space="preserve"><value>(new dock)</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>New version</value></data>
+  <data name="UpdateInstalled" xml:space="preserve"><value>Installed: {0}</value></data>
+  <data name="UpdateHow" xml:space="preserve"><value>GirAncora downloads the new version from GitHub, checks it against the checksum and restarts. Your docks and settings are kept.</value></data>
+  <data name="UpdateManual" xml:space="preserve"><value>The program's folder is write-protected. Please get the new version from the download page.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Update now</value></data>
+  <data name="UpdatePage" xml:space="preserve"><value>Download page</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Later</value></data>
+  <data name="UpdateLoading" xml:space="preserve"><value>Downloading…</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>Installing…</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>That did not work, nothing was changed.</value></data>
+  <data name="UpdateNoFile" xml:space="preserve"><value>There is no checksum for {0}.</value></data>
+  <data name="UpdateBroken" xml:space="preserve"><value>The file does not match the release's checksum and was discarded.</value></data>
+  <data name="DockShare" xml:space="preserve"><value>Share this dock…</value></data>
+  <data name="DockImportMenu" xml:space="preserve"><value>Add dock from file…</value></data>
+  <data name="DockImport" xml:space="preserve"><value>Add dock</value></data>
+  <data name="DockImportHint" xml:space="preserve"><value>Only add docks from people you trust: clicking an entry starts exactly what is listed here. “Run as administrator” is not carried over.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

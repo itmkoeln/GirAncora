@@ -54,6 +54,13 @@ Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenileri
 - **Pencere taşıma:** simgeye sağ tıklayın veya her yerde sonraki monitör için `Ctrl+Alt+Shift+M` tuşlarına basın.
 
 
+## Dock paylaşma ve güncelleme
+
+**Paylaşma:** ortaya sağ tıklayın, **Dock'lar > Bu dock'u paylaş**. `.girdock` dosyası girdileri ve simgeleri içerir; tuşları, koşulları ve girdi yollarındaki kullanıcı adlarını içermez, eklenen kısayol dosyaları değişmez. Eklemek için: **Dosyadan dock ekle** veya dosyayı dock'a sürükleyin. GirAncora önce her girdinin neyi başlattığını gösterir.
+
+**Tek tıkla güncelleme:** yeni sürüm varsa dock menüsü en üstte gösterir. Tıkladığınızda GirAncora onu GitHub'dan indirir, SHA-256 toplamını sürümünkiyle karşılaştırır ve yeniden başlar.
+
+
 ## Pencere konumları
 
 Her program sabit bir konumda açılabilir: seçtiğiniz monitörde yarı, çeyrek, üçte bir veya özel ölçüler. Öğenin özelliklerinden (sağ tıklama) ayarlayın ya da pencereyi yerleştirip **Geçerli pencere konumunu anımsa** seçeneğini kullanın. Bir **dizi** böylece tüm çalışma alanınızı tek tıklamayla geri getirir.
@@ -125,8 +132,8 @@ Dock'un ortasına sağ tıklayın, **Yardım > Sorun bildir…**. Raporu önce g
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.18.0
-git push origin v1.18.0
+git tag v1.19.0
+git push origin v1.19.0
 ```
 
 ## Çeviri

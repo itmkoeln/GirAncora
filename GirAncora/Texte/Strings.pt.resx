@@ -221,7 +221,7 @@
   <data name="SetupDone" xml:space="preserve"><value>Começar</value></data>
   <data name="UpdateCheck" xml:space="preserve"><value>Procurar novas versões</value></data>
   <data name="UpdateAvailable" xml:space="preserve"><value>Versão {0} disponível</value></data>
-  <data name="UpdateClick" xml:space="preserve"><value>Clique aqui para abrir a página de transferência.</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Clique aqui para a ver e instalar.</value></data>
   <data name="ReportMenu" xml:space="preserve"><value>Comunicar um problema…</value></data>
   <data name="ReportTitle" xml:space="preserve"><value>Comunicar um problema</value></data>
   <data name="ReportHint" xml:space="preserve"><value>Estes dados ajudam a encontrar o problema. Leia-os e apague o que não quiser partilhar. São copiados para a área de transferência; cole-os no formulário do GitHub. O relatório é público.</value></data>
@@ -580,6 +580,22 @@
   <data name="MonitorMix" xml:space="preserve"><value>Combinação</value></data>
   <data name="MonitorMixHint" xml:space="preserve"><value>Da esquerda para a direita, por exemplo 1/2/1. 0 = sem dock, a = automático.</value></data>
   <data name="MonitorNewDock" xml:space="preserve"><value>(novo dock)</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Nova versão</value></data>
+  <data name="UpdateInstalled" xml:space="preserve"><value>Instalada: {0}</value></data>
+  <data name="UpdateHow" xml:space="preserve"><value>O GirAncora transfere a nova versão do GitHub, verifica-a com a soma de verificação e reinicia. Os seus docks e definições mantêm-se.</value></data>
+  <data name="UpdateManual" xml:space="preserve"><value>A pasta do programa está protegida contra escrita. Obtenha a nova versão na página de transferência.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Atualizar agora</value></data>
+  <data name="UpdatePage" xml:space="preserve"><value>Página de transferência</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Mais tarde</value></data>
+  <data name="UpdateLoading" xml:space="preserve"><value>A transferir…</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>A instalar…</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Não funcionou, nada foi alterado.</value></data>
+  <data name="UpdateNoFile" xml:space="preserve"><value>Não há soma de verificação para {0}.</value></data>
+  <data name="UpdateBroken" xml:space="preserve"><value>O ficheiro não corresponde à soma de verificação da versão e foi rejeitado.</value></data>
+  <data name="DockShare" xml:space="preserve"><value>Partilhar este dock…</value></data>
+  <data name="DockImportMenu" xml:space="preserve"><value>Adicionar dock de ficheiro…</value></data>
+  <data name="DockImport" xml:space="preserve"><value>Adicionar dock</value></data>
+  <data name="DockImportHint" xml:space="preserve"><value>Adicione apenas docks de pessoas em quem confia: um clique numa entrada inicia exatamente o que aqui consta. «Executar como administrador» não é mantido.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

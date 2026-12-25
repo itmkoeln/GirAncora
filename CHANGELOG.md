@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.19.0 (2026-12-25)
+
+- Auf der Ebene „Im Hintergrund halten“ drängt sich das Dock nicht mehr nach vorn, wenn eine Benachrichtigung erscheint oder verschwindet / With “Keep in background”, the dock no longer jumps to the front when a notification appears or disappears
+- Update per Klick: GirAncora zeigt, was neu ist, lädt die Version auf Wunsch von GitHub, prüft die Prüfsumme und startet neu. Ohne deinen Klick wird nichts geladen / One-click update: GirAncora shows what is new, downloads the version from GitHub if you want, verifies the checksum and restarts. Nothing is downloaded without your click
+- Docks teilen: ein einzelnes Dock als Datei speichern und bei anderen per Menü oder durch Ziehen einfügen. Vorher siehst du, was jeder Eintrag startet / Share docks: save a single dock as a file and add it elsewhere from the menu or by dragging. You first see what each entry starts
+
 ## 1.18.0 (2026-12-25)
 
 - Mehrere Monitore, egal wie viele: das Dock auf jedem oder nur auf ausgewählten, mit demselben oder einem anderen Inhalt. Die Mischung wählst du oder tippst sie ein, etwa 1/2/1 oder 1/2/3/4; fehlende Docks legt GirAncora an / Any number of monitors: the dock on all or only on selected ones, with the same or different content. Pick the mix or type it, such as 1/2/1 or 1/2/3/4; GirAncora creates missing docks

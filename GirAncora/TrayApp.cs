@@ -61,6 +61,8 @@ namespace GirAncora
             Helpers.Copied += text => _docks.AtMouse.ShowHint(L.T("ColorCopied", text), 2.5);
             Backups.Failed += folder => _ui.Post(_ => _tray.ShowBalloonTip(8000, "GirAncora", L.T("BackupFailed", folder), ToolTipIcon.Warning), null);
 
+            Updater.Exit = () => _ui.Post(_ => ExitThread(), null); // erst das Fenster schließen lassen
+            Updater.CleanUp();
             Helpers.Ui = _ui;
             Alarms.Start();
             Agenda.Start(() => _config.Settings);
@@ -220,8 +222,13 @@ namespace GirAncora
             if (_dock.IsDisposed) return;
             _docks.Each(d => d.ShowUpdateDot());
             if (version == null) return;
-            _balloonClick = Updates.OpenPage;
+            _balloonClick = ShowUpdate;
             _tray.ShowBalloonTip(10000, L.T("UpdateAvailable", version), L.T("UpdateClick"), ToolTipIcon.Info);
+        }
+
+        private void ShowUpdate()
+        {
+            if (Updates.Available is Version v) _dock.RunDialog(() => { using (var form = new UpdateForm(v)) form.ShowDialog(); });
         }
 
         private void OpenSettings(string page = null, DockForm from = null)
@@ -334,12 +341,11 @@ namespace GirAncora
             get { using (RegistryKey k = Registry.CurrentUser.OpenSubKey(RunKey)) return k?.GetValue("GirAncora") != null; }
             set
             {
-                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(RunKey))
-                {
-                    if (value) k.SetValue("GirAncora", "\"" + Environment.ProcessPath + "\" --tray");
-                    else k.DeleteValue("GirAncora", false);
-                }
+                if (value) { Set(Environment.ProcessPath); return; }
+                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(RunKey)) k.DeleteValue("GirAncora", false);
             }
         }
+
+        public static void Set(string exe) { using (RegistryKey k = Registry.CurrentUser.CreateSubKey(RunKey)) k.SetValue("GirAncora", "\"" + exe + "\" --tray"); }
     }
 }
