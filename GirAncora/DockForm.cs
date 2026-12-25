@@ -342,7 +342,7 @@ namespace GirAncora
 
         /// <summary>Gesetzt, wenn Docks auf mehreren Monitoren liegen; null = das eine, frei bewegliche Dock.</summary>
         public MonitorDock Slot { get; private set; }
-        public DockGroup Group { get; set; }
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)] public DockGroup Group { get; set; }
         public string DockId => _dockId;
         public Point Center => _anchor;
         public bool IsGuest => Slot != null && Slot.Guest;
