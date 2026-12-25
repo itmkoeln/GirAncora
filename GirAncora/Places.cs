@@ -106,7 +106,8 @@ namespace GirAncora
             return Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom);
         }
 
-        public static void Apply(IntPtr window, WindowPlace place)
+        /// <summary>false, wenn Windows es nicht zulässt, etwa bei Programmen mit höheren Rechten.</summary>
+        public static bool Apply(IntPtr window, WindowPlace place)
         {
             List<Screen> screens = Screens();
             // Fehlt der Monitor (Notebook unterwegs), nimmt das Fenster den Hauptmonitor.
@@ -115,20 +116,22 @@ namespace GirAncora
             if (Native.IsIconic(window) || Native.IsZoomed(window)) { Native.ShowWindow(window, 9); Thread.Sleep(120); }
             bool sizable = (Native.GetWindowLong(window, -16) & 0x40000) != 0; // WS_THICKFRAME
             const int flags = 0x4 | 0x10; // Reihenfolge und Fokus lassen
+            bool done = false;
             for (int pass = 0; pass < 2; pass++) // zweimal: Beim Wechsel auf einen Monitor mit anderer Skalierung ändert Windows die Größe
             {
                 Native.GetWindowRect(window, out Native.RECT outer);
                 Rectangle seen = VisibleBounds(window);
                 if (!sizable)
                 {
-                    Native.SetWindowPos(window, IntPtr.Zero, to.Left + (to.Width - seen.Width) / 2 - (seen.Left - outer.Left), to.Top + (to.Height - seen.Height) / 2 - (seen.Top - outer.Top), 0, 0, flags | 0x1);
+                    done = Native.SetWindowPos(window, IntPtr.Zero, to.Left + (to.Width - seen.Width) / 2 - (seen.Left - outer.Left), to.Top + (to.Height - seen.Height) / 2 - (seen.Top - outer.Top), 0, 0, flags | 0x1);
                     continue;
                 }
                 int l = to.Left - (seen.Left - outer.Left), t = to.Top - (seen.Top - outer.Top);
-                Native.SetWindowPos(window, IntPtr.Zero, l, t, to.Right + (outer.Right - seen.Right) - l, to.Bottom + (outer.Bottom - seen.Bottom) - t, flags);
+                done = Native.SetWindowPos(window, IntPtr.Zero, l, t, to.Right + (outer.Right - seen.Right) - l, to.Bottom + (outer.Bottom - seen.Bottom) - t, flags);
                 Thread.Sleep(60);
             }
             if (place.Maximized && sizable) Native.ShowWindow(window, 3);
+            return done;
         }
 
         /// <summary>Wartet bis zu 20 s auf das Fenster, das nach dem Start neu dazukommt, und setzt es an seinen Platz. Eigener STA-Thread.</summary>

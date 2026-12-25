@@ -1083,6 +1083,7 @@ namespace GirAncora
                 AfterLaunch(null);
                 return;
             }
+            if (item.Kind == ItemKind.System && Layouts.Is(item.Target)) { ApplyLayout(Layouts.Of(item.Target)); return; }
             if (item.Kind == ItemKind.System) { RunSystem(item); return; }
             if (item.Kind == ItemKind.Sequence) { StartAll(item.Children, !item.StartAgain, item.Name); return; }
             if (item.Kind != ItemKind.Shortcut) { Navigate(item); return; }
@@ -1135,6 +1136,27 @@ namespace GirAncora
         }
 
         /// <summary>Offene Aufgaben als Ring: ein Klick hakt ab. Der letzte Eintrag öffnet das Fenster.</summary>
+        /// <summary>start: fehlende Programme öffnen; von selbst (neue Monitore) wird nur geordnet, was offen ist.</summary>
+        public void ApplyLayout(WindowLayout layout, bool start = true)
+        {
+            if (layout == null) { ShowHint(L.T("LayoutMissing"), 4); return; }
+            Layouts.Apply(layout, start, text => { if (!IsDisposed) BeginInvoke(new Action(() => { if (Visible) ShowHint(text, 3); })); });
+            if (start) AfterLaunch(null);
+        }
+
+        private void EditLayouts(bool addNew)
+        {
+            List<DockItem> items = null;
+            bool canPlace = !Managed && !ReadOnlyView;
+            LayoutsChanging?.Invoke(true);
+            RunDialog(() => { using (var form = new LayoutsForm(_config, addNew, canPlace)) if (form.ShowDialog(Visible ? this : null) == DialogResult.OK) items = form.ForDock; });
+            LayoutsChanging?.Invoke(false);
+            if (items != null && items.Count > 0) AddItems(items);
+        }
+
+        /// <summary>true vor, false nach dem Bearbeiten: Solange sind die Tasten frei, damit sie sich eingeben lassen.</summary>
+        public event Action<bool> LayoutsChanging;
+
         private void OpenTasks(bool ring)
         {
             if (!TaskStore.Allowed) { ShowHint(L.T("Managed"), 3); return; }
@@ -3188,6 +3210,16 @@ namespace GirAncora
                 ToolStripMenuItem choose = AddSubmenu(L.T("MonitorProfileMenu"));
                 foreach (MonitorProfile p in profiles) choose.DropDownItems.Add(Entry(p.Name, () => Group?.UseProfile(p), p.Active));
             }
+            ToolStripItemCollection layouts = AddSubmenu(L.T("LayoutsMenu")).DropDownItems;
+            foreach (WindowLayout l in Layouts.All)
+            {
+                var entry = Entry(l.Name, () => ApplyLayout(l));
+                if (!l.Shortcut.IsEmpty) entry.ShortcutKeyDisplayString = l.Shortcut.ToString();
+                layouts.Add(entry);
+            }
+            if (layouts.Count > 0) layouts.Add(new ToolStripSeparator());
+            layouts.Add(Entry(L.T("LayoutSaveMenu"), () => EditLayouts(true)));
+            if (Layouts.All.Count > 0) layouts.Add(Entry(L.T("LayoutEditMenu"), () => EditLayouts(false)));
             if (Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems))
             {
                 docks.Add(new ToolStripSeparator());

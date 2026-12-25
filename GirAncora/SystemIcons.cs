@@ -42,6 +42,7 @@ namespace GirAncora
                 case Helpers.Picker: return Color.FromArgb(0xA0, 0x35, 0xA8);
                 case Helpers.Tasks: return Color.FromArgb(0x2A, 0x86, 0x4E);
                 case Helpers.Ruler: return Color.FromArgb(0x1E, 0x7B, 0xA0);
+                case string layout when Layouts.Is(layout): return Color.FromArgb(0x3A, 0x5F, 0xCD);
                 default: return action.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal) ? Color.FromArgb(0x5A, 0x66, 0x78) : Color.FromArgb(0x1F, 0x86, 0x5A); // sonst Lautstärke
             }
         }
@@ -174,6 +175,8 @@ namespace GirAncora
                     case Helpers.Ruler:
                         g.DrawPolygon(pen, new[] { P(-28, 12), P(12, -28), P(28, -12), P(-12, 28) });
                         for (int i = 0; i < 4; i++) g.DrawLine(pen, -18 + i * 9, 2 - i * 9, -12 + i * 9 + (i % 2) * 3, 8 - i * 9 + (i % 2) * 3); break;
+                    case string layout when Layouts.Is(layout):
+                        g.DrawRectangle(pen, -27, -22, 54, 44); g.DrawLine(pen, -3, -22, -3, 22); g.DrawLine(pen, -3, 0, 27, 0); break;
                     case Answer:
                         g.DrawLine(pen, -20, -9, 20, -9); g.DrawLine(pen, -20, 9, 20, 9); break;
                     case string page when page.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal):

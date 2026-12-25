@@ -19,7 +19,8 @@ namespace GirAncora
         private readonly System.Windows.Forms.Timer _screens = new System.Windows.Forms.Timer { Interval = 1200 };
         private readonly IconLoader _icons;
         private readonly NotifyIcon _tray;
-        private const int TaskKey = 1000, MoveKey = 1001;
+        private const int TaskKey = 1000, MoveKey = 1001, LayoutKey = 1100;
+        private string _monitorsBefore;
         private readonly HotkeyWindow _hotkey = new HotkeyWindow();
         private readonly SynchronizationContext _ui;
         private readonly RegisteredWaitHandle _showWait, _quitWait;
@@ -53,6 +54,7 @@ namespace GirAncora
                 dock.SettingsPageRequested += page => _ui.Post(_ => OpenSettings(page, dock), null);
                 dock.ExitRequested += ExitThread;
                 dock.Replaced += ApplyAll;
+                dock.LayoutsChanging += editing => { if (editing) _hotkey.Unregister(); else RegisterHotkeys(); };
                 dock.DocksChanged += () => { ApplyTriggers(); _switcher.Reset(); };
                 return dock;
             });
@@ -72,7 +74,7 @@ namespace GirAncora
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _docks.ShowAll(); };
 
-            _hotkey.Pressed += id => { if (id == TaskKey) TaskForm.Open(true); else if (id == MoveKey) WindowPlacer.ToNextMonitor(); else if (id == 1) _docks.Toggle(); else _docks.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
+            _hotkey.Pressed += id => { if (id == TaskKey) TaskForm.Open(true); else if (id == MoveKey) WindowPlacer.ToNextMonitor(); else if (id >= LayoutKey) { if (id - LayoutKey < Layouts.All.Count) _docks.AtMouse.ApplyLayout(Layouts.All[id - LayoutKey]); } else if (id == 1) _docks.Toggle(); else _docks.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
             _switcher = new DockSwitcher(() => _config, _ui, id =>
             {
                 // Bei Docks auf mehreren Monitoren folgen nur die, die auf "automatisch" stehen.
@@ -95,7 +97,8 @@ namespace GirAncora
             _daily.Tick += (s, e) => { CheckUpdates(); ShowTip(); };
             _policyTimer = new System.Threading.Timer(CheckPolicy, null, TimeSpan.FromMinutes(10), TimeSpan.FromMinutes(10));
             _daily.Start();
-            _screens.Tick += (s, e) => { if (_dock.DialogOpen) return; _screens.Stop(); if (!_dock.IsDisposed) _docks.Arrange(); };
+            _screens.Tick += (s, e) => { if (_dock.DialogOpen) return; _screens.Stop(); if (_dock.IsDisposed) return; _docks.Arrange(); string now = MonitorSet(); if (now == _monitorsBefore) return; _monitorsBefore = now; _docks.AutoLayout(); };
+            _monitorsBefore = MonitorSet();
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
             else if (!firstRun && before < 4 && LocalState.Current.TourSeen == TourForm.Edition) { var keys = new ShortcutMap(_config.Settings.Shortcuts); _tray.ShowBalloonTip(15000, L.T("KeysChangedTitle"), L.T("KeysChanged", keys[DockAction.Search], keys[DockAction.EditItem], keys[DockAction.RemoveItem]), ToolTipIcon.Info); }
             else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", HotkeyText()), ToolTipIcon.Info);
@@ -120,6 +123,8 @@ namespace GirAncora
                 || e.Category == UserPreferenceCategory.VisualStyle || e.Category == UserPreferenceCategory.Accessibility)
                 _ui.Post(_ => _docks.Each(d => d.ThemeChanged()), null);
         }
+
+        private static string MonitorSet() { return string.Join("|", Layouts.MonitorsNow().OrderBy(k => k, StringComparer.Ordinal)); }
 
         private string HotkeyText() { return new ShortcutMap(_config.Settings.Shortcuts)[DockAction.ToggleDock].ToString(); }
 
@@ -170,6 +175,9 @@ namespace GirAncora
                     _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", keys[i].ToString()), ToolTipIcon.Warning);
             if (TaskStore.Allowed) RegisterExtra(TaskKey, DockAction.NewTask);
             if (Screen.AllScreens.Length > 1) RegisterExtra(MoveKey, DockAction.NextMonitor);
+            for (int i = 0; i < Layouts.All.Count; i++)
+                if (!_hotkey.Register(LayoutKey + i, Layouts.All[i].Shortcut))
+                    _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", Layouts.All[i].Shortcut.ToString()), ToolTipIcon.Warning);
         }
 
         /// <summary>Ist nur die Voreinstellung belegt, stört eine Warnung mehr, als sie nützt.</summary>

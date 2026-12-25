@@ -596,6 +596,26 @@
   <data name="DockImportMenu" xml:space="preserve"><value>Dock aus Datei einfügen…</value></data>
   <data name="DockImport" xml:space="preserve"><value>Dock einfügen</value></data>
   <data name="DockImportHint" xml:space="preserve"><value>Füge nur Docks von Leuten ein, denen du vertraust: Ein Klick auf einen Eintrag startet genau das, was hier steht. „Als Administrator“ wird nicht übernommen.</value></data>
+  <data name="LayoutsMenu" xml:space="preserve"><value>Fensterlayouts</value></data>
+  <data name="LayoutsTitle" xml:space="preserve"><value>Fensterlayouts</value></data>
+  <data name="LayoutSaveMenu" xml:space="preserve"><value>Jetzige Anordnung speichern…</value></data>
+  <data name="LayoutEditMenu" xml:space="preserve"><value>Layouts verwalten…</value></data>
+  <data name="LayoutNew" xml:space="preserve"><value>Neu</value></data>
+  <data name="LayoutNewName" xml:space="preserve"><value>Layout {0}</value></data>
+  <data name="LayoutKey" xml:space="preserve"><value>Eigene Tastenkombination</value></data>
+  <data name="LayoutAuto" xml:space="preserve"><value>Automatisch anwenden</value></data>
+  <data name="LayoutAutoOff" xml:space="preserve"><value>Nie, nur von Hand</value></data>
+  <data name="LayoutAutoMonitors" xml:space="preserve"><value>Wenn genau diese Monitore angeschlossen werden ({0})</value></data>
+  <data name="LayoutAutoProfile" xml:space="preserve"><value>Mit dem Monitorprofil „{0}“</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>Von selbst werden nur offene Fenster geordnet. Fehlende Programme startet GirAncora, wenn du das Layout selbst aufrufst.</value></data>
+  <data name="LayoutDrop" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="LayoutRefresh" xml:space="preserve"><value>Neu aufnehmen</value></data>
+  <data name="LayoutToDock" xml:space="preserve"><value>Ins Dock legen</value></data>
+  <data name="LayoutsHint" xml:space="preserve"><value>Layouts gelten nur für diesen PC. Minimierte Fenster werden nicht aufgenommen, Fenstertitel nicht gespeichert.</value></data>
+  <data name="LayoutEmpty" xml:space="preserve"><value>Es ist kein Fenster offen, dessen Platz sich speichern lässt.</value></data>
+  <data name="LayoutMissing" xml:space="preserve"><value>Dieses Layout gibt es auf diesem PC nicht.</value></data>
+  <data name="LayoutDone" xml:space="preserve"><value>{0} geordnet, {1} gestartet</value></data>
+  <data name="LayoutFailed" xml:space="preserve"><value>Nicht möglich: {0}</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

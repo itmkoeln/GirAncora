@@ -596,6 +596,26 @@
   <data name="DockImportMenu" xml:space="preserve"><value>Añadir dock desde archivo…</value></data>
   <data name="DockImport" xml:space="preserve"><value>Añadir dock</value></data>
   <data name="DockImportHint" xml:space="preserve"><value>Añade solo docks de personas de confianza: un clic en una entrada inicia exactamente lo que se muestra aquí. «Ejecutar como administrador» no se conserva.</value></data>
+  <data name="LayoutsMenu" xml:space="preserve"><value>Diseños de ventanas</value></data>
+  <data name="LayoutsTitle" xml:space="preserve"><value>Diseños de ventanas</value></data>
+  <data name="LayoutSaveMenu" xml:space="preserve"><value>Guardar la disposición actual…</value></data>
+  <data name="LayoutEditMenu" xml:space="preserve"><value>Administrar diseños…</value></data>
+  <data name="LayoutNew" xml:space="preserve"><value>Nuevo</value></data>
+  <data name="LayoutNewName" xml:space="preserve"><value>Diseño {0}</value></data>
+  <data name="LayoutKey" xml:space="preserve"><value>Atajo propio</value></data>
+  <data name="LayoutAuto" xml:space="preserve"><value>Aplicar automáticamente</value></data>
+  <data name="LayoutAutoOff" xml:space="preserve"><value>Nunca, solo manualmente</value></data>
+  <data name="LayoutAutoMonitors" xml:space="preserve"><value>Cuando se conecten exactamente estos monitores ({0})</value></data>
+  <data name="LayoutAutoProfile" xml:space="preserve"><value>Con el perfil de monitores «{0}»</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>De forma automática solo se ordenan las ventanas abiertas. GirAncora inicia los programas que faltan cuando abres tú el diseño.</value></data>
+  <data name="LayoutDrop" xml:space="preserve"><value>Quitar</value></data>
+  <data name="LayoutRefresh" xml:space="preserve"><value>Capturar de nuevo</value></data>
+  <data name="LayoutToDock" xml:space="preserve"><value>Añadir al dock</value></data>
+  <data name="LayoutsHint" xml:space="preserve"><value>Los diseños solo valen para este PC. No se capturan las ventanas minimizadas ni se guardan los títulos.</value></data>
+  <data name="LayoutEmpty" xml:space="preserve"><value>No hay ninguna ventana abierta cuya posición se pueda guardar.</value></data>
+  <data name="LayoutMissing" xml:space="preserve"><value>Este diseño no existe en este PC.</value></data>
+  <data name="LayoutDone" xml:space="preserve"><value>{0} ordenadas, {1} iniciados</value></data>
+  <data name="LayoutFailed" xml:space="preserve"><value>No es posible: {0}</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

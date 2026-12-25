@@ -253,7 +253,15 @@ namespace GirAncora
             return _config.DockIds().Contains(id) ? id : _config.DefaultId;
         }
 
-        public void UseProfile(MonitorProfile profile) { Monitors.Use(Local, profile); Local.Save(); Arrange(); }
+        public void UseProfile(MonitorProfile profile) { Monitors.Use(Local, profile); Local.Save(); Arrange(); AutoLayout(); }
+
+        /// <summary>Nach einem Wechsel der Monitore oder des Profils die offenen Fenster ordnen, wenn ein Layout dafür vorgesehen ist.</summary>
+        public void AutoLayout()
+        {
+            List<string> now = Layouts.MonitorsNow();
+            WindowLayout layout = Layouts.ForMonitors(Layouts.All, now, Monitors.ProfilesFor(Local, now).Find(p => p.Active)?.Name ?? "");
+            if (layout != null) Main.ApplyLayout(layout, false);
+        }
 
         private void Remove(DockForm d) { _docks.Remove(d); d.Group = null; d.HideDock(); d.Dispose(); }
 

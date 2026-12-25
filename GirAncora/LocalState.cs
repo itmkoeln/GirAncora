@@ -23,6 +23,8 @@ namespace GirAncora
         public System.Collections.Generic.List<MonitorProfile> MonitorProfiles { get; set; } = new System.Collections.Generic.List<MonitorProfile>();
         /// <summary>Zuletzt angeschlossene Monitore.</summary>
         public System.Collections.Generic.List<string> MonitorsSeen { get; set; } = new System.Collections.Generic.List<string>();
+        /// <summary>Gespeicherte Anordnungen der Fenster.</summary>
+        public System.Collections.Generic.List<WindowLayout> Layouts { get; set; } = new System.Collections.Generic.List<WindowLayout>();
         /// <summary>Zuletzt gezeigtes Dock; leer = Standard-Dock.</summary>
         public string ActiveDock { get; set; }
         /// <summary>Prüfsumme des Stands, den dieser PC zuletzt gelesen oder geschrieben hat.</summary>

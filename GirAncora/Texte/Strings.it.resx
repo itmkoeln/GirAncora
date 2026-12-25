@@ -596,6 +596,26 @@
   <data name="DockImportMenu" xml:space="preserve"><value>Aggiungi dock da file…</value></data>
   <data name="DockImport" xml:space="preserve"><value>Aggiungi dock</value></data>
   <data name="DockImportHint" xml:space="preserve"><value>Aggiungi solo dock di persone di cui ti fidi: un clic su una voce avvia proprio ciò che è indicato qui. «Esegui come amministratore» non viene ripreso.</value></data>
+  <data name="LayoutsMenu" xml:space="preserve"><value>Layout delle finestre</value></data>
+  <data name="LayoutsTitle" xml:space="preserve"><value>Layout delle finestre</value></data>
+  <data name="LayoutSaveMenu" xml:space="preserve"><value>Salva la disposizione attuale…</value></data>
+  <data name="LayoutEditMenu" xml:space="preserve"><value>Gestisci layout…</value></data>
+  <data name="LayoutNew" xml:space="preserve"><value>Nuovo</value></data>
+  <data name="LayoutNewName" xml:space="preserve"><value>Layout {0}</value></data>
+  <data name="LayoutKey" xml:space="preserve"><value>Scorciatoia propria</value></data>
+  <data name="LayoutAuto" xml:space="preserve"><value>Applica automaticamente</value></data>
+  <data name="LayoutAutoOff" xml:space="preserve"><value>Mai, solo manualmente</value></data>
+  <data name="LayoutAutoMonitors" xml:space="preserve"><value>Quando vengono collegati esattamente questi monitor ({0})</value></data>
+  <data name="LayoutAutoProfile" xml:space="preserve"><value>Con il profilo monitor “{0}”</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>In automatico vengono disposte solo le finestre aperte. GirAncora avvia i programmi mancanti quando apri tu il layout.</value></data>
+  <data name="LayoutDrop" xml:space="preserve"><value>Rimuovi</value></data>
+  <data name="LayoutRefresh" xml:space="preserve"><value>Acquisisci di nuovo</value></data>
+  <data name="LayoutToDock" xml:space="preserve"><value>Aggiungi al dock</value></data>
+  <data name="LayoutsHint" xml:space="preserve"><value>I layout valgono solo per questo PC. Le finestre ridotte a icona non vengono acquisite e i titoli non vengono salvati.</value></data>
+  <data name="LayoutEmpty" xml:space="preserve"><value>Non c'è alcuna finestra aperta di cui salvare la posizione.</value></data>
+  <data name="LayoutMissing" xml:space="preserve"><value>Questo layout non esiste su questo PC.</value></data>
+  <data name="LayoutDone" xml:space="preserve"><value>{0} disposte, {1} avviati</value></data>
+  <data name="LayoutFailed" xml:space="preserve"><value>Non possibile: {0}</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

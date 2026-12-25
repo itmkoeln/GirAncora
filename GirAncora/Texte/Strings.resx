@@ -596,6 +596,26 @@
   <data name="DockImportMenu" xml:space="preserve"><value>Add dock from file…</value></data>
   <data name="DockImport" xml:space="preserve"><value>Add dock</value></data>
   <data name="DockImportHint" xml:space="preserve"><value>Only add docks from people you trust: clicking an entry starts exactly what is listed here. “Run as administrator” is not carried over.</value></data>
+  <data name="LayoutsMenu" xml:space="preserve"><value>Window layouts</value></data>
+  <data name="LayoutsTitle" xml:space="preserve"><value>Window layouts</value></data>
+  <data name="LayoutSaveMenu" xml:space="preserve"><value>Save current arrangement…</value></data>
+  <data name="LayoutEditMenu" xml:space="preserve"><value>Manage layouts…</value></data>
+  <data name="LayoutNew" xml:space="preserve"><value>New</value></data>
+  <data name="LayoutNewName" xml:space="preserve"><value>Layout {0}</value></data>
+  <data name="LayoutKey" xml:space="preserve"><value>Own shortcut</value></data>
+  <data name="LayoutAuto" xml:space="preserve"><value>Apply automatically</value></data>
+  <data name="LayoutAutoOff" xml:space="preserve"><value>Never, only manually</value></data>
+  <data name="LayoutAutoMonitors" xml:space="preserve"><value>When exactly these monitors are connected ({0})</value></data>
+  <data name="LayoutAutoProfile" xml:space="preserve"><value>With the monitor profile “{0}”</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>Automatically, only open windows are arranged. GirAncora starts missing programs when you open the layout yourself.</value></data>
+  <data name="LayoutDrop" xml:space="preserve"><value>Remove</value></data>
+  <data name="LayoutRefresh" xml:space="preserve"><value>Capture again</value></data>
+  <data name="LayoutToDock" xml:space="preserve"><value>Add to dock</value></data>
+  <data name="LayoutsHint" xml:space="preserve"><value>Layouts apply to this PC only. Minimized windows are not captured and window titles are not stored.</value></data>
+  <data name="LayoutEmpty" xml:space="preserve"><value>There is no open window whose position could be saved.</value></data>
+  <data name="LayoutMissing" xml:space="preserve"><value>This layout does not exist on this PC.</value></data>
+  <data name="LayoutDone" xml:space="preserve"><value>{0} arranged, {1} started</value></data>
+  <data name="LayoutFailed" xml:space="preserve"><value>Not possible: {0}</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

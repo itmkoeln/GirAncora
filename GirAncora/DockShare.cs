@@ -42,6 +42,7 @@ namespace GirAncora
                     else if (i.Kind == ItemKind.LiveFolder) i.Target = General(i.Target);
                     i.IconPath = Pack(i.IconPath, "Icons", ".png", ".ico", ".jpg", ".jpeg", ".bmp", ".gif");
                     i.Arguments = General(i.Arguments); i.WorkingDirectory = General(i.WorkingDirectory);
+                    i.Children.RemoveAll(c => c.Kind == ItemKind.System && Layouts.Is(c.Target)); // gehören zu den Monitoren dieses PCs
                     foreach (DockItem c in i.Children) Walk(c);
                 }
                 Walk(copy.Root);
@@ -88,7 +89,7 @@ namespace GirAncora
                     void Walk(DockItem i, int depth)
                     {
                         i.RunAsAdmin = false;
-                        i.Children = i.Children?.Where(c => c != null && c.Kind <= ItemKind.System && left-- > 0 && depth < 8).ToList() ?? new List<DockItem>();
+                        i.Children = i.Children?.Where(c => c != null && c.Kind <= ItemKind.System && !Layouts.Is(c.Target) && left-- > 0 && depth < 8).ToList() ?? new List<DockItem>();
                         i.Name = i.Name ?? "";
                         foreach (DockItem c in i.Children) Walk(c, depth + 1);
                     }

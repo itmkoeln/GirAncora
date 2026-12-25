@@ -596,6 +596,26 @@
   <data name="DockImportMenu" xml:space="preserve"><value>Dosyadan dock ekle…</value></data>
   <data name="DockImport" xml:space="preserve"><value>Dock ekle</value></data>
   <data name="DockImportHint" xml:space="preserve"><value>Yalnızca güvendiğiniz kişilerin dock'larını ekleyin: bir girdiye tıklamak tam olarak burada yazanı başlatır. “Yönetici olarak çalıştır” aktarılmaz.</value></data>
+  <data name="LayoutsMenu" xml:space="preserve"><value>Pencere düzenleri</value></data>
+  <data name="LayoutsTitle" xml:space="preserve"><value>Pencere düzenleri</value></data>
+  <data name="LayoutSaveMenu" xml:space="preserve"><value>Şimdiki düzeni kaydet…</value></data>
+  <data name="LayoutEditMenu" xml:space="preserve"><value>Düzenleri yönet…</value></data>
+  <data name="LayoutNew" xml:space="preserve"><value>Yeni</value></data>
+  <data name="LayoutNewName" xml:space="preserve"><value>Düzen {0}</value></data>
+  <data name="LayoutKey" xml:space="preserve"><value>Kendi kısayolu</value></data>
+  <data name="LayoutAuto" xml:space="preserve"><value>Otomatik uygula</value></data>
+  <data name="LayoutAutoOff" xml:space="preserve"><value>Asla, yalnızca elle</value></data>
+  <data name="LayoutAutoMonitors" xml:space="preserve"><value>Tam olarak bu monitörler bağlandığında ({0})</value></data>
+  <data name="LayoutAutoProfile" xml:space="preserve"><value>“{0}” monitör profiliyle</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>Otomatik olarak yalnızca açık pencereler düzenlenir. Eksik programları GirAncora, düzeni siz açtığınızda başlatır.</value></data>
+  <data name="LayoutDrop" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="LayoutRefresh" xml:space="preserve"><value>Yeniden al</value></data>
+  <data name="LayoutToDock" xml:space="preserve"><value>Dock'a ekle</value></data>
+  <data name="LayoutsHint" xml:space="preserve"><value>Düzenler yalnızca bu bilgisayar için geçerlidir. Simge durumundaki pencereler alınmaz, pencere başlıkları kaydedilmez.</value></data>
+  <data name="LayoutEmpty" xml:space="preserve"><value>Konumu kaydedilebilecek açık pencere yok.</value></data>
+  <data name="LayoutMissing" xml:space="preserve"><value>Bu düzen bu bilgisayarda yok.</value></data>
+  <data name="LayoutDone" xml:space="preserve"><value>{0} düzenlendi, {1} başlatıldı</value></data>
+  <data name="LayoutFailed" xml:space="preserve"><value>Yapılamadı: {0}</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

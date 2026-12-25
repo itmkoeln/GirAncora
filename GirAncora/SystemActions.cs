@@ -17,6 +17,7 @@ namespace GirAncora
 
         public static string Name(string action)
         {
+            if (Layouts.Is(action)) return Layouts.Of(action)?.Name ?? L.T("LayoutsTitle");
             switch (action)
             {
                 case Helpers.Timer: return L.T("HelperTimer");
@@ -53,6 +54,7 @@ namespace GirAncora
         public static void Run(string action, Func<string, bool> confirm)
         {
             if (Policy.Current.IsOff(Policy.SystemPrefix + action)) throw new IOException(L.T("Managed"));
+            if (Layouts.Is(action)) { Layouts.Apply(Layouts.Of(action) ?? throw new IOException(L.T("LayoutMissing")), true, null); return; } // aus einem Ablauf
             if (Helpers.Has(action)) { Helpers.Open(action); return; }
             if (action.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal)) { Open("ms-settings:" + action.Substring(WindowsSettings.Prefix.Length)); return; }
             if (NeedsQuestion(action) && (confirm == null || !confirm(action))) return;
