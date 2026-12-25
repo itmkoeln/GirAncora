@@ -9,7 +9,7 @@ Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum
 - Programme auf Wunsch auf dem Monitor des Docks öffnen, und Punkte nur für die Fenster dort zeigen / Optionally open programs on the dock's monitor, and show dots only for windows there
 - Fenster auf einen anderen Monitor schieben: per Rechtsklick auf das Symbol oder überall mit Strg+Alt+Umschalt+M / Move windows to another monitor: right-click the icon, or press Ctrl+Alt+Shift+M anywhere
 
-## 1.17.1 (2026-12-25)
+## 1.17.1 (2026-12-25, intern)
 
 - Untermenüs öffnen sich am Bildschirmrand auf demselben Monitor statt auf dem daneben / At the edge of the screen, submenus open on the same monitor instead of the one next to it
 - Unter der Maus können Symbole jetzt auch leicht kleiner werden statt zu wachsen: Einstellungen, Animationen / Icons can now shrink slightly under the mouse instead of growing: Settings, Animations
