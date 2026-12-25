@@ -181,7 +181,7 @@ namespace GirAncora
             Box(g, track, h / 2, c.Checked ? accent : under, c.Checked ? accent : off);
             int d = h - U(c, 8);
             using (var knob = new SolidBrush(c.Checked ? P.OnAccent : off)) g.FillEllipse(knob, c.Checked ? track.Right - d - U(c, 4) - 1 : track.X + U(c, 4), track.Y + (h - d) / 2f, d, d);
-            var t = right ? new Rectangle(0, 0, x - U(c, 10), c.Height) : new Rectangle(track.Right + U(c, 8), 0, c.Width - track.Right - U(c, 8), c.Height);
+            var t = right ? new Rectangle(U(c, 3), 0, x - U(c, 13), c.Height) : new Rectangle(track.Right + U(c, 8), 0, c.Width - track.Right - U(c, 8), c.Height);
             TextRenderer.DrawText(g, c.Text, c.Font, t, c.Enabled ? P.Text : Contrast.Mix(under, P.Text, 0.45f), TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.NoPadding | TextFormatFlags.WordBreak | (c.UseMnemonic ? TextFormatFlags.HidePrefix : TextFormatFlags.NoPrefix));
             if (c.Focused) Outline(g, Rectangle.Inflate(track, U(c, 2), U(c, 2)), h / 2 + U(c, 2), P.Text);
         }
@@ -234,7 +234,7 @@ namespace GirAncora
                 if (hint || row == 0) plain.Add(row);
                 if (head) plain.Add(row + 1);
                 Padding m = c.Margin;
-                if (column == 1) { c.Anchor = AnchorStyles.Right; c.Margin = new Padding(m.Left, Math.Max(5, m.Top), 14, Math.Max(5, m.Bottom)); }
+                if (column == 1) { c.Anchor = AnchorStyles.Right; int gap = c is FlowLayoutPanel ? 0 : 5; c.Margin = new Padding(m.Left, Math.Max(gap, m.Top), 14, Math.Max(gap, m.Bottom)); }
                 else c.Margin = new Padding(Math.Max(16, m.Left), hint ? 0 : head ? 12 : Math.Max(7, m.Top), 16, hint ? 9 : head ? 4 : Math.Max(7, m.Bottom));
                 if (hint) c.MaximumSize = new Size(560, 0);
             }

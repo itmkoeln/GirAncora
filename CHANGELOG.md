@@ -8,6 +8,7 @@ Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum
 - Layouts auf Wunsch automatisch, sobald bestimmte Monitore angeschlossen werden oder ein Monitorprofil aktiv wird. Dabei werden nur offene Fenster geordnet / Layouts can apply automatically when certain monitors are connected or a monitor profile becomes active. Only open windows are arranged then
 - Suche im Dock: findet auch mehrere Wörter und Anfangsbuchstaben (vsc für Visual Studio Code), übersieht fehlende Umlautpunkte und zeigt oft Gewähltes zuerst / Dock search: also matches several words and initials (vsc for Visual Studio Code), ignores missing accents and shows frequent choices first
 - Aufgaben und Termine sind nach Tagen gegliedert. Rechtsklick auf eine Aufgabe verschiebt sie auf heute, morgen oder Montag / Tasks and events are grouped by day. Right-click a task to move it to today, tomorrow or Monday
+- Alle Dialoge im Stil des Info-Dialogs: Kopf mit Logo, Karten, runde Rahmen und Schalter. Die XP-Designs und der Kontrastmodus behalten ihr Aussehen / All dialogs in the style of the About dialog: header with logo, cards, rounded frames and switches. The XP designs and high contrast keep their own look
 - Einstellungen: Suchfeld über alle Seiten, auch mit Strg+F / Settings: search box across all pages, also with Ctrl+F
 - Weniger Last, solange niemand am PC ist / Less load while nobody is using the PC
 
