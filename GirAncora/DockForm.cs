@@ -3062,6 +3062,12 @@ namespace GirAncora
             foreach (string id in _config.DockIds()) docks.Add(Entry(_config.NameOf(id), () => SwitchDock(id), id == _dockId && (Slot == null || Slot.Dock != null)));
             if (Slot != null) docks.Insert(0, Entry(L.T("MonitorAuto"), () => { Slot.Dock = null; Local.Save(); _nextDock = Local.ActiveDock ?? ""; TrySwitch(); }, Slot.Dock == null));
             if (Screen.AllScreens.Length > 1) docks.Add(Entry(L.T("MonitorsMenu"), () => SettingsPageRequested?.Invoke(L.T("PageMonitors"))));
+            List<MonitorProfile> profiles = Monitors.ProfilesFor(Local, Local.MonitorsSeen);
+            if (profiles.Count > 1 && Group != null)
+            {
+                ToolStripMenuItem choose = AddSubmenu(L.T("MonitorProfileMenu"));
+                foreach (MonitorProfile p in profiles) choose.DropDownItems.Add(Entry(p.Name, () => Group?.UseProfile(p), p.Active));
+            }
             if (Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems))
             {
                 docks.Add(new ToolStripSeparator());

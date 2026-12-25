@@ -562,7 +562,7 @@
   <data name="MonitorsOne" xml:space="preserve"><value>ein Dock, frei beweglich</value></data>
   <data name="MonitorsAll" xml:space="preserve"><value>auf jedem Monitor</value></data>
   <data name="MonitorsChosen" xml:space="preserve"><value>nur auf ausgewählten Monitoren</value></data>
-  <data name="MonitorsHint" xml:space="preserve"><value>Je Monitor wählst du, welches Dock dort liegt: überall dasselbe oder verschiedene. Weitere Docks legst du im Menü des Docks unter „Docks“ an. Steckst du einen Monitor ab, wandert sein Dock so lange auf den Hauptmonitor.</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>GirAncora merkt sich diese Einstellungen für genau diese Monitore. Mit anderen, etwa im Büro oder unterwegs, richtest du sie einmal ein, danach wechselt es von selbst. Ohne eigene Einstellung wandert das Dock eines abgesteckten Monitors auf den Hauptmonitor.</value></data>
   <data name="MonitorAuto" xml:space="preserve"><value>automatisch (nach Bedingungen)</value></data>
   <data name="MonitorMain" xml:space="preserve"><value>Hauptmonitor</value></data>
   <data name="MonitorTaken" xml:space="preserve"><value>Auf Monitor {0} liegt schon ein Dock</value></data>
@@ -571,6 +571,15 @@
   <data name="RunningHere" xml:space="preserve"><value>Punkte nur für Fenster auf diesem Monitor</value></data>
   <data name="MoveWindow" xml:space="preserve"><value>Fenster verschieben</value></data>
   <data name="ActionNextMonitor" xml:space="preserve"><value>Fenster auf den nächsten Monitor (überall)</value></data>
+  <data name="MonitorProfile" xml:space="preserve"><value>Profil</value></data>
+  <data name="MonitorProfileMenu" xml:space="preserve"><value>Monitor-Profil</value></data>
+  <data name="MonitorProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="MonitorProfileNew" xml:space="preserve"><value>Neues Profil</value></data>
+  <data name="MonitorProfileRename" xml:space="preserve"><value>Profil umbenennen</value></data>
+  <data name="MonitorProfileDelete" xml:space="preserve"><value>Profil löschen</value></data>
+  <data name="MonitorMix" xml:space="preserve"><value>Kombination</value></data>
+  <data name="MonitorMixHint" xml:space="preserve"><value>Von links nach rechts, zum Beispiel 1/2/1. 0 = kein Dock, a = automatisch.</value></data>
+  <data name="MonitorNewDock" xml:space="preserve"><value>(neues Dock)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

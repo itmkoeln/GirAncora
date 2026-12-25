@@ -562,7 +562,7 @@
   <data name="MonitorsOne" xml:space="preserve"><value>tek dock, serbestçe taşınır</value></data>
   <data name="MonitorsAll" xml:space="preserve"><value>her monitörde</value></data>
   <data name="MonitorsChosen" xml:space="preserve"><value>yalnızca seçilen monitörlerde</value></data>
-  <data name="MonitorsHint" xml:space="preserve"><value>Her monitör için hangi dock'un görüneceğini seçersiniz: her yerde aynısı veya farklıları. Dock menüsündeki “Dock'lar” altında yeni dock oluşturun. Bir monitörü çıkarırsanız dock'u bu sürede ana monitöre geçer.</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>GirAncora bu ayarları tam olarak bu monitörler için hatırlar. Ofiste veya yolda olduğu gibi başka monitörlerle bir kez ayarlayın, sonra kendiliğinden değişir. Kendi ayarı yoksa çıkarılan monitörün dock'u ana monitöre geçer.</value></data>
   <data name="MonitorAuto" xml:space="preserve"><value>otomatik (koşullara göre)</value></data>
   <data name="MonitorMain" xml:space="preserve"><value>ana monitör</value></data>
   <data name="MonitorTaken" xml:space="preserve"><value>Monitör {0} üzerinde zaten bir dock var</value></data>
@@ -571,6 +571,15 @@
   <data name="RunningHere" xml:space="preserve"><value>Noktalar yalnızca bu monitördeki pencereler için</value></data>
   <data name="MoveWindow" xml:space="preserve"><value>Pencereyi taşı</value></data>
   <data name="ActionNextMonitor" xml:space="preserve"><value>Pencereyi sonraki monitöre (her yerde)</value></data>
+  <data name="MonitorProfile" xml:space="preserve"><value>Profil</value></data>
+  <data name="MonitorProfileMenu" xml:space="preserve"><value>Monitör profili</value></data>
+  <data name="MonitorProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="MonitorProfileNew" xml:space="preserve"><value>Yeni profil</value></data>
+  <data name="MonitorProfileRename" xml:space="preserve"><value>Profili yeniden adlandır</value></data>
+  <data name="MonitorProfileDelete" xml:space="preserve"><value>Profili sil</value></data>
+  <data name="MonitorMix" xml:space="preserve"><value>Birleşim</value></data>
+  <data name="MonitorMixHint" xml:space="preserve"><value>Soldan sağa, örneğin 1/2/1. 0 = dock yok, a = otomatik.</value></data>
+  <data name="MonitorNewDock" xml:space="preserve"><value>(yeni dock)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

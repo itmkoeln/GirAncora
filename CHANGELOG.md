@@ -4,7 +4,8 @@ Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum
 
 ## 1.18.0 (2026-12-25)
 
-- Mehrere Monitore: das Dock auf jedem Monitor oder nur auf ausgewählten, je Monitor mit demselben oder einem anderen Dock, etwa links Arbeit, Mitte Medien, rechts Arbeit / Multiple monitors: the dock on every monitor or only on selected ones, with the same or a different dock on each, such as work on the left, media in the middle and work on the right
+- Mehrere Monitore, egal wie viele: das Dock auf jedem oder nur auf ausgewählten, mit demselben oder einem anderen Inhalt. Die Mischung wählst du oder tippst sie ein, etwa 1/2/1 oder 1/2/3/4; fehlende Docks legt GirAncora an / Any number of monitors: the dock on all or only on selected ones, with the same or different content. Pick the mix or type it, such as 1/2/1 or 1/2/3/4; GirAncora creates missing docks
+- Profile: GirAncora merkt sich die Verteilung für jede Kombination von Monitoren, etwa Büro, Zuhause und unterwegs, und wechselt von selbst. Auch mehrere Profile für dieselben Monitore, umschaltbar im Menü / Profiles: GirAncora remembers the arrangement for each set of monitors, such as office, home and on the road, and switches by itself. You can also keep several profiles for the same monitors and switch in the menu
 - Jeder Monitor merkt sich den Platz seines Docks. Beim Abstecken wandert es auf den Hauptmonitor, beim Anstecken zurück / Each monitor remembers where its dock sits. When unplugged, the dock moves to the main monitor and returns when you plug it back in
 - Programme auf Wunsch auf dem Monitor des Docks öffnen, und Punkte nur für die Fenster dort zeigen / Optionally open programs on the dock's monitor, and show dots only for windows there
 - Fenster auf einen anderen Monitor schieben: per Rechtsklick auf das Symbol oder überall mit Strg+Alt+Umschalt+M / Move windows to another monitor: right-click the icon, or press Ctrl+Alt+Shift+M anywhere

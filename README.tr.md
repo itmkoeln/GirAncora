@@ -48,6 +48,8 @@ Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenileri
 **Ayarlar > Monitörler** altında serbestçe taşınan tek dock, her monitörde bir dock veya yalnızca seçilen monitörlerde dock arasında seçim yaparsınız. Her monitör için dock'u seçersiniz: her yerde aynısı veya farklıları. Ortaya sağ tıklayıp **Dock'lar** altında yeni dock oluşturun.
 
 - Bir monitörü çıkarırsanız dock'u ana monitöre geçer ve yeniden taktığınızda döner.
+- **Birleşim:** soldan sağa yazın veya seçin; örneğin iki monitör için `1/2`, üç için `1/2/1`, dört için `1/2/3/4`. `0` dock yok, `a` koşullara göre otomatik demektir. Eksik dock'ları GirAncora oluşturur.
+- **Profiller:** dağılım tam olarak bağlı monitörler için geçerlidir. Ofiste ve evde birer kez ayarlayın, sonra GirAncora kendiliğinden değiştirir. Aynı monitörler için birden çok profil arasında dock menüsünden geçilir.
 - İsterseniz programlar dock'un monitöründe açılır ve noktalar yalnızca o monitördeki pencereleri gösterir.
 - **Pencere taşıma:** simgeye sağ tıklayın veya her yerde sonraki monitör için `Ctrl+Alt+Shift+M` tuşlarına basın.
 

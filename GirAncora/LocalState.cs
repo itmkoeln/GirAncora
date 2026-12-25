@@ -20,6 +20,7 @@ namespace GirAncora
         /// <summary>Docks auf mehreren Monitoren.</summary>
         public MonitorMode Monitors { get; set; }
         public System.Collections.Generic.List<MonitorDock> MonitorDocks { get; set; } = new System.Collections.Generic.List<MonitorDock>();
+        public System.Collections.Generic.List<MonitorProfile> MonitorProfiles { get; set; } = new System.Collections.Generic.List<MonitorProfile>();
         /// <summary>Zuletzt angeschlossene Monitore.</summary>
         public System.Collections.Generic.List<string> MonitorsSeen { get; set; } = new System.Collections.Generic.List<string>();
         /// <summary>Zuletzt gezeigtes Dock; leer = Standard-Dock.</summary>
@@ -91,6 +92,7 @@ namespace GirAncora
 
         public void Save()
         {
+            GirAncora.Monitors.Store(this);
             try
             {
                 Directory.CreateDirectory(Folder);
