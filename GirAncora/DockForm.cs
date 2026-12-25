@@ -312,7 +312,7 @@ namespace GirAncora
         {
             if (++_weg > 12) return;
             void W(string name, Action a) { if ((Native.GetWindowLong(Handle, -20) & 8) != 0 && !DesktopAbove()) return; a(); Spur($"WEG {_weg} {name} err={System.Runtime.InteropServices.Marshal.GetLastWin32Error()}"); }
-            const uint f = 0x1 | 0x2 | 0x10;
+            const int f = 0x1 | 0x2 | 0x10;
             Spur($"besitzer={Native.GetWindow(Handle, 4)} exo={Native.GetWindowLong(Native.GetWindow(Handle, 4), -20):X}");
             switch (_weg % 6)
             {
