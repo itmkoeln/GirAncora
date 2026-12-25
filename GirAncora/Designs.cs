@@ -27,7 +27,7 @@ namespace GirAncora
                 case DockDesign.Glow: return 8;
                 case DockDesign.Aqua: return 22;
                 case DockDesign.Liquid: return 70;
-                case DockDesign.Jade: return 40;
+                case DockDesign.Jade: return 35;
                 default: return IsXp(d) ? 0 : 10;
             }
         }
@@ -183,6 +183,7 @@ namespace GirAncora
                 else
                 {
                     Color light = Contrast.Mix(p.Accent, Color.White, 0.35f);
+                    using (var tint = new LinearGradientBrush(Grow(r, 1), Color.FromArgb(120, 0x1F, 0xA8, 0x8E), Color.FromArgb(150, 0x06, 0x5A, 0x58), 90f)) g.FillRectangle(tint, r);
                     // drei weiche Lichtbögen quer durch das Glas
                     foreach (var arc in new[] { new { Y = 0.30f, H = 0.62f, A = 46 }, new { Y = 0.46f, H = 0.70f, A = 34 }, new { Y = 0.64f, H = 0.60f, A = 40 } })
                         for (int i = 5; i >= 1; i--) using (Pen soft = Line(light, arc.A / 5, line * i * 5f)) g.DrawArc(soft, r.X - r.Width * 0.35f, r.Y + r.Height * arc.Y, r.Width * 1.7f, r.Height * arc.H, 195, 120);
