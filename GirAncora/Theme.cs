@@ -221,6 +221,7 @@ namespace GirAncora
         {
             Palette p = Current;
             if (p == null || p.HighContrast) return; // Windows-Kontrastdesigns unverändert lassen
+            if (Modern.On) { Modern.Apply(form); return; }
             form.BackColor = p.Back;
             form.ForeColor = p.Text;
             ApplyTo(form, p);
@@ -267,7 +268,7 @@ namespace GirAncora
             }
         }
 
-        private static void DarkScrollbars(IntPtr hwnd)
+        internal static void DarkScrollbars(IntPtr hwnd)
         {
             try { Native.SetWindowTheme(hwnd, "DarkMode_Explorer", null); }
             catch (EntryPointNotFoundException) { }

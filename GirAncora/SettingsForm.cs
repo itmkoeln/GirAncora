@@ -32,8 +32,11 @@ namespace GirAncora
             Dialogs.Setup(this, L.T("SettingsTitle"));
             SuspendLayout();
             // Seitennavigation wie in den Windows-11-Einstellungen; TabControl kennt keinen Dunkelmodus.
-            Controls.Add(_find);
-            var nav = new FlowLayoutPanel { Location = new Point(10, 48), Size = new Size(124, 390), FlowDirection = FlowDirection.TopDown };
+            var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(4, 14, 14, 14) };
+            _body = body;
+            var nav = new FlowLayoutPanel { Dock = DockStyle.Left, Width = 196, FlowDirection = FlowDirection.TopDown, WrapContents = false, Padding = new Padding(12, 14, 8, 8) };
+            nav.Controls.Add(_find);
+            Controls.Add(body);
             Controls.Add(nav);
             AddPage(nav, L.T("PageLook"), FillLook);
             AddPage(nav, L.T("PageLayout"), FillShape);
@@ -43,10 +46,11 @@ namespace GirAncora
             AddPage(nav, L.T("PageExtras"), FillExtras);
             if (Weather.Allowed || Agenda.Allowed) AddPage(nav, L.T("PageAgenda"), FillAgenda);
             AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
-            Controls.Add(_managed);
-            Controls.Add(Dialogs.OkCancel(this));
-            _managed.BringToFront();
-            ClientSize = new Size(650, 525);
+            FlowLayoutPanel foot = Dialogs.OkCancel(this);
+            foot.Controls.Add(_managed);
+            Controls.Add(foot);
+            Rectangle area = Screen.FromPoint(Cursor.Position).WorkingArea;
+            ClientSize = new Size(880, Math.Min(620, area.Height * 96 / DeviceDpi - 110));
             ThemedControls.Apply(this);
             ShowPage(0);
             ResumeLayout(true);
@@ -56,7 +60,7 @@ namespace GirAncora
 
         // ------------------------------------------------------------------ Suchen
 
-        private readonly TextBox _find = new TextBox { Location = new Point(12, 14), Width = 116, PlaceholderText = L.T("SettingsFind") };
+        private readonly TextBox _find = new TextBox { Width = 160, Margin = new Padding(0, 0, 0, 8), PlaceholderText = L.T("SettingsFind") };
         private readonly List<KeyValuePair<Control, Color>> _marked = new List<KeyValuePair<Control, Color>>();
         private int _match;
 
@@ -88,20 +92,22 @@ namespace GirAncora
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
+        private readonly Panel _body;
         private readonly List<Panel> _pages = new List<Panel>();
         private readonly List<Button> _nav = new List<Button>();
 
         private void AddPage(Control nav, string title, Action<TableLayoutPanel> fill)
         {
-            var page = new Panel { Location = new Point(144, 10), Size = new Size(496, 456), AutoScroll = true, Visible = false };
+            var page = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Visible = false };
             TableLayoutPanel table = Dialogs.Table(2);
             table.Dock = DockStyle.Top;
             fill(table);
+            Modern.Rows(table);
             page.Controls.Add(table);
-            Controls.Add(page);
+            _body.Controls.Add(page);
             int index = _pages.Count;
             _pages.Add(page);
-            var button = new Button { Text = title, Size = new Size(118, 32), TextAlign = ContentAlignment.MiddleLeft, Margin = new Padding(0, 0, 0, 4) };
+            var button = new Button { Text = title, Size = new Size(172, 36), TextAlign = ContentAlignment.MiddleLeft, Margin = new Padding(0, 0, 0, 3), Tag = Modern.Nav };
             button.Click += (s, e) => ShowPage(index);
             _nav.Add(button);
             nav.Controls.Add(button);
@@ -115,7 +121,9 @@ namespace GirAncora
             for (int i = 0; i < _pages.Count; i++)
             {
                 _pages[i].Visible = i == index;
-                if (p.HighContrast) continue;
+                _nav[i].Tag = i == index ? Modern.NavOn : Modern.Nav;
+                _nav[i].Invalidate();
+                if (p == null || p.HighContrast || Modern.On) continue;
                 _nav[i].BackColor = i == index ? p.Accent : p.Back;
                 _nav[i].ForeColor = i == index ? p.OnAccent : p.Text;
                 _nav[i].FlatAppearance.BorderColor = i == index ? p.Accent : p.Back;
@@ -500,7 +508,7 @@ namespace GirAncora
             return !Policy.Current.HideLocked;
         }
 
-        private readonly Label _managed = new Label { Text = L.T("Managed"), AutoSize = true, Tag = "hinweis", Visible = false, Location = new Point(14, 492) };
+        private readonly Label _managed = new Label { Text = L.T("Managed"), AutoSize = true, Tag = "hinweis", Visible = false, Margin = new Padding(3, 10, 20, 3) };
 
         private static void Row(TableLayoutPanel t, string caption, Control input)
         {

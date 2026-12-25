@@ -42,7 +42,7 @@ namespace GirAncora
             return new TableLayoutPanel
             {
                 ColumnCount = columns, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                Dock = DockStyle.Fill, Padding = new Padding(10)
+                Dock = DockStyle.Fill, Padding = Modern.On ? new Padding(16, 12, 16, 12) : new Padding(10)
             };
         }
 
@@ -56,7 +56,8 @@ namespace GirAncora
 
         public static FlowLayoutPanel OkCancel(Form form, string okText = null)
         {
-            var panel = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, Dock = DockStyle.Bottom, AutoSize = true, Padding = new Padding(8) };
+            var panel = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, Dock = DockStyle.Bottom, AutoSize = true, Padding = new Padding(10) };
+            if (Modern.On) panel.Paint += (s, e) => { using (var pen = new Pen(Modern.Line)) e.Graphics.DrawLine(pen, 0, 0, panel.Width, 0); };
             var cancel = new Button { Text = L.T("Cancel"), DialogResult = DialogResult.Cancel, AutoSize = true, MinimumSize = new Size(90, 28) };
             var ok = new Button { Text = okText ?? L.T("Ok"), DialogResult = DialogResult.OK, AutoSize = true, MinimumSize = new Size(90, 28) };
             panel.Controls.Add(cancel);

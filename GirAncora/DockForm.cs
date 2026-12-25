@@ -3046,7 +3046,7 @@ namespace GirAncora
         private void StayOnTop()
         {
             _mayRise = true;
-            List<IntPtr> own = Application.OpenForms.Cast<Form>().Where(f => f != this && f.Visible && f.TopMost && f.FormBorderStyle != FormBorderStyle.None && f.Bounds.IntersectsWith(Bounds)).Select(f => f.Handle).ToList();
+            List<IntPtr> own = Application.OpenForms.Cast<Form>().Where(f => f != this && f.Visible && f.TopMost && (f.FormBorderStyle != FormBorderStyle.None || Modern.Has(f)) && f.Bounds.IntersectsWith(Bounds)).Select(f => f.Handle).ToList();
             IntPtr lowest = IntPtr.Zero;
             if (own.Count > 0)
             {
