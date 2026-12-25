@@ -303,6 +303,27 @@ namespace GirAncora
             _lastForeground = Native.GetForegroundWindow();
         }
 
+        /// <summary>Der Desktop ist aktiv: hoch, wenn er das Dock verdeckt, und wieder zurück, sobald darunter Programme liegen.</summary>
+        private void FollowDesktop()
+        {
+            if (!_mayRise) { if (DesktopCovers()) StayOnTop(); }
+            else if (!_raised && CoversProgram()) SendBehind();
+        }
+
+        /// <summary>Liegt gleich unter dem Dock ein Programmfenster, noch vor dem Desktop?</summary>
+        private bool CoversProgram()
+        {
+            int left = 3000;
+            for (IntPtr h = Native.GetWindow(Handle, 2); h != IntPtr.Zero && left-- > 0; h = Native.GetWindow(h, 2))
+            {
+                if (!Native.IsWindowVisible(h) || Native.IsIconic(h) || !Native.GetWindowRect(h, out Native.RECT r)) continue;
+                string name = Native.ClassOf(h);
+                if (name == "Progman" || name == "WorkerW") return false;
+                if (Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom).IntersectsWith(DockBounds) && AppWindows.IsAppWindow(h)) return true;
+            }
+            return false;
+        }
+
         /// <summary>
         /// Liegt der Desktop gerade über dem Dock (Win+D)? Nur dann muss es hoch. Dass der Desktop aktiv ist, genügt nicht:
         /// Das kommt kurz auch vor, wenn eine Benachrichtigung oder ein Fenster verschwindet, und dann läge das Dock über allen Programmen.
@@ -331,11 +352,7 @@ namespace GirAncora
             if (front == Handle) return; // wird gerade benutzt
             switch (Native.ClassOf(front))
             {
-                case "Progman": case "WorkerW": 
-                    if (DesktopCovers()) StayOnTop();
-                    // Liegt es noch oben und verdeckt Programme, gehört es nach hinten.
-                    else if (_mayRise && !_raised && AppWindows.All().Any(w => !Native.IsIconic(w.Handle) && Native.GetWindowRect(w.Handle, out Native.RECT r) && Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom).IntersectsWith(DockBounds))) SendBehind();
-                    break;
+                case "Progman": case "WorkerW": FollowDesktop(); break;
                 case "Shell_TrayWnd": case "Shell_SecondaryTrayWnd": case "": break; // Taskleiste: Zustand beibehalten
                 default: SendBehind(); break;
             }
@@ -571,8 +588,8 @@ namespace GirAncora
                 return;
             }
             if (front != _allowedOver && front != Handle) _allowedOver = IntPtr.Zero;
-            // "Desktop anzeigen" hebt den Desktop manchmal erst nach dem Fokuswechsel über das Dock.
-            else if (OnDesktop && !_raised && !_mayRise && front == _lastForeground && DesktopCovers()) StayOnTop();
+            // "Desktop anzeigen" hebt den Desktop oft erst nach dem Fokuswechsel, und danach kommen Fenster auch ohne Fokus zurück.
+            if (OnDesktop && !_raised && front == _lastForeground && !DialogOpen && !_menuOpen && Native.ClassOf(front) is string shell && (shell == "Progman" || shell == "WorkerW")) FollowDesktop();
             if (front != _lastForeground)
             {
                 _lastForeground = front;

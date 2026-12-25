@@ -586,7 +586,7 @@ if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HelperRuler')) -eq 
 Druecken 'Lineal'
 if ((Get-Content (Join-Path $lokal 'Notes.xml') -Raw -ErrorAction Ignore) -notmatch 'Milch\s+Brot') { Mangel 'Der Notizzettel wurde nicht gespeichert.' } else { Write-Host 'OK: Notizzettel' }
 $f = Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.StartPosition = 'Manual'; `$f.SetBounds(20, 40, 200, 200); `$f.TopMost = `$true; `$f.BackColor = 'Lime'; `$f.Text = 'Farbfeld'; `$f.ShowDialog()"
-$h = WartenAuf 'Farbfeld'; Set-Clipboard 'leer'; Druecken 'Pipette'; [Test.Maus]::SetCursorPos(110, 150) | Out-Null; Start-Sleep 1; Bild 'helfer-3-pipette'; InsLog 'helfer-3-pipette'
+$h = WartenAuf 'Farbfeld'; Start-Sleep 2; Set-Clipboard 'leer'; Druecken 'Pipette'; [Test.Maus]::SetCursorPos(110, 150) | Out-Null; Start-Sleep 1; Bild 'helfer-3-pipette'; InsLog 'helfer-3-pipette'
 [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 1; $farbe = Get-Clipboard; Write-Host "Pipette: $farbe"
 if ($farbe -ne '#00FF00') { Mangel "Die Farbpipette kopiert '$farbe' statt #00FF00." } else { Write-Host 'OK: Farbpipette' }
 Pruefen 'helfer-4-danach'; Stop-Process $f -Force; Stop-Process $medien -Force -ErrorAction Ignore; Beenden; Remove-Item (Join-Path $lokal 'Notes.xml*') -Force -ErrorAction Ignore
