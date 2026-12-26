@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>GirAncora.Core</AssemblyName>
+    <RootNamespace>GirAncora</RootNamespace>
+    <Version>1.23.0</Version>
+    <Product>GirAncora</Product>
+    <Authors>Thomas Müller (itm)</Authors>
+    <Company>Thomas Müller (itm)</Company>
+    <Copyright>Copyright © 2026 Thomas Müller (itm)</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>de;es;it;pt;pt-BR;tr</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>GirAncora.Desktop</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <!-- Plattformunabhängige Quelldateien direkt aus GirAncora eingebunden (Windows-Projekt bleibt 100 % unverändert) -->
+  <ItemGroup>
+    <Compile Include="..\GirAncora\CalDav.cs" Link="Shared\CalDav.cs" />
+    <Compile Include="..\GirAncora\IcsParser.cs" Link="Shared\IcsParser.cs" />
+    <Compile Include="..\GirAncora\IcsTasks.cs" Link="Shared\IcsTasks.cs" />
+    <Compile Include="..\GirAncora\Notes.cs" Link="Shared\Notes.cs" />
+    <Compile Include="..\GirAncora\Spring.cs" Link="Shared\Spring.cs" />
+    <Compile Include="..\GirAncora\Tasks.cs" Link="Shared\Tasks.cs" />
+    <Compile Include="..\GirAncora\Texts.cs" Link="Shared\Texts.cs" />
+    <EmbeddedResource Include="..\GirAncora\Texte\Strings*.resx" Link="Texte\%(Filename)%(Extension)" LogicalName="GirAncora.%(Filename).resources" />
+  </ItemGroup>
+
+</Project>

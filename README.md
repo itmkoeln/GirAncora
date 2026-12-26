@@ -138,7 +138,11 @@ Rechtsklick auf die Dockmitte, **Hilfe > Fehler melden…**. Du siehst den Beric
 
 ## Bauen
 
-`GirAncora.slnx` in Visual Studio 2026 öffnen (Workload **.NET-Desktopentwicklung**) und F5 drücken. Gebaut wird für .NET 10, ab Visual Studio 18.12 zusätzlich für .NET 11.
+- **Windows (WinForms):** `GirAncora.slnx` in Visual Studio 2026 öffnen (Workload **.NET-Desktopentwicklung**) und F5 drücken. Gebaut wird für .NET 10, ab Visual Studio 18.12 zusätzlich für .NET 11.
+- **Linux & macOS (Avalonia UI):** Das Projekt `GirAncora.Desktop` bringt GirAncora mit gemeinsamem Kern (`GirAncora.Core`) auf Linux (X11/Wayland) und macOS (x64/ARM64):
+  ```
+  dotnet run --project GirAncora.Desktop/GirAncora.Desktop.csproj
+  ```
 
 ## Neue Version veröffentlichen
 
