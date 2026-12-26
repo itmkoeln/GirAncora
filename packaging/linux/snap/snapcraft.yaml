@@ -1,0 +1,32 @@
+name: girancora
+base: core24
+version: '1.23.0'
+summary: Circular application launcher for Linux
+description: |
+  GirAncora puts your favorite applications, folders, links, window layouts,
+  sticky notes, tasks, calendar, and weather in a fast circular dock.
+grade: stable
+confinement: strict
+
+apps:
+  girancora:
+    command: bin/girancora
+    desktop: meta/gui/girancora.desktop
+    plugs:
+      - desktop
+      - desktop-legacy
+      - x11
+      - wayland
+      - opengl
+      - network
+      - home
+      - audio-playback
+
+parts:
+  girancora:
+    plugin: dump
+    source: .
+    organize:
+      GirAncora.Desktop: opt/girancora/GirAncora.Desktop
+      libSkiaSharp.so: opt/girancora/libSkiaSharp.so
+      libHarfBuzzSharp.so: opt/girancora/libHarfBuzzSharp.so

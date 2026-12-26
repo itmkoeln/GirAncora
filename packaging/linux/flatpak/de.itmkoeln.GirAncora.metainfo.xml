@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>de.itmkoeln.GirAncora</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>GirAncora</name>
+  <summary>Circular application launcher for Linux</summary>
+  <summary xml:lang="de">Kreisförmiger Programmstarter für Linux</summary>
+  <description>
+    <p>
+      GirAncora puts your favorite applications, folders, links, window layouts,
+      sticky notes, tasks, calendar, and weather in a fast circular dock.
+    </p>
+  </description>
+  <launchable type="desktop-id">de.itmkoeln.GirAncora.desktop</launchable>
+  <url type="homepage">https://github.com/itmkoeln/GirAncora</url>
+  <developer id="de.itmkoeln">
+    <name>Thomas Müller (itm)</name>
+  </developer>
+  <releases>
+    <release version="1.23.0" date="2026-12-26" />
+  </releases>
+  <content_rating type="oars-1.1" />
+</component>

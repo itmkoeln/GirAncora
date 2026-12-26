@@ -1,0 +1,30 @@
+id: de.itmkoeln.GirAncora
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: girancora
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=x11
+  - --socket=wayland
+  - --device=dri
+  - --filesystem=home
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.mpris.MediaPlayer2.*
+modules:
+  - name: girancora
+    buildsystem: simple
+    build-commands:
+      - install -d /app/opt/girancora /app/bin /app/share/applications /app/share/icons/hicolor/256x256/apps /app/share/metainfo
+      - cp -r publish/* /app/opt/girancora/
+      - chmod +x /app/opt/girancora/GirAncora.Desktop
+      - printf '#!/usr/bin/env sh\nexec /app/opt/girancora/GirAncora.Desktop "$@"\n' > /app/bin/girancora
+      - chmod +x /app/bin/girancora
+      - install -Dm644 de.itmkoeln.GirAncora.desktop /app/share/applications/de.itmkoeln.GirAncora.desktop
+      - install -Dm644 GirAncora.png /app/share/icons/hicolor/256x256/apps/de.itmkoeln.GirAncora.png
+      - install -Dm644 de.itmkoeln.GirAncora.metainfo.xml /app/share/metainfo/de.itmkoeln.GirAncora.metainfo.xml
+    sources:
+      - type: dir
+        path: stage
