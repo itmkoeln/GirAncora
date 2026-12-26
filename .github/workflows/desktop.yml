@@ -1,8 +1,9 @@
-# Eigenstaendiger Build fuer die Linux- und macOS-Portierung (Avalonia UI).
+# Eigenstaendiger Build und Deployment fuer Linux und macOS (Avalonia UI).
 # Erzeugt Pakete fuer Debian/Ubuntu (.deb), Fedora/Rocky (.rpm), openSUSE (.rpm),
-# Arch/Manjaro (.pkg.tar.zst), Linux .tar.gz sowie macOS .app (.tar.gz).
+# Arch/Manjaro (.pkg.tar.zst), Snap (.snap), Flatpak (.flatpak), Linux .tar.gz
+# sowie macOS .app (.tar.gz).
 # Der bestehende Windows-Workflow (.github/workflows/build.yml) bleibt komplett unberuehrt.
-name: Bauen (Linux und macOS)
+name: Bauen und Ausliefern (Linux und macOS)
 
 on:
   push:
@@ -10,6 +11,11 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release-Tag in itmkoeln/GirAncora-Releases fuer direktes Deployment (z. B. v1.23.0)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -46,17 +52,22 @@ jobs:
         shell: bash
         run: |
           VER=$(sed -n 's/.*<Version>\(.*\)<\/Version>.*/\1/p' GirAncora.Desktop/GirAncora.Desktop.csproj | head -n1)
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then VER="${GITHUB_REF_NAME#v}"; fi
+          if [ -n "${{ inputs.release_tag }}" ]; then VER="${{ inputs.release_tag }}"; VER="${VER#v}"; fi
           echo "version=${VER:-1.23.0}" >> "$GITHUB_OUTPUT"
 
       - name: GirAncora.Desktop bauen (${{ matrix.name }})
         run: dotnet publish GirAncora.Desktop/GirAncora.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -o publish/${{ matrix.name }}
 
-      - name: Distro-Pakete erzeugen (Linux)
+      - name: Distro-, Snap- und Flatpak-Pakete erzeugen (Linux)
         if: startsWith(matrix.rid, 'linux-')
         shell: bash
         run: |
-          chmod +x packaging/linux/build-packages.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq squashfs-tools flatpak flatpak-builder
+          chmod +x packaging/linux/build-packages.sh packaging/linux/build-snap-flatpak.sh
           ./packaging/linux/build-packages.sh "${{ steps.version.outputs.version }}" "${{ matrix.rid }}" "publish/${{ matrix.name }}" "ausgabe-desktop"
+          ./packaging/linux/build-snap-flatpak.sh "${{ steps.version.outputs.version }}" "${{ matrix.rid }}" "publish/${{ matrix.name }}" "ausgabe-desktop"
 
       - name: App-Bundle erzeugen (macOS)
         if: startsWith(matrix.rid, 'osx-')
@@ -85,3 +96,26 @@ jobs:
         with:
           name: GirAncora-${{ matrix.name }}
           path: ausgabe-desktop
+
+  veroeffentlichen-desktop:
+    needs: bauen-desktop
+    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: GirAncora-*
+          path: ausgabe-all
+          merge-multiple: true
+
+      - name: Linux- und macOS-Pakete in GirAncora-Releases ausliefern
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          TAG: ${{ inputs.release_tag || github.ref_name }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::error::RELEASES_TOKEN fehlt."; exit 1; fi
+          if gh release view "$TAG" --repo itmkoeln/GirAncora-Releases >/dev/null 2>&1; then
+            gh release upload "$TAG" ausgabe-all/* --repo itmkoeln/GirAncora-Releases --clobber
+          else
+            gh release create "$TAG" ausgabe-all/* --repo itmkoeln/GirAncora-Releases --title "GirAncora ${TAG#v}" --notes "Linux & macOS Builds (${TAG})"
+          fi
