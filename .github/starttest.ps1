@@ -931,7 +931,7 @@ $da = (Eintrag 'Netz da').Current.HelpText; $weg = (Eintrag 'Netz weg').Current.
 if ($da -ne (Text 'de' 'ServerUp') -or $weg -ne (Text 'de' 'ServerDown')) { Mangel 'Die Erreichbarkeit der Server stimmt nicht.' } else { Write-Host 'OK: Server erreichbar oder nicht' }
 $lauscher.Stop(); foreach ($i in 1..50) { Start-Sleep 1; if ((Eintrag 'Netz da').Current.HelpText -eq (Text 'de' 'ServerDown')) { break } }
 if ((Eintrag 'Netz da').Current.HelpText -ne (Text 'de' 'ServerDown')) { Mangel 'Ein ausgefallener Server wird nicht gemeldet.' } else { Write-Host "OK: Ausfall nach $i s" }
-$vorher = @(Get-Process mstsc -ErrorAction Ignore).Count; Druecken 'Sitzung'; Start-Sleep 2; $nachher = @(Get-Process mstsc -ErrorAction Ignore).Count; Write-Host "Sitzung: $vorher, danach $nachher, vorn $(Vorn) von $($sitzung.Id)"
+$vorher = @(Get-Process mstsc -ErrorAction Ignore).Count; Klick (Eintrag 'Sitzung'); Start-Sleep 2; $nachher = @(Get-Process mstsc -ErrorAction Ignore).Count; Write-Host "Sitzung: $vorher, danach $nachher, vorn $(Vorn) von $($sitzung.Id)"
 if ($nachher -ne $vorher -or (Vorn) -ne $sitzung.Id) { Bild 'server-2-sitzung'; InsLog 'server-2-sitzung'; Mangel 'Die offene Remotedesktop-Sitzung wird nicht nach vorn geholt.' } else { Write-Host 'OK: offene Sitzung' }
 Get-Process mstsc -ErrorAction Ignore | Stop-Process -Force
 MenueMitte '{HOME}{RIGHT}{DOWN}{DOWN}{DOWN}{DOWN}{ENTER}'; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'ServerTitle'))
@@ -939,7 +939,7 @@ if ($h -eq [IntPtr]::Zero) { Bild 'server-3-dialog'; InsLog 'server-3-dialog'; M
     Tippen 'srv77:3390'; Pruefen 'server-3-dialog'; InsLog 'server-3-dialog'; Tippen '{ENTER}'; Start-Sleep 2
     if ((Get-Content $datei -Raw) -notmatch 'Name="srv77" Check="srv77:3390"') { Bild 'server-4'; InsLog 'server-4'; Mangel 'Der neue Server wurde nicht gespeichert.' } else { Write-Host 'OK: Server eingetragen' }
 }
-Menue 4; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle'))
+Menue 5; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle'))
 if ($h -ne [IntPtr]::Zero) {
     Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) 'Standard'); $g = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'GalleryTitle'))
     if ($g -eq [IntPtr]::Zero) { Bild 'galerie-1'; InsLog 'galerie-1'; Mangel 'Die Galerie geht nicht auf.' } else {
