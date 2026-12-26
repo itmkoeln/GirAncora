@@ -633,8 +633,8 @@ InsLog 'layout-6-verwalten'; Zu; if ([Test.Maus]::FindWindow([NullString]::Value
 # Suche: Layout als Treffer, Anfangsbuchstaben; das Gewählte wird gemerkt
 Start-Process msinfo32.exe; WartenAuf 'System Information' | Out-Null
 [Test.Maus]::ShowWindow([Test.Maus]::FindWindow([NullString]::Value, 'System Information'), 3) | Out-Null
-DockNachVorn; Tippen 'werks'; Bild 'suche-1-layout'; InsLog 'suche-1-layout'; Tippen '{ENTER}'; Start-Sleep 5
-if (-not (Seiten 'per Suche')) { Mangel 'Die Suche findet das Layout nicht.' } else { Write-Host 'OK: Layout per Suche' }
+DockNachVorn; Tippen 'werks'; Bild 'suche-1-layout'; InsLog 'suche-1-layout'; Tippen '{ENTER}'; foreach ($i in 1..12) { Start-Sleep 2; if (Seiten "per Suche nach $($i * 2) s") { break } }
+if (-not (Seiten 'per Suche')) { InsLog 'suche-1-layout'; Bild 'suche-2-danach'; InsLog 'suche-2-danach'; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 15 | Write-Host; Write-Host ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -replace '\s+', ' '); Mangel 'Die Suche findet das Layout nicht.' } else { Write-Host 'OK: Layout per Suche' }
 if ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -notmatch '<SearchUse Key="Layout:') { Mangel 'Die Suche merkt sich die Wahl nicht.' }
 # Einstellungen durchsuchen
 Menue 4; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle'))
@@ -858,9 +858,9 @@ function Aktualisieren($exe) {
 $tragbar = Join-Path $env:TEMP 'GirAncora portabel'; Remove-Item $tragbar -Recurse -Force -ErrorAction Ignore; New-Item -ItemType Directory $tragbar | Out-Null
 $alteExe = Join-Path $tragbar (Split-Path $Exe -Leaf); Copy-Item $Exe $alteExe
 if ($aelter -and (Aktualisieren $alteExe)) {
-    Start-Sleep 10; $neueExe = Join-Path $tragbar ((Split-Path $Exe -Leaf) -replace '0\.0\.0', '1.18.0'); Get-ChildItem $tragbar | ForEach-Object { Write-Host "  $($_.Name) $($_.VersionInfo.FileVersion)" }
+    foreach ($i in 1..20) { Start-Sleep 2; if (Get-Process 'GirAncora*' -ErrorAction Ignore) { break } }; Write-Host "  neue Version nach $($i * 2) s"; Start-Sleep 4; $neueExe = Join-Path $tragbar ((Split-Path $Exe -Leaf) -replace '0\.0\.0', '1.18.0'); Get-ChildItem $tragbar | ForEach-Object { Write-Host "  $($_.Name) $($_.VersionInfo.FileVersion)" }
     $laeuft = Get-Process | Where-Object Path -eq $neueExe
-    if (-not (Test-Path $neueExe) -or (Get-Item $neueExe).VersionInfo.FileVersion -notlike '1.18.0*' -or -not $laeuft -or (Test-Path $alteExe)) { Bild 'update-2-portabel'; InsLog 'update-2-portabel'; Mangel 'Das portable Update hat die EXE nicht ausgetauscht.' } else { Write-Host 'OK: Update portabel' }
+    if (-not (Test-Path $neueExe) -or (Get-Item $neueExe).VersionInfo.FileVersion -notlike '1.18.0*' -or -not $laeuft -or (Test-Path $alteExe)) { Get-Process 'GirAncora*' -ErrorAction Ignore | ForEach-Object { Write-Host "  läuft: $($_.Id) $($_.Path)" }; Get-WinEvent -LogName Application -MaxEvents 40 | Where-Object ProviderName -in '.NET Runtime', 'Application Error' | Select-Object -First 3 | ForEach-Object { Write-Host $_.Message }; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 15 | Write-Host; Bild 'update-2-portabel'; InsLog 'update-2-portabel'; Mangel 'Das portable Update hat die EXE nicht ausgetauscht.' } else { Write-Host 'OK: Update portabel' }
     $laeuft | Stop-Process -Force; Start-Sleep 2 }
 Beenden; Get-Process 'GirAncora*' -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
 
