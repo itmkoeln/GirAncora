@@ -1,4 +1,4 @@
-# Prüft die Übersetzungen: gleiche Schlüssel und Platzhalter in allen Sprachen, keine leeren
+﻿# Prüft die Übersetzungen: gleiche Schlüssel und Platzhalter in allen Sprachen, keine leeren
 # oder im Programm unbekannten Texte.
 $ErrorActionPreference = 'Stop'
 $ordner = Join-Path $PSScriptRoot '../GirAncora'
@@ -19,7 +19,12 @@ foreach ($datei in Get-ChildItem "$ordner/Texte/Strings.*.resx") {
     }
     foreach ($k in $sprache.Keys) { if (-not $basis.ContainsKey($k)) { $fehler += "$($datei.Name): '$k' gibt es in Strings.resx nicht" } }
 }
-$quelltext = (Get-ChildItem "$ordner/*.cs" | Get-Content -Raw -Encoding utf8) -join "`n"
+$csDateien = @()
+foreach ($projekt in @('../GirAncora', '../GirAncora.Core', '../GirAncora.Desktop')) {
+    $pfad = Join-Path $PSScriptRoot $projekt
+    if (Test-Path $pfad) { $csDateien += Get-ChildItem $pfad -Filter '*.cs' -Recurse }
+}
+$quelltext = ($csDateien | Get-Content -Raw -Encoding utf8) -join "`n"
 $benutzt = [regex]::Matches($quelltext, 'L\.T\("(\w+)"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
 foreach ($k in $benutzt) { if (-not $basis.ContainsKey($k)) { $fehler += "Im Programm benutzt, aber nicht übersetzt: '$k'" } }
 foreach ($k in $basis.Keys) { if ($k -notin $benutzt) { $fehler += "Wird nicht benutzt: '$k'" } }

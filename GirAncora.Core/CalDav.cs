@@ -51,7 +51,7 @@ namespace GirAncora
             };
             _http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(30), MaxResponseContentBufferSize = 40 << 20 };
             _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes(user + ":" + password)));
-            _http.DefaultRequestHeaders.UserAgent.ParseAdd("GirAncora/" + Updates.Installed);
+            _http.DefaultRequestHeaders.UserAgent.ParseAdd("GirAncora/" + AppInfo.Version);
         }
 
         public void Dispose() { _http.Dispose(); }
