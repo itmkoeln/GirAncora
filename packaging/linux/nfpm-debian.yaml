@@ -1,0 +1,39 @@
+name: "girancora"
+arch: "${NFPM_ARCH}"
+platform: "linux"
+version: "${VERSION}"
+section: "utils"
+priority: "optional"
+maintainer: "Thomas Müller (itm) <https://github.com/itmkoeln/GirAncora>"
+description: |
+  Circular application launcher for Linux (Avalonia UI).
+  Quick access to your favorite apps, folders, links, window layouts, notes, tasks and calendar.
+vendor: "Thomas Müller (itm)"
+homepage: "https://github.com/itmkoeln/GirAncora"
+license: "MIT"
+depends:
+  - libfontconfig1
+  - libx11-6
+  - libice6
+  - libsm6
+recommends:
+  - wmctrl
+  - xdotool
+  - playerctl
+contents:
+  - src: "${PUBLISH_DIR}/"
+    dst: /opt/girancora
+    file_info:
+      mode: 0755
+  - src: packaging/linux/girancora-launcher.sh
+    dst: /usr/bin/girancora
+    file_info:
+      mode: 0755
+  - src: packaging/linux/de.itmkoeln.girancora.desktop
+    dst: /usr/share/applications/de.itmkoeln.girancora.desktop
+    file_info:
+      mode: 0644
+  - src: Grafik/GirAncora.png
+    dst: /usr/share/icons/hicolor/256x256/apps/girancora.png
+    file_info:
+      mode: 0644

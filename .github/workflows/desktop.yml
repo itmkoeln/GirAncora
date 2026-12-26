@@ -1,4 +1,6 @@
 # Eigenstaendiger Build fuer die Linux- und macOS-Portierung (Avalonia UI).
+# Erzeugt Pakete fuer Debian/Ubuntu (.deb), Fedora/Rocky (.rpm), openSUSE (.rpm),
+# Arch/Manjaro (.pkg.tar.zst), Linux .tar.gz sowie macOS .app (.tar.gz).
 # Der bestehende Windows-Workflow (.github/workflows/build.yml) bleibt komplett unberuehrt.
 name: Bauen (Linux und macOS)
 
@@ -7,6 +9,7 @@ on:
     branches: ['**']
     tags: ['v*']
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -38,29 +41,26 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Version bestimmen
+        id: version
+        shell: bash
+        run: |
+          VER=$(sed -n 's/.*<Version>\(.*\)<\/Version>.*/\1/p' GirAncora.Desktop/GirAncora.Desktop.csproj | head -n1)
+          echo "version=${VER:-1.23.0}" >> "$GITHUB_OUTPUT"
+
       - name: GirAncora.Desktop bauen (${{ matrix.name }})
         run: dotnet publish GirAncora.Desktop/GirAncora.Desktop.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -o publish/${{ matrix.name }}
 
-      - name: Paket erzeugen (Linux)
+      - name: Distro-Pakete erzeugen (Linux)
         if: startsWith(matrix.rid, 'linux-')
+        shell: bash
         run: |
-          mkdir -p pkg/GirAncora
-          cp -r publish/${{ matrix.name }}/* pkg/GirAncora/
-          cp Grafik/GirAncora.png pkg/GirAncora/GirAncora.png
-          cat > pkg/GirAncora/girancora.desktop <<'EOF'
-          [Desktop Entry]
-          Type=Application
-          Name=GirAncora
-          Comment=Circular Application Launcher
-          Exec=GirAncora.Desktop
-          Icon=GirAncora
-          Categories=Utility;
-          EOF
-          mkdir -p ausgabe-desktop
-          tar -czf ausgabe-desktop/GirAncora-${{ matrix.name }}.tar.gz -C pkg GirAncora
+          chmod +x packaging/linux/build-packages.sh
+          ./packaging/linux/build-packages.sh "${{ steps.version.outputs.version }}" "${{ matrix.rid }}" "publish/${{ matrix.name }}" "ausgabe-desktop"
 
       - name: App-Bundle erzeugen (macOS)
         if: startsWith(matrix.rid, 'osx-')
+        shell: bash
         run: |
           APP="pkg/GirAncora.app"
           mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
@@ -79,7 +79,7 @@ jobs:
           </dict></plist>
           EOF
           mkdir -p ausgabe-desktop
-          tar -czf ausgabe-desktop/GirAncora-${{ matrix.name }}.tar.gz -C pkg GirAncora.app
+          tar -czf "ausgabe-desktop/GirAncora-${{ steps.version.outputs.version }}-${{ matrix.name }}.tar.gz" -C pkg GirAncora.app
 
       - uses: actions/upload-artifact@v4
         with:

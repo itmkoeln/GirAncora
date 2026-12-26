@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=GirAncora
+Comment=Circular application launcher
+Comment[de]=Kreisförmiger Programmstarter
+Exec=/usr/bin/girancora
+Icon=girancora
+Terminal=false
+Categories=Utility;
+StartupWMClass=GirAncora.Desktop
