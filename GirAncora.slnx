@@ -6,7 +6,5 @@
     <File Path="README.md" />
     <File Path="THIRD-PARTY-NOTICES.txt" />
   </Folder>
-  <Project Path="GirAncora.Core/GirAncora.Core.csproj" />
-  <Project Path="GirAncora.Desktop/GirAncora.Desktop.csproj" />
   <Project Path="GirAncora/GirAncora.csproj" />
 </Solution>

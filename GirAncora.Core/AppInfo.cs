@@ -10,4 +10,10 @@ namespace GirAncora
 
         public static Version Trim(Version v) { return new Version(v.Major, v.Minor, Math.Max(0, v.Build)); }
     }
+
+    /// <summary>Kompatibilitäts-Shim für das eingebundene CalDav.cs (Updates.Installed).</summary>
+    internal static class Updates
+    {
+        public static Version Installed => AppInfo.Version;
+    }
 }

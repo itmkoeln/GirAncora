@@ -30,13 +30,9 @@
     <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
     <EmbeddedResource Include="Orte.txt.gz" LogicalName="Orte.txt.gz" />
     <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::UtcNow.ToString(`yyyy.MM.dd`))" />
-    <EmbeddedResource Remove="Texte\Strings*.resx" />
+    <EmbeddedResource Update="Texte\Strings*.resx" LogicalName="GirAncora.%(Filename).resources" />
     <EmbeddedResource Include="..\LICENSE.txt" LogicalName="Lizenzen/1-GirAncora" />
     <EmbeddedResource Include="..\THIRD-PARTY-NOTICES.txt" LogicalName="Lizenzen/2-Third-party components" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\GirAncora.Core\GirAncora.Core.csproj" />
   </ItemGroup>
 
   <!--
