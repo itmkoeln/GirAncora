@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.23.0 (2026-12-26)
+
+- Server im Dock: Remotedesktop und Weboberflächen von Hand eintragen oder .rdp-Dateien übernehmen. Ein Haken oder Kreuz am Symbol zeigt, ob der Server antwortet / Servers in the dock: add Remote Desktop and web interfaces by hand or import .rdp files. A check mark or cross on the icon shows whether the server answers
+- Eine schon offene Remotedesktop-Sitzung kommt nach vorn, statt ein zweites Mal zu starten. Kennwörter speichert GirAncora nicht / A Remote Desktop session that is already open comes to the front instead of starting twice. GirAncora stores no passwords
+- Alle Designs in einer Galerie mit Vorschaubildern, sortiert nach Modern, Windows und Klassiker. Ein Klick zeigt das Design sofort am Dock / All designs in a gallery with preview images, sorted into Modern, Windows and Classics. One click shows the design on the dock right away
+
 ## 1.22.0 (2026-12-26)
 
 - Acht Designs im Stil alter Oberflächen: Windows 3.1, Windows 95/98, Windows 2000, Media Center, Mac OS 9 (Platinum), BeOS, NeXTSTEP und Amiga Workbench. Sie gelten nur für das Dock, die Dialoge bleiben modern / Eight designs in the style of classic interfaces: Windows 3.1, Windows 95/98, Windows 2000, Media Center, Mac OS 9 (Platinum), BeOS, NeXTSTEP and Amiga Workbench. They apply to the dock only, dialogs stay modern

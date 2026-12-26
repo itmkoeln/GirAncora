@@ -145,6 +145,8 @@ namespace GirAncora
             Box(g, b.ClientRectangle, U(b, 7), fill, b.Focused && !primary ? P.Accent : line);
             if (b.Focused && primary) Outline(g, Rectangle.Inflate(b.ClientRectangle, -U(b, 3), -U(b, 3)), U(b, 5), P.OnAccent);
             bool left = b.TextAlign == ContentAlignment.MiddleLeft;
+            if (b is DesignBox)
+                using (var pen = new Pen(Dim, U(b, 1.5f))) { int x = b.Width - U(b, 16), y = b.Height / 2, w = U(b, 4); g.DrawLines(pen, new[] { new Point(x - w, y - w / 2), new Point(x, y + w / 2), new Point(x + w, y - w / 2) }); }
             var r = new Rectangle(U(b, left ? 11 : 4), 0, b.Width - U(b, left ? 16 : 8), b.Height);
             TextRenderer.DrawText(g, b.Text, b.Font, r, text, TextFormatFlags.VerticalCenter | (left ? TextFormatFlags.Left : TextFormatFlags.HorizontalCenter) | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding
                 | (b.Height > b.Font.Height * 2 + 8 ? TextFormatFlags.WordBreak : TextFormatFlags.SingleLine) | (b.UseMnemonic ? TextFormatFlags.HidePrefix : TextFormatFlags.NoPrefix));

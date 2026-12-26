@@ -652,6 +652,27 @@
   <data name="DesignBeOS" xml:space="preserve"><value>BeOS</value></data>
   <data name="DesignNextStep" xml:space="preserve"><value>NeXTSTEP</value></data>
   <data name="DesignAmiga" xml:space="preserve"><value>Amiga Workbench</value></data>
+  <data name="Servers" xml:space="preserve"><value>Servers</value></data>
+  <data name="ServerMenu" xml:space="preserve"><value>Servers…</value></data>
+  <data name="ServerTitle" xml:space="preserve"><value>Add server</value></data>
+  <data name="ServerKind" xml:space="preserve"><value>Connection</value></data>
+  <data name="ServerRdp" xml:space="preserve"><value>Remote Desktop</value></data>
+  <data name="ServerWeb" xml:space="preserve"><value>Web interface</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>Address</value></data>
+  <data name="ServerFull" xml:space="preserve"><value>Full screen</value></data>
+  <data name="ServerAdmin" xml:space="preserve"><value>Connect to administer the server (/admin)</value></data>
+  <data name="ServerCheck" xml:space="preserve"><value>Show whether it can be reached</value></data>
+  <data name="ServerInGroup" xml:space="preserve"><value>Put into the group “Servers”</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>GirAncora stores no passwords. Windows or the browser takes care of signing in.</value></data>
+  <data name="ServerImport" xml:space="preserve"><value>Import .rdp files…</value></data>
+  <data name="ServerBad" xml:space="preserve"><value>Please enter a valid address, for example server01, 10.0.0.5:3389 or https://nas:5001.</value></data>
+  <data name="ServerUp" xml:space="preserve"><value>reachable</value></data>
+  <data name="ServerDown" xml:space="preserve"><value>not reachable</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>Choose a design</value></data>
+  <data name="GalleryModern" xml:space="preserve"><value>Modern</value></data>
+  <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="GalleryOthers" xml:space="preserve"><value>Classics</value></data>
+  <data name="GalleryChosen" xml:space="preserve"><value>selected</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

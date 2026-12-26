@@ -63,6 +63,10 @@ Con **Applica automaticamente** il layout vale appena sono collegati esattamente
 **Contenuti:** in **Gestisci layout** puoi assegnare a ogni finestra una cartella, pagine web, un file o un profilo del terminale. Le cartelle di Esplora file vengono acquisite da sole al salvataggio. Nell'anteprima sposti le finestre con il mouse. Oltre ai monitor, anche un dock o una pianificazione può attivare un layout.
 
 
+## Server e accesso remoto
+
+Clic destro sul centro: in **Aggiungi > Server** inserisci connessioni Desktop remoto e interfacce web o importi file .rdp; puoi anche trascinarli. Un segno di spunta o una croce sull’icona mostra se il server risponde. Per questo GirAncora apre per un attimo una connessione alla porta ogni 30 secondi, finché il dock è visibile e qualcuno usa il PC. Si disattiva per ogni voce nel menu contestuale. Una sessione già aperta passa in primo piano. GirAncora non salva password.
+
 ## Condividere i dock e aggiornare
 
 **Condividere:** clic destro al centro, **Dock > Condividi questo dock**. Il file `.girdock` contiene voci e icone, ma non tasti, condizioni e nomi utente nei percorsi delle voci; i file di collegamento inclusi restano invariati. Per aggiungerlo: **Aggiungi dock da file** oppure trascina il file sul dock. Prima GirAncora mostra cosa avvia ogni voce.
@@ -141,8 +145,8 @@ Apri `GirAncora.slnx` in Visual Studio 2026 (carico di lavoro **Sviluppo per des
 Inserisci le modifiche in `CHANGELOG.md`, poi invia un tag. GitHub compila i file EXE, li prova su Windows in tutte le lingue e li pubblica in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Serve un secret `RELEASES_TOKEN` valido.
 
 ```
-git tag v1.22.0
-git push origin v1.22.0
+git tag v1.23.0
+git push origin v1.23.0
 ```
 
 ## Traduzioni

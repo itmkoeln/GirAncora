@@ -147,8 +147,9 @@ namespace GirAncora
             var languages = new List<Choice> { new Choice { Value = "", Text = L.T("LanguageSystem") } };
             languages.AddRange(L.Languages.Select(l => new Choice { Value = l.Key, Text = l.Value }));
             Combo(t, L.T("Language"), Result.Language, v => Result.Language = (string)v, languages.ToArray());
-            ComboBox design = Combo(t, L.T("Design"), Result.Design, v => Result.Design = (DockDesign)v,
-                Enum.GetValues(typeof(DockDesign)).Cast<DockDesign>().Select(d => new Choice { Value = d, Text = Designs.Name(d) }).ToArray());
+            var design = new DesignBox { Width = 190, SelectedIndex = (int)Result.Design };
+            if (Allow("Design", design)) Row(t, L.T("Design"), design);
+            _apply.Add(() => Result.Design = design.Design);
             Combo(t, L.T("Colors"), Result.Theme, v => Result.Theme = (ThemeMode)v,
                 new[] { new Choice { Value = ThemeMode.System, Text = L.T("LanguageSystem") }, new Choice { Value = ThemeMode.Dark, Text = L.T("ThemeDark") },
                 new Choice { Value = ThemeMode.Light, Text = L.T("ThemeLight") }, new Choice { Value = ThemeMode.Custom, Text = L.T("ThemeCustom") } });
@@ -161,11 +162,13 @@ namespace GirAncora
             transparency.Controls.Add(slider); transparency.Controls.Add(percent);
             if (Allow("BackOpacity", slider)) Row(t, L.T("Transparency"), transparency);
             _apply.Add(() => Result.BackOpacity = 100 - slider.Value);
+            int kept = slider.Value;
+            design.Opening += () => kept = slider.Value;
             design.SelectedIndexChanged += (s, e) =>
             {
-                var chosen = (DockDesign)((Choice)design.SelectedItem).Value;
+                DockDesign chosen = design.Design;
                 DesignChanged?.Invoke(chosen);
-                slider.Value = Designs.Transparency(chosen); // dazu passender Vorschlag, bleibt verstellbar
+                slider.Value = design.Restoring ? kept : Designs.Transparency(chosen); // dazu passender Vorschlag, bleibt verstellbar
             };
 
             var image = new TextBox { Text = Result.BackgroundImage, Width = 170 };

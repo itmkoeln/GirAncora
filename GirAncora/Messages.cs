@@ -89,7 +89,7 @@ namespace GirAncora
             Add(L.T("Open"), '\uE8E5'); Add(L.T("NewWindow"), '\uE78B'); Add(L.T("RunAsAdmin"), '\uE7EF'); Add(L.T("MoveWindow"), '\uE7F4');
             Add(L.T("ShowInExplorer"), '\uEC50'); Add(L.T("MoveToDock"), '\uE8DE'); Add(L.T("RecentShow"), '\uE81C'); Add(L.T("PlaceRemember"), '\uE840'); Add(L.T("PlaceForget"), '\uE77A');
             Add(L.T("ChangeIcon"), '\uE8B9'); Add(L.T("PropertiesMenu"), '\uE946'); Add(L.T("Remove"), '\uE74D'); Add(L.T("AddToDock"), '\uE710'); Add(L.T("StartAll"), '\uE768');
-            Add(L.T("AddAppMenu"), '\uE71D'); Add(L.T("AddFileMenu"), '\uE8A5'); Add(L.T("AddFolderMenu"), '\uE8B7'); Add(L.T("AddUrlMenu"), '\uE774'); Add(L.T("NewGroupMenu"), '\uE8F4');
+            Add(L.T("AddAppMenu"), '\uE71D'); Add(L.T("AddFileMenu"), '\uE8A5'); Add(L.T("AddFolderMenu"), '\uE8B7'); Add(L.T("AddUrlMenu"), '\uE774'); Add(L.T("NewGroupMenu"), '\uE8F4'); Add(L.T("ServerMenu"), '\uE977'); Add(L.T("ServerCheck"), '\uE839');
             Add(L.T("SequenceMenu"), '\uE768'); Add(L.T("SystemMenu"), '\uE7E8'); Add(L.T("HelpersMenu"), '\uE90F'); Add(L.T("AboutMenu"), '\uE946'); Add(L.T("ReportMenu"), '\uEBE8');
             Add(L.T("NewsMenu"), '\uE734'); Add(L.T("LayoutSaveMenu"), '\uE74E'); Add(L.T("LayoutEditMenu"), '\uE70F'); Add(L.T("DockNewMenu"), '\uE710'); Add(L.T("DocksEdit"), '\uE70F');
             Add(L.T("DockShare"), '\uE72D'); Add(L.T("DockImportMenu"), '\uE8B5'); Add(L.T("MonitorsMenu"), '\uE7F4'); Add(L.T("SysEmptyBin"), '\uE74D'); Add(L.T("PageAgendaMenu"), '\uE713');

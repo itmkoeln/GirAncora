@@ -652,6 +652,27 @@
   <data name="DesignBeOS" xml:space="preserve"><value>BeOS</value></data>
   <data name="DesignNextStep" xml:space="preserve"><value>NeXTSTEP</value></data>
   <data name="DesignAmiga" xml:space="preserve"><value>Amiga Workbench</value></data>
+  <data name="Servers" xml:space="preserve"><value>Server</value></data>
+  <data name="ServerMenu" xml:space="preserve"><value>Server…</value></data>
+  <data name="ServerTitle" xml:space="preserve"><value>Aggiungi server</value></data>
+  <data name="ServerKind" xml:space="preserve"><value>Connessione</value></data>
+  <data name="ServerRdp" xml:space="preserve"><value>Desktop remoto</value></data>
+  <data name="ServerWeb" xml:space="preserve"><value>Interfaccia web</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>Indirizzo</value></data>
+  <data name="ServerFull" xml:space="preserve"><value>Schermo intero</value></data>
+  <data name="ServerAdmin" xml:space="preserve"><value>Connetti per amministrare il server (/admin)</value></data>
+  <data name="ServerCheck" xml:space="preserve"><value>Mostra se è raggiungibile</value></data>
+  <data name="ServerInGroup" xml:space="preserve"><value>Metti nel gruppo “Server”</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>GirAncora non salva password. All'accesso pensano Windows o il browser.</value></data>
+  <data name="ServerImport" xml:space="preserve"><value>Importa file .rdp…</value></data>
+  <data name="ServerBad" xml:space="preserve"><value>Inserisci un indirizzo valido, ad esempio server01, 10.0.0.5:3389 o https://nas:5001.</value></data>
+  <data name="ServerUp" xml:space="preserve"><value>raggiungibile</value></data>
+  <data name="ServerDown" xml:space="preserve"><value>non raggiungibile</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>Scegli un design</value></data>
+  <data name="GalleryModern" xml:space="preserve"><value>Moderni</value></data>
+  <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="GalleryOthers" xml:space="preserve"><value>Classici</value></data>
+  <data name="GalleryChosen" xml:space="preserve"><value>selezionato</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

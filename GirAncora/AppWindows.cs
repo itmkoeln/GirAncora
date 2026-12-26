@@ -114,6 +114,22 @@ namespace GirAncora
             return path.Length == 0 ? null : path;
         }
 
+        /// <summary>Fenster dieses Programms, dessen Titel so beginnt, etwa "server01 - Remotedesktopverbindung".</summary>
+        public static IntPtr FindTitled(string exe, string title)
+        {
+            IntPtr found = IntPtr.Zero;
+            Native.EnumWindows((window, _) =>
+            {
+                string text = IsAppWindow(window) ? TitleOf(window) : "";
+                if (!text.StartsWith(title + " -", StringComparison.CurrentCultureIgnoreCase) && !text.StartsWith(title + " \u2013", StringComparison.CurrentCultureIgnoreCase)) return true;
+                Native.GetWindowThreadProcessId(window, out int process);
+                if (!Path.GetFileName(ProcessPath(process)).Equals(exe, StringComparison.OrdinalIgnoreCase)) return true;
+                found = window;
+                return false;
+            }, IntPtr.Zero);
+            return found;
+        }
+
         public static void Activate(IntPtr window)
         {
             if (Native.IsIconic(window)) Native.ShowWindowAsync(window, 9); // SW_RESTORE

@@ -63,6 +63,10 @@ Pencerelerinizi yerleştirin, sonra ortaya sağ tıklayın: **Pencere düzenleri
 **İçerik:** **Düzenleri yönet** altında her pencereye bir klasör, web sayfaları, bir dosya veya bir terminal profili verebilirsiniz. Gezgin klasörleri kaydederken kendiliğinden alınır. Önizlemede pencereleri fareyle taşırsınız. Monitörlerin yanı sıra bir dock veya zamanlama da düzeni başlatabilir.
 
 
+## Sunucular ve uzaktan erişim
+
+Merkeze sağ tıkla: **Ekle > Sunucular** altında Uzak Masaüstü bağlantılarını ve web arayüzlerini gir veya .rdp dosyalarını içe aktar; sürükleyip bırakmak da olur. Simgedeki onay işareti veya çarpı, sunucunun yanıt verip vermediğini gösterir. Bunun için GirAncora, dock görünürken ve bilgisayar kullanılırken her 30 saniyede bir bağlantı noktasına kısa bir bağlantı açar. Her öğe için sağ tıklama menüsünden kapatılabilir. Zaten açık olan oturum öne gelir. GirAncora parola kaydetmez.
+
 ## Dock paylaşma ve güncelleme
 
 **Paylaşma:** ortaya sağ tıklayın, **Dock'lar > Bu dock'u paylaş**. `.girdock` dosyası girdileri ve simgeleri içerir; tuşları, koşulları ve girdi yollarındaki kullanıcı adlarını içermez, eklenen kısayol dosyaları değişmez. Eklemek için: **Dosyadan dock ekle** veya dosyayı dock'a sürükleyin. GirAncora önce her girdinin neyi başlattığını gösterir.
@@ -141,8 +145,8 @@ Dock'un ortasına sağ tıklayın, **Yardım > Sorun bildir…**. Raporu önce g
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.22.0
-git push origin v1.22.0
+git tag v1.23.0
+git push origin v1.23.0
 ```
 
 ## Çeviri

@@ -17,6 +17,7 @@ namespace GirAncora
             if (ext == ".lnk" || ext == ".url")
                 // Kopie, damit der Eintrag bleibt, wenn die Verknüpfung auf dem Desktop gelöscht wird.
                 return new DockItem { Name = Path.GetFileNameWithoutExtension(path), Target = CopyLink(path) };
+            if (ext == ".rdp") return Servers.FromRdp(path);
             return new DockItem { Name = DisplayName(path, ext), Target = path };
         }
 

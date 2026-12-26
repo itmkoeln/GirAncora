@@ -21,7 +21,7 @@ namespace GirAncora
         private readonly Label _ruleHint = new Label { AutoSize = true, Tag = "hinweis", MaximumSize = new Size(330, 0), Margin = new Padding(3, 4, 3, 4) };
         private readonly Button _remove, _up, _down, _editRule, _removeRule;
         private readonly FlowLayoutPanel _rulePanel, _lookPanel;
-        private readonly ComboBox _look = new ComboBox { Width = 250, DropDownStyle = ComboBoxStyle.DropDownList };
+        private readonly DesignBox _look = new DesignBox(L.T("DockLookSame")) { Width = 250 };
         private bool _loading;
 
         private DockPage Page => _pages[Math.Max(0, _list.SelectedIndex)];
@@ -56,8 +56,6 @@ namespace GirAncora
             row.Controls.Add(_key);
             row.Controls.Add(Small("✕", 30, () => _key.SetShortcut(default(Shortcut))));
             right.Controls.Add(row);
-            _look.Items.Add(L.T("DockLookSame"));
-            foreach (DockDesign d in Enum.GetValues(typeof(DockDesign))) _look.Items.Add(Designs.Name(d));
             _lookPanel = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.TopDown, WrapContents = false, Margin = Padding.Empty };
             _lookPanel.Controls.Add(Head(L.T("Design")));
             _lookPanel.Controls.Add(_look);
@@ -91,7 +89,9 @@ namespace GirAncora
             _name.TextChanged += (s, e) => { if (_loading) return; Page.Root.Name = _name.Text; _loading = true; _list.Items[Math.Max(0, _list.SelectedIndex)] = Title(Page); _loading = false; };
             _key.TextChanged += (s, e) => { if (!_loading) Page.Shortcut = _key.GetShortcut(); };
             _mode.SelectedIndexChanged += (s, e) => { if (!_loading) Page.All = _mode.SelectedIndex == 1; };
-            _look.SelectedIndexChanged += (s, e) => { if (_loading) return; Page.Design = _look.SelectedIndex <= 0 ? (DockDesign?)null : (DockDesign)(_look.SelectedIndex - 1); Page.Opacity = null; };
+            int? kept = null;
+            _look.Opening += () => kept = Page.Opacity;
+            _look.SelectedIndexChanged += (s, e) => { if (_loading) return; Page.Design = _look.SelectedIndex <= 0 ? (DockDesign?)null : (DockDesign)(_look.SelectedIndex - 1); Page.Opacity = _look.Restoring ? kept : null; };
             _rules.DoubleClick += (s, e) => { if (_rules.SelectedIndex >= 0) EditRule(Page.Rules[_rules.SelectedIndex]); };
             _rules.SelectedIndexChanged += (s, e) => EnableButtons();
             _list.SelectedIndexChanged += (s, e) => { if (!_loading) ShowPage(); };

@@ -63,6 +63,10 @@ Unter **Automatisch anwenden** gilt ein Layout, sobald genau diese Monitore ange
 **Inhalte:** Zu jedem Fenster kannst du unter **Layouts verwalten** einen Ordner, Webseiten, eine Datei oder ein Terminal-Profil eintragen. Explorer-Ordner übernimmt GirAncora beim Speichern selbst. In der Vorschau verschiebst du Fenster mit der Maus. Neben Monitoren lösen auf Wunsch auch ein Dock oder ein Zeitplan ein Layout aus.
 
 
+## Server und Fernzugriff
+
+Rechtsklick auf die Mitte: Unter **Hinzufügen > Server** trägst du Remotedesktop-Verbindungen und Weboberflächen ein oder übernimmst .rdp-Dateien; hineinziehen geht auch. Ein Haken oder Kreuz am Symbol zeigt, ob der Server antwortet. Dafür öffnet GirAncora alle 30 Sekunden kurz eine Verbindung zum Port, solange das Dock sichtbar ist und jemand am PC arbeitet. Je Eintrag lässt sich das im Rechtsklick-Menü abschalten. Ist eine Sitzung schon offen, kommt sie nach vorn. Kennwörter speichert GirAncora nicht.
+
 ## Docks teilen und aktualisieren
 
 **Teilen:** Rechtsklick auf die Mitte, **Docks > Dieses Dock teilen**. Die `.girdock`-Datei enthält Einträge und Symbole, aber keine Tasten, Bedingungen und Benutzernamen in den Pfaden der Einträge; mitgegebene Verknüpfungsdateien bleiben unverändert. Einfügen: **Dock aus Datei einfügen** oder die Datei auf das Dock ziehen. Vorher zeigt GirAncora, was jeder Eintrag startet.
@@ -141,8 +145,8 @@ Rechtsklick auf die Dockmitte, **Hilfe > Fehler melden…**. Du siehst den Beric
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.22.0
-git push origin v1.22.0
+git tag v1.23.0
+git push origin v1.23.0
 ```
 
 ## Übersetzen

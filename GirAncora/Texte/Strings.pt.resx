@@ -652,6 +652,27 @@
   <data name="DesignBeOS" xml:space="preserve"><value>BeOS</value></data>
   <data name="DesignNextStep" xml:space="preserve"><value>NeXTSTEP</value></data>
   <data name="DesignAmiga" xml:space="preserve"><value>Amiga Workbench</value></data>
+  <data name="Servers" xml:space="preserve"><value>Servidores</value></data>
+  <data name="ServerMenu" xml:space="preserve"><value>Servidores…</value></data>
+  <data name="ServerTitle" xml:space="preserve"><value>Adicionar servidor</value></data>
+  <data name="ServerKind" xml:space="preserve"><value>Ligação</value></data>
+  <data name="ServerRdp" xml:space="preserve"><value>Ambiente de trabalho remoto</value></data>
+  <data name="ServerWeb" xml:space="preserve"><value>Interface web</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>Endereço</value></data>
+  <data name="ServerFull" xml:space="preserve"><value>Ecrã inteiro</value></data>
+  <data name="ServerAdmin" xml:space="preserve"><value>Ligar para administrar o servidor (/admin)</value></data>
+  <data name="ServerCheck" xml:space="preserve"><value>Mostrar se está acessível</value></data>
+  <data name="ServerInGroup" xml:space="preserve"><value>Colocar no grupo “Servidores”</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>O GirAncora não guarda palavras-passe. O Windows ou o navegador tratam do início de sessão.</value></data>
+  <data name="ServerImport" xml:space="preserve"><value>Importar ficheiros .rdp…</value></data>
+  <data name="ServerBad" xml:space="preserve"><value>Introduza um endereço válido, por exemplo server01, 10.0.0.5:3389 ou https://nas:5001.</value></data>
+  <data name="ServerUp" xml:space="preserve"><value>acessível</value></data>
+  <data name="ServerDown" xml:space="preserve"><value>inacessível</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>Escolher um design</value></data>
+  <data name="GalleryModern" xml:space="preserve"><value>Modernos</value></data>
+  <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="GalleryOthers" xml:space="preserve"><value>Clássicos</value></data>
+  <data name="GalleryChosen" xml:space="preserve"><value>selecionado</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

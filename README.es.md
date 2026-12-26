@@ -63,6 +63,10 @@ Con **Aplicar automáticamente**, el diseño se usa en cuanto se conectan exacta
 **Contenido:** en **Administrar diseños** puedes asignar a cada ventana una carpeta, páginas web, un archivo o un perfil de terminal. Las carpetas del Explorador se capturan solas al guardar. En la vista previa mueves las ventanas con el ratón. Además de los monitores, también un dock o un horario puede activar un diseño.
 
 
+## Servidores y acceso remoto
+
+Clic derecho en el centro: en **Añadir > Servidores** introduces conexiones de Escritorio remoto e interfaces web o importas archivos .rdp; también puedes arrastrarlos. Una marca o una cruz en el icono muestra si el servidor responde. Para ello, GirAncora abre brevemente una conexión al puerto cada 30 segundos mientras el dock está visible y alguien usa el PC. Se puede desactivar por elemento en su menú contextual. Una sesión ya abierta pasa al frente. GirAncora no guarda contraseñas.
+
 ## Compartir docks y actualizar
 
 **Compartir:** clic derecho en el centro, **Docks > Compartir este dock**. El archivo `.girdock` contiene entradas e iconos, pero no teclas, condiciones ni nombres de usuario en las rutas de las entradas; los accesos directos incluidos no se modifican. Para añadirlo: **Añadir dock desde archivo** o arrastra el archivo al dock. Antes GirAncora muestra qué inicia cada entrada.
@@ -141,8 +145,8 @@ Abre `GirAncora.slnx` en Visual Studio 2026 (carga de trabajo **Desarrollo de es
 Anota los cambios en `CHANGELOG.md` y envía una etiqueta. GitHub compila los archivos EXE, los prueba en Windows en todos los idiomas y los publica en [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Hace falta un secreto `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.22.0
-git push origin v1.22.0
+git tag v1.23.0
+git push origin v1.23.0
 ```
 
 ## Traducir

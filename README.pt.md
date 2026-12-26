@@ -63,6 +63,10 @@ Com **Aplicar automaticamente**, a disposição é usada assim que exatamente es
 **Conteúdo:** em **Gerir disposições** pode atribuir a cada janela uma pasta, páginas web, um ficheiro ou um perfil de terminal. As pastas do Explorador são captadas sozinhas ao guardar. Na pré-visualização move as janelas com o rato. Além dos monitores, também um dock ou um horário pode ativar uma disposição.
 
 
+## Servidores e acesso remoto
+
+Clique direito no centro: em **Adicionar > Servidores** introduz ligações de Ambiente de trabalho remoto e interfaces web ou importa ficheiros .rdp; também pode arrastá-los. Um visto ou uma cruz no ícone mostra se o servidor responde. Para isso, o GirAncora abre por instantes uma ligação à porta a cada 30 segundos, enquanto o dock está visível e alguém usa o PC. Pode desativar por item no menu de contexto. Uma sessão já aberta passa para a frente. O GirAncora não guarda palavras-passe.
+
 ## Partilhar docks e atualizar
 
 **Partilhar:** clique direito no centro, **Docks > Partilhar este dock**. O ficheiro `.girdock` contém entradas e ícones, mas não teclas, condições nem nomes de utilizador nos caminhos das entradas; os atalhos incluídos não são alterados. Para adicionar: **Adicionar dock de ficheiro** ou arraste o ficheiro para o dock. Antes, o GirAncora mostra o que cada entrada inicia.
@@ -141,8 +145,8 @@ Abra `GirAncora.slnx` no Visual Studio 2026 (carga de trabalho **Desenvolvimento
 Registe as alterações em `CHANGELOG.md` e envie uma etiqueta. O GitHub compila os ficheiros EXE, testa-os no Windows em todos os idiomas e publica-os em [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). É necessário um segredo `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.22.0
-git push origin v1.22.0
+git tag v1.23.0
+git push origin v1.23.0
 ```
 
 ## Traduzir

@@ -63,6 +63,10 @@ With **Apply automatically**, a layout is used as soon as exactly these monitors
 **Content:** under **Manage layouts**, you can give each window a folder, web pages, a file or a terminal profile. GirAncora captures Explorer folders by itself when saving. Move windows in the preview with the mouse. Besides monitors, a dock or a schedule can also trigger a layout.
 
 
+## Servers and remote access
+
+Right-click the center: under **Add > Servers** you enter Remote Desktop connections and web interfaces or import .rdp files; dragging them in works too. A check mark or cross on the icon shows whether the server answers. For this, GirAncora briefly opens a connection to the port every 30 seconds while the dock is visible and someone is using the PC. You can turn this off per item in its context menu. A session that is already open comes to the front. GirAncora stores no passwords.
+
 ## Sharing docks and updating
 
 **Sharing:** right-click the center, **Docks > Share this dock**. The `.girdock` file contains entries and icons, but no hotkeys, conditions or user names in the entries' paths; included shortcut files stay unchanged. To add one: **Add dock from file**, or drag the file onto the dock. GirAncora first shows what each entry starts.
@@ -141,8 +145,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.22.0
-git push origin v1.22.0
+git tag v1.23.0
+git push origin v1.23.0
 ```
 
 ## Translating

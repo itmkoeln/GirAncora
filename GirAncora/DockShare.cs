@@ -88,7 +88,7 @@ namespace GirAncora
                     int left = 500;
                     void Walk(DockItem i, int depth)
                     {
-                        i.RunAsAdmin = false;
+                        i.RunAsAdmin = false; i.Check = null;
                         i.Children = i.Children?.Where(c => c != null && c.Kind <= ItemKind.System && !Layouts.Is(c.Target) && left-- > 0 && depth < 8).ToList() ?? new List<DockItem>();
                         i.Name = i.Name ?? "";
                         foreach (DockItem c in i.Children) Walk(c, depth + 1);

@@ -117,6 +117,7 @@ namespace GirAncora
             _attention.Changed += AttentionChanged;
             _media = _media ?? new MediaWatcher(ui);
             _media.Changed += Redraw;
+            ServerWatch.Changed += ReachChanged;
             Alarms.Tick += TimerTick;
             Weather.Changed += AgendaChanged;
             Agenda.Changed += AgendaChanged;
@@ -265,7 +266,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
+                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
@@ -1091,6 +1092,11 @@ namespace GirAncora
             if (item.Kind == ItemKind.System) { RunSystem(item); return; }
             if (item.Kind == ItemKind.Sequence) { StartAll(item.Children, !item.StartAgain, item.Name); return; }
             if (item.Kind != ItemKind.Shortcut) { Navigate(item); return; }
+            if (S.SwitchToWindow && !asAdmin && !forceNew && !item.ForceNew && (ModifierKeys & Keys.Shift) == 0 && Servers.OpenSession(item) is IntPtr session && session != IntPtr.Zero)
+            {
+                AppWindows.Activate(session); GoBackTo(item); AfterLaunch(null);
+                return;
+            }
             if (!S.SwitchToWindow || asAdmin || forceNew || item.ForceNew || item.RunAsAdmin || item.IsUrl || (ModifierKeys & Keys.Shift) != 0) { Launch(item, asAdmin); return; }
 
             // Offene Fenster suchen; außerhalb des UI-Threads, weil Verknüpfungen auf Netzlaufwerken liegen können.
@@ -1330,6 +1336,7 @@ namespace GirAncora
         private HubStatus _status = new HubStatus();
         private DateTime _scanAt;
         private bool _scanning;
+        private DateTime _wantAt;
         private int _minute = -1;
         private bool HubInfo => S.HubClock || S.HubDate || S.HubBattery || S.HubNetwork || S.HubVolume || S.HubWeather && Weather.Now != null || S.HubEvent && Agenda.Next() != null;
 
@@ -1340,6 +1347,11 @@ namespace GirAncora
             if ((S.HubClock || S.HubDate || Weather.On || Agenda.On) && DateTime.Now.Minute != _minute) { _minute = DateTime.Now.Minute; Render(); }
             bool watch = S.ShowRunning || S.BadgeWindows || S.BadgeUnread || S.BadgeAttention;
             bool status = S.HubBattery || S.HubNetwork || S.HubVolume;
+            if (Visible && DateTime.UtcNow >= _wantAt)
+            {
+                _wantAt = DateTime.UtcNow.AddSeconds(1);
+                ServerWatch.Want(_cells.SelectMany(c => c.Item.Kind == ItemKind.Group ? AllItems(c.Item) : new[] { c.Item }).Select(i => i.Check));
+            }
             if (_scanning || DateTime.UtcNow < _scanAt || !watch && !status) return;
             _scanning = true;
             List<DockItem> items = watch && Current.Kind != ItemKind.WindowList ? _cells.SelectMany(c => c.Item.Kind == ItemKind.Group ? AllItems(c.Item) : new[] { c.Item }).Distinct().ToList() : new List<DockItem>();
@@ -1368,6 +1380,14 @@ namespace GirAncora
 
         private static MediaWatcher _media; // einer für alle Docks, lebt bis zum Programmende
         private void Redraw() { if (Visible) Render(); }
+
+        /// <summary>Kommt aus einem Hintergrund-Thread.</summary>
+        private void ReachChanged()
+        {
+            try { if (IsHandleCreated && !IsDisposed) BeginInvoke(new Action(Redraw)); }
+            catch (InvalidOperationException) { } // das Dock schließt gerade
+        }
+
         private int _mediaHot = -1; // 0 = zurück, 1 = Pause, 2 = weiter
         private string _timerText = Alarms.Remaining();
         private static readonly string[] MediaActions = { SystemActions.PreviousTrack, SystemActions.PlayPause, SystemActions.NextTrack };
@@ -1461,6 +1481,7 @@ namespace GirAncora
             IEnumerable<DockItem> inside = c.Item.Kind == ItemKind.Group ? AllItems(c.Item) : new[] { c.Item };
             int unread = S.BadgeUnread ? inside.Sum(i => _running.TryGetValue(i, out RunInfo r) ? r.Unread : 0) : 0;
             bool flashes = inside.Any(Flashes);
+            DrawReach(g, c, size, ReachOf(c.Item));
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Timer && _timerText != null)
                 DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), _timerText, 14 * _scale, _colors.Accent, _colors.OnAccent);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Tasks && TaskStore.Pressing is int due1 && due1 > 0)
@@ -1496,6 +1517,28 @@ namespace GirAncora
                 }
             }
             DrawBadge(g, at, unread > 99 ? "99+" : unread > 0 ? unread.ToString() : "!", px, unread > 0 ? red : orange, _colors.HighContrast ? _colors.OnAccent : Color.White);
+        }
+
+        /// <summary>Eine Gruppe meldet nur, wenn in ihr etwas nicht erreichbar ist.</summary>
+        private static Reach ReachOf(DockItem item)
+        {
+            if (item.Kind != ItemKind.Group) return ServerWatch.Of(item.Check);
+            return AllItems(item).Any(i => ServerWatch.Of(i.Check) == Reach.Down) ? Reach.Down : Reach.Unknown;
+        }
+
+        /// <summary>Unten rechts am Symbol: Haken auf Grün oder Kreuz auf Rot, also auch ohne Farben zu unterscheiden.</summary>
+        private void DrawReach(Graphics g, Cell c, float size, Reach reach)
+        {
+            if (reach == Reach.Unknown) return;
+            float d = Math.Max(11, 15 * _scale), half = size / 2, x = c.Pos.X + half - d * 0.35f, y = c.Pos.Y + half - d * 0.35f, u = d * 0.2f;
+            bool up = reach == Reach.Up;
+            int alpha = (int)(255 * _contentOpacity);
+            Color fill = _colors.HighContrast ? _colors.Accent : up ? Color.FromArgb(0x10, 0x7C, 0x41) : Color.FromArgb(0xC4, 0x2B, 0x1C), sign = _colors.HighContrast ? _colors.OnAccent : Color.White;
+            using (var ring = new SolidBrush(Color.FromArgb(alpha, _colors.Back))) g.FillEllipse(ring, x - d * 0.62f, y - d * 0.62f, d * 1.24f, d * 1.24f);
+            using (var b = new SolidBrush(Color.FromArgb(alpha, fill))) g.FillEllipse(b, x - d / 2, y - d / 2, d, d);
+            using (var pen = new Pen(Color.FromArgb(alpha, sign), d * 0.14f) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
+                if (up) g.DrawLines(pen, new[] { new PointF(x - u * 1.1f, y + u * 0.1f), new PointF(x - u * 0.25f, y + u * 0.95f), new PointF(x + u * 1.2f, y - u * 0.8f) });
+                else { g.DrawLine(pen, x - u, y - u, x + u, y + u); g.DrawLine(pen, x - u, y + u, x + u, y - u); }
         }
 
         private void DrawBadge(Graphics g, PointF at, string text, float height, Color back, Color front)
@@ -3169,6 +3212,7 @@ namespace GirAncora
             if (item.Kind == ItemKind.Shortcut && FileActions.TakesFiles(item)) AddEntry(L.T("RecentShow"), () => { item.HideRecent = !item.HideRecent; SaveConfig(); }, !item.HideRecent);
             if (isFile && _running.TryGetValue(item, out RunInfo run) && run.Windows.Count > 0) AddEntry(L.T("PlaceRemember"), () => { WindowPlace place = run.Windows.Select(WindowPlacer.Read).FirstOrDefault(w => w != null); if (place == null) return; item.Place = place; SaveConfig(); });
             if (item.Place != null) AddEntry(L.T("PlaceForget"), () => { item.Place = null; SaveConfig(); });
+            if (Servers.CanCheck(item)) AddEntry(L.T("ServerCheck"), () => { item.Check = item.Check == null ? Servers.CheckFor(item) : null; SaveConfig(); Render(); }, item.Check != null);
             AddEntry(L.T("ChangeIcon"), () => ChangeIcon(item));
             AddEntry(L.T("PropertiesMenu"), () => Edit(item));
             AddEntry(L.T("Remove"), () => Remove(item));
@@ -3192,6 +3236,7 @@ namespace GirAncora
                 add.Add(Entry(L.T("AddFileMenu"), AddFileDialog));
                 add.Add(Entry(L.T("AddFolderMenu"), AddFolderDialog));
                 add.Add(Entry(L.T("AddUrlMenu"), () => AddNew(new DockItem { Target = "https://" }, L.T("AddUrl"))));
+                add.Add(Entry(L.T("ServerMenu"), AddServers));
                 add.Add(new ToolStripSeparator());
                 add.Add(Entry(L.T("NewGroupMenu"), () => AddNew(new DockItem { Kind = ItemKind.Group, Name = L.T("NewGroup") }, L.T("NewGroup"))));
                 add.Add(Entry(L.T("SequenceMenu"), () => AddNew(new DockItem { Kind = ItemKind.Sequence, Name = L.T("Sequence") }, "")));
@@ -3323,6 +3368,19 @@ namespace GirAncora
             if (ok) AddItems(new List<DockItem> { item });
         }
 
+        private void AddServers()
+        {
+            List<DockItem> items = null;
+            bool inGroup = false;
+            RunDialog(() => { using (var form = new ServerForm()) if (form.ShowDialog(this) == DialogResult.OK) { items = form.Items; inGroup = form.InGroup; } });
+            if (items == null || items.Count == 0) return;
+            string name = L.T("Servers");
+            if (!inGroup || Current.Kind == ItemKind.Group && Current.Name == name) { AddItems(items); return; }
+            DockItem group = Current.Children.Find(i => i.Kind == ItemKind.Group && i.Name == name);
+            if (group != null) { AddItems(items, group); return; }
+            AddItems(new List<DockItem> { new DockItem { Kind = ItemKind.Group, Name = name, Children = items } });
+        }
+
         private void Edit(DockItem item)
         {
             bool ok = false;
@@ -3445,7 +3503,9 @@ namespace GirAncora
                 get
                 {
                     if (_cell.Item.Kind == ItemKind.Group || _cell.Item.Kind == ItemKind.LiveFolder) return L.T("Group") + (_cell.Item.Kind == ItemKind.Group ? ", " + _cell.Item.Children.Count : "");
-                    if (!_dock._running.TryGetValue(_cell.Item, out RunInfo run)) return "";
+                    Reach reach = ReachOf(_cell.Item);
+                    string server = reach == Reach.Unknown ? "" : reach == Reach.Up ? L.T("ServerUp") : L.T("ServerDown");
+                    if (!_dock._running.TryGetValue(_cell.Item, out RunInfo run)) return server;
                     return L.T("AccessRunning") + (run.Unread > 0 && _dock.S.BadgeUnread ? ", " + L.T("AccessUnread", run.Unread) : "") + (_dock.Flashes(_cell.Item) ? ", " + L.T("AccessAttention") : "");
                 }
             }

@@ -34,6 +34,8 @@ namespace GirAncora
         /// <summary>Eigenes Symbol: Bilddatei oder "datei.exe,Index".</summary>
         public string IconPath { get; set; }
         [DefaultValue(false)] public bool RunAsAdmin { get; set; }
+        /// <summary>Server: "name:Port", dessen Erreichbarkeit das Dock anzeigt.</summary>
+        [XmlAttribute] public string Check { get; set; }
         /// <summary>Schritt eines Ablaufs: so viele Sekunden vorher warten.</summary>
         [XmlAttribute, DefaultValue(0)] public int Delay { get; set; }
         /// <summary>Zuletzt benutzte Dateien dieses Programms nicht zeigen.</summary>

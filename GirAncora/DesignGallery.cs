@@ -1,0 +1,179 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace GirAncora
+{
+    /// <summary>Zeigt das gewählte Design und öffnet beim Anklicken die Galerie. Bedient sich im Code wie eine Auswahlliste.</summary>
+    internal sealed class DesignBox : Button
+    {
+        private readonly string _none;
+        private int _index = -1;
+        public event EventHandler SelectedIndexChanged;
+        /// <summary>Vor der Galerie: merken, was beim Abbrechen zurückkommen soll.</summary>
+        public event Action Opening;
+        /// <summary>Die Änderung ist das Zurücknehmen nach Abbrechen.</summary>
+        public bool Restoring { get; private set; }
+
+        /// <summary>none: zusätzlicher erster Punkt, etwa "wie die anderen".</summary>
+        public DesignBox(string none = null)
+        {
+            _none = none;
+            TextAlign = ContentAlignment.MiddleLeft; Height = 28; UseMnemonic = false;
+        }
+
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public int SelectedIndex
+        {
+            get => _index;
+            set
+            {
+                if (_index == value) return;
+                _index = value;
+                Text = _none != null && value <= 0 ? _none : Designs.Name(Design);
+                SelectedIndexChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public DockDesign Design => (DockDesign)Math.Max(0, _none == null ? _index : _index - 1);
+
+        protected override void OnClick(EventArgs e)
+        {
+            base.OnClick(e);
+            int before = _index;
+            bool picked = false;
+            Opening?.Invoke();
+            using (var form = new DesignGallery(_none, _index, i => { picked = true; SelectedIndex = i; }))
+                if (form.ShowDialog(FindForm()) == DialogResult.OK || !picked) return;
+            Restoring = true;
+            _index = int.MinValue; // auch melden, wenn am Ende wieder dasselbe Design gewählt war
+            SelectedIndex = before;
+            Restoring = false;
+        }
+    }
+
+    /// <summary>Alle Designs als kleine Bilder. Ein Klick zeigt das Design sofort am Dock, Abbrechen nimmt es zurück.</summary>
+    internal sealed class DesignGallery : Form
+    {
+        private static readonly DockDesign[] ModernOnes = { DockDesign.Standard, DockDesign.Windows11, DockDesign.Flat, DockDesign.Glow, DockDesign.Aqua, DockDesign.Liquid };
+        private static readonly DockDesign[] Others = { DockDesign.Platinum, DockDesign.BeOS, DockDesign.NextStep, DockDesign.Amiga };
+
+        public DesignGallery(string none, int selected, Action<int> pick)
+        {
+            Dialogs.Setup(this, L.T("GalleryTitle"));
+            StartPosition = FormStartPosition.CenterParent;
+            SuspendLayout();
+            var page = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
+            var rows = new TableLayoutPanel { AutoSize = true, ColumnCount = 1, Location = new Point(12, 4), Padding = new Padding(0, 0, 0, 8) };
+            FlowLayoutPanel flow = null;
+            void Row() { flow = new FlowLayoutPanel { AutoSize = true, MaximumSize = new Size(7 * (DesignTile.W + 6), 0), Margin = Padding.Empty }; rows.Controls.Add(flow); }
+            var tiles = new List<DesignTile>();
+            int shift = none == null ? 0 : 1;
+            void Tile(int index, DockDesign? design, string text)
+            {
+                var tile = new DesignTile(design, text) { Chosen = index == Math.Max(0, selected) };
+                tile.Click += (s, e) => { foreach (DesignTile o in tiles) o.Chosen = o == tile; pick(index); };
+                tile.DoubleClick += (s, e) => DialogResult = DialogResult.OK;
+                tiles.Add(tile);
+                flow.Controls.Add(tile);
+            }
+            void Group(string title, IEnumerable<DockDesign> designs)
+            {
+                rows.Controls.Add(Dialogs.Heading(title));
+                Row();
+                foreach (DockDesign d in designs) Tile((int)d + shift, d, Designs.Name(d));
+            }
+            if (none != null) { Row(); Tile(0, null, none); }
+            Group(L.T("GalleryModern"), ModernOnes);
+            Group(L.T("GalleryWindows"), Enum.GetValues(typeof(DockDesign)).Cast<DockDesign>().Except(ModernOnes).Except(Others));
+            Group(L.T("GalleryOthers"), Others);
+            page.Controls.Add(rows);
+            Controls.Add(page);
+            Controls.Add(Dialogs.OkCancel(this));
+            ClientSize = new Size(7 * (DesignTile.W + 6) + 40, Math.Min(none == null ? 640 : 760, Screen.FromPoint(Cursor.Position).WorkingArea.Height * 96 / DeviceDpi - 130));
+            ThemedControls.Apply(this);
+            ResumeLayout(true);
+            Shown += (s, e) => { DesignTile now = tiles.Find(t => t.Chosen); if (now != null) { now.Select(); page.ScrollControlIntoView(now); } };
+        }
+    }
+
+    /// <summary>Ein Design als Bild mit Namen.</summary>
+    internal sealed class DesignTile : Button
+    {
+        public const int W = 112, H = 114;
+        private readonly DockDesign? _design;
+        private Bitmap _image;
+        private bool _chosen;
+
+        public DesignTile(DockDesign? design, string text)
+        {
+            _design = design;
+            Text = text; UseMnemonic = false;
+            Size = new Size(W, H); Margin = new Padding(3);
+            AccessibleRole = AccessibleRole.RadioButton;
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.StandardClick | ControlStyles.StandardDoubleClick, true);
+        }
+
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public bool Chosen { get => _chosen; set { if (_chosen == value) return; _chosen = value; AccessibleDescription = value ? L.T("GalleryChosen") : null; Invalidate(); } }
+
+        protected override void Dispose(bool disposing) { if (disposing) _image?.Dispose(); base.Dispose(disposing); }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            float f = DeviceDpi / 96f;
+            Color back = Parent?.BackColor ?? BackColor, text = Parent?.ForeColor ?? ForeColor, accent = ThemedControls.Current?.Accent ?? SystemColors.Highlight;
+            bool hot = ClientRectangle.Contains(PointToClient(Cursor.Position));
+            g.Clear(back);
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            if (_chosen || hot || Focused) Modern.Box(g, ClientRectangle, (int)(8 * f), Contrast.Mix(back, _chosen ? accent : text, _chosen ? 0.16f : 0.06f), _chosen || Focused ? accent : Contrast.Mix(back, text, 0.2f));
+            int size = (int)(68 * f);
+            if (_image == null || _image.Width != size) { _image?.Dispose(); _image = Draw(_design, size); }
+            g.DrawImage(_image, (Width - size) / 2, (int)(7 * f), size, size);
+            var r = new Rectangle((int)(3 * f), (int)(77 * f), Width - (int)(6 * f), Height - (int)(79 * f));
+            TextRenderer.DrawText(g, Text, Font, r, text, TextFormatFlags.HorizontalCenter | TextFormatFlags.WordBreak | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+        }
+
+        private static Bitmap Draw(DockDesign? design, int size)
+        {
+            var image = new Bitmap(size, size);
+            using (Graphics g = Graphics.FromImage(image))
+            {
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                var all = new Rectangle(0, 0, size, size);
+                // Ein Stück bunter Hintergrund, damit Glas als Glas zu erkennen ist
+                using (GraphicsPath p = Modern.Round(new Rectangle(0, 0, size - 1, size - 1), size / 7))
+                using (var sky = new LinearGradientBrush(all, Color.FromArgb(0x3E, 0x7C, 0xB8), Color.FromArgb(0xC8, 0x5A, 0x86), 50f)) { g.FillPath(sky, p); g.SetClip(p); }
+                using (var spot = new SolidBrush(Color.FromArgb(120, 0xF2, 0xB2, 0x5A))) g.FillEllipse(spot, size * 0.05f, size * 0.5f, size * 0.6f, size * 0.6f);
+                if (design == null)
+                {
+                    using (var font = new Font("Segoe UI", size * 0.42f, FontStyle.Bold, GraphicsUnit.Pixel)) using (var f = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center }) g.DrawString("=", font, Brushes.White, all, f);
+                    return image;
+                }
+                DockDesign d = design.Value;
+                Palette dock = Designs.Colors(Palette.Read(new Settings()), d), hub = Designs.HubColors(d) ?? dock;
+                float s = size / 210f, opacity = 1 - Designs.Transparency(d) / 100f, radius = size * 0.43f, c = size / 2f;
+                var r = new RectangleF(c - radius, c - radius, radius * 2, radius * 2);
+                using (var fill = new SolidBrush(Color.FromArgb((int)(255 * opacity), dock.Back))) g.FillEllipse(fill, r);
+                Designs.Surface(g, d, r, dock, opacity, s);
+                g.TranslateTransform(c, c);
+                float inner = radius * 0.40f;
+                using (var fill = new SolidBrush(d == DockDesign.Flat ? Contrast.Mix(dock.Back, dock.Text, 0.08f) : hub.Back)) if (hub != dock || d == DockDesign.Flat || d == DockDesign.Glow) g.FillEllipse(fill, -inner, -inner, inner * 2, inner * 2);
+                Designs.Hub(g, d, inner, hub, s * 1.4f, false);
+                Color[] colors = { Color.FromArgb(0xF0, 0xB4, 0x1E), Color.FromArgb(0xDC, 0x3C, 0x34), Color.FromArgb(0x2A, 0x9D, 0x5C), Color.FromArgb(0x2A, 0x6E, 0xDC), Color.FromArgb(0x8A, 0x4F, 0xC8), Color.FromArgb(0x1A, 0x9A, 0x9A) };
+                float dot = radius * 0.23f, way = radius * 0.70f;
+                for (int i = 0; i < colors.Length; i++)
+                {
+                    double a = -Math.PI / 2 + i * Math.PI * 2 / colors.Length;
+                    var at = new RectangleF((float)Math.Cos(a) * way - dot / 2, (float)Math.Sin(a) * way - dot / 2, dot, dot);
+                    using (var brush = new SolidBrush(colors[i])) if (Designs.IsRetro(d)) g.FillRectangle(brush, at); else g.FillEllipse(brush, at);
+                }
+            }
+            return image;
+        }
+    }
+}

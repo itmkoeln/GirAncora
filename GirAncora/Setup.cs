@@ -12,7 +12,7 @@ namespace GirAncora
         private readonly CheckBox _autostart, _updates, _backup;
         private readonly TextBox _folder = new TextBox { Width = 380 };
         private readonly Settings _settings;
-        private readonly ComboBox _design = new ComboBox { Width = 260, DropDownStyle = ComboBoxStyle.DropDownList, Margin = new Padding(3, 2, 0, 0) };
+        private readonly DesignBox _design = new DesignBox { Width = 260, Margin = new Padding(3, 2, 0, 0) };
         /// <summary>Für die Vorschau am Dock daneben.</summary>
         public event Action<DockDesign> DesignChanged;
 
@@ -28,7 +28,6 @@ namespace GirAncora
             t.Controls.Add(Hint(L.T("SetupIntro")));
 
             t.Controls.Add(Question(L.T("SetupDesign")));
-            foreach (DockDesign d in Enum.GetValues(typeof(DockDesign))) _design.Items.Add(Designs.Name(d));
             // Vorschlag passend zu Windows; wer das Dock schon länger nutzt, behält seines.
             _design.SelectedIndex = (int)(newUser && Backdrop.Live && Backdrop.Possible ? DockDesign.Windows11 : settings.Design);
             _design.SelectedIndexChanged += (s, e) => DesignChanged?.Invoke((DockDesign)_design.SelectedIndex);

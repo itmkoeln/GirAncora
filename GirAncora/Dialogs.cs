@@ -91,6 +91,7 @@ namespace GirAncora
         private readonly CheckBox _admin = new CheckBox { Text = L.T("AlwaysAdmin"), AutoSize = true };
 
         private readonly PlaceBox _place = new PlaceBox();
+        private readonly CheckBox _check = new CheckBox { Text = L.T("ServerCheck"), AutoSize = true };
 
         public ItemForm(DockItem item, string title, IconLoader icons)
         {
@@ -111,6 +112,12 @@ namespace GirAncora
             {
                 AddRow(table, L.T("WindowPlace"), _place, null);
                 table.Controls.Add(_admin, 1, table.RowCount);
+                table.RowCount++;
+            }
+            if (Servers.CanCheck(item))
+            {
+                _check.Checked = item.Check != null;
+                table.Controls.Add(_check, 1, table.RowCount);
                 table.RowCount++;
             }
             table.Controls.Add(new Label { Text = L.T("IconHint"), AutoSize = true, Tag = "hinweis", Margin = new Padding(3, 6, 3, 3) }, 1, table.RowCount);
@@ -169,6 +176,7 @@ namespace GirAncora
             _item.WorkingDirectory = NullIfEmpty(_dir.Text);
             _item.IconPath = NullIfEmpty(_icon.Text);
             _item.RunAsAdmin = _admin.Checked;
+            _item.Check = _check.Checked ? Servers.CheckFor(_item) : null;
             _item.Place = _item.Kind == ItemKind.Shortcut && !_item.IsUrl ? _place.Place : null;
         }
 
