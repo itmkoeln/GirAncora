@@ -21,7 +21,7 @@ recommends:
   - xdotool
   - playerctl
 contents:
-  - src: "${PUBLISH_DIR}/"
+  - src: "${PUBLISH_DIR}/*"
     dst: /opt/girancora
     file_info:
       mode: 0755

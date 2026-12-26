@@ -49,20 +49,25 @@ fi
 
 export VERSION NFPM_ARCH PUBLISH_DIR
 
+render_cfg() {
+  envsubst '${VERSION} ${NFPM_ARCH} ${PUBLISH_DIR}' < "$1" > "$STAGE_DIR/$(basename "$1")"
+  echo "$STAGE_DIR/$(basename "$1")"
+}
+
 # 3. Debian / Ubuntu (.deb)
-nfpm package --config packaging/linux/nfpm-debian.yaml --packager deb \
+nfpm package --config "$(render_cfg packaging/linux/nfpm-debian.yaml)" --packager deb \
   --target "$OUT_DIR/GirAncora-${VERSION}-debian-ubuntu-${NFPM_ARCH}.deb"
 
 # 4. Fedora / Rocky Linux (.rpm)
-nfpm package --config packaging/linux/nfpm-fedora-rocky.yaml --packager rpm \
+nfpm package --config "$(render_cfg packaging/linux/nfpm-fedora-rocky.yaml)" --packager rpm \
   --target "$OUT_DIR/GirAncora-${VERSION}-fedora-rocky-${RPM_ARCH}.rpm"
 
 # 5. openSUSE (.rpm)
-nfpm package --config packaging/linux/nfpm-opensuse.yaml --packager rpm \
+nfpm package --config "$(render_cfg packaging/linux/nfpm-opensuse.yaml)" --packager rpm \
   --target "$OUT_DIR/GirAncora-${VERSION}-opensuse-${RPM_ARCH}.rpm"
 
 # 6. Arch Linux / Manjaro (.pkg.tar.zst)
-nfpm package --config packaging/linux/nfpm-arch.yaml --packager archlinux \
+nfpm package --config "$(render_cfg packaging/linux/nfpm-arch.yaml)" --packager archlinux \
   --target "$OUT_DIR/GirAncora-${VERSION}-arch-manjaro-${RPM_ARCH}.pkg.tar.zst"
 
 ls -lh "$OUT_DIR"
