@@ -120,6 +120,15 @@ namespace GirAncora
         [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public bool Chosen { get => _chosen; set { if (_chosen == value) return; _chosen = value; AccessibleDescription = value ? L.T("GalleryChosen") : null; Invalidate(); } }
 
+        /// <summary>Eingabe wählt und bestätigt, die Leertaste wählt nur.</summary>
+        protected override bool ProcessDialogKey(Keys keyData)
+        {
+            if (keyData != Keys.Enter) return base.ProcessDialogKey(keyData);
+            PerformClick();
+            if (FindForm() is Form form) form.DialogResult = DialogResult.OK;
+            return true;
+        }
+
         protected override void Dispose(bool disposing) { if (disposing) _image?.Dispose(); base.Dispose(disposing); }
 
         protected override void OnPaint(PaintEventArgs e)
