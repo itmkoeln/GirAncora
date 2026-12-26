@@ -651,6 +651,7 @@ namespace GirAncora
             _giveBack = IntPtr.Zero;
             try { dialog(); }
             finally { _dialogOpen = false; }
+            if (IsDisposed) return; // nach einem Update beendet sich das Programm aus dem Dialog heraus
             // Fokus dorthin zurück, wo er vorher war; ans Dock nur, wenn es ihn schon hatte.
             if (before == Handle) { if (Visible) TakeFocus(); }
             else if (before != IntPtr.Zero && Native.IsWindowVisible(before)) Native.ForceForeground(before);

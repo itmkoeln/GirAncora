@@ -8,6 +8,7 @@ Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum
 - Plätze in der Vorschau mit der Maus ziehen und in der Größe ändern, auch auf einen anderen Monitor; sie rasten an Hälften, Dritteln und Vierteln ein. Doppelklick maximiert / Drag and resize windows in the preview, also onto another monitor; they snap to halves, thirds and quarters. Double-click maximizes
 - Layouts zusammen mit einem Dock oder nach Zeitplan anwenden, etwa werktags um 8 Uhr. Auf Wunsch startet GirAncora dabei auch fehlende Programme / Apply layouts together with a dock or on a schedule, such as weekdays at 8. If you like, GirAncora also starts missing programs then
 - Drei Designs im Stil von Windows Longhorn vor dem Neustart 2004: Plex, Slate und Jade, mit passenden Fenstern / Three designs in the style of Windows Longhorn before the 2004 reset: Plex, Slate and Jade, with matching windows
+- Beim Update per Klick erscheint zum Schluss keine überflüssige Fehlermeldung mehr / The one-click update no longer ends with a needless error message
 - Rechtsklick-Menüs mit Symbolen, mehr Abstand und runder Markierung; Meldungen, Rückfragen und der Installer im Stil der übrigen Dialoge / Context menus with icons, more spacing and rounded selection; messages, questions and the installer in the style of the other dialogs
 
 ## 1.20.0 (2026-12-25, intern)

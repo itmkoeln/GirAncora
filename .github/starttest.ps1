@@ -882,7 +882,7 @@ function Messen($name, $programm, $umgebung) {
     Beenden; [pscustomobject]@{ Speicher = $m2; Leerlauf = $cpu; Gdi = $g2 - $g1 }
 }
 $jetzt = Messen 'diese Version' $Exe @{}
-$protokoll = Get-Content (Join-Path $lokal 'Fehler.log') -Raw -ErrorAction Ignore; if ($protokoll) { Write-Host "FEHLERPROTOKOLL: $protokoll" }
+$protokoll = Get-Content (Join-Path $lokal 'Fehler.log') -Raw -ErrorAction Ignore; if ($protokoll) { Mangel "Im Fehlerprotokoll steht etwas: $protokoll" }
 if ($jetzt.Leerlauf -gt 3 -or $jetzt.Gdi -gt 60) { Mangel 'Zu viel Last im Leerlauf oder GDI-Objekte bleiben liegen.' }
 if ($env:MESSREIHE) {
 try {
