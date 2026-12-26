@@ -304,7 +304,7 @@ Set-Content $datei '<GirAncora><Settings><Revision>3</Revision></Settings><Root 
 Starten
 function Zeichentabellen { @(Get-Process charmap -ErrorAction Ignore | Where-Object MainWindowHandle -ne 0) }
 function Vorn { $n = 0; [Test.Maus]::GetWindowThreadProcessId([Test.Maus]::GetForegroundWindow(), [ref]$n) | Out-Null; $n }
-DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; Start-Sleep 3
+DockNachVorn; Tippen 'zeichent'; Tippen '{ENTER}'; foreach ($i in 1..15) { Start-Sleep 1; if ((Zeichentabellen).Count) { break } }; Start-Sleep 2
 if ((Zeichentabellen).Count -ne 1) { Mangel 'Die Zeichentabelle wurde nicht gestartet.' }
 $eins = (Zeichentabellen)[0]
 [Test.Maus]::ShowWindow($eins.MainWindowHandle, 6) | Out-Null; Start-Sleep 1
