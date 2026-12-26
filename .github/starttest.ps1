@@ -597,6 +597,9 @@ foreach ($name in 'Info', 'Arbeitsplatz') {
     $ort = (Eintrag $name).Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($ort.X + $ort.Width / 2), [int]($ort.Y + $ort.Height / 2)) | Out-Null; Start-Sleep 1
     [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Tippen '{END}{UP}{ENTER}'; Pruefen "dialog-$name"; InsLog "dialog-$name"; Zu
 }
+[Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Tippen '{END}{ENTER}'; Bild 'rueckfrage'; InsLog 'rueckfrage'
+if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'Remove')) -eq [IntPtr]::Zero) { Mangel 'Die Rückfrage beim Entfernen fehlt.' }; Zu
+if ((Get-Content $datei -Raw) -notmatch 'Name="Arbeitsplatz"') { Mangel 'Esc in der Rückfrage entfernt den Eintrag trotzdem.' } else { Write-Host 'OK: Rückfrage' }
 Beenden
 
 # Fensterlayouts: per Taste (fehlendes Programm starten), per Symbol, neu über das Menü, automatisch nach Monitoren nur zuordnen
@@ -631,7 +634,6 @@ MenueMitte2 '{HOME}{DOWN}{DOWN}{RIGHT}{UP}{ENTER}'; Bild 'layout-6-verwalten'; $
 InsLog 'layout-6-verwalten'; Zu; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'LayoutsTitle')) -ne [IntPtr]::Zero) { Mangel 'Esc schließt die Layout-Verwaltung nicht.' }
 (New-Object -ComObject Shell.Application).Windows() | ForEach-Object { $_.Quit() }; Start-Sleep 1
 # Suche: Layout als Treffer, Anfangsbuchstaben; das Gewählte wird gemerkt
-Start-Process msinfo32.exe; WartenAuf 'System Information' | Out-Null
 [Test.Maus]::ShowWindow([Test.Maus]::FindWindow([NullString]::Value, 'System Information'), 3) | Out-Null
 DockNachVorn; Tippen 'werks'; Bild 'suche-1-layout'; InsLog 'suche-1-layout'; Tippen '{ENTER}'; foreach ($i in 1..12) { Start-Sleep 2; if (Seiten "per Suche nach $($i * 2) s") { break } }
 if (-not (Seiten 'per Suche')) { InsLog 'suche-1-layout'; Bild 'suche-2-danach'; InsLog 'suche-2-danach'; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 15 | Write-Host; Write-Host ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -replace '\s+', ' '); Mangel 'Die Suche findet das Layout nicht.' } else { Write-Host 'OK: Layout per Suche' }
@@ -860,7 +862,7 @@ $alteExe = Join-Path $tragbar (Split-Path $Exe -Leaf); Copy-Item $Exe $alteExe
 if ($aelter -and (Aktualisieren $alteExe)) {
     foreach ($i in 1..20) { Start-Sleep 2; if (Get-Process 'GirAncora*' -ErrorAction Ignore) { break } }; Write-Host "  neue Version nach $($i * 2) s"; Start-Sleep 4; $neueExe = Join-Path $tragbar ((Split-Path $Exe -Leaf) -replace '0\.0\.0', '1.18.0'); Get-ChildItem $tragbar | ForEach-Object { Write-Host "  $($_.Name) $($_.VersionInfo.FileVersion)" }
     $laeuft = Get-Process | Where-Object Path -eq $neueExe
-    if (-not (Test-Path $neueExe) -or (Get-Item $neueExe).VersionInfo.FileVersion -notlike '1.18.0*' -or -not $laeuft -or (Test-Path $alteExe)) { Get-Process 'GirAncora*' -ErrorAction Ignore | ForEach-Object { Write-Host "  läuft: $($_.Id) $($_.Path)" }; Get-WinEvent -LogName Application -MaxEvents 40 | Where-Object ProviderName -in '.NET Runtime', 'Application Error' | Select-Object -First 3 | ForEach-Object { Write-Host $_.Message }; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 15 | Write-Host; Bild 'update-2-portabel'; InsLog 'update-2-portabel'; Mangel 'Das portable Update hat die EXE nicht ausgetauscht.' } else { Write-Host 'OK: Update portabel' }
+    if (-not (Test-Path $neueExe) -or (Get-Item $neueExe).VersionInfo.FileVersion -notlike '1.18.0*' -or -not $laeuft -or (Test-Path $alteExe)) { Get-Process 'GirAncora*' -ErrorAction Ignore | ForEach-Object { Write-Host "  läuft: $($_.Id) $($_.Path)" }; Get-WinEvent -LogName Application -MaxEvents 40 | Where-Object ProviderName -in '.NET Runtime', 'Application Error' | Select-Object -First 3 | ForEach-Object { Write-Host $_.Message }; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 70 | Write-Host; Bild 'update-2-portabel'; InsLog 'update-2-portabel'; Mangel 'Das portable Update hat die EXE nicht ausgetauscht.' } else { Write-Host 'OK: Update portabel' }
     $laeuft | Stop-Process -Force; Start-Sleep 2 }
 Beenden; Get-Process 'GirAncora*' -ErrorAction Ignore | Stop-Process -Force; Start-Sleep 1
 
@@ -880,6 +882,7 @@ function Messen($name, $programm, $umgebung) {
     Beenden; [pscustomobject]@{ Speicher = $m2; Leerlauf = $cpu; Gdi = $g2 - $g1 }
 }
 $jetzt = Messen 'diese Version' $Exe @{}
+$protokoll = Get-Content (Join-Path $lokal 'Fehler.log') -Raw -ErrorAction Ignore; if ($protokoll) { Write-Host "FEHLERPROTOKOLL: $protokoll" }
 if ($jetzt.Leerlauf -gt 3 -or $jetzt.Gdi -gt 60) { Mangel 'Zu viel Last im Leerlauf oder GDI-Objekte bleiben liegen.' }
 if ($env:MESSREIHE) {
 try {

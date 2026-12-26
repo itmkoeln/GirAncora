@@ -22,21 +22,22 @@ namespace GirAncora
             var row = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, Dock = DockStyle.Bottom, AutoSize = true, Padding = new Padding(10) };
             if (Modern.On) row.Paint += (s, e) => { using (var pen = new Pen(Modern.Line)) e.Graphics.DrawLine(pen, 0, 0, row.Width, 0); };
             Button Add(string caption, DialogResult result) { var b = new Button { Text = caption, DialogResult = result, AutoSize = true, MinimumSize = new Size(96, 28) }; row.Controls.Add(b); return b; }
+            Button first;
             if (question)
             {
                 // Rückfragen betreffen fast immer Endgültiges oder Vertrauen: Enter antwortet deshalb sonst mit Nein.
                 Button no = Add(L.T("No"), DialogResult.No);
                 Button agree = Add(L.T("Yes"), DialogResult.Yes);
-                CancelButton = no; AcceptButton = yes ? agree : no; ActiveControl = yes ? agree : no;
+                CancelButton = no; AcceptButton = yes ? agree : no; first = yes ? agree : no;
             }
-            else { Button ok = Add(L.T("Ok"), DialogResult.OK); AcceptButton = CancelButton = ok; ActiveControl = ok; }
+            else { Button ok = Add(L.T("Ok"), DialogResult.OK); AcceptButton = CancelButton = first = ok; }
             Controls.Add(row);
             KeyPreview = true;
             KeyDown += (s, e) => { if (!e.Control || e.KeyCode != Keys.C) return; try { Clipboard.SetText(text); } catch (System.Runtime.InteropServices.ExternalException) { } };
             AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
             ThemedControls.Apply(this);
             ResumeLayout(true);
-            Shown += (s, e) => { Native.MessageBeep(question ? 0x20 : 0x30); Native.ForceForeground(Handle); };
+            Shown += (s, e) => { Native.MessageBeep(question ? 0x20 : 0x30); Native.ForceForeground(Handle); first.Select(); };
         }
 
         private sealed class Sign : Control
