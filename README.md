@@ -110,7 +110,7 @@ Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schalte
 
 ## Farben und Erkennbarkeit
 
-Sechzehn Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale, Longhorn und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
+24 Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale, Longhorn, Klassiker von Windows 3.1 bis Amiga und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
 
 ## Sprachen
 
@@ -141,8 +141,8 @@ Rechtsklick auf die Dockmitte, **Hilfe > Fehler melden…**. Du siehst den Beric
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.21.0
-git push origin v1.21.0
+git tag v1.22.0
+git push origin v1.22.0
 ```
 
 ## Übersetzen

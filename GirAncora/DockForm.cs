@@ -1524,7 +1524,7 @@ namespace GirAncora
             CalendarEvent next = S.HubEvent ? Agenda.Next() : null;
             var rows = new List<KeyValuePair<float, Action<float, float>>>(); // Höhe und Zeichnen(Mitte, Höhe)
             void Row(float h, Action<float, float> draw) => rows.Add(new KeyValuePair<float, Action<float, float>>(h, draw));
-            if (S.HubClock) Row(0.50f, (y, h) => DrawLine(g, now.ToString("t"), new RectangleF(-r, y - h * 0.62f, r * 2, h * 1.24f), h * 0.88f, color, false, r * 1.86f));
+            if (S.HubClock) Row(0.50f, (y, h) => DrawLine(g, now.ToString("t"), new RectangleF(-r, y - h * 0.62f, r * 2, h * 1.24f), h * 0.88f, color, false, Chord(r, Math.Abs(y) + h * 0.34f) * 0.88f)); // mit "AM" sonst breiter als die Mitte
             if (S.HubDate) Row(S.HubClock ? 0.25f : 0.34f, (y, h) => DrawLine(g, now.ToString("ddd d. MMM", L.Culture), new RectangleF(-r * 0.95f, y - h * 0.7f, r * 1.9f, h * 1.4f), h * 0.78f, Color.FromArgb(200, color), false));
             if (weather != null || next != null) Row(rows.Count > 0 ? 0.30f : 0.44f, (y, h) => DrawAgendaRow(g, r, y, h, weather, next, color));
             if (status) Row(0.27f, (y, h) => _status.Draw(g, y, h * 0.74f, color, S));
@@ -1888,6 +1888,7 @@ namespace GirAncora
                     case DockDesign.Windows11: p.Spread = 0.94f + 0.06f * e; p.Turn = 0; p.Rise = (1 - e) * 22 * _scale; break; // steigt auf wie das Startmenü
                     case DockDesign.Luna: case DockDesign.LunaOlive: case DockDesign.LunaSilver: case DockDesign.Royale: case DockDesign.RoyaleNoir: case DockDesign.Zune: case DockDesign.Plex: case DockDesign.Slate: case DockDesign.Jade:
                     case DockDesign.Aero: p.Spread = 0.75f + 0.25f * Back(t, 1.4f * Strength); p.Turn = 0; p.Alpha = Ease(t * 1.8f); break;
+                    case DockDesign.Win31: case DockDesign.Win95: case DockDesign.Win2000: case DockDesign.Platinum: case DockDesign.BeOS: case DockDesign.NextStep: case DockDesign.Amiga:
                     case DockDesign.Flat: p.Spread = 1; p.Turn = 0; break; // blendet nur ein
                     case DockDesign.Glow: p.Spread = 0.7f + 0.3f * e; p.Turn = -(1 - e) * 1.8f * Strength; break; // wirbelt herein
                     case DockDesign.Liquid: // Tropfen, der nachschwingt
@@ -2402,12 +2403,16 @@ namespace GirAncora
                 g.DrawString(name.Substring(0, 1).ToUpper(), font, brush, new RectangleF(box.X - box.Width, box.Y, box.Width * 3, box.Height), format);
         }
 
+        /// <summary>Wie breit ist ein Kreis in diesem Abstand von seiner Mitte?</summary>
+        private static float Chord(float radius, float at) { return at >= radius ? 0 : 2 * (float)Math.Sqrt(radius * radius - at * at); }
+
         private void DrawHub(Graphics g)
         {
-            if (!Designs.IsXp(Design)) { DrawHubIn(g); return; }
+            Palette hub = Designs.HubColors(Design);
+            if (hub == null) { DrawHubIn(g); return; }
             // Die Mitte hat hier eine andere Farbe als das Dock, also auch eigene lesbare Schriftfarben.
             Palette dock = _colors;
-            _colors = Xp.Of(Design).Hub();
+            _colors = hub;
             try { DrawHubIn(g); }
             finally { _colors = dock; }
         }

@@ -110,7 +110,7 @@ Dots show which programs are running. Under **Settings > Extras** you can turn o
 
 ## Colors and legibility
 
-Choose one of sixteen designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero, Windows XP Luna and Royale, Longhorn and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
+Choose one of 24 designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero, Windows XP Luna and Royale, Longhorn, classics from Windows 3.1 to Amiga and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
 
 ## Languages
 
@@ -141,8 +141,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.21.0
-git push origin v1.21.0
+git tag v1.22.0
+git push origin v1.22.0
 ```
 
 ## Translating

@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.22.0 (2026-12-26)
+
+- Acht Designs im Stil alter Oberflächen: Windows 3.1, Windows 95/98, Windows 2000, Media Center, Mac OS 9 (Platinum), BeOS, NeXTSTEP und Amiga Workbench. Sie gelten nur für das Dock, die Dialoge bleiben modern / Eight designs in the style of classic interfaces: Windows 3.1, Windows 95/98, Windows 2000, Media Center, Mac OS 9 (Platinum), BeOS, NeXTSTEP and Amiga Workbench. They apply to the dock only, dialogs stay modern
+- Die Uhr in der Mitte passt auch im 12-Stunden-Format hinein / The clock in the center now also fits in 12-hour format
+
 ## 1.21.0 (2026-12-26)
 
 - Fensterlayouts öffnen jetzt auch Inhalte: Explorer mit Ordner, Browser mit Webseiten, Programme mit einer Datei und Windows Terminal mit Ordner und Profil / Window layouts now open content too: Explorer with a folder, browsers with web pages, programs with a file and Windows Terminal with a folder and profile

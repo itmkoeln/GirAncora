@@ -110,7 +110,7 @@ I punti mostrano quali programmi sono in esecuzione. In **Impostazioni > Extra**
 
 ## Colori e leggibilità
 
-In **Impostazioni > Aspetto** scegli uno dei sedici design, tra cui vetro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.
+In **Impostazioni > Aspetto** scegli uno dei 24 design, tra cui vetro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, classici da Windows 3.1 ad Amiga e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.
 
 ## Lingue
 
@@ -141,8 +141,8 @@ Apri `GirAncora.slnx` in Visual Studio 2026 (carico di lavoro **Sviluppo per des
 Inserisci le modifiche in `CHANGELOG.md`, poi invia un tag. GitHub compila i file EXE, li prova su Windows in tutte le lingue e li pubblica in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Serve un secret `RELEASES_TOKEN` valido.
 
 ```
-git tag v1.21.0
-git push origin v1.21.0
+git tag v1.22.0
+git push origin v1.22.0
 ```
 
 ## Traduzioni

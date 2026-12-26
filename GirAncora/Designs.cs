@@ -5,13 +5,18 @@ using System.Windows.Forms;
 
 namespace GirAncora
 {
-    public enum DockDesign { Standard, Windows11, Aero, Flat, Glow, Aqua, Liquid, Luna, LunaOlive, LunaSilver, Royale, RoyaleNoir, Zune, Plex, Slate, Jade }
+    public enum DockDesign { Standard, Windows11, Aero, Flat, Glow, Aqua, Liquid, Luna, LunaOlive, LunaSilver, Royale, RoyaleNoir, Zune, Plex, Slate, Jade,
+        Win31, Win95, Win2000, MediaCenter, Platinum, BeOS, NextStep, Amiga }
 
     /// <summary>Fertige Designs: Fläche, Mitte und Verhalten der Symbole. Farben kommen weiter aus der Palette.</summary>
     internal static class Designs
     {
         public static bool IsGlass(DockDesign d) { return d == DockDesign.Windows11 || d == DockDesign.Aero || d == DockDesign.Liquid || d == DockDesign.Jade; }
-        public static bool IsXp(DockDesign d) { return d >= DockDesign.Luna; }
+        public static bool IsXp(DockDesign d) { return d >= DockDesign.Luna && d <= DockDesign.Jade; }
+        /// <summary>Alte Oberflächen: nur das Dock, keine passenden Fenster.</summary>
+        public static bool IsRetro(DockDesign d) { return d >= DockDesign.Win31; }
+        /// <summary>Eigene Farben für die Mitte; null = wie das Dock.</summary>
+        public static Palette HubColors(DockDesign d) { return IsXp(d) ? Xp.Of(d).Hub() : IsRetro(d) ? Retro.Hub(d) : null; }
         /// <summary>Symbole wachsen samt Nachbarn und bekommen keine Kachel.</summary>
         public static bool Magnifies(DockDesign d) { return d == DockDesign.Aqua || d == DockDesign.Liquid; }
         public static float Zoom(DockDesign d) { return Magnifies(d) ? 0.46f : 0.24f; }
@@ -28,7 +33,8 @@ namespace GirAncora
                 case DockDesign.Aqua: return 22;
                 case DockDesign.Liquid: return 70;
                 case DockDesign.Jade: return 35;
-                default: return IsXp(d) ? 0 : 10;
+                case DockDesign.MediaCenter: return 8;
+                default: return IsXp(d) || IsRetro(d) ? 0 : 10;
             }
         }
 
@@ -51,6 +57,14 @@ namespace GirAncora
                 case DockDesign.Plex: return L.T("DesignPlex");
                 case DockDesign.Slate: return L.T("DesignSlate");
                 case DockDesign.Jade: return L.T("DesignJade");
+                case DockDesign.Win31: return L.T("DesignWin31");
+                case DockDesign.Win95: return L.T("DesignWin95");
+                case DockDesign.Win2000: return L.T("DesignWin2000");
+                case DockDesign.MediaCenter: return L.T("DesignMediaCenter");
+                case DockDesign.Platinum: return L.T("DesignPlatinum");
+                case DockDesign.BeOS: return L.T("DesignBeOS");
+                case DockDesign.NextStep: return L.T("DesignNextStep");
+                case DockDesign.Amiga: return L.T("DesignAmiga");
                 default: return L.T("DesignStandard");
             }
         }
@@ -62,6 +76,7 @@ namespace GirAncora
         public static Palette Colors(Palette p, DockDesign d)
         {
             if (IsXp(d) && !p.HighContrast) return Xp.Of(d).Dock();
+            if (IsRetro(d) && !p.HighContrast) return Retro.Dock(d);
             if (p.HighContrast || d != DockDesign.Aero && d != DockDesign.Glow) return p;
             var q = new Palette { Dark = p.Dark, Accent = p.Accent };
             if (d == DockDesign.Glow) { q.Dark = true; q.Back = Color.FromArgb(0x0D, 0x0E, 0x14); }
@@ -76,6 +91,7 @@ namespace GirAncora
         public static void Surface(Graphics g, DockDesign d, RectangleF r, Palette p, float opacity, float s)
         {
             float line = Math.Max(1, s);
+            if (IsRetro(d)) { Retro.Surface(g, d, r, p, line); return; }
             switch (d)
             {
                 case DockDesign.Windows11:
@@ -204,6 +220,7 @@ namespace GirAncora
         {
             var r = new RectangleF(-radius, -radius, radius * 2, radius * 2);
             float line = Math.Max(1, s);
+            if (IsRetro(d)) { Retro.HubFace(g, d, r, line, filled); return; }
             switch (d)
             {
                 case DockDesign.Flat: return;
@@ -259,7 +276,7 @@ namespace GirAncora
             using (Pen shade = Line(Color.Black, 40, line)) g.DrawEllipse(shade, Grow(r, line * 0.6f));
         }
 
-        private static void InEllipse(Graphics g, RectangleF r, Action draw)
+        internal static void InEllipse(Graphics g, RectangleF r, Action draw)
         {
             using (var path = new GraphicsPath())
             {
@@ -297,7 +314,7 @@ namespace GirAncora
             }
         }
 
-        private static Palette Make(Color back, Color accent)
+        internal static Palette Make(Color back, Color accent)
         {
             var p = new Palette { Dark = Contrast.Ratio(back, Color.White) >= Contrast.Ratio(back, Color.Black), Back = back, Accent = accent };
             p.Finish();
