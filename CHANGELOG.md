@@ -2,6 +2,15 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.27.0 (2026-12-29, intern)
+
+- Auslastung von Prozessor, Speicher, Netzwerk und Grafik als Bögen im Dock; ein Klick zeigt die größten Verbraucher / System load of CPU, memory, network and GPU as arcs in the dock; a click shows the biggest consumers
+- Akkustände von Bluetooth-Geräten, Controllern und PC als Symbol, in der Mitte und als Hinweis bei wenig Akku / Battery levels of Bluetooth devices, controllers and the PC as an icon, in the center and as a notice when low
+- Weltuhr mit beliebig vielen Orten bis zwölf, Tag und Nacht auf einen Blick / World clock with up to twelve places, day and night at a glance
+- Nicht stören: für eine Zeit, nach Zeitplan, während Terminen oder zusammen mit Windows. Verpasste Hinweise kommen danach gesammelt / Do not disturb: for a while, by schedule, during events or together with Windows. Missed notices arrive together afterwards
+- Pomodoro mit einstellbaren Zeiten und Restzeit in der Mitte, dazu ein Pausenhinweis nach langer Arbeit / Pomodoro with adjustable times and the remaining time in the center, plus a break reminder after long work
+- Für mehrere Monitore: Fenster tauschen, andere Monitore abdunkeln und die Helligkeit einstellen / For several monitors: swap windows, dim other monitors and set the brightness
+
 ## 1.26.0 (2026-12-29, intern)
 
 - Eigene Designs: ein vorhandenes als Vorlage nehmen und Farben, Mitte, Rand, Glanz und die Form der Symbole ändern. Das Dock zeigt jede Änderung sofort, und die Galerie hat dafür die Gruppe „Eigene“ / Your own designs: take an existing one as a template and change colors, center, border, gloss and the shape of the icons. The dock shows every change right away, and the gallery has a “My own” group for them

@@ -992,6 +992,30 @@ if ($e -eq [IntPtr]::Zero) { Bild 'eigen-1'; InsLog 'eigen-1'; Mangel 'Der Edito
 }
 Beenden; Set-Content $datei ((Get-Content $datei -Raw) -replace '(?s)<OwnDesigns>.*?</OwnDesigns>', '' -replace '<OwnDesign>\d+</OwnDesign>', '') -Encoding utf8
 
+# Anzeigen: Auslastung, Weltuhr, Nicht stören, Pomodoro, Abdunkeln, Helligkeit
+Lokal ''
+$anzeigen = (('Auslastung', 'Load'), ('Akkus', 'Batteries'), ('Weltuhr', 'WorldClock'), ('Ruhe', 'Quiet'), ('Tomate', 'Pomodoro'), ('Tauschen', 'SwapWindows'), ('Dunkel', 'DimOthers'), ('Hell', 'Brightness') | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$($_[0])`"><Target>$($_[1])</Target></DockItem>" }) -join ''
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language><PomoWork>1</PomoWork><Clocks><ClockPlace Name=`"New York`" Zone=`"Eastern Standard Time`" /><ClockPlace Name=`"Tokio`" Zone=`"Tokyo Standard Time`" /></Clocks></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$anzeigen</Children></Root></GirAncora>" -Encoding utf8
+Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 7; $ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'))
+Pruefen 'anzeige-1'; InsLog 'anzeige-1'
+$last = (Eintrag 'Auslastung').Current.HelpText; $uhr = (Eintrag 'Weltuhr').Current.HelpText; Write-Host "Auslastung: $last | Weltuhr: $uhr | Akkus: $((Eintrag 'Akkus').Current.HelpText)"
+if ($last -notmatch 'Prozessor \d+ %.*Speicher \d+ %') { Mangel "Die Auslastung wird nicht gemessen: $last" } else { Write-Host 'OK: Auslastung' }
+$ny = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'UTC', 'Eastern Standard Time'); $tokio = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'UTC', 'Tokyo Standard Time')
+if ($uhr -notmatch "New York  $($ny.ToString('HH:'))" -or $uhr -notmatch "Tokio  $($tokio.ToString('HH:'))") { Mangel "Die Weltuhr geht falsch: $uhr" } else { Write-Host 'OK: Weltuhr' }
+[Test.Maus]::SetCursorPos([int]((Eintrag 'Weltuhr').Current.BoundingRectangle.X + 25), [int]((Eintrag 'Weltuhr').Current.BoundingRectangle.Y + 25)) | Out-Null; Start-Sleep 2; Bild 'anzeige-2'; InsLog 'anzeige-2'
+foreach ($p in ('Auslastung', 'LoadTitle', 'anzeige-3'), ('Akkus', 'Batteries', 'anzeige-4'), ('Weltuhr', 'WorldClock', 'anzeige-5'), ('Hell', 'Brightness', 'anzeige-6')) {
+    Klick (Eintrag $p[0]); Start-Sleep 6; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' $p[1]))
+    if ($h -eq [IntPtr]::Zero) { Bild $p[2]; InsLog $p[2]; Mangel "Das Fenster zu $($p[0]) geht nicht auf." } else { Pruefen $p[2]; InsLog $p[2]; [Test.Maus]::SendMessage($h, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null; Start-Sleep 1 }
+}
+Klick (Eintrag 'Ruhe'); Start-Sleep 1; Tippen '{DOWN}{DOWN}{ENTER}'; $ruhe = (Eintrag 'Ruhe').Current.HelpText
+if ($ruhe -notmatch 'bis \d') { Bild 'anzeige-7'; InsLog 'anzeige-7'; Mangel "Nicht stören geht nicht an: $ruhe" } else { Write-Host "OK: $ruhe" }
+Klick (Eintrag 'Ruhe'); Start-Sleep 1; if ((Eintrag 'Ruhe').Current.HelpText -notmatch 'aus$') { Mangel 'Nicht stören geht nicht aus.' }
+Klick (Eintrag 'Tomate'); Start-Sleep 2; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'Pomodoro')); $f = [Windows.Automation.AutomationElement]::FromHandle($h)
+Klick (Knopf $f (Text 'de' 'PomoStart')); Start-Sleep 3; Pruefen 'anzeige-8'; InsLog 'anzeige-8'
+foreach ($i in 1..75) { Start-Sleep 1; if ((Eintrag 'Tomate').Current.HelpText -match 'Kurze Pause') { break } }
+if ((Eintrag 'Tomate').Current.HelpText -notmatch 'Kurze Pause') { Mangel "Pomodoro wechselt nicht in die Pause: $((Eintrag 'Tomate').Current.HelpText)" } else { Write-Host "OK: Pomodoro, Pause nach $i s" }
+Bild 'anzeige-9'; InsLog 'anzeige-9'; Beenden
+
 # Laufwerke: eingehängtes Abbild als USB-Ersatz, Netzlaufwerk, Freigabe, Ausgeblendete, Auswerfen mit und ohne Blockade
 $abbild = Join-Path $env:TEMP 'girancora-test.vhdx'; Remove-Item $abbild -Force -ErrorAction Ignore
 function Platte($befehle) { $f = Join-Path $env:TEMP 'platte.txt'; Set-Content $f $befehle; diskpart /s $f | Out-Null }

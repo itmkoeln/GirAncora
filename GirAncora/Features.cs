@@ -11,8 +11,8 @@ namespace GirAncora
     {
         /// <summary>Erhöhen, wenn etwas dazukommt, nach dem gefragt werden soll.</summary>
         public const string Edition = "1.24";
-        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles";
-        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Recent };
+        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools";
+        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Recent };
 
         private static readonly Settings None = new Settings();
         /// <summary>Gesetzt von TrayApp.</summary>
@@ -40,6 +40,9 @@ namespace GirAncora
                 case Calendar: return L.T("HelperCalendar");
                 case Tasks: return L.T("HelperTasks");
                 case Helpers: return L.T("FeatureHelpers");
+                case Displays: return L.T("FeatureDisplays");
+                case Focus: return L.T("FeatureFocus");
+                case Monitors: return L.T("FeatureMonitors");
                 default: return L.T("RecentShow");
             }
         }
@@ -55,6 +58,12 @@ namespace GirAncora
             if (item.Target == GirAncora.Helpers.Weather) return Weather;
             if (item.Target == GirAncora.Helpers.Calendar) return Calendar;
             if (item.Target == GirAncora.Helpers.Tasks) return Tasks;
+            switch (item.Target)
+            {
+                case SysLoad.Action: case GirAncora.Batteries.Action: case GirAncora.WorldClock.Action: return Displays;
+                case GirAncora.Quiet.Action: case GirAncora.Pomodoro.Action: return Focus;
+                case WindowSwap.Action: case ScreenDimmer.Action: case GirAncora.Brightness.Action: return Monitors;
+            }
             return GirAncora.Helpers.Has(item.Target) ? Helpers : null;
         }
 

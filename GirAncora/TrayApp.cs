@@ -24,6 +24,7 @@ namespace GirAncora
         private readonly HotkeyWindow _hotkey = new HotkeyWindow();
         private readonly SynchronizationContext _ui;
         private readonly RegisteredWaitHandle _showWait, _quitWait;
+        private readonly System.Windows.Forms.Timer _focus = new System.Windows.Forms.Timer { Interval = 2000 };
         private readonly System.Windows.Forms.Timer _minute = new System.Windows.Forms.Timer { Interval = 30000 };
         private readonly System.Windows.Forms.Timer _daily = new System.Windows.Forms.Timer { Interval = 60 * 60 * 1000 }; // prüft stündlich, ob die tägliche Abfrage fällig ist
         private Action _balloonClick; // was ein Klick auf den aktuellen Hinweis tut
@@ -67,7 +68,7 @@ namespace GirAncora
             _docks.Arrange();
             Helpers.Place = f => { DockForm near = _docks.AtMouse; if (near.Visible) near.PlaceBeside(f); };
             Helpers.Copied += text => _docks.AtMouse.ShowHint(L.T("ColorCopied", text), 2.5);
-            Backups.Failed += folder => _ui.Post(_ => _tray.ShowBalloonTip(8000, "GirAncora", L.T("BackupFailed", folder), ToolTipIcon.Warning), null);
+            Backups.Failed += folder => _ui.Post(_ => Quiet.Notice(L.T("BackupFailed", folder), "GirAncora"), null);
 
             Updater.Exit = () => _ui.Post(_ => ExitThread(), null); // erst das Fenster schließen lassen
             Updater.CleanUp();
@@ -78,6 +79,8 @@ namespace GirAncora
             _ui.Post(_ => NoteStore.Start(), null);
 
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
+            Quiet.Tell = (title, text, click) => { _balloonClick = click; _tray.ShowBalloonTip(12000, title.Length > 63 ? title.Substring(0, 62) + "…" : title, text.Length > 255 ? text.Substring(0, 254) + "…" : text, ToolTipIcon.Info); };
+            Helpers.SaveConfig = () => _dock.SaveConfig();
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _docks.ShowAll(); };
 
             _hotkey.Pressed += id => { if (id == TaskKey) TaskForm.Open(true); else if (id == MoveKey) WindowPlacer.ToNextMonitor(); else if (id >= LayoutKey) { if (id - LayoutKey < Layouts.Active.Count) _docks.AtMouse.ApplyLayout(Layouts.Active[id - LayoutKey]); } else if (id == 1) _docks.Toggle(); else _docks.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
@@ -105,6 +108,15 @@ namespace GirAncora
             _daily.Start();
             _minute.Tick += (s, e) => { if (LocalState.Current.WatchServers) ServerWatch.Want(Servers.All(_config).Select(i => i.Check), true); ServerWatch.SaveIfDue(); };
             _minute.Tick += (s, e) => { if (Layouts.Active.Any(l => l.Time != null)) _docks.RunSchedule(); };
+            _minute.Tick += (s, e) =>
+            {
+                Breaks.Check();
+                if (!_config.Settings.DeviceWarn || !Features.On(Features.Displays)) return;
+                Batteries.Want();
+                foreach (DeviceBattery b in Batteries.TakeWarnings(_config.Settings.DeviceWarnAt)) Quiet.Notice(L.T("BatteryLow", b.Name), L.T("BatteryLowText", b.Percent));
+            };
+            _focus.Tick += (s, e) => { Pomodoro.Tick(); Quiet.Check(); ScreenDimmer.Check(); };
+            _focus.Start();
             _minute.Start();
             _screens.Tick += (s, e) => { if (_dock.DialogOpen) return; _screens.Stop(); if (_dock.IsDisposed) return; _docks.Arrange(); string now = MonitorSet(); if (now == _monitorsBefore) return; _monitorsBefore = now; _docks.AutoLayout(); };
             _monitorsBefore = MonitorSet();
@@ -119,12 +131,12 @@ namespace GirAncora
                 if (LocalState.Current.TourSeen != TourForm.Edition)
                 {
                     if (!startHidden) { _dock.ShowTour(); if (LocalState.Current.FeaturesSeen != Features.Edition) _dock.AskFeatures(); }
-                    else { _balloonClick = _dock.ShowTour; _tray.ShowBalloonTip(12000, L.T("TourTitle"), L.T("TourOffer"), ToolTipIcon.Info); }
+                    else Quiet.Notice(L.T("TourTitle"), L.T("TourOffer"), _dock.ShowTour);
                 }
                 else if (LocalState.Current.FeaturesSeen != Features.Edition)
                 {
                     if (!startHidden) _dock.AskFeatures();
-                    else { _balloonClick = _dock.AskFeatures; _tray.ShowBalloonTip(12000, L.T("FeaturesTitle"), L.T("FeaturesOffer"), ToolTipIcon.Info); }
+                    else Quiet.Notice(L.T("FeaturesTitle"), L.T("FeaturesOffer"), _dock.AskFeatures);
                 }
                 CheckUpdates();
             }, null);
@@ -235,8 +247,7 @@ namespace GirAncora
         private void ShowTip()
         {
             if (!_docks.Visible || _dock.DialogOpen || !(Tips.Next(_config.Settings) is string tip)) return; // unsichtbar heißt auch: gerade Vollbild
-            _balloonClick = null;
-            _tray.ShowBalloonTip(12000, L.T("TipTitle"), tip, ToolTipIcon.Info);
+            if (!Quiet.Active) Quiet.Notice(L.T("TipTitle"), tip); // ein Tipp lohnt kein Nachholen
         }
 
         private async void CheckUpdates()
@@ -245,8 +256,7 @@ namespace GirAncora
             if (_dock.IsDisposed) return;
             _docks.Each(d => d.ShowUpdateDot());
             if (version == null) return;
-            _balloonClick = ShowUpdate;
-            _tray.ShowBalloonTip(10000, L.T("UpdateAvailable", version), L.T("UpdateClick"), ToolTipIcon.Info);
+            Quiet.Notice(L.T("UpdateAvailable", version), L.T("UpdateClick"), ShowUpdate);
         }
 
         private void ShowUpdate()
@@ -300,6 +310,7 @@ namespace GirAncora
             _switcher.Dispose();
             _daily.Dispose();
             _minute.Dispose();
+            _focus.Dispose();
             _sync.Dispose();
             _showWait.Unregister(null);
             _quitWait.Unregister(null);

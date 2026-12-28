@@ -53,6 +53,8 @@ Sous **Paramètres > Écrans**, vous choisissez entre un dock librement déplaç
 - Sur demande, les programmes s’ouvrent sur l’écran du dock et les points ne concernent que les fenêtres de cet écran.
 - **Déplacer des fenêtres :** clic droit sur l’icône, ou partout `Ctrl+Alt+Maj+M` pour l’écran suivant.
 
+Trois mini-outils sont prévus pour plusieurs écrans : **Échanger les fenêtres entre écrans**, **Assombrir les autres écrans** (à la main, en plein écran ou pendant Pomodoro) et **Luminosité des écrans**. La luminosité des écrans externes passe par DDC/CI, qu’il faut parfois d’abord activer dans le menu de l’écran.
+
 ## Lecteurs
 
 Trois possibilités, activables séparément sous **Paramètres > Lecteurs** ; aucune n’est active au départ :
@@ -90,6 +92,16 @@ Chaque programme peut s’ouvrir à un endroit fixe : moitié, quart, tiers ou t
 ## Mini-outils
 
 Sous **Ajouter > Mini-outils**, vous trouvez un minuteur et un réveil, des pense-bêtes, une pipette à couleurs (un clic copie `#RRGGBB`, avec Maj `rgb()`) et une règle d’écran (Espace la tourne). Les minuteurs restent sur ce PC. Pendant la lecture de musique ou d’une vidéo, le centre affiche le titre et des boutons.
+
+Pour travailler, vous y trouvez aussi :
+
+- **Charge du système** : processeur, mémoire, réseau et graphique sous forme de quatre arcs ; un clic montre les cinq plus gros consommateurs.
+- **Niveaux de batterie** des appareils Bluetooth, des manettes Xbox et du PC, dans la mesure où Windows les connaît.
+- **Horloge mondiale** avec jour et nuit.
+- **Ne pas déranger** : les notifications de GirAncora attendent et arrivent ensemble ensuite ; si vous voulez, selon un horaire, pendant les rendez-vous ou avec Windows.
+- **Pomodoro** et un rappel de pause.
+
+Réglez les durées et les règles sous **Paramètres > Calme et pauses**.
 
 ## Météo et calendrier
 

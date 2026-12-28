@@ -95,6 +95,8 @@ namespace GirAncora
         [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hwnd);
         [DllImport("user32.dll")] public static extern bool SetWindowDisplayAffinity(IntPtr hwnd, int affinity);
         [DllImport("dwmapi.dll")] public static extern int DwmFlush();
+        /// <summary>Klang aus dem Windows-Ordner, nebenher; sonst der Standardton.</summary>
+        public static void PlaySoundFile(string name) { string file = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), name); if (!System.IO.File.Exists(file) || !PlaySound(file, IntPtr.Zero, 0x20001)) MessageBeep(0x30); }
         [DllImport("winmm.dll", EntryPoint = "PlaySoundW", CharSet = CharSet.Unicode)] public static extern bool PlaySound(string file, IntPtr module, int flags);
         [DllImport("user32.dll")] public static extern bool MessageBeep(int type);
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]

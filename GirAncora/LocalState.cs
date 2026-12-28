@@ -53,6 +53,15 @@ namespace GirAncora
         public string OldExe { get; set; }
         public string NotifiedVersion { get; set; }
 
+        /// <summary>Nicht stören bis (UTC); Skip: Automatik bis dahin aufgehoben.</summary>
+        public DateTime? QuietUntil { get; set; }
+        public DateTime? QuietSkip { get; set; }
+        public Pomodoro.Phase PomoPhase { get; set; }
+        public DateTime PomoEnd { get; set; }
+        /// <summary>Restsekunden in der Pause; 0 = läuft.</summary>
+        public int PomoLeft { get; set; }
+        public int PomoRound { get; set; }
+
         /// <summary>Server auch prüfen, wenn kein Dock sie zeigt und niemand am PC ist.</summary>
         public bool WatchServers { get; set; }
 

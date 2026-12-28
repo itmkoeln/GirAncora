@@ -53,6 +53,7 @@ Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenileri
 - İsterseniz programlar dock'un monitöründe açılır ve noktalar yalnızca o monitördeki pencereleri gösterir.
 - **Pencere taşıma:** simgeye sağ tıklayın veya her yerde sonraki monitör için `Ctrl+Alt+Shift+M` tuşlarına basın.
 
+Üç mini araç birden çok monitör içindir: **Pencereleri monitörler arasında değiştir**, **Diğer monitörleri karart** (elle, tam ekranda veya Pomodoro sırasında) ve **Monitör parlaklığı**. Harici monitörlerin parlaklığı DDC/CI kullanır; bazılarında bunun önce monitör menüsünden açılması gerekir.
 
 ## Sürücüler
 
@@ -93,6 +94,16 @@ Her program sabit bir konumda açılabilir: seçtiğiniz monitörde yarı, çeyr
 ## Mini araçlar
 
 **Ekle > Mini araçlar** altında zamanlayıcı ve alarm, yapışkan notlar, renk seçici (tıklama `#RRGGBB`, Shift ile `rgb()` kopyalar) ve ekran cetveli (Boşluk döndürür) bulunur. Zamanlayıcılar bu bilgisayarda kalır. Müzik veya video çalarken ortada başlık ve düğmeler görünür.
+
+Çalışmak için ayrıca şunlar var:
+
+- **Sistem yükü**: işlemci, bellek, ağ ve grafik dört yay olarak; tıklama en çok tüketen beş programı gösterir.
+- **Pil düzeyleri**: Windows'un bildiği kadarıyla Bluetooth aygıtları, Xbox kolları ve bilgisayar.
+- Gece ve gündüzü gösteren **Dünya saati**.
+- **Rahatsız etme**: GirAncora bildirimleri bekler ve sonra topluca gelir; istersen zaman planına göre, randevularda veya Windows ile birlikte.
+- **Pomodoro** ve mola hatırlatıcısı.
+
+Süreleri ve kuralları **Ayarlar > Odak ve molalar** altında ayarla.
 
 ## Hava durumu ve takvim
 

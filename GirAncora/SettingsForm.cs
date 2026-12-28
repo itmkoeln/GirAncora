@@ -47,6 +47,7 @@ namespace GirAncora
             AddPage(nav, L.T("PageExtras"), FillExtras);
             if (Features.On(Features.Drives)) AddPage(nav, L.T("Drives"), FillDrives);
             if (Weather.Allowed || Agenda.Allowed) AddPage(nav, L.T("PageAgenda"), FillAgenda);
+            if (Features.On(Features.Focus) || Features.On(Features.Monitors)) AddPage(nav, L.T("PageFocus"), FillFocus);
             AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
             FlowLayoutPanel foot = Dialogs.OkCancel(this);
             foot.Controls.Add(_managed);
@@ -462,6 +463,13 @@ namespace GirAncora
             Check(t, L.T("HubNetwork"), Result.HubNetwork, v => Result.HubNetwork = v);
             Check(t, L.T("HubMedia"), Result.HubMedia, v => Result.HubMedia = v);
             Check(t, L.T("HubVolume"), Result.HubVolume, v => Result.HubVolume = v);
+            if (Features.On(Features.Displays))
+            {
+                Check(t, L.T("HubDevices"), Result.HubDevices, v => Result.HubDevices = v);
+                Head(L.T("Batteries"));
+                Check(t, L.T("DeviceWarn"), Result.DeviceWarn, v => Result.DeviceWarn = v);
+                Number(t, L.T("DeviceWarnAt"), Result.DeviceWarnAt, 5, 50, v => Result.DeviceWarnAt = v);
+            }
             Advanced(t);
             Head(L.T("ExtrasInput"));
             Check(t, L.T("Gamepad"), Result.Gamepad, v => Result.Gamepad = v);

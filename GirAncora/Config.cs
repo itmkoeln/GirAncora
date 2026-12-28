@@ -122,6 +122,33 @@ namespace GirAncora
         /// <summary>Stand der Einstellungen; ältere Dateien werden in Upgrade angepasst.</summary>
         public int Revision { get; set; }
 
+        /// <summary>Weltuhr.</summary>
+        public List<ClockPlace> Clocks { get; set; } = new List<ClockPlace>();
+        public bool ShouldSerializeClocks() { return Clocks.Count > 0; }
+        /// <summary>Niedrigsten Akkustand der Geräte in der Mitte zeigen und bei wenig Akku Bescheid sagen (Prozent, 0 = nicht).</summary>
+        public bool HubDevices { get; set; }
+        public bool DeviceWarn { get; set; }
+        public int DeviceWarnAt { get; set; } = 15;
+
+        /// <summary>Nicht stören: Zeitplan "22:00-07:00", Tage als Bits (Bit 0 = Sonntag).</summary>
+        public bool QuietSchedule { get; set; }
+        public string QuietTime { get; set; } = "22:00-07:00";
+        public int QuietDays { get; set; } = 127;
+        public bool QuietInEvents { get; set; }
+        public bool QuietWithWindows { get; set; }
+
+        public int PomoWork { get; set; } = 25;
+        public int PomoShort { get; set; } = 5;
+        public int PomoLong { get; set; } = 15;
+        public int PomoRounds { get; set; } = 4;
+        public bool PomoQuiet { get; set; }
+        public bool PomoDim { get; set; }
+        /// <summary>Nach so vielen Minuten Arbeit an eine Pause erinnern; 0 = nicht.</summary>
+        public int BreakEvery { get; set; }
+
+        public bool DimFullscreen { get; set; }
+        public int DimLevel { get; set; } = 70;
+
         public OpenPosition OpenAt { get; set; } = OpenPosition.Last;
         /// <summary>Bis 1.4 stand die Position hier; seit 1.5 gilt sie je PC und liegt in LocalState.</summary>
         public int? LastX { get; set; }

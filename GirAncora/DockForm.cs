@@ -120,6 +120,7 @@ namespace GirAncora
             DriveWatch.Changed += DrivesChanged;
             DriveWatch.Arrived += DriveArrived;
             ServerWatch.Changed += ReachChanged;
+            DisplaysOn(true);
             Alarms.Tick += TimerTick;
             Weather.Changed += AgendaChanged;
             Agenda.Changed += AgendaChanged;
@@ -271,7 +272,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
+                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; DisplaysOn(false); DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
@@ -1365,12 +1366,13 @@ namespace GirAncora
         private bool _scanning;
         private DateTime _wantAt;
         private int _minute = -1;
-        private bool HubInfo => S.HubClock || S.HubDate || S.HubBattery || S.HubNetwork || S.HubVolume || S.HubWeather && Weather.Now != null || S.HubEvent && Agenda.Next() != null;
+        private bool HubInfo => Pomodoro.Now != Pomodoro.Phase.Off || HubDevice || S.HubClock || S.HubDate || S.HubBattery || S.HubNetwork || S.HubVolume || S.HubWeather && Weather.Now != null || S.HubEvent && Agenda.Next() != null;
 
         /// <summary>Alle paar Sekunden im Hintergrund nachsehen; gezeichnet wird nur bei Änderungen.</summary>
         private void RefreshInfo()
         {
             _media.Enable(S.HubMedia);
+            WatchDisplays();
             if ((S.HubClock || S.HubDate || Weather.On || Agenda.On) && DateTime.Now.Minute != _minute) { _minute = DateTime.Now.Minute; Render(); }
             bool watch = S.ShowRunning || S.BadgeWindows || S.BadgeUnread || S.BadgeAttention;
             bool status = S.HubBattery || S.HubNetwork || S.HubVolume;
@@ -1494,12 +1496,12 @@ namespace GirAncora
         private void AttentionChanged()
         {
             _scanAt = DateTime.MinValue;
-            if (!S.BadgeAttention) return;
+            if (!S.BadgeAttention || Quiet.Active) return;
             _attentionSince = _clock.ElapsedMilliseconds;
             if (Visible) { Render(); StartAnimation(); }
         }
 
-        private bool Flashes(DockItem item) { return S.BadgeAttention && _running.TryGetValue(item, out RunInfo run) && run.Windows.Any(_attention.IsFlashing); }
+        private bool Flashes(DockItem item) { return S.BadgeAttention && !Quiet.Active && _running.TryGetValue(item, out RunInfo run) && run.Windows.Any(_attention.IsFlashing); }
 
         /// <summary>Punkte oder Zahl für offene Fenster unten, Ungelesenes und Aufmerksamkeit oben rechts.</summary>
         private void DrawRunning(Graphics g, Cell c, float size)
@@ -1507,19 +1509,19 @@ namespace GirAncora
             if (_dragging) return;
             // Gruppen fassen zusammen, was in ihnen ansteht.
             IEnumerable<DockItem> inside = c.Item.Kind == ItemKind.Group ? AllItems(c.Item) : new[] { c.Item };
-            int unread = S.BadgeUnread ? inside.Sum(i => _running.TryGetValue(i, out RunInfo r) ? r.Unread : 0) : 0;
+            int unread = S.BadgeUnread && !Quiet.Active ? inside.Sum(i => _running.TryGetValue(i, out RunInfo r) ? r.Unread : 0) : 0;
             bool flashes = inside.Any(Flashes);
             DrawReach(g, c, size, ReachOf(c.Item));
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Timer && _timerText != null)
                 DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), _timerText, 14 * _scale, _colors.Accent, _colors.OnAccent);
-            if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Tasks && TaskStore.Pressing is int due1 && due1 > 0)
+            if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Tasks && !Quiet.Active && TaskStore.Pressing is int due1 && due1 > 0)
                 DrawBadge(g, new PointF(c.Pos.X + size / 2 - 4 * _scale, c.Pos.Y - size / 2 + 4 * _scale), due1 > 99 ? "99+" : due1.ToString(), Math.Max(14, 19 * _scale), _colors.Accent, _colors.OnAccent);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Calendar && Agenda.Next() is CalendarEvent due && due.Start.Date == DateTime.Today)
                 DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), due.Start.ToString("t"), 14 * _scale, _colors.Accent, _colors.OnAccent);
             if (_running.TryGetValue(c.Item, out RunInfo run))
             {
                 float d = Math.Max(3, 5 * _scale), gap = d * 1.6f, y = c.Pos.Y + _layout.Icon * (0.5f + ZoomMax * c.Zoom * 0.5f) + d * 0.9f;
-                if (S.BadgeWindows && run.Count > 1) DrawBadge(g, new PointF(c.Pos.X, y), run.Count > 99 ? "99+" : run.Count.ToString(), 13 * _scale, _colors.Accent, _colors.OnAccent);
+                if (S.BadgeWindows && !Quiet.Active && run.Count > 1) DrawBadge(g, new PointF(c.Pos.X, y), run.Count > 99 ? "99+" : run.Count.ToString(), 13 * _scale, _colors.Accent, _colors.OnAccent);
                 else if (S.ShowRunning)
                     for (int i = 0, count = Math.Min(3, run.Count); i < count; i++)
                     {
@@ -1598,6 +1600,7 @@ namespace GirAncora
             void Row(float h, Action<float, float> draw) => rows.Add(new KeyValuePair<float, Action<float, float>>(h, draw));
             if (S.HubClock) Row(0.50f, (y, h) => DrawLine(g, now.ToString("t"), new RectangleF(-r, y - h * 0.62f, r * 2, h * 1.24f), h * 0.88f, color, false, Chord(r, Math.Abs(y) + h * 0.34f) * 0.88f)); // mit "AM" sonst breiter als die Mitte
             if (S.HubDate) Row(S.HubClock ? 0.25f : 0.34f, (y, h) => DrawLine(g, now.ToString("ddd d. MMM", L.Culture), new RectangleF(-r * 0.95f, y - h * 0.7f, r * 1.9f, h * 1.4f), h * 0.78f, Color.FromArgb(200, color), false));
+            AddHubRows(g, r, color, Row);
             if (weather != null || next != null) Row(rows.Count > 0 ? 0.30f : 0.44f, (y, h) => DrawAgendaRow(g, r, y, h, weather, next, color));
             if (status) Row(0.27f, (y, h) => _status.Draw(g, y, h * 0.74f, color, S));
             const float gap = 0.05f;
@@ -2444,6 +2447,7 @@ namespace GirAncora
                     DrawPlayBadge(g, box, opacity);
                     return true;
                 case ItemKind.Info: DrawInfo(g, item.Data, box, opacity); return true;
+                case ItemKind.System when DrawDisplay(g, item, box, opacity): return true;
                 case ItemKind.System when Drives.Is(item.Target): SystemIcons.Draw(g, Drives.Glyph(item), SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 case ItemKind.System when item.Target == Helpers.Weather: DrawWeatherTile(g, box, opacity); return true;
                 case ItemKind.System when item.Target == Helpers.Calendar: DrawCalendarTile(g, box, opacity); return true;
@@ -3575,6 +3579,7 @@ namespace GirAncora
                 get
                 {
                     if (_cell.Item.Kind == ItemKind.Group || _cell.Item.Kind == ItemKind.LiveFolder) return L.T("Group") + (_cell.Item.Kind == ItemKind.Group ? ", " + _cell.Item.Children.Count : "");
+                    if (DisplayLabel(_cell.Item) is string live) return live.Replace("\n", ", ");
                     Reach reach = ReachOf(_cell.Item);
                     string server = reach == Reach.Unknown ? "" : reach == Reach.Up ? L.T("ServerUp") : L.T("ServerDown");
                     if (Drives.Is(_cell.Item)) return Drives.State(Drives.Of(_cell.Item));

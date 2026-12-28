@@ -15,12 +15,14 @@ namespace GirAncora
     internal static class Helpers
     {
         public const string Timer = "Timer", Notes = "Notes", Picker = "ColorPicker", Ruler = "Ruler", Weather = "Weather", Calendar = "Calendar", Tasks = "Tasks", Drives = GirAncora.Drives.Ring, ServerView = ServersForm.Action;
-        public static readonly string[] All = { Timer, Notes, Picker, Ruler, Weather, Calendar, Tasks, Drives, ServerView };
+        public static readonly string[] All = { Timer, Notes, Picker, Ruler, Weather, Calendar, Tasks, Drives, ServerView, SysLoad.Action, Batteries.Action, WorldClock.Action, Quiet.Action, Pomodoro.Action, WindowSwap.Action, ScreenDimmer.Action, Brightness.Action };
         public static bool Has(string action) { return Array.IndexOf(All, action) >= 0; }
 
         /// <summary>Gesetzt von TrayApp; Fenster dürfen nur dort entstehen.</summary>
         public static System.Threading.SynchronizationContext Ui;
         public static event Action<string> Copied;
+        /// <summary>Konfiguration speichern, nachdem ein Helfer Einstellungen geändert hat.</summary>
+        public static Action SaveConfig = () => { };
         /// <summary>Setzt ein Fenster neben das Dock statt dahinter.</summary>
         public static Action<Form> Place = f => { };
 
@@ -38,6 +40,14 @@ namespace GirAncora
                     case Calendar: CalendarForm.Open(); break;
                     case Tasks: TaskForm.Open(); break;
                     case ServerView: ServersForm.Open(); break;
+                    case SysLoad.Action: LoadForm.Open(); break;
+                    case Batteries.Action: BatteriesForm.Open(); break;
+                    case WorldClock.Action: WorldClockForm.Open(); break;
+                    case Quiet.Action: Quiet.Toggle(); break;
+                    case Pomodoro.Action: PomodoroForm.Open(); break;
+                    case WindowSwap.Action: WindowSwap.Start(); break;
+                    case ScreenDimmer.Action: ScreenDimmer.Toggle(); break;
+                    case Brightness.Action: BrightnessForm.Open(); break;
                 }
             }, null);
         }
@@ -233,8 +243,8 @@ namespace GirAncora
         private void Sound()
         {
             if (++_rings > 48) { _sound.Stop(); return; }
-            string alarm = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), @"Media\Windows Notify Calendar.wav");
-            if (!File.Exists(alarm) || !Native.PlaySound(alarm, IntPtr.Zero, 0x20001)) Native.MessageBeep(0x30); // aus Datei, nebenher
+            if (Quiet.Active) return; // zeigt sich, bleibt aber still
+            Native.PlaySoundFile(@"Media\Windows Notify Calendar.wav");
         }
     }
 

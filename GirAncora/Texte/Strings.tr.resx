@@ -776,6 +776,89 @@
   <data name="OwnDesignHint" xml:space="preserve"><value>Yazı okunaklı kalacak şekilde uyarlanır. Saydamlığı her zamanki gibi Görünüm altında ayarla.</value></data>
   <data name="OwnDesignDeleteAsk" xml:space="preserve"><value>“{0}” silinsin mi? Bunu kullanan dock'lar şablonu gösterir.</value></data>
   <data name="OwnDesignBad" xml:space="preserve"><value>Bu dosya bir GirAncora tasarımı içermiyor.</value></data>
+  <data name="FeatureDisplays" xml:space="preserve"><value>Sistem yükü, pil düzeyleri ve dünya saati</value></data>
+  <data name="FeatureFocus" xml:space="preserve"><value>Rahatsız etme, Pomodoro ve molalar</value></data>
+  <data name="FeatureMonitors" xml:space="preserve"><value>Karartma, parlaklık ve pencere değiştirme</value></data>
+  <data name="LoadTitle" xml:space="preserve"><value>Sistem yükü</value></data>
+  <data name="LoadCpu" xml:space="preserve"><value>İşlemci</value></data>
+  <data name="LoadRam" xml:space="preserve"><value>Bellek</value></data>
+  <data name="LoadNet" xml:space="preserve"><value>Ağ</value></data>
+  <data name="LoadGpu" xml:space="preserve"><value>Grafik</value></data>
+  <data name="LoadTopCpu" xml:space="preserve"><value>En çok işlemci</value></data>
+  <data name="LoadTopRam" xml:space="preserve"><value>En çok bellek</value></data>
+  <data name="LoadTaskManager" xml:space="preserve"><value>Görev Yöneticisi'ni aç</value></data>
+  <data name="LoadMeasuring" xml:space="preserve"><value>Ölçülüyor…</value></data>
+  <data name="Batteries" xml:space="preserve"><value>Pil düzeyleri</value></data>
+  <data name="BatteryPc" xml:space="preserve"><value>Bu bilgisayar</value></data>
+  <data name="BatteryController" xml:space="preserve"><value>Oyun kolu {0}</value></data>
+  <data name="BatteryNone" xml:space="preserve"><value>Pil bulunamadı</value></data>
+  <data name="BatteryHint" xml:space="preserve"><value>Windows'un bildikleri gösterilir: Bluetooth aygıtları, Xbox kolları ve bilgisayarın kendisi. Kendi alıcısı olan aygıtlar düzeyi çoğu zaman yalnızca üreticinin yazılımına bildirir.</value></data>
+  <data name="BatteryLow" xml:space="preserve"><value>{0}: pil azaldı</value></data>
+  <data name="BatteryLowText" xml:space="preserve"><value>%{0} kaldı.</value></data>
+  <data name="HubDevices" xml:space="preserve"><value>En düşük aygıt pilini göster</value></data>
+  <data name="DeviceWarn" xml:space="preserve"><value>Bir aygıt bitmek üzereyken haber ver</value></data>
+  <data name="DeviceWarnAt" xml:space="preserve"><value>   … % pilde</value></data>
+  <data name="WorldClock" xml:space="preserve"><value>Dünya saati</value></data>
+  <data name="ClockTomorrow" xml:space="preserve"><value>yarın</value></data>
+  <data name="ClockYesterday" xml:space="preserve"><value>dün</value></data>
+  <data name="ClockNone" xml:space="preserve"><value>Dünya saati: henüz yer yok</value></data>
+  <data name="ClockFirst" xml:space="preserve"><value>Simgede göster</value></data>
+  <data name="ClockCity" xml:space="preserve"><value>Şehir veya saat dilimi</value></data>
+  <data name="ClockHint" xml:space="preserve"><value>İlk yer simgedeki kadrandır; gündüz açık, gece koyu. Çevresindeki halka 24 saati ve her yer için bir noktayı gösterir. F2 ile yeniden adlandır.</value></data>
+  <data name="ClockUnknown" xml:space="preserve"><value>GirAncora bu yeri bilmiyor. Aynı saat dilimindeki bir şehri seç; adını sonra F2 ile değiştirebilirsin.</value></data>
+  <data name="Quiet" xml:space="preserve"><value>Rahatsız etme</value></data>
+  <data name="QuietOff" xml:space="preserve"><value>kapalı</value></data>
+  <data name="QuietUntil" xml:space="preserve"><value>{0} saatine kadar</value></data>
+  <data name="QuietBySchedule" xml:space="preserve"><value>zaman planına göre</value></data>
+  <data name="QuietByEvent" xml:space="preserve"><value>randevu sırasında</value></data>
+  <data name="QuietByWindows" xml:space="preserve"><value>Windows gibi</value></data>
+  <data name="QuietMissed" xml:space="preserve"><value>Rahatsız edilmek istemediğin sırada {0} bildirim</value></data>
+  <data name="QuietMinutes" xml:space="preserve"><value>{0} dakika</value></data>
+  <data name="QuietHour" xml:space="preserve"><value>1 saat</value></data>
+  <data name="QuietHours" xml:space="preserve"><value>{0} saat</value></data>
+  <data name="QuietTomorrow" xml:space="preserve"><value>Yarın sabah 8'e kadar</value></data>
+  <data name="QuietHint" xml:space="preserve"><value>GirAncora bildirimleri bekler ve sonra topluca gelir; dock'taki sayılar ve yanıp sönme durur. Zamanlayıcılar ve alarmlar görünür ama sessiz kalır.</value></data>
+  <data name="QuietSchedule" xml:space="preserve"><value>Zaman planına göre</value></data>
+  <data name="QuietTime" xml:space="preserve"><value>Saat</value></data>
+  <data name="QuietFrom" xml:space="preserve"><value>Başlangıç</value></data>
+  <data name="QuietTo" xml:space="preserve"><value>Bitiş</value></data>
+  <data name="QuietInEvents" xml:space="preserve"><value>Takvimdeki randevular sırasında</value></data>
+  <data name="QuietWithWindows" xml:space="preserve"><value>Windows'un “Rahatsız etme” özelliğiyle birlikte</value></data>
+  <data name="Pomodoro" xml:space="preserve"><value>Pomodoro</value></data>
+  <data name="PomoWork" xml:space="preserve"><value>Çalışma</value></data>
+  <data name="PomoShort" xml:space="preserve"><value>Kısa mola</value></data>
+  <data name="PomoLong" xml:space="preserve"><value>Uzun mola</value></data>
+  <data name="PomoOff" xml:space="preserve"><value>Hazır</value></data>
+  <data name="PomoStart" xml:space="preserve"><value>Başlat</value></data>
+  <data name="PomoPause" xml:space="preserve"><value>Duraklat</value></data>
+  <data name="PomoResume" xml:space="preserve"><value>Sürdür</value></data>
+  <data name="PomoSkip" xml:space="preserve"><value>Atla</value></data>
+  <data name="PomoStop" xml:space="preserve"><value>Bitir</value></data>
+  <data name="PomoHint" xml:space="preserve"><value>Süreleri ve turları Ayarlar &gt; Odak ve molalar altında ayarla.</value></data>
+  <data name="PomoBreakTitle" xml:space="preserve"><value>Mola zamanı</value></data>
+  <data name="PomoBreakText" xml:space="preserve"><value>{0} dakika. Biraz kalk ve uzağa bak.</value></data>
+  <data name="PomoBackTitle" xml:space="preserve"><value>Devam</value></data>
+  <data name="PomoBackText" xml:space="preserve"><value>{0} dakika çalışma, tur {1}/{2}.</value></data>
+  <data name="PomoWorkMinutes" xml:space="preserve"><value>Çalışma (dakika)</value></data>
+  <data name="PomoShortMinutes" xml:space="preserve"><value>Kısa mola (dakika)</value></data>
+  <data name="PomoLongMinutes" xml:space="preserve"><value>Uzun mola (dakika)</value></data>
+  <data name="PomoRounds" xml:space="preserve"><value>Uzun molaya kadar tur</value></data>
+  <data name="PomoQuiet" xml:space="preserve"><value>Çalışırken rahatsız etme</value></data>
+  <data name="PomoDim" xml:space="preserve"><value>Çalışırken diğer monitörleri karart</value></data>
+  <data name="BreakTitle" xml:space="preserve"><value>Mola hatırlatıcısı</value></data>
+  <data name="BreakText" xml:space="preserve"><value>{0} dakikadır aralıksız çalışıyorsun. Kısa bir mola iyi gelir.</value></data>
+  <data name="BreakEvery" xml:space="preserve"><value>… dakika çalışmadan sonra (0 = kapalı)</value></data>
+  <data name="PageFocus" xml:space="preserve"><value>Odak ve molalar</value></data>
+  <data name="SwapWindows" xml:space="preserve"><value>Pencereleri monitörler arasında değiştir</value></data>
+  <data name="SwapOnlyOne" xml:space="preserve"><value>Bunun için en az iki monitör gerekir.</value></data>
+  <data name="DimOthers" xml:space="preserve"><value>Diğer monitörleri karart</value></data>
+  <data name="DimFullscreen" xml:space="preserve"><value>Bir program tam ekrandayken kendiliğinden</value></data>
+  <data name="DimLevel" xml:space="preserve"><value>Güç (%)</value></data>
+  <data name="DimHint" xml:space="preserve"><value>Çalıştığın monitör ve farenin bulunduğu monitör aydınlık kalır.</value></data>
+  <data name="Brightness" xml:space="preserve"><value>Monitör parlaklığı</value></data>
+  <data name="BrightnessReading" xml:space="preserve"><value>Monitörler sorgulanıyor…</value></data>
+  <data name="BrightnessNone" xml:space="preserve"><value>Denetlenemiyor. Birçok monitörde, monitörün menüsünden DDC/CI'yi açmak yardımcı olur.</value></data>
+  <data name="BrightnessLinked" xml:space="preserve"><value>Hepsini birlikte değiştir</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

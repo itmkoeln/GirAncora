@@ -53,6 +53,7 @@ In **Impostazioni > Monitor** scegli tra un dock spostabile liberamente, uno su 
 - A scelta i programmi si aprono sul monitor del dock e i punti mostrano solo le finestre di quel monitor.
 - **Spostare finestre:** clic destro sull'icona oppure ovunque `Ctrl+Alt+Maiusc+M` per il monitor successivo.
 
+Tre mini strumenti sono pensati per più monitor: **Scambia finestre tra i monitor**, **Oscura gli altri monitor** (a mano, a schermo intero o durante Pomodoro) e **Luminosità dei monitor**. La luminosità dei monitor esterni usa DDC/CI, che su alcuni va prima attivato nel menu del monitor.
 
 ## Unità
 
@@ -93,6 +94,16 @@ Ogni programma può aprirsi in una posizione fissa: metà, quarto, terzo o misur
 ## Mini strumenti
 
 In **Aggiungi > Mini strumenti** trovi timer e sveglia, note adesive, un contagocce (clic copia `#RRGGBB`, con Maiusc `rgb()`) e un righello per lo schermo (Spazio lo ruota). I timer restano su questo PC. Durante la riproduzione di musica o video, il centro mostra titolo e pulsanti.
+
+Per lavorare ci sono inoltre:
+
+- **Carico del sistema**: processore, memoria, rete e grafica come quattro archi; un clic mostra i cinque programmi che consumano di più.
+- **Livelli batteria** di dispositivi Bluetooth, controller Xbox e PC, se Windows li conosce.
+- **Orologio mondiale** con giorno e notte.
+- **Non disturbare**: gli avvisi di GirAncora aspettano e arrivano insieme dopo; se vuoi secondo orario, durante gli appuntamenti o insieme a Windows.
+- **Pomodoro** e un promemoria pausa.
+
+Tempi e regole si impostano in **Impostazioni > Calma e pause**.
 
 ## Meteo e calendario
 

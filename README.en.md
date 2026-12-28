@@ -53,6 +53,7 @@ Under **Settings > Monitors** you choose between one freely movable dock, one on
 - Optionally, programs open on the dock's monitor, and dots only show windows on that monitor.
 - **Moving windows:** right-click the icon, or press `Ctrl+Alt+Shift+M` anywhere for the next monitor.
 
+Three mini tools are meant for several monitors: **Swap windows between monitors**, **Dim other monitors** (by hand, in full screen or during Pomodoro) and **Monitor brightness**. The brightness of external monitors uses DDC/CI, which on some has to be turned on in the monitor's menu first.
 
 ## Drives
 
@@ -93,6 +94,16 @@ Every program can open in a fixed position: half, quarter, third or a custom siz
 ## Mini tools
 
 Under **Add > Mini tools** you will find a timer and alarm, sticky notes, a color picker (click copies `#RRGGBB`, with Shift `rgb()`) and a screen ruler (Space turns it). Timers stay on this PC. While music or a video is playing, the center shows the title and buttons.
+
+For work you will also find:
+
+- **System load**: CPU, memory, network and GPU as four arcs; a click shows the five biggest consumers.
+- **Battery levels** of Bluetooth devices, Xbox controllers and the PC, as far as Windows knows them.
+- **World clock** with day and night.
+- **Do not disturb**: GirAncora's notices wait and arrive together afterwards; if you like by schedule, during events or together with Windows.
+- **Pomodoro** and a break reminder.
+
+Set times and rules under **Settings > Focus and breaks**.
 
 ## Weather and calendar
 

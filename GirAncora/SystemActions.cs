@@ -29,6 +29,14 @@ namespace GirAncora
                 case Helpers.Tasks: return L.T("HelperTasks");
                 case Helpers.Drives: return L.T("Drives");
                 case Helpers.ServerView: return L.T("ServerView");
+                case SysLoad.Action: return L.T("LoadTitle");
+                case Batteries.Action: return L.T("Batteries");
+                case WorldClock.Action: return L.T("WorldClock");
+                case Quiet.Action: return L.T("Quiet");
+                case Pomodoro.Action: return L.T("Pomodoro");
+                case WindowSwap.Action: return L.T("SwapWindows");
+                case ScreenDimmer.Action: return L.T("DimOthers");
+                case Brightness.Action: return L.T("Brightness");
                 case Lock: return L.T("SysLock");
                 case SignOut: return L.T("SysSignOut");
                 case Restart: return L.T("SysRestart");

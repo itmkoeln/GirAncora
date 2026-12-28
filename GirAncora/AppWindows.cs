@@ -194,7 +194,7 @@ namespace GirAncora
             return Native.GetWindowText(window, text, text.Capacity) > 0 ? text.ToString() : "";
         }
 
-        private static string ProcessPath(int process)
+        internal static string ProcessPath(int process)
         {
             IntPtr handle = Native.OpenProcess(0x1000, false, process); // PROCESS_QUERY_LIMITED_INFORMATION
             if (handle == IntPtr.Zero) return "";

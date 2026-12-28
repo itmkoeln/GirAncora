@@ -53,6 +53,7 @@ En **Configuración > Monitores** eliges entre un dock de movimiento libre, uno 
 - Si quieres, los programas se abren en el monitor del dock y los puntos solo muestran las ventanas de ese monitor.
 - **Mover ventanas:** clic derecho en el icono o, en cualquier lugar, `Ctrl+Alt+Mayús+M` para el siguiente monitor.
 
+Tres mini herramientas están pensadas para varios monitores: **Intercambiar ventanas entre monitores**, **Atenuar otros monitores** (a mano, a pantalla completa o durante Pomodoro) y **Brillo de los monitores**. El brillo de los monitores externos usa DDC/CI, que en algunos hay que activar antes en el menú del monitor.
 
 ## Unidades
 
@@ -93,6 +94,16 @@ Cada programa puede abrirse en una posición fija: mitad, cuarto, tercio o medid
 ## Mini herramientas
 
 En **Añadir > Mini herramientas** hay temporizador y alarma, notas adhesivas, un cuentagotas (clic copia `#RRGGBB`, con Mayús `rgb()`) y una regla de pantalla (Espacio la gira). Los temporizadores se quedan en este PC. Mientras suena música o un vídeo, el centro muestra el título y botones.
+
+Para trabajar hay además:
+
+- **Carga del sistema**: procesador, memoria, red y gráficos en cuatro arcos; un clic muestra los cinco mayores consumidores.
+- **Niveles de batería** de dispositivos Bluetooth, mandos Xbox y el PC, si Windows los conoce.
+- **Reloj mundial** con día y noche.
+- **No molestar**: los avisos de GirAncora esperan y llegan juntos después; si quieres, según horario, durante citas o junto con Windows.
+- **Pomodoro** y un aviso de pausa.
+
+Los tiempos y reglas se ajustan en **Configuración > Calma y pausas**.
 
 ## Tiempo y calendario
 

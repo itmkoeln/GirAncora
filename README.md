@@ -53,6 +53,7 @@ Unter **Einstellungen > Monitore** legst du fest, ob ein Dock frei beweglich ist
 - Auf Wunsch öffnen Programme auf dem Monitor des Docks, und die Punkte zeigen nur Fenster auf diesem Monitor.
 - **Fenster verschieben:** Rechtsklick auf das Symbol oder überall `Strg+Alt+Umschalt+M` für den nächsten Monitor.
 
+Drei Mini-Helfer sind für mehrere Monitore gedacht: **Fenster zwischen Monitoren tauschen**, **Andere Monitore abdunkeln** (von Hand, bei Vollbild oder während Pomodoro) und **Helligkeit der Monitore**. Die Helligkeit externer Monitore geht über DDC/CI, das bei manchen erst im Menü des Monitors eingeschaltet werden muss.
 
 ## Laufwerke
 
@@ -93,6 +94,16 @@ Jedes Programm kann an einem festen Platz öffnen: Hälfte, Viertel, Drittel ode
 ## Mini-Helfer
 
 Unter **Hinzufügen > Mini-Helfer** findest du Timer und Wecker, Notizzettel, eine Farbpipette (Klick kopiert `#RRGGBB`, mit Umschalt `rgb()`) und ein Bildschirmlineal (Leertaste dreht). Timer bleiben auf diesem PC. Spielt Musik oder ein Video, zeigt die Mitte Titel und Tasten.
+
+Fürs Arbeiten gibt es dort außerdem:
+
+- **Auslastung**: Prozessor, Speicher, Netzwerk und Grafik als vier Bögen; ein Klick zeigt die fünf größten Verbraucher.
+- **Akkustände** von Bluetooth-Geräten, Xbox-Controllern und dem PC, soweit Windows sie kennt.
+- **Weltuhr** mit Tag und Nacht.
+- **Nicht stören**: Hinweise von GirAncora warten und kommen danach gesammelt; auf Wunsch nach Zeitplan, während Terminen oder zusammen mit Windows.
+- **Pomodoro** und ein Pausenhinweis.
+
+Zeiten und Regeln stellst du unter **Einstellungen > Ruhe und Pausen** ein.
 
 ## Wetter und Kalender
 

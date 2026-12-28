@@ -1,0 +1,120 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Linq;
+
+namespace GirAncora
+{
+    /// <summary>Symbole, die etwas anzeigen: Auslastung, Akkus, Weltuhr, Nicht stören und Pomodoro.</summary>
+    internal sealed partial class DockForm
+    {
+        private static readonly string[] LiveIcons = { SysLoad.Action, Batteries.Action, WorldClock.Action, Quiet.Action, Pomodoro.Action };
+        private string _live = "";
+
+        private bool Shows(string action) { return _cells.Any(c => c.Item.Kind == ItemKind.System && c.Item.Target == action); }
+
+        /// <summary>Mehrmals je Sekunde: das Nötige anfordern und nur bei sichtbaren Änderungen neu zeichnen.</summary>
+        private void WatchDisplays()
+        {
+            if (!Visible) return;
+            if (Shows(SysLoad.Action)) SysLoad.Want();
+            if (Shows(Batteries.Action) || S.HubDevices && Features.On(Features.Displays)) Batteries.Want();
+            string now = "";
+            if (Pomodoro.Now != Pomodoro.Phase.Off) now = Pomodoro.Remaining;
+            if (Shows(Quiet.Action)) now += "|" + Quiet.Active + (Quiet.Until is DateTime u ? ((int)(u - DateTime.UtcNow).TotalMinutes).ToString() : "");
+            if (Shows(WorldClock.Action)) now += "|" + DateTime.UtcNow.Minute + WorldClock.Places.Count;
+            if (now == _live) return;
+            _live = now;
+            if (!_anim.Enabled) Render();
+        }
+
+        private void DisplaysChanged()
+        {
+            try { if (IsHandleCreated && !IsDisposed) BeginInvoke(new Action(() => { if (Visible && !_anim.Enabled && (Shows(SysLoad.Action) || Shows(Batteries.Action) || S.HubDevices)) Render(); })); }
+            catch (InvalidOperationException) { } // das Dock schließt gerade
+        }
+
+        private void DisplaysOn(bool on)
+        {
+            if (on) { SysLoad.Changed += DisplaysChanged; Batteries.Changed += DisplaysChanged; Quiet.Changed += Redraw; Pomodoro.Changed += Redraw; }
+            else { SysLoad.Changed -= DisplaysChanged; Batteries.Changed -= DisplaysChanged; Quiet.Changed -= Redraw; Pomodoro.Changed -= Redraw; }
+        }
+
+        /// <summary>Beschriftung unter der Maus; null = wie sonst.</summary>
+        private static string DisplayLabel(DockItem item)
+        {
+            if (item.Kind != ItemKind.System) return null;
+            switch (item.Target)
+            {
+                case SysLoad.Action: return SysLoad.Now.Ram < 0 ? item.Name : SysLoad.Text();
+                case Batteries.Action: return Batteries.Text();
+                case WorldClock.Action: return WorldClock.Text();
+                case Quiet.Action: return item.Name + "  ·  " + Quiet.Text();
+                case Pomodoro.Action: return Pomodoro.Now == Pomodoro.Phase.Off ? item.Name : Pomodoro.NameOf(Pomodoro.Now) + "  ·  " + Pomodoro.Remaining;
+                default: return null;
+            }
+        }
+
+        private bool DrawDisplay(Graphics g, DockItem item, RectangleF box, float opacity)
+        {
+            if (item.Kind != ItemKind.System) return false;
+            float s = box.Width;
+            Color Safe(Color c) => _colors.HighContrast ? _colors.Accent : Contrast.Ensure(c, _colors.Back, _colors.Text, Contrast.Graphic);
+            void Icon(string action, float share) { float w = s * share; SystemIcons.Draw(g, action, SystemIcons.StyleFor(S, Design), new RectangleF(box.X + (s - w) / 2, box.Y + (s - w) / 2, w, w), _colors.Accent, opacity); }
+            void Ring(float inset, float width, double share, Color color)
+            {
+                RectangleF r = RectangleF.Inflate(box, -s * inset - s * width / 2, -s * inset - s * width / 2);
+                using (var track = new Pen(Color.FromArgb((int)(50 * opacity), TextColor), s * width)) g.DrawEllipse(track, r);
+                if (share > 0.004) using (var pen = new Pen(Color.FromArgb((int)(255 * opacity), color), s * width) { StartCap = LineCap.Round, EndCap = LineCap.Round }) g.DrawArc(pen, r, -90, (float)(360 * Math.Min(1, share)));
+            }
+            switch (item.Target)
+            {
+                case SysLoad.Action:
+                {
+                    // von außen nach innen: Prozessor, Arbeitsspeicher, Netz, Grafik
+                    SysLoad.Sample now = SysLoad.Now;
+                    double[] values = now.Gpu < 0 ? new[] { now.Cpu, now.Ram, now.Net } : new[] { now.Cpu, now.Ram, now.Net, now.Gpu };
+                    for (int i = 0; i < values.Length; i++) Ring(0.01f + i * 0.115f, 0.085f, values[i], Safe(LoadForm.Colors[i]));
+                    return true;
+                }
+                case Batteries.Action:
+                {
+                    DeviceBattery low = Batteries.Lowest;
+                    if (low == null) { Icon(item.Target, 1); return true; }
+                    Ring(0, 0.06f, low.Percent / 100.0, Safe(BatteriesForm.ColorOf(low.Percent)));
+                    Icon(item.Target, 0.68f);
+                    return true;
+                }
+                case WorldClock.Action:
+                    WorldClock.Draw(g, box, opacity, _colors.Accent);
+                    return true;
+                case Quiet.Action:
+                    if (!Quiet.Active) { Icon(item.Target, 1); return true; }
+                    Ring(0, 0.06f, 1, Safe(Color.FromArgb(0x7A, 0x6F, 0xE0)));
+                    Icon(item.Target, 0.68f);
+                    return true;
+                case Pomodoro.Action:
+                    if (Pomodoro.Now == Pomodoro.Phase.Off) { Icon(item.Target, 1); return true; }
+                    Ring(0, 0.06f, 1 - Pomodoro.Share, Safe(Pomodoro.Now == Pomodoro.Phase.Work ? Color.FromArgb(0xD8, 0x4A, 0x38) : Color.FromArgb(0x2E, 0x9E, 0x5B)));
+                    Icon(item.Target, 0.68f);
+                    return true;
+                default: return false;
+            }
+        }
+
+        private bool HubDevice => S.HubDevices && Features.On(Features.Displays) && Batteries.LowestDevice != null;
+
+        /// <summary>Zusätzliche Zeilen der Mitte.</summary>
+        private void AddHubRows(Graphics g, float r, Color color, Action<float, Action<float, float>> row)
+        {
+            if (Pomodoro.Now != Pomodoro.Phase.Off)
+                row(0.27f, (y, h) => DrawLine(g, (Pomodoro.Now == Pomodoro.Phase.Work ? "● " : "○ ") + Pomodoro.Remaining, new RectangleF(-r, y - h * 0.66f, r * 2, h * 1.32f), h * 0.84f, color, true, Chord(r, Math.Abs(y) + h * 0.34f) * 0.88f));
+            if (HubDevice)
+            {
+                DeviceBattery b = Batteries.LowestDevice;
+                row(0.22f, (y, h) => DrawLine(g, b.Name + "  " + b.Percent + " %", new RectangleF(-r, y - h * 0.66f, r * 2, h * 1.32f), h * 0.80f, Color.FromArgb(210, color), false, Chord(r, Math.Abs(y) + h * 0.34f) * 0.86f));
+            }
+        }
+    }
+}

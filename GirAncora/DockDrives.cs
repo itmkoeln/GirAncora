@@ -238,6 +238,7 @@ namespace GirAncora
         /// <summary>Beschriftung unter der Maus: bei Laufwerken mit freiem Platz.</summary>
         private static string LabelOf(DockItem item, bool hot)
         {
+            if (hot && DisplayLabel(item) is string live) return live;
             if (!hot || !Drives.Is(item)) return item.Name;
             string state = Drives.State(Drives.Of(item));
             return state.Length == 0 ? item.Name : item.Name + "  ·  " + state;

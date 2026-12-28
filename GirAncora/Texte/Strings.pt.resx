@@ -776,6 +776,89 @@
   <data name="OwnDesignHint" xml:space="preserve"><value>O texto adapta-se para continuar legível. A transparência ajusta-se como sempre em Aspeto.</value></data>
   <data name="OwnDesignDeleteAsk" xml:space="preserve"><value>Eliminar “{0}”? As docks que o usam passam a mostrar o modelo.</value></data>
   <data name="OwnDesignBad" xml:space="preserve"><value>Este ficheiro não contém um design do GirAncora.</value></data>
+  <data name="FeatureDisplays" xml:space="preserve"><value>Carga, baterias e relógio mundial</value></data>
+  <data name="FeatureFocus" xml:space="preserve"><value>Não incomodar, Pomodoro e pausas</value></data>
+  <data name="FeatureMonitors" xml:space="preserve"><value>Escurecer, brilho e troca de janelas</value></data>
+  <data name="LoadTitle" xml:space="preserve"><value>Carga do sistema</value></data>
+  <data name="LoadCpu" xml:space="preserve"><value>Processador</value></data>
+  <data name="LoadRam" xml:space="preserve"><value>Memória</value></data>
+  <data name="LoadNet" xml:space="preserve"><value>Rede</value></data>
+  <data name="LoadGpu" xml:space="preserve"><value>Gráficos</value></data>
+  <data name="LoadTopCpu" xml:space="preserve"><value>Mais processador</value></data>
+  <data name="LoadTopRam" xml:space="preserve"><value>Mais memória</value></data>
+  <data name="LoadTaskManager" xml:space="preserve"><value>Abrir Gestor de Tarefas</value></data>
+  <data name="LoadMeasuring" xml:space="preserve"><value>A medir…</value></data>
+  <data name="Batteries" xml:space="preserve"><value>Níveis de bateria</value></data>
+  <data name="BatteryPc" xml:space="preserve"><value>Este PC</value></data>
+  <data name="BatteryController" xml:space="preserve"><value>Comando {0}</value></data>
+  <data name="BatteryNone" xml:space="preserve"><value>Nenhuma bateria encontrada</value></data>
+  <data name="BatteryHint" xml:space="preserve"><value>Mostra o que o Windows conhece: dispositivos Bluetooth, comandos Xbox e o próprio PC. Dispositivos com recetor próprio muitas vezes só informam o software do fabricante.</value></data>
+  <data name="BatteryLow" xml:space="preserve"><value>{0}: bateria fraca</value></data>
+  <data name="BatteryLowText" xml:space="preserve"><value>Resta {0} %.</value></data>
+  <data name="HubDevices" xml:space="preserve"><value>Mostrar a bateria mais baixa dos dispositivos</value></data>
+  <data name="DeviceWarn" xml:space="preserve"><value>Avisar quando um dispositivo estiver quase sem bateria</value></data>
+  <data name="DeviceWarnAt" xml:space="preserve"><value>   a partir de … % de bateria</value></data>
+  <data name="WorldClock" xml:space="preserve"><value>Relógio mundial</value></data>
+  <data name="ClockTomorrow" xml:space="preserve"><value>amanhã</value></data>
+  <data name="ClockYesterday" xml:space="preserve"><value>ontem</value></data>
+  <data name="ClockNone" xml:space="preserve"><value>Relógio mundial: sem locais</value></data>
+  <data name="ClockFirst" xml:space="preserve"><value>No ícone</value></data>
+  <data name="ClockCity" xml:space="preserve"><value>Cidade ou fuso horário</value></data>
+  <data name="ClockHint" xml:space="preserve"><value>O primeiro local é o mostrador do ícone, claro de dia e escuro à noite. O anel mostra 24 horas com um ponto por local. Com F2 muda o nome.</value></data>
+  <data name="ClockUnknown" xml:space="preserve"><value>O GirAncora não conhece este local. Escolha uma cidade no mesmo fuso; depois pode mudar o nome com F2.</value></data>
+  <data name="Quiet" xml:space="preserve"><value>Não incomodar</value></data>
+  <data name="QuietOff" xml:space="preserve"><value>desativado</value></data>
+  <data name="QuietUntil" xml:space="preserve"><value>até {0}</value></data>
+  <data name="QuietBySchedule" xml:space="preserve"><value>segundo horário</value></data>
+  <data name="QuietByEvent" xml:space="preserve"><value>durante um compromisso</value></data>
+  <data name="QuietByWindows" xml:space="preserve"><value>como o Windows</value></data>
+  <data name="QuietMissed" xml:space="preserve"><value>{0} avisos enquanto não queria ser incomodado</value></data>
+  <data name="QuietMinutes" xml:space="preserve"><value>{0} minutos</value></data>
+  <data name="QuietHour" xml:space="preserve"><value>1 hora</value></data>
+  <data name="QuietHours" xml:space="preserve"><value>{0} horas</value></data>
+  <data name="QuietTomorrow" xml:space="preserve"><value>Até amanhã às 8</value></data>
+  <data name="QuietHint" xml:space="preserve"><value>Os avisos do GirAncora esperam e chegam juntos depois; números e intermitência na dock param. Temporizadores e alarmes aparecem, mas em silêncio.</value></data>
+  <data name="QuietSchedule" xml:space="preserve"><value>Segundo horário</value></data>
+  <data name="QuietTime" xml:space="preserve"><value>Horário</value></data>
+  <data name="QuietFrom" xml:space="preserve"><value>De</value></data>
+  <data name="QuietTo" xml:space="preserve"><value>Até</value></data>
+  <data name="QuietInEvents" xml:space="preserve"><value>Durante compromissos do calendário</value></data>
+  <data name="QuietWithWindows" xml:space="preserve"><value>Em conjunto com “Não incomodar” do Windows</value></data>
+  <data name="Pomodoro" xml:space="preserve"><value>Pomodoro</value></data>
+  <data name="PomoWork" xml:space="preserve"><value>Trabalho</value></data>
+  <data name="PomoShort" xml:space="preserve"><value>Pausa curta</value></data>
+  <data name="PomoLong" xml:space="preserve"><value>Pausa longa</value></data>
+  <data name="PomoOff" xml:space="preserve"><value>Pronto</value></data>
+  <data name="PomoStart" xml:space="preserve"><value>Iniciar</value></data>
+  <data name="PomoPause" xml:space="preserve"><value>Suspender</value></data>
+  <data name="PomoResume" xml:space="preserve"><value>Continuar</value></data>
+  <data name="PomoSkip" xml:space="preserve"><value>Saltar</value></data>
+  <data name="PomoStop" xml:space="preserve"><value>Terminar</value></data>
+  <data name="PomoHint" xml:space="preserve"><value>Os tempos e rondas definem-se em Definições &gt; Calma e pausas.</value></data>
+  <data name="PomoBreakTitle" xml:space="preserve"><value>Hora de uma pausa</value></data>
+  <data name="PomoBreakText" xml:space="preserve"><value>{0} minutos. Levante-se um pouco e olhe para longe.</value></data>
+  <data name="PomoBackTitle" xml:space="preserve"><value>Vamos continuar</value></data>
+  <data name="PomoBackText" xml:space="preserve"><value>{0} minutos de trabalho, ronda {1} de {2}.</value></data>
+  <data name="PomoWorkMinutes" xml:space="preserve"><value>Trabalho (minutos)</value></data>
+  <data name="PomoShortMinutes" xml:space="preserve"><value>Pausa curta (minutos)</value></data>
+  <data name="PomoLongMinutes" xml:space="preserve"><value>Pausa longa (minutos)</value></data>
+  <data name="PomoRounds" xml:space="preserve"><value>Rondas até à pausa longa</value></data>
+  <data name="PomoQuiet" xml:space="preserve"><value>Não incomodar durante o trabalho</value></data>
+  <data name="PomoDim" xml:space="preserve"><value>Escurecer os outros monitores durante o trabalho</value></data>
+  <data name="BreakTitle" xml:space="preserve"><value>Lembrete de pausa</value></data>
+  <data name="BreakText" xml:space="preserve"><value>Está a trabalhar há {0} minutos seguidos. Uma pausa curta faz bem.</value></data>
+  <data name="BreakEvery" xml:space="preserve"><value>Após … minutos de trabalho (0 = não)</value></data>
+  <data name="PageFocus" xml:space="preserve"><value>Calma e pausas</value></data>
+  <data name="SwapWindows" xml:space="preserve"><value>Trocar janelas entre monitores</value></data>
+  <data name="SwapOnlyOne" xml:space="preserve"><value>São precisos pelo menos dois monitores.</value></data>
+  <data name="DimOthers" xml:space="preserve"><value>Escurecer outros monitores</value></data>
+  <data name="DimFullscreen" xml:space="preserve"><value>Automaticamente com um programa em ecrã inteiro</value></data>
+  <data name="DimLevel" xml:space="preserve"><value>Intensidade (%)</value></data>
+  <data name="DimHint" xml:space="preserve"><value>Ficam claros o monitor em que trabalha e aquele onde está o rato.</value></data>
+  <data name="Brightness" xml:space="preserve"><value>Brilho dos monitores</value></data>
+  <data name="BrightnessReading" xml:space="preserve"><value>A consultar os monitores…</value></data>
+  <data name="BrightnessNone" xml:space="preserve"><value>Não é possível controlar. Em muitos monitores ajuda ativar o DDC/CI no menu do monitor.</value></data>
+  <data name="BrightnessLinked" xml:space="preserve"><value>Alterar todos em conjunto</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

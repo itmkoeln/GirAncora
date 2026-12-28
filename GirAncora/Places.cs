@@ -202,6 +202,17 @@ namespace GirAncora
             Apply(window, place);
         }
 
+        /// <summary>Alle Fenster zweier Monitore tauschen; minimierte bleiben, wo sie sind.</summary>
+        public static void Swap(int a, int b)
+        {
+            InBackground(() =>
+            {
+                var moves = AppWindows.All().Select(w => w.Handle).Where(w => !Native.IsIconic(w)).Select(w => (Window: w, At: Monitors.NumberOf(Screen.FromHandle(w)))).Where(m => m.At == a || m.At == b).ToList();
+                moves.Reverse(); // von hinten nach vorn, dann bleibt die Reihenfolge
+                foreach ((IntPtr window, int at) in moves) Move(window, at == a ? b : a);
+            });
+        }
+
         /// <summary>Das aktive Fenster einen Monitor weiter nach rechts, vom letzten wieder zum ersten.</summary>
         public static void ToNextMonitor()
         {
