@@ -42,6 +42,7 @@ namespace GirAncora
                     if (i.Kind == ItemKind.Shortcut) i.Target = i.IsUrl ? i.Target : Pack(i.Target, "Links", ".lnk", ".url");
                     else if (i.Kind == ItemKind.LiveFolder) i.Target = General(i.Target);
                     i.IconPath = Pack(i.IconPath, "Icons", ".png", ".ico", ".jpg", ".jpeg", ".bmp", ".gif");
+                    i.Rules = null; i.Uid = null; // Netzwerknamen und Programme sagen nur hier etwas
                     i.Site = i.Note = null; // Kunden und Notizen gehören nicht in fremde Hände
                     i.Arguments = General(i.Arguments); i.WorkingDirectory = General(i.WorkingDirectory);
                     i.Children.RemoveAll(c => c.Kind == ItemKind.System && (Layouts.Is(c.Target) || Drives.Is(c.Target))); // gehören zu den Monitoren dieses PCs
@@ -91,7 +92,7 @@ namespace GirAncora
                     int left = 500;
                     void Walk(DockItem i, int depth)
                     {
-                        i.RunAsAdmin = false; i.Check = null; i.Site = null; i.Note = null;
+                        i.RunAsAdmin = false; i.Check = null; i.Site = null; i.Note = null; i.Rules = null; i.Uid = null;
                         i.Children = i.Children?.Where(c => c != null && c.Kind <= ItemKind.System && !Layouts.Is(c.Target) && !Drives.Is(c.Target) && left-- > 0 && depth < 8).ToList() ?? new List<DockItem>();
                         i.Name = i.Name ?? "";
                         foreach (DockItem c in i.Children) Walk(c, depth + 1);

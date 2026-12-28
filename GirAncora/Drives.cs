@@ -24,6 +24,8 @@ namespace GirAncora
         [XmlAttribute] public string Id { get; set; } = "";
         [XmlAttribute] public string Name { get; set; }
         [XmlAttribute, DefaultValue(DriveShow.Auto)] public DriveShow Show { get; set; }
+        /// <summary>Kennung des Ablaufs, der beim Einstecken startet.</summary>
+        [XmlAttribute] public string Run { get; set; }
         /// <summary>Zuletzt gesehener Name, damit die Liste auch Abgestecktes nennen kann.</summary>
         [XmlAttribute] public string Seen { get; set; }
     }
@@ -310,7 +312,7 @@ namespace GirAncora
             rule.Seen = v.Label.Length > 0 ? v.Label : v.Kind == VolumeKind.Network ? v.Remote : KindName(v.Kind);
             change(rule);
             if (string.IsNullOrWhiteSpace(rule.Name)) rule.Name = null;
-            if (rule.Name == null && rule.Show == DriveShow.Auto) s.DriveRules.Remove(rule);
+            if (rule.Name == null && rule.Show == DriveShow.Auto && rule.Run == null) s.DriveRules.Remove(rule);
         }
 
         /// <summary>Getrenntes Netzlaufwerk wieder verbinden; Windows fragt bei Bedarf selbst nach dem Kennwort. null = gelungen.</summary>

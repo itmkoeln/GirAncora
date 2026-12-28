@@ -43,6 +43,8 @@ Die Suche findet Apps und Seiten der Windows-Einstellungen. Sie rechnet (`12*7`,
 
 Rechtsklick auf die Mitte: Unter **Docks** legst du weitere an, zum Beispiel für Arbeit und Privat. Jedes kann eine eigene Taste haben oder von selbst erscheinen: nach Uhrzeit und Wochentag, aktivem Programm, Netzwerk, Zahl der Monitore, Remotedesktop, Akkubetrieb oder einer vorhandenen Datei, auch kombiniert. Unter **Hinzufügen** findest du außerdem **Ablauf** (mehrere Programme nacheinander, mit Pausen) und **Systemaktionen** wie Sperren, Lautstärke oder Bildschirmfoto.
 
+Ein Symbol muss nicht immer da sein: **Rechtsklick > Nur anzeigen, wenn…** bindet es an Zeit, Netzwerk, Programm, Monitore und mehr. Ausgeblendetes findest du mit einem Rechtsklick auf die Mitte. Ein Ablauf kann von selbst starten, sobald du ein bestimmtes USB-Laufwerk einsteckst (Rechtsklick auf das Laufwerk).
+
 ## Mehrere Monitore
 
 Unter **Einstellungen > Monitore** legst du fest, ob ein Dock frei beweglich ist, auf jedem Monitor eines liegt oder nur auf ausgewählten. Je Monitor wählst du das Dock: überall dasselbe oder verschiedene. Weitere Docks legst du per Rechtsklick auf die Mitte unter **Docks** an.
@@ -104,6 +106,8 @@ Fürs Arbeiten gibt es dort außerdem:
 - **Pomodoro** und ein Pausenhinweis.
 
 Zeiten und Regeln stellst du unter **Einstellungen > Ruhe und Pausen** ein.
+
+Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später anderswohin ziehen; sie bleiben, wo sie sind), **Downloads** (das Neueste zuerst) und **Drucker** (Dateien zum Drucken darauf ziehen). Rechtsklick auf ein Laufwerk oder einen Ordner > **Was belegt den Platz?** zeigt die größten Ordner und Dateien, ohne etwas zu löschen.
 
 ## Wetter und Kalender
 

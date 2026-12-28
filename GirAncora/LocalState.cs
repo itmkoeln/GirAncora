@@ -53,6 +53,7 @@ namespace GirAncora
         public string OldExe { get; set; }
         public string NotifiedVersion { get; set; }
 
+        public System.Collections.Generic.List<ShelfEntry> Shelf { get; set; } = new System.Collections.Generic.List<ShelfEntry>();
         public bool WallpaperOn { get; set; }
         public System.Collections.Generic.List<MonitorWallpaper> Wallpapers { get; set; } = new System.Collections.Generic.List<MonitorWallpaper>();
 

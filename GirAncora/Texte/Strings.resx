@@ -913,6 +913,40 @@
   <data name="HistoryBack" xml:space="preserve"><value>Restored: state of {0}</value></data>
   <data name="HistoryBroken" xml:space="preserve"><value>This state can no longer be read.</value></data>
   <data name="Yesterday" xml:space="preserve"><value>Yesterday</value></data>
+  <data name="FeatureFiles" xml:space="preserve"><value>Shelf, downloads, printer, disk usage</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Shelf</value></data>
+  <data name="ShelfEmpty" xml:space="preserve"><value>The shelf is empty. Drag files or folders onto the icon.</value></data>
+  <data name="ShelfTookOne" xml:space="preserve"><value>{0} is on the shelf</value></data>
+  <data name="ShelfTook" xml:space="preserve"><value>{0} files are on the shelf</value></data>
+  <data name="ShelfRemove" xml:space="preserve"><value>Take off the shelf</value></data>
+  <data name="ShelfCopyAll" xml:space="preserve"><value>Copy all (to paste)</value></data>
+  <data name="ShelfCopied" xml:space="preserve"><value>{0} copied. Paste with Ctrl+V.</value></data>
+  <data name="ShelfClear" xml:space="preserve"><value>Clear the shelf</value></data>
+  <data name="ShelfDays" xml:space="preserve"><value>Remove after … days (0 = never)</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Downloads</value></data>
+  <data name="DownloadsEmpty" xml:space="preserve"><value>There is nothing in the Downloads folder.</value></data>
+  <data name="DownloadsFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Printer" xml:space="preserve"><value>Printer</value></data>
+  <data name="PrinterChoose" xml:space="preserve"><value>Choose printer</value></data>
+  <data name="PrinterDefault" xml:space="preserve"><value>Default printer</value></data>
+  <data name="PrinterNone" xml:space="preserve"><value>No printer is set up.</value></data>
+  <data name="Printing" xml:space="preserve"><value>Sending to the printer…</value></data>
+  <data name="PrintSent" xml:space="preserve"><value>{0} sent to the printer</value></data>
+  <data name="PrintFailed" xml:space="preserve"><value>Windows knows no program that can print this: {0}</value></data>
+  <data name="SpaceMenu" xml:space="preserve"><value>What takes up the space?</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Disk usage</value></data>
+  <data name="SpaceUp" xml:space="preserve"><value>Up</value></data>
+  <data name="SpaceStop" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SpaceAgain" xml:space="preserve"><value>Read again</value></data>
+  <data name="SpaceBusy" xml:space="preserve"><value>{0} in {1} files, still reading…</value></data>
+  <data name="SpaceDone" xml:space="preserve"><value>{0} in {1} files</value></data>
+  <data name="SpaceHint" xml:space="preserve"><value>Double-click opens a folder. This only reads and deletes nothing. Files that are only in the cloud do not count; protected system folders are missing.</value></data>
+  <data name="ItemRulesMenu" xml:space="preserve"><value>Show only when…</value></data>
+  <data name="ItemRulesTitle" xml:space="preserve"><value>Show {0} only when</value></data>
+  <data name="ItemRulesHint" xml:space="preserve"><value>Without a condition the icon is always there. Find hidden icons again by right-clicking the center.</value></data>
+  <data name="ItemsHidden" xml:space="preserve"><value>Hidden right now ({0})</value></data>
+  <data name="DriveRun" xml:space="preserve"><value>Start when plugged in</value></data>
+  <data name="DriveRunNone" xml:space="preserve"><value>Nothing</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

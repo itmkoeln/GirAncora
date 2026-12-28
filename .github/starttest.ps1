@@ -1048,6 +1048,23 @@ if ($h -eq [IntPtr]::Zero) { Bild 'verlauf-2'; InsLog 'verlauf-2'; Mangel 'Der V
 }
 Beenden
 
+# Dateien: Ablagefach, Downloads, Drucker, Speicherfresser, Symbole nur bei Bedarf
+$fach = Join-Path $env:TEMP 'fach'; New-Item -ItemType Directory -Force "$fach\unter" | Out-Null; Set-Content "$fach\Angebot.txt" 'a'; [IO.File]::WriteAllBytes("$fach\unter\gross.bin", [byte[]]::new(3MB))
+$laden = Join-Path $env:USERPROFILE 'Downloads'; New-Item -ItemType Directory -Force $laden | Out-Null; Set-Content "$laden\alt.txt" 'a'; (Get-Item "$laden\alt.txt").LastWriteTime = (Get-Date).AddDays(-3); (Get-Item "$laden\alt.txt").CreationTime = (Get-Date).AddDays(-3); Set-Content "$laden\neu.txt" 'a'; Set-Content "$laden\halb.crdownload" 'a'
+Lokal "<Shelf><ShelfEntry Path=`"$fach\Angebot.txt`" Added=`"$([DateTime]::UtcNow.ToString('s'))Z`" /><ShelfEntry Path=`"$fach\weg.txt`" Added=`"$([DateTime]::UtcNow.ToString('s'))Z`" /></Shelf>"
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children><DockItem Kind=`"System`" Name=`"Ablagefach`"><Target>Shelf</Target></DockItem><DockItem Kind=`"System`" Name=`"Downloads`"><Target>Downloads</Target></DockItem><DockItem Kind=`"System`" Name=`"Drucker`"><Target>Printer</Target></DockItem><DockItem Kind=`"LiveFolder`" Name=`"Fachordner`"><Target>$fach</Target></DockItem><DockItem Kind=`"Shortcut`" Name=`"Nie`"><Target>C:\Windows\System32\calc.exe</Target><Rules><DockRule Kind=`"Monitors`" Value=`"9`" /></Rules></DockItem><DockItem Kind=`"Shortcut`" Name=`"Immer`"><Target>C:\Windows\System32\calc.exe</Target><Rules><DockRule Kind=`"Monitors`" Value=`"9`" Not=`"true`" /></Rules></DockItem></Children></Root></GirAncora>" -Encoding utf8
+function Hier { $u = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')); $script:ui = $u; @($u.FindAll('Children', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }) }
+Starten; Start-Sleep 3; $n = Hier; Write-Host "Dateien: $($n -join ' | ')"; Pruefen 'dateien-2-dock'; InsLog 'dateien-2-dock'
+if ($n -contains 'Nie' -or $n -notcontains 'Immer') { Mangel 'Die Bedingung am Symbol wirkt nicht.' } else { Write-Host 'OK: Symbol nur bei Bedarf' }
+Klick (Eintrag 'Ablagefach'); Start-Sleep 1; $n = Hier; if ($n -notcontains 'Angebot.txt' -or $n -contains 'weg.txt') { Bild 'dateien-3-fach'; InsLog 'dateien-3-fach'; Mangel "Das Ablagefach zeigt das Falsche: $($n -join ' | ')" } else { Write-Host 'OK: Ablagefach' }
+Klick (Knopf $ui $n[0]); Start-Sleep 2; $n = Hier; if ($n -contains 'Downloads') { Klick (Eintrag 'Downloads'); Start-Sleep 2; $n = Hier }; Bild 'dateien-4-downloads'; InsLog 'dateien-4-downloads'
+if (($n -notcontains 'neu.txt') -or ($n -contains 'halb.crdownload') -or ([array]::IndexOf($n, 'neu.txt') -gt [array]::IndexOf($n, 'alt.txt'))) { Mangel "Downloads stimmt nicht: $($n -join ' | ')" } else { Write-Host 'OK: Downloads' }
+Beenden; Starten; Start-Sleep 2; Hier | Out-Null; $r = (Eintrag 'Fachordner').Current.BoundingRectangle
+[Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep 1; [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Tippen '{HOME}{DOWN}{DOWN}{ENTER}'; Start-Sleep 3
+$h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SpaceTitle')); if ($h -eq [IntPtr]::Zero) { Bild 'dateien-5-platz'; InsLog 'dateien-5-platz'; Mangel 'Der Speicherfresser geht nicht auf.' } else {
+    Pruefen 'dateien-5-platz'; InsLog 'dateien-5-platz'; $zeilen = @([Windows.Automation.AutomationElement]::FromHandle($h).FindAll('Descendants', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }); if (-not ($zeilen -match '^unter, 3')) { Mangel "Der Speicherfresser rechnet falsch: $($zeilen -join ' | ')" } else { Write-Host 'OK: Speicherfresser' } }
+Beenden
+
 # Laufwerke: eingehängtes Abbild als USB-Ersatz, Netzlaufwerk, Freigabe, Ausgeblendete, Auswerfen mit und ohne Blockade
 $abbild = Join-Path $env:TEMP 'girancora-test.vhdx'; Remove-Item $abbild -Force -ErrorAction Ignore
 function Platte($befehle) { $f = Join-Path $env:TEMP 'platte.txt'; Set-Content $f $befehle; diskpart /s $f | Out-Null }

@@ -43,6 +43,8 @@ La ricerca trova app e pagine delle impostazioni di Windows. Calcola (`12*7`, `2
 
 Clic destro sul centro: in **Dock** ne crei altri, ad esempio per lavoro e casa. Ognuno può avere una scorciatoia propria o apparire da solo: per ora e giorno, programma attivo, rete, numero di monitor, Desktop remoto, batteria o file presente, anche combinati. In **Aggiungi** trovi anche **Sequenza** (più programmi in ordine, con pause) e **Azioni di sistema** come blocco, volume o schermata.
 
+Un'icona non deve esserci sempre: **clic destro > Mostra solo quando…** la lega a orario, rete, programma, monitor e altro. Ritrovi quelle nascoste con un clic destro sul centro. Una sequenza può partire da sola quando colleghi una certa unità USB (clic destro sull'unità).
+
 ## Più monitor
 
 In **Impostazioni > Monitor** scegli tra un dock spostabile liberamente, uno su ogni monitor o solo sui monitor scelti. Per ogni monitor scegli il dock: lo stesso ovunque o diversi. Altri dock si creano con un clic destro al centro, in **Dock**.
@@ -104,6 +106,8 @@ Per lavorare ci sono inoltre:
 - **Pomodoro** e un promemoria pausa.
 
 Tempi e regole si impostano in **Impostazioni > Calma e pause**.
+
+Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali altrove; restano dove sono), **Download** (prima i più recenti) e **Stampante** (trascinaci i file da stampare). Clic destro su un'unità o cartella > **Cosa occupa spazio?** mostra le cartelle e i file più grandi senza eliminare nulla.
 
 ## Meteo e calendario
 

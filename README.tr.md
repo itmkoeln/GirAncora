@@ -43,6 +43,8 @@ Arama, uygulamaları ve Windows Ayarları sayfalarını bulur. Hesaplar (`12*7`,
 
 Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenilerini oluşturun. Her birinin kendi kısayolu olabilir veya kendiliğinden görünebilir: saat ve güne, etkin programa, ağa, monitör sayısına, Uzak Masaüstü'ne, pile veya var olan bir dosyaya göre, birleştirilerek de. **Ekle** altında ayrıca **Dizi** (sırayla, bekleyerek birden çok program) ve kilitleme, ses, ekran görüntüsü gibi **Sistem işlemleri** bulunur.
 
+Bir simgenin hep görünmesi gerekmez: **sağ tıkla > Yalnızca şu durumda göster…** onu saate, ağa, programa, monitörlere ve daha fazlasına bağlar. Gizlenenleri merkeze sağ tıklayarak bulursun. Belirli bir USB sürücüsünü taktığında bir sıra kendiliğinden başlayabilir (sürücüye sağ tıkla).
+
 ## Birden çok monitör
 
 **Ayarlar > Monitörler** altında serbestçe taşınan tek dock, her monitörde bir dock veya yalnızca seçilen monitörlerde dock arasında seçim yaparsınız. Her monitör için dock'u seçersiniz: her yerde aynısı veya farklıları. Ortaya sağ tıklayıp **Dock'lar** altında yeni dock oluşturun.
@@ -104,6 +106,8 @@ Her program sabit bir konumda açılabilir: seçtiğiniz monitörde yarı, çeyr
 - **Pomodoro** ve mola hatırlatıcısı.
 
 Süreleri ve kuralları **Ayarlar > Odak ve molalar** altında ayarla.
+
+Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka yere sürükle; yerlerinde kalırlar), **İndirilenler** (en yeni önce) ve **Yazıcı** (yazdırmak için dosyaları üzerine sürükle) vardır. Bir sürücüye veya klasöre sağ tıkla > **Yeri ne kaplıyor?** en büyük klasör ve dosyaları gösterir, hiçbir şey silmez.
 
 ## Hava durumu ve takvim
 

@@ -139,6 +139,8 @@ namespace GirAncora
         /// <summary>Nach geänderten Bedingungen neu entscheiden.</summary>
         public void Reset() { _last = null; }
         public void Dispose() { _timer.Dispose(); }
+        /// <summary>Nicht erst beim nächsten Takt.</summary>
+        public void Now() { ThreadPool.QueueUserWorkItem(Check); }
 
         private void Check(object state)
         {
@@ -147,12 +149,18 @@ namespace GirAncora
             {
                 DockConfig config = _config();
                 DockPage[] pages = config.Pages.ToArray();
-                if (!config.Settings.AutoSwitch || pages.All(p => p.Rules.Count == 0)) { _last = null; return; }
-                List<RuleKind> kinds = pages.SelectMany(p => p.Rules).Select(r => r.Kind).Distinct().ToList();
+                List<DockItem> items = ItemRules.With(config);
+                bool docks = config.Settings.AutoSwitch && pages.Any(p => p.Rules.Count > 0);
+                if (items.Count == 0) ItemRules.Decide(items, null);
+                if (!docks) _last = null;
+                if (!docks && items.Count == 0) return;
+                List<RuleKind> kinds = pages.SelectMany(p => p.Rules).Concat(items.SelectMany(i => i.Rules.ToArray())).Select(r => r.Kind).Distinct().ToList();
                 var now = new Surroundings { Monitors = Screen.AllScreens.Length, RemoteDesktop = SystemInformation.TerminalServerSession };
                 if (kinds.Contains(RuleKind.Battery)) now.Battery = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Offline;
                 if (kinds.Contains(RuleKind.Network)) now.Networks = Networks.Connected();
                 if (kinds.Contains(RuleKind.Program)) now.Program = _program = AppWindows.ForegroundProgram() ?? _program;
+                if (items.Count > 0) ItemRules.Decide(items, now);
+                if (!docks) return;
                 string id = pages.FirstOrDefault(p => p.Matches(now))?.Id ?? config.DefaultId;
                 if (id == _last) return;
                 bool first = _last == null;

@@ -157,7 +157,7 @@ namespace GirAncora
                     bool show = list.GetItemChecked(i);
                     // Entspricht der Wunsch dem, was für diese Art ohnehin gilt, braucht es keine eigene Regel.
                     if (row.Volume != null) Drives.Change(Result, row.Volume, r => r.Show = show == !Drives.HiddenByKind(row.Volume, Result) ? DriveShow.Auto : show ? DriveShow.Yes : DriveShow.No);
-                    else { row.Rule.Show = show ? DriveShow.Auto : DriveShow.No; if (show && row.Rule.Name == null) Result.DriveRules.Remove(row.Rule); }
+                    else { row.Rule.Show = show ? DriveShow.Auto : DriveShow.No; if (show && row.Rule.Name == null && row.Rule.Run == null) Result.DriveRules.Remove(row.Rule); }
                 }
             });
         }

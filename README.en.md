@@ -43,6 +43,8 @@ Search finds apps and pages of Windows Settings. It calculates (`12*7`, `200+10%
 
 Right-click the center: under **Docks** you can create more, for example for work and private use. Each can have its own shortcut or appear by itself: by time and weekday, active program, network, number of monitors, Remote Desktop, battery or an existing file, also combined. Under **Add** you will also find **Sequence** (several programs in order, with pauses) and **System actions** such as lock, volume or screenshot.
 
+An icon does not always have to be there: **right-click > Show only when…** ties it to time, network, program, monitors and more. Right-click the center to find hidden icons. A sequence can start by itself when you plug in a particular USB drive (right-click the drive).
+
 ## Multiple monitors
 
 Under **Settings > Monitors** you choose between one freely movable dock, one on every monitor, or docks on selected monitors only. For each monitor you pick the dock: the same everywhere or different ones. Create more docks by right-clicking the center, under **Docks**.
@@ -104,6 +106,8 @@ For work you will also find:
 - **Pomodoro** and a break reminder.
 
 Set times and rules under **Settings > Focus and breaks**.
+
+For files there are the **Shelf** (drag files and folders onto it and later drag them elsewhere; they stay where they are), **Downloads** (newest first) and **Printer** (drag files onto it to print). Right-click a drive or folder > **What takes up the space?** shows the largest folders and files without deleting anything.
 
 ## Weather and calendar
 

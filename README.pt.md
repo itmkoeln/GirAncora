@@ -43,6 +43,8 @@ A procura encontra aplicações e páginas das definições do Windows. Calcula 
 
 Clique com o botão direito no centro: em **Docks** cria mais, por exemplo para trabalho e casa. Cada um pode ter um atalho próprio ou aparecer sozinho: por hora e dia, programa ativo, rede, número de monitores, Ambiente de Trabalho Remoto, bateria ou ficheiro existente, também combinados. Em **Adicionar** encontra ainda **Sequência** (vários programas por ordem, com pausas) e **Ações do sistema** como bloquear, volume ou captura.
 
+Um ícone não tem de estar sempre lá: **clique direito > Mostrar só quando…** liga-o a hora, rede, programa, monitores e mais. Encontra os ocultos com um clique direito no centro. Uma sequência pode iniciar sozinha ao ligar uma determinada unidade USB (clique direito na unidade).
+
 ## Vários monitores
 
 Em **Definições > Monitores** escolhe entre um dock de movimento livre, um em cada monitor ou só nos monitores escolhidos. Para cada monitor escolhe o dock: o mesmo em todos ou diferentes. Crie mais docks com um clique direito no centro, em **Docks**.
@@ -104,6 +106,8 @@ Para trabalhar há ainda:
 - **Pomodoro** e um lembrete de pausa.
 
 Os tempos e regras definem-se em **Definições > Calma e pausas**.
+
+Para ficheiros há o **Tabuleiro** (arraste ficheiros e pastas para ele e depois para outro lado; ficam onde estão), **Transferências** (o mais recente primeiro) e **Impressora** (arraste ficheiros para imprimir). Clique direito numa unidade ou pasta > **O que ocupa o espaço?** mostra as maiores pastas e ficheiros sem apagar nada.
 
 ## Tempo e calendário
 

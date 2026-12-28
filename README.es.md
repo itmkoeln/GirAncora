@@ -43,6 +43,8 @@ La búsqueda encuentra aplicaciones y páginas de la configuración de Windows. 
 
 Clic derecho en el centro: en **Docks** puedes crear más, por ejemplo para trabajo y casa. Cada uno puede tener su propio atajo o aparecer solo: según hora y día, programa activo, red, número de monitores, Escritorio remoto, batería o un archivo existente, también combinados. En **Añadir** están además **Secuencia** (varios programas en orden, con pausas) y **Acciones del sistema** como bloquear, volumen o captura.
 
+Un icono no tiene que estar siempre: **clic derecho > Mostrar solo cuando…** lo vincula a hora, red, programa, monitores y más. Los ocultos se encuentran con un clic derecho en el centro. Una secuencia puede iniciarse sola al conectar una unidad USB concreta (clic derecho en la unidad).
+
 ## Varios monitores
 
 En **Configuración > Monitores** eliges entre un dock de movimiento libre, uno en cada monitor o solo en los monitores elegidos. Para cada monitor eliges el dock: el mismo en todos o distintos. Crea más docks con un clic derecho en el centro, en **Docks**.
@@ -104,6 +106,8 @@ Para trabajar hay además:
 - **Pomodoro** y un aviso de pausa.
 
 Los tiempos y reglas se ajustan en **Configuración > Calma y pausas**.
+
+Para archivos están la **Bandeja** (arrastra archivos y carpetas a ella y luego a otro sitio; se quedan donde están), **Descargas** (lo más reciente primero) e **Impresora** (arrastra archivos para imprimirlos). Clic derecho en una unidad o carpeta > **¿Qué ocupa el espacio?** muestra las carpetas y archivos más grandes sin borrar nada.
 
 ## Tiempo y calendario
 

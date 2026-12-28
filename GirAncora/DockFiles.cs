@@ -1,0 +1,178 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace GirAncora
+{
+    /// <summary>Ablagefach, Downloads und Drucker im Dock, Dateien hinausziehen, Symbole nur bei Bedarf.</summary>
+    internal sealed partial class DockForm
+    {
+        private const string ShelfList = "shelf", DownloadRing = "downloads";
+        private bool InShelf => Current.Kind == ItemKind.InfoList && Current.Data as string == ShelfList;
+
+        private void OpenShelf()
+        {
+            List<DockItem> items = Shelf.Files().Select(Shelf.Item).ToList();
+            if (items.Count == 0) { ShowHint(L.T("ShelfEmpty"), 4); return; }
+            ShowRing(items, L.T("Shelf"), ShelfList);
+        }
+
+        private void ShowRing(List<DockItem> items, string name, string kind)
+        {
+            bool byKey = _keyboardFocus;
+            var list = new DockItem { Kind = ItemKind.InfoList, Name = name, Data = kind };
+            list.Children.AddRange(items);
+            Navigate(list);
+            if (byKey) MoveSelection(1);
+        }
+
+        private void OpenDownloads()
+        {
+            DockItem here = Current;
+            Task.Run(() =>
+            {
+                List<DockItem> items;
+                try { items = DownloadList.Read(); }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException) { ErrorLog.Write(ex); items = new List<DockItem>(); }
+                Post(() =>
+                {
+                    if (!Visible || Current != here) return;
+                    if (items.Count == 0) { ShowHint(L.T("DownloadsEmpty"), 3); return; }
+                    ShowRing(items, L.T("Downloads"), DownloadRing);
+                });
+            });
+        }
+
+        /// <summary>false, wenn es kein Eintrag von hier ist.</summary>
+        private bool ActivateFileTool(DockItem item)
+        {
+            if (item.Kind != ItemKind.System) return false;
+            if (item.Target == Shelf.Action) { OpenShelf(); return true; }
+            if (item.Target == DownloadList.Action) { OpenDownloads(); return true; }
+            if (!Printers.Is(item)) return false;
+            Task.Run(() => Printers.OpenQueue(item.Target, ShowError));
+            AfterLaunch(null);
+            return true;
+        }
+
+        private static bool TakesFilesHere(DockItem item) { return item.Kind == ItemKind.System && (item.Target == Shelf.Action || Printers.Is(item)); }
+
+        private bool GiveToFileTool(DockItem taker, string[] files)
+        {
+            if (taker.Kind != ItemKind.System) return false;
+            if (taker.Target == Shelf.Action)
+            {
+                Shelf.Add(files);
+                ShowHint(files.Length == 1 ? L.T("ShelfTookOne", Path.GetFileName(files[0].TrimEnd('\\'))) : L.T("ShelfTook", files.Length), 2.5);
+                return true;
+            }
+            if (!Printers.Is(taker)) return false;
+            ShowHint(L.T("Printing"), 3);
+            Printers.Print(taker.Target, files, ShowError, n => Post(() => ShowHint(L.T("PrintSent", n), 3)));
+            return true;
+        }
+
+        private void AddFileToolEntries(DockItem item)
+        {
+            if (InShelf)
+            {
+                AddEntry(L.T("ShelfRemove"), () => { Shelf.Remove(item.Target); Current.Children.Remove(item); if (Current.Children.Count == 0) GoBack(); else { Rebuild(); StartAnimation(); } });
+                AddEntry(L.T("ShelfCopyAll"), CopyShelf);
+                AddEntry(L.T("ShelfClear"), ClearShelf);
+            }
+            if (item.Kind == ItemKind.LiveFolder && Features.On(Features.FileTools)) AddEntry(L.T("SpaceMenu"), () => SpaceForm.Open(item.ExpandedTarget));
+            if (item.Kind != ItemKind.System) return;
+            if (item.Target == Shelf.Action && Shelf.Count > 0) { AddEntry(L.T("ShelfCopyAll"), CopyShelf); AddEntry(L.T("ShelfClear"), ClearShelf); }
+            if (item.Target == DownloadList.Action) AddEntry(L.T("DownloadsFolder"), () => { Launcher.Start(new DockItem { Name = L.T("Downloads"), Target = DownloadList.Folder }, false, ShowError); AfterLaunch(null); });
+            if (!Printers.Is(item) || IsManaged(item) || !InDock(item)) return;
+            ToolStripMenuItem which = AddSubmenu(L.T("PrinterChoose"));
+            void Choose(string text, string target, string name) => which.DropDownItems.Add(Entry(text, () => { bool own = item.Name != SystemActions.Name(item.Target); item.Target = target; if (!own) item.Name = name; SaveConfig(); Render(); }, item.Target == target));
+            Choose(L.T("PrinterDefault"), Printers.Default, L.T("Printer"));
+            foreach (string p in Printers.Installed().Take(40)) Choose(p, Printers.Prefix + p, p);
+        }
+
+        private void CopyShelf()
+        {
+            List<string> files = Shelf.Files();
+            if (files.Count == 0) return;
+            var list = new System.Collections.Specialized.StringCollection();
+            list.AddRange(files.ToArray());
+            try { Clipboard.SetFileDropList(list); ShowHint(L.T("ShelfCopied", files.Count), 3); }
+            catch (System.Runtime.InteropServices.ExternalException) { }
+        }
+
+        private void ClearShelf() { Shelf.Clear(); if (InShelf) GoBack(); else Render(); }
+
+        /// <summary>Dateien aus Ablagefach, Downloads und Ordnern lassen sich in andere Programme ziehen.</summary>
+        private string FileOf(DockItem item)
+        {
+            if (!InLiveFolder && !(Current.Kind == ItemKind.InfoList && Current.Data is string)) return null;
+            return item.Kind == ItemKind.LiveFolder || item.Kind == ItemKind.Shortcut && !item.IsUrl ? item.ExpandedTarget : null;
+        }
+
+        private void DragOut(string file)
+        {
+            DockItem from = Current;
+            CancelDrag();
+            Capture = false;
+            DragDropEffects done = DoDragDrop(new DataObject(DataFormats.FileDrop, new[] { file }), DragDropEffects.Copy | DragDropEffects.Move | DragDropEffects.Link);
+            if (IsDisposed) return;
+            if (done != DragDropEffects.None && from == Current && InShelf && !Paths.ExistsOrNetwork(file)) // verschoben: hat seinen Platz gefunden
+            {
+                Shelf.Remove(file);
+                Current.Children.RemoveAll(c => c.Target == file);
+                if (Current.Children.Count == 0) { GoBack(); return; }
+                Rebuild();
+            }
+            StartAnimation();
+        }
+
+        // ------------------------------------------------------------------ Symbole nur bei Bedarf
+
+        private void ItemRulesChanged() { Post(() => { if (Visible && !_dragging && !Searching && !InLiveFolder) { Rebuild(); StartAnimation(); } }); }
+
+        private void EditItemRules(DockItem item)
+        {
+            bool ok = false;
+            RunDialog(() => { using (var form = new ItemRulesForm(item)) ok = form.ShowDialog(Visible ? this : null) == DialogResult.OK; });
+            if (!ok) return;
+            SaveConfig();
+            ItemRules.Refresh?.Invoke();
+        }
+
+        /// <summary>Was gerade nicht zu sehen ist, muss trotzdem erreichbar bleiben.</summary>
+        private void AddHiddenItemEntries()
+        {
+            List<DockItem> hidden = AllItems(Root).Where(ItemRules.Hides).ToList();
+            if (hidden.Count == 0) return;
+            ToolStripMenuItem menu = AddSubmenu(L.T("ItemsHidden", hidden.Count));
+            foreach (DockItem i in hidden.Take(40)) menu.DropDownItems.Add(Entry(i.Name, () => EditItemRules(i)));
+        }
+
+        // ------------------------------------------------------------------ Ablauf beim Einstecken
+
+        private void AddArrivalEntries(Volume v)
+        {
+            if (!v.CanEject || Managed) return;
+            List<DockItem> all = _config.Roots.SelectMany(AllItems).Where(i => i.Kind == ItemKind.Sequence).ToList();
+            if (all.Count == 0) return;
+            string now = Drives.RuleOf(v.Id, S)?.Run;
+            ToolStripMenuItem menu = AddSubmenu(L.T("DriveRun"));
+            menu.DropDownItems.Add(Entry(L.T("DriveRunNone"), () => { Drives.Change(S, v, r => r.Run = null); SaveConfig(); }, now == null));
+            foreach (DockItem i in all)
+                menu.DropDownItems.Add(Entry(i.Name, () => { i.Uid = i.Uid ?? Guid.NewGuid().ToString("N").Substring(0, 10); Drives.Change(S, v, r => r.Run = i.Uid); SaveConfig(); }, now != null && now == i.Uid));
+        }
+
+        /// <summary>Von TrayApp, einmal je eingestecktem Laufwerk.</summary>
+        public void RunOnArrival(string volume)
+        {
+            string uid = Drives.RuleOf(volume, S)?.Run;
+            DockItem item = uid == null ? null : _config.Roots.SelectMany(AllItems).FirstOrDefault(i => i.Uid == uid && i.Kind == ItemKind.Sequence);
+            if (item != null && !_runner.Running) StartAll(item.Children, !item.StartAgain, item.Name);
+        }
+    }
+}

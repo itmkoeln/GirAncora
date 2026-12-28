@@ -913,6 +913,40 @@
   <data name="HistoryBack" xml:space="preserve"><value>Reposto: estado de {0}</value></data>
   <data name="HistoryBroken" xml:space="preserve"><value>Este estado já não pode ser lido.</value></data>
   <data name="Yesterday" xml:space="preserve"><value>Ontem</value></data>
+  <data name="FeatureFiles" xml:space="preserve"><value>Tabuleiro, transferências, impressora, uso do disco</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Tabuleiro</value></data>
+  <data name="ShelfEmpty" xml:space="preserve"><value>O tabuleiro está vazio. Arraste ficheiros ou pastas para o ícone.</value></data>
+  <data name="ShelfTookOne" xml:space="preserve"><value>{0} está no tabuleiro</value></data>
+  <data name="ShelfTook" xml:space="preserve"><value>{0} ficheiros estão no tabuleiro</value></data>
+  <data name="ShelfRemove" xml:space="preserve"><value>Retirar do tabuleiro</value></data>
+  <data name="ShelfCopyAll" xml:space="preserve"><value>Copiar tudo (para colar)</value></data>
+  <data name="ShelfCopied" xml:space="preserve"><value>{0} copiados. Cole com Ctrl+V.</value></data>
+  <data name="ShelfClear" xml:space="preserve"><value>Esvaziar o tabuleiro</value></data>
+  <data name="ShelfDays" xml:space="preserve"><value>Retirar após … dias (0 = nunca)</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Transferências</value></data>
+  <data name="DownloadsEmpty" xml:space="preserve"><value>Não há nada na pasta Transferências.</value></data>
+  <data name="DownloadsFolder" xml:space="preserve"><value>Abrir pasta</value></data>
+  <data name="Printer" xml:space="preserve"><value>Impressora</value></data>
+  <data name="PrinterChoose" xml:space="preserve"><value>Escolher impressora</value></data>
+  <data name="PrinterDefault" xml:space="preserve"><value>Impressora predefinida</value></data>
+  <data name="PrinterNone" xml:space="preserve"><value>Nenhuma impressora configurada.</value></data>
+  <data name="Printing" xml:space="preserve"><value>A enviar para a impressora…</value></data>
+  <data name="PrintSent" xml:space="preserve"><value>{0} enviados para a impressora</value></data>
+  <data name="PrintFailed" xml:space="preserve"><value>O Windows não conhece nenhum programa que possa imprimir: {0}</value></data>
+  <data name="SpaceMenu" xml:space="preserve"><value>O que ocupa o espaço?</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Uso do disco</value></data>
+  <data name="SpaceUp" xml:space="preserve"><value>Subir</value></data>
+  <data name="SpaceStop" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="SpaceAgain" xml:space="preserve"><value>Ler de novo</value></data>
+  <data name="SpaceBusy" xml:space="preserve"><value>{0} em {1} ficheiros, a ler…</value></data>
+  <data name="SpaceDone" xml:space="preserve"><value>{0} em {1} ficheiros</value></data>
+  <data name="SpaceHint" xml:space="preserve"><value>O duplo clique abre uma pasta. Apenas lê, não apaga nada. O que está só na nuvem não conta; as pastas de sistema protegidas não aparecem.</value></data>
+  <data name="ItemRulesMenu" xml:space="preserve"><value>Mostrar só quando…</value></data>
+  <data name="ItemRulesTitle" xml:space="preserve"><value>Mostrar {0} só quando</value></data>
+  <data name="ItemRulesHint" xml:space="preserve"><value>Sem condição, o ícone está sempre presente. Encontra os ícones ocultos com um clique direito no centro.</value></data>
+  <data name="ItemsHidden" xml:space="preserve"><value>Ocultos agora ({0})</value></data>
+  <data name="DriveRun" xml:space="preserve"><value>Iniciar ao ligar</value></data>
+  <data name="DriveRunNone" xml:space="preserve"><value>Nada</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

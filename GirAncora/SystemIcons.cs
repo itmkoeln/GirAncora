@@ -47,6 +47,9 @@ namespace GirAncora
                 case Helpers.Tasks: return Color.FromArgb(0x2A, 0x86, 0x4E);
                 case Helpers.Ruler: return Color.FromArgb(0x1E, 0x7B, 0xA0);
                 case ServersForm.Action: return Color.FromArgb(0x2B, 0x5C, 0xA8);
+                case Shelf.Action: return Color.FromArgb(0x9A, 0x5B, 0x1E);
+                case DownloadList.Action: return Color.FromArgb(0x1E, 0x7A, 0x8C);
+                case string printer when Printers.Is(printer): return Color.FromArgb(0x55, 0x60, 0x70);
                 case SysLoad.Action: return Color.FromArgb(0x2F, 0x6F, 0xC0);
                 case Batteries.Action: return Color.FromArgb(0x2E, 0x8B, 0x57);
                 case WorldClock.Action: return Color.FromArgb(0x1F, 0x7F, 0x9C);
@@ -192,6 +195,12 @@ namespace GirAncora
                         for (int i = 0; i < 4; i++) g.DrawLine(pen, -18 + i * 9, 2 - i * 9, -12 + i * 9 + (i % 2) * 3, 8 - i * 9 + (i % 2) * 3); break;
                     case ServersForm.Action:
                         g.DrawRectangle(pen, -27, -24, 54, 48); g.DrawLines(pen, new[] { P(-26, 4), P(-13, 4), P(-6, -10), P(3, 13), P(10, 4), P(26, 4) }); break;
+                    case Shelf.Action:
+                        g.DrawLines(pen, new[] { P(-27, 4), P(-18, -20), P(18, -20), P(27, 4) }); g.DrawLines(pen, new[] { P(-27, 4), P(-11, 4), P(-6, 12), P(6, 12), P(11, 4), P(27, 4), P(27, 24), P(-27, 24), P(-27, 4) }); break;
+                    case DownloadList.Action:
+                        g.DrawLine(pen, 0, -26, 0, 8); g.DrawLines(pen, new[] { P(-13, -4), P(0, 9), P(13, -4) }); g.DrawLines(pen, new[] { P(-25, 10), P(-25, 25), P(25, 25), P(25, 10) }); break;
+                    case string printer when Printers.Is(printer):
+                        g.DrawRectangle(pen, -15, -27, 30, 16); g.DrawLines(pen, new[] { P(-15, 14), P(-26, 14), P(-26, -9), P(26, -9), P(26, 14), P(15, 14) }); g.DrawRectangle(pen, -15, 6, 30, 20); break;
                     case SysLoad.Action:
                         g.DrawArc(pen, -27, -22, 54, 54, 160, 220); g.DrawLine(pen, 0, 5, 13, -9); break;
                     case Batteries.Action:

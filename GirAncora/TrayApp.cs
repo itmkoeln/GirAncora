@@ -120,6 +120,11 @@ namespace GirAncora
             Mood.Changed += () => _docks.Each(d => d.SettingsChanged());
             _minute.Tick += (s, e) => Mood.Check();
             _ui.Post(_ => Mood.Check(true), null);
+            ItemRules.Refresh = () => _switcher.Now();
+            DriveWatch.Arrived += id => _ui.Post(_ => { if (!_dock.IsDisposed && Features.On(Features.Drives)) _dock.RunOnArrival(id); }, null);
+            void WatchArrivals() { if (Features.On(Features.Drives) && _config.Settings.DriveRules.Any(r => r.Run != null)) DriveWatch.Want(); }
+            WatchArrivals();
+            _minute.Tick += (s, e) => WatchArrivals();
             _focus.Tick += (s, e) => { Pomodoro.Tick(); Quiet.Check(); ScreenDimmer.Check(); };
             _focus.Start();
             _minute.Start();

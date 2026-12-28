@@ -913,6 +913,40 @@
   <data name="HistoryBack" xml:space="preserve"><value>Recuperado: estado del {0}</value></data>
   <data name="HistoryBroken" xml:space="preserve"><value>Este estado ya no se puede leer.</value></data>
   <data name="Yesterday" xml:space="preserve"><value>Ayer</value></data>
+  <data name="FeatureFiles" xml:space="preserve"><value>Bandeja, descargas, impresora, uso del disco</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Bandeja</value></data>
+  <data name="ShelfEmpty" xml:space="preserve"><value>La bandeja está vacía. Arrastra archivos o carpetas al icono.</value></data>
+  <data name="ShelfTookOne" xml:space="preserve"><value>{0} está en la bandeja</value></data>
+  <data name="ShelfTook" xml:space="preserve"><value>{0} archivos están en la bandeja</value></data>
+  <data name="ShelfRemove" xml:space="preserve"><value>Quitar de la bandeja</value></data>
+  <data name="ShelfCopyAll" xml:space="preserve"><value>Copiar todo (para pegar)</value></data>
+  <data name="ShelfCopied" xml:space="preserve"><value>{0} copiados. Pega con Ctrl+V.</value></data>
+  <data name="ShelfClear" xml:space="preserve"><value>Vaciar la bandeja</value></data>
+  <data name="ShelfDays" xml:space="preserve"><value>Quitar tras … días (0 = nunca)</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Descargas</value></data>
+  <data name="DownloadsEmpty" xml:space="preserve"><value>No hay nada en la carpeta Descargas.</value></data>
+  <data name="DownloadsFolder" xml:space="preserve"><value>Abrir carpeta</value></data>
+  <data name="Printer" xml:space="preserve"><value>Impresora</value></data>
+  <data name="PrinterChoose" xml:space="preserve"><value>Elegir impresora</value></data>
+  <data name="PrinterDefault" xml:space="preserve"><value>Impresora predeterminada</value></data>
+  <data name="PrinterNone" xml:space="preserve"><value>No hay ninguna impresora configurada.</value></data>
+  <data name="Printing" xml:space="preserve"><value>Enviando a la impresora…</value></data>
+  <data name="PrintSent" xml:space="preserve"><value>{0} enviados a la impresora</value></data>
+  <data name="PrintFailed" xml:space="preserve"><value>Windows no conoce ningún programa que pueda imprimir: {0}</value></data>
+  <data name="SpaceMenu" xml:space="preserve"><value>¿Qué ocupa el espacio?</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Uso del disco</value></data>
+  <data name="SpaceUp" xml:space="preserve"><value>Subir</value></data>
+  <data name="SpaceStop" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="SpaceAgain" xml:space="preserve"><value>Leer de nuevo</value></data>
+  <data name="SpaceBusy" xml:space="preserve"><value>{0} en {1} archivos, leyendo…</value></data>
+  <data name="SpaceDone" xml:space="preserve"><value>{0} en {1} archivos</value></data>
+  <data name="SpaceHint" xml:space="preserve"><value>El doble clic abre una carpeta. Solo se lee, no se borra nada. Lo que está solo en la nube no cuenta; faltan las carpetas de sistema protegidas.</value></data>
+  <data name="ItemRulesMenu" xml:space="preserve"><value>Mostrar solo cuando…</value></data>
+  <data name="ItemRulesTitle" xml:space="preserve"><value>Mostrar {0} solo cuando</value></data>
+  <data name="ItemRulesHint" xml:space="preserve"><value>Sin condición, el icono está siempre. Los iconos ocultos se encuentran con un clic derecho en el centro.</value></data>
+  <data name="ItemsHidden" xml:space="preserve"><value>Ocultos ahora ({0})</value></data>
+  <data name="DriveRun" xml:space="preserve"><value>Iniciar al conectar</value></data>
+  <data name="DriveRunNone" xml:space="preserve"><value>Nada</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

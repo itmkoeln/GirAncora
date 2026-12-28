@@ -11,8 +11,8 @@ namespace GirAncora
     {
         /// <summary>Erhöhen, wenn etwas dazukommt, nach dem gefragt werden soll.</summary>
         public const string Edition = "1.24";
-        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood";
-        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, Recent };
+        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood", FileTools = "FileTools";
+        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, FileTools, Recent };
 
         private static readonly Settings None = new Settings();
         /// <summary>Gesetzt von TrayApp.</summary>
@@ -44,6 +44,7 @@ namespace GirAncora
                 case Focus: return L.T("FeatureFocus");
                 case Monitors: return L.T("FeatureMonitors");
                 case Mood: return L.T("FeatureMood");
+                case FileTools: return L.T("FeatureFiles");
                 default: return L.T("RecentShow");
             }
         }
@@ -59,6 +60,7 @@ namespace GirAncora
             if (item.Target == GirAncora.Helpers.Weather) return Weather;
             if (item.Target == GirAncora.Helpers.Calendar) return Calendar;
             if (item.Target == GirAncora.Helpers.Tasks) return Tasks;
+            if (item.Target == GirAncora.Shelf.Action || item.Target == DownloadList.Action || Printers.Is(item)) return FileTools;
             switch (item.Target)
             {
                 case SysLoad.Action: case GirAncora.Batteries.Action: case GirAncora.WorldClock.Action: return Displays;

@@ -913,6 +913,40 @@
   <data name="HistoryBack" xml:space="preserve"><value>Restauré : état du {0}</value></data>
   <data name="HistoryBroken" xml:space="preserve"><value>Cet état n’est plus lisible.</value></data>
   <data name="Yesterday" xml:space="preserve"><value>Hier</value></data>
+  <data name="FeatureFiles" xml:space="preserve"><value>Bac, téléchargements, imprimante, espace disque</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Bac</value></data>
+  <data name="ShelfEmpty" xml:space="preserve"><value>Le bac est vide. Faites glisser des fichiers ou dossiers sur l’icône.</value></data>
+  <data name="ShelfTookOne" xml:space="preserve"><value>{0} est dans le bac</value></data>
+  <data name="ShelfTook" xml:space="preserve"><value>{0} fichiers sont dans le bac</value></data>
+  <data name="ShelfRemove" xml:space="preserve"><value>Retirer du bac</value></data>
+  <data name="ShelfCopyAll" xml:space="preserve"><value>Tout copier (pour coller)</value></data>
+  <data name="ShelfCopied" xml:space="preserve"><value>{0} copiés. Collez avec Ctrl+V.</value></data>
+  <data name="ShelfClear" xml:space="preserve"><value>Vider le bac</value></data>
+  <data name="ShelfDays" xml:space="preserve"><value>Retirer après … jours (0 = jamais)</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Téléchargements</value></data>
+  <data name="DownloadsEmpty" xml:space="preserve"><value>Le dossier Téléchargements est vide.</value></data>
+  <data name="DownloadsFolder" xml:space="preserve"><value>Ouvrir le dossier</value></data>
+  <data name="Printer" xml:space="preserve"><value>Imprimante</value></data>
+  <data name="PrinterChoose" xml:space="preserve"><value>Choisir l’imprimante</value></data>
+  <data name="PrinterDefault" xml:space="preserve"><value>Imprimante par défaut</value></data>
+  <data name="PrinterNone" xml:space="preserve"><value>Aucune imprimante n’est configurée.</value></data>
+  <data name="Printing" xml:space="preserve"><value>Envoi à l’imprimante…</value></data>
+  <data name="PrintSent" xml:space="preserve"><value>{0} envoyés à l’imprimante</value></data>
+  <data name="PrintFailed" xml:space="preserve"><value>Windows ne connaît aucun programme capable d’imprimer : {0}</value></data>
+  <data name="SpaceMenu" xml:space="preserve"><value>Qu’est-ce qui occupe l’espace ?</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Espace disque</value></data>
+  <data name="SpaceUp" xml:space="preserve"><value>Remonter</value></data>
+  <data name="SpaceStop" xml:space="preserve"><value>Annuler</value></data>
+  <data name="SpaceAgain" xml:space="preserve"><value>Relire</value></data>
+  <data name="SpaceBusy" xml:space="preserve"><value>{0} dans {1} fichiers, lecture en cours…</value></data>
+  <data name="SpaceDone" xml:space="preserve"><value>{0} dans {1} fichiers</value></data>
+  <data name="SpaceHint" xml:space="preserve"><value>Un double-clic ouvre un dossier. La lecture seule n’efface rien. Ce qui n’est que dans le cloud ne compte pas ; les dossiers système protégés manquent.</value></data>
+  <data name="ItemRulesMenu" xml:space="preserve"><value>Afficher seulement si…</value></data>
+  <data name="ItemRulesTitle" xml:space="preserve"><value>Afficher {0} seulement si</value></data>
+  <data name="ItemRulesHint" xml:space="preserve"><value>Sans condition, l’icône est toujours là. Retrouvez les icônes masquées par un clic droit sur le centre.</value></data>
+  <data name="ItemsHidden" xml:space="preserve"><value>Masquées en ce moment ({0})</value></data>
+  <data name="DriveRun" xml:space="preserve"><value>Démarrer au branchement</value></data>
+  <data name="DriveRunNone" xml:space="preserve"><value>Rien</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorateur de fichiers</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc-notes</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculatrice</value></data>

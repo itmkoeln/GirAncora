@@ -913,6 +913,40 @@
   <data name="HistoryBack" xml:space="preserve"><value>Zurückgeholt: Stand vom {0}</value></data>
   <data name="HistoryBroken" xml:space="preserve"><value>Dieser Stand lässt sich nicht mehr lesen.</value></data>
   <data name="Yesterday" xml:space="preserve"><value>Gestern</value></data>
+  <data name="FeatureFiles" xml:space="preserve"><value>Ablagefach, Downloads, Drucker, Speicherfresser</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Ablagefach</value></data>
+  <data name="ShelfEmpty" xml:space="preserve"><value>Das Ablagefach ist leer. Zieh Dateien oder Ordner auf das Symbol.</value></data>
+  <data name="ShelfTookOne" xml:space="preserve"><value>{0} liegt im Ablagefach</value></data>
+  <data name="ShelfTook" xml:space="preserve"><value>{0} Dateien liegen im Ablagefach</value></data>
+  <data name="ShelfRemove" xml:space="preserve"><value>Aus dem Ablagefach nehmen</value></data>
+  <data name="ShelfCopyAll" xml:space="preserve"><value>Alle kopieren (zum Einfügen)</value></data>
+  <data name="ShelfCopied" xml:space="preserve"><value>{0} kopiert. Mit Strg+V einfügen.</value></data>
+  <data name="ShelfClear" xml:space="preserve"><value>Ablagefach leeren</value></data>
+  <data name="ShelfDays" xml:space="preserve"><value>Nach … Tagen herausnehmen (0 = nie)</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Downloads</value></data>
+  <data name="DownloadsEmpty" xml:space="preserve"><value>Im Ordner „Downloads“ liegt nichts.</value></data>
+  <data name="DownloadsFolder" xml:space="preserve"><value>Ordner öffnen</value></data>
+  <data name="Printer" xml:space="preserve"><value>Drucker</value></data>
+  <data name="PrinterChoose" xml:space="preserve"><value>Drucker wählen</value></data>
+  <data name="PrinterDefault" xml:space="preserve"><value>Standarddrucker</value></data>
+  <data name="PrinterNone" xml:space="preserve"><value>Kein Drucker eingerichtet.</value></data>
+  <data name="Printing" xml:space="preserve"><value>Wird an den Drucker geschickt…</value></data>
+  <data name="PrintSent" xml:space="preserve"><value>{0} an den Drucker geschickt</value></data>
+  <data name="PrintFailed" xml:space="preserve"><value>Hierfür kennt Windows kein Programm, das drucken kann: {0}</value></data>
+  <data name="SpaceMenu" xml:space="preserve"><value>Was belegt den Platz?</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Speicherfresser</value></data>
+  <data name="SpaceUp" xml:space="preserve"><value>Nach oben</value></data>
+  <data name="SpaceStop" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="SpaceAgain" xml:space="preserve"><value>Neu lesen</value></data>
+  <data name="SpaceBusy" xml:space="preserve"><value>{0} in {1} Dateien, wird noch gelesen…</value></data>
+  <data name="SpaceDone" xml:space="preserve"><value>{0} in {1} Dateien</value></data>
+  <data name="SpaceHint" xml:space="preserve"><value>Doppelklick öffnet einen Ordner. Es wird nur gelesen, nichts gelöscht. Was nur in der Cloud liegt, zählt nicht mit; geschützte Systemordner fehlen.</value></data>
+  <data name="ItemRulesMenu" xml:space="preserve"><value>Nur anzeigen, wenn…</value></data>
+  <data name="ItemRulesTitle" xml:space="preserve"><value>{0} nur anzeigen, wenn</value></data>
+  <data name="ItemRulesHint" xml:space="preserve"><value>Ohne Bedingung ist das Symbol immer da. Ausgeblendete Symbole findest du mit einem Rechtsklick auf die Mitte wieder.</value></data>
+  <data name="ItemsHidden" xml:space="preserve"><value>Gerade ausgeblendet ({0})</value></data>
+  <data name="DriveRun" xml:space="preserve"><value>Beim Einstecken starten</value></data>
+  <data name="DriveRunNone" xml:space="preserve"><value>Nichts</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

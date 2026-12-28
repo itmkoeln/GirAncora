@@ -2,6 +2,14 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.30.0 (2026-12-29, intern)
+
+- Ablagefach: Dateien und Ordner kurz ablegen und später in ein anderes Programm ziehen. Aus Ordnern im Dock lassen sich Dateien jetzt auch hinausziehen / Shelf: drop files and folders for a while and drag them into another program later. Files can now also be dragged out of folders in the dock
+- Downloads als Ring, das Neueste zuerst, und Drucker als Ziel für Dateien / Downloads as a ring, newest first, and printers as a target for files
+- Speicherfresser: zeigt die größten Ordner und Dateien eines Laufwerks oder Ordners. Es wird nur gelesen / Disk usage: shows the largest folders and files of a drive or folder. It only reads
+- Symbole nur bei Bedarf: je Symbol lässt sich festlegen, wann es erscheint, etwa nur im Firmennetz oder zu bestimmten Zeiten / Icons only when needed: choose for each icon when it appears, such as only in the company network or at certain times
+- Ein Ablauf kann starten, sobald ein bestimmtes USB-Laufwerk eingesteckt wird / A sequence can start as soon as a particular USB drive is plugged in
+
 ## 1.29.0 (2026-12-29, intern)
 
 - Verlauf: die letzten 20 Änderungen am Dock mit Vorschaubild und Beschreibung. Jeder Stand lässt sich mit einem Klick zurückholen / History: the last 20 changes to the dock with a preview image and description. Each state can be restored with one click

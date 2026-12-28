@@ -39,6 +39,12 @@ namespace GirAncora
         /// <summary>Server-Ansicht: Standort oder Kunde und eine Notiz (unverschlüsselt).</summary>
         [XmlAttribute] public string Site { get; set; }
         [XmlAttribute] public string Note { get; set; }
+        /// <summary>Nur vergeben, wenn etwas auf diesen Eintrag verweist.</summary>
+        [XmlAttribute] public string Uid { get; set; }
+        /// <summary>Nur zeigen, wenn eine dieser Bedingungen (oder alle) zutrifft.</summary>
+        public List<DockRule> Rules { get; set; }
+        public bool ShouldSerializeRules() { return Rules != null && Rules.Count > 0; }
+        [XmlAttribute, DefaultValue(false)] public bool RulesAll { get; set; }
         /// <summary>Aus einer fremden Datei und noch nie gestartet: nichts übers Netz nachladen.</summary>
         [XmlAttribute, DefaultValue(false)] public bool Foreign { get; set; }
         /// <summary>Schritt eines Ablaufs: so viele Sekunden vorher warten.</summary>
@@ -73,6 +79,7 @@ namespace GirAncora
             var copy = (DockItem)MemberwiseClone();
             copy.Children = Children.Select(c => c.Copy()).ToList();
             copy.Place = Place?.Copy();
+            copy.Rules = Rules?.Select(r => r.Clone()).ToList();
             return copy;
         }
 
@@ -121,6 +128,9 @@ namespace GirAncora
 
         /// <summary>Stand der Einstellungen; ältere Dateien werden in Upgrade angepasst.</summary>
         public int Revision { get; set; }
+
+        /// <summary>Nach so vielen Tagen fällt etwas aus dem Ablagefach; 0 = nie.</summary>
+        public int ShelfDays { get; set; } = 7;
 
         // Stimmung
         public NightBy NightBy { get; set; } = NightBy.Time;
@@ -284,7 +294,7 @@ namespace GirAncora
         }
 
         public Settings WithLabels() { Settings s = Clone(); s.Labels = LabelMode.Always; return s; }
-        public Settings Clone() { var s = (Settings)MemberwiseClone(); s.DriveRules = DriveRules.Select(r => new DriveRule { Id = r.Id, Name = r.Name, Show = r.Show, Seen = r.Seen }).ToList(); return s; }
+        public Settings Clone() { var s = (Settings)MemberwiseClone(); s.DriveRules = DriveRules.Select(r => new DriveRule { Id = r.Id, Name = r.Name, Show = r.Show, Seen = r.Seen, Run = r.Run }).ToList(); return s; }
         private static int Clamp(int v, int min, int max) { return Math.Max(min, Math.Min(max, v)); }
     }
 

@@ -121,6 +121,7 @@ namespace GirAncora
             DriveWatch.Arrived += DriveArrived;
             ServerWatch.Changed += ReachChanged;
             DisplaysOn(true);
+            ItemRules.Changed += ItemRulesChanged;
             Alarms.Tick += TimerTick;
             Weather.Changed += AgendaChanged;
             Agenda.Changed += AgendaChanged;
@@ -272,7 +273,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; DisplaysOn(false); DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
+                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; DisplaysOn(false); ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
@@ -1139,6 +1140,7 @@ namespace GirAncora
                 AfterLaunch(null);
                 return;
             }
+            if (ActivateFileTool(item)) return;
             if (item.Kind == ItemKind.System && Layouts.Is(item.Target)) { ApplyLayout(Layouts.Of(item.Target)); return; }
             if (item.Kind == ItemKind.System) { RunSystem(item); return; }
             if (item.Kind == ItemKind.Sequence) { StartAll(item.Children, !item.StartAgain, item.Name); return; }
@@ -1541,6 +1543,8 @@ namespace GirAncora
                 DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), _timerText, 14 * _scale, _colors.Accent, _colors.OnAccent);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Tasks && !Quiet.Active && TaskStore.Pressing is int due1 && due1 > 0)
                 DrawBadge(g, new PointF(c.Pos.X + size / 2 - 4 * _scale, c.Pos.Y - size / 2 + 4 * _scale), due1 > 99 ? "99+" : due1.ToString(), Math.Max(14, 19 * _scale), _colors.Accent, _colors.OnAccent);
+            if (c.Item.Kind == ItemKind.System && c.Item.Target == Shelf.Action && Shelf.Count > 0)
+                DrawBadge(g, new PointF(c.Pos.X + size / 2 - 4 * _scale, c.Pos.Y - size / 2 + 4 * _scale), Shelf.Count.ToString(), Math.Max(14, 19 * _scale), _colors.Accent, _colors.OnAccent);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Calendar && Agenda.Next() is CalendarEvent due && due.Start.Date == DateTime.Today)
                 DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), due.Start.ToString("t"), 14 * _scale, _colors.Accent, _colors.OnAccent);
             if (_running.TryGetValue(c.Item, out RunInfo run))
@@ -2811,6 +2815,7 @@ namespace GirAncora
                 }
                 else if (_pressed != null)
                 {
+                    if (moved && !_dragging && !_touch && FileOf(_pressed.Item) is string file) { DragOut(file); return; }
                     if (moved && !ReadOnlyView) _dragging = true;
                     if (_dragging)
                     {
@@ -3075,11 +3080,12 @@ namespace GirAncora
         {
             if (!e.Data.GetDataPresent(DataFormats.FileDrop)) return null;
             Cell c = HitTest(PointToDock(new Point(e.X, e.Y)), 0.46f);
-            return c != null && c.Item.OpenWith == null && (FileActions.TakesFiles(c.Item) || Drives.Of(c.Item) is Volume v && v.Ready && v.Kind != VolumeKind.Optical) ? c : null;
+            return c != null && c.Item.OpenWith == null && (TakesFilesHere(c.Item) || FileActions.TakesFiles(c.Item) || Drives.Of(c.Item) is Volume v && v.Ready && v.Kind != VolumeKind.Optical) ? c : null;
         }
 
         private void GiveFiles(DockItem taker, string[] files)
         {
+            if (GiveToFileTool(taker, files)) return;
             if (Drives.Of(taker) is Volume v) taker = new DockItem { Kind = ItemKind.LiveFolder, Name = taker.Name, Target = v.Root };
             if (taker.Kind != ItemKind.LiveFolder) { FileActions.OpenWith(taker, files, ShowError); AfterLaunch(null); return; }
             int answer = -1;
@@ -3299,6 +3305,7 @@ namespace GirAncora
             if (_running.TryGetValue(item, out RunInfo open) && open.Windows.Count > 0) AddMoveEntries(open.Windows[0]); // das zuletzt benutzte
             if ((item.Kind == ItemKind.Shortcut || item.Kind == ItemKind.LiveFolder) && Paths.ExistsOrNetwork(target))
                 AddEntry(L.T("ShowInExplorer"), () => { System.Threading.Tasks.Task.Run(() => Launcher.ShowInExplorer(target)); if (S.HideAfterLaunch) HideDock(); });
+            AddFileToolEntries(item);
             if (item.ForceNew || item.OpenWith != null) return;
             if (IsManaged(item)) return;
             if (!InDock(item))
@@ -3317,6 +3324,7 @@ namespace GirAncora
             if (isFile && _running.TryGetValue(item, out RunInfo run) && run.Windows.Count > 0) AddEntry(L.T("PlaceRemember"), () => { WindowPlace place = run.Windows.Select(WindowPlacer.Read).FirstOrDefault(w => w != null); if (place == null) return; item.Place = place; SaveConfig(); });
             if (item.Place != null) AddEntry(L.T("PlaceForget"), () => { item.Place = null; SaveConfig(); });
             if (Servers.CanCheck(item)) AddEntry(L.T("ServerCheck"), () => { item.Check = item.Check == null ? Servers.CheckFor(item) : null; SaveConfig(); Render(); }, item.Check != null);
+            AddEntry(L.T("ItemRulesMenu"), () => EditItemRules(item), ItemRules.HasRules(item));
             AddEntry(L.T("ChangeIcon"), () => ChangeIcon(item));
             AddEntry(L.T("PropertiesMenu"), () => Edit(item));
             AddEntry(L.T("Remove"), () => Remove(item));
@@ -3398,6 +3406,7 @@ namespace GirAncora
             AddEntry(L.T("SettingsMenu"), () => SettingsRequested?.Invoke());
             AddEntry(L.T("DataMenu"), () => RunDialog(() => { using (var form = new DataForm(_config, ReplaceWith)) form.ShowDialog(this); }));
             if (!Managed) AddEntry(L.T("HistoryMenu"), ShowHistory);
+            AddHiddenItemEntries();
             ToolStripItemCollection help = AddSubmenu(L.T("HelpMenu")).DropDownItems;
             help.Add(Entry(L.T("AboutMenu"), () => ShowAbout(false)));
             help.Add(Entry(L.T("ReportMenu"), () => RunDialog(() => { using (var form = new ReportForm(S)) form.ShowDialog(this); })));

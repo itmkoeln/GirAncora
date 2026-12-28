@@ -471,6 +471,7 @@ namespace GirAncora
                 Check(t, L.T("DeviceWarn"), Result.DeviceWarn, v => Result.DeviceWarn = v);
                 Number(t, L.T("DeviceWarnAt"), Result.DeviceWarnAt, 5, 50, v => Result.DeviceWarnAt = v);
             }
+            if (Features.On(Features.FileTools)) { Head(L.T("Shelf")); Number(t, L.T("ShelfDays"), Result.ShelfDays, 0, 365, v => Result.ShelfDays = v); }
             Advanced(t);
             Head(L.T("ExtrasInput"));
             Check(t, L.T("Gamepad"), Result.Gamepad, v => Result.Gamepad = v);

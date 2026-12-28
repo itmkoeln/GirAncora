@@ -913,6 +913,40 @@
   <data name="HistoryBack" xml:space="preserve"><value>Geri getirildi: {0} durumu</value></data>
   <data name="HistoryBroken" xml:space="preserve"><value>Bu durum artık okunamıyor.</value></data>
   <data name="Yesterday" xml:space="preserve"><value>Dün</value></data>
+  <data name="FeatureFiles" xml:space="preserve"><value>Raf, indirilenler, yazıcı, disk kullanımı</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Raf</value></data>
+  <data name="ShelfEmpty" xml:space="preserve"><value>Raf boş. Dosya veya klasörleri simgenin üzerine sürükle.</value></data>
+  <data name="ShelfTookOne" xml:space="preserve"><value>{0} rafta</value></data>
+  <data name="ShelfTook" xml:space="preserve"><value>{0} dosya rafta</value></data>
+  <data name="ShelfRemove" xml:space="preserve"><value>Raftan al</value></data>
+  <data name="ShelfCopyAll" xml:space="preserve"><value>Tümünü kopyala (yapıştırmak için)</value></data>
+  <data name="ShelfCopied" xml:space="preserve"><value>{0} kopyalandı. Ctrl+V ile yapıştır.</value></data>
+  <data name="ShelfClear" xml:space="preserve"><value>Rafı boşalt</value></data>
+  <data name="ShelfDays" xml:space="preserve"><value>… gün sonra çıkar (0 = asla)</value></data>
+  <data name="Downloads" xml:space="preserve"><value>İndirilenler</value></data>
+  <data name="DownloadsEmpty" xml:space="preserve"><value>İndirilenler klasörü boş.</value></data>
+  <data name="DownloadsFolder" xml:space="preserve"><value>Klasörü aç</value></data>
+  <data name="Printer" xml:space="preserve"><value>Yazıcı</value></data>
+  <data name="PrinterChoose" xml:space="preserve"><value>Yazıcı seç</value></data>
+  <data name="PrinterDefault" xml:space="preserve"><value>Varsayılan yazıcı</value></data>
+  <data name="PrinterNone" xml:space="preserve"><value>Yazıcı kurulmamış.</value></data>
+  <data name="Printing" xml:space="preserve"><value>Yazıcıya gönderiliyor…</value></data>
+  <data name="PrintSent" xml:space="preserve"><value>{0} yazıcıya gönderildi</value></data>
+  <data name="PrintFailed" xml:space="preserve"><value>Windows bunları yazdırabilecek bir program bilmiyor: {0}</value></data>
+  <data name="SpaceMenu" xml:space="preserve"><value>Yeri ne kaplıyor?</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Disk kullanımı</value></data>
+  <data name="SpaceUp" xml:space="preserve"><value>Yukarı</value></data>
+  <data name="SpaceStop" xml:space="preserve"><value>İptal</value></data>
+  <data name="SpaceAgain" xml:space="preserve"><value>Yeniden oku</value></data>
+  <data name="SpaceBusy" xml:space="preserve"><value>{1} dosyada {0}, okunuyor…</value></data>
+  <data name="SpaceDone" xml:space="preserve"><value>{1} dosyada {0}</value></data>
+  <data name="SpaceHint" xml:space="preserve"><value>Çift tıklama klasörü açar. Yalnızca okunur, hiçbir şey silinmez. Yalnızca bulutta olanlar sayılmaz; korumalı sistem klasörleri eksiktir.</value></data>
+  <data name="ItemRulesMenu" xml:space="preserve"><value>Yalnızca şu durumda göster…</value></data>
+  <data name="ItemRulesTitle" xml:space="preserve"><value>{0} yalnızca şu durumda</value></data>
+  <data name="ItemRulesHint" xml:space="preserve"><value>Koşul yoksa simge her zaman görünür. Gizlenen simgeleri merkeze sağ tıklayarak bulabilirsin.</value></data>
+  <data name="ItemsHidden" xml:space="preserve"><value>Şu an gizli ({0})</value></data>
+  <data name="DriveRun" xml:space="preserve"><value>Takılınca başlat</value></data>
+  <data name="DriveRunNone" xml:space="preserve"><value>Hiçbir şey</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>
