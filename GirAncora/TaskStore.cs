@@ -253,7 +253,7 @@ namespace GirAncora
                 foreach (TaskItem t in open.Where(t => t.Due != null))
                 {
                     DateTime at = t.HasTime ? t.Due.Value : t.Due.Value.Date.AddHours(9);
-                    if (at > from.AddMinutes(-1) && at <= now && Reminded.Add(t.Id + at.Ticks)) TaskReminderForm.Show(t);
+                    if (at > from.AddMinutes(-1) && at <= now && Reminded.Add(t.Id + at.Ticks)) { if (Quiet.Active) Quiet.Notice(L.T("TaskReminders"), at.ToString("t", L.Culture), () => TaskForm.Open()); else TaskReminderForm.Show(t); }
                 }
                 foreach (KeyValuePair<DateTime, string> s in Snoozed.Where(s => s.Key <= now).ToList()) { Snoozed.Remove(s); if (open.FirstOrDefault(t => t.Id == s.Value) is TaskItem t) TaskReminderForm.Show(t); }
             }

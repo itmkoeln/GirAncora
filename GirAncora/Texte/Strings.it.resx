@@ -947,6 +947,55 @@
   <data name="ItemsHidden" xml:space="preserve"><value>Nascoste ora ({0})</value></data>
   <data name="DriveRun" xml:space="preserve"><value>Avvia al collegamento</value></data>
   <data name="DriveRunNone" xml:space="preserve"><value>Niente</value></data>
+  <data name="PageReminders" xml:space="preserve"><value>Promemoria</value></data>
+  <data name="Storms" xml:space="preserve"><value>Maltempo</value></data>
+  <data name="StormsOn" xml:space="preserve"><value>Avvisi ufficiali del servizio meteo tedesco</value></data>
+  <data name="StormsHint" xml:space="preserve"><value>GirAncora chiede al DWD ogni dieci minuti e invia la tua località {0}, arrotondata a circa 1 km.</value></data>
+  <data name="StormsNotHere" xml:space="preserve"><value>Solo per località in Germania. Imposta la località in Meteo.</value></data>
+  <data name="StormLevel" xml:space="preserve"><value>Avvisa dal livello</value></data>
+  <data name="Storm1" xml:space="preserve"><value>Avviso meteo</value></data>
+  <data name="Storm2" xml:space="preserve"><value>Tempo rilevante</value></data>
+  <data name="Storm3" xml:space="preserve"><value>Maltempo</value></data>
+  <data name="Storm4" xml:space="preserve"><value>Maltempo estremo</value></data>
+  <data name="StormSource" xml:space="preserve"><value>Fonte: Deutscher Wetterdienst</value></data>
+  <data name="QuietStorm" xml:space="preserve"><value>Segnala il maltempo estremo anche con “Non disturbare”</value></data>
+  <data name="Holidays" xml:space="preserve"><value>Festività e vacanze scolastiche (Germania)</value></data>
+  <data name="HolidayState" xml:space="preserve"><value>Land</value></data>
+  <data name="HolidayNone" xml:space="preserve"><value>nessuna festività</value></data>
+  <data name="SchoolBreaks" xml:space="preserve"><value>Includi vacanze scolastiche</value></data>
+  <data name="SchoolBreaksHint" xml:space="preserve"><value>Le festività sono calcolate. GirAncora scarica le vacanze ogni due settimane da openholidaysapi.org (ODbL); viene inviato solo il Land. Entrambe compaiono nel calendario.</value></data>
+  <data name="Birthdays" xml:space="preserve"><value>Compleanni</value></data>
+  <data name="BirthdaysEdit" xml:space="preserve"><value>Modifica compleanni…</value></data>
+  <data name="BirthdayNotice" xml:space="preserve"><value>Ricorda il giorno stesso</value></data>
+  <data name="BirthdayAhead" xml:space="preserve"><value>Anche … giorni prima (0 = no)</value></data>
+  <data name="BirthdayTurns" xml:space="preserve"><value>{0} compie {1} anni</value></data>
+  <data name="BirthdayOf" xml:space="preserve"><value>Compleanno: {0}</value></data>
+  <data name="BirthdayToday" xml:space="preserve"><value>Oggi c'è un compleanno</value></data>
+  <data name="BirthdaySoon" xml:space="preserve"><value>Compleanno tra {0} giorni</value></data>
+  <data name="BirthdayClick" xml:space="preserve"><value>Fai clic per vedere di chi si tratta.</value></data>
+  <data name="BirthdayImport" xml:space="preserve"><value>Importa da .vcf…</value></data>
+  <data name="BirthdayFound" xml:space="preserve"><value>{0} compleanni importati</value></data>
+  <data name="BirthdayDay" xml:space="preserve"><value>Giorno</value></data>
+  <data name="BirthdayMonth" xml:space="preserve"><value>Mese</value></data>
+  <data name="BirthdayYear" xml:space="preserve"><value>Anno</value></data>
+  <data name="BirthdayBad" xml:space="preserve"><value>Inserisci nome, giorno e mese; l'anno può mancare.</value></data>
+  <data name="BirthdayHint" xml:space="preserve"><value>L'elenco fa parte delle impostazioni del dock e resta non cifrato nella cartella dati. I contatti di Outlook, iCloud o Google si possono salvare come .vcf.</value></data>
+  <data name="Countdown" xml:space="preserve"><value>Conto alla rovescia</value></data>
+  <data name="CountdownDay" xml:space="preserve"><value>Giorno</value></data>
+  <data name="CountdownYearly" xml:space="preserve"><value>Ogni anno</value></data>
+  <data name="CountdownUnset" xml:space="preserve"><value>Fai clic per scegliere un giorno</value></data>
+  <data name="CountdownDays" xml:space="preserve"><value>tra {0} giorni</value></data>
+  <data name="CountdownPast" xml:space="preserve"><value>{0} giorni fa</value></data>
+  <data name="CountdownUnit" xml:space="preserve"><value>giorni</value></data>
+  <data name="CountdownOne" xml:space="preserve"><value>giorno</value></data>
+  <data name="CountdownAgo" xml:space="preserve"><value>giorni fa</value></data>
+  <data name="BackupRemind" xml:space="preserve"><value>Ricorda il backup</value></data>
+  <data name="BackupAfter" xml:space="preserve"><value>dopo {0} giorni senza questa unità</value></data>
+  <data name="BackupDue" xml:space="preserve"><value>Backup in ritardo</value></data>
+  <data name="BackupDueText" xml:space="preserve"><value>«{0}» non è collegato da {1} giorni.</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Avvisa quando Windows vuole riavviarsi per gli aggiornamenti</value></data>
+  <data name="RestartDue" xml:space="preserve"><value>Windows vuole riavviarsi</value></data>
+  <data name="RestartDueText" xml:space="preserve"><value>Gli aggiornamenti terminano solo dopo un riavvio. Fai clic per aprire Windows Update.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

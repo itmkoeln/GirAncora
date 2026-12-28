@@ -54,6 +54,14 @@ namespace GirAncora
         public string NotifiedVersion { get; set; }
 
         public System.Collections.Generic.List<ShelfEntry> Shelf { get; set; } = new System.Collections.Generic.List<ShelfEntry>();
+        /// <summary>Zustimmung: Ort an den Deutschen Wetterdienst schicken.</summary>
+        public bool StormsOn { get; set; }
+        public System.Collections.Generic.List<SchoolBreak> Breaks { get; set; } = new System.Collections.Generic.List<SchoolBreak>();
+        public string BreaksFor { get; set; }
+        public DateTime BreaksNext { get; set; }
+        public DateTime BirthdaysTold { get; set; }
+        public DateTime RestartTold { get; set; }
+        public System.Collections.Generic.List<DriveSeen> DrivesSeen { get; set; } = new System.Collections.Generic.List<DriveSeen>();
         public bool WallpaperOn { get; set; }
         public System.Collections.Generic.List<MonitorWallpaper> Wallpapers { get; set; } = new System.Collections.Generic.List<MonitorWallpaper>();
 

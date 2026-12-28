@@ -61,6 +61,7 @@ namespace GirAncora
             if (item.Target == GirAncora.Helpers.Calendar) return Calendar;
             if (item.Target == GirAncora.Helpers.Tasks) return Tasks;
             if (item.Target == GirAncora.Shelf.Action || item.Target == DownloadList.Action || Printers.Is(item)) return FileTools;
+            if (GirAncora.Countdown.Is(item.Target)) return Calendar;
             switch (item.Target)
             {
                 case SysLoad.Action: case GirAncora.Batteries.Action: case GirAncora.WorldClock.Action: return Displays;

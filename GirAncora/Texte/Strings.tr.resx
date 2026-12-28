@@ -947,6 +947,55 @@
   <data name="ItemsHidden" xml:space="preserve"><value>Şu an gizli ({0})</value></data>
   <data name="DriveRun" xml:space="preserve"><value>Takılınca başlat</value></data>
   <data name="DriveRunNone" xml:space="preserve"><value>Hiçbir şey</value></data>
+  <data name="PageReminders" xml:space="preserve"><value>Hatırlatıcılar</value></data>
+  <data name="Storms" xml:space="preserve"><value>Şiddetli hava</value></data>
+  <data name="StormsOn" xml:space="preserve"><value>Alman meteoroloji servisinin resmî uyarıları</value></data>
+  <data name="StormsHint" xml:space="preserve"><value>GirAncora her on dakikada bir DWD'ye sorar ve konumunu ({0}) yaklaşık 1 km'ye yuvarlayarak gönderir.</value></data>
+  <data name="StormsNotHere" xml:space="preserve"><value>Yalnızca Almanya'daki yerler için. Yeri Hava durumu altında ayarla.</value></data>
+  <data name="StormLevel" xml:space="preserve"><value>Şu düzeyden itibaren uyar</value></data>
+  <data name="Storm1" xml:space="preserve"><value>Hava uyarısı</value></data>
+  <data name="Storm2" xml:space="preserve"><value>Belirgin hava</value></data>
+  <data name="Storm3" xml:space="preserve"><value>Şiddetli hava</value></data>
+  <data name="Storm4" xml:space="preserve"><value>Aşırı hava</value></data>
+  <data name="StormSource" xml:space="preserve"><value>Kaynak: Deutscher Wetterdienst</value></data>
+  <data name="QuietStorm" xml:space="preserve"><value>“Rahatsız etme” açıkken de aşırı havayı bildir</value></data>
+  <data name="Holidays" xml:space="preserve"><value>Resmî ve okul tatilleri (Almanya)</value></data>
+  <data name="HolidayState" xml:space="preserve"><value>Eyalet</value></data>
+  <data name="HolidayNone" xml:space="preserve"><value>tatil yok</value></data>
+  <data name="SchoolBreaks" xml:space="preserve"><value>Okul tatillerini ekle</value></data>
+  <data name="SchoolBreaksHint" xml:space="preserve"><value>Resmî tatiller hesaplanır. GirAncora okul tatillerini iki haftada bir openholidaysapi.org'dan (ODbL) yükler; yalnızca eyalet gönderilir. İkisi de takvimde görünür.</value></data>
+  <data name="Birthdays" xml:space="preserve"><value>Doğum günleri</value></data>
+  <data name="BirthdaysEdit" xml:space="preserve"><value>Doğum günlerini düzenle…</value></data>
+  <data name="BirthdayNotice" xml:space="preserve"><value>O gün hatırlat</value></data>
+  <data name="BirthdayAhead" xml:space="preserve"><value>Ayrıca … gün önce (0 = hayır)</value></data>
+  <data name="BirthdayTurns" xml:space="preserve"><value>{0} {1} yaşına giriyor</value></data>
+  <data name="BirthdayOf" xml:space="preserve"><value>Doğum günü: {0}</value></data>
+  <data name="BirthdayToday" xml:space="preserve"><value>Bugün bir doğum günü var</value></data>
+  <data name="BirthdaySoon" xml:space="preserve"><value>{0} gün sonra doğum günü</value></data>
+  <data name="BirthdayClick" xml:space="preserve"><value>Kim olduğunu görmek için tıkla.</value></data>
+  <data name="BirthdayImport" xml:space="preserve"><value>.vcf dosyasından al…</value></data>
+  <data name="BirthdayFound" xml:space="preserve"><value>{0} doğum günü alındı</value></data>
+  <data name="BirthdayDay" xml:space="preserve"><value>Gün</value></data>
+  <data name="BirthdayMonth" xml:space="preserve"><value>Ay</value></data>
+  <data name="BirthdayYear" xml:space="preserve"><value>Yıl</value></data>
+  <data name="BirthdayBad" xml:space="preserve"><value>Ad, gün ve ay gir; yıl boş kalabilir.</value></data>
+  <data name="BirthdayHint" xml:space="preserve"><value>Liste dock ayarlarının parçasıdır ve veri klasöründe şifrelenmeden kalır. Outlook, iCloud veya Google kişileri orada .vcf olarak kaydedilebilir.</value></data>
+  <data name="Countdown" xml:space="preserve"><value>Geri sayım</value></data>
+  <data name="CountdownDay" xml:space="preserve"><value>Gün</value></data>
+  <data name="CountdownYearly" xml:space="preserve"><value>Her yıl</value></data>
+  <data name="CountdownUnset" xml:space="preserve"><value>Gün seçmek için tıkla</value></data>
+  <data name="CountdownDays" xml:space="preserve"><value>{0} gün sonra</value></data>
+  <data name="CountdownPast" xml:space="preserve"><value>{0} gün önce</value></data>
+  <data name="CountdownUnit" xml:space="preserve"><value>gün</value></data>
+  <data name="CountdownOne" xml:space="preserve"><value>gün</value></data>
+  <data name="CountdownAgo" xml:space="preserve"><value>gün önce</value></data>
+  <data name="BackupRemind" xml:space="preserve"><value>Yedeklemeyi hatırlat</value></data>
+  <data name="BackupAfter" xml:space="preserve"><value>bu sürücü {0} gün takılmazsa</value></data>
+  <data name="BackupDue" xml:space="preserve"><value>Yedekleme gecikti</value></data>
+  <data name="BackupDueText" xml:space="preserve"><value>“{0}” {1} gündür bağlanmadı.</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Windows güncellemeler için yeniden başlamak istediğinde haber ver</value></data>
+  <data name="RestartDue" xml:space="preserve"><value>Windows yeniden başlamak istiyor</value></data>
+  <data name="RestartDueText" xml:space="preserve"><value>Güncellemeler ancak yeniden başlatınca tamamlanır. Windows Update'i açmak için tıkla.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

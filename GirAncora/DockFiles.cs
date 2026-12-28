@@ -131,6 +131,16 @@ namespace GirAncora
             StartAnimation();
         }
 
+        private void EditCountdown(DockItem item)
+        {
+            if (IsManaged(item)) return;
+            bool ok = false;
+            RunDialog(() => { using (var form = new CountdownForm(item)) { ok = form.ShowDialog(Visible ? this : null) == DialogResult.OK; if (ok) { item.Name = form.ItemName; item.Target = form.Target; } } });
+            if (!ok) return;
+            SaveConfig();
+            Render();
+        }
+
         // ------------------------------------------------------------------ Symbole nur bei Bedarf
 
         private void ItemRulesChanged() { Post(() => { if (Visible && !_dragging && !Searching && !InLiveFolder) { Rebuild(); StartAnimation(); } }); }
@@ -158,6 +168,9 @@ namespace GirAncora
         private void AddArrivalEntries(Volume v)
         {
             if (!v.CanEject || Managed) return;
+            int days = Drives.RuleOf(v.Id, S)?.BackupDays ?? 0;
+            ToolStripMenuItem backup = AddSubmenu(L.T("BackupRemind"));
+            foreach (int n in new[] { 0, 3, 7, 14, 30 }) backup.DropDownItems.Add(Entry(n == 0 ? L.T("Never") : L.T("BackupAfter", n), () => { Drives.Change(S, v, r => r.BackupDays = n); SaveConfig(); }, days == n));
             List<DockItem> all = _config.Roots.SelectMany(AllItems).Where(i => i.Kind == ItemKind.Sequence).ToList();
             if (all.Count == 0) return;
             string now = Drives.RuleOf(v.Id, S)?.Run;

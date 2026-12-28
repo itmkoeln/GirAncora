@@ -45,6 +45,8 @@ namespace GirAncora
         private static string DisplayLabel(DockItem item)
         {
             if (item.Kind != ItemKind.System) return null;
+            if (item.Target.StartsWith(Countdown.Prefix, StringComparison.Ordinal)) return item.Name + "\n" + Countdown.Text(item.Target);
+            if (item.Target == Helpers.Weather && Storms.Now is List<StormWarning> storms && storms.Count > 0) return item.Name + "\n" + string.Join("\n", storms.Take(3).Select(w => "⚠ " + w.Title + "  " + Storms.Span(w)));
             switch (item.Target)
             {
                 case SysLoad.Action: return SysLoad.Now.Ram < 0 ? item.Name : SysLoad.Text();
@@ -67,6 +69,16 @@ namespace GirAncora
                 RectangleF r = RectangleF.Inflate(box, -s * inset - s * width / 2, -s * inset - s * width / 2);
                 using (var track = new Pen(Color.FromArgb((int)(50 * opacity), TextColor), s * width)) g.DrawEllipse(track, r);
                 if (share > 0.004) using (var pen = new Pen(Color.FromArgb((int)(255 * opacity), color), s * width) { StartCap = LineCap.Round, EndCap = LineCap.Round }) g.DrawArc(pen, r, -90, (float)(360 * Math.Min(1, share)));
+            }
+            if (Countdown.DayOf(item.Target) is DateTime until)
+            {
+                int left = (until - DateTime.Today).Days;
+                DrawTile(g, box, opacity);
+                int a = (int)(255 * opacity);
+                string number = Math.Abs(left).ToString();
+                DrawLine(g, left == 0 ? "★" : number, new RectangleF(box.X, box.Y + s * 0.10f, s, s * 0.56f), s * (number.Length > 3 ? 0.30f : number.Length > 2 ? 0.38f : 0.48f), Color.FromArgb(a, left == 0 ? _colors.Accent : TextColor), true);
+                DrawLine(g, left == 0 ? L.T("Today") : left == 1 ? L.T("CountdownOne") : left > 0 ? L.T("CountdownUnit") : L.T("CountdownAgo"), new RectangleF(box.X, box.Y + s * 0.64f, s, s * 0.26f), s * 0.17f, Color.FromArgb(a * 8 / 10, TextColor), false);
+                return true;
             }
             switch (item.Target)
             {

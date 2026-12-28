@@ -121,6 +121,7 @@ namespace GirAncora
             DriveWatch.Arrived += DriveArrived;
             ServerWatch.Changed += ReachChanged;
             DisplaysOn(true);
+            Storms.Changed += AgendaChanged;
             ItemRules.Changed += ItemRulesChanged;
             Alarms.Tick += TimerTick;
             Weather.Changed += AgendaChanged;
@@ -273,7 +274,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; DisplaysOn(false); ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
+                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; DisplaysOn(false); Storms.Changed -= AgendaChanged; ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
@@ -1141,6 +1142,7 @@ namespace GirAncora
                 return;
             }
             if (ActivateFileTool(item)) return;
+            if (item.Kind == ItemKind.System && Countdown.Is(item.Target)) { EditCountdown(item); return; }
             if (item.Kind == ItemKind.System && Layouts.Is(item.Target)) { ApplyLayout(Layouts.Of(item.Target)); return; }
             if (item.Kind == ItemKind.System) { RunSystem(item); return; }
             if (item.Kind == ItemKind.Sequence) { StartAll(item.Children, !item.StartAgain, item.Name); return; }
@@ -1539,6 +1541,8 @@ namespace GirAncora
             int unread = S.BadgeUnread && !Quiet.Active ? inside.Sum(i => _running.TryGetValue(i, out RunInfo r) ? r.Unread : 0) : 0;
             bool flashes = inside.Any(Flashes);
             DrawReach(g, c, size, ReachOf(c.Item));
+            if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Weather && Storms.Now.FirstOrDefault() is StormWarning storm)
+                DrawBadge(g, new PointF(c.Pos.X + size / 2 - 4 * _scale, c.Pos.Y - size / 2 + 4 * _scale), "!", Math.Max(14, 19 * _scale), _colors.HighContrast ? _colors.Accent : Storms.ColorOf(storm.Level), _colors.HighContrast ? _colors.OnAccent : storm.Level < 3 ? Color.Black : Color.White);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Timer && _timerText != null)
                 DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), _timerText, 14 * _scale, _colors.Accent, _colors.OnAccent);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Tasks && !Quiet.Active && TaskStore.Pressing is int due1 && due1 > 0)

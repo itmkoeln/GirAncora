@@ -947,6 +947,55 @@
   <data name="ItemsHidden" xml:space="preserve"><value>Hidden right now ({0})</value></data>
   <data name="DriveRun" xml:space="preserve"><value>Start when plugged in</value></data>
   <data name="DriveRunNone" xml:space="preserve"><value>Nothing</value></data>
+  <data name="PageReminders" xml:space="preserve"><value>Reminders</value></data>
+  <data name="Storms" xml:space="preserve"><value>Severe weather</value></data>
+  <data name="StormsOn" xml:space="preserve"><value>Official warnings from the German weather service</value></data>
+  <data name="StormsHint" xml:space="preserve"><value>GirAncora asks the DWD every ten minutes and sends your place {0}, rounded to about 1 km.</value></data>
+  <data name="StormsNotHere" xml:space="preserve"><value>Only for places in Germany. Set the place under Weather.</value></data>
+  <data name="StormLevel" xml:space="preserve"><value>Warn from level</value></data>
+  <data name="Storm1" xml:space="preserve"><value>Weather warning</value></data>
+  <data name="Storm2" xml:space="preserve"><value>Significant weather</value></data>
+  <data name="Storm3" xml:space="preserve"><value>Severe weather</value></data>
+  <data name="Storm4" xml:space="preserve"><value>Extreme weather</value></data>
+  <data name="StormSource" xml:space="preserve"><value>Source: Deutscher Wetterdienst</value></data>
+  <data name="QuietStorm" xml:space="preserve"><value>Report extreme weather even during “Do not disturb”</value></data>
+  <data name="Holidays" xml:space="preserve"><value>Public and school holidays (Germany)</value></data>
+  <data name="HolidayState" xml:space="preserve"><value>State</value></data>
+  <data name="HolidayNone" xml:space="preserve"><value>no holidays</value></data>
+  <data name="SchoolBreaks" xml:space="preserve"><value>Include school holidays</value></data>
+  <data name="SchoolBreaksHint" xml:space="preserve"><value>Public holidays are calculated. GirAncora loads school holidays every two weeks from openholidaysapi.org (ODbL); only the state is sent. Both appear in the calendar.</value></data>
+  <data name="Birthdays" xml:space="preserve"><value>Birthdays</value></data>
+  <data name="BirthdaysEdit" xml:space="preserve"><value>Edit birthdays…</value></data>
+  <data name="BirthdayNotice" xml:space="preserve"><value>Remind on the day</value></data>
+  <data name="BirthdayAhead" xml:space="preserve"><value>Also … days before (0 = no)</value></data>
+  <data name="BirthdayTurns" xml:space="preserve"><value>{0} turns {1}</value></data>
+  <data name="BirthdayOf" xml:space="preserve"><value>Birthday: {0}</value></data>
+  <data name="BirthdayToday" xml:space="preserve"><value>There is a birthday today</value></data>
+  <data name="BirthdaySoon" xml:space="preserve"><value>Birthday in {0} days</value></data>
+  <data name="BirthdayClick" xml:space="preserve"><value>Click to see who it is.</value></data>
+  <data name="BirthdayImport" xml:space="preserve"><value>Import from .vcf…</value></data>
+  <data name="BirthdayFound" xml:space="preserve"><value>{0} birthdays imported</value></data>
+  <data name="BirthdayDay" xml:space="preserve"><value>Day</value></data>
+  <data name="BirthdayMonth" xml:space="preserve"><value>Month</value></data>
+  <data name="BirthdayYear" xml:space="preserve"><value>Year</value></data>
+  <data name="BirthdayBad" xml:space="preserve"><value>Please enter name, day and month; the year may be left out.</value></data>
+  <data name="BirthdayHint" xml:space="preserve"><value>The list is part of your dock settings and stays unencrypted in your data folder. Contacts from Outlook, iCloud or Google can be saved as .vcf there.</value></data>
+  <data name="Countdown" xml:space="preserve"><value>Countdown</value></data>
+  <data name="CountdownDay" xml:space="preserve"><value>Day</value></data>
+  <data name="CountdownYearly" xml:space="preserve"><value>Every year</value></data>
+  <data name="CountdownUnset" xml:space="preserve"><value>Click to choose a day</value></data>
+  <data name="CountdownDays" xml:space="preserve"><value>in {0} days</value></data>
+  <data name="CountdownPast" xml:space="preserve"><value>{0} days ago</value></data>
+  <data name="CountdownUnit" xml:space="preserve"><value>days</value></data>
+  <data name="CountdownOne" xml:space="preserve"><value>day</value></data>
+  <data name="CountdownAgo" xml:space="preserve"><value>days ago</value></data>
+  <data name="BackupRemind" xml:space="preserve"><value>Remind me to back up</value></data>
+  <data name="BackupAfter" xml:space="preserve"><value>after {0} days without this drive</value></data>
+  <data name="BackupDue" xml:space="preserve"><value>Backup overdue</value></data>
+  <data name="BackupDueText" xml:space="preserve"><value>“{0}” has not been connected for {1} days.</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Tell me when Windows wants to restart for updates</value></data>
+  <data name="RestartDue" xml:space="preserve"><value>Windows wants to restart</value></data>
+  <data name="RestartDueText" xml:space="preserve"><value>Updates are only finished after a restart. Click to open Windows Update.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

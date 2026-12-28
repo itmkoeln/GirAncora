@@ -50,6 +50,7 @@ namespace GirAncora
                 case Shelf.Action: return Color.FromArgb(0x9A, 0x5B, 0x1E);
                 case DownloadList.Action: return Color.FromArgb(0x1E, 0x7A, 0x8C);
                 case string printer when Printers.Is(printer): return Color.FromArgb(0x55, 0x60, 0x70);
+                case Countdown.Empty: return Color.FromArgb(0xA8, 0x3A, 0x7A);
                 case SysLoad.Action: return Color.FromArgb(0x2F, 0x6F, 0xC0);
                 case Batteries.Action: return Color.FromArgb(0x2E, 0x8B, 0x57);
                 case WorldClock.Action: return Color.FromArgb(0x1F, 0x7F, 0x9C);
@@ -201,6 +202,8 @@ namespace GirAncora
                         g.DrawLine(pen, 0, -26, 0, 8); g.DrawLines(pen, new[] { P(-13, -4), P(0, 9), P(13, -4) }); g.DrawLines(pen, new[] { P(-25, 10), P(-25, 25), P(25, 25), P(25, 10) }); break;
                     case string printer when Printers.Is(printer):
                         g.DrawRectangle(pen, -15, -27, 30, 16); g.DrawLines(pen, new[] { P(-15, 14), P(-26, 14), P(-26, -9), P(26, -9), P(26, 14), P(15, 14) }); g.DrawRectangle(pen, -15, 6, 30, 20); break;
+                    case Countdown.Empty:
+                        g.DrawRectangle(pen, -23, -19, 46, 43); g.DrawLine(pen, -23, -6, 23, -6); g.DrawLine(pen, -11, -26, -11, -15); g.DrawLine(pen, 11, -26, 11, -15); g.DrawLines(pen, new[] { P(-8, 4), P(0, 14), P(8, 4) }); break;
                     case SysLoad.Action:
                         g.DrawArc(pen, -27, -22, 54, 54, 160, 220); g.DrawLine(pen, 0, 5, 13, -9); break;
                     case Batteries.Action:

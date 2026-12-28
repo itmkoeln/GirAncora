@@ -83,12 +83,14 @@ namespace GirAncora
         public static List<CalendarEvent> Events { get; private set; } = new List<CalendarEvent>();
         public static event Action Changed;
         public static bool Allowed => Features.On(Features.Calendar);
-        public static bool On => Allowed && LocalState.Current.Calendars.Count > 0;
+        public static bool On => Allowed && (LocalState.Current.Calendars.Count > 0 || SpecialDays.Any);
+        /// <summary>Feiertage oder Geburtstage haben sich geändert.</summary>
+        public static void Refreshed() { Changed?.Invoke(); }
 
         public static void Start(Func<Settings> settings)
         {
             _settings = settings;
-            Clock.Tick += async (s, e) => { Remind(); await Weather.Refresh(); await Refresh(false); await TaskStore.Tick(); await NoteStore.Tick(); };
+            Clock.Tick += async (s, e) => { Remind(); await Weather.Refresh(); await Storms.Refresh(); await SpecialDays.Refresh(); SpecialDays.Remind(); await Refresh(false); await TaskStore.Tick(); await NoteStore.Tick(); };
             Clock.Start();
         }
 
@@ -97,7 +99,7 @@ namespace GirAncora
         {
             if (!On) return new List<CalendarEvent>();
             DateTime now = DateTime.Now, end = DateTime.Today.AddDays(Math.Max(1, _settings().CalendarDays));
-            return Events.Where(e => e.End > now && e.Start < end).ToList();
+            return Events.Where(e => e.End > now && e.Start < end).Concat(SpecialDays.Between(DateTime.Today, end)).OrderBy(e => e.Start.Date < DateTime.Today ? DateTime.Today : e.Start).ThenBy(e => !e.AllDay).ToList();
         }
 
         /// <summary>Nächster Termin mit Uhrzeit; ein laufender zählt noch zehn Minuten.</summary>
@@ -187,7 +189,7 @@ namespace GirAncora
             if (minutes <= 0 || !On) return;
             DateTime now = DateTime.Now;
             foreach (CalendarEvent e in Events.Where(e => !e.AllDay && e.Start > now.AddMinutes(-2) && e.Start <= now.AddMinutes(minutes)).ToList())
-                if (Reminded.Add(e.Key)) ReminderForm.Show(e);
+                if (Reminded.Add(e.Key)) { if (Quiet.Active) Quiet.Notice(L.T("ReminderText", e.Start.ToString("t")), L.T("ReminderTitle"), () => CalendarForm.Open()); else ReminderForm.Show(e); }
         }
 
         public static void Join(CalendarEvent e)

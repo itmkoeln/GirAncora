@@ -129,6 +129,20 @@ namespace GirAncora
         /// <summary>Stand der Einstellungen; ältere Dateien werden in Upgrade angepasst.</summary>
         public int Revision { get; set; }
 
+        /// <summary>Ab welcher Stufe des DWD gewarnt wird: 1 Wetterwarnung bis 4 extremes Unwetter.</summary>
+        public int StormLevel { get; set; } = 3;
+        /// <summary>Stufe 4 auch bei "Nicht stören" melden.</summary>
+        public bool QuietStorm { get; set; }
+        /// <summary>Kürzel des Bundeslands; leer = keine Feiertage.</summary>
+        public string HolidayState { get; set; } = "";
+        public bool SchoolBreaks { get; set; }
+        public List<Birthday> Birthdays { get; set; } = new List<Birthday>();
+        public bool ShouldSerializeBirthdays() { return Birthdays.Count > 0; }
+        public bool BirthdayNotice { get; set; } = true;
+        /// <summary>Zusätzlich so viele Tage vorher; 0 = nur am Tag selbst.</summary>
+        public int BirthdayAhead { get; set; }
+        public bool RestartNotice { get; set; }
+
         /// <summary>Nach so vielen Tagen fällt etwas aus dem Ablagefach; 0 = nie.</summary>
         public int ShelfDays { get; set; } = 7;
 
@@ -294,7 +308,7 @@ namespace GirAncora
         }
 
         public Settings WithLabels() { Settings s = Clone(); s.Labels = LabelMode.Always; return s; }
-        public Settings Clone() { var s = (Settings)MemberwiseClone(); s.DriveRules = DriveRules.Select(r => new DriveRule { Id = r.Id, Name = r.Name, Show = r.Show, Seen = r.Seen, Run = r.Run }).ToList(); return s; }
+        public Settings Clone() { var s = (Settings)MemberwiseClone(); s.DriveRules = DriveRules.Select(r => new DriveRule { Id = r.Id, Name = r.Name, Show = r.Show, Seen = r.Seen, Run = r.Run, BackupDays = r.BackupDays }).ToList(); return s; }
         private static int Clamp(int v, int min, int max) { return Math.Max(min, Math.Min(max, v)); }
     }
 

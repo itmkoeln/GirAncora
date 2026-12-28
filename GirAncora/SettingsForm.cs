@@ -47,6 +47,7 @@ namespace GirAncora
             AddPage(nav, L.T("PageExtras"), FillExtras);
             if (Features.On(Features.Drives)) AddPage(nav, L.T("Drives"), FillDrives);
             if (Weather.Allowed || Agenda.Allowed) AddPage(nav, L.T("PageAgenda"), FillAgenda);
+            AddPage(nav, L.T("PageReminders"), FillReminders);
             if (Features.On(Features.Focus) || Features.On(Features.Monitors)) AddPage(nav, L.T("PageFocus"), FillFocus);
             if (Features.On(Features.Mood)) AddPage(nav, L.T("PageMood"), FillMood);
             AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
