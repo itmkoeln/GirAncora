@@ -43,6 +43,7 @@ namespace GirAncora
                 case Helpers.Picker: return Color.FromArgb(0xA0, 0x35, 0xA8);
                 case Helpers.Tasks: return Color.FromArgb(0x2A, 0x86, 0x4E);
                 case Helpers.Ruler: return Color.FromArgb(0x1E, 0x7B, 0xA0);
+                case ServersForm.Action: return Color.FromArgb(0x2B, 0x5C, 0xA8);
                 case Drives.Ring: return Color.FromArgb(0x4A, 0x62, 0x7A);
                 case string drive when drive.StartsWith("DriveKind:", StringComparison.Ordinal): return drive.EndsWith("Network", StringComparison.Ordinal) ? Color.FromArgb(0x1E, 0x7B, 0xA0) : drive.EndsWith("Usb", StringComparison.Ordinal) || drive.EndsWith("Card", StringComparison.Ordinal) ? Color.FromArgb(0x2A, 0x86, 0x4E) : drive.EndsWith("Fixed", StringComparison.Ordinal) ? Color.FromArgb(0x5A, 0x66, 0x78) : Color.FromArgb(0x7A, 0x4F, 0xB0);
                 case string layout when Layouts.Is(layout): return Color.FromArgb(0x3A, 0x5F, 0xCD);
@@ -178,6 +179,8 @@ namespace GirAncora
                     case Helpers.Ruler:
                         g.DrawPolygon(pen, new[] { P(-28, 12), P(12, -28), P(28, -12), P(-12, 28) });
                         for (int i = 0; i < 4; i++) g.DrawLine(pen, -18 + i * 9, 2 - i * 9, -12 + i * 9 + (i % 2) * 3, 8 - i * 9 + (i % 2) * 3); break;
+                    case ServersForm.Action:
+                        g.DrawRectangle(pen, -27, -24, 54, 48); g.DrawLines(pen, new[] { P(-26, 4), P(-13, 4), P(-6, -10), P(3, 13), P(10, 4), P(26, 4) }); break;
                     case Drives.Ring:
                         foreach (int y in new[] { -14, 12 }) { g.DrawRectangle(pen, -26, y - 9, 52, 18); g.FillEllipse(brush, 12, y - 4, 8, 8); } break;
                     case "DriveKind:Fixed":

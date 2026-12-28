@@ -75,6 +75,8 @@ Avec **Appliquer automatiquement**, une disposition vaut dès que ces écrans pr
 
 Clic droit au centre : sous **Ajouter > Serveurs**, vous saisissez des connexions Bureau à distance et des interfaces web ou importez des fichiers .rdp ; vous pouvez aussi les glisser. Une coche ou une croix sur l’icône indique si le serveur répond. Pour cela, GirAncora ouvre brièvement une connexion au port toutes les 30 secondes, tant que le dock est visible et que quelqu’un utilise le PC. Cela se désactive pour chaque élément dans son menu contextuel. Une session déjà ouverte passe au premier plan. GirAncora n’enregistre aucun mot de passe.
 
+La **vue des serveurs** (clic droit sur le centre > Ajouter > Mini-outils) montre tous les serveurs dans une fenêtre : temps de réponse, dernière panne avec sa durée et historique des dernières 24 heures, classés par site ou client et avec une note. Les périodes non vérifiées restent visibles comme des trous ; avec **Vérifier en continu**, il n’y en a pas tant que le PC fonctionne. Un groupe se connecte en une fois et l’historique s’enregistre en CSV. Les notes sont stockées sans chiffrement dans les paramètres : n’y mettez pas de mots de passe.
+
 ## Partager des docks et mettre à jour
 
 **Partager :** clic droit au centre, **Docks > Partager ce dock**. Le fichier `.girdock` contient les éléments et les icônes, mais ni raccourcis, ni conditions, ni noms d’utilisateur dans les chemins des éléments ; les fichiers de raccourci inclus restent inchangés. Pour en ajouter un : **Ajouter un dock depuis un fichier**, ou glissez le fichier sur le dock. GirAncora montre d’abord ce que lance chaque élément.
@@ -134,6 +136,8 @@ Les éléments et les paramètres se trouvent dans `%APPDATA%\GirAncora`. S’il
 ## Internet
 
 Avec votre accord seulement, GirAncora demande une fois par jour à GitHub s’il existe une nouvelle version. Il n’installe rien de lui-même et n’envoie aucune donnée d’utilisation. Également avec votre accord seulement, il charge une fois par jour les taux de change de la Banque centrale européenne. Pour la météo, et seulement si vous l’activez, votre lieu arrondi à environ 1 km est envoyé à MET Norway. Les calendriers ne sont demandés qu’aux adresses que vous saisissez.
+
+Les serveurs CalDAV et Nextcloud ne reçoivent tâches, rendez-vous et notes que si vous les configurez. GirAncora contacte brièvement les serveurs du dock et les partages réseau pour indiquer s’ils sont joignables ; cela se désactive par élément et sous **Paramètres > Fonctions**.
 
 ## Pour les organisations
 

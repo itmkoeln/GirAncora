@@ -176,6 +176,9 @@ namespace GirAncora
                 if (dialog.ShowDialog(this) != DialogResult.OK) return;
                 DockConfig other = Transfer.Read(dialog.FileName);
                 if (other == null) { Dialogs.Error(this, L.T("NotADock", Path.GetFileName(dialog.FileName))); return; }
+                // Eigene Sicherungen dieses PCs kommen unverändert zurück, alles andere gilt als fremd.
+                bool own = other.SavedBy == Environment.MachineName && string.Equals(Path.GetDirectoryName(dialog.FileName), Path.GetFullPath(Backups.Folder).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
+                if (!own) Paths.Clean(other, _config.Settings);
                 string from = string.IsNullOrEmpty(other.SavedBy) ? "" : other.SavedBy + ", " + other.SavedAtLocal;
                 if (ChoiceForm.Ask(this, L.T("Import"), L.T("ImportQuestion", other.Roots.Sum(CountItems), from), L.T("ImportYes"), L.T("Cancel")) != 0) return;
                 Try(() =>

@@ -45,7 +45,15 @@ namespace GirAncora
         {
             Later.Tick += (s, e) => { Later.Stop(); Save(); };
             Soon.Tick += (s, e) => { Soon.Stop(); _ = Tick(true); };
-            if (File_.Visible) ShowAll(false);
+            Apply();
+        }
+
+        /// <summary>Nach dem Start und nach geänderten Einstellungen: Abgeschaltet verschwinden die Zettel und der Abgleich ruht; wieder an, ist alles wie vorher.</summary>
+        public static void Apply()
+        {
+            bool on = Features.On(Features.Helpers);
+            if (!on) { foreach (NoteForm f in Open.ToList()) f.Close(); return; }
+            if (File_.Visible && Open.Count == 0) ShowAll(false);
             _ = Tick(true);
         }
 
@@ -168,7 +176,7 @@ namespace GirAncora
 
         public static async Task Tick(bool now = false)
         {
-            if (_file == null || !Shares) return;
+            if (_file == null || !Shares || !Features.On(Features.Helpers)) return;
             if (_busy) { _again |= now; return; }
             _busy = true;
             try

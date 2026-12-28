@@ -77,6 +77,8 @@ Con **Applica automaticamente** il layout vale appena sono collegati esattamente
 
 Clic destro sul centro: in **Aggiungi > Server** inserisci connessioni Desktop remoto e interfacce web o importi file .rdp; puoi anche trascinarli. Un segno di spunta o una croce sull’icona mostra se il server risponde. Per questo GirAncora apre per un attimo una connessione alla porta ogni 30 secondi, finché il dock è visibile e qualcuno usa il PC. Si disattiva per ogni voce nel menu contestuale. Una sessione già aperta passa in primo piano. GirAncora non salva password.
 
+La **vista server** (clic destro sul centro > Aggiungi > Mini strumenti) mostra tutti i server in una finestra: tempo di risposta, ultima interruzione con durata e cronologia delle ultime 24 ore, ordinati per sede o cliente e con nota. I periodi non controllati restano visibili come vuoti; con **Controlla di continuo** non ce ne sono finché il PC è acceso. Un gruppo si può connettere in una volta e la cronologia si salva come CSV. Le note sono salvate senza cifratura nelle impostazioni: niente password.
+
 ## Condividere i dock e aggiornare
 
 **Condividere:** clic destro al centro, **Dock > Condividi questo dock**. Il file `.girdock` contiene voci e icone, ma non tasti, condizioni e nomi utente nei percorsi delle voci; i file di collegamento inclusi restano invariati. Per aggiungerlo: **Aggiungi dock da file** oppure trascina il file sul dock. Prima GirAncora mostra cosa avvia ogni voce.
@@ -139,6 +141,8 @@ Voci e impostazioni si trovano in `%APPDATA%\GirAncora`. Se accanto all'EXE c'è
 ## Internet
 
 Solo con il tuo consenso GirAncora chiede a GitHub una volta al giorno se c'è una nuova versione. Non installa nulla da solo e non invia dati di utilizzo. Sempre solo con il tuo consenso, scarica una volta al giorno i cambi della Banca centrale europea. Per il meteo, solo se lo attivi, la tua località arrotondata a circa 1 km viene inviata a MET Norway. I calendari vengono richiesti solo agli indirizzi che inserisci.
+
+I server CalDAV e Nextcloud ricevono attività, appuntamenti e note solo se li configuri. GirAncora contatta brevemente i server nel dock e le condivisioni di rete per mostrare se sono raggiungibili; si disattiva per ogni voce e in **Impostazioni > Funzioni**.
 
 ## Per le aziende
 

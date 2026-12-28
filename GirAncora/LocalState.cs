@@ -53,6 +53,9 @@ namespace GirAncora
         public string OldExe { get; set; }
         public string NotifiedVersion { get; set; }
 
+        /// <summary>Server auch prüfen, wenn kein Dock sie zeigt und niemand am PC ist.</summary>
+        public bool WatchServers { get; set; }
+
         /// <summary>Wetter laden; null = noch nicht gefragt.</summary>
         public bool? WeatherOn { get; set; }
         /// <summary>Ort von Windows statt selbst gewählt.</summary>
@@ -86,15 +89,37 @@ namespace GirAncora
         private static string FilePath => Path.Combine(Folder, "Local.xml");
         public static LocalState Current { get; } = Load();
 
+        /// <summary>
+        /// Nie still mit leeren Werten weitermachen: Erst mehrmals versuchen (Virenscanner), dann die Sicherungskopie.
+        /// Eine beschädigte Datei bleibt als Local.xml.defekt liegen.
+        /// </summary>
         private static LocalState Load()
         {
+            for (int attempt = 0; File.Exists(FilePath) && attempt < 6; attempt++)
+            {
+                try { return Read(FilePath); }
+                catch (InvalidOperationException ex) { Keep(ex); break; }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { if (attempt == 5) Keep(ex); else System.Threading.Thread.Sleep(200); }
+            }
             try
             {
-                if (File.Exists(FilePath))
-                    using (var reader = new StreamReader(FilePath, Encoding.UTF8)) return (LocalState)new XmlSerializer(typeof(LocalState)).Deserialize(reader);
+                if (File.Exists(FilePath + ".bak"))
+                {
+                    LocalState saved = Read(FilePath + ".bak");
+                    File.Copy(FilePath + ".bak", FilePath, true); // gleich wiederherstellen, sonst würde beim nächsten Speichern die beschädigte Datei zur Sicherung
+                    return saved;
+                }
             }
-            catch (Exception ex) when (ex is IOException || ex is InvalidOperationException || ex is UnauthorizedAccessException) { }
+            catch (Exception ex) when (ex is IOException || ex is InvalidOperationException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
             return new LocalState();
+        }
+
+        private static LocalState Read(string file) { using (var reader = new StreamReader(file, Encoding.UTF8)) return (LocalState)new XmlSerializer(typeof(LocalState)).Deserialize(reader); }
+
+        private static void Keep(Exception problem)
+        {
+            ErrorLog.Write(problem);
+            try { File.Copy(FilePath, FilePath + ".defekt", true); } catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
         }
 
         public void Save()
@@ -104,8 +129,14 @@ namespace GirAncora
             {
                 Directory.CreateDirectory(Folder);
                 string temp = FilePath + ".tmp";
-                using (var writer = new StreamWriter(temp, false, new UTF8Encoding(false))) new XmlSerializer(typeof(LocalState)).Serialize(writer, this);
-                File.Move(temp, FilePath, true);
+                using (FileStream stream = File.Create(temp))
+                using (var writer = new StreamWriter(stream, new UTF8Encoding(false)))
+                {
+                    new XmlSerializer(typeof(LocalState)).Serialize(writer, this);
+                    writer.Flush();
+                    stream.Flush(true); // erst auf der Platte, dann umbenennen: übersteht auch einen Stromausfall
+                }
+                if (File.Exists(FilePath)) File.Replace(temp, FilePath, FilePath + ".bak", true); else File.Move(temp, FilePath);
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { System.Diagnostics.Debug.WriteLine(ex.Message); }
         }

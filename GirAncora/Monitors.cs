@@ -260,7 +260,7 @@ namespace GirAncora
         public void AutoLayout()
         {
             List<string> now = Layouts.MonitorsNow();
-            WindowLayout layout = Layouts.ForMonitors(Layouts.All, now, Monitors.ProfilesFor(Local, now).Find(p => p.Active)?.Name ?? "");
+            WindowLayout layout = Layouts.ForMonitors(Layouts.Active, now, Monitors.ProfilesFor(Local, now).Find(p => p.Active)?.Name ?? "");
             if (layout != null) Main.ApplyLayout(layout, layout.AutoStart, true);
         }
 
@@ -268,19 +268,19 @@ namespace GirAncora
         private string _reached;
 
         /// <summary>Erst wenn das Dock stehen bleibt: Beim Blättern mit dem Mausrad soll nicht jedes seine Fenster ordnen.</summary>
-        public void DockReached(string id) { _reached = id; _settle.Stop(); if (Layouts.All.Any(l => l.Dock == id)) _settle.Start(); }
+        public void DockReached(string id) { _reached = id; _settle.Stop(); if (Layouts.Active.Any(l => l.Dock == id)) _settle.Start(); }
 
         private void ApplyDockLayout()
         {
             _settle.Stop();
-            WindowLayout layout = Layouts.All.Find(l => l.Dock == _reached);
+            WindowLayout layout = Layouts.Active.Find(l => l.Dock == _reached);
             if (layout != null) Main.ApplyLayout(layout, layout.AutoStart, true);
         }
 
         /// <summary>Zeitpläne; während einer Präsentation oder eines Films wartet das Layout, solange es noch fällig ist.</summary>
         public void RunSchedule()
         {
-            WindowLayout layout = Layouts.Due(Layouts.All, DateTime.Now);
+            WindowLayout layout = Layouts.Due(Layouts.Active, DateTime.Now);
             if (layout == null || Main.DialogOpen) return;
             IntPtr front = Native.GetForegroundWindow();
             if (front != IntPtr.Zero && AppWindows.IsFullscreen(front, Screen.FromHandle(front).Bounds)) return;

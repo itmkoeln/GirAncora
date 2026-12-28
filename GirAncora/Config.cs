@@ -36,6 +36,11 @@ namespace GirAncora
         [DefaultValue(false)] public bool RunAsAdmin { get; set; }
         /// <summary>Server: "name:Port", dessen Erreichbarkeit das Dock anzeigt.</summary>
         [XmlAttribute] public string Check { get; set; }
+        /// <summary>Server-Ansicht: Standort oder Kunde und eine Notiz (unverschlüsselt).</summary>
+        [XmlAttribute] public string Site { get; set; }
+        [XmlAttribute] public string Note { get; set; }
+        /// <summary>Aus einer fremden Datei und noch nie gestartet: nichts übers Netz nachladen.</summary>
+        [XmlAttribute, DefaultValue(false)] public bool Foreign { get; set; }
         /// <summary>Schritt eines Ablaufs: so viele Sekunden vorher warten.</summary>
         [XmlAttribute, DefaultValue(0)] public int Delay { get; set; }
         /// <summary>Zuletzt benutzte Dateien dieses Programms nicht zeigen.</summary>
@@ -55,6 +60,8 @@ namespace GirAncora
         [XmlIgnore] public DockItem OpenWith { get; set; }
         /// <summary>Kind = Info: Tag der Vorhersage oder Termin.</summary>
         [XmlIgnore] internal object Data { get; set; }
+        /// <summary>Gelesener Inhalt eines Ordners; null = noch nicht.</summary>
+        [XmlIgnore] internal List<DockItem> Loaded { get; set; }
         /// <summary>Immer neu starten, auch wenn schon ein Fenster offen ist.</summary>
         [XmlIgnore] public bool ForceNew { get; set; }
 

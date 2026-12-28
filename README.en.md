@@ -77,6 +77,8 @@ With **Apply automatically**, a layout is used as soon as exactly these monitors
 
 Right-click the center: under **Add > Servers** you enter Remote Desktop connections and web interfaces or import .rdp files; dragging them in works too. A check mark or cross on the icon shows whether the server answers. For this, GirAncora briefly opens a connection to the port every 30 seconds while the dock is visible and someone is using the PC. You can turn this off per item in its context menu. A session that is already open comes to the front. GirAncora stores no passwords.
 
+The **server view** (right-click the center > Add > Mini tools) shows all servers in one window: response time, last outage and how long it lasted, and the last 24 hours, sorted by site or customer and with a note. Times without a check stay visible as gaps; with **Check continuously** there are none while the PC is running. A group can be connected all at once, and the history saved as CSV. Notes are stored unencrypted in the settings, so do not put passwords there.
+
 ## Sharing docks and updating
 
 **Sharing:** right-click the center, **Docks > Share this dock**. The `.girdock` file contains entries and icons, but no hotkeys, conditions or user names in the entries' paths; included shortcut files stay unchanged. To add one: **Add dock from file**, or drag the file onto the dock. GirAncora first shows what each entry starts.
@@ -139,6 +141,8 @@ Items and settings are stored in `%APPDATA%\GirAncora`. If there is a folder nam
 ## Internet
 
 Only with your consent, GirAncora asks GitHub once a day whether there is a new version. It installs nothing by itself and sends no usage data. Also only with your consent, it loads the exchange rates of the European Central Bank once a day. For the weather, and only if you turn it on, your location rounded to about 1 km is sent to MET Norway. Calendars are only requested from the addresses you enter.
+
+CalDAV servers and Nextcloud only receive tasks, events and notes if you set them up. GirAncora briefly contacts the servers in the dock and network shares to show whether they can be reached; you can turn this off per item and under **Settings > Features**.
 
 ## For organizations
 

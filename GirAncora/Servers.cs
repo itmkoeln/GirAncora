@@ -19,21 +19,32 @@ namespace GirAncora
     /// </summary>
     internal static class ServerWatch
     {
-        private sealed class Entry { public Reach State; public DateTime Next; public int Failed; public bool Busy; }
+        private sealed class Entry { public Reach State; public DateTime Next; public bool Busy; public readonly ServerHistory History = new ServerHistory(); }
         private static readonly Dictionary<string, Entry> Known = new Dictionary<string, Entry>(StringComparer.OrdinalIgnoreCase);
         private static readonly SemaphoreSlim Slots = new SemaphoreSlim(8);
+        private static DateTime _saved = DateTime.UtcNow;
+        private static bool _dirty;
         /// <summary>Kommt aus einem Hintergrund-Thread.</summary>
         public static event Action Changed;
 
+        private static string FilePath => Path.Combine(LocalState.Folder, "Server.txt");
+
         public static Reach Of(string address)
         {
-            if (string.IsNullOrWhiteSpace(address)) return Reach.Unknown;
+            if (string.IsNullOrWhiteSpace(address) || !Features.On(Features.Servers)) return Reach.Unknown;
             lock (Known) return Known.TryGetValue(address, out Entry e) ? e.State : Reach.Unknown;
         }
 
-        public static void Want(IEnumerable<string> addresses)
+        /// <summary>Kopie des Verlaufs, damit die Anzeige nicht mit einer laufenden Prüfung zusammenstößt.</summary>
+        public static ServerHistory HistoryOf(string address)
         {
-            if (Native.IdleSeconds() > 600) return;
+            lock (Known) return address != null && Known.TryGetValue(address, out Entry e) ? e.History.Copy() : new ServerHistory();
+        }
+
+        /// <summary>always: auch, wenn gerade niemand am PC ist.</summary>
+        public static void Want(IEnumerable<string> addresses, bool always = false)
+        {
+            if (!Features.On(Features.Servers) || !always && Native.IdleSeconds() > 600) return;
             foreach (string a in addresses.Where(a => !string.IsNullOrWhiteSpace(a)).Distinct(StringComparer.OrdinalIgnoreCase).ToList())
             {
                 Entry e;
@@ -49,39 +60,176 @@ namespace GirAncora
 
         private static async Task Check(string address, Entry e)
         {
-            bool online = NetworkInterface.GetIsNetworkAvailable(), up = false;
-            if (Servers.TryParse(address, out string host, out int port))
+            bool online = NetworkInterface.GetIsNetworkAvailable();
+            int ms = await Probe(address).ConfigureAwait(false);
+            // Ein einzelner Aussetzer ist noch kein Ausfall; ohne Netz weiß es niemand.
+            if (ms < 0 && online)
             {
-                await Slots.WaitAsync().ConfigureAwait(false);
-                try
-                {
-                    using (var client = new TcpClient()) using (var limit = new CancellationTokenSource(3000))
-                    {
-                        await client.ConnectAsync(host, port, limit.Token).ConfigureAwait(false);
-                        up = true;
-                    }
-                }
-                catch (Exception ex) when (ex is SocketException || ex is OperationCanceledException || ex is IOException || ex is ArgumentException || ex is InvalidOperationException) { }
-                finally { Slots.Release(); }
+                await Task.Delay(3000).ConfigureAwait(false);
+                ms = await Probe(address).ConfigureAwait(false);
+                online = NetworkInterface.GetIsNetworkAvailable();
             }
             bool changed;
             lock (Known)
             {
-                e.Failed = up ? 0 : e.Failed + 1;
-                // Ein einzelner Aussetzer ist noch kein Ausfall; ohne Netz weiß es niemand.
-                Reach state = up ? Reach.Up : !online ? Reach.Unknown : e.Failed >= 2 ? Reach.Down : e.State;
+                Reach state = ms >= 0 ? Reach.Up : online ? Reach.Down : Reach.Unknown;
                 changed = state != e.State;
                 e.State = state;
-                e.Next = DateTime.UtcNow.AddSeconds(!up && online && e.Failed < 2 ? 3 : 30);
+                e.History.Add(DateTime.UtcNow, state, ms);
+                e.Next = DateTime.UtcNow.AddSeconds(28);
                 e.Busy = false;
+                _dirty = true;
             }
             if (changed) Changed?.Invoke();
+        }
+
+        /// <summary>Dauer des Verbindungsaufbaus in Millisekunden, -1 ohne Antwort.</summary>
+        private static async Task<int> Probe(string address)
+        {
+            if (!Servers.TryParse(address, out string host, out int port)) return -1;
+            await Slots.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                using (var client = new TcpClient()) using (var limit = new CancellationTokenSource(3000))
+                {
+                    var time = System.Diagnostics.Stopwatch.StartNew();
+                    await client.ConnectAsync(host, port, limit.Token).ConfigureAwait(false);
+                    return (int)time.ElapsedMilliseconds;
+                }
+            }
+            catch (Exception ex) when (ex is SocketException || ex is OperationCanceledException || ex is IOException || ex is ArgumentException || ex is InvalidOperationException) { return -1; }
+            finally { Slots.Release(); }
+        }
+
+        public static void Load()
+        {
+            try
+            {
+                if (!File.Exists(FilePath)) return;
+                lock (Known)
+                {
+                    Entry e = null;
+                    foreach (string line in File.ReadLines(FilePath))
+                    {
+                        string[] p = line.Split('\t');
+                        if (p[0] == "S" && p.Length == 5) { Known[p[1]] = e = new Entry(); e.History.ReadOutage(p); }
+                        else if (p[0] == "B" && p.Length == 5) e?.History.ReadSlot(p);
+                    }
+                }
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
+        }
+
+        public static void SaveIfDue() { if ((DateTime.UtcNow - _saved).TotalMinutes >= 5) Save(); }
+
+        public static void Save()
+        {
+            var lines = new List<string>();
+            lock (Known)
+            {
+                if (!_dirty) return;
+                _dirty = false; _saved = DateTime.UtcNow;
+                foreach (KeyValuePair<string, Entry> k in Known) lines.AddRange(k.Value.History.Lines(k.Key));
+            }
+            try
+            {
+                Directory.CreateDirectory(LocalState.Folder);
+                File.WriteAllLines(FilePath + ".tmp", lines);
+                File.Move(FilePath + ".tmp", FilePath, true);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
+        }
+    }
+
+    /// <summary>24 Stunden in Fünf-Minuten-Stücken und der letzte Ausfall. Zeiten in UTC. Nicht geprüfte Stücke fehlen einfach.</summary>
+    internal sealed class ServerHistory
+    {
+        public const int Count = 288;
+        internal struct Slot { public int Up, Down; public long Sum; }
+        private Dictionary<long, Slot> _slots = new Dictionary<long, Slot>();
+
+        /// <summary>Letzte Messung; -1 ohne.</summary>
+        public int Ms { get; private set; } = -1;
+        public DateTime? From { get; private set; }
+        public DateTime? To { get; private set; }
+        /// <summary>Zuletzt sicher ausgefallen. Liegt es weit vor To, wurde dazwischen nicht geprüft.</summary>
+        private DateTime _seen;
+
+        public static long Now => At(DateTime.UtcNow);
+        private static long At(DateTime utc) { return utc.Ticks / TimeSpan.TicksPerMinute / 5; }
+        public static DateTime Start(long slot) { return new DateTime(slot * 5 * TimeSpan.TicksPerMinute, DateTimeKind.Utc); }
+
+        public ServerHistory Copy() { var c = (ServerHistory)MemberwiseClone(); c._slots = new Dictionary<long, Slot>(_slots); return c; }
+
+        public Slot? this[long slot] => _slots.TryGetValue(slot, out Slot s) ? s : (Slot?)null;
+
+        public void Add(DateTime utc, Reach state, int ms)
+        {
+            Ms = state == Reach.Up ? ms : -1;
+            if (state == Reach.Unknown) return;
+            long key = At(utc);
+            _slots.TryGetValue(key, out Slot s);
+            if (state == Reach.Up) { s.Up++; s.Sum += ms; } else s.Down++;
+            _slots[key] = s;
+            foreach (long old in _slots.Keys.Where(k => k <= key - Count).ToList()) _slots.Remove(old);
+            if (state == Reach.Down) { if (From == null || To != null) { From = utc; To = null; } _seen = utc; }
+            else if (From != null && To == null) To = utc;
+        }
+
+        /// <summary>Dauer des letzten Ausfalls. AtLeast: Das Ende lag irgendwo in einer Lücke ohne Prüfung.</summary>
+        public (TimeSpan Length, bool AtLeast) Outage(DateTime utc)
+        {
+            if (From == null) return (TimeSpan.Zero, false);
+            bool gap = (To ?? utc) - _seen > TimeSpan.FromMinutes(5);
+            return ((gap ? _seen : To ?? utc) - From.Value, gap);
+        }
+
+        public IEnumerable<string> Lines(string address)
+        {
+            long now = Now;
+            List<KeyValuePair<long, Slot>> slots = _slots.Where(s => s.Key > now - Count).OrderBy(s => s.Key).ToList();
+            if (slots.Count == 0 && (From == null || (DateTime.UtcNow - From.Value).TotalDays > 30)) yield break;
+            yield return string.Join("\t", "S", address, From?.Ticks ?? 0, To?.Ticks ?? 0, _seen.Ticks);
+            foreach (KeyValuePair<long, Slot> s in slots) yield return string.Join("\t", "B", s.Key, s.Value.Up, s.Value.Down, s.Value.Sum);
+        }
+
+        internal void ReadOutage(string[] p)
+        {
+            DateTime? Time(string t) => long.TryParse(t, out long v) && v > 0 && v <= DateTime.MaxValue.Ticks ? new DateTime(v, DateTimeKind.Utc) : (DateTime?)null;
+            From = Time(p[2]); To = Time(p[3]); _seen = Time(p[4]) ?? From ?? DateTime.MinValue;
+        }
+
+        internal void ReadSlot(string[] p)
+        {
+            if (long.TryParse(p[1], out long key) && key > Now - Count && key <= Now && int.TryParse(p[2], out int up) && int.TryParse(p[3], out int down) && long.TryParse(p[4], out long sum))
+                _slots[key] = new Slot { Up = up, Down = down, Sum = sum };
         }
     }
 
     /// <summary>Einträge für Remotedesktop und Weboberflächen.</summary>
     internal static class Servers
     {
+        /// <summary>Was die Funktion "Server" zeigt oder ausblendet. Liest keine Dateien.</summary>
+        public static bool IsServer(DockItem item) { return item.Kind == ItemKind.Shortcut && (item.Check != null || item.ExpandedTarget.EndsWith(".rdp", StringComparison.OrdinalIgnoreCase) || SessionHost(item) != null); }
+
+        public static List<DockItem> All(DockConfig config)
+        {
+            var found = new List<DockItem>();
+            void Walk(DockItem i) { if (IsServer(i)) found.Add(i); foreach (DockItem c in i.Children) Walk(c); }
+            foreach (DockItem root in config.Roots.Concat(Policy.Current.Docks.Select(d => d.Root))) Walk(root);
+            // Derselbe Server in zwei Docks ist trotzdem nur einer
+            return found.GroupBy(i => (i.Target + " " + i.Arguments).ToUpperInvariant()).Select(g => g.First()).ToList();
+        }
+
+        /// <summary>Verbinden: eine offene Sitzung nach vorn holen, sonst starten.</summary>
+        public static void Connect(DockItem item, Action<string> onError)
+        {
+            IntPtr session = OpenSession(item);
+            if (session != IntPtr.Zero) { AppWindows.Activate(session); return; }
+            item.Foreign = false;
+            Launcher.Start(item, item.RunAsAdmin, onError);
+        }
+
         private const string Rdp = @"%windir%\System32\mstsc.exe";
         public const int RdpPort = 3389;
 

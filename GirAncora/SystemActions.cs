@@ -28,6 +28,7 @@ namespace GirAncora
                 case Helpers.Calendar: return L.T("HelperCalendar");
                 case Helpers.Tasks: return L.T("HelperTasks");
                 case Helpers.Drives: return L.T("Drives");
+                case Helpers.ServerView: return L.T("ServerView");
                 case Lock: return L.T("SysLock");
                 case SignOut: return L.T("SysSignOut");
                 case Restart: return L.T("SysRestart");

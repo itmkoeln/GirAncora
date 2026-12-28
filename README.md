@@ -77,6 +77,8 @@ Unter **Automatisch anwenden** gilt ein Layout, sobald genau diese Monitore ange
 
 Rechtsklick auf die Mitte: Unter **Hinzufügen > Server** trägst du Remotedesktop-Verbindungen und Weboberflächen ein oder übernimmst .rdp-Dateien; hineinziehen geht auch. Ein Haken oder Kreuz am Symbol zeigt, ob der Server antwortet. Dafür öffnet GirAncora alle 30 Sekunden kurz eine Verbindung zum Port, solange das Dock sichtbar ist und jemand am PC arbeitet. Je Eintrag lässt sich das im Rechtsklick-Menü abschalten. Ist eine Sitzung schon offen, kommt sie nach vorn. Kennwörter speichert GirAncora nicht.
 
+Die **Server-Ansicht** (Rechtsklick auf die Mitte > Hinzufügen > Mini-Helfer) zeigt alle Server in einem Fenster: Antwortzeit, letzter Ausfall samt Dauer und Verlauf der letzten 24 Stunden, nach Standort oder Kunde geordnet und mit Notiz. Zeiten ohne Prüfung bleiben als Lücke erkennbar; mit **Durchgehend prüfen** gibt es keine, solange der PC läuft. Eine Gruppe lässt sich auf einmal verbinden, der Verlauf als CSV speichern. Notizen liegen unverschlüsselt in den Einstellungen, also keine Kennwörter hineinschreiben.
+
 ## Docks teilen und aktualisieren
 
 **Teilen:** Rechtsklick auf die Mitte, **Docks > Dieses Dock teilen**. Die `.girdock`-Datei enthält Einträge und Symbole, aber keine Tasten, Bedingungen und Benutzernamen in den Pfaden der Einträge; mitgegebene Verknüpfungsdateien bleiben unverändert. Einfügen: **Dock aus Datei einfügen** oder die Datei auf das Dock ziehen. Vorher zeigt GirAncora, was jeder Eintrag startet.
@@ -139,6 +141,8 @@ Einträge und Einstellungen liegen in `%APPDATA%\GirAncora`. Liegt neben der EXE
 ## Internet
 
 Nur mit deiner Zustimmung fragt GirAncora einmal täglich bei GitHub nach einer neuen Version. Es installiert nichts von selbst und sendet keine Nutzungsdaten. Ebenfalls nur mit Zustimmung lädt es einmal täglich die Währungskurse der Europäischen Zentralbank. Für das Wetter geht, nur wenn du es einschaltest, dein auf etwa 1 km gerundeter Ort an MET Norway. Kalender fragt GirAncora nur unter den Adressen ab, die du einträgst.
+
+CalDAV-Server und Nextcloud bekommen Aufgaben, Termine und Zettel nur, wenn du sie einrichtest. Die Server im Dock und Netzfreigaben fragt GirAncora kurz ab, um ihre Erreichbarkeit zu zeigen; das lässt sich je Eintrag und unter **Einstellungen > Funktionen** abschalten.
 
 ## Für Firmen
 

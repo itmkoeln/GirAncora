@@ -14,8 +14,8 @@ namespace GirAncora
     /// <summary>Kleine Werkzeuge, die sich wie Systemaktionen ins Dock legen lassen.</summary>
     internal static class Helpers
     {
-        public const string Timer = "Timer", Notes = "Notes", Picker = "ColorPicker", Ruler = "Ruler", Weather = "Weather", Calendar = "Calendar", Tasks = "Tasks", Drives = GirAncora.Drives.Ring;
-        public static readonly string[] All = { Timer, Notes, Picker, Ruler, Weather, Calendar, Tasks, Drives };
+        public const string Timer = "Timer", Notes = "Notes", Picker = "ColorPicker", Ruler = "Ruler", Weather = "Weather", Calendar = "Calendar", Tasks = "Tasks", Drives = GirAncora.Drives.Ring, ServerView = ServersForm.Action;
+        public static readonly string[] All = { Timer, Notes, Picker, Ruler, Weather, Calendar, Tasks, Drives, ServerView };
         public static bool Has(string action) { return Array.IndexOf(All, action) >= 0; }
 
         /// <summary>Gesetzt von TrayApp; Fenster dürfen nur dort entstehen.</summary>
@@ -37,6 +37,7 @@ namespace GirAncora
                     case Weather: WeatherForm.Open(); break;
                     case Calendar: CalendarForm.Open(); break;
                     case Tasks: TaskForm.Open(); break;
+                    case ServerView: ServersForm.Open(); break;
                 }
             }, null);
         }

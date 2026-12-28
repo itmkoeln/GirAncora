@@ -972,7 +972,7 @@ namespace GirAncora
         {
             _cells.Clear();
             _hot = null; _dropTarget = null;
-            IEnumerable<DockItem> items = Searching ? FindMatches() : InLiveFolder ? ReadLiveFolder(Current) : VisibleChildren();
+            IEnumerable<DockItem> items = Searching ? FindMatches() : InLiveFolder ? LiveItems(Current) : VisibleChildren();
             foreach (DockItem item in items) _cells.Add(new Cell { Item = item });
             _scanAt = DateTime.MinValue; // laufende Programme gleich nachsehen
             AccessibilityChanged();
@@ -1008,6 +1008,23 @@ namespace GirAncora
             for (int i = 0; i < _cells.Count; i++) _cells[i].Pos = _cells[i].Home = positions[i];
             UpdateHot(PointToDock(Cursor.Position), false);
             Render();
+        }
+
+        /// <summary>Ordner im Hintergrund lesen. Kurz warten genügt fast immer; ein nicht erreichbares Netzlaufwerk hält das Dock nicht auf.</summary>
+        private List<DockItem> LiveItems(DockItem folder)
+        {
+            if (folder.Loaded != null) return folder.Loaded;
+            System.Threading.Tasks.Task<List<DockItem>> read = System.Threading.Tasks.Task.Run(() => ReadLiveFolder(folder));
+            if (read.Wait(Paths.IsNetwork(folder.ExpandedTarget) ? 250 : 1500)) return folder.Loaded = read.Result;
+            ShowHint(L.T("FolderLoading"), 60);
+            read.ContinueWith(done => Post(() =>
+            {
+                _hint = null;
+                if (folder.Loaded != null || Current != folder) return;
+                folder.Loaded = done.Status == System.Threading.Tasks.TaskStatus.RanToCompletion ? done.Result : new List<DockItem>();
+                Rebuild(); StartAnimation();
+            }));
+            return new List<DockItem>();
         }
 
         private static List<DockItem> ReadLiveFolder(DockItem folder)
@@ -1060,6 +1077,7 @@ namespace GirAncora
 
         private void AfterNavigate()
         {
+            Current.Loaded = null; // beim Öffnen immer neu lesen
             _search = "";
             _rotation = _targetRotation = _turnSpeed = 0;
             _searchMode = false;
@@ -1097,6 +1115,7 @@ namespace GirAncora
             if (item.Kind == ItemKind.System) { RunSystem(item); return; }
             if (item.Kind == ItemKind.Sequence) { StartAll(item.Children, !item.StartAgain, item.Name); return; }
             if (item.Kind != ItemKind.Shortcut) { Navigate(item); return; }
+            if (item.Foreign) { item.Foreign = false; if (InDock(item)) SaveConfig(); } // bewusst gestartet
             if (S.SwitchToWindow && !asAdmin && !forceNew && !item.ForceNew && (ModifierKeys & Keys.Shift) == 0 && Servers.OpenSession(item) is IntPtr session && session != IntPtr.Zero)
             {
                 AppWindows.Activate(session); GoBackTo(item); AfterLaunch(null);
@@ -1899,7 +1918,7 @@ namespace GirAncora
             }
             List<DockItem> mine = Everything.ToList();
             var names = new HashSet<string>(mine.Select(i => i.Name ?? ""), StringComparer.CurrentCultureIgnoreCase);
-            IEnumerable<DockItem> others = Layouts.All.Select(Layouts.Item).Concat(AppCatalog.Known).Concat(WindowsSettings.All()).Where(a => !names.Contains(a.Name ?? ""));
+            IEnumerable<DockItem> others = Layouts.Active.Select(Layouts.Item).Concat(AppCatalog.Known).Concat(WindowsSettings.All()).Where(a => !names.Contains(a.Name ?? ""));
             // Bei gleichem Rang zählt, was oft gewählt wird, dann was schon im Dock liegt.
             DockItem answer = FindAnswer();
             return (answer == null ? Enumerable.Empty<DockItem>() : new[] { answer }).Concat(
@@ -2188,13 +2207,32 @@ namespace GirAncora
             else Fill(rect, 1);
         }
 
+        private string _netImage;
+        private byte[] _netData;
+
+        /// <summary>Bild von einer Freigabe: im Hintergrund holen, bis dahin gilt der normale Hintergrund.</summary>
+        private byte[] FromNetwork(string file)
+        {
+            if (_netImage == file) return _netData;
+            _netImage = file; _netData = null;
+            System.Threading.Tasks.Task.Run(() =>
+            {
+                byte[] data;
+                try { data = File.ReadAllBytes(file); } catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { return; }
+                Post(() => { if (_netImage != file) return; _netData = data; _background?.Dispose(); _background = null; StartAnimation(); });
+            });
+            return null;
+        }
+
         private bool TryDrawBackgroundImage(Graphics g, RectangleF rect)
         {
             string file = Environment.ExpandEnvironmentVariables(S.BackgroundImage ?? "");
-            if (file.Length == 0 || !File.Exists(file)) return false;
+            if (file.Length == 0) return false;
             try
             {
-                using (var stream = new MemoryStream(File.ReadAllBytes(file)))
+                byte[] data = Paths.IsNetwork(file) ? FromNetwork(file) : File.Exists(file) ? File.ReadAllBytes(file) : null;
+                if (data == null) return false;
+                using (var stream = new MemoryStream(data))
                 using (var img = new Bitmap(stream))
                 using (var path = new GraphicsPath())
                 using (var attr = new ImageAttributes())
@@ -3217,8 +3255,8 @@ namespace GirAncora
             if (isFile) AddEntry(L.T("NewWindow"), () => Activate(item, false, true));
             if (isFile) AddEntry(L.T("RunAsAdmin"), () => Activate(item, true));
             if (_running.TryGetValue(item, out RunInfo open) && open.Windows.Count > 0) AddMoveEntries(open.Windows[0]); // das zuletzt benutzte
-            if ((item.Kind == ItemKind.Shortcut || item.Kind == ItemKind.LiveFolder) && (File.Exists(target) || Directory.Exists(target)))
-                AddEntry(L.T("ShowInExplorer"), () => { Launcher.ShowInExplorer(target); if (S.HideAfterLaunch) HideDock(); });
+            if ((item.Kind == ItemKind.Shortcut || item.Kind == ItemKind.LiveFolder) && Paths.ExistsOrNetwork(target))
+                AddEntry(L.T("ShowInExplorer"), () => { System.Threading.Tasks.Task.Run(() => Launcher.ShowInExplorer(target)); if (S.HideAfterLaunch) HideDock(); });
             if (item.ForceNew || item.OpenWith != null) return;
             if (IsManaged(item)) return;
             if (!InDock(item))

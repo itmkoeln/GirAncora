@@ -47,16 +47,18 @@ namespace GirAncora
         /// <summary>Zu welcher Funktion ein Eintrag gehört; null = immer da.</summary>
         private static string Of(DockItem item)
         {
+            if (item.Kind == ItemKind.Shortcut) return GirAncora.Servers.IsServer(item) ? Servers : null;
             if (item.Kind != ItemKind.System) return null;
+            if (item.Target == ServersForm.Action) return Servers;
             if (item.Target == GirAncora.Drives.Ring || GirAncora.Drives.Is(item.Target)) return Drives;
             if (GirAncora.Layouts.Is(item.Target)) return Layouts;
             if (item.Target == GirAncora.Helpers.Weather) return Weather;
             if (item.Target == GirAncora.Helpers.Calendar) return Calendar;
             if (item.Target == GirAncora.Helpers.Tasks) return Tasks;
-            return GirAncora.Helpers.Has(item.Target) && item.Target != GirAncora.Drives.Ring ? Helpers : null;
+            return GirAncora.Helpers.Has(item.Target) ? Helpers : null;
         }
 
-        public static bool Hides(DockItem item) { return Of(item) is string f && !On(f); }
+        public static bool Hides(DockItem item) { return Of(item) is string f && !On(f) || item.Kind == ItemKind.Group && item.Children.Count > 0 && item.Children.All(Hides); }
 
         public static bool RingIn(DockConfig config) { return config.Roots.Any(HasRing); }
         private static bool HasRing(DockItem i) { return i.Kind == ItemKind.System && i.Target == GirAncora.Drives.Ring || i.Children.Any(HasRing); }

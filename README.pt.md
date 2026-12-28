@@ -77,6 +77,8 @@ Com **Aplicar automaticamente**, a disposição é usada assim que exatamente es
 
 Clique direito no centro: em **Adicionar > Servidores** introduz ligações de Ambiente de trabalho remoto e interfaces web ou importa ficheiros .rdp; também pode arrastá-los. Um visto ou uma cruz no ícone mostra se o servidor responde. Para isso, o GirAncora abre por instantes uma ligação à porta a cada 30 segundos, enquanto o dock está visível e alguém usa o PC. Pode desativar por item no menu de contexto. Uma sessão já aberta passa para a frente. O GirAncora não guarda palavras-passe.
 
+A **vista de servidores** (clique direito no centro > Adicionar > Mini ferramentas) mostra todos os servidores numa janela: tempo de resposta, última falha com a duração e histórico das últimas 24 horas, ordenados por local ou cliente e com nota. Os períodos sem verificação ficam visíveis como lacunas; com **Verificar continuamente** não há nenhuma enquanto o PC estiver ligado. Um grupo pode ser ligado de uma vez e o histórico guardado como CSV. As notas são guardadas sem encriptação nas definições, por isso não escreva palavras-passe.
+
 ## Partilhar docks e atualizar
 
 **Partilhar:** clique direito no centro, **Docks > Partilhar este dock**. O ficheiro `.girdock` contém entradas e ícones, mas não teclas, condições nem nomes de utilizador nos caminhos das entradas; os atalhos incluídos não são alterados. Para adicionar: **Adicionar dock de ficheiro** ou arraste o ficheiro para o dock. Antes, o GirAncora mostra o que cada entrada inicia.
@@ -139,6 +141,8 @@ Os itens e as definições ficam em `%APPDATA%\GirAncora`. Se houver uma pasta `
 ## Internet
 
 Só com o seu consentimento, o GirAncora pergunta ao GitHub uma vez por dia se há uma nova versão. Não instala nada sozinho nem envia dados de utilização. Também só com o seu consentimento, descarrega uma vez por dia as taxas de câmbio do Banco Central Europeu. Para o tempo, só se o ativar, a sua localização arredondada a cerca de 1 km é enviada ao MET Norway. Os calendários são pedidos apenas aos endereços que introduzir.
+
+Os servidores CalDAV e o Nextcloud só recebem tarefas, compromissos e notas se os configurar. O GirAncora contacta brevemente os servidores da dock e as partilhas de rede para mostrar se estão acessíveis; pode desativar por item e em **Definições > Funcionalidades**.
 
 ## Para empresas
 

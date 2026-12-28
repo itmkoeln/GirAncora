@@ -77,6 +77,8 @@ Pencerelerinizi yerleştirin, sonra ortaya sağ tıklayın: **Pencere düzenleri
 
 Merkeze sağ tıkla: **Ekle > Sunucular** altında Uzak Masaüstü bağlantılarını ve web arayüzlerini gir veya .rdp dosyalarını içe aktar; sürükleyip bırakmak da olur. Simgedeki onay işareti veya çarpı, sunucunun yanıt verip vermediğini gösterir. Bunun için GirAncora, dock görünürken ve bilgisayar kullanılırken her 30 saniyede bir bağlantı noktasına kısa bir bağlantı açar. Her öğe için sağ tıklama menüsünden kapatılabilir. Zaten açık olan oturum öne gelir. GirAncora parola kaydetmez.
 
+**Sunucu görünümü** (merkeze sağ tıkla > Ekle > Mini araçlar) tüm sunucuları tek pencerede gösterir: yanıt süresi, son kesinti ve süresi, son 24 saatin geçmişi; konuma veya müşteriye göre sıralı ve notlu. Denetlenmeyen süreler boşluk olarak kalır; **Sürekli denetle** açıkken bilgisayar çalıştığı sürece boşluk olmaz. Bir gruba tek seferde bağlanılabilir, geçmiş CSV olarak kaydedilebilir. Notlar ayarlarda şifrelenmeden saklanır, oraya parola yazma.
+
 ## Dock paylaşma ve güncelleme
 
 **Paylaşma:** ortaya sağ tıklayın, **Dock'lar > Bu dock'u paylaş**. `.girdock` dosyası girdileri ve simgeleri içerir; tuşları, koşulları ve girdi yollarındaki kullanıcı adlarını içermez, eklenen kısayol dosyaları değişmez. Eklemek için: **Dosyadan dock ekle** veya dosyayı dock'a sürükleyin. GirAncora önce her girdinin neyi başlattığını gösterir.
@@ -139,6 +141,8 @@ Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce, Türkçe ve Fransızca
 ## İnternet
 
 GirAncora yalnızca izninizle günde bir kez GitHub'a yeni sürüm olup olmadığını sorar. Kendiliğinden bir şey kurmaz ve kullanım verisi göndermez. Yine yalnızca izninizle, Avrupa Merkez Bankası döviz kurlarını günde bir kez indirir. Hava durumu için, yalnızca açarsanız, yaklaşık 1 km'ye yuvarlanan konumunuz MET Norway'e gönderilir. Takvimler yalnızca girdiğiniz adreslerden istenir.
+
+CalDAV sunucuları ve Nextcloud; görevleri, randevuları ve notları yalnızca sen kurarsan alır. GirAncora, erişilebilirliği göstermek için dock'taki sunuculara ve ağ paylaşımlarına kısaca bağlanır; bu, her öğe için ve **Ayarlar > Özellikler** altında kapatılabilir.
 
 ## Kuruluşlar için
 

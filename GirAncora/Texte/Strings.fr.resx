@@ -194,7 +194,7 @@
   <data name="TransferHint" xml:space="preserve"><value>Un seul fichier avec les éléments, les icônes et les paramètres.</value></data>
   <data name="Export" xml:space="preserve"><value>Exporter…</value></data>
   <data name="Import" xml:space="preserve"><value>Importer…</value></data>
-  <data name="ImportQuestion" xml:space="preserve"><value>Remplacer votre dock par celui-ci ? Il contient {0} éléments ({1}). Votre dock actuel est d’abord sauvegardé. N’importez que des fichiers de confiance : les éléments peuvent lancer n’importe quel programme.</value></data>
+  <data name="ImportQuestion" xml:space="preserve"><value>Remplacer votre dock par celui-ci ? Il contient {0} éléments ({1}). Votre dock actuel est d’abord sauvegardé. N’importez que des fichiers de confiance : les éléments peuvent lancer n’importe quel programme. Les icônes réseau et les droits d’administrateur ne sont pas repris des fichiers d’autrui.</value></data>
   <data name="ImportYes" xml:space="preserve"><value>Remplacer</value></data>
   <data name="NotADock" xml:space="preserve"><value>« {0} » n’est pas un fichier GirAncora lisible.</value></data>
   <data name="FolderNotWritable" xml:space="preserve"><value>« {0} » n’est pas accessible en écriture.</value></data>
@@ -731,6 +731,28 @@
   <data name="Advanced" xml:space="preserve"><value>Avancé</value></data>
   <data name="AdvancedOpen" xml:space="preserve"><value>déplié</value></data>
   <data name="ResetPage" xml:space="preserve"><value>Réinitialiser cette page</value></data>
+  <data name="ServerView" xml:space="preserve"><value>Vue des serveurs</value></data>
+  <data name="ServerWatchAll" xml:space="preserve"><value>Vérifier en continu</value></data>
+  <data name="ServerCsv" xml:space="preserve"><value>Enregistrer l’historique en CSV…</value></data>
+  <data name="ServerViewHint" xml:space="preserve"><value>La barre montre les dernières 24 heures : à mi-hauteur joignable, à pleine hauteur en panne, la ligne seule non vérifié. Sans « Vérifier en continu », GirAncora ne vérifie que lorsqu’un dock contenant le serveur ou cette fenêtre est ouvert et que quelqu’un utilise le PC. Un clic connecte, un clic droit ouvre le groupe et la note.</value></data>
+  <data name="ServerViewEmpty" xml:space="preserve"><value>Aucun serveur pour le moment. Créez-les par un clic droit sur le dock, sous Ajouter &gt; Serveurs.</value></data>
+  <data name="ServerNoSite" xml:space="preserve"><value>Sans groupe</value></data>
+  <data name="ServerSite" xml:space="preserve"><value>Site ou client</value></data>
+  <data name="ServerNote" xml:space="preserve"><value>Note</value></data>
+  <data name="ServerNoteHint" xml:space="preserve"><value>Pas de mots de passe : la note est enregistrée sans chiffrement.</value></data>
+  <data name="ServerDetails" xml:space="preserve"><value>Groupe et note…</value></data>
+  <data name="ServerConnect" xml:space="preserve"><value>Se connecter</value></data>
+  <data name="ServerConnectAll" xml:space="preserve"><value>Tout connecter</value></data>
+  <data name="ServerConnectAllAsk" xml:space="preserve"><value>Ouvrir {0} connexions à « {1} » en même temps ?</value></data>
+  <data name="ServerUnchecked" xml:space="preserve"><value>non vérifié</value></data>
+  <data name="ServerAtLeast" xml:space="preserve"><value>au moins {0}</value></data>
+  <data name="ServerDownSince" xml:space="preserve"><value>En panne depuis {0} ({1})</value></data>
+  <data name="ServerLastOutage" xml:space="preserve"><value>Dernière panne {0}, durée {1}</value></data>
+  <data name="ServerNoOutage" xml:space="preserve"><value>Aucune panne connue</value></data>
+  <data name="ServerDays" xml:space="preserve"><value>{0} j</value></data>
+  <data name="ServerCsvTime" xml:space="preserve"><value>Heure (5 minutes à partir de)</value></data>
+  <data name="ServerCsvMs" xml:space="preserve"><value>Temps de réponse (ms)</value></data>
+  <data name="FolderLoading" xml:space="preserve"><value>Lecture du dossier…</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorateur de fichiers</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc-notes</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculatrice</value></data>

@@ -159,11 +159,11 @@ namespace GirAncora
         {
             string key = !string.IsNullOrWhiteSpace(item.IconPath)
                 ? "i|" + Environment.ExpandEnvironmentVariables(item.IconPath)
-                : "t|" + item.ExpandedTarget;
+                : (item.Foreign ? "f|" : "t|") + item.ExpandedTarget;
             if (_cache.TryGetValue(key, out IconImage image)) return image;
             image = new IconImage();
             _cache[key] = image;
-            if (key.Length > 2 && !(key[0] == 't' && item.IsUrl) && !_queue.IsAddingCompleted)
+            if (key.Length > 2 && !(key[0] != 'i' && item.IsUrl) && !_queue.IsAddingCompleted)
                 _queue.Add(new KeyValuePair<string, IconImage>(key, image));
             return image;
         }
@@ -176,7 +176,7 @@ namespace GirAncora
             foreach (KeyValuePair<string, IconImage> job in _queue.GetConsumingEnumerable())
             {
                 Bitmap bmp = null;
-                try { bmp = LoadBest(job.Key.Substring(2), job.Key[0] == 'i'); }
+                try { bmp = job.Key[0] == 'f' ? LoadForeign(job.Key.Substring(2)) : LoadBest(job.Key.Substring(2), job.Key[0] == 'i'); }
                 catch (Exception ex) { System.Diagnostics.Debug.WriteLine("Symbol " + job.Key + ": " + ex.Message); }
                 if (bmp == null) continue;
                 IconImage target = job.Value;
@@ -185,6 +185,15 @@ namespace GirAncora
         }
 
         // ------------------------------------------------------------------ Quellen
+
+        /// <summary>Eintrag aus einer fremden Datei: nur, was auf diesem PC liegt. Nichts davon darf einen fremden Server ansprechen.</summary>
+        private static Bitmap LoadForeign(string path)
+        {
+            string ext = SafeExtension(path);
+            if (Paths.IsUnc(path) || ext == ".url") return null;
+            Bitmap bmp = ext == ".lnk" ? FromShortcut(path, true) : FromFile(path, 0, false);
+            return bmp == null ? null : Trim(bmp);
+        }
 
         internal static Bitmap LoadBest(string path, bool isIconPath)
         {
@@ -245,7 +254,7 @@ namespace GirAncora
         }
 
         /// <summary>Verknüpfung auflösen: eingetragenes Symbol, sonst Symbol der Zieldatei.</summary>
-        private static Bitmap FromShortcut(string path)
+        private static Bitmap FromShortcut(string path, bool localOnly = false)
         {
             Type type = Type.GetTypeFromProgID("WScript.Shell");
             if (type == null) return null;
@@ -259,7 +268,7 @@ namespace GirAncora
                 SplitIconLocation(icon, out string iconFile, out int index);
                 foreach (var candidate in new[] { Tuple.Create(iconFile, index), Tuple.Create(target, 0) })
                 {
-                    if (candidate.Item1.Length == 0 || !File.Exists(candidate.Item1)) continue;
+                    if (candidate.Item1.Length == 0 || localOnly && Paths.IsUnc(candidate.Item1) || !File.Exists(candidate.Item1)) continue;
                     string ext = SafeExtension(candidate.Item1);
                     if (ext == ".lnk") continue;
                     // Auch Symboldateien ohne übliche Endung (MSI) enthalten oft normale Ressourcen.

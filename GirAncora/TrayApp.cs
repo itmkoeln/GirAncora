@@ -48,6 +48,9 @@ namespace GirAncora
             Policy.Current.ApplyToMachine(LocalState.Current, firstRun);
             L.Apply(_config.Settings.Language);
             Features.Settings = () => _config.Settings;
+            ServersForm.Config = () => _config;
+            ServersForm.Save = () => _dock.SaveConfig();
+            ServerWatch.Load();
             _icons = new IconLoader(_ui);
             _docks = new DockGroup(_config, () =>
             {
@@ -76,7 +79,7 @@ namespace GirAncora
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _docks.ShowAll(); };
 
-            _hotkey.Pressed += id => { if (id == TaskKey) TaskForm.Open(true); else if (id == MoveKey) WindowPlacer.ToNextMonitor(); else if (id >= LayoutKey) { if (id - LayoutKey < Layouts.All.Count) _docks.AtMouse.ApplyLayout(Layouts.All[id - LayoutKey]); } else if (id == 1) _docks.Toggle(); else _docks.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
+            _hotkey.Pressed += id => { if (id == TaskKey) TaskForm.Open(true); else if (id == MoveKey) WindowPlacer.ToNextMonitor(); else if (id >= LayoutKey) { if (id - LayoutKey < Layouts.Active.Count) _docks.AtMouse.ApplyLayout(Layouts.Active[id - LayoutKey]); } else if (id == 1) _docks.Toggle(); else _docks.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
             _switcher = new DockSwitcher(() => _config, _ui, id =>
             {
                 // Bei Docks auf mehreren Monitoren folgen nur die, die auf "automatisch" stehen.
@@ -99,7 +102,8 @@ namespace GirAncora
             _daily.Tick += (s, e) => { CheckUpdates(); ShowTip(); };
             _policyTimer = new System.Threading.Timer(CheckPolicy, null, TimeSpan.FromMinutes(10), TimeSpan.FromMinutes(10));
             _daily.Start();
-            _minute.Tick += (s, e) => { if (Layouts.All.Any(l => l.Time != null)) _docks.RunSchedule(); };
+            _minute.Tick += (s, e) => { if (LocalState.Current.WatchServers) ServerWatch.Want(Servers.All(_config).Select(i => i.Check), true); ServerWatch.SaveIfDue(); };
+            _minute.Tick += (s, e) => { if (Layouts.Active.Any(l => l.Time != null)) _docks.RunSchedule(); };
             _minute.Start();
             _screens.Tick += (s, e) => { if (_dock.DialogOpen) return; _screens.Stop(); if (_dock.IsDisposed) return; _docks.Arrange(); string now = MonitorSet(); if (now == _monitorsBefore) return; _monitorsBefore = now; _docks.AutoLayout(); };
             _monitorsBefore = MonitorSet();
@@ -184,9 +188,9 @@ namespace GirAncora
                     _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", keys[i].ToString()), ToolTipIcon.Warning);
             if (TaskStore.Allowed) RegisterExtra(TaskKey, DockAction.NewTask);
             if (Screen.AllScreens.Length > 1) RegisterExtra(MoveKey, DockAction.NextMonitor);
-            for (int i = 0; i < Layouts.All.Count; i++)
-                if (!_hotkey.Register(LayoutKey + i, Layouts.All[i].Shortcut))
-                    _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", Layouts.All[i].Shortcut.ToString()), ToolTipIcon.Warning);
+            for (int i = 0; i < Layouts.Active.Count; i++)
+                if (!_hotkey.Register(LayoutKey + i, Layouts.Active[i].Shortcut))
+                    _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", Layouts.Active[i].Shortcut.ToString()), ToolTipIcon.Warning);
         }
 
         /// <summary>Ist nur die Voreinstellung belegt, stört eine Warnung mehr, als sie nützt.</summary>
@@ -205,6 +209,7 @@ namespace GirAncora
             _tray.ContextMenuStrip = BuildMenu();
             oldMenu?.Dispose();
             ApplyTriggers();
+            NoteStore.Apply();
             _docks.Each(d => d.SettingsChanged());
             _ui.Post(_ => { if (!_dock.IsDisposed) _docks.Arrange(); }, null); // erst nach dem Dialog, der gerade noch offen sein kann
         }
@@ -288,6 +293,7 @@ namespace GirAncora
             SystemEvents.DisplaySettingsChanged -= OnScreensChanged;
             SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
             NoteStore.Save();
+            ServerWatch.Save();
             _policyTimer.Dispose();
             _switcher.Dispose();
             _daily.Dispose();

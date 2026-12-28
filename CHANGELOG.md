@@ -2,6 +2,14 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.25.0 (2026-12-29, intern)
+
+- Server-Ansicht: alle Server in einem Fenster mit Antwortzeit, letztem Ausfall und Verlauf der letzten 24 Stunden, nach Standort oder Kunde geordnet, mit Notiz und Export als CSV. Eine Gruppe lässt sich auf einmal verbinden / Server view: all servers in one window with response time, last outage and the last 24 hours, sorted by site or customer, with notes and CSV export. A group can be connected all at once
+- Die Einstellungen dieses PCs haben jetzt eine Sicherungskopie. Eine beschädigte Datei führt nicht mehr dazu, dass GirAncora bei null anfängt / The settings of this PC now have a backup copy. A damaged file no longer makes GirAncora start from scratch
+- Abgeschaltete Funktionen sind wirklich aus: Server und Zettel verschwinden und Prüfungen und Abgleich ruhen, Layouts reagieren nicht mehr auf Tasten, Suche oder Zeitplan. Wieder eingeschaltet, ist alles wie vorher / Features you turn off are really off: servers and notes disappear, checks and sync pause, and layouts no longer react to shortcuts, search or schedules. Turn them on again and everything is back as before
+- Aus fremden Dock-Dateien übernimmt GirAncora keine Symbole aus dem Netzwerk und keine Administratorrechte mehr / GirAncora no longer takes over network icons or administrator rights from other people's dock files
+- Nicht erreichbare Netzlaufwerke halten das Dock nicht mehr auf / Network drives that cannot be reached no longer hold up the dock
+
 ## 1.24.0 (2026-12-28)
 
 - Laufwerke im Dock: als Symbol mit eigenem Ring, USB-Laufwerke von selbst beim Einstecken oder einzeln angeheftet. Ab Werk ist nichts davon an; nach dem Update fragt GirAncora einmal, was du möchtest / Drives in the dock: as an icon with its own ring, USB drives by themselves when plugged in, or pinned one by one. None of this is on by default; after the update, GirAncora asks once what you want

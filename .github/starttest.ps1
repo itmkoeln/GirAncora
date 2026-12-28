@@ -937,6 +937,30 @@ if ((Eintrag 'Netz da').Current.HelpText -ne (Text 'de' 'ServerDown')) { Mangel 
 $vorher = @(Get-Process mstsc -ErrorAction Ignore).Count; Klick (Eintrag 'Sitzung'); Start-Sleep 2; $nachher = @(Get-Process mstsc -ErrorAction Ignore).Count; Write-Host "Sitzung: $vorher, danach $nachher, vorn $(Vorn) von $($sitzung.Id)"
 if ($nachher -ne $vorher -or (Vorn) -ne $sitzung.Id) { Bild 'server-2-sitzung'; InsLog 'server-2-sitzung'; Mangel 'Die offene Remotedesktop-Sitzung wird nicht nach vorn geholt.' } else { Write-Host 'OK: offene Sitzung' }
 Get-Process mstsc -ErrorAction Ignore | Stop-Process -Force
+# Server-Ansicht, beschädigte Einstellungen, Funktion abgeschaltet, Hinweise auf fremde Server im Import
+Beenden; Lokal '<WatchServers>true</WatchServers>'
+$lauscher = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 8765); $lauscher.Start()
+$kunde = '<DockItem Kind="Shortcut" Name="Alpha" Check="127.0.0.1:8765" Site="Hamburg" Note="Ansprechpartner Peters"><Target>http://127.0.0.1:8765</Target></DockItem><DockItem Kind="Shortcut" Name="Beta" Check="127.0.0.1:9" Site="Hamburg"><Target>http://127.0.0.1:9</Target></DockItem><DockItem Kind="Shortcut" Name="Gamma" Check="127.0.0.1:8765"><Target>http://127.0.0.1:8765/g</Target></DockItem>'
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children><DockItem Kind=`"System`" Name=`"Server-Ansicht`"><Target>ServerView</Target></DockItem>$kunde<DockItem Kind=`"Shortcut`" Name=`"Rechner`"><Target>C:\Windows\System32\calc.exe</Target></DockItem></Children></Root></GirAncora>" -Encoding utf8
+Starten; $ui = Oberflaeche; Druecken 'Server-Ansicht'; Start-Sleep 14
+$h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'ServerView'))
+if ($h -eq [IntPtr]::Zero) { Mangel 'Die Server-Ansicht geht nicht auf.' } else {
+    Pruefen 'server-5-ansicht'; InsLog 'server-5-ansicht'
+    $zeilen = @([Windows.Automation.AutomationElement]::FromHandle($h).FindAll('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Button)) | ForEach-Object { $_.Current.Name })
+    Write-Host "Server-Ansicht: $($zeilen -join ' | ')"
+    if (-not ($zeilen -match "^Alpha, $([regex]::Escape((Text 'de' 'ServerUp'))), .* ms") -or -not ($zeilen -match "^Beta, $([regex]::Escape((Text 'de' 'ServerDown')))")) { Mangel 'Die Server-Ansicht zeigt den falschen Stand.' } else { Write-Host 'OK: Server-Ansicht' }
+    if (-not ($zeilen -match 'Alle verbinden Hamburg')) { Mangel 'Die Gruppe in der Server-Ansicht fehlt.' }
+    [Test.Maus]::SendMessage($h, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
+}
+Start-Process $prozess.Path -ArgumentList '--quit' -Wait; if (-not $prozess.WaitForExit(15000)) { Mangel 'GirAncora beendet sich nicht auf --quit.'; Beenden }
+$verlauf = Join-Path $lokal 'Server.txt'
+if (-not (Test-Path $verlauf) -or (Get-Content $verlauf -Raw) -notmatch "S\t127\.0\.0\.1:9\t[1-9]") { Mangel 'Der Verlauf der Server wurde nicht gespeichert.' } else { Write-Host 'OK: Verlauf gespeichert' }
+$oertlich = Join-Path $lokal 'Local.xml'; Lokal '<ActiveDock>merker</ActiveDock>'; Copy-Item $oertlich "$oertlich.bak" -Force; Set-Content $oertlich '<LocalState><Setup' -Encoding utf8
+$xml = (Get-Content $datei -Raw) -replace '<Language>de</Language>', '<Language>de</Language><FeaturesOff>Servers</FeaturesOff>'; Set-Content $datei $xml -Encoding utf8
+Starten; $namen = Namen; Write-Host "Ohne Server: $($namen -join ' | ')"; Bild 'server-6-aus'
+if (-not (Test-Path "$oertlich.defekt") -or (Get-Content $oertlich -Raw) -match '<Setup$') { Mangel 'Eine beschädigte Local.xml wird nicht aus der Sicherung wiederhergestellt.' } else { Write-Host 'OK: Local.xml aus der Sicherung' }
+if (($namen -match 'Alpha|Beta|Gamma|Server-Ansicht') -or -not ($namen -match 'Rechner')) { Mangel 'Abgeschaltete Server stehen noch im Dock.' } else { Write-Host 'OK: Server abgeschaltet' }
+Remove-Item "$oertlich.bak", "$oertlich.defekt", $verlauf -Force -ErrorAction Ignore; $lauscher.Stop(); Beenden; Lokal ''; Set-Content $datei ($xml -replace '<FeaturesOff>.*?</FeaturesOff>', '') -Encoding utf8; Starten
 MenueMitte '{HOME}{RIGHT}{DOWN}{DOWN}{DOWN}{DOWN}{ENTER}'; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'ServerTitle'))
 if ($h -eq [IntPtr]::Zero) { Bild 'server-3-dialog'; InsLog 'server-3-dialog'; Mangel 'Der Dialog für Server geht nicht auf.'; Zu } else {
     Tippen 'srv77:3390'; Pruefen 'server-3-dialog'; InsLog 'server-3-dialog'; Tippen '{ENTER}'; Start-Sleep 2

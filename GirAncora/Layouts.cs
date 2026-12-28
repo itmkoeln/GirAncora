@@ -63,6 +63,8 @@ namespace GirAncora
         private static int _running;
 
         public static List<WindowLayout> All => LocalState.Current.Layouts;
+        /// <summary>Für Tasten, Suche und Automatik: leer, solange die Funktion abgeschaltet ist.</summary>
+        public static List<WindowLayout> Active => Features.On(Features.Layouts) ? All : new List<WindowLayout>();
         public static WindowLayout Of(string target) { return target != null && target.StartsWith(Prefix, StringComparison.Ordinal) ? All.Find(l => Prefix + l.Id == target) : null; }
         public static bool Is(string target) { return target != null && target.StartsWith(Prefix, StringComparison.Ordinal); }
         public static DockItem Item(WindowLayout l) { return new DockItem { Kind = ItemKind.System, Name = l.Name, Target = Prefix + l.Id }; }

@@ -71,7 +71,7 @@ namespace GirAncora
         {
             var wanted = new List<KeyValuePair<DockItem, Identity>>();
             lock (Known)
-                foreach (DockItem item in items.Where(i => i.Kind == ItemKind.Shortcut && !i.IsUrl))
+                foreach (DockItem item in items.Where(i => i.Kind == ItemKind.Shortcut && !i.IsUrl && !i.Foreign))
                 {
                     string key = item.ExpandedTarget + "|" + item.Arguments;
                     if (!Known.TryGetValue(key, out Identity id)) Known[key] = id = Resolve(item); // Verknüpfungen nur einmal auflösen
