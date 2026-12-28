@@ -287,7 +287,7 @@ namespace GirAncora
 
         public static string Bytes(long b)
         {
-            string[] units = { "KB", "MB", "GB", "TB", "PB" };
+            string[] units = L.Culture.TwoLetterISOLanguageName == "fr" ? new[] { "Ko", "Mo", "Go", "To", "Po" } : new[] { "KB", "MB", "GB", "TB", "PB" };
             double n = b / 1024.0; int u = 0;
             while (n >= 1000 && u < units.Length - 1) { n /= 1024; u++; }
             return n.ToString(n < 10 ? "0.#" : "0", L.Culture) + " " + units[u];

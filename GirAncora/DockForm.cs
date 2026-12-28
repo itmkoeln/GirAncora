@@ -2342,7 +2342,7 @@ namespace GirAncora
             {
                 Volume v = Drives.Of(item);
                 if (v == null || !v.Ready) opacity *= 0.45f;
-                else if (v.Total > 0) { DrawFreeSpace(g, v, box, opacity); size *= 0.74f; box = new RectangleF(pos.X - size / 2, pos.Y - size / 2, size, size); crisp = false; }
+                else if (v.Total > 0) { DrawFreeSpace(g, v, box, opacity); size *= 0.66f; box = new RectangleF(pos.X - size / 2, pos.Y - size / 2, size, size); crisp = false; }
             }
             if (item.Preview != null) { DrawPreview(g, item, box, opacity); return; }
             if (!ownIcon && DrawBuiltIn(g, item, box, opacity)) return;
