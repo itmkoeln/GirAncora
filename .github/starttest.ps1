@@ -957,7 +957,7 @@ $verlauf = Join-Path $lokal 'Server.txt'
 if (-not (Test-Path $verlauf) -or (Get-Content $verlauf -Raw) -notmatch "S\t127\.0\.0\.1:9\t[1-9]") { Mangel 'Der Verlauf der Server wurde nicht gespeichert.' } else { Write-Host 'OK: Verlauf gespeichert' }
 $oertlich = Join-Path $lokal 'Local.xml'; Lokal '<ActiveDock>merker</ActiveDock>'; Copy-Item $oertlich "$oertlich.bak" -Force; Set-Content $oertlich '<LocalState><Setup' -Encoding utf8
 $xml = (Get-Content $datei -Raw) -replace '<Language>de</Language>', '<Language>de</Language><FeaturesOff>Servers</FeaturesOff>'; Set-Content $datei $xml -Encoding utf8
-Starten; $namen = Namen; Write-Host "Ohne Server: $($namen -join ' | ')"; Bild 'server-6-aus'
+Starten; $ui = Oberflaeche; $namen = Namen; Write-Host "Ohne Server: $($namen -join ' | ')"; Bild 'server-6-aus'
 if (-not (Test-Path "$oertlich.defekt") -or (Get-Content $oertlich -Raw) -match '<Setup$') { Mangel 'Eine beschädigte Local.xml wird nicht aus der Sicherung wiederhergestellt.' } else { Write-Host 'OK: Local.xml aus der Sicherung' }
 if (($namen -match 'Alpha|Beta|Gamma|Server-Ansicht') -or -not ($namen -match 'Rechner')) { Mangel 'Abgeschaltete Server stehen noch im Dock.' } else { Write-Host 'OK: Server abgeschaltet' }
 Remove-Item "$oertlich.bak", "$oertlich.defekt", $verlauf -Force -ErrorAction Ignore; $lauscher.Stop(); Beenden; Lokal ''; Set-Content $datei ($xml -replace '<FeaturesOff>.*?</FeaturesOff>', '') -Encoding utf8; Starten
