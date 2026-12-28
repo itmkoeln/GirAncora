@@ -673,6 +673,64 @@
   <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
   <data name="GalleryOthers" xml:space="preserve"><value>Klasikler</value></data>
   <data name="GalleryChosen" xml:space="preserve"><value>seçili</value></data>
+  <data name="Drives" xml:space="preserve"><value>Sürücüler</value></data>
+  <data name="DrivesMenu" xml:space="preserve"><value>Sürücüler…</value></data>
+  <data name="DrivesRing" xml:space="preserve"><value>Dock’ta “Sürücüler” simgesi</value></data>
+  <data name="DrivesUsb" xml:space="preserve"><value>USB sürücülerini takıldığında göster</value></data>
+  <data name="DrivesUsbDock" xml:space="preserve"><value>Bu dock’ta</value></data>
+  <data name="DrivesPinHint" xml:space="preserve"><value>Tek bir sürücüyü sabitlemek için ona sağ tıkla.</value></data>
+  <data name="DriveClickText" xml:space="preserve"><value>Bir sürücüye tıklama</value></data>
+  <data name="DriveClickExplorer" xml:space="preserve"><value>Gezgin’de aç</value></data>
+  <data name="DriveWarnText" xml:space="preserve"><value>Boş alan şundan azsa uyar (%)</value></data>
+  <data name="DrivesWhich" xml:space="preserve"><value>Bu sürücüleri göster</value></data>
+  <data name="DrivesWhichHint" xml:space="preserve"><value>GirAncora USB sürücülerini harfi değişse bile aygıttan tanır.</value></data>
+  <data name="DrivesShares" xml:space="preserve"><value>Harfi olmayan paylaşımlar</value></data>
+  <data name="DrivesSharesHint" xml:space="preserve"><value>Her satıra bir tane, örneğin \\nas\veri. GirAncora harfi olan ağ sürücülerini kendisi bulur.</value></data>
+  <data name="DrivesAutoHide" xml:space="preserve"><value>Kendiliğinden gizle</value></data>
+  <data name="HideFixed" xml:space="preserve"><value>Dahili diskler</value></data>
+  <data name="HideCards" xml:space="preserve"><value>Boş kart okuyucular</value></data>
+  <data name="HideDiscs" xml:space="preserve"><value>Disksiz DVD sürücüleri</value></data>
+  <data name="HideFloppyText" xml:space="preserve"><value>Disket sürücüleri</value></data>
+  <data name="HideOffline" xml:space="preserve"><value>Bağlı olmayan ağ sürücüleri</value></data>
+  <data name="DrivesHidden" xml:space="preserve"><value>Gizlenenleri göster ({0})</value></data>
+  <data name="DrivesNone" xml:space="preserve"><value>Gösterilecek sürücü yok</value></data>
+  <data name="DrivesLooking" xml:space="preserve"><value>Sürücüler aranıyor…</value></data>
+  <data name="DrivesSettings" xml:space="preserve"><value>Sürücü ayarları…</value></data>
+  <data name="DriveUsb" xml:space="preserve"><value>USB sürücüsü</value></data>
+  <data name="DriveCard" xml:space="preserve"><value>Kart okuyucu</value></data>
+  <data name="DriveOptical" xml:space="preserve"><value>DVD sürücüsü</value></data>
+  <data name="DriveFloppy" xml:space="preserve"><value>Disket sürücüsü</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Ağ sürücüsü</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Yerel disk</value></data>
+  <data name="DriveAway" xml:space="preserve"><value>bağlı değil</value></data>
+  <data name="DriveOffline" xml:space="preserve"><value>erişilemiyor</value></data>
+  <data name="DriveEmpty" xml:space="preserve"><value>ortam takılı değil</value></data>
+  <data name="DriveFree" xml:space="preserve"><value>{1} içinde {0} boş</value></data>
+  <data name="DriveEject" xml:space="preserve"><value>Çıkar</value></data>
+  <data name="DriveEjecting" xml:space="preserve"><value>Çıkarılıyor…</value></data>
+  <data name="DriveSafe" xml:space="preserve"><value>“{0}” çıkarılabilir</value></data>
+  <data name="DriveBusy" xml:space="preserve"><value>“{0}” hâlâ kullanılıyor</value></data>
+  <data name="DriveBlockedBy" xml:space="preserve"><value>Bu programda hâlâ açık bir şey var: {0}. Oradaki dosyaları kapat ve tekrar dene.</value></data>
+  <data name="DriveBlocked" xml:space="preserve"><value>Windows sürücüyü henüz bırakmadı ve bir program adı vermiyor. Çoğu zaman bir pencere veya dosya hâlâ açıktır.</value></data>
+  <data name="DriveRetry" xml:space="preserve"><value>Tekrar dene</value></data>
+  <data name="DriveReconnect" xml:space="preserve"><value>Yeniden bağlan</value></data>
+  <data name="DriveConnecting" xml:space="preserve"><value>Bağlanıyor…</value></data>
+  <data name="DriveConnected" xml:space="preserve"><value>{0} bağlandı</value></data>
+  <data name="DriveRename" xml:space="preserve"><value>Dock’ta yeniden adlandır…</value></data>
+  <data name="DrivePin" xml:space="preserve"><value>Dock’a sabitle</value></data>
+  <data name="DrivePinned" xml:space="preserve"><value>“{0}” içine sabitlendi</value></data>
+  <data name="DriveHide" xml:space="preserve"><value>Bu sürücüyü gizle</value></data>
+  <data name="DriveUnhide" xml:space="preserve"><value>Bu sürücüyü her zaman göster</value></data>
+  <data name="PageFeatures" xml:space="preserve"><value>Özellikler</value></data>
+  <data name="FeaturesTitle" xml:space="preserve"><value>Neleri kullanmak istersin?</value></data>
+  <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora artık sürücüleri de gösterebiliyor. Buraya tıkla ve ne istediğini seç.</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Yeni: sürücüler</value></data>
+  <data name="FeaturesAll" xml:space="preserve"><value>Özellikler</value></data>
+  <data name="FeaturesHint" xml:space="preserve"><value>Kapattıkların dock’tan, menülerden ve ayarlardan kaybolur. Hiçbir şey silinmez. Bunu istediğin zaman Ayarlar &gt; Özellikler altında değiştirebilirsin.</value></data>
+  <data name="FeatureHelpers" xml:space="preserve"><value>Zamanlayıcı, notlar, renk seçici ve cetvel</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Gelişmiş</value></data>
+  <data name="AdvancedOpen" xml:space="preserve"><value>genişletildi</value></data>
+  <data name="ResetPage" xml:space="preserve"><value>Bu sayfayı sıfırla</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

@@ -47,6 +47,7 @@ namespace GirAncora
             Policy.Current.ApplyTo(_config.Settings, firstRun);
             Policy.Current.ApplyToMachine(LocalState.Current, firstRun);
             L.Apply(_config.Settings.Language);
+            Features.Settings = () => _config.Settings;
             _icons = new IconLoader(_ui);
             _docks = new DockGroup(_config, () =>
             {
@@ -112,8 +113,13 @@ namespace GirAncora
                 if (!startHidden && !LocalState.Current.SetupDone) _dock.RunSetup(firstRun);
                 if (LocalState.Current.TourSeen != TourForm.Edition)
                 {
-                    if (!startHidden) _dock.ShowTour();
+                    if (!startHidden) { _dock.ShowTour(); if (LocalState.Current.FeaturesSeen != Features.Edition) _dock.AskFeatures(); }
                     else { _balloonClick = _dock.ShowTour; _tray.ShowBalloonTip(12000, L.T("TourTitle"), L.T("TourOffer"), ToolTipIcon.Info); }
+                }
+                else if (LocalState.Current.FeaturesSeen != Features.Edition)
+                {
+                    if (!startHidden) _dock.AskFeatures();
+                    else { _balloonClick = _dock.AskFeatures; _tray.ShowBalloonTip(12000, L.T("FeaturesTitle"), L.T("FeaturesOffer"), ToolTipIcon.Info); }
                 }
                 CheckUpdates();
             }, null);

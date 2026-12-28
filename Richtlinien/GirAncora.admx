@@ -75,6 +75,12 @@
       <enabledValue><decimal value="1" /></enabledValue>
       <disabledValue><delete /></disabledValue>
     </policy>
+    <policy name="DisableDrives" class="Both" displayName="$(string.DisableDrives)" explainText="$(string.DisableDrives_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableDrives">
+      <parentCategory ref="Features" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><delete /></disabledValue>
+    </policy>
     <policy name="DisableDataFolder" class="Both" displayName="$(string.DisableDataFolder)" explainText="$(string.DisableDataFolder_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableDataFolder">
       <parentCategory ref="Features" />
       <supportedOn ref="Win10" />
@@ -124,6 +130,7 @@
         <item displayName="$(string.Language_en)"><value><string>en</string></value></item>
         <item displayName="$(string.Language_es)"><value><string>es</string></value></item>
         <item displayName="$(string.Language_it)"><value><string>it</string></value></item>
+        <item displayName="$(string.Language_fr)"><value><string>fr</string></value></item>
         <item displayName="$(string.Language_pt)"><value><string>pt</string></value></item>
         <item displayName="$(string.Language_tr)"><value><string>tr</string></value></item>
       </enum></elements>
@@ -147,6 +154,22 @@
       <disabledValue><decimal value="0" /></disabledValue>
     </policy>
     <policy name="Setup" class="Both" displayName="$(string.Setup)" explainText="$(string.Setup_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" valueName="Setup">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="HiddenDrives" class="Both" displayName="$(string.HiddenDrives)" explainText="$(string.HiddenDrives_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" presentation="$(presentation.HiddenDrives)">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <elements><text id="HiddenDrives" valueName="HiddenDrives" required="true" expandable="true" maxLength="1000" /></elements>
+    </policy>
+    <policy name="NetShares" class="Both" displayName="$(string.NetShares)" explainText="$(string.NetShares_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" presentation="$(presentation.NetShares)">
+      <parentCategory ref="Settings" />
+      <supportedOn ref="Win10" />
+      <elements><text id="NetShares" valueName="NetShares" required="true" expandable="true" maxLength="1000" /></elements>
+    </policy>
+    <policy name="UsbAppears" class="Both" displayName="$(string.UsbAppears)" explainText="$(string.UsbAppears_Hilfe)" key="Software\Policies\itmkoeln\GirAncora\Settings" valueName="UsbAppears">
       <parentCategory ref="Settings" />
       <supportedOn ref="Win10" />
       <enabledValue><decimal value="1" /></enabledValue>

@@ -1,0 +1,751 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppRunning" xml:space="preserve"><value>GirAncora est lancé</value></data>
+  <data name="AppRunningText" xml:space="preserve"><value>Ouvrez-le avec {0} ou avec cette icône.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Erreur inattendue :</value></data>
+  <data name="ShowDock" xml:space="preserve"><value>Afficher le dock</value></data>
+  <data name="SettingsMenu" xml:space="preserve"><value>Paramètres…</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>GirAncora – Paramètres</value></data>
+  <data name="OpenDataFolder" xml:space="preserve"><value>Ouvrir le dossier de données</value></data>
+  <data name="Exit" xml:space="preserve"><value>Quitter</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Quitter GirAncora</value></data>
+  <data name="AboutMenu" xml:space="preserve"><value>À propos et licences…</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>À propos et licences</value></data>
+  <data name="HotkeyTakenTitle" xml:space="preserve"><value>Raccourci déjà utilisé</value></data>
+  <data name="HotkeyTaken" xml:space="preserve"><value>{0} est déjà utilisé par un autre programme. Veuillez le modifier dans les paramètres.</value></data>
+  <data name="ConfigFromBackup" xml:space="preserve"><value>La configuration n’a pas pu être lue. La dernière sauvegarde a été chargée.</value></data>
+  <data name="ConfigReset" xml:space="preserve"><value>La configuration n’a pas pu être lue. Le dock démarre avec les éléments par défaut ; l’ancien fichier se trouve dans le dossier de données sous le nom « {0} ».</value></data>
+  <data name="ConfigSaveFailed" xml:space="preserve"><value>La configuration n’a pas pu être enregistrée.</value></data>
+  <data name="Transparency" xml:space="preserve"><value>Transparence</value></data>
+  <data name="ShowAllInExplorer" xml:space="preserve"><value>Tout afficher dans l’Explorateur</value></data>
+  <data name="OneLevelUp" xml:space="preserve"><value>Niveau supérieur</value></data>
+  <data name="DropFilesHere" xml:space="preserve"><value>Glissez des fichiers ici</value></data>
+  <data name="AddFailed" xml:space="preserve"><value>« {0} » n’a pas pu être ajouté.</value></data>
+  <data name="Open" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="RunAsAdmin" xml:space="preserve"><value>Exécuter en tant qu’administrateur</value></data>
+  <data name="ShowInExplorer" xml:space="preserve"><value>Afficher dans l’Explorateur</value></data>
+  <data name="ChangeIcon" xml:space="preserve"><value>Changer l’icône…</value></data>
+  <data name="PropertiesMenu" xml:space="preserve"><value>Propriétés…</value></data>
+  <data name="Properties" xml:space="preserve"><value>Propriétés</value></data>
+  <data name="Remove" xml:space="preserve"><value>Retirer</value></data>
+  <data name="AddAppMenu" xml:space="preserve"><value>Application installée…</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Ajouter une application installée</value></data>
+  <data name="AddFileMenu" xml:space="preserve"><value>Fichier ou programme…</value></data>
+  <data name="AddFile" xml:space="preserve"><value>Ajouter un fichier ou un programme</value></data>
+  <data name="AddFolderMenu" xml:space="preserve"><value>Dossier…</value></data>
+  <data name="AddUrlMenu" xml:space="preserve"><value>Adresse web…</value></data>
+  <data name="AddUrl" xml:space="preserve"><value>Ajouter une adresse web</value></data>
+  <data name="NewGroupMenu" xml:space="preserve"><value>Groupe…</value></data>
+  <data name="NewGroup" xml:space="preserve"><value>Nouveau groupe</value></data>
+  <data name="Group" xml:space="preserve"><value>Groupe</value></data>
+  <data name="Hide" xml:space="preserve"><value>Masquer</value></data>
+  <data name="LiveFolderHint" xml:space="preserve"><value>Le contenu de ce dossier apparaît dans le dock et reste toujours à jour.</value></data>
+  <data name="RemoveGroupQuestion" xml:space="preserve"><value>Retirer du dock le groupe « {0} » ({1} éléments) ?</value></data>
+  <data name="RemoveQuestion" xml:space="preserve"><value>Retirer « {0} » du dock ?</value></data>
+  <data name="RemoveNote" xml:space="preserve"><value>Les fichiers et les programmes eux-mêmes sont conservés.</value></data>
+  <data name="NoTarget" xml:space="preserve"><value>Aucune cible n’est définie pour « {0} ».</value></data>
+  <data name="StartFailed" xml:space="preserve"><value>« {0} » n’a pas pu être lancé.</value></data>
+  <data name="PickIconTitle" xml:space="preserve"><value>Choisir une icône pour « {0} »</value></data>
+  <data name="FilterIcons" xml:space="preserve"><value>Icônes, images et programmes</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>Tous les fichiers</value></data>
+  <data name="FilterPrograms" xml:space="preserve"><value>Programmes</value></data>
+  <data name="FilterImages" xml:space="preserve"><value>Images</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Add" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="Name" xml:space="preserve"><value>Nom</value></data>
+  <data name="Folder" xml:space="preserve"><value>Dossier</value></data>
+  <data name="Target" xml:space="preserve"><value>Cible</value></data>
+  <data name="Arguments" xml:space="preserve"><value>Arguments</value></data>
+  <data name="WorkingFolder" xml:space="preserve"><value>Dossier de travail</value></data>
+  <data name="CustomIcon" xml:space="preserve"><value>Icône personnalisée</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Toujours exécuter en tant qu’administrateur</value></data>
+  <data name="IconHint" xml:space="preserve"><value>Sans icône personnalisée, la plus grande icône du programme est utilisée.</value></data>
+  <data name="EnterTarget" xml:space="preserve"><value>Veuillez indiquer une cible.</value></data>
+  <data name="AppPickerHint" xml:space="preserve"><value>Recherchez, puis choisissez une ou plusieurs applications (Ctrl+clic) :</value></data>
+  <data name="AppPickerEmpty" xml:space="preserve"><value>Windows n’a pas fourni de liste d’applications. Veuillez utiliser « Ajouter un fichier ou un programme ».</value></data>
+  <data name="PageLook" xml:space="preserve"><value>Apparence</value></data>
+  <data name="PageLayout" xml:space="preserve"><value>Disposition</value></data>
+  <data name="PageControl" xml:space="preserve"><value>Utilisation</value></data>
+  <data name="Language" xml:space="preserve"><value>Langue</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>Comme Windows</value></data>
+  <data name="Shape" xml:space="preserve"><value>Forme</value></data>
+  <data name="ShapeCircle" xml:space="preserve"><value>Cercle</value></data>
+  <data name="ShapeEllipse" xml:space="preserve"><value>Ovale</value></data>
+  <data name="ShapeSpiral" xml:space="preserve"><value>Spirale</value></data>
+  <data name="IconSize" xml:space="preserve"><value>Taille des icônes (px)</value></data>
+  <data name="InnerRadius" xml:space="preserve"><value>Rayon intérieur (px)</value></data>
+  <data name="IconSpacing" xml:space="preserve"><value>Espacement des icônes (px)</value></data>
+  <data name="RingSpacing" xml:space="preserve"><value>Espacement des anneaux (px)</value></data>
+  <data name="OvalWidth" xml:space="preserve"><value>Largeur de l’ovale (%)</value></data>
+  <data name="CounterRotate" xml:space="preserve"><value>Faire tourner un anneau sur deux en sens inverse</value></data>
+  <data name="Colors" xml:space="preserve"><value>Couleurs</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Sombre</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Clair</value></data>
+  <data name="ThemeCustom" xml:space="preserve"><value>Couleurs personnalisées</value></data>
+  <data name="CustomBackground" xml:space="preserve"><value>Fond personnalisé</value></data>
+  <data name="CustomAccent" xml:space="preserve"><value>Accent personnalisé</value></data>
+  <data name="BackgroundImage" xml:space="preserve"><value>Image de fond</value></data>
+  <data name="Labels" xml:space="preserve"><value>Libellés</value></data>
+  <data name="LabelsHover" xml:space="preserve"><value>Au passage de la souris</value></data>
+  <data name="Always" xml:space="preserve"><value>Toujours</value></data>
+  <data name="Never" xml:space="preserve"><value>Jamais</value></data>
+  <data name="CheckContrast" xml:space="preserve"><value>Vérifier la lisibilité sur l’arrière-plan</value></data>
+  <data name="Animations" xml:space="preserve"><value>Animations (toujours désactivées en Bureau à distance)</value></data>
+  <data name="KeyCtrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="KeyShift" xml:space="preserve"><value>Maj</value></data>
+  <data name="KeySpace" xml:space="preserve"><value>Espace</value></data>
+  <data name="MiddleButton" xml:space="preserve"><value>Bouton central de la souris</value></data>
+  <data name="DoNotUse" xml:space="preserve"><value>Ne pas utiliser</value></data>
+  <data name="OpensDock" xml:space="preserve"><value>Ouvre le dock</value></data>
+  <data name="CtrlOpensDock" xml:space="preserve"><value>Avec Ctrl, ouvre le dock</value></data>
+  <data name="ScreenEdge" xml:space="preserve"><value>Bord de l’écran</value></data>
+  <data name="EdgeLeft" xml:space="preserve"><value>Gauche</value></data>
+  <data name="EdgeRight" xml:space="preserve"><value>Droite</value></data>
+  <data name="EdgeTop" xml:space="preserve"><value>Haut</value></data>
+  <data name="EdgeBottom" xml:space="preserve"><value>Bas</value></data>
+  <data name="EdgeAny" xml:space="preserve"><value>N’importe quel bord</value></data>
+  <data name="HideAfterLaunch" xml:space="preserve"><value>Masquer après le lancement d’un programme</value></data>
+  <data name="HideOnClickOutside" xml:space="preserve"><value>Masquer lors d’un clic à l’extérieur</value></data>
+  <data name="KeepOnScreen" xml:space="preserve"><value>Toujours garder entièrement à l’écran</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Démarrer avec Windows</value></data>
+  <data name="AutostartFailed" xml:space="preserve"><value>Le réglage du démarrage n’a pas pu être modifié :</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Le raccourci qui ouvre le dock fonctionne partout dans Windows et nécessite donc Ctrl, Alt ou Win. Seules les touches de fonction peuvent être utilisées seules.</value></data>
+  <data name="KeepInFront" xml:space="preserve"><value>Garder au premier plan</value></data>
+  <data name="KeepBehind" xml:space="preserve"><value>Garder à l’arrière-plan (derrière les fenêtres)</value></data>
+  <data name="Layer" xml:space="preserve"><value>Niveau</value></data>
+  <data name="LayerFront" xml:space="preserve"><value>Au-dessus de toutes les fenêtres</value></data>
+  <data name="LayerDesktop" xml:space="preserve"><value>Sur le bureau, derrière les fenêtres</value></data>
+  <data name="PageShortcuts" xml:space="preserve"><value>Raccourcis</value></data>
+  <data name="OpenAt" xml:space="preserve"><value>Ouvrir le dock</value></data>
+  <data name="OpenAtLast" xml:space="preserve"><value>À la dernière position</value></data>
+  <data name="OpenAtMouse" xml:space="preserve"><value>Au niveau du pointeur</value></data>
+  <data name="OpenAtCenter" xml:space="preserve"><value>Au centre de l’écran</value></data>
+  <data name="ShowAtStartup" xml:space="preserve"><value>Afficher dès le démarrage de Windows</value></data>
+  <data name="ActionToggleDock" xml:space="preserve"><value>Ouvrir/fermer le dock (partout)</value></data>
+  <data name="ActionRotateLeft" xml:space="preserve"><value>Tourner à gauche</value></data>
+  <data name="ActionRotateRight" xml:space="preserve"><value>Tourner à droite</value></data>
+  <data name="ActionNextIcon" xml:space="preserve"><value>Icône suivante</value></data>
+  <data name="ActionPreviousIcon" xml:space="preserve"><value>Icône précédente</value></data>
+  <data name="ActionStart" xml:space="preserve"><value>Lancer</value></data>
+  <data name="ActionStartAsAdmin" xml:space="preserve"><value>Lancer en tant qu’administrateur</value></data>
+  <data name="ActionBack" xml:space="preserve"><value>Retour/fermer</value></data>
+  <data name="ActionEdit" xml:space="preserve"><value>Propriétés</value></data>
+  <data name="ActionRemove" xml:space="preserve"><value>Retirer</value></data>
+  <data name="ActionSettings" xml:space="preserve"><value>Ouvrir les paramètres</value></data>
+  <data name="PressKeys" xml:space="preserve"><value>Appuyez sur les touches…</value></data>
+  <data name="ShortcutsReset" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
+  <data name="ShortcutTwice" xml:space="preserve"><value>{0} est attribué deux fois : « {1} » et « {2} ».</value></data>
+  <data name="ShortcutTypesText" xml:space="preserve"><value>{0} sert à la recherche dans le dock. Veuillez l’associer à Ctrl ou Alt pour « {1} ».</value></data>
+  <data name="KeyEnter" xml:space="preserve"><value>Entrée</value></data>
+  <data name="KeyDelete" xml:space="preserve"><value>Suppr</value></data>
+  <data name="KeyPageUp" xml:space="preserve"><value>Page précédente</value></data>
+  <data name="KeyPageDown" xml:space="preserve"><value>Page suivante</value></data>
+  <data name="AboutHeading" xml:space="preserve"><value>À propos de GirAncora</value></data>
+  <data name="AboutComponents" xml:space="preserve"><value>{0} composants tiers</value></data>
+  <data name="AboutCount" xml:space="preserve"><value>{0} / {1} composants</value></data>
+  <data name="AboutIntro" xml:space="preserve"><value>GirAncora est un logiciel libre sous licence MIT. Les composants tiers suivants sont soumis aux licences open source respectives de leurs auteurs.</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Historique des versions</value></data>
+  <data name="TabLicenses" xml:space="preserve"><value>Licences tierces</value></data>
+  <data name="FilterAllChip" xml:space="preserve"><value>Tous</value></data>
+  <data name="CategoryMain" xml:space="preserve"><value>Composants principaux</value></data>
+  <data name="CategoryLibrary" xml:space="preserve"><value>Inclus dans .NET</value></data>
+  <data name="SearchComponents" xml:space="preserve"><value>Nom, auteur ou licence</value></data>
+  <data name="NothingFound" xml:space="preserve"><value>Aucun résultat</value></data>
+  <data name="Changes" xml:space="preserve"><value>{0} modifications</value></data>
+  <data name="DescRuntime" xml:space="preserve"><value>Environnement d’exécution de GirAncora.</value></data>
+  <data name="DescDesktop" xml:space="preserve"><value>Windows Forms : fenêtres, boîtes de dialogue et menus.</value></data>
+  <data name="DescInno" xml:space="preserve"><value>Installation et désinstallation.</value></data>
+  <data name="DescLibrary" xml:space="preserve"><value>Fait partie de {0}.</value></data>
+  <data name="SwitchToWindow" xml:space="preserve"><value>Basculer vers la fenêtre des programmes déjà ouverts</value></data>
+  <data name="HideInFullscreen" xml:space="preserve"><value>Masquer en plein écran (présentation, vidéo)</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Ouvrir une nouvelle fenêtre</value></data>
+  <data name="AddToDock" xml:space="preserve"><value>Ajouter au dock</value></data>
+  <data name="PinOffer" xml:space="preserve"><value>Épingler {0} ?</value></data>
+  <data name="GroupMenu" xml:space="preserve"><value>Grouper des éléments…</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Grouper des éléments</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Ces éléments iront dans le groupe :</value></data>
+  <data name="GroupNeedsTwo" xml:space="preserve"><value>Veuillez cocher au moins deux éléments.</value></data>
+  <data name="SortFolders" xml:space="preserve"><value>Dossiers</value></data>
+  <data name="SortWeb" xml:space="preserve"><value>Web</value></data>
+  <data name="SortTools" xml:space="preserve"><value>Outils</value></data>
+  <data name="SortDocuments" xml:space="preserve"><value>Documents</value></data>
+  <data name="FullTitle" xml:space="preserve"><value>Votre dock se remplit</value></data>
+  <data name="FullText" xml:space="preserve"><value>Il y a maintenant {0} éléments ici. Pour les retrouver rapidement, vous pouvez changer quelque chose :</value></data>
+  <data name="FullGroup" xml:space="preserve"><value>Grouper des éléments</value></data>
+  <data name="FullEnlarge" xml:space="preserve"><value>Agrandir le cercle</value></data>
+  <data name="FullLeave" xml:space="preserve"><value>Laisser tel quel</value></data>
+  <data name="DataMenu" xml:space="preserve"><value>Données et sauvegarde…</value></data>
+  <data name="DataTitle" xml:space="preserve"><value>Données et sauvegarde</value></data>
+  <data name="DataFolder" xml:space="preserve"><value>Dossier de données</value></data>
+  <data name="DataFolderHint" xml:space="preserve"><value>Les éléments et les paramètres sont stockés ici. Dans OneDrive ou sur un lecteur réseau, plusieurs PC partagent le même dock.</value></data>
+  <data name="DataFolderPortable" xml:space="preserve"><value>Mode portable : tout est stocké à côté du programme.</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Modifier…</value></data>
+  <data name="Backup" xml:space="preserve"><value>Sauvegarde automatique</value></data>
+  <data name="BackupHint" xml:space="preserve"><value>Après chaque modification ; les 5 dernières versions sont conservées. De préférence un dossier sur un autre disque ou dans le cloud.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Sauvegarde impossible : {0} n’est pas accessible. En attendant, les sauvegardes restent sur ce PC.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Restaurer une sauvegarde…</value></data>
+  <data name="NoBackups" xml:space="preserve"><value>Il n’y a pas encore de sauvegarde.</value></data>
+  <data name="Transfer" xml:space="preserve"><value>Exporter et importer</value></data>
+  <data name="TransferHint" xml:space="preserve"><value>Un seul fichier avec les éléments, les icônes et les paramètres.</value></data>
+  <data name="Export" xml:space="preserve"><value>Exporter…</value></data>
+  <data name="Import" xml:space="preserve"><value>Importer…</value></data>
+  <data name="ImportQuestion" xml:space="preserve"><value>Remplacer votre dock par celui-ci ? Il contient {0} éléments ({1}). Votre dock actuel est d’abord sauvegardé. N’importez que des fichiers de confiance : les éléments peuvent lancer n’importe quel programme.</value></data>
+  <data name="ImportYes" xml:space="preserve"><value>Remplacer</value></data>
+  <data name="NotADock" xml:space="preserve"><value>« {0} » n’est pas un fichier GirAncora lisible.</value></data>
+  <data name="FolderNotWritable" xml:space="preserve"><value>« {0} » n’est pas accessible en écriture.</value></data>
+  <data name="FolderHasDock" xml:space="preserve"><value>Ce dossier contient déjà un dock, par exemple celui d’un autre PC. Lequel faut-il utiliser ?</value></data>
+  <data name="UseThatDock" xml:space="preserve"><value>Utiliser le dock du dossier</value></data>
+  <data name="ReplaceWithMine" xml:space="preserve"><value>Le remplacer par mon dock actuel</value></data>
+  <data name="DataOffline" xml:space="preserve"><value>Le dossier de données {0} n’est pas accessible. GirAncora travaille avec le dernier état connu et synchronisera plus tard.</value></data>
+  <data name="ConflictTitle" xml:space="preserve"><value>Modifié sur deux PC</value></data>
+  <data name="ConflictText" xml:space="preserve"><value>Le dock a aussi été modifié sur {0} ({1}). Quelle version faut-il utiliser ? L’autre est conservée comme sauvegarde.</value></data>
+  <data name="ConflictMine" xml:space="preserve"><value>Garder celle de ce PC ({0})</value></data>
+  <data name="ConflictTheirs" xml:space="preserve"><value>Utiliser la version de {0}</value></data>
+  <data name="Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>Configurer GirAncora</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>Bienvenue dans GirAncora</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Cinq questions rapides. Tout peut être modifié plus tard.</value></data>
+  <data name="SetupLayer" xml:space="preserve"><value>Où le dock doit-il se trouver ?</value></data>
+  <data name="SetupFront" xml:space="preserve"><value>Devant, au-dessus de toutes les fenêtres</value></data>
+  <data name="SetupDesktop" xml:space="preserve"><value>Sur le bureau, derrière les fenêtres</value></data>
+  <data name="SetupStart" xml:space="preserve"><value>Doit-il toujours être là ?</value></data>
+  <data name="SetupUpdates" xml:space="preserve"><value>Vous signaler les nouvelles versions ?</value></data>
+  <data name="SetupUpdatesHint" xml:space="preserve"><value>Interroge GitHub une fois par jour ; GitHub voit votre adresse IP. Rien n’est installé automatiquement.</value></data>
+  <data name="SetupBackup" xml:space="preserve"><value>Où enregistrer les sauvegardes ?</value></data>
+  <data name="SetupBackupYes" xml:space="preserve"><value>Sauvegarder automatiquement dans ce dossier</value></data>
+  <data name="SetupDone" xml:space="preserve"><value>C’est parti</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Rechercher de nouvelles versions</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>La version {0} est disponible</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Cliquez ici pour la voir et l’installer.</value></data>
+  <data name="ReportMenu" xml:space="preserve"><value>Signaler un problème…</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Signaler un problème</value></data>
+  <data name="ReportHint" xml:space="preserve"><value>Ces informations aident à trouver le problème. Lisez-les et supprimez tout ce que vous ne souhaitez pas partager. Elles sont copiées dans le presse-papiers ; collez-les dans le formulaire sur GitHub. Le rapport y est public.</value></data>
+  <data name="ReportSend" xml:space="preserve"><value>Copier et ouvrir GitHub</value></data>
+  <data name="ReportWhere" xml:space="preserve"><value>Utilisez « Signaler un problème » dans le menu pour le transmettre.</value></data>
+  <data name="InternalBuild" xml:space="preserve"><value>version interne</value></data>
+  <data name="ActionNextDock" xml:space="preserve"><value>Dock suivant</value></data>
+  <data name="ActionPreviousDock" xml:space="preserve"><value>Dock précédent</value></data>
+  <data name="AddMenu" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="DocksMenu" xml:space="preserve"><value>Docks</value></data>
+  <data name="DockMain" xml:space="preserve"><value>Par défaut</value></data>
+  <data name="DocksEdit" xml:space="preserve"><value>Gérer les docks…</value></data>
+  <data name="DockNewMenu" xml:space="preserve"><value>Nouveau dock…</value></data>
+  <data name="DocksTitle" xml:space="preserve"><value>Gérer les docks</value></data>
+  <data name="DockNew" xml:space="preserve"><value>Nouveau</value></data>
+  <data name="DockNewName" xml:space="preserve"><value>Dock {0}</value></data>
+  <data name="DockKey" xml:space="preserve"><value>Raccourci propre (partout dans Windows)</value></data>
+  <data name="DockWhen" xml:space="preserve"><value>Afficher automatiquement quand</value></data>
+  <data name="DockMainHint" xml:space="preserve"><value>Le dock par défaut apparaît quand les conditions d’aucun autre dock ne sont remplies.</value></data>
+  <data name="DockRulesHint" xml:space="preserve"><value>Sans condition, uniquement à la main. Si plusieurs docks conviennent, le plus haut de la liste l’emporte.</value></data>
+  <data name="DockRemoveQuestion" xml:space="preserve"><value>Retirer « {0} » avec {1} éléments ? Les programmes eux-mêmes restent installés.</value></data>
+  <data name="DocksWheel" xml:space="preserve"><value>La molette au-dessus du centre change de dock</value></data>
+  <data name="DocksAuto" xml:space="preserve"><value>Changer de dock automatiquement selon la condition</value></data>
+  <data name="MoveToDock" xml:space="preserve"><value>Déplacer vers un autre dock</value></data>
+  <data name="RulesAny" xml:space="preserve"><value>une condition au moins est remplie</value></data>
+  <data name="RulesAll" xml:space="preserve"><value>toutes les conditions sont remplies</value></data>
+  <data name="RuleAdd" xml:space="preserve"><value>Condition…</value></data>
+  <data name="RuleTitle" xml:space="preserve"><value>Condition</value></data>
+  <data name="RuleTime" xml:space="preserve"><value>Heure et jour de la semaine</value></data>
+  <data name="RuleProgram" xml:space="preserve"><value>Programme actif</value></data>
+  <data name="RuleNetwork" xml:space="preserve"><value>Réseau</value></data>
+  <data name="RuleMonitors" xml:space="preserve"><value>Nombre d’écrans</value></data>
+  <data name="RuleRemote" xml:space="preserve"><value>Connecté via le Bureau à distance</value></data>
+  <data name="RuleBattery" xml:space="preserve"><value>Sur batterie</value></data>
+  <data name="RuleFile" xml:space="preserve"><value>Le fichier ou le dossier existe</value></data>
+  <data name="RuleProgramHint" xml:space="preserve"><value>Nom de l’EXE, par exemple code.exe. Séparez-en plusieurs par des points-virgules.</value></data>
+  <data name="RuleNetworkHint" xml:space="preserve"><value>Nom du réseau ou du domaine. Connecté : {0}</value></data>
+  <data name="RuleFileHint" xml:space="preserve"><value>Pour tout le reste : votre propre script peut créer et supprimer le fichier, ou un lecteur peut être présent ou absent.</value></data>
+  <data name="RuleFrom" xml:space="preserve"><value>De</value></data>
+  <data name="RuleTo" xml:space="preserve"><value>à</value></data>
+  <data name="RuleMonitorCount" xml:space="preserve"><value>Exactement</value></data>
+  <data name="RuleNot" xml:space="preserve"><value>Inverser : s’applique quand ce n’est pas le cas</value></data>
+  <data name="RuleNotShort" xml:space="preserve"><value>Pas : {0}</value></data>
+  <data name="RuleIncomplete" xml:space="preserve"><value>Veuillez compléter la condition.</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Séquence</value></data>
+  <data name="SequenceMenu" xml:space="preserve"><value>Séquence (plusieurs programmes)…</value></data>
+  <data name="SequenceTitle" xml:space="preserve"><value>Séquence</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>Un clic lance tout dans l’ordre. Un second clic annule.</value></data>
+  <data name="SeqPauseBefore" xml:space="preserve"><value>Pause avant cette étape (s)</value></data>
+  <data name="SeqSeconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="SeqSkipRunning" xml:space="preserve"><value>Ne pas lancer ce qui est déjà ouvert</value></data>
+  <data name="SeqFromDock" xml:space="preserve"><value>Depuis le dock</value></data>
+  <data name="SeqApp" xml:space="preserve"><value>Applications…</value></data>
+  <data name="SeqFile" xml:space="preserve"><value>Fichier…</value></data>
+  <data name="SeqEmpty" xml:space="preserve"><value>La séquence doit comporter au moins une étape.</value></data>
+  <data name="StartAll" xml:space="preserve"><value>Tout lancer</value></data>
+  <data name="StartAllQuestion" xml:space="preserve"><value>Lancer {0} éléments à la fois ?</value></data>
+  <data name="SystemMenu" xml:space="preserve"><value>Actions système…</value></data>
+  <data name="SystemTitle" xml:space="preserve"><value>Actions système</value></data>
+  <data name="SystemHint" xml:space="preserve"><value>Que voulez-vous mettre dans le dock ? Une confirmation est toujours demandée avant de fermer la session, de redémarrer ou d’arrêter.</value></data>
+  <data name="SysQuestion" xml:space="preserve"><value>Le travail non enregistré dans les programmes ouverts peut être perdu.</value></data>
+  <data name="SysLock" xml:space="preserve"><value>Verrouiller</value></data>
+  <data name="SysSignOut" xml:space="preserve"><value>Se déconnecter</value></data>
+  <data name="SysRestart" xml:space="preserve"><value>Redémarrer</value></data>
+  <data name="SysShutdown" xml:space="preserve"><value>Arrêter</value></data>
+  <data name="SysVolumeUp" xml:space="preserve"><value>Augmenter le volume</value></data>
+  <data name="SysVolumeDown" xml:space="preserve"><value>Baisser le volume</value></data>
+  <data name="SysMute" xml:space="preserve"><value>Couper le son</value></data>
+  <data name="SysPlayPause" xml:space="preserve"><value>Lecture/Pause</value></data>
+  <data name="SysNextTrack" xml:space="preserve"><value>Titre suivant</value></data>
+  <data name="SysPreviousTrack" xml:space="preserve"><value>Titre précédent</value></data>
+  <data name="SysRecycleBin" xml:space="preserve"><value>Corbeille</value></data>
+  <data name="SysEmptyBin" xml:space="preserve"><value>Vider la corbeille</value></data>
+  <data name="SysScreenshot" xml:space="preserve"><value>Capture d’écran</value></data>
+  <data name="Design" xml:space="preserve"><value>Style</value></data>
+  <data name="DesignStandard" xml:space="preserve"><value>Par défaut</value></data>
+  <data name="DesignWindows11" xml:space="preserve"><value>Verre Windows 11</value></data>
+  <data name="DesignAero" xml:space="preserve"><value>Windows 7 Aero</value></data>
+  <data name="DesignFlat" xml:space="preserve"><value>Sobre et plat</value></data>
+  <data name="DesignGlow" xml:space="preserve"><value>Sombre à bord lumineux</value></data>
+  <data name="DesignAqua" xml:space="preserve"><value>Comme Mac OS X</value></data>
+  <data name="DesignLuna" xml:space="preserve"><value>Windows XP Luna bleu</value></data>
+  <data name="DesignLunaOlive" xml:space="preserve"><value>Windows XP Luna vert olive</value></data>
+  <data name="DesignLunaSilver" xml:space="preserve"><value>Windows XP Luna argent</value></data>
+  <data name="DesignRoyale" xml:space="preserve"><value>Windows XP Royale bleu</value></data>
+  <data name="DesignRoyaleNoir" xml:space="preserve"><value>Windows XP Royale Noir</value></data>
+  <data name="DesignZune" xml:space="preserve"><value>Windows XP Zune</value></data>
+  <data name="DesignLiquid" xml:space="preserve"><value>Comme macOS Golden Gate</value></data>
+  <data name="SystemIconStyle" xml:space="preserve"><value>Icônes des actions système</value></data>
+  <data name="SetupDesign" xml:space="preserve"><value>Quelle apparence voulez-vous ?</value></data>
+  <data name="DockLookSame" xml:space="preserve"><value>Comme dans les paramètres</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Ouvrir la recherche</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Tapez pour rechercher</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>Nouveaux raccourcis dans le dock</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>Pour éviter les fausses manœuvres : rechercher avec {0} ou un clic sur le centre, modifier avec {1}, retirer avec {2}. Vos propres raccourcis sont conservés.</value></data>
+  <data name="SettingsPages" xml:space="preserve"><value>Affichage;Son;Notifications;Alimentation et mise en veille;Stockage;Multitâche;Informations sur ce PC;Bluetooth et appareils;Imprimantes et scanners;Souris et pavé tactile;Wi-Fi;VPN;Arrière-plan;Thèmes;Barre des tâches;Applications installées;Applications par défaut;Applications au démarrage;Compte;Date et heure;Langue et région;Accessibilité;Confidentialité;Windows Update</value></data>
+  <data name="RecentShow" xml:space="preserve"><value>Afficher les fichiers récents</value></data>
+  <data name="RecentNone" xml:space="preserve"><value>Aucun fichier récent</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copié</value></data>
+  <data name="PutOne" xml:space="preserve"><value>Mettre « {0} » dans le dossier « {1} » ?</value></data>
+  <data name="PutMany" xml:space="preserve"><value>Mettre {0} fichiers dans le dossier « {1} » ?</value></data>
+  <data name="PutCopy" xml:space="preserve"><value>Copier</value></data>
+  <data name="PutMove" xml:space="preserve"><value>Déplacer</value></data>
+  <data name="FileActionFailed" xml:space="preserve"><value>Cela n’a pas fonctionné dans « {0} ».</value></data>
+  <data name="RatesOffer" xml:space="preserve"><value>Charger les taux de change…</value></data>
+  <data name="RatesTitle" xml:space="preserve"><value>Taux de change</value></data>
+  <data name="RatesQuestion" xml:space="preserve"><value>Les taux proviennent de la Banque centrale européenne, au plus une fois par jour et seulement quand vous convertissez une devise. La BCE voit votre adresse IP, rien d’autre.</value></data>
+  <data name="RatesYes" xml:space="preserve"><value>Autoriser et charger</value></data>
+  <data name="RatesFailed" xml:space="preserve"><value>Taux non disponibles</value></data>
+  <data name="RatesCheck" xml:space="preserve"><value>Charger les taux de change de la BCE pour les conversions</value></data>
+  <data name="Managed" xml:space="preserve"><value>Certains réglages sont gérés par votre organisation.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Extras</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Éléments</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>Afficher au centre</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Commandes</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Point sous les programmes ouverts</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Aperçus dans l’anneau des fenêtres</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Heure</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Date</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Batterie</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>Wi-Fi et réseau</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Utiliser une manette</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>Les touches Affichage et Menu ensemble appellent le dock. A lance, B revient en arrière, LB et RB changent de dock. Sans le focus, il ne réagit pas : les jeux ne sont donc pas dérangés.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Maintenir, glisser, relâcher</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab sélectionne, Entrée lance, la touche Menu ouvre le menu, {0} recherche.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>ouvert</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Aide</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Nouveautés…</value></data>
+  <data name="News" xml:space="preserve"><value>Nouveautés</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Visite rapide…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>Visite rapide de GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora a appris de nouvelles choses. Cliquez ici pour cinq courtes cartes.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Passer</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Retour</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Suivant</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Cliquez au centre et tapez;Les fichiers en font partie;Plusieurs docks;À votre goût;Encore plus vite</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Ou {0}. La recherche trouve toutes les applications et les pages des paramètres de Windows. Elle calcule aussi : 12*7 ou 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Appuyez longuement sur un programme : ses fichiers récents apparaissent en anneau. Glissez un fichier sur un programme pour l’y ouvrir.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>Un pour le travail, un pour la maison : clic droit sur le centre, puis Docks. Changez avec la molette au-dessus du centre ou automatiquement.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Vous trouverez les styles sous Paramètres &gt; Apparence. Activez l’heure, la batterie et le volume au centre sous Extras.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Maintenez le bouton central de la souris, glissez dans une direction, relâchez. Vous trouverez cela et le bord de l’écran sous Paramètres &gt; Utilisation.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Astuce</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Afficher une astuce de temps en temps</value></data>
+  <data name="Tips" xml:space="preserve"><value>Un clic central sur un groupe lance tout son contenu;Maj+clic ouvre une nouvelle fenêtre au lieu de celle qui existe;Ctrl+molette change la transparence;Une séquence lance plusieurs programmes dans l’ordre : clic droit sur le centre, Ajouter;La recherche convertit les devises : 20 usd in eur;Chaque dock peut avoir son propre style : Gérer les docks;Tout enregistrer dans un fichier : Données et sauvegarde, Exporter;Mettez le verrouillage, le volume ou la capture d’écran dans le dock : Ajouter, Actions système</value></data>
+  <data name="BadgeWindows" xml:space="preserve"><value>Nombre de fenêtres ouvertes sur l’icône</value></data>
+  <data name="BadgeUnread" xml:space="preserve"><value>Nombre de non-lus sur l’icône (d’après le titre de la fenêtre)</value></data>
+  <data name="BadgeAttention" xml:space="preserve"><value>Signaler quand un programme clignote dans la barre des tâches</value></data>
+  <data name="AccessUnread" xml:space="preserve"><value>{0} non lus</value></data>
+  <data name="AccessAttention" xml:space="preserve"><value>demande votre attention</value></data>
+  <data name="WindowPlace" xml:space="preserve"><value>Position de la fenêtre</value></data>
+  <data name="PlaceNone" xml:space="preserve"><value>Le programme décide</value></data>
+  <data name="PlaceMax" xml:space="preserve"><value>Agrandie</value></data>
+  <data name="PlaceLeft" xml:space="preserve"><value>Moitié gauche</value></data>
+  <data name="PlaceRight" xml:space="preserve"><value>Moitié droite</value></data>
+  <data name="PlaceTop" xml:space="preserve"><value>Moitié haute</value></data>
+  <data name="PlaceBottom" xml:space="preserve"><value>Moitié basse</value></data>
+  <data name="PlaceTopLeft" xml:space="preserve"><value>Quart en haut à gauche</value></data>
+  <data name="PlaceTopRight" xml:space="preserve"><value>Quart en haut à droite</value></data>
+  <data name="PlaceBottomLeft" xml:space="preserve"><value>Quart en bas à gauche</value></data>
+  <data name="PlaceBottomRight" xml:space="preserve"><value>Quart en bas à droite</value></data>
+  <data name="PlaceThird1" xml:space="preserve"><value>Tiers gauche</value></data>
+  <data name="PlaceThird2" xml:space="preserve"><value>Tiers central</value></data>
+  <data name="PlaceThird3" xml:space="preserve"><value>Tiers droit</value></data>
+  <data name="PlaceCenter" xml:space="preserve"><value>Centrée</value></data>
+  <data name="PlaceOwn" xml:space="preserve"><value>Taille personnalisée…</value></data>
+  <data name="PlaceMonitor" xml:space="preserve"><value>Écran {0}</value></data>
+  <data name="PlaceMonitorMouse" xml:space="preserve"><value>Écran où se trouve la souris</value></data>
+  <data name="PlaceX" xml:space="preserve"><value>Gauche</value></data>
+  <data name="PlaceY" xml:space="preserve"><value>Haut</value></data>
+  <data name="PlaceW" xml:space="preserve"><value>Largeur</value></data>
+  <data name="PlaceH" xml:space="preserve"><value>Hauteur</value></data>
+  <data name="PlaceRemember" xml:space="preserve"><value>Mémoriser la position actuelle de la fenêtre</value></data>
+  <data name="PlaceForget" xml:space="preserve"><value>Oublier la position de la fenêtre</value></data>
+  <data name="SeqCapture" xml:space="preserve"><value>Ajouter les fenêtres ouvertes avec leur position</value></data>
+  <data name="PageAnimation" xml:space="preserve"><value>Animations</value></data>
+  <data name="Opening" xml:space="preserve"><value>Ouverture et fermeture</value></data>
+  <data name="OpeningGrow" xml:space="preserve"><value>Grandir et tourner</value></data>
+  <data name="OpeningFan" xml:space="preserve"><value>Les icônes se déploient</value></data>
+  <data name="OpeningDesign" xml:space="preserve"><value>Selon le style</value></data>
+  <data name="AnimationLevel" xml:space="preserve"><value>Intensité</value></data>
+  <data name="LevelSubtle" xml:space="preserve"><value>Discrète</value></data>
+  <data name="LevelNormal" xml:space="preserve"><value>Normale</value></data>
+  <data name="LevelLively" xml:space="preserve"><value>Vive</value></data>
+  <data name="AnimateTurn" xml:space="preserve"><value>Rotation avec élan et ressort</value></data>
+  <data name="AnimateRoom" xml:space="preserve"><value>Les icônes voisines s’écartent</value></data>
+  <data name="AnimateGlow" xml:space="preserve"><value>Lueur dans la couleur de l’icône</value></data>
+  <data name="HubMedia" xml:space="preserve"><value>Média avec boutons pendant la lecture</value></data>
+  <data name="HelpersMenu" xml:space="preserve"><value>Mini-outils…</value></data>
+  <data name="HelpersTitle" xml:space="preserve"><value>Ajouter des mini-outils</value></data>
+  <data name="HelpersHint" xml:space="preserve"><value>De petits outils présents dans le dock sous forme d’icônes.</value></data>
+  <data name="HelperTimer" xml:space="preserve"><value>Minuteur et réveil</value></data>
+  <data name="HelperNotes" xml:space="preserve"><value>Pense-bêtes</value></data>
+  <data name="HelperPicker" xml:space="preserve"><value>Pipette à couleurs</value></data>
+  <data name="HelperRuler" xml:space="preserve"><value>Règle d’écran</value></data>
+  <data name="AlarmText" xml:space="preserve"><value>Texte</value></data>
+  <data name="AlarmMinutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="AlarmTimer" xml:space="preserve"><value>Minuteur</value></data>
+  <data name="AlarmClock" xml:space="preserve"><value>Réveil</value></data>
+  <data name="AlarmDaily" xml:space="preserve"><value>tous les jours</value></data>
+  <data name="AlarmStart" xml:space="preserve"><value>Démarrer</value></data>
+  <data name="AlarmDone" xml:space="preserve"><value>C’est l’heure</value></data>
+  <data name="AlarmStop" xml:space="preserve"><value>Arrêter</value></data>
+  <data name="AlarmSnooze" xml:space="preserve"><value>Encore 5 minutes</value></data>
+  <data name="NoteNew" xml:space="preserve"><value>Nouvelle note</value></data>
+  <data name="NoteColor" xml:space="preserve"><value>Changer la couleur</value></data>
+  <data name="NoteDelete" xml:space="preserve"><value>Supprimer la note</value></data>
+  <data name="NoteDeleteQuestion" xml:space="preserve"><value>Supprimer cette note et son texte ?</value></data>
+  <data name="ColorCopied" xml:space="preserve"><value>{0} copié</value></data>
+  <data name="RulerTurn" xml:space="preserve"><value>Tourner (Espace)</value></data>
+  <data name="PageAgenda" xml:space="preserve"><value>Météo, calendrier</value></data>
+  <data name="PageAgendaMenu" xml:space="preserve"><value>Configurer la météo et le calendrier…</value></data>
+  <data name="HelperWeather" xml:space="preserve"><value>Météo</value></data>
+  <data name="HelperCalendar" xml:space="preserve"><value>Calendrier</value></data>
+  <data name="WeatherNames" xml:space="preserve"><value>Ciel dégagé;Plutôt dégagé;Partiellement nuageux;Nuageux;Brouillard;Pluie;Averses;Neige fondue;Neige;Orage;Pluie faible;Forte pluie</value></data>
+  <data name="WeatherOn" xml:space="preserve"><value>Afficher la météo</value></data>
+  <data name="WeatherConsent" xml:space="preserve"><value>En activant cette option, vous acceptez que le lieu, arrondi à environ 1 km, soit envoyé à MET Norway, le service météorologique norvégien. Rien d’autre n’est envoyé.</value></data>
+  <data name="WeatherPlace" xml:space="preserve"><value>Lieu</value></data>
+  <data name="PlaceChoose" xml:space="preserve"><value>Choisir un lieu…</value></data>
+  <data name="PlaceWindows" xml:space="preserve"><value>Position de Windows</value></data>
+  <data name="PlaceTitle" xml:space="preserve"><value>Lieu pour la météo</value></data>
+  <data name="PlaceHint" xml:space="preserve"><value>Saisissez un lieu ou des coordonnées comme 50.94, 6.96. La recherche s’effectue uniquement sur ce PC.</value></data>
+  <data name="HubWeather" xml:space="preserve"><value>Température au centre</value></data>
+  <data name="HubEvent" xml:space="preserve"><value>Prochain événement au centre</value></data>
+  <data name="AgendaRing" xml:space="preserve"><value>Clic sur l’icône</value></data>
+  <data name="AgendaAsRing" xml:space="preserve"><value>Afficher en anneau</value></data>
+  <data name="AgendaAsWindow" xml:space="preserve"><value>Afficher en fenêtre</value></data>
+  <data name="WeatherNoData" xml:space="preserve"><value>Pas encore de prévisions. GirAncora réessaie dès qu’Internet est disponible.</value></data>
+  <data name="WeatherRain" xml:space="preserve"><value>Pluie</value></data>
+  <data name="RainNone" xml:space="preserve"><value>Pas de pluie dans les {0} prochaines heures</value></data>
+  <data name="RainSum" xml:space="preserve"><value>{0} dans les {1} prochaines heures</value></data>
+  <data name="WeatherFacts" xml:space="preserve"><value>Vent, soleil, UV</value></data>
+  <data name="WeatherWind" xml:space="preserve"><value>Vent</value></data>
+  <data name="WeatherHumidity" xml:space="preserve"><value>Humidité</value></data>
+  <data name="WeatherUv" xml:space="preserve"><value>UV aujourd’hui</value></data>
+  <data name="Sunrise" xml:space="preserve"><value>Lever du soleil</value></data>
+  <data name="Sunset" xml:space="preserve"><value>Coucher du soleil</value></data>
+  <data name="WeatherWeek" xml:space="preserve"><value>7 jours</value></data>
+  <data name="WeatherSource" xml:space="preserve"><value>Données : MET Norway, lieux : GeoNames (tous deux CC BY 4.0)</value></data>
+  <data name="Today" xml:space="preserve"><value>Aujourd’hui</value></data>
+  <data name="Tomorrow" xml:space="preserve"><value>Demain</value></data>
+  <data name="AllDay" xml:space="preserve"><value>toute la journée</value></data>
+  <data name="AllDayShort" xml:space="preserve"><value>Jour</value></data>
+  <data name="CalendarHint" xml:space="preserve"><value>Les événements restent sur ce PC et l’adresse du calendrier est enregistrée sous forme chiffrée. Les titres n’apparaissent que lorsque la souris les survole.</value></data>
+  <data name="CalendarAddLink" xml:space="preserve"><value>Lien de calendrier…</value></data>
+  <data name="CalendarAddOutlook" xml:space="preserve"><value>Outlook</value></data>
+  <data name="CalendarLinkTitle" xml:space="preserve"><value>Ajouter un calendrier</value></data>
+  <data name="CalendarLinkHint" xml:space="preserve"><value>Adresse au format iCal, par exemple de Google Agenda (« Adresse secrète au format iCal »), d’Outlook.com (« Publier un calendrier », ICS) ou de Nextcloud. Traitez-la comme un mot de passe.</value></data>
+  <data name="CalendarAddress" xml:space="preserve"><value>Adresse</value></data>
+  <data name="CalendarBadAddress" xml:space="preserve"><value>Cette adresse n’est pas utilisable. Elle doit commencer par https:// ou webcal://, ou être un fichier ICS existant.</value></data>
+  <data name="CalendarOtherPc" xml:space="preserve"><value>Veuillez saisir à nouveau l’adresse sur ce PC</value></data>
+  <data name="CalendarUnreachable" xml:space="preserve"><value>inaccessible, affichage du dernier état connu</value></data>
+  <data name="OutlookNotRunning" xml:space="preserve"><value>Outlook n’est pas ouvert</value></data>
+  <data name="CalendarRefresh" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="CalendarEmpty" xml:space="preserve"><value>Aucun événement sur cette période.</value></data>
+  <data name="CalendarJoin" xml:space="preserve"><value>Rejoindre</value></data>
+  <data name="CalendarDays" xml:space="preserve"><value>Afficher les événements</value></data>
+  <data name="DaysToday" xml:space="preserve"><value>aujourd’hui seulement</value></data>
+  <data name="DaysTomorrow" xml:space="preserve"><value>aujourd’hui et demain</value></data>
+  <data name="DaysWeek" xml:space="preserve"><value>les 7 prochains jours</value></data>
+  <data name="ReminderMinutes" xml:space="preserve"><value>Rappeler les événements</value></data>
+  <data name="MinutesBefore" xml:space="preserve"><value>{0} min avant</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Événement</value></data>
+  <data name="ReminderText" xml:space="preserve"><value>Événement à {0}</value></data>
+  <data name="HelperTasks" xml:space="preserve"><value>Tâches</value></data>
+  <data name="ActionNewTask" xml:space="preserve"><value>Ajouter une tâche (partout)</value></data>
+  <data name="TaskNew" xml:space="preserve"><value>Nouvelle tâche</value></data>
+  <data name="TaskAdd" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="TaskHint" xml:space="preserve"><value>Avec une échéance : « Appeler le dentiste demain 14:00 ». Dans la recherche du dock, une tâche commence par +.</value></data>
+  <data name="TaskAll" xml:space="preserve"><value>Toutes les listes</value></data>
+  <data name="TaskLists" xml:space="preserve"><value>Listes…</value></data>
+  <data name="TaskOnPc" xml:space="preserve"><value>ce PC</value></data>
+  <data name="TaskInFolder" xml:space="preserve"><value>dossier de données</value></data>
+  <data name="TaskListPc" xml:space="preserve"><value>Nouvelle liste sur ce PC…</value></data>
+  <data name="TaskListFolder" xml:space="preserve"><value>Nouvelle liste dans le dossier de données (tous les PC)…</value></data>
+  <data name="TaskListDav" xml:space="preserve"><value>Nextcloud, Synology ou un autre serveur…</value></data>
+  <data name="TaskListName" xml:space="preserve"><value>Nom de la liste</value></data>
+  <data name="TaskListRename" xml:space="preserve"><value>Renommer la liste…</value></data>
+  <data name="TaskListDelete" xml:space="preserve"><value>Supprimer la liste…</value></data>
+  <data name="TaskListDetach" xml:space="preserve"><value>Déconnecter la liste…</value></data>
+  <data name="TaskListDeleteQuestion" xml:space="preserve"><value>Supprimer « {0} » et toutes ses tâches ?</value></data>
+  <data name="TaskListDetachQuestion" xml:space="preserve"><value>Retirer « {0} » de GirAncora ? Tout reste sur le serveur.</value></data>
+  <data name="TaskListGone" xml:space="preserve"><value>Cette liste n’existe plus.</value></data>
+  <data name="TaskShowDone" xml:space="preserve"><value>Afficher les tâches terminées</value></data>
+  <data name="TaskReminders" xml:space="preserve"><value>Rappeler les tâches arrivées à échéance</value></data>
+  <data name="TaskNone" xml:space="preserve"><value>Rien à faire.</value></data>
+  <data name="TaskEdit" xml:space="preserve"><value>Modifier la tâche</value></data>
+  <data name="TaskDue" xml:space="preserve"><value>Échéance</value></data>
+  <data name="TaskTime" xml:space="preserve"><value>Heure</value></data>
+  <data name="TaskRepeat" xml:space="preserve"><value>Répéter</value></data>
+  <data name="TaskRules" xml:space="preserve"><value>jamais;tous les jours;du lundi au vendredi;toutes les semaines;toutes les deux semaines;tous les mois;tous les ans</value></data>
+  <data name="TaskRuleOther" xml:space="preserve"><value>autre (du serveur)</value></data>
+  <data name="TaskDelete" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="TaskDueTitle" xml:space="preserve"><value>Tâche à échéance</value></data>
+  <data name="TaskDone" xml:space="preserve"><value>Terminé</value></data>
+  <data name="TaskLater" xml:space="preserve"><value>Dans 1 heure</value></data>
+  <data name="TaskNext" xml:space="preserve"><value>Prochaine fois : {0}</value></data>
+  <data name="TaskWindow" xml:space="preserve"><value>Fenêtre des tâches</value></data>
+  <data name="TaskAdded" xml:space="preserve"><value>Ajouté à {0}</value></data>
+  <data name="CalendarAddDav" xml:space="preserve"><value>Serveur CalDAV…</value></data>
+  <data name="DavTitle" xml:space="preserve"><value>Se connecter à un serveur CalDAV</value></data>
+  <data name="DavHint" xml:space="preserve"><value>Utilisez un mot de passe d’application distinct au lieu du vôtre : Nextcloud sous Paramètres &gt; Sécurité, iCloud sous account.apple.com &gt; Mots de passe pour application. Il est enregistré sous forme chiffrée sur ce PC.</value></data>
+  <data name="DavServer" xml:space="preserve"><value>Serveur</value></data>
+  <data name="DavUser" xml:space="preserve"><value>Nom d’utilisateur</value></data>
+  <data name="DavPassword" xml:space="preserve"><value>Mot de passe d’application</value></data>
+  <data name="DavSearch" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="DavSearching" xml:space="preserve"><value>Recherche…</value></data>
+  <data name="DavChoose" xml:space="preserve"><value>Que doit utiliser GirAncora ? Les événements sont seulement lus, les tâches sont aussi modifiées.</value></data>
+  <data name="DavNothing" xml:space="preserve"><value>Aucun calendrier ni aucune liste de tâches n’a été trouvé ici.</value></data>
+  <data name="DavBadAddress" xml:space="preserve"><value>L’adresse doit commencer par https://, sinon le mot de passe pourrait être lu sur le réseau.</value></data>
+  <data name="DavLogin" xml:space="preserve"><value>Le nom d’utilisateur ou le mot de passe est incorrect.</value></data>
+  <data name="DavOtherServer" xml:space="preserve"><value>Le serveur redirige vers {0}. GirAncora n’y envoie pas votre mot de passe.</value></data>
+  <data name="DavCertificate" xml:space="preserve"><value>Windows ne fait pas confiance au certificat de ce serveur.</value></data>
+  <data name="DavTrustQuestion" xml:space="preserve"><value>Windows ne fait pas confiance au certificat de ce serveur. C’est normal pour un NAS de votre propre réseau, mais un signe d’alerte pour un serveur sur Internet.\n\nEmpreinte (SHA-256) :\n{0}\n\nFaire confiance exactement à ce certificat ?</value></data>
+  <data name="DavChanged" xml:space="preserve"><value>La tâche a été modifiée ailleurs entre-temps. Vous voyez maintenant le nouvel état.</value></data>
+  <data name="DavReadOnly" xml:space="preserve"><value>Cette liste est en lecture seule.</value></data>
+  <data name="DavApple" xml:space="preserve"><value>Les Rappels d’Apple ne sont pas accessibles de cette façon.</value></data>
+  <data name="NotePlace" xml:space="preserve"><value>Emplacement</value></data>
+  <data name="NoteLocal" xml:space="preserve"><value>Uniquement sur ce PC</value></data>
+  <data name="NoteShared" xml:space="preserve"><value>Sur tous les PC (dossier de données)</value></data>
+  <data name="NoteCloud" xml:space="preserve"><value>Dans Nextcloud (application Notes)</value></data>
+  <data name="NoteCloudTitle" xml:space="preserve"><value>Se connecter à Nextcloud Notes</value></data>
+  <data name="NoteCloudHint" xml:space="preserve"><value>Sur votre Nextcloud, GirAncora n’utilise que la catégorie « GirAncora » de l’application Notes. Tout ce qui s’y trouve apparaît sous forme de pense-bête, même depuis votre téléphone. Créez un mot de passe d’application sous Paramètres &gt; Sécurité.</value></data>
+  <data name="NoteCloudChange" xml:space="preserve"><value>Modifier la connexion…</value></data>
+  <data name="NoteCloudDetach" xml:space="preserve"><value>Déconnecter Nextcloud…</value></data>
+  <data name="NoteCloudDetachQuestion" xml:space="preserve"><value>Déconnecter Nextcloud ? Les notes restent sur le serveur et disparaissent de ce PC.</value></data>
+  <data name="NoteNoApp" xml:space="preserve"><value>Aucune application Notes ne répond ici. L’adresse est-elle correcte et l’application « Notes » est-elle installée sur votre Nextcloud ?</value></data>
+  <data name="NoteReadOnly" xml:space="preserve"><value>Cette note est en lecture seule.</value></data>
+  <data name="NoteNoFolder" xml:space="preserve"><value>Le dossier de données n’est pas accessible pour le moment. Vos modifications y seront enregistrées plus tard.</value></data>
+  <data name="NoteConflict" xml:space="preserve"><value>Modifié ailleurs en même temps. Voici votre version :</value></data>
+  <data name="NoteDeleteEverywhere" xml:space="preserve"><value>Supprimer cette note partout, y compris sur vos autres appareils ?</value></data>
+  <data name="HoverStyle" xml:space="preserve"><value>Icône sous la souris</value></data>
+  <data name="HoverGrow" xml:space="preserve"><value>grandit</value></data>
+  <data name="HoverShrink" xml:space="preserve"><value>rétrécit légèrement</value></data>
+  <data name="HoverNone" xml:space="preserve"><value>garde sa taille</value></data>
+  <data name="PageMonitors" xml:space="preserve"><value>Écrans</value></data>
+  <data name="MonitorsMode" xml:space="preserve"><value>Afficher les docks</value></data>
+  <data name="MonitorsOne" xml:space="preserve"><value>un dock, librement déplaçable</value></data>
+  <data name="MonitorsAll" xml:space="preserve"><value>sur chaque écran</value></data>
+  <data name="MonitorsChosen" xml:space="preserve"><value>seulement sur les écrans choisis</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>GirAncora mémorise ces réglages pour exactement ces écrans. Avec d’autres, au bureau ou en déplacement, configurez-les une fois et il basculera ensuite tout seul. Sans réglages propres, le dock d’un écran débranché passe sur l’écran principal.</value></data>
+  <data name="MonitorAuto" xml:space="preserve"><value>automatique (selon les conditions)</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>écran principal</value></data>
+  <data name="MonitorTaken" xml:space="preserve"><value>L’écran {0} a déjà un dock</value></data>
+  <data name="MonitorsMenu" xml:space="preserve"><value>Répartir sur les écrans…</value></data>
+  <data name="OpenHere" xml:space="preserve"><value>Ouvrir les programmes sur l’écran du dock</value></data>
+  <data name="RunningHere" xml:space="preserve"><value>Points seulement pour les fenêtres de cet écran</value></data>
+  <data name="MoveWindow" xml:space="preserve"><value>Déplacer la fenêtre</value></data>
+  <data name="ActionNextMonitor" xml:space="preserve"><value>Fenêtre vers l’écran suivant (partout)</value></data>
+  <data name="MonitorProfile" xml:space="preserve"><value>Profil</value></data>
+  <data name="MonitorProfileMenu" xml:space="preserve"><value>Profil d’écrans</value></data>
+  <data name="MonitorProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="MonitorProfileNew" xml:space="preserve"><value>Nouveau profil</value></data>
+  <data name="MonitorProfileRename" xml:space="preserve"><value>Renommer le profil</value></data>
+  <data name="MonitorProfileDelete" xml:space="preserve"><value>Supprimer le profil</value></data>
+  <data name="MonitorMix" xml:space="preserve"><value>Combinaison</value></data>
+  <data name="MonitorMixHint" xml:space="preserve"><value>De gauche à droite, par exemple 1/2/1. 0 = pas de dock, a = automatique.</value></data>
+  <data name="MonitorNewDock" xml:space="preserve"><value>(nouveau dock)</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Nouvelle version</value></data>
+  <data name="UpdateInstalled" xml:space="preserve"><value>Installée : {0}</value></data>
+  <data name="UpdateHow" xml:space="preserve"><value>GirAncora télécharge la nouvelle version depuis GitHub, vérifie sa somme de contrôle et redémarre. Vos docks et paramètres sont conservés.</value></data>
+  <data name="UpdateManual" xml:space="preserve"><value>Le dossier du programme est protégé en écriture. Veuillez récupérer la nouvelle version sur la page de téléchargement.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Mettre à jour maintenant</value></data>
+  <data name="UpdatePage" xml:space="preserve"><value>Page de téléchargement</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Plus tard</value></data>
+  <data name="UpdateLoading" xml:space="preserve"><value>Téléchargement…</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>Installation…</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Cela n’a pas fonctionné, rien n’a été modifié.</value></data>
+  <data name="UpdateNoFile" xml:space="preserve"><value>Il n’y a pas de somme de contrôle pour {0}.</value></data>
+  <data name="UpdateBroken" xml:space="preserve"><value>Le fichier ne correspond pas à la somme de contrôle de la version et a été rejeté.</value></data>
+  <data name="DockShare" xml:space="preserve"><value>Partager ce dock…</value></data>
+  <data name="DockImportMenu" xml:space="preserve"><value>Ajouter un dock depuis un fichier…</value></data>
+  <data name="DockImport" xml:space="preserve"><value>Ajouter un dock</value></data>
+  <data name="DockImportHint" xml:space="preserve"><value>N’ajoutez que des docks de personnes de confiance : un clic sur un élément lance exactement ce qui est indiqué ici. « Exécuter en tant qu’administrateur » n’est pas repris.</value></data>
+  <data name="LayoutsMenu" xml:space="preserve"><value>Dispositions de fenêtres</value></data>
+  <data name="LayoutsTitle" xml:space="preserve"><value>Dispositions de fenêtres</value></data>
+  <data name="LayoutSaveMenu" xml:space="preserve"><value>Enregistrer la disposition actuelle…</value></data>
+  <data name="LayoutEditMenu" xml:space="preserve"><value>Gérer les dispositions…</value></data>
+  <data name="LayoutNew" xml:space="preserve"><value>Nouvelle</value></data>
+  <data name="LayoutNewName" xml:space="preserve"><value>Disposition {0}</value></data>
+  <data name="LayoutKey" xml:space="preserve"><value>Raccourci propre</value></data>
+  <data name="LayoutAuto" xml:space="preserve"><value>Appliquer automatiquement</value></data>
+  <data name="LayoutAutoOff" xml:space="preserve"><value>Jamais, seulement à la main</value></data>
+  <data name="LayoutAutoMonitors" xml:space="preserve"><value>Quand exactement ces écrans sont branchés ({0})</value></data>
+  <data name="LayoutAutoProfile" xml:space="preserve"><value>Avec le profil d’écrans « {0} »</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>Sans cette option, seules les fenêtres ouvertes sont disposées automatiquement. Pour les écrans, cela vaut aussi après la mise en veille.</value></data>
+  <data name="LayoutDrop" xml:space="preserve"><value>Retirer</value></data>
+  <data name="LayoutRefresh" xml:space="preserve"><value>Capturer à nouveau</value></data>
+  <data name="LayoutToDock" xml:space="preserve"><value>Ajouter au dock</value></data>
+  <data name="LayoutsHint" xml:space="preserve"><value>Les dispositions ne valent que pour ce PC. Les fenêtres réduites ne sont pas prises en compte et les titres des fenêtres ne sont pas enregistrés.</value></data>
+  <data name="LayoutEmpty" xml:space="preserve"><value>Il n’y a aucune fenêtre ouverte dont la position puisse être enregistrée.</value></data>
+  <data name="LayoutMissing" xml:space="preserve"><value>Cette disposition n’existe pas sur ce PC.</value></data>
+  <data name="LayoutDone" xml:space="preserve"><value>{0} disposées, {1} lancées</value></data>
+  <data name="LayoutFailed" xml:space="preserve"><value>Impossible : {0}</value></data>
+  <data name="SettingsFind" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="TaskPartOverdue" xml:space="preserve"><value>En retard</value></data>
+  <data name="TaskPartWeek" xml:space="preserve"><value>7 prochains jours</value></data>
+  <data name="TaskPartLater" xml:space="preserve"><value>Plus tard</value></data>
+  <data name="TaskPartNone" xml:space="preserve"><value>Sans date</value></data>
+  <data name="TaskPartDone" xml:space="preserve"><value>Terminées</value></data>
+  <data name="TaskMoveToday" xml:space="preserve"><value>Reporter à aujourd’hui</value></data>
+  <data name="TaskMoveTomorrow" xml:space="preserve"><value>Reporter à demain</value></data>
+  <data name="TaskMoveWeek" xml:space="preserve"><value>Reporter à lundi</value></data>
+  <data name="DesignPlex" xml:space="preserve"><value>Longhorn Plex (bleu clair)</value></data>
+  <data name="DesignSlate" xml:space="preserve"><value>Longhorn Slate (ardoise)</value></data>
+  <data name="DesignJade" xml:space="preserve"><value>Longhorn Jade (verre vert)</value></data>
+  <data name="LayoutTimed" xml:space="preserve"><value>À</value></data>
+  <data name="LayoutSchedule" xml:space="preserve"><value>Horaire</value></data>
+  <data name="LayoutDock" xml:space="preserve"><value>Avec un dock</value></data>
+  <data name="LayoutDockNone" xml:space="preserve"><value>Aucun</value></data>
+  <data name="LayoutWithDock" xml:space="preserve"><value>avec le dock « {0} »</value></data>
+  <data name="LayoutAutoStart" xml:space="preserve"><value>Lancer aussi les programmes manquants</value></data>
+  <data name="LayoutProfile" xml:space="preserve"><value>Profil</value></data>
+  <data name="LayoutOpenFolder" xml:space="preserve"><value>Ouvre ce dossier</value></data>
+  <data name="LayoutOpenWeb" xml:space="preserve"><value>Ouvre ces pages</value></data>
+  <data name="LayoutOpenFile" xml:space="preserve"><value>Ouvre ce fichier</value></data>
+  <data name="LayoutOpenFolderHint" xml:space="preserve"><value>Laissez vide si le dossier n’a pas d’importance.</value></data>
+  <data name="LayoutOpenWebHint" xml:space="preserve"><value>Séparez plusieurs adresses par des espaces. Elles s’ouvrent dans une nouvelle fenêtre s’il manque encore une fenêtre de navigateur.</value></data>
+  <data name="LayoutOpenFileHint" xml:space="preserve"><value>Laissez vide pour n’ouvrir que le programme.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Remarque</value></data>
+  <data name="Yes" xml:space="preserve"><value>Oui</value></data>
+  <data name="No" xml:space="preserve"><value>Non</value></data>
+  <data name="DesignWin31" xml:space="preserve"><value>Windows 3.1</value></data>
+  <data name="DesignWin95" xml:space="preserve"><value>Windows 95/98</value></data>
+  <data name="DesignWin2000" xml:space="preserve"><value>Windows 2000</value></data>
+  <data name="DesignMediaCenter" xml:space="preserve"><value>Media Center</value></data>
+  <data name="DesignPlatinum" xml:space="preserve"><value>Mac OS 9 (Platinum)</value></data>
+  <data name="DesignBeOS" xml:space="preserve"><value>BeOS</value></data>
+  <data name="DesignNextStep" xml:space="preserve"><value>NeXTSTEP</value></data>
+  <data name="DesignAmiga" xml:space="preserve"><value>Amiga Workbench</value></data>
+  <data name="Servers" xml:space="preserve"><value>Serveurs</value></data>
+  <data name="ServerMenu" xml:space="preserve"><value>Serveurs…</value></data>
+  <data name="ServerTitle" xml:space="preserve"><value>Ajouter un serveur</value></data>
+  <data name="ServerKind" xml:space="preserve"><value>Connexion</value></data>
+  <data name="ServerRdp" xml:space="preserve"><value>Bureau à distance</value></data>
+  <data name="ServerWeb" xml:space="preserve"><value>Interface web</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>Adresse</value></data>
+  <data name="ServerFull" xml:space="preserve"><value>Plein écran</value></data>
+  <data name="ServerAdmin" xml:space="preserve"><value>Se connecter pour administrer le serveur (/admin)</value></data>
+  <data name="ServerCheck" xml:space="preserve"><value>Indiquer s’il est joignable</value></data>
+  <data name="ServerInGroup" xml:space="preserve"><value>Mettre dans le groupe « Serveurs »</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>GirAncora n’enregistre aucun mot de passe. Windows ou le navigateur se charge de la connexion.</value></data>
+  <data name="ServerImport" xml:space="preserve"><value>Importer des fichiers .rdp…</value></data>
+  <data name="ServerBad" xml:space="preserve"><value>Veuillez saisir une adresse valide, par exemple server01, 10.0.0.5:3389 ou https://nas:5001.</value></data>
+  <data name="ServerUp" xml:space="preserve"><value>joignable</value></data>
+  <data name="ServerDown" xml:space="preserve"><value>injoignable</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>Choisir un style</value></data>
+  <data name="GalleryModern" xml:space="preserve"><value>Modernes</value></data>
+  <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="GalleryOthers" xml:space="preserve"><value>Classiques</value></data>
+  <data name="GalleryChosen" xml:space="preserve"><value>sélectionné</value></data>
+  <data name="Drives" xml:space="preserve"><value>Lecteurs</value></data>
+  <data name="DrivesMenu" xml:space="preserve"><value>Lecteurs…</value></data>
+  <data name="DrivesRing" xml:space="preserve"><value>Icône « Lecteurs » dans le dock</value></data>
+  <data name="DrivesUsb" xml:space="preserve"><value>Afficher les lecteurs USB dès leur branchement</value></data>
+  <data name="DrivesUsbDock" xml:space="preserve"><value>Dans ce dock</value></data>
+  <data name="DrivesPinHint" xml:space="preserve"><value>Pour épingler un seul lecteur, faites un clic droit dessus.</value></data>
+  <data name="DriveClickText" xml:space="preserve"><value>Clic sur un lecteur</value></data>
+  <data name="DriveClickExplorer" xml:space="preserve"><value>Ouvrir dans l’Explorateur</value></data>
+  <data name="DriveWarnText" xml:space="preserve"><value>Avertir s’il reste moins de (%)</value></data>
+  <data name="DrivesWhich" xml:space="preserve"><value>Afficher ces lecteurs</value></data>
+  <data name="DrivesWhichHint" xml:space="preserve"><value>GirAncora reconnaît les lecteurs USB à l’appareil, même si leur lettre change.</value></data>
+  <data name="DrivesShares" xml:space="preserve"><value>Partages sans lettre</value></data>
+  <data name="DrivesSharesHint" xml:space="preserve"><value>Un par ligne, par exemple \\nas\donnees. GirAncora trouve lui-même les lecteurs réseau avec une lettre.</value></data>
+  <data name="DrivesAutoHide" xml:space="preserve"><value>Masquer automatiquement</value></data>
+  <data name="HideFixed" xml:space="preserve"><value>Disques internes</value></data>
+  <data name="HideCards" xml:space="preserve"><value>Lecteurs de cartes vides</value></data>
+  <data name="HideDiscs" xml:space="preserve"><value>Lecteurs de DVD sans disque</value></data>
+  <data name="HideFloppyText" xml:space="preserve"><value>Lecteurs de disquettes</value></data>
+  <data name="HideOffline" xml:space="preserve"><value>Lecteurs réseau déconnectés</value></data>
+  <data name="DrivesHidden" xml:space="preserve"><value>Afficher les lecteurs masqués ({0})</value></data>
+  <data name="DrivesNone" xml:space="preserve"><value>Aucun lecteur à afficher</value></data>
+  <data name="DrivesLooking" xml:space="preserve"><value>Recherche des lecteurs…</value></data>
+  <data name="DrivesSettings" xml:space="preserve"><value>Paramètres des lecteurs…</value></data>
+  <data name="DriveUsb" xml:space="preserve"><value>Lecteur USB</value></data>
+  <data name="DriveCard" xml:space="preserve"><value>Lecteur de cartes</value></data>
+  <data name="DriveOptical" xml:space="preserve"><value>Lecteur de DVD</value></data>
+  <data name="DriveFloppy" xml:space="preserve"><value>Lecteur de disquettes</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Lecteur réseau</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Disque local</value></data>
+  <data name="DriveAway" xml:space="preserve"><value>non connecté</value></data>
+  <data name="DriveOffline" xml:space="preserve"><value>injoignable</value></data>
+  <data name="DriveEmpty" xml:space="preserve"><value>aucun support inséré</value></data>
+  <data name="DriveFree" xml:space="preserve"><value>{0} libres sur {1}</value></data>
+  <data name="DriveEject" xml:space="preserve"><value>Éjecter</value></data>
+  <data name="DriveEjecting" xml:space="preserve"><value>Éjection…</value></data>
+  <data name="DriveSafe" xml:space="preserve"><value>« {0} » peut être retiré</value></data>
+  <data name="DriveBusy" xml:space="preserve"><value>« {0} » est encore utilisé</value></data>
+  <data name="DriveBlockedBy" xml:space="preserve"><value>Ce programme y a encore quelque chose d’ouvert : {0}. Fermez-y les fichiers et réessayez.</value></data>
+  <data name="DriveBlocked" xml:space="preserve"><value>Windows n’a pas encore libéré le lecteur et ne nomme aucun programme. Souvent, une fenêtre ou un fichier est encore ouvert.</value></data>
+  <data name="DriveRetry" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="DriveReconnect" xml:space="preserve"><value>Reconnecter</value></data>
+  <data name="DriveConnecting" xml:space="preserve"><value>Connexion…</value></data>
+  <data name="DriveConnected" xml:space="preserve"><value>{0} est connecté</value></data>
+  <data name="DriveRename" xml:space="preserve"><value>Renommer dans le dock…</value></data>
+  <data name="DrivePin" xml:space="preserve"><value>Épingler au dock</value></data>
+  <data name="DrivePinned" xml:space="preserve"><value>Épinglé dans « {0} »</value></data>
+  <data name="DriveHide" xml:space="preserve"><value>Masquer ce lecteur</value></data>
+  <data name="DriveUnhide" xml:space="preserve"><value>Toujours afficher ce lecteur</value></data>
+  <data name="PageFeatures" xml:space="preserve"><value>Fonctions</value></data>
+  <data name="FeaturesTitle" xml:space="preserve"><value>Que souhaitez-vous utiliser ?</value></data>
+  <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora affiche désormais aussi les lecteurs. Cliquez ici et choisissez ce que vous voulez.</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Nouveau : les lecteurs</value></data>
+  <data name="FeaturesAll" xml:space="preserve"><value>Fonctions</value></data>
+  <data name="FeaturesHint" xml:space="preserve"><value>Ce que vous désactivez disparaît du dock, des menus et des paramètres. Rien n’est supprimé. Vous pouvez le modifier à tout moment sous Paramètres &gt; Fonctions.</value></data>
+  <data name="FeatureHelpers" xml:space="preserve"><value>Minuteur, pense-bêtes, pipette et règle</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Avancé</value></data>
+  <data name="AdvancedOpen" xml:space="preserve"><value>déplié</value></data>
+  <data name="ResetPage" xml:space="preserve"><value>Réinitialiser cette page</value></data>
+  <data name="ItemExplorer" xml:space="preserve"><value>Explorateur de fichiers</value></data>
+  <data name="ItemNotepad" xml:space="preserve"><value>Bloc-notes</value></data>
+  <data name="ItemCalculator" xml:space="preserve"><value>Calculatrice</value></data>
+  <data name="ItemTaskManager" xml:space="preserve"><value>Gestionnaire des tâches</value></data>
+  <data name="ItemCmd" xml:space="preserve"><value>Invite de commandes</value></data>
+  <data name="ItemRemoteDesktop" xml:space="preserve"><value>Bureau à distance</value></data>
+  <data name="ItemServerManager" xml:space="preserve"><value>Gestionnaire de serveur</value></data>
+  <data name="ItemAdministration" xml:space="preserve"><value>Administration</value></data>
+  <data name="ItemComputerManagement" xml:space="preserve"><value>Gestion de l’ordinateur</value></data>
+  <data name="ItemServices" xml:space="preserve"><value>Services</value></data>
+  <data name="ItemEventViewer" xml:space="preserve"><value>Observateur d’événements</value></data>
+  <data name="ItemDeviceManager" xml:space="preserve"><value>Gestionnaire de périphériques</value></data>
+  <data name="ItemDiskManagement" xml:space="preserve"><value>Gestion des disques</value></data>
+  <data name="ItemRegistry" xml:space="preserve"><value>Éditeur du Registre</value></data>
+  <data name="ItemControlPanel" xml:space="preserve"><value>Panneau de configuration</value></data>
+  <data name="ItemDesktop" xml:space="preserve"><value>Bureau</value></data>
+  <data name="ItemDocuments" xml:space="preserve"><value>Documents</value></data>
+</root>

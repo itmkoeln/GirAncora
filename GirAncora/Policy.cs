@@ -54,7 +54,7 @@ namespace GirAncora
     /// </summary>
     internal sealed class Policy
     {
-        public const string Import = "Import", CustomItems = "CustomItems", Updates = "Updates", Currency = "Currency", Weather = "Weather", Calendar = "Calendar", Tasks = "Tasks", NoteSharing = "NoteSharing", DataFolder = "DataFolder", SystemPrefix = "System:";
+        public const string Import = "Import", CustomItems = "CustomItems", Updates = "Updates", Currency = "Currency", Weather = "Weather", Drives = "Drives", Calendar = "Calendar", Tasks = "Tasks", NoteSharing = "NoteSharing", DataFolder = "DataFolder", SystemPrefix = "System:";
         private const string KeyPath = @"Software\Policies\itmkoeln\GirAncora";
 
         public static Policy Current { get; private set; } = Read();
@@ -124,7 +124,7 @@ namespace GirAncora
             source = source ?? Text("PolicyFile");
             var file = new PolicyFile { OwnDocks = Text("OwnDocks"), LockedSettings = Text("LockedSettings"), Disable = Text("Disable") };
             var off = new List<string> { file.Disable };
-            foreach (string feature in new[] { Import, CustomItems, Updates, Currency, Weather, Calendar, Tasks, NoteSharing, DataFolder }) if (Text("Disable" + feature) == "1") off.Add(feature);
+            foreach (string feature in new[] { Import, CustomItems, Updates, Currency, Weather, Calendar, Tasks, NoteSharing, DataFolder, Drives }) if (Text("Disable" + feature) == "1") off.Add(feature);
             string actions = Text("DisableSystemActions");
             if (actions != null) off.AddRange(actions.Split(';').Select(a => SystemPrefix + a.Trim()));
             file.Disable = string.Join(";", off.Where(o => !string.IsNullOrWhiteSpace(o)));
@@ -215,7 +215,7 @@ namespace GirAncora
             if (IsOff(Currency)) Set(local.CurrencyRates, false, v => local.CurrencyRates = v);
             else if (Value("CurrencyRates") is string c) Set(local.CurrencyRates, IsTrue(c), v => local.CurrencyRates = v);
             if (Value("BackupFolder") is string b) Set(local.BackupFolder, Environment.ExpandEnvironmentVariables(b), v => local.BackupFolder = v);
-            if (Value("Setup") is string setup && !IsTrue(setup)) { Set(local.SetupDone, true, v => local.SetupDone = v); Set(local.TourSeen, TourForm.Edition, v => local.TourSeen = v); }
+            if (Value("Setup") is string setup && !IsTrue(setup)) { Set(local.SetupDone, true, v => local.SetupDone = v); Set(local.TourSeen, TourForm.Edition, v => local.TourSeen = v); Set(local.FeaturesSeen, Features.Edition, v => local.FeaturesSeen = v); }
             if (changed) local.Save();
             if (Value("Autostart") is string a)
                 try { if (Autostart.Enabled != IsTrue(a)) Autostart.Enabled = IsTrue(a); }

@@ -181,6 +181,28 @@ namespace GirAncora
         /// <summary>Nachbarn rücken zur Seite.</summary>
         public bool AnimateRoom { get; set; } = true;
 
+        /// <summary>Abgeschaltete Funktionen mit ";" getrennt, siehe Features.</summary>
+        public string FeaturesOff { get; set; }
+
+        // Laufwerke; ab Werk zeigt das Dock keine.
+        public bool UsbAppears { get; set; }
+        /// <summary>Dock für eingesteckte Laufwerke; leer = Standard-Dock.</summary>
+        public string UsbDock { get; set; }
+        public DriveClick DriveClick { get; set; } = DriveClick.Explorer;
+        /// <summary>Warnen, wenn weniger als so viel Prozent frei sind; 0 = nie.</summary>
+        public int DriveWarn { get; set; } = 10;
+        public bool HideFixedDrives { get; set; } = true;
+        public bool HideEmptyCards { get; set; } = true;
+        public bool HideEmptyDiscs { get; set; } = true;
+        public bool HideFloppy { get; set; } = true;
+        public bool HideDisconnected { get; set; } = true;
+        /// <summary>Freigaben ohne Buchstaben, mit ";" getrennt.</summary>
+        public string NetShares { get; set; }
+        /// <summary>Nur für Vorgaben: Buchstaben oder Freigaben, die nie erscheinen, mit ";" getrennt.</summary>
+        public string HiddenDrives { get; set; }
+        public List<DriveRule> DriveRules { get; set; } = new List<DriveRule>();
+        public bool ShouldSerializeDriveRules() { return DriveRules.Count > 0; }
+
         /// <summary>Neue Fenster auf den Monitor holen, auf dem das Dock liegt.</summary>
         public bool OpenHere { get; set; }
         /// <summary>Punkte und Fensterwahl nur für Fenster auf dem Monitor des Docks.</summary>
@@ -198,6 +220,7 @@ namespace GirAncora
             BackOpacity = Clamp(BackOpacity, 0, 100);
             CalendarDays = Clamp(CalendarDays, 1, 7);
             ReminderMinutes = Clamp(ReminderMinutes, 0, 120);
+            DriveWarn = Clamp(DriveWarn, 0, 90);
         }
 
         [XmlIgnore] public bool AlwaysOpen
@@ -207,7 +230,7 @@ namespace GirAncora
         }
 
         public Settings WithLabels() { Settings s = Clone(); s.Labels = LabelMode.Always; return s; }
-        public Settings Clone() { return (Settings)MemberwiseClone(); }
+        public Settings Clone() { var s = (Settings)MemberwiseClone(); s.DriveRules = DriveRules.Select(r => new DriveRule { Id = r.Id, Name = r.Name, Show = r.Show, Seen = r.Seen }).ToList(); return s; }
         private static int Clamp(int v, int min, int max) { return Math.Max(min, Math.Min(max, v)); }
     }
 

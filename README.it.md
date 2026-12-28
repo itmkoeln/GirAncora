@@ -1,6 +1,6 @@
 # GirAncora
 
-[Deutsch](README.md) · [English](README.en.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md)
+[Deutsch](README.md) · [English](README.en.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Français](README.fr.md)
 
 Avvio rapido circolare dei programmi per Windows 10, 11 e Windows Server dal 2016 al 2025.
 
@@ -53,6 +53,16 @@ In **Impostazioni > Monitor** scegli tra un dock spostabile liberamente, uno su 
 - A scelta i programmi si aprono sul monitor del dock e i punti mostrano solo le finestre di quel monitor.
 - **Spostare finestre:** clic destro sull'icona oppure ovunque `Ctrl+Alt+Maiusc+M` per il monitor successivo.
 
+
+## Unità
+
+Tre modi, attivabili singolarmente in **Impostazioni > Unità**; di fabbrica sono tutti spenti:
+
+- **Icona “Unità”:** apre un anello con tutte le unità.
+- **USB al collegamento:** l’unità compare da sola nel dock scelto e scompare quando la scolleghi.
+- **Fissare:** una singola unità nel dock con clic destro.
+
+Un arco attorno all’icona mostra lo spazio occupato e diventa rosso quando ne resta poco. Con il clic destro espelli le unità USB in sicurezza; se un programma lo impedisce, GirAncora lo nomina, per quanto Windows lo riveli. Da lì riconnetti anche le unità di rete disconnesse. Le condivisioni senza lettera come `\\nas\dati` le inserisci tu. Dischi interni, lettori di schede e DVD vuoti, floppy e unità di rete disconnesse sono inizialmente nascosti; puoi cambiarlo per ogni unità. GirAncora controlla solo mentre un dock mostra unità.
 
 ## Layout delle finestre
 
@@ -112,13 +122,15 @@ Aggiungi il simbolo **Attività** in **Aggiungi > Mini strumenti**. Mostra quant
 
 I punti mostrano quali programmi sono in esecuzione. In **Impostazioni > Extra** puoi attivare ora, data, batteria, rete, volume, anteprime delle finestre e gamepad, in **Controlli** il gesto con il tasto centrale premuto. I numeri sull'icona mostrano le finestre aperte e i messaggi non letti, se il programma li indica nel titolo della finestra. Tocco, penna e lettori di schermo funzionano senza configurazione.
 
+**Disattivare funzioni:** in **Impostazioni > Funzioni** spegni intere aree, ad esempio il meteo o i layout delle finestre. Scompaiono da dock, menu e impostazioni; non viene eliminato nulla.
+
 ## Colori e leggibilità
 
 In **Impostazioni > Aspetto** scegli uno dei 24 design, tra cui vetro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, classici da Windows 3.1 ad Amiga e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.
 
 ## Lingue
 
-Tedesco, inglese, italiano, spagnolo, portoghese e turco. GirAncora segue la lingua di Windows; puoi cambiarla in **Impostazioni > Aspetto**. Per tutte le altre lingue viene usato l'inglese.
+Tedesco, inglese, italiano, spagnolo, portoghese, turco e francese. GirAncora segue la lingua di Windows; puoi cambiarla in **Impostazioni > Aspetto**. Per tutte le altre lingue viene usato l'inglese.
 
 ## Dati
 
@@ -145,8 +157,8 @@ Apri `GirAncora.slnx` in Visual Studio 2026 (carico di lavoro **Sviluppo per des
 Inserisci le modifiche in `CHANGELOG.md`, poi invia un tag. GitHub compila i file EXE, li prova su Windows in tutte le lingue e li pubblica in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Serve un secret `RELEASES_TOKEN` valido.
 
 ```
-git tag v1.23.0
-git push origin v1.23.0
+git tag v1.24.0
+git push origin v1.24.0
 ```
 
 ## Traduzioni

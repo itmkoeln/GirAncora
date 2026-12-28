@@ -20,7 +20,7 @@ namespace GirAncora
         private static readonly object FileGate = new object();
 
         public static event Action Changed;
-        public static bool Allowed => !Policy.Current.IsOff(Policy.Tasks);
+        public static bool Allowed => Features.On(Features.Tasks);
         private static string LocalPath => Path.Combine(LocalState.Folder, "LocalTasks.xml");
         private static TaskFile Local => _local ?? (_local = Safe(() => TaskFile.Read(LocalPath)) ?? new TaskFile());
 

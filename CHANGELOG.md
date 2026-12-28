@@ -2,6 +2,16 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.24.0 (2026-12-28)
+
+- Laufwerke im Dock: als Symbol mit eigenem Ring, USB-Laufwerke von selbst beim Einstecken oder einzeln angeheftet. Ab Werk ist nichts davon an; nach dem Update fragt GirAncora einmal, was du möchtest / Drives in the dock: as an icon with its own ring, USB drives by themselves when plugged in, or pinned one by one. None of this is on by default; after the update, GirAncora asks once what you want
+- Ein Bogen um das Laufwerk zeigt den belegten Platz und wird rot, wenn weniger als 10 % frei sind, die Grenze ist einstellbar / An arc around the drive shows the used space and turns red when less than 10% is free; the limit is adjustable
+- USB-Laufwerke sicher auswerfen. Blockiert ein Programm das, nennt GirAncora es, soweit Windows es verrät / Eject USB drives safely. If a program prevents it, GirAncora names it as far as Windows reveals it
+- Netzlaufwerke und Freigaben ohne Buchstaben mit Haken oder Kreuz für erreichbar, getrennte lassen sich neu verbinden / Network drives and shares without a letter with a check mark or cross for reachable; disconnected ones can be reconnected
+- Neue Seite „Funktionen“ in den Einstellungen: Was du abschaltest, verschwindet aus Dock, Menüs und Einstellungen / New “Features” page in the settings: whatever you turn off disappears from the dock, menus and settings
+- Einstellungen aufgeräumt: Seltenes unter „Erweitert“, jede Seite lässt sich zurücksetzen / Tidier settings: rare options under “Advanced”, and each page can be reset
+- Neue Sprache: Französisch / New language: French
+
 ## 1.23.0 (2026-12-26)
 
 - Server im Dock: Remotedesktop und Weboberflächen von Hand eintragen oder .rdp-Dateien übernehmen. Ein Haken oder Kreuz am Symbol zeigt, ob der Server antwortet / Servers in the dock: add Remote Desktop and web interfaces by hand or import .rdp files. A check mark or cross on the icon shows whether the server answers

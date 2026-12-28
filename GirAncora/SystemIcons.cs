@@ -43,6 +43,8 @@ namespace GirAncora
                 case Helpers.Picker: return Color.FromArgb(0xA0, 0x35, 0xA8);
                 case Helpers.Tasks: return Color.FromArgb(0x2A, 0x86, 0x4E);
                 case Helpers.Ruler: return Color.FromArgb(0x1E, 0x7B, 0xA0);
+                case Drives.Ring: return Color.FromArgb(0x4A, 0x62, 0x7A);
+                case string drive when drive.StartsWith("DriveKind:", StringComparison.Ordinal): return drive.EndsWith("Network", StringComparison.Ordinal) ? Color.FromArgb(0x1E, 0x7B, 0xA0) : drive.EndsWith("Usb", StringComparison.Ordinal) || drive.EndsWith("Card", StringComparison.Ordinal) ? Color.FromArgb(0x2A, 0x86, 0x4E) : drive.EndsWith("Fixed", StringComparison.Ordinal) ? Color.FromArgb(0x5A, 0x66, 0x78) : Color.FromArgb(0x7A, 0x4F, 0xB0);
                 case string layout when Layouts.Is(layout): return Color.FromArgb(0x3A, 0x5F, 0xCD);
                 default: return action.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal) ? Color.FromArgb(0x5A, 0x66, 0x78) : Color.FromArgb(0x1F, 0x86, 0x5A); // sonst Lautstärke
             }
@@ -176,6 +178,20 @@ namespace GirAncora
                     case Helpers.Ruler:
                         g.DrawPolygon(pen, new[] { P(-28, 12), P(12, -28), P(28, -12), P(-12, 28) });
                         for (int i = 0; i < 4; i++) g.DrawLine(pen, -18 + i * 9, 2 - i * 9, -12 + i * 9 + (i % 2) * 3, 8 - i * 9 + (i % 2) * 3); break;
+                    case Drives.Ring:
+                        foreach (int y in new[] { -14, 12 }) { g.DrawRectangle(pen, -26, y - 9, 52, 18); g.FillEllipse(brush, 12, y - 4, 8, 8); } break;
+                    case "DriveKind:Fixed":
+                        g.DrawRectangle(pen, -27, -13, 54, 28); g.DrawLine(pen, -17, 4, 1, 4); g.FillEllipse(brush, 12, 0, 9, 9); break;
+                    case "DriveKind:Usb":
+                        g.DrawRectangle(pen, -14, -6, 28, 33); g.DrawLines(pen, new[] { P(-9, -8), P(-9, -26), P(9, -26), P(9, -8) }); g.DrawLine(pen, 0, 7, 0, 15); break;
+                    case "DriveKind:Card":
+                        g.DrawPolygon(pen, new[] { P(-20, -26), P(9, -26), P(20, -14), P(20, 26), P(-20, 26) }); foreach (int x in new[] { -10, 0, 9 }) g.DrawLine(pen, x, -15, x, -6); break;
+                    case "DriveKind:Optical":
+                        g.DrawEllipse(pen, -26, -26, 52, 52); g.DrawEllipse(pen, -7, -7, 14, 14); break;
+                    case "DriveKind:Floppy":
+                        g.DrawPolygon(pen, new[] { P(-25, -25), P(17, -25), P(25, -17), P(25, 25), P(-25, 25) }); g.DrawLines(pen, new[] { P(-12, -24), P(-12, -9), P(10, -9), P(10, -24) }); g.DrawLines(pen, new[] { P(-14, 24), P(-14, 6), P(14, 6), P(14, 24) }); break;
+                    case "DriveKind:Network":
+                        g.DrawRectangle(pen, -26, -25, 52, 26); g.FillEllipse(brush, 12, -16, 8, 8); g.DrawLine(pen, 0, 2, 0, 20); g.DrawLine(pen, -26, 22, 26, 22); break;
                     case string layout when Layouts.Is(layout):
                         g.DrawRectangle(pen, -27, -22, 54, 44); g.DrawLine(pen, -3, -22, -3, 22); g.DrawLine(pen, -3, 0, 27, 0); break;
                     case Answer:

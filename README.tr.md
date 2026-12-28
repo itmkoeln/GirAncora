@@ -1,6 +1,6 @@
 # GirAncora
 
-[Deutsch](README.md) · [English](README.en.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Türkçe**
+[Deutsch](README.md) · [English](README.en.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Türkçe** · [Français](README.fr.md)
 
 Windows 10, 11 ve Windows Server 2016–2025 için dairesel program başlatıcı.
 
@@ -53,6 +53,16 @@ Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenileri
 - İsterseniz programlar dock'un monitöründe açılır ve noktalar yalnızca o monitördeki pencereleri gösterir.
 - **Pencere taşıma:** simgeye sağ tıklayın veya her yerde sonraki monitör için `Ctrl+Alt+Shift+M` tuşlarına basın.
 
+
+## Sürücüler
+
+**Ayarlar > Sürücüler** altında ayrı ayrı açılan üç yol var; başlangıçta hiçbiri açık değildir:
+
+- **“Sürücüler” simgesi:** tüm sürücüleri içeren bir halka açar.
+- **Takılınca USB:** sürücü seçtiğiniz dock’ta kendiliğinden belirir, çıkarınca kaybolur.
+- **Sabitleme:** tek bir sürücüyü sağ tıklayarak dock’ta tutun.
+
+Simgenin çevresindeki yay dolu alanı gösterir ve az yer kalınca kırmızı olur. USB sürücülerini sağ tıklayarak güvenle çıkarırsınız; bir program bunu engellerse GirAncora, Windows’un bildirdiği ölçüde adını söyler. Bağlantısı kesilen ağ sürücülerini de oradan yeniden bağlarsınız. `\\nas\veri` gibi harfsiz paylaşımları siz girersiniz. Dahili diskler, boş kart okuyucular ve DVD sürücüleri, disketler ve bağlı olmayan ağ sürücüleri başta gizlidir; bunu her sürücü için değiştirebilirsiniz. GirAncora yalnızca bir dock sürücü gösterirken bakar.
 
 ## Pencere düzenleri
 
@@ -112,13 +122,15 @@ Ağ olmadan yazmaya devam edebilirsiniz. Bir not aynı anda başka yerde değiş
 
 Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar** altında saat, tarih, pil, ağ, ses, pencere önizlemesi ve oyun kumandasını, **Kullanım** altında orta düğme basılıyken yapılan hareketi açabilirsiniz. Simgedeki sayılar açık pencereleri ve program pencere başlığına yazıyorsa okunmamış iletileri gösterir. Dokunma, kalem ve ekran okuyucular ayarsız çalışır.
 
+**Özellikleri kapatma:** **Ayarlar > Özellikler** altında hava durumu veya pencere düzenleri gibi bütün alanları kapatırsınız. Dock’tan, menülerden ve ayarlardan kaybolurlar; hiçbir şey silinmez.
+
 ## Renkler ve okunabilirlik
 
 **Ayarlar > Görünüm** altında 24 tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero, Windows XP Luna ile Royale, Longhorn, Windows 3.1'den Amiga'ya klasikler ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
 
 ## Diller
 
-Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce ve Türkçe. GirAncora Windows dilini kullanır; **Ayarlar > Görünüm** bölümünden değiştirebilirsiniz. Diğer tüm dillerde İngilizce gösterilir.
+Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce, Türkçe ve Fransızca. GirAncora Windows dilini kullanır; **Ayarlar > Görünüm** bölümünden değiştirebilirsiniz. Diğer tüm dillerde İngilizce gösterilir.
 
 ## Veriler
 
@@ -145,8 +157,8 @@ Dock'un ortasına sağ tıklayın, **Yardım > Sorun bildir…**. Raporu önce g
 Değişiklikleri `CHANGELOG.md` dosyasına yazın, ardından bir etiket gönderin. GitHub EXE dosyalarını derler, Windows'ta tüm dillerde sınar ve [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) deposuna koyar. Bunun için geçerli bir `RELEASES_TOKEN` gizli değeri gerekir.
 
 ```
-git tag v1.23.0
-git push origin v1.23.0
+git tag v1.24.0
+git push origin v1.24.0
 ```
 
 ## Çeviri

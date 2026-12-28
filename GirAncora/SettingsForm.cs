@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace GirAncora
 {
-    internal sealed class SettingsForm : Form
+    internal sealed partial class SettingsForm : Form
     {
         public Settings Result { get; }
         /// <summary>Meldet jede Reglerbewegung in Prozent für die Vorschau am Dock.</summary>
@@ -43,7 +43,9 @@ namespace GirAncora
             AddPage(nav, L.T("PageControl"), FillControl);
             if (_config != null) AddPage(nav, L.T("PageMonitors"), FillMonitors);
             AddPage(nav, L.T("PageAnimation"), FillAnimation);
+            AddPage(nav, L.T("PageFeatures"), FillFeatures);
             AddPage(nav, L.T("PageExtras"), FillExtras);
+            if (Features.On(Features.Drives)) AddPage(nav, L.T("Drives"), FillDrives);
             if (Weather.Allowed || Agenda.Allowed) AddPage(nav, L.T("PageAgenda"), FillAgenda);
             AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
             FlowLayoutPanel foot = Dialogs.OkCancel(this);
@@ -81,6 +83,7 @@ namespace GirAncora
             _match = next ? (_match + 1) % hits.Count : 0;
             foreach (KeyValuePair<int, Control> h in hits) { _marked.Add(new KeyValuePair<Control, Color>(h.Value, h.Value.ForeColor)); if (!ThemedControls.Current.HighContrast) h.Value.ForeColor = ThemedControls.Current.Accent; }
             ShowPage(hits[_match].Key);
+            if (!hits[_match].Value.Visible && _unfold.TryGetValue(_pages[hits[_match].Key], out Action unfold)) unfold();
             _pages[hits[_match].Key].ScrollControlIntoView(hits[_match].Value);
         }
 
@@ -103,7 +106,8 @@ namespace GirAncora
             table.Dock = DockStyle.Top;
             fill(table);
             Modern.Rows(table);
-            page.Controls.Add(table);
+            FinishPage(page, table);
+            page.Controls.Add(table); // zuletzt, damit es über dem Fuß liegt
             _body.Controls.Add(page);
             int index = _pages.Count;
             _pages.Add(page);
@@ -135,8 +139,9 @@ namespace GirAncora
             Combo(t, L.T("Shape"), Result.Shape, v => Result.Shape = (DockShape)v,
                 new[] { new Choice { Value = DockShape.Circle, Text = L.T("ShapeCircle") }, new Choice { Value = DockShape.Ellipse, Text = L.T("ShapeEllipse") }, new Choice { Value = DockShape.Spiral, Text = L.T("ShapeSpiral") } });
             Number(t, L.T("IconSize"), Result.IconSize, 24, 160, v => Result.IconSize = v);
-            Number(t, L.T("InnerRadius"), Result.InnerRadius, 60, 500, v => Result.InnerRadius = v);
             Number(t, L.T("IconSpacing"), Result.IconSpacing, 0, 100, v => Result.IconSpacing = v);
+            Advanced(t);
+            Number(t, L.T("InnerRadius"), Result.InnerRadius, 60, 500, v => Result.InnerRadius = v);
             Number(t, L.T("RingSpacing"), Result.RingSpacing, 0, 100, v => Result.RingSpacing = v);
             Number(t, L.T("OvalWidth"), Result.EllipsePercent, 105, 300, v => Result.EllipsePercent = v);
             Check(t, L.T("CounterRotate"), Result.CounterRotate, v => Result.CounterRotate = v);
@@ -148,7 +153,7 @@ namespace GirAncora
             languages.AddRange(L.Languages.Select(l => new Choice { Value = l.Key, Text = l.Value }));
             Combo(t, L.T("Language"), Result.Language, v => Result.Language = (string)v, languages.ToArray());
             var design = new DesignBox { Width = 190, SelectedIndex = (int)Result.Design };
-            if (Allow("Design", design)) Row(t, L.T("Design"), design);
+            if (Allow("Design", design)) { Row(t, L.T("Design"), design); if (design.Enabled) _resets.Add(() => design.SelectedIndex = 0); }
             _apply.Add(() => Result.Design = design.Design);
             Combo(t, L.T("Colors"), Result.Theme, v => Result.Theme = (ThemeMode)v,
                 new[] { new Choice { Value = ThemeMode.System, Text = L.T("LanguageSystem") }, new Choice { Value = ThemeMode.Dark, Text = L.T("ThemeDark") },
@@ -161,6 +166,7 @@ namespace GirAncora
             var transparency = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
             transparency.Controls.Add(slider); transparency.Controls.Add(percent);
             if (Allow("BackOpacity", slider)) Row(t, L.T("Transparency"), transparency);
+            CanReset("Result.BackOpacity", slider, v => slider.Value = 100 - (int)v);
             _apply.Add(() => Result.BackOpacity = 100 - slider.Value);
             int kept = slider.Value;
             design.Opening += () => kept = slider.Value;
@@ -171,6 +177,9 @@ namespace GirAncora
                 slider.Value = design.Restoring ? kept : Designs.Transparency(chosen); // dazu passender Vorschlag, bleibt verstellbar
             };
 
+            Combo(t, L.T("Labels"), Result.Labels, v => Result.Labels = (LabelMode)v,
+                new[] { new Choice { Value = LabelMode.Hover, Text = L.T("LabelsHover") }, new Choice { Value = LabelMode.Always, Text = L.T("Always") }, new Choice { Value = LabelMode.Never, Text = L.T("Never") } });
+            Advanced(t);
             var image = new TextBox { Text = Result.BackgroundImage, Width = 170 };
             var browse = new Button { Text = "…", Width = 34, Height = image.PreferredSize.Height + 2 };
             browse.Click += (s, e) =>
@@ -181,10 +190,9 @@ namespace GirAncora
             var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
             row.Controls.Add(image); row.Controls.Add(browse);
             if (Allow("BackgroundImage", image, browse)) Row(t, L.T("BackgroundImage"), row);
+            CanReset("Result.BackgroundImage", image, v => image.Text = "");
             _apply.Add(() => Result.BackgroundImage = image.Text.Trim().Trim('"').Length == 0 ? null : image.Text.Trim().Trim('"'));
 
-            Combo(t, L.T("Labels"), Result.Labels, v => Result.Labels = (LabelMode)v,
-                new[] { new Choice { Value = LabelMode.Hover, Text = L.T("LabelsHover") }, new Choice { Value = LabelMode.Always, Text = L.T("Always") }, new Choice { Value = LabelMode.Never, Text = L.T("Never") } });
             Combo(t, L.T("SystemIconStyle"), Result.SystemIcons, v => Result.SystemIcons = (SystemIconStyle)v,
                 new[] { new Choice { Value = SystemIconStyle.Auto, Text = L.T("LanguageSystem") }, new Choice { Value = SystemIconStyle.Windows11, Text = "Windows 11" }, new Choice { Value = SystemIconStyle.Windows10, Text = "Windows 10" },
                 new Choice { Value = SystemIconStyle.Windows8, Text = "Windows 8" }, new Choice { Value = SystemIconStyle.Windows7, Text = "Windows 7" } });
@@ -197,8 +205,6 @@ namespace GirAncora
                 new[] { new Choice { Value = DockLayer.Front, Text = L.T("LayerFront") }, new Choice { Value = DockLayer.Desktop, Text = L.T("LayerDesktop") } });
             Combo(t, L.T("OpenAt"), Result.OpenAt, v => Result.OpenAt = (OpenPosition)v,
                 new[] { new Choice { Value = OpenPosition.Last, Text = L.T("OpenAtLast") }, new Choice { Value = OpenPosition.Mouse, Text = L.T("OpenAtMouse") }, new Choice { Value = OpenPosition.Center, Text = L.T("OpenAtCenter") } });
-            Combo(t, L.T("MiddleButton"), Result.MiddleMouse, v => Result.MiddleMouse = (MiddleMouseMode)v,
-                new[] { new Choice { Value = MiddleMouseMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = MiddleMouseMode.Plain, Text = L.T("OpensDock") }, new Choice { Value = MiddleMouseMode.WithCtrl, Text = L.T("CtrlOpensDock") }, new Choice { Value = MiddleMouseMode.Gesture, Text = L.T("MiddleGesture") } });
             Combo(t, L.T("ScreenEdge"), Result.Edge, v => Result.Edge = (EdgeMode)v,
                 new[] { new Choice { Value = EdgeMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = EdgeMode.Left, Text = L.T("EdgeLeft") }, new Choice { Value = EdgeMode.Right, Text = L.T("EdgeRight") },
                 new Choice { Value = EdgeMode.Top, Text = L.T("EdgeTop") }, new Choice { Value = EdgeMode.Bottom, Text = L.T("EdgeBottom") }, new Choice { Value = EdgeMode.Any, Text = L.T("EdgeAny") } });
@@ -206,12 +212,15 @@ namespace GirAncora
             Check(t, L.T("HideInFullscreen"), Result.HideInFullscreen, v => Result.HideInFullscreen = v);
             Check(t, L.T("HideAfterLaunch"), Result.HideAfterLaunch, v => Result.HideAfterLaunch = v);
             Check(t, L.T("HideOnClickOutside"), Result.HideOnFocusLoss, v => Result.HideOnFocusLoss = v);
-            Check(t, L.T("KeepOnScreen"), Result.KeepOnScreen, v => Result.KeepOnScreen = v);
             _autostart.Checked = Autostart.Enabled;
             if (Allow("Autostart", _autostart)) Wide(t, _autostart);
             Check(t, L.T("ShowAtStartup"), Result.ShowAtStartup, v => Result.ShowAtStartup = v);
-            Check(t, L.T("ShowTips"), Result.ShowTips, v => Result.ShowTips = v);
             if (!Policy.Current.IsOff(Policy.Updates)) Check(t, L.T("UpdateCheck"), LocalState.Current.CheckUpdates == true, v => { LocalState.Current.CheckUpdates = v; LocalState.Current.Save(); });
+            Advanced(t);
+            Combo(t, L.T("MiddleButton"), Result.MiddleMouse, v => Result.MiddleMouse = (MiddleMouseMode)v,
+                new[] { new Choice { Value = MiddleMouseMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = MiddleMouseMode.Plain, Text = L.T("OpensDock") }, new Choice { Value = MiddleMouseMode.WithCtrl, Text = L.T("CtrlOpensDock") }, new Choice { Value = MiddleMouseMode.Gesture, Text = L.T("MiddleGesture") } });
+            Check(t, L.T("KeepOnScreen"), Result.KeepOnScreen, v => Result.KeepOnScreen = v);
+            Check(t, L.T("ShowTips"), Result.ShowTips, v => Result.ShowTips = v);
             if (!Policy.Current.IsOff(Policy.Currency)) Check(t, L.T("RatesCheck"), LocalState.Current.CurrencyRates == true, v => { if (v || LocalState.Current.CurrencyRates != null) { LocalState.Current.CurrencyRates = v; LocalState.Current.Save(); } });
         }
 
@@ -352,6 +361,8 @@ namespace GirAncora
 
         private readonly ToolTip _tips = new ToolTip();
 
+        private ComboBox _hover;
+
         private void FillAnimation(TableLayoutPanel t)
         {
             Check(t, L.T("Animations"), Result.Animations, v => Result.Animations = v);
@@ -359,9 +370,11 @@ namespace GirAncora
                 new[] { new Choice { Value = OpenStyle.Grow, Text = L.T("OpeningGrow") }, new Choice { Value = OpenStyle.Fan, Text = L.T("OpeningFan") }, new Choice { Value = OpenStyle.Design, Text = L.T("OpeningDesign") } });
             Combo(t, L.T("AnimationLevel"), Result.AnimationLevel, v => Result.AnimationLevel = (AnimationLevel)v,
                 new[] { new Choice { Value = AnimationLevel.Subtle, Text = L.T("LevelSubtle") }, new Choice { Value = AnimationLevel.Normal, Text = L.T("LevelNormal") }, new Choice { Value = AnimationLevel.Lively, Text = L.T("LevelLively") } });
+            Advanced(t);
             Check(t, L.T("AnimateTurn"), Result.AnimateTurn, v => Result.AnimateTurn = v);
-            Combo(t, L.T("HoverStyle"), Result.HoverShrinks ? 1 : Result.AnimateHover ? 0 : 2, v => { Result.HoverShrinks = (int)v == 1; Result.AnimateHover = (int)v != 2; },
+            _hover = Combo(t, L.T("HoverStyle"), Result.HoverShrinks ? 1 : Result.AnimateHover ? 0 : 2, v => { Result.HoverShrinks = (int)v == 1; Result.AnimateHover = (int)v != 2; },
                 new[] { new Choice { Value = 0, Text = L.T("HoverGrow") }, new Choice { Value = 1, Text = L.T("HoverShrink") }, new Choice { Value = 2, Text = L.T("HoverNone") } });
+            _resets.Add(() => { if (_hover.Enabled) _hover.SelectedIndex = 0; });
             Check(t, L.T("AnimateRoom"), Result.AnimateRoom, v => Result.AnimateRoom = v);
             Check(t, L.T("AnimateGlow"), Result.AnimateGlow, v => Result.AnimateGlow = v);
         }
@@ -449,6 +462,7 @@ namespace GirAncora
             Check(t, L.T("HubNetwork"), Result.HubNetwork, v => Result.HubNetwork = v);
             Check(t, L.T("HubMedia"), Result.HubMedia, v => Result.HubMedia = v);
             Check(t, L.T("HubVolume"), Result.HubVolume, v => Result.HubVolume = v);
+            Advanced(t);
             Head(L.T("ExtrasInput"));
             Check(t, L.T("Gamepad"), Result.Gamepad, v => Result.Gamepad = v);
             Wide(t, new Label { Text = L.T("GamepadHint"), AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(20, 0, 3, 3) });
@@ -531,6 +545,7 @@ namespace GirAncora
         {
             var box = new NumericUpDown { Minimum = min, Maximum = max, Value = Math.Max(min, Math.Min(max, value)), Width = 80 };
             if (Allow(name, box)) Row(t, caption, box);
+            CanReset(name, box, v => box.Value = (int)v);
             _apply.Add(() => set((int)box.Value));
         }
 
@@ -538,6 +553,7 @@ namespace GirAncora
         {
             var box = new CheckBox { Text = caption, Checked = value, AutoSize = true };
             if (Allow(name, box)) Wide(t, box);
+            CanReset(name, box, v => box.Checked = (bool)v);
             _apply.Add(() => set(box.Checked));
         }
 
@@ -547,6 +563,7 @@ namespace GirAncora
             box.Items.AddRange(choices);
             box.SelectedIndex = Math.Max(0, Array.FindIndex(choices, c => c.Value.Equals(value)));
             if (Allow(name, box)) Row(t, caption, box);
+            CanReset(name, box, v => box.SelectedIndex = Math.Max(0, Array.FindIndex(choices, c => c.Value.Equals(v))));
             _apply.Add(() => set(((Choice)box.SelectedItem).Value));
             return box;
         }
@@ -560,6 +577,7 @@ namespace GirAncora
                     if (dialog.ShowDialog(this) == DialogResult.OK) button.BackColor = dialog.Color;
             };
             if (Allow(name, button)) Row(t, caption, button);
+            CanReset(name, button, v => button.BackColor = Color.FromArgb(255, Color.FromArgb((int)v)));
             _apply.Add(() => set(button.BackColor.ToArgb() & 0xFFFFFF));
         }
 

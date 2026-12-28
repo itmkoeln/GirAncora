@@ -21,6 +21,7 @@ namespace GirAncora
             KeyValuePair.Create("de", "Deutsch"),
             KeyValuePair.Create("en", "English"),
             KeyValuePair.Create("es", "Español"),
+            KeyValuePair.Create("fr", "Français"),
             KeyValuePair.Create("it", "Italiano"),
             KeyValuePair.Create("pt", "Português"),
             KeyValuePair.Create("tr", "Türkçe")

@@ -42,6 +42,8 @@ namespace GirAncora
         public DateTime LastRates { get; set; }
         /// <summary>Zuletzt gezeigte Tour; null = noch keine.</summary>
         public string TourSeen { get; set; }
+        /// <summary>Zuletzt gezeigte Auswahl der Funktionen; null = noch keine.</summary>
+        public string FeaturesSeen { get; set; }
         public int TipsShown { get; set; }
         public DateTime LastTip { get; set; }
         public DateTime LastCheck { get; set; }

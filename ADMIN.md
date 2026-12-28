@@ -29,12 +29,12 @@ Beginne mit [Beispiel.policy.xml](Richtlinien/Beispiel.policy.xml). Ohne Domäne
 |---|---|
 | `OwnDocks="false"` | Nur die Firmen-Docks erscheinen |
 | `LockedSettings="Hidden"` | Gesperrte Einstellungen fehlen ganz, sonst sind sie grau |
-| `Disable="…"` | Abgeschaltete Funktionen, mit Semikolon getrennt: `Import`, `CustomItems`, `Updates`, `Currency`, `Weather`, `Calendar`, `Tasks`, `NoteSharing`, `DataFolder`, `System` (alle Systemaktionen) oder einzeln, zum Beispiel `System:Shutdown` |
+| `Disable="…"` | Abgeschaltete Funktionen, mit Semikolon getrennt: `Import`, `CustomItems`, `Updates`, `Currency`, `Weather`, `Calendar`, `Tasks`, `NoteSharing`, `DataFolder`, `Drives`, `System` (alle Systemaktionen) oder einzeln, zum Beispiel `System:Shutdown` |
 | `<Setting Name="…" Value="…" />` | Gesperrte Einstellung. Mit `Locked="false"` nur ein Startwert für neue Nutzer |
 | `<StartDock>` | Startbelegung für neue Nutzer, danach frei änderbar |
 | `<Dock Id="…" Groups="…">` | Firmen-Dock. Ohne `Groups` für alle. Nutzer können es nicht ändern |
 
-`Name` ist der Name der Einstellung aus der `GirAncora.xml` eines Nutzers, zum Beispiel `Design`, `Theme`, `IconSize` oder `HideInFullscreen`. Dazu kommen `Autostart`, `CheckUpdates`, `CurrencyRates`, `BackupFolder`, `DataFolder` und `Setup`.
+`Name` ist der Name der Einstellung aus der `GirAncora.xml` eines Nutzers, zum Beispiel `Design`, `Theme`, `IconSize` oder `HideInFullscreen`. Für Laufwerke gibt es `HiddenDrives` (nie zeigen, zum Beispiel `C:;S:;\\nas\intern`), `NetShares`, `UsbAppears`, `DriveWarn` und `HideFixedDrives`; ganze Bereiche schaltet `FeaturesOff` ab, zum Beispiel `Layouts;Servers`. Dazu kommen `Autostart`, `CheckUpdates`, `CurrencyRates`, `BackupFolder`, `DataFolder` und `Setup`.
 
 **Tipp:** Stelle ein Dock in GirAncora zusammen und kopiere den Abschnitt `<Children>` aus `%APPDATA%\GirAncora\GirAncora.xml` in die Vorgabedatei.
 

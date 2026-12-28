@@ -673,6 +673,64 @@
   <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
   <data name="GalleryOthers" xml:space="preserve"><value>Klassiker</value></data>
   <data name="GalleryChosen" xml:space="preserve"><value>ausgewählt</value></data>
+  <data name="Drives" xml:space="preserve"><value>Laufwerke</value></data>
+  <data name="DrivesMenu" xml:space="preserve"><value>Laufwerke…</value></data>
+  <data name="DrivesRing" xml:space="preserve"><value>Symbol „Laufwerke“ im Dock</value></data>
+  <data name="DrivesUsb" xml:space="preserve"><value>USB-Laufwerke beim Einstecken anzeigen</value></data>
+  <data name="DrivesUsbDock" xml:space="preserve"><value>In diesem Dock</value></data>
+  <data name="DrivesPinHint" xml:space="preserve"><value>Einzelne Laufwerke heftest du per Rechtsklick auf ein Laufwerk fest an.</value></data>
+  <data name="DriveClickText" xml:space="preserve"><value>Klick auf ein Laufwerk</value></data>
+  <data name="DriveClickExplorer" xml:space="preserve"><value>Im Explorer öffnen</value></data>
+  <data name="DriveWarnText" xml:space="preserve"><value>Warnen, wenn weniger frei ist als (%)</value></data>
+  <data name="DrivesWhich" xml:space="preserve"><value>Diese Laufwerke zeigen</value></data>
+  <data name="DrivesWhichHint" xml:space="preserve"><value>USB-Laufwerke erkennt GirAncora am Gerät, auch wenn sie einen anderen Buchstaben bekommen.</value></data>
+  <data name="DrivesShares" xml:space="preserve"><value>Freigaben ohne Buchstaben</value></data>
+  <data name="DrivesSharesHint" xml:space="preserve"><value>Eine je Zeile, zum Beispiel \\nas\daten. Netzlaufwerke mit Buchstaben findet GirAncora selbst.</value></data>
+  <data name="DrivesAutoHide" xml:space="preserve"><value>Von selbst ausblenden</value></data>
+  <data name="HideFixed" xml:space="preserve"><value>Interne Festplatten</value></data>
+  <data name="HideCards" xml:space="preserve"><value>Leere Kartenleser</value></data>
+  <data name="HideDiscs" xml:space="preserve"><value>DVD-Laufwerke ohne Disc</value></data>
+  <data name="HideFloppyText" xml:space="preserve"><value>Diskettenlaufwerke</value></data>
+  <data name="HideOffline" xml:space="preserve"><value>Getrennte Netzlaufwerke</value></data>
+  <data name="DrivesHidden" xml:space="preserve"><value>Ausgeblendete zeigen ({0})</value></data>
+  <data name="DrivesNone" xml:space="preserve"><value>Kein Laufwerk zum Anzeigen</value></data>
+  <data name="DrivesLooking" xml:space="preserve"><value>Suche Laufwerke…</value></data>
+  <data name="DrivesSettings" xml:space="preserve"><value>Laufwerke einstellen…</value></data>
+  <data name="DriveUsb" xml:space="preserve"><value>USB-Laufwerk</value></data>
+  <data name="DriveCard" xml:space="preserve"><value>Kartenleser</value></data>
+  <data name="DriveOptical" xml:space="preserve"><value>DVD-Laufwerk</value></data>
+  <data name="DriveFloppy" xml:space="preserve"><value>Diskettenlaufwerk</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Netzlaufwerk</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Lokaler Datenträger</value></data>
+  <data name="DriveAway" xml:space="preserve"><value>nicht angeschlossen</value></data>
+  <data name="DriveOffline" xml:space="preserve"><value>nicht erreichbar</value></data>
+  <data name="DriveEmpty" xml:space="preserve"><value>kein Datenträger eingelegt</value></data>
+  <data name="DriveFree" xml:space="preserve"><value>{0} frei von {1}</value></data>
+  <data name="DriveEject" xml:space="preserve"><value>Auswerfen</value></data>
+  <data name="DriveEjecting" xml:space="preserve"><value>Wird ausgeworfen…</value></data>
+  <data name="DriveSafe" xml:space="preserve"><value>„{0}“ kann entfernt werden</value></data>
+  <data name="DriveBusy" xml:space="preserve"><value>„{0}“ wird noch benutzt</value></data>
+  <data name="DriveBlockedBy" xml:space="preserve"><value>Dieses Programm hat noch etwas davon offen: {0}. Schließe die Dateien dort und versuche es noch einmal.</value></data>
+  <data name="DriveBlocked" xml:space="preserve"><value>Windows gibt das Laufwerk noch nicht frei und nennt kein Programm. Oft ist noch ein Fenster oder eine Datei davon offen.</value></data>
+  <data name="DriveRetry" xml:space="preserve"><value>Noch einmal versuchen</value></data>
+  <data name="DriveReconnect" xml:space="preserve"><value>Neu verbinden</value></data>
+  <data name="DriveConnecting" xml:space="preserve"><value>Wird verbunden…</value></data>
+  <data name="DriveConnected" xml:space="preserve"><value>{0} ist verbunden</value></data>
+  <data name="DriveRename" xml:space="preserve"><value>Im Dock umbenennen…</value></data>
+  <data name="DrivePin" xml:space="preserve"><value>Im Dock anheften</value></data>
+  <data name="DrivePinned" xml:space="preserve"><value>Angeheftet in „{0}“</value></data>
+  <data name="DriveHide" xml:space="preserve"><value>Dieses Laufwerk ausblenden</value></data>
+  <data name="DriveUnhide" xml:space="preserve"><value>Dieses Laufwerk immer zeigen</value></data>
+  <data name="PageFeatures" xml:space="preserve"><value>Funktionen</value></data>
+  <data name="FeaturesTitle" xml:space="preserve"><value>Was möchtest du nutzen?</value></data>
+  <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora zeigt jetzt auch Laufwerke. Klicke hier und wähle, was du möchtest.</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Neu: Laufwerke</value></data>
+  <data name="FeaturesAll" xml:space="preserve"><value>Funktionen</value></data>
+  <data name="FeaturesHint" xml:space="preserve"><value>Was du abschaltest, verschwindet aus Dock, Menüs und Einstellungen. Nichts wird gelöscht. Ändern kannst du es jederzeit unter Einstellungen &gt; Funktionen.</value></data>
+  <data name="FeatureHelpers" xml:space="preserve"><value>Timer, Notizzettel, Farbpipette und Lineal</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Erweitert</value></data>
+  <data name="AdvancedOpen" xml:space="preserve"><value>aufgeklappt</value></data>
+  <data name="ResetPage" xml:space="preserve"><value>Diese Seite zurücksetzen</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

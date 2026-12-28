@@ -170,4 +170,12 @@ jobs:
           TEXT
           # ADMX-Vorlage und Anleitung für Administratoren
           cp ADMIN.md ADMIN.en.md Richtlinien/ && (cd Richtlinien && zip -qr "../ausgabe/GirAncora-$version-Richtlinien.zip" .)
-          gh release create "$TAG" ausgabe/* --repo itmkoeln/GirAncora-Releases --title "GirAncora ${TAG#v}" --notes-file text.md "${vorab[@]}"
+          ziel=(--repo itmkoeln/GirAncora-Releases)
+          if gh release view "$TAG" "${ziel[@]}" >/dev/null 2>&1; then
+            # Linux und macOS waren schneller und haben das Release schon angelegt. Die Prüfsummen kommen zuletzt: Erst mit ihnen bietet GirAncora das Update an.
+            find ausgabe -type f ! -name SHA256SUMS.txt -print0 | xargs -0 gh release upload "$TAG" "${ziel[@]}" --clobber
+            gh release upload "$TAG" ausgabe/SHA256SUMS.txt "${ziel[@]}" --clobber
+            gh release edit "$TAG" "${ziel[@]}" --title "GirAncora ${TAG#v}" --notes-file text.md "${vorab[@]}"
+          else
+            gh release create "$TAG" ausgabe/* "${ziel[@]}" --title "GirAncora ${TAG#v}" --notes-file text.md "${vorab[@]}"
+          fi

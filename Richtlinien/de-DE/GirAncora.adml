@@ -31,6 +31,8 @@
       <string id="DisableTasks_Hilfe">GirAncora bietet keine Aufgabenlisten an und verbindet sich dafür mit keinem Server.</string>
       <string id="DisableNoteSharing">Notizzettel nur lokal</string>
       <string id="DisableNoteSharing_Hilfe">Notizzettel bleiben auf dem PC und lassen sich weder in den Datenordner noch zu Nextcloud legen.</string>
+      <string id="DisableDrives">Laufwerke abschalten</string>
+      <string id="DisableDrives_Hilfe">GirAncora zeigt keine Laufwerke und sieht nicht nach ihnen.</string>
       <string id="DisableDataFolder">Freie Wahl des Datenordners abschalten</string>
       <string id="DisableDataFolder_Hilfe">Der Datenordner bleibt im Benutzerprofil, sofern keiner vorgegeben ist.</string>
       <string id="DisableSystemActions">Systemaktionen abschalten</string>
@@ -59,6 +61,7 @@
       <string id="Language_en">English</string>
       <string id="Language_es">Español</string>
       <string id="Language_it">Italiano</string>
+      <string id="Language_fr">Français</string>
       <string id="Language_pt">Português</string>
       <string id="Language_tr">Türkçe</string>
       <string id="Autostart">Mit Windows starten</string>
@@ -69,6 +72,12 @@
       <string id="HideInFullscreen_Hilfe">Dock verschwindet bei Präsentationen und Videos.</string>
       <string id="Setup">Einrichtung beim ersten Start</string>
       <string id="Setup_Hilfe">Deaktiviert: Die Fragen beim ersten Start entfallen.</string>
+      <string id="HiddenDrives">Laufwerke nie zeigen</string>
+      <string id="HiddenDrives_Hilfe">Buchstaben oder Freigaben mit Semikolon getrennt, zum Beispiel C:;S:;\\nas\intern</string>
+      <string id="NetShares">Freigaben ohne Buchstaben</string>
+      <string id="NetShares_Hilfe">Mit Semikolon getrennt, zum Beispiel \\nas\daten. Sie erscheinen bei den Laufwerken.</string>
+      <string id="UsbAppears">USB-Laufwerke beim Einstecken anzeigen</string>
+      <string id="UsbAppears_Hilfe">Eingesteckte USB-Laufwerke erscheinen von selbst im Dock.</string>
       <string id="DataFolder">Datenordner</string>
       <string id="DataFolder_Hilfe">Zum Beispiel \\server\profile\%USERNAME%\GirAncora</string>
       <string id="BackupFolder">Ordner für Sicherungen</string>
@@ -81,6 +90,8 @@
       <presentation id="Theme"><dropdownList refId="Theme" noSort="true" defaultItem="0">Farben</dropdownList></presentation>
       <presentation id="Layer"><dropdownList refId="Layer" noSort="true" defaultItem="0">Ebene</dropdownList></presentation>
       <presentation id="Language"><dropdownList refId="Language" noSort="true" defaultItem="0">Sprache</dropdownList></presentation>
+      <presentation id="HiddenDrives"><textBox refId="HiddenDrives"><label>Laufwerke nie zeigen</label></textBox></presentation>
+      <presentation id="NetShares"><textBox refId="NetShares"><label>Freigaben ohne Buchstaben</label></textBox></presentation>
       <presentation id="DataFolder"><textBox refId="DataFolder"><label>Datenordner</label></textBox></presentation>
       <presentation id="BackupFolder"><textBox refId="BackupFolder"><label>Ordner für Sicherungen</label></textBox></presentation>
     </presentationTable>

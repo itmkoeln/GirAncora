@@ -1,0 +1,124 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace GirAncora
+{
+    /// <summary>Größere Funktionen, die sich ganz abschalten lassen. Was aus ist, verschwindet aus Dock, Menüs und Einstellungen; die Daten bleiben.</summary>
+    internal static class Features
+    {
+        /// <summary>Erhöhen, wenn etwas dazukommt, nach dem gefragt werden soll.</summary>
+        public const string Edition = "1.24";
+        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles";
+        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Recent };
+
+        private static readonly Settings None = new Settings();
+        /// <summary>Gesetzt von TrayApp.</summary>
+        public static Func<Settings> Settings = () => None;
+
+        public static bool Offered(string feature) { return !Policy.Current.IsOff(feature); }
+        public static bool On(string feature) { return Offered(feature) && !IsOff(Settings(), feature); }
+        public static bool IsOff(Settings s, string feature) { return (s.FeaturesOff ?? "").Split(';').Contains(feature); }
+
+        public static void Set(Settings s, string feature, bool on)
+        {
+            List<string> off = (s.FeaturesOff ?? "").Split(';').Where(f => f.Length > 0 && f != feature).ToList();
+            if (!on) off.Add(feature);
+            s.FeaturesOff = off.Count == 0 ? null : string.Join(";", off);
+        }
+
+        public static string Name(string feature)
+        {
+            switch (feature)
+            {
+                case Drives: return L.T("Drives");
+                case Servers: return L.T("Servers");
+                case Layouts: return L.T("LayoutsTitle");
+                case Weather: return L.T("HelperWeather");
+                case Calendar: return L.T("HelperCalendar");
+                case Tasks: return L.T("HelperTasks");
+                case Helpers: return L.T("FeatureHelpers");
+                default: return L.T("RecentShow");
+            }
+        }
+
+        /// <summary>Zu welcher Funktion ein Eintrag gehört; null = immer da.</summary>
+        private static string Of(DockItem item)
+        {
+            if (item.Kind != ItemKind.System) return null;
+            if (item.Target == GirAncora.Drives.Ring || GirAncora.Drives.Is(item.Target)) return Drives;
+            if (GirAncora.Layouts.Is(item.Target)) return Layouts;
+            if (item.Target == GirAncora.Helpers.Weather) return Weather;
+            if (item.Target == GirAncora.Helpers.Calendar) return Calendar;
+            if (item.Target == GirAncora.Helpers.Tasks) return Tasks;
+            return GirAncora.Helpers.Has(item.Target) && item.Target != GirAncora.Drives.Ring ? Helpers : null;
+        }
+
+        public static bool Hides(DockItem item) { return Of(item) is string f && !On(f); }
+
+        public static bool RingIn(DockConfig config) { return config.Roots.Any(HasRing); }
+        private static bool HasRing(DockItem i) { return i.Kind == ItemKind.System && i.Target == GirAncora.Drives.Ring || i.Children.Any(HasRing); }
+
+        /// <summary>Legt das Symbol "Laufwerke" ins Standard-Dock oder nimmt es überall heraus.</summary>
+        public static void PutRing(DockConfig config, bool on)
+        {
+            if (on == RingIn(config)) return;
+            if (on) { config.Root.Children.Add(SystemActions.Item(GirAncora.Drives.Ring)); return; }
+            void Clear(DockItem i) { i.Children.RemoveAll(c => c.Kind == ItemKind.System && c.Target == GirAncora.Drives.Ring); i.Children.ForEach(Clear); }
+            foreach (DockItem root in config.Roots) Clear(root);
+        }
+    }
+
+    /// <summary>Einmal nach der Einrichtung oder einem Update: Was vom Neuen darf es sein, und was brauchen Sie überhaupt?</summary>
+    internal sealed class FeaturesForm : Form
+    {
+        public FeaturesForm(DockConfig config)
+        {
+            Settings s = config.Settings;
+            Dialogs.Setup(this, L.T("FeaturesTitle"));
+            ShowInTaskbar = true;
+            SuspendLayout();
+            TableLayoutPanel t = Dialogs.Table(1);
+            t.Padding = new Padding(18, 12, 18, 6);
+            Label Hint(string text) => new Label { Text = text, AutoSize = true, Tag = "hinweis", MaximumSize = new Size(470, 0), Margin = new Padding(3, 0, 3, 4) };
+            Label Head(string text) { Label l = Dialogs.Heading(text); l.Margin = new Padding(3, 12, 3, 4); return l; }
+            CheckBox ring = null, usb = null;
+            if (Features.Offered(Features.Drives))
+            {
+                t.Controls.Add(Head(L.T("FeaturesNew")));
+                ring = new CheckBox { Text = L.T("DrivesRing"), AutoSize = true, Checked = Features.RingIn(config) };
+                usb = new CheckBox { Text = L.T("DrivesUsb"), AutoSize = true, Checked = s.UsbAppears, Enabled = !Policy.Current.IsLocked("UsbAppears") };
+                if (Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems)) t.Controls.Add(ring);
+                t.Controls.Add(usb);
+                t.Controls.Add(Hint(L.T("DrivesPinHint")));
+            }
+            t.Controls.Add(Head(L.T("FeaturesAll")));
+            t.Controls.Add(Hint(L.T("FeaturesHint")));
+            var boxes = new Dictionary<string, CheckBox>();
+            foreach (string f in Features.All.Where(Features.Offered))
+                t.Controls.Add(boxes[f] = new CheckBox { Text = Features.Name(f), AutoSize = true, Checked = !Features.IsOff(s, f), Enabled = !Policy.Current.IsLocked("FeaturesOff"), Margin = new Padding(3, 2, 3, 2) });
+            if (ring != null)
+            {
+                void Follow() { ring.Enabled = boxes[Features.Drives].Checked; usb.Enabled = ring.Enabled && !Policy.Current.IsLocked("UsbAppears"); }
+                boxes[Features.Drives].CheckedChanged += (o, e) => Follow();
+                Follow();
+            }
+            Controls.Add(t);
+            Controls.Add(Dialogs.OkCancel(this, L.T("SetupDone")));
+            AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ThemedControls.Apply(this);
+            ResumeLayout(true);
+            FormClosing += (o, e) =>
+            {
+                if (DialogResult != DialogResult.OK) return;
+                foreach (KeyValuePair<string, CheckBox> b in boxes) Features.Set(s, b.Key, b.Value.Checked);
+                if (ring == null) return;
+                bool on = boxes[Features.Drives].Checked;
+                if (ring.Parent != null) Features.PutRing(config, on && ring.Checked);
+                s.UsbAppears = on && usb.Checked;
+            };
+        }
+    }
+}

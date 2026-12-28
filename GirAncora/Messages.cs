@@ -93,6 +93,7 @@ namespace GirAncora
             Add(L.T("SequenceMenu"), '\uE768'); Add(L.T("SystemMenu"), '\uE7E8'); Add(L.T("HelpersMenu"), '\uE90F'); Add(L.T("AboutMenu"), '\uE946'); Add(L.T("ReportMenu"), '\uEBE8');
             Add(L.T("NewsMenu"), '\uE734'); Add(L.T("LayoutSaveMenu"), '\uE74E'); Add(L.T("LayoutEditMenu"), '\uE70F'); Add(L.T("DockNewMenu"), '\uE710'); Add(L.T("DocksEdit"), '\uE70F');
             Add(L.T("DockShare"), '\uE72D'); Add(L.T("DockImportMenu"), '\uE8B5'); Add(L.T("MonitorsMenu"), '\uE7F4'); Add(L.T("SysEmptyBin"), '\uE74D'); Add(L.T("PageAgendaMenu"), '\uE713');
+            Add(L.T("DrivesMenu"), '\uEDA2'); Add(L.T("DriveEject"), '\uF847'); Add(L.T("DriveReconnect"), '\uE72C'); Add(L.T("DriveRename"), '\uE70F'); Add(L.T("DrivePin"), '\uE718'); Add(L.T("DriveHide"), '\uED1A'); Add(L.T("DriveUnhide"), '\uE890'); Add(L.T("DrivesSettings"), '\uE713');
             Add(L.T("ShowDock"), '\uE8A9'); Add(L.T("OpenDataFolder"), '\uE8B7');
             return m;
         }

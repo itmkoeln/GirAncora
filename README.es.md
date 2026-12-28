@@ -1,6 +1,6 @@
 # GirAncora
 
-[Deutsch](README.md) · [English](README.en.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Türkçe](README.tr.md)
+[Deutsch](README.md) · [English](README.en.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Français](README.fr.md)
 
 Lanzador circular de programas para Windows 10, 11 y Windows Server 2016 a 2025.
 
@@ -53,6 +53,16 @@ En **Configuración > Monitores** eliges entre un dock de movimiento libre, uno 
 - Si quieres, los programas se abren en el monitor del dock y los puntos solo muestran las ventanas de ese monitor.
 - **Mover ventanas:** clic derecho en el icono o, en cualquier lugar, `Ctrl+Alt+Mayús+M` para el siguiente monitor.
 
+
+## Unidades
+
+Tres formas, cada una se activa por separado en **Configuración > Unidades**; de fábrica no hay ninguna activa:
+
+- **Icono “Unidades”:** abre un anillo con todas las unidades.
+- **USB al conectar:** la unidad aparece sola en el dock elegido y desaparece al retirarla.
+- **Fijar:** una sola unidad en el dock con clic derecho.
+
+Un arco alrededor del icono muestra el espacio ocupado y se vuelve rojo cuando queda poco. Con clic derecho expulsas las unidades USB de forma segura; si un programa lo impide, GirAncora lo nombra, en la medida en que Windows lo revele. Ahí también vuelves a conectar las unidades de red desconectadas. Los recursos compartidos sin letra, como `\\nas\datos`, los introduces tú. Los discos internos, los lectores de tarjetas y DVD vacíos, los disquetes y las unidades de red desconectadas están ocultos al principio; puedes cambiarlo en cada unidad. GirAncora solo comprueba mientras un dock muestra unidades.
 
 ## Diseños de ventanas
 
@@ -112,13 +122,15 @@ Añade el icono **Tareas** en **Añadir > Mini herramientas**. Muestra cuántas 
 
 Los puntos muestran qué programas están abiertos. En **Configuración > Extras** puedes activar hora, fecha, batería, red, volumen, vistas previas de ventanas y mando, y en **Control** el gesto con el botón central pulsado. Los números en el icono muestran las ventanas abiertas y los mensajes no leídos, si el programa los indica en el título de la ventana. El tacto, el lápiz y los lectores de pantalla funcionan sin configurar nada.
 
+**Desactivar funciones:** en **Configuración > Funciones** apagas áreas enteras, por ejemplo el tiempo o los diseños de ventanas. Desaparecen del dock, los menús y la configuración; no se borra nada.
+
 ## Colores y legibilidad
 
 En **Configuración > Apariencia** eliges uno de los 24 diseños, entre ellos cristal Windows 11, Windows 7 Aero, Windows XP Luna y Royale, Longhorn, clásicos de Windows 3.1 a Amiga y uno como macOS. El modo claro/oscuro, el color de énfasis y los temas de contraste vienen de Windows. Al abrirse, el dock comprueba los colores del fondo (solo en memoria, no se guarda nada) y pone una base detrás de los textos e iconos difíciles de ver. La transparencia se ajusta de 0 a 100 %.
 
 ## Idiomas
 
-Alemán, inglés, italiano, español, portugués y turco. GirAncora usa el idioma de Windows; puedes cambiarlo en **Configuración > Apariencia**. En los demás idiomas aparece en inglés.
+Alemán, inglés, italiano, español, portugués, turco y francés. GirAncora usa el idioma de Windows; puedes cambiarlo en **Configuración > Apariencia**. En los demás idiomas aparece en inglés.
 
 ## Datos
 
@@ -145,8 +157,8 @@ Abre `GirAncora.slnx` en Visual Studio 2026 (carga de trabajo **Desarrollo de es
 Anota los cambios en `CHANGELOG.md` y envía una etiqueta. GitHub compila los archivos EXE, los prueba en Windows en todos los idiomas y los publica en [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Hace falta un secreto `RELEASES_TOKEN` válido.
 
 ```
-git tag v1.23.0
-git push origin v1.23.0
+git tag v1.24.0
+git push origin v1.24.0
 ```
 
 ## Traducir

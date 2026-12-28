@@ -1,0 +1,167 @@
+# GirAncora
+
+[Deutsch](README.md) · [English](README.en.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · **Français**
+
+Lanceur d’applications circulaire pour Windows 10, 11 et Windows Server 2016 à 2025.
+
+**Un accès rapide au lieu d’un menu Démarrer encombré :** vos programmes, dossiers et liens les plus importants forment un cercle, à une touche de distance. Sans publicité, sans suggestions, sans compte.
+
+**[Télécharger la dernière version](https://github.com/itmkoeln/GirAncora-Releases/releases/latest)**
+
+Le nom associe les mots italiens *giro* (cercle) et *ancora* (ancre) ; « gira ancora » signifie « tourne encore ». L’idée vient de Circle Dock, le code est entièrement nouveau.
+
+## Utilisation
+
+| Action | Effet |
+|---|---|
+| Ctrl+Alt+Espace | Ouvrir ou fermer le dock |
+| Molette au-dessus du centre, Ctrl+Page suivante/précédente | Changer de dock s’il y en a plusieurs |
+| Molette, touches fléchées | Tourner |
+| Ctrl+molette | Changer la transparence |
+| Clic | Lancer un élément, ouvrir un groupe ou un dossier |
+| Clic sur un programme ouvert | Basculer vers sa fenêtre ; plusieurs fenêtres apparaissent en anneau |
+| Clic central | Groupe : lancer tout son contenu. Programme : nouvelle fenêtre |
+| Clic au centre d’un groupe, Échap | Retour ; Échap ferme le dock au niveau supérieur |
+| Ctrl+Maj+F ou clic au centre, puis taper | Rechercher et lancer toute application installée ; la flèche droite complète |
+| Appui long sur un programme | Fichiers récents en anneau |
+| Glisser un fichier sur un programme | L’y ouvrir ; sur un dossier, le dock demande s’il faut copier ou déplacer |
+| Ctrl+Maj+Entrée | Lancer en tant qu’administrateur |
+| Tab | Sélectionner une icône au clavier |
+| Glisser des fichiers, dossiers ou liens | Ajouter |
+| Glisser une icône | Réordonner, déposer dans un groupe, déposer au centre = un niveau plus haut |
+| Glisser le centre ou une zone libre | Déplacer le dock |
+| Clic droit | Menu avec toutes les fonctions |
+| Ctrl+Maj+E, Ctrl+Maj+Suppr | Modifier, retirer |
+
+Toutes les touches se modifient sous **Paramètres > Raccourcis**. Le dock démarre avec Windows, apparaît à sa dernière position et reste soit devant toutes les fenêtres, soit à l’arrière-plan, derrière les fenêtres et devant le bureau. Changez par clic droit ou sous **Utilisation**.
+
+## Rechercher, calculer, convertir
+
+La recherche trouve les applications et les pages des paramètres de Windows. Elle calcule (`12*7`, `200+10%`) et convertit (`5 km in mi`, `20 usd in eur`).
+
+## Docks, séquences et actions système
+
+Clic droit au centre : sous **Docks**, vous en créez d’autres, par exemple pour le travail et la maison. Chacun peut avoir son propre raccourci ou apparaître de lui-même : selon l’heure et le jour, le programme actif, le réseau, le nombre d’écrans, le Bureau à distance, la batterie ou un fichier existant, aussi combinés. Sous **Ajouter**, vous trouvez aussi **Séquence** (plusieurs programmes dans l’ordre, avec pauses) et **Actions système** comme verrouiller, volume ou capture d’écran.
+
+## Plusieurs écrans
+
+Sous **Paramètres > Écrans**, vous choisissez entre un dock librement déplaçable, un par écran ou des docks seulement sur certains écrans. Pour chaque écran, vous choisissez le dock : partout le même ou des docks différents.
+
+- Si vous débranchez un écran, son dock passe sur l’écran principal et revient quand vous le rebranchez.
+- **Combinaison :** saisissez-la de gauche à droite, par exemple `1/2` pour deux, `1/2/1` pour trois ou `1/2/3/4` pour quatre écrans. `0` signifie pas de dock, `a` automatique selon les conditions. GirAncora crée les docks manquants.
+- **Profils :** la répartition vaut pour exactement les écrans branchés. Configurez-la une fois au bureau et une fois à la maison, et GirAncora bascule tout seul.
+- Sur demande, les programmes s’ouvrent sur l’écran du dock et les points ne concernent que les fenêtres de cet écran.
+- **Déplacer des fenêtres :** clic droit sur l’icône, ou partout `Ctrl+Alt+Maj+M` pour l’écran suivant.
+
+## Lecteurs
+
+Trois possibilités, activables séparément sous **Paramètres > Lecteurs** ; aucune n’est active au départ :
+
+- **Icône « Lecteurs » :** ouvre un anneau avec tous les lecteurs.
+- **USB dès le branchement :** le lecteur apparaît de lui-même dans le dock choisi et disparaît quand vous le retirez.
+- **Épingler :** un seul lecteur dans le dock, par clic droit.
+
+Un arc autour de l’icône montre l’espace occupé et devient rouge quand il en reste peu. Par clic droit, vous éjectez les lecteurs USB en toute sécurité ; si un programme l’empêche, GirAncora le nomme, dans la mesure où Windows le révèle. Vous y reconnectez aussi les lecteurs réseau déconnectés. Vous saisissez vous-même les partages sans lettre comme `\\nas\donnees`. Les disques internes, les lecteurs de cartes et de DVD vides, les disquettes et les lecteurs réseau déconnectés sont d’abord masqués ; vous pouvez le changer pour chaque lecteur. GirAncora ne regarde que tant qu’un dock affiche des lecteurs.
+
+## Dispositions de fenêtres
+
+Disposez vos fenêtres, puis clic droit au centre : **Dispositions de fenêtres > Enregistrer la disposition actuelle**. Rappelez une disposition depuis le même menu, comme icône dans le dock, avec son propre raccourci ou par la recherche. GirAncora lance les programmes manquants et ne touche pas aux autres fenêtres.
+
+Avec **Appliquer automatiquement**, une disposition vaut dès que ces écrans précis sont branchés ou qu’un profil d’écrans devient actif ; seules les fenêtres ouvertes sont alors disposées, sauf si vous activez le lancement. Les dispositions valent pour ce PC et les titres des fenêtres ne sont pas enregistrés.
+
+**Contenu :** sous **Gérer les dispositions**, vous pouvez attribuer à chaque fenêtre un dossier, des pages web, un fichier ou un profil de terminal. Outre les écrans, un dock ou un horaire peut aussi déclencher une disposition.
+
+## Serveurs et accès à distance
+
+Clic droit au centre : sous **Ajouter > Serveurs**, vous saisissez des connexions Bureau à distance et des interfaces web ou importez des fichiers .rdp ; vous pouvez aussi les glisser. Une coche ou une croix sur l’icône indique si le serveur répond. Pour cela, GirAncora ouvre brièvement une connexion au port toutes les 30 secondes, tant que le dock est visible et que quelqu’un utilise le PC. Cela se désactive pour chaque élément dans son menu contextuel. Une session déjà ouverte passe au premier plan. GirAncora n’enregistre aucun mot de passe.
+
+## Partager des docks et mettre à jour
+
+**Partager :** clic droit au centre, **Docks > Partager ce dock**. Le fichier `.girdock` contient les éléments et les icônes, mais ni raccourcis, ni conditions, ni noms d’utilisateur dans les chemins des éléments ; les fichiers de raccourci inclus restent inchangés. Pour en ajouter un : **Ajouter un dock depuis un fichier**, ou glissez le fichier sur le dock. GirAncora montre d’abord ce que lance chaque élément.
+
+**Mise à jour en un clic :** quand une nouvelle version est disponible, le menu du dock l’affiche tout en haut. Après votre clic, GirAncora la télécharge depuis GitHub, compare la somme SHA-256 avec celle de la version et redémarre.
+
+## Position des fenêtres
+
+Chaque programme peut s’ouvrir à un endroit fixe : moitié, quart, tiers ou taille personnalisée sur l’écran de votre choix. Réglez-le sous **Clic droit > Propriétés**, ou placez la fenêtre et choisissez **Mémoriser la position actuelle de la fenêtre**. Une **séquence** rétablit ensuite tout votre espace de travail en un clic.
+
+## Mini-outils
+
+Sous **Ajouter > Mini-outils**, vous trouvez un minuteur et un réveil, des pense-bêtes, une pipette à couleurs (un clic copie `#RRGGBB`, avec Maj `rgb()`) et une règle d’écran (Espace la tourne). Les minuteurs restent sur ce PC. Pendant la lecture de musique ou d’une vidéo, le centre affiche le titre et des boutons.
+
+## Météo et calendrier
+
+Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.
+
+## Pense-bêtes
+
+Le bouton en haut à droite d’une note détermine où elle est conservée :
+
+- **Uniquement sur ce PC**
+- **Sur tous les PC :** dans le dossier de données. La note apparaît sur chaque PC qui utilise ce même dossier.
+- **Dans Nextcloud :** dans l’application Notes, catégorie « GirAncora ». Les notes de cette catégorie apparaissent sur le PC et sur le téléphone ; les autres ne sont pas touchées. Utilisez un mot de passe d’application ; il est enregistré chiffré sur le PC.
+
+Vous pouvez continuer à écrire sans réseau. Si une note a été modifiée ailleurs en même temps, votre version reste comme note séparée.
+
+## Tâches
+
+Ajoutez l’icône **Tâches** sous **Ajouter > Mini-outils**. Elle indique combien de tâches sont dues aujourd’hui et ouvre celles qui restent en anneau : un clic coche une tâche.
+
+- **Ajouter :** dans la recherche du dock avec `+ Dentiste demain 14:00`, dans la fenêtre des tâches ou partout avec `Ctrl+Alt+Maj+T`.
+- **Échéances :** avec ou sans heure, répétées si vous le souhaitez. GirAncora vous les rappelle à l’heure dite, ou à 9 h s’il n’y en a pas.
+- **Listes :** chacune reste uniquement sur ce PC, dans le dossier de données pour tous vos PC, ou sur un serveur CalDAV comme Nextcloud ou Synology.
+
+**Connecter CalDAV :** les calendriers sous **Paramètres > Météo, calendrier**, les listes de tâches dans la fenêtre des tâches sous **Listes**. Utilisez un mot de passe d’application ; il est enregistré chiffré sur le PC. Les événements sont seulement lus. Avec iCloud, les calendriers fonctionnent ; Apple ne propose pas les Rappels de cette façon.
+
+## Extras
+
+Des points indiquent quels programmes sont ouverts. Sous **Paramètres > Extras**, vous pouvez activer l’heure, la date, la batterie, le réseau, le volume, les aperçus de fenêtres et la manette, et sous **Utilisation** le geste avec le bouton central maintenu. Des nombres sur l’icône indiquent les fenêtres ouvertes et les messages non lus si le programme les écrit dans le titre de sa fenêtre. Le tactile, le stylet et les lecteurs d’écran fonctionnent sans configuration.
+
+**Désactiver des fonctions :** sous **Paramètres > Fonctions**, vous désactivez des domaines entiers, par exemple la météo ou les dispositions de fenêtres. Ils disparaissent du dock, des menus et des paramètres ; rien n’est supprimé.
+
+## Couleurs et lisibilité
+
+Choisissez l’un des 24 styles sous **Paramètres > Apparence**, dont Verre Windows 11, Windows 7 Aero, Windows XP Luna et Royale, Longhorn, des classiques de Windows 3.1 à Amiga et un style façon macOS. Le mode clair ou sombre, la couleur d’accentuation et les thèmes à contraste viennent de Windows. À l’ouverture, le dock vérifie les couleurs derrière lui (en mémoire seulement, rien n’est enregistré) et place un fond derrière les textes et icônes difficiles à voir. La transparence se règle de 0 à 100 %.
+
+## Langues
+
+L’allemand, l’anglais, l’espagnol, le français, l’italien, le portugais et le turc. GirAncora suit la langue de Windows ; vous pouvez la changer sous **Paramètres > Apparence**. Toutes les autres langues passent à l’anglais.
+
+## Données
+
+Les éléments et les paramètres se trouvent dans `%APPDATA%\GirAncora`. S’il existe un dossier `Data` à côté de l’EXE, tout y reste (portable). Sous **Données et sauvegarde**, vous pouvez déplacer le dossier de données, par exemple dans OneDrive pour que plusieurs PC partagent un dock, tout exporter dans un fichier et restaurer l’une des 5 dernières sauvegardes automatiques.
+
+## Internet
+
+Avec votre accord seulement, GirAncora demande une fois par jour à GitHub s’il existe une nouvelle version. Il n’installe rien de lui-même et n’envoie aucune donnée d’utilisation. Également avec votre accord seulement, il charge une fois par jour les taux de change de la Banque centrale européenne. Pour la météo, et seulement si vous l’activez, votre lieu arrondi à environ 1 km est envoyé à MET Norway. Les calendriers ne sont demandés qu’aux adresses que vous saisissez.
+
+## Pour les organisations
+
+Les administrateurs peuvent définir docks, paramètres et restrictions par stratégie de groupe ou par fichier : [guide pour administrateurs (en anglais)](https://github.com/itmkoeln/GirAncora/blob/master/ADMIN.en.md).
+
+## Signaler un problème
+
+Clic droit au centre du dock, **Aide > Signaler un problème…**. Vous voyez d’abord le rapport et le collez vous-même dans le [formulaire](https://github.com/itmkoeln/GirAncora/issues/new?template=fehler.yml).
+
+## Compiler
+
+Ouvrez `GirAncora.slnx` dans Visual Studio 2026 (charge de travail **Développement .NET Desktop**) et appuyez sur F5. La compilation vise .NET 10 et, à partir de Visual Studio 18.12, aussi .NET 11.
+
+## Publier une nouvelle version
+
+Notez les changements dans `CHANGELOG.md`, puis poussez une balise. GitHub compile les fichiers EXE, les teste sous Windows dans chaque langue et les dépose dans [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). Un secret `RELEASES_TOKEN` valide est nécessaire.
+
+```
+git tag v1.24.0
+git push origin v1.24.0
+```
+
+## Traduire
+
+Les textes se trouvent dans `GirAncora/Texte/Strings*.resx`. La compilation échoue si un texte manque dans une langue.
+
+## Licence
+
+MIT, voir [LICENSE.txt](LICENSE.txt). Les mentions des composants inclus sont générées à partir des paquets .NET réellement utilisés ; vous les trouvez dans le programme sous **À propos et licences** et dans chaque version sous le nom `THIRD-PARTY-NOTICES.txt`.
+
+© 2026 Thomas Müller (itm)

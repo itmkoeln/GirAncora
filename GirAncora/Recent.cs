@@ -24,6 +24,7 @@ namespace GirAncora
         {
             get
             {
+                if (!Features.On(Features.Recent)) return false;
                 using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced"))
                     return !(key?.GetValue("Start_TrackDocs") is int on && on == 0);
             }

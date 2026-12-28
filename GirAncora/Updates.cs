@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Linq;
 using System.Net.Http;
 using System.Reflection;
 using System.Text.Json;
@@ -71,6 +72,9 @@ namespace GirAncora
                     string tag = json.RootElement.GetProperty("tag_name").GetString() ?? "";
                     string text = json.RootElement.TryGetProperty("body", out JsonElement body) ? body.GetString() ?? "" : "";
                     News = ReadNews(text);
+                    // Linux und macOS werden getrennt gebaut und können zuerst fertig sein: dann in einer Stunde noch einmal fragen.
+                    if (json.RootElement.TryGetProperty("assets", out JsonElement files) && files.ValueKind == JsonValueKind.Array && !files.EnumerateArray().Any(f => f.GetProperty("name").GetString() == "SHA256SUMS.txt"))
+                    { LocalState.Current.LastCheck = DateTime.UtcNow.AddHours(-23); LocalState.Current.Save(); return false; }
                     if (Version.TryParse(tag.TrimStart('v'), out Version latest))
                     {
                         LocalState.Current.LatestVersion = Trim(latest).ToString();

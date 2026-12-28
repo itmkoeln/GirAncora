@@ -10,7 +10,7 @@
     <ApplicationIcon>GirAncora.ico</ApplicationIcon>
     <AssemblyName>GirAncora</AssemblyName>
     <RootNamespace>GirAncora</RootNamespace>
-    <Version>1.23.0</Version>
+    <Version>1.24.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>GirAncora</Product>
@@ -20,7 +20,7 @@
     <Description>Kreisförmiger Programmstarter für Windows</Description>
     <NeutralLanguage>en</NeutralLanguage>
     <!-- Sprachen der App (Englisch steckt in Strings.resx); pt-BR liefert die Texte von Windows Forms. -->
-    <SatelliteResourceLanguages>de;es;it;pt;pt-BR;tr</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>de;es;fr;it;pt;pt-BR;tr</SatelliteResourceLanguages>
     <DebugType>embedded</DebugType>
   </PropertyGroup>
 

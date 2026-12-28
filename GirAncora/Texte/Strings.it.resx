@@ -673,6 +673,64 @@
   <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
   <data name="GalleryOthers" xml:space="preserve"><value>Classici</value></data>
   <data name="GalleryChosen" xml:space="preserve"><value>selezionato</value></data>
+  <data name="Drives" xml:space="preserve"><value>Unità</value></data>
+  <data name="DrivesMenu" xml:space="preserve"><value>Unità…</value></data>
+  <data name="DrivesRing" xml:space="preserve"><value>Icona “Unità” nel dock</value></data>
+  <data name="DrivesUsb" xml:space="preserve"><value>Mostra le unità USB quando vengono collegate</value></data>
+  <data name="DrivesUsbDock" xml:space="preserve"><value>In questo dock</value></data>
+  <data name="DrivesPinHint" xml:space="preserve"><value>Per fissare una singola unità, fai clic destro su di essa.</value></data>
+  <data name="DriveClickText" xml:space="preserve"><value>Clic su un’unità</value></data>
+  <data name="DriveClickExplorer" xml:space="preserve"><value>Apri in Esplora file</value></data>
+  <data name="DriveWarnText" xml:space="preserve"><value>Avvisa se lo spazio libero è inferiore a (%)</value></data>
+  <data name="DrivesWhich" xml:space="preserve"><value>Mostra queste unità</value></data>
+  <data name="DrivesWhichHint" xml:space="preserve"><value>GirAncora riconosce le unità USB dal dispositivo, anche se cambiano lettera.</value></data>
+  <data name="DrivesShares" xml:space="preserve"><value>Condivisioni senza lettera</value></data>
+  <data name="DrivesSharesHint" xml:space="preserve"><value>Una per riga, ad esempio \\nas\dati. GirAncora trova da solo le unità di rete con lettera.</value></data>
+  <data name="DrivesAutoHide" xml:space="preserve"><value>Nascondi automaticamente</value></data>
+  <data name="HideFixed" xml:space="preserve"><value>Dischi interni</value></data>
+  <data name="HideCards" xml:space="preserve"><value>Lettori di schede vuoti</value></data>
+  <data name="HideDiscs" xml:space="preserve"><value>Unità DVD senza disco</value></data>
+  <data name="HideFloppyText" xml:space="preserve"><value>Unità floppy</value></data>
+  <data name="HideOffline" xml:space="preserve"><value>Unità di rete disconnesse</value></data>
+  <data name="DrivesHidden" xml:space="preserve"><value>Mostra nascoste ({0})</value></data>
+  <data name="DrivesNone" xml:space="preserve"><value>Nessuna unità da mostrare</value></data>
+  <data name="DrivesLooking" xml:space="preserve"><value>Ricerca delle unità…</value></data>
+  <data name="DrivesSettings" xml:space="preserve"><value>Impostazioni unità…</value></data>
+  <data name="DriveUsb" xml:space="preserve"><value>Unità USB</value></data>
+  <data name="DriveCard" xml:space="preserve"><value>Lettore di schede</value></data>
+  <data name="DriveOptical" xml:space="preserve"><value>Unità DVD</value></data>
+  <data name="DriveFloppy" xml:space="preserve"><value>Unità floppy</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Unità di rete</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Disco locale</value></data>
+  <data name="DriveAway" xml:space="preserve"><value>non collegata</value></data>
+  <data name="DriveOffline" xml:space="preserve"><value>non raggiungibile</value></data>
+  <data name="DriveEmpty" xml:space="preserve"><value>nessun supporto inserito</value></data>
+  <data name="DriveFree" xml:space="preserve"><value>{0} liberi di {1}</value></data>
+  <data name="DriveEject" xml:space="preserve"><value>Espelli</value></data>
+  <data name="DriveEjecting" xml:space="preserve"><value>Espulsione…</value></data>
+  <data name="DriveSafe" xml:space="preserve"><value>“{0}” può essere rimossa</value></data>
+  <data name="DriveBusy" xml:space="preserve"><value>“{0}” è ancora in uso</value></data>
+  <data name="DriveBlockedBy" xml:space="preserve"><value>Questo programma ha ancora qualcosa di aperto: {0}. Chiudi i file e riprova.</value></data>
+  <data name="DriveBlocked" xml:space="preserve"><value>Windows non ha ancora rilasciato l’unità e non indica alcun programma. Spesso è ancora aperta una finestra o un file.</value></data>
+  <data name="DriveRetry" xml:space="preserve"><value>Riprova</value></data>
+  <data name="DriveReconnect" xml:space="preserve"><value>Riconnetti</value></data>
+  <data name="DriveConnecting" xml:space="preserve"><value>Connessione…</value></data>
+  <data name="DriveConnected" xml:space="preserve"><value>{0} è connessa</value></data>
+  <data name="DriveRename" xml:space="preserve"><value>Rinomina nel dock…</value></data>
+  <data name="DrivePin" xml:space="preserve"><value>Fissa nel dock</value></data>
+  <data name="DrivePinned" xml:space="preserve"><value>Fissata in “{0}”</value></data>
+  <data name="DriveHide" xml:space="preserve"><value>Nascondi questa unità</value></data>
+  <data name="DriveUnhide" xml:space="preserve"><value>Mostra sempre questa unità</value></data>
+  <data name="PageFeatures" xml:space="preserve"><value>Funzioni</value></data>
+  <data name="FeaturesTitle" xml:space="preserve"><value>Cosa vuoi usare?</value></data>
+  <data name="FeaturesOffer" xml:space="preserve"><value>Ora GirAncora mostra anche le unità. Fai clic qui e scegli cosa vuoi.</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Novità: unità</value></data>
+  <data name="FeaturesAll" xml:space="preserve"><value>Funzioni</value></data>
+  <data name="FeaturesHint" xml:space="preserve"><value>Ciò che disattivi scompare da dock, menu e impostazioni. Non viene eliminato nulla. Puoi cambiarlo in qualsiasi momento in Impostazioni &gt; Funzioni.</value></data>
+  <data name="FeatureHelpers" xml:space="preserve"><value>Timer, note adesive, contagocce e righello</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Avanzate</value></data>
+  <data name="AdvancedOpen" xml:space="preserve"><value>espanso</value></data>
+  <data name="ResetPage" xml:space="preserve"><value>Ripristina questa pagina</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

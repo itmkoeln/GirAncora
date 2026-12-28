@@ -31,6 +31,8 @@
       <string id="DisableTasks_Hilfe">GirAncora offers no task lists and connects to no server for them.</string>
       <string id="DisableNoteSharing">Keep sticky notes local</string>
       <string id="DisableNoteSharing_Hilfe">Sticky notes stay on the PC and can be put neither in the data folder nor on Nextcloud.</string>
+      <string id="DisableDrives">Turn off drives</string>
+      <string id="DisableDrives_Hilfe">GirAncora shows no drives and does not look for them.</string>
       <string id="DisableDataFolder">Turn off choosing the data folder</string>
       <string id="DisableDataFolder_Hilfe">The data folder stays in the user profile unless one is set.</string>
       <string id="DisableSystemActions">Turn off system actions</string>
@@ -59,6 +61,7 @@
       <string id="Language_en">English</string>
       <string id="Language_es">Español</string>
       <string id="Language_it">Italiano</string>
+      <string id="Language_fr">Français</string>
       <string id="Language_pt">Português</string>
       <string id="Language_tr">Türkçe</string>
       <string id="Autostart">Start with Windows</string>
@@ -69,6 +72,12 @@
       <string id="HideInFullscreen_Hilfe">The dock disappears during presentations and videos.</string>
       <string id="Setup">Setup at first start</string>
       <string id="Setup_Hilfe">Disabled: the questions at first start are skipped.</string>
+      <string id="HiddenDrives">Drives that never appear</string>
+      <string id="HiddenDrives_Hilfe">Letters or shares separated by semicolons, for example C:;S:;\\nas\internal</string>
+      <string id="NetShares">Shares without a letter</string>
+      <string id="NetShares_Hilfe">Separated by semicolons, for example \\nas\data. They appear with the drives.</string>
+      <string id="UsbAppears">Show USB drives when plugged in</string>
+      <string id="UsbAppears_Hilfe">Plugged-in USB drives appear in the dock by themselves.</string>
       <string id="DataFolder">Data folder</string>
       <string id="DataFolder_Hilfe">For example \\server\profiles\%USERNAME%\GirAncora</string>
       <string id="BackupFolder">Backup folder</string>
@@ -81,6 +90,8 @@
       <presentation id="Theme"><dropdownList refId="Theme" noSort="true" defaultItem="0">Colors</dropdownList></presentation>
       <presentation id="Layer"><dropdownList refId="Layer" noSort="true" defaultItem="0">Layer</dropdownList></presentation>
       <presentation id="Language"><dropdownList refId="Language" noSort="true" defaultItem="0">Language</dropdownList></presentation>
+      <presentation id="HiddenDrives"><textBox refId="HiddenDrives"><label>Drives that never appear</label></textBox></presentation>
+      <presentation id="NetShares"><textBox refId="NetShares"><label>Shares without a letter</label></textBox></presentation>
       <presentation id="DataFolder"><textBox refId="DataFolder"><label>Data folder</label></textBox></presentation>
       <presentation id="BackupFolder"><textBox refId="BackupFolder"><label>Backup folder</label></textBox></presentation>
     </presentationTable>

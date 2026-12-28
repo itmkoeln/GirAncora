@@ -174,20 +174,21 @@ function InsLog($name) {
 function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
 function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2; [Test.Maus]::Kuerzel([byte[]](0x11, 0x10, 0x46)); Start-Sleep 1 } # holen und Suche öffnen
 function Tippen($text) { [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
-function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen>$inhalt</LocalState>" -Encoding utf8 }
+function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.24</FeaturesSeen>$inhalt</LocalState>" -Encoding utf8 }
 
 # 1. Erststart mit Standardeinträgen in der Sprache von Windows
 Remove-Item $daten, $lokal -Recurse -Force -ErrorAction Ignore
 $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 Starten; Start-Sleep 4
 $windows = (Get-UICulture).TwoLetterISOLanguageName
-if ($windows -notin 'de', 'en', 'it', 'es', 'pt', 'tr') { $windows = 'en' }
+if ($windows -notin 'de', 'en', 'it', 'es', 'pt', 'tr', 'fr') { $windows = 'en' }
 Pruefen 'start-0-einrichtung'
 Fenster (Text $windows 'SetupTitle') | Out-Null
 if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostart ist schon vor der Antwort eingeschaltet.' }
 Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'start-0-tour'; InsLog 'start-0-tour'; Fenster (Text $windows 'TourTitle') | Out-Null; Tippen '{ENTER}{ENTER}{ENTER}{ENTER}'; Bild 'start-0-tour-ende'; Tippen '{ENTER}'
+Pruefen 'start-0-funktionen'; InsLog 'start-0-funktionen'; Fenster (Text $windows 'FeaturesTitle') | Out-Null; Tippen '{ENTER}'
 $antworten = Get-Content (Join-Path $lokal 'Local.xml') -Raw
-if ($antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
+if ($antworten -notmatch '<FeaturesSeen>1.24' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
 $sicherung = [regex]::Match($antworten, '<BackupFolder>(.+?)</BackupFolder>').Groups[1].Value
 if (-not (Get-ChildItem $sicherung -Filter '*.girancora' -ErrorAction Ignore)) { throw "Keine Sicherung in '$sicherung'." }
 Write-Host "Einrichtung geprüft, Sicherung in $sicherung"
@@ -879,6 +880,7 @@ function Messen($name, $programm, $umgebung) {
     foreach ($i in 1..3) { Menue 3; Zu; Zu }; Start-Sleep 12
     $prozess.Refresh(); $m2 = $prozess.PrivateMemorySize64 / 1MB; $g2 = [Test.Gdi]::GetGuiResources($prozess.Handle, 0)
     Write-Host ("MESSUNG {0,-22} Start {1,5} ms | Speicher {2,4:N0} MB, nach Benutzung {3,4:N0} MB | GDI {4} -> {5} | Leerlauf {6:N2} % eines Kerns | Threads {7} | Handles {8}" -f $name, $start, $m1, $m2, $g1, $g2, $cpu, $prozess.Threads.Count, $prozess.HandleCount)
+    if ($name -eq 'diese Version' -and $m2 -gt 100) { Mangel ('GirAncora braucht {0:N0} MB, vereinbart sind höchstens 100.' -f $m2) }
     Beenden; [pscustomobject]@{ Speicher = $m2; Leerlauf = $cpu; Gdi = $g2 - $g1 }
 }
 $jetzt = Messen 'diese Version' $Exe @{}
@@ -950,6 +952,67 @@ if ($h -ne [IntPtr]::Zero) {
 } else { Mangel 'Die Einstellungen gehen nicht auf (Galerie).' }
 Beenden
 
+# Laufwerke: eingehängtes Abbild als USB-Ersatz, Netzlaufwerk, Freigabe, Ausgeblendete, Auswerfen mit und ohne Blockade
+$abbild = Join-Path $env:TEMP 'girancora-test.vhdx'; Remove-Item $abbild -Force -ErrorAction Ignore
+function Platte($befehle) { $f = Join-Path $env:TEMP 'platte.txt'; Set-Content $f $befehle; diskpart /s $f | Out-Null }
+$freigabe = Join-Path $env:TEMP 'freigabe'; New-Item -ItemType Directory -Force $freigabe | Out-Null; Set-Content (Join-Path $freigabe 'a.txt') 'a'
+New-SmbShare -Name girtest -Path $freigabe -FullAccess "$env:USERDOMAIN\$env:USERNAME" -ErrorAction Ignore | Out-Null
+net use N: \\localhost\girtest /persistent:yes | Write-Host
+Lokal ''
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><UsbAppears>true</UsbAppears><NetShares>\\127.0.0.1\girtest</NetShares></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Laufwerke"><Target>Drives</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 5
+function Oberflaeche { $script:ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')) }
+function Namen { Oberflaeche; @($ui.FindAll([Windows.Automation.TreeScope]::Descendants, [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }) }
+Platte "create vdisk file=`"$abbild`" maximum=64 type=expandable", "select vdisk file=`"$abbild`"", 'attach vdisk', 'create partition primary', 'format fs=ntfs quick label=TESTSTICK', 'assign letter=T'
+foreach ($i in 1..20) { Start-Sleep 1; if ((Namen) -contains 'TESTSTICK (T:)') { break } }
+Pruefen 'laufwerk-1-eingesteckt'; InsLog 'laufwerk-1-eingesteckt'
+if ((Namen) -notcontains 'TESTSTICK (T:)') { Mangel "Das eingesteckte Laufwerk erscheint nicht: $((Namen) -join ' | ')" } else {
+    Write-Host "OK: Laufwerk nach $i s, $((Eintrag 'TESTSTICK (T:)').Current.HelpText)"
+    if ((Eintrag 'TESTSTICK (T:)').Current.HelpText -notmatch 'frei von') { Mangel 'Der freie Platz fehlt.' }
+    # erst blockiert, dann frei
+    Set-Content T:\Lies.txt 'hallo'
+    $halter = Start-Process powershell -ArgumentList '-NoProfile', '-Command', '$f = [IO.File]::Open(''T:\Lies.txt'', ''Open'', ''ReadWrite'', ''None''); Start-Sleep 120' -PassThru -WindowStyle Hidden; Start-Sleep 4
+    $r = (Eintrag 'TESTSTICK (T:)').Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep -Milliseconds 600
+    [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Pruefen 'laufwerk-2-menue'; InsLog 'laufwerk-2-menue'
+    [System.Windows.Forms.SendKeys]::SendWait('{HOME}{DOWN}{DOWN}{ENTER}'); Start-Sleep 5; Pruefen 'laufwerk-3-blockiert'; InsLog 'laufwerk-3-blockiert'
+    $h = [Test.Maus]::FindWindow([NullString]::Value, ((Text 'de' 'DriveBusy') -f 'TESTSTICK (T:)'))
+    if ($h -eq [IntPtr]::Zero) { Mangel 'Die Meldung zum blockierten Laufwerk fehlt.' } else { Write-Host 'OK: Blockade gemeldet' }
+    if (-not (Test-Path T:\Lies.txt)) { Mangel 'Das Laufwerk wurde trotz offener Datei ausgeworfen.' }
+    $halter | Stop-Process -Force; Start-Sleep 2
+    if ($h -ne [IntPtr]::Zero) { Tippen '{ENTER}'; Start-Sleep 4 }
+    Pruefen 'laufwerk-4-ausgeworfen'; InsLog 'laufwerk-4-ausgeworfen'
+    if (Test-Path T:\) { Mangel 'Das Laufwerk wurde nicht ausgeworfen.' }
+    elseif ((Namen) -contains 'TESTSTICK (T:)') { Mangel 'Das ausgeworfene Laufwerk steht noch im Dock.' } else { Write-Host 'OK: ausgeworfen' }
+}
+Platte "select vdisk file=`"$abbild`"", 'detach vdisk'
+Oberflaeche; Druecken 'Laufwerke'; Start-Sleep 2; Pruefen 'laufwerk-5-ring'; InsLog 'laufwerk-5-ring'; $ring = Namen; Write-Host "Ring: $($ring -join ' | ')"
+if ($ring -notcontains 'girtest – localhost (N:)' -or $ring -notcontains 'girtest – 127.0.0.1') { Mangel 'Im Ring fehlen Netzlaufwerk oder Freigabe.' } else { Write-Host 'OK: Netzlaufwerke' }
+if ($ring -match '\(C:\)') { Mangel 'Die interne Festplatte ist nicht ausgeblendet.' }
+$mehr = $ring | Where-Object { $_ -match '^Ausgeblendete zeigen' } | Select-Object -First 1
+if (-not $mehr) { Mangel 'Ausgeblendete Laufwerke lassen sich nicht zeigen.' } else { Druecken $mehr; Start-Sleep 2; if (-not ((Namen) -match '\(C:\)')) { Mangel 'C: fehlt bei den ausgeblendeten.' } else { Write-Host 'OK: Ausgeblendete' }; Pruefen 'laufwerk-6-alle'; InsLog 'laufwerk-6-alle' }
+Tippen '{ESC}'; Zu
+Menue 4; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle'))
+if ($h -eq [IntPtr]::Zero) { Mangel 'Die Einstellungen gehen nicht auf (Laufwerke).' } else {
+    $fenster = [Windows.Automation.AutomationElement]::FromHandle($h)
+    Klick (Knopf $fenster 'Laufwerke'); Start-Sleep 4; Pruefen 'laufwerk-7-einstellungen'; InsLog 'laufwerk-7-einstellungen'
+    Klick (Knopf $fenster (Text 'de' 'PageFeatures')); Pruefen 'laufwerk-8-funktionen'; InsLog 'laufwerk-8-funktionen'
+    Klick (Knopf $fenster (Text 'de' 'PageLayout')); Pruefen 'laufwerk-9-zuruecksetzen'; InsLog 'laufwerk-9-zuruecksetzen'
+    Klick (Knopf $fenster (Text 'de' 'ResetPage')); Klick (Knopf $fenster 'OK')
+}
+Beenden
+net use N: /delete /y | Out-Null; Remove-SmbShare -Name girtest -Force -ErrorAction Ignore; Remove-Item $abbild -Force -ErrorAction Ignore
+# Abgeschaltete Funktionen und Zurücksetzen
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><IconSize>90</IconSize><FeaturesOff>Drives;Weather</FeaturesOff></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Laufwerke"><Target>Drives</Target></DockItem><DockItem Kind="System" Name="Wetter"><Target>Weather</Target></DockItem><DockItem Kind="System" Name="Sperren"><Target>Lock</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; $jetzt = Namen; Write-Host "Ohne Laufwerke und Wetter: $($jetzt -join ' | ')"
+if ($jetzt -contains 'Laufwerke' -or $jetzt -contains 'Wetter' -or $jetzt -notcontains 'Sperren') { Mangel 'Abgeschaltete Funktionen sind noch zu sehen.' } else { Write-Host 'OK: Funktionen abgeschaltet' }
+Menue 5; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle'))
+if ($h -eq [IntPtr]::Zero) { Mangel 'Die Einstellungen gehen nicht auf (Zurücksetzen).' } else {
+    $fenster = [Windows.Automation.AutomationElement]::FromHandle($h)
+    Klick (Knopf $fenster (Text 'de' 'PageLayout')); Klick (Knopf $fenster (Text 'de' 'ResetPage')); Klick (Knopf $fenster 'OK'); Start-Sleep 1
+    if ((Get-Content $datei -Raw) -notmatch '<IconSize>56</IconSize>') { Mangel 'Zurücksetzen je Seite wirkt nicht.' } else { Write-Host 'OK: Zurücksetzen' }
+}
+Beenden
+
 # Bilder für die Webseite: eigenes Hintergrundbild, alle Designs
 if ($env:GITHUB_REF_NAME -notlike 'v*') {
     $papier = Join-Path (Resolve-Path $Bilder) 'hintergrund.bmp'
@@ -987,7 +1050,7 @@ Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>3</Revision></Setti
 if ($maengel) { throw "$($maengel.Count) Mängel: $($maengel -join ' | ')" }
 
 # 2. Jede Sprache: App-Liste, Einstellungen, Info und Lizenzen
-foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr') {
+foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr', 'fr') {
     Set-Content (Join-Path $daten 'GirAncora.xml') "<GirAncora><Settings><Language>$sprache</Language></Settings></GirAncora>" -Encoding utf8
     Starten
     Menue 0; Pruefen "$sprache-1-app-liste"

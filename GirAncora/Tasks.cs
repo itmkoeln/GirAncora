@@ -94,7 +94,7 @@ namespace GirAncora
 
         public static QuickTask Parse(string text, DateTime now, string today, string tomorrow, CultureInfo culture)
         {
-            string rest = Regex.Replace((text ?? "").Trim(), @"\s+", " ");
+            string rest = Regex.Replace((text ?? "").Trim(), @"\s+", " ").Replace("aujourd'hui", "aujourd’hui", StringComparison.OrdinalIgnoreCase); // so steht es in den Texten
             string all = rest;
             DateTime? day = null; TimeSpan? time = null;
             var words = new Dictionary<string, DateTime>(StringComparer.CurrentCultureIgnoreCase);
@@ -111,7 +111,7 @@ namespace GirAncora
                     Match Try(string pattern) => m = Regex.Match(rest, end ? @"(?:^|\s)(?:" + pattern + @")[,.]?$" : @"^(?:" + pattern + @")[,:]?(?:\s|$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
                     if (time == null)
                     {
-                        if (Try(@"(?:um |at |alle |a las |às |saat )?(\d{1,2})[:.](\d{2})(?: ?Uhr| ?h)?(?: ?([ap])\.?m\.?)?").Success || Try(@"(?:um |at |alle |a las |às |saat )?(\d{1,2})(?<m>) ?(?:Uhr|([ap])\.?m\.?)").Success)
+                        if (Try(@"(?:um |at |alle |a las |às |à |saat )?(\d{1,2})[:.](\d{2})(?: ?Uhr| ?h)?(?: ?([ap])\.?m\.?)?").Success || Try(@"(?:um |at |alle |a las |às |à |saat )?(\d{1,2})(?<m>) ?(?:Uhr|([ap])\.?m\.?)").Success)
                         {
                             bool long1 = m.Groups[3].Success || Regex.IsMatch(m.Value, @"\d[:.]\d");
                             int h = int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture), min = long1 && int.TryParse(m.Groups[2].Value, out int x) ? x : 0;

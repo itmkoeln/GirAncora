@@ -1,6 +1,6 @@
 # GirAncora
 
-**Deutsch** · [English](README.en.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md)
+**Deutsch** · [English](README.en.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Français](README.fr.md)
 
 Kreisförmiger Programmstarter für Windows 10, 11 und Windows Server 2016 bis 2025.
 
@@ -53,6 +53,16 @@ Unter **Einstellungen > Monitore** legst du fest, ob ein Dock frei beweglich ist
 - Auf Wunsch öffnen Programme auf dem Monitor des Docks, und die Punkte zeigen nur Fenster auf diesem Monitor.
 - **Fenster verschieben:** Rechtsklick auf das Symbol oder überall `Strg+Alt+Umschalt+M` für den nächsten Monitor.
 
+
+## Laufwerke
+
+Drei Wege, einzeln einschaltbar unter **Einstellungen > Laufwerke**, ab Werk ist keiner an:
+
+- **Symbol „Laufwerke“:** öffnet einen Ring mit allen Laufwerken.
+- **USB beim Einstecken:** Das Laufwerk erscheint von selbst im gewählten Dock und verschwindet beim Abziehen.
+- **Anheften:** ein einzelnes Laufwerk per Rechtsklick fest ins Dock.
+
+Ein Bogen um das Symbol zeigt den belegten Platz und wird rot, wenn wenig frei ist. Per Rechtsklick wirfst du USB-Laufwerke sicher aus; blockiert ein Programm das, nennt GirAncora es, soweit Windows es verrät. Getrennte Netzlaufwerke verbindest du dort neu. Freigaben ohne Buchstaben wie `\\nas\daten` trägst du selbst ein. Interne Festplatten, leere Kartenleser und DVD-Laufwerke, Disketten und getrennte Netzlaufwerke sind zunächst ausgeblendet, das ist für jedes Laufwerk einzeln änderbar. GirAncora sieht nur nach, solange ein Dock Laufwerke zeigt.
 
 ## Fensterlayouts
 
@@ -112,13 +122,15 @@ Das Symbol **Aufgaben** fügst du unter **Hinzufügen > Mini-Helfer** hinzu. Es 
 
 Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schaltest du bei Bedarf Uhr, Datum, Akku, Netzwerk, Lautstärke, Fenstervorschau und Gamepad ein, unter **Bedienung** die Geste mit gehaltener mittlerer Maustaste. Zahlen am Symbol zeigen offene Fenster und Ungelesenes, wenn das Programm es in den Fenstertitel schreibt. Touch, Stift und Screenreader funktionieren ohne Einstellung.
 
+**Funktionen abschalten:** Unter **Einstellungen > Funktionen** schaltest du ganze Bereiche ab, zum Beispiel Wetter oder Fensterlayouts. Sie verschwinden dann aus Dock, Menüs und Einstellungen, gelöscht wird nichts.
+
 ## Farben und Erkennbarkeit
 
 24 Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale, Longhorn, Klassiker von Windows 3.1 bis Amiga und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
 
 ## Sprachen
 
-Deutsch, Englisch, Italienisch, Spanisch, Portugiesisch und Türkisch. GirAncora folgt der Sprache von Windows; umstellen lässt sie sich unter **Einstellungen > Aussehen**. Für alle anderen Sprachen erscheint Englisch.
+Deutsch, Englisch, Italienisch, Spanisch, Portugiesisch, Türkisch und Französisch. GirAncora folgt der Sprache von Windows; umstellen lässt sie sich unter **Einstellungen > Aussehen**. Für alle anderen Sprachen erscheint Englisch.
 
 ## Daten
 
@@ -149,8 +161,8 @@ Rechtsklick auf die Dockmitte, **Hilfe > Fehler melden…**. Du siehst den Beric
 Änderungen in `CHANGELOG.md` eintragen, dann ein Tag pushen. GitHub baut die EXE-Dateien, testet sie auf Windows in allen Sprachen und legt sie in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases) ab. Dafür muss das Secret `RELEASES_TOKEN` gültig sein.
 
 ```
-git tag v1.23.0
-git push origin v1.23.0
+git tag v1.24.0
+git push origin v1.24.0
 ```
 
 ## Übersetzen

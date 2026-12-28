@@ -673,6 +673,64 @@
   <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
   <data name="GalleryOthers" xml:space="preserve"><value>Classics</value></data>
   <data name="GalleryChosen" xml:space="preserve"><value>selected</value></data>
+  <data name="Drives" xml:space="preserve"><value>Drives</value></data>
+  <data name="DrivesMenu" xml:space="preserve"><value>Drives…</value></data>
+  <data name="DrivesRing" xml:space="preserve"><value>“Drives” icon in the dock</value></data>
+  <data name="DrivesUsb" xml:space="preserve"><value>Show USB drives when plugged in</value></data>
+  <data name="DrivesUsbDock" xml:space="preserve"><value>In this dock</value></data>
+  <data name="DrivesPinHint" xml:space="preserve"><value>To pin a single drive, right-click it.</value></data>
+  <data name="DriveClickText" xml:space="preserve"><value>Click on a drive</value></data>
+  <data name="DriveClickExplorer" xml:space="preserve"><value>Open in Explorer</value></data>
+  <data name="DriveWarnText" xml:space="preserve"><value>Warn when less is free than (%)</value></data>
+  <data name="DrivesWhich" xml:space="preserve"><value>Show these drives</value></data>
+  <data name="DrivesWhichHint" xml:space="preserve"><value>GirAncora recognizes USB drives by the device, even if they get a different letter.</value></data>
+  <data name="DrivesShares" xml:space="preserve"><value>Shares without a letter</value></data>
+  <data name="DrivesSharesHint" xml:space="preserve"><value>One per line, for example \\nas\data. GirAncora finds network drives with a letter by itself.</value></data>
+  <data name="DrivesAutoHide" xml:space="preserve"><value>Hide automatically</value></data>
+  <data name="HideFixed" xml:space="preserve"><value>Internal disks</value></data>
+  <data name="HideCards" xml:space="preserve"><value>Empty card readers</value></data>
+  <data name="HideDiscs" xml:space="preserve"><value>DVD drives without a disc</value></data>
+  <data name="HideFloppyText" xml:space="preserve"><value>Floppy drives</value></data>
+  <data name="HideOffline" xml:space="preserve"><value>Disconnected network drives</value></data>
+  <data name="DrivesHidden" xml:space="preserve"><value>Show hidden ({0})</value></data>
+  <data name="DrivesNone" xml:space="preserve"><value>No drive to show</value></data>
+  <data name="DrivesLooking" xml:space="preserve"><value>Looking for drives…</value></data>
+  <data name="DrivesSettings" xml:space="preserve"><value>Drive settings…</value></data>
+  <data name="DriveUsb" xml:space="preserve"><value>USB drive</value></data>
+  <data name="DriveCard" xml:space="preserve"><value>Card reader</value></data>
+  <data name="DriveOptical" xml:space="preserve"><value>DVD drive</value></data>
+  <data name="DriveFloppy" xml:space="preserve"><value>Floppy drive</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Network drive</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Local disk</value></data>
+  <data name="DriveAway" xml:space="preserve"><value>not connected</value></data>
+  <data name="DriveOffline" xml:space="preserve"><value>not reachable</value></data>
+  <data name="DriveEmpty" xml:space="preserve"><value>no media inserted</value></data>
+  <data name="DriveFree" xml:space="preserve"><value>{0} free of {1}</value></data>
+  <data name="DriveEject" xml:space="preserve"><value>Eject</value></data>
+  <data name="DriveEjecting" xml:space="preserve"><value>Ejecting…</value></data>
+  <data name="DriveSafe" xml:space="preserve"><value>“{0}” can be removed</value></data>
+  <data name="DriveBusy" xml:space="preserve"><value>“{0}” is still in use</value></data>
+  <data name="DriveBlockedBy" xml:space="preserve"><value>This program still has something open on it: {0}. Close the files there and try again.</value></data>
+  <data name="DriveBlocked" xml:space="preserve"><value>Windows has not released the drive yet and names no program. Often a window or a file on it is still open.</value></data>
+  <data name="DriveRetry" xml:space="preserve"><value>Try again</value></data>
+  <data name="DriveReconnect" xml:space="preserve"><value>Reconnect</value></data>
+  <data name="DriveConnecting" xml:space="preserve"><value>Connecting…</value></data>
+  <data name="DriveConnected" xml:space="preserve"><value>{0} is connected</value></data>
+  <data name="DriveRename" xml:space="preserve"><value>Rename in the dock…</value></data>
+  <data name="DrivePin" xml:space="preserve"><value>Pin to the dock</value></data>
+  <data name="DrivePinned" xml:space="preserve"><value>Pinned to “{0}”</value></data>
+  <data name="DriveHide" xml:space="preserve"><value>Hide this drive</value></data>
+  <data name="DriveUnhide" xml:space="preserve"><value>Always show this drive</value></data>
+  <data name="PageFeatures" xml:space="preserve"><value>Features</value></data>
+  <data name="FeaturesTitle" xml:space="preserve"><value>What would you like to use?</value></data>
+  <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora can now show drives. Click here and choose what you want.</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>New: drives</value></data>
+  <data name="FeaturesAll" xml:space="preserve"><value>Features</value></data>
+  <data name="FeaturesHint" xml:space="preserve"><value>Whatever you turn off disappears from the dock, menus and settings. Nothing is deleted. You can change it at any time under Settings &gt; Features.</value></data>
+  <data name="FeatureHelpers" xml:space="preserve"><value>Timer, sticky notes, color picker and ruler</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Advanced</value></data>
+  <data name="AdvancedOpen" xml:space="preserve"><value>expanded</value></data>
+  <data name="ResetPage" xml:space="preserve"><value>Reset this page</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

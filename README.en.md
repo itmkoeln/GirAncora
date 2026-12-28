@@ -1,6 +1,6 @@
 # GirAncora
 
-[Deutsch](README.md) · **English** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md)
+[Deutsch](README.md) · **English** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Français](README.fr.md)
 
 Circular app launcher for Windows 10, 11 and Windows Server 2016 to 2025.
 
@@ -53,6 +53,16 @@ Under **Settings > Monitors** you choose between one freely movable dock, one on
 - Optionally, programs open on the dock's monitor, and dots only show windows on that monitor.
 - **Moving windows:** right-click the icon, or press `Ctrl+Alt+Shift+M` anywhere for the next monitor.
 
+
+## Drives
+
+Three ways, each switched on separately under **Settings > Drives**; none is on by default:
+
+- **“Drives” icon:** opens a ring with all drives.
+- **USB when plugged in:** the drive appears by itself in the dock you choose and disappears when you unplug it.
+- **Pinning:** right-click a single drive to keep it in the dock.
+
+An arc around the icon shows the used space and turns red when little is free. Right-click to eject USB drives safely; if a program prevents this, GirAncora names it as far as Windows reveals it. You also reconnect disconnected network drives there. You enter shares without a letter such as `\\nas\data` yourself. Internal disks, empty card readers and DVD drives, floppies and disconnected network drives are hidden at first; you can change this for each drive. GirAncora only looks while a dock shows drives.
 
 ## Window layouts
 
@@ -112,13 +122,15 @@ Add the **Tasks** icon under **Add > Mini tools**. It shows how many tasks are d
 
 Dots show which programs are running. Under **Settings > Extras** you can turn on time, date, battery, network, volume, window previews and gamepad, and under **Controls** the gesture with the middle mouse button held down. Numbers on the icon show open windows and unread messages if the program puts them in the window title. Touch, pen and screen readers work without any setup.
 
+**Turning features off:** under **Settings > Features** you switch off whole areas such as weather or window layouts. They disappear from the dock, menus and settings; nothing is deleted.
+
 ## Colors and legibility
 
 Choose one of 24 designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero, Windows XP Luna and Royale, Longhorn, classics from Windows 3.1 to Amiga and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
 
 ## Languages
 
-German, English, Italian, Spanish, Portuguese and Turkish. GirAncora follows the Windows language; you can change it under **Settings > Appearance**. All other languages fall back to English.
+German, English, Italian, Spanish, Portuguese, Turkish and French. GirAncora follows the Windows language; you can change it under **Settings > Appearance**. All other languages fall back to English.
 
 ## Data
 
@@ -145,8 +157,8 @@ Open `GirAncora.slnx` in Visual Studio 2026 (**.NET desktop development** worklo
 Add the changes to `CHANGELOG.md`, then push a tag. GitHub builds the EXE files, tests them on Windows in every language and places them in [GirAncora-Releases](https://github.com/itmkoeln/GirAncora-Releases/releases). This requires a valid `RELEASES_TOKEN` secret.
 
 ```
-git tag v1.23.0
-git push origin v1.23.0
+git tag v1.24.0
+git push origin v1.24.0
 ```
 
 ## Translating

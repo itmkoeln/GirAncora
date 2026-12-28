@@ -45,7 +45,7 @@ namespace GirAncora
         public static List<WeatherDay> Days { get; private set; } = new List<WeatherDay>();
         public static event Action Changed;
 
-        public static bool Allowed => !Policy.Current.IsOff(Policy.Weather);
+        public static bool Allowed => Features.On(Features.Weather);
         public static bool On => Allowed && LocalState.Current.WeatherOn == true && LocalState.Current.Place != null;
 
         /// <summary>Stunde, die gerade gilt; null = keine oder zu alte Daten.</summary>

@@ -82,7 +82,7 @@ namespace GirAncora
 
         public static List<CalendarEvent> Events { get; private set; } = new List<CalendarEvent>();
         public static event Action Changed;
-        public static bool Allowed => !Policy.Current.IsOff(Policy.Calendar);
+        public static bool Allowed => Features.On(Features.Calendar);
         public static bool On => Allowed && LocalState.Current.Calendars.Count > 0;
 
         public static void Start(Func<Settings> settings)
