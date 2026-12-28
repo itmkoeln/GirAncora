@@ -7,8 +7,7 @@ name: Bauen und Ausliefern (Linux und macOS)
 
 on:
   push:
-    branches: ['**']
-    tags: ['v*']
+    branches: ['**'] # nicht bei Tags: Linux und macOS werden von Hand nachgereicht, über "Run workflow" mit release_tag
   pull_request:
   workflow_dispatch:
     inputs:
@@ -99,7 +98,7 @@ jobs:
 
   veroeffentlichen-desktop:
     needs: bauen-desktop
-    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+    if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
