@@ -970,7 +970,7 @@ Menue 5; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsT
 if ($h -ne [IntPtr]::Zero) {
     Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) 'Standard'); $g = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'GalleryTitle'))
     if ($g -eq [IntPtr]::Zero) { Bild 'galerie-1'; InsLog 'galerie-1'; Mangel 'Die Galerie geht nicht auf.' } else {
-        Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($g)) 'BeOS'); Pruefen 'galerie-1'; InsLog 'galerie-1'; Tippen '{ENTER}'
+        $kachel = Knopf ([Windows.Automation.AutomationElement]::FromHandle($g)) 'BeOS'; $kachel.SetFocus(); Start-Sleep 1; Klick $kachel; Pruefen 'galerie-1'; InsLog 'galerie-1'; Tippen '{ENTER}'
         Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) 'OK'); Start-Sleep 1
         if ((Get-Content $datei -Raw) -notmatch '<Design>BeOS</Design>') { Bild 'galerie-2'; InsLog 'galerie-2'; Mangel 'Das Design aus der Galerie wird nicht übernommen.' } else { Write-Host 'OK: Galerie' }
     }
