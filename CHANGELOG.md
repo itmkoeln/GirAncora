@@ -2,6 +2,10 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.29.0 (2026-12-29, intern)
+
+- Verlauf: die letzten 20 Änderungen am Dock mit Vorschaubild und Beschreibung. Jeder Stand lässt sich mit einem Klick zurückholen / History: the last 20 changes to the dock with a preview image and description. Each state can be restored with one click
+
 ## 1.28.0 (2026-12-29, intern)
 
 - Tag und Nacht: Das Dock wechselt nachts sein Design, nach Sonnenuntergang, zu festen Zeiten oder zusammen mit Windows. Auf Wunsch wechselt je Monitor auch das Hintergrundbild / Day and night: the dock changes its design at night, after sunset, at fixed times or together with Windows. If you like, the wallpaper of each monitor changes too

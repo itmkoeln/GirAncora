@@ -214,6 +214,7 @@ namespace GirAncora
                 Write(CacheFile, xml);
                 Remember(false);
                 Backups.Store(xml, false);
+                History.Saved(xml);
                 return SaveResult.Saved;
             }
         }

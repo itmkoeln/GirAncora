@@ -35,6 +35,20 @@ namespace GirAncora
             Graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
         }
 
+        /// <summary>Verkleinerte Kopie des gerade Gezeigten.</summary>
+        public Bitmap Copy(int size)
+        {
+            Graphics.Flush(FlushIntention.Sync);
+            var copy = new Bitmap(size, size, PixelFormat.Format32bppPArgb);
+            using (Graphics g = Graphics.FromImage(copy))
+            {
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                float f = Math.Min(size / (float)Size.Width, size / (float)Size.Height);
+                g.DrawImage(_bitmap, (size - Size.Width * f) / 2, (size - Size.Height * f) / 2, Size.Width * f, Size.Height * f);
+            }
+            return copy;
+        }
+
         public void Present(IntPtr hwnd, Point location, byte alpha)
         {
             Graphics.Flush(FlushIntention.Sync);

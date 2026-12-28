@@ -894,6 +894,25 @@
   <data name="SeasonHalloween" xml:space="preserve"><value>Halloween: morcegos</value></data>
   <data name="SeasonChristmas" xml:space="preserve"><value>Natal: luzes</value></data>
   <data name="SeasonNewYear" xml:space="preserve"><value>Ano Novo: fogo de artifício</value></data>
+  <data name="HistoryMenu" xml:space="preserve"><value>Histórico…</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Histórico</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>As últimas 20 alterações às suas docks neste PC. Escolha um estado para voltar a ele; o atual fica na lista.</value></data>
+  <data name="HistoryRestore" xml:space="preserve"><value>Repor</value></data>
+  <data name="HistoryNow" xml:space="preserve"><value>atual</value></data>
+  <data name="HistoryFirst" xml:space="preserve"><value>Início do histórico</value></data>
+  <data name="HistoryAdded" xml:space="preserve"><value>Adicionado: {0}</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Removido: {0}</value></data>
+  <data name="HistoryRenamed" xml:space="preserve"><value>{0} chama-se agora {1}</value></data>
+  <data name="HistoryDockAdded" xml:space="preserve"><value>Nova dock: {0}</value></data>
+  <data name="HistoryDockRemoved" xml:space="preserve"><value>Dock removida: {0}</value></data>
+  <data name="HistoryDesign" xml:space="preserve"><value>Design: {0}</value></data>
+  <data name="HistorySettings" xml:space="preserve"><value>Definições alteradas</value></data>
+  <data name="HistoryOrder" xml:space="preserve"><value>Reordenado</value></data>
+  <data name="HistoryEdited" xml:space="preserve"><value>Item editado</value></data>
+  <data name="HistoryChanged" xml:space="preserve"><value>Dock alterada</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Reposto: estado de {0}</value></data>
+  <data name="HistoryBroken" xml:space="preserve"><value>Este estado já não pode ser lido.</value></data>
+  <data name="Yesterday" xml:space="preserve"><value>Ontem</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

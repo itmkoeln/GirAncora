@@ -800,6 +800,27 @@ namespace GirAncora
             }
         }
 
+        public Bitmap Picture() { return Visible && _surface != null && _path.Count == 1 && !Searching ? _surface.Copy(160) : null; }
+
+        /// <summary>Verlauf der letzten Änderungen; ein gewählter Stand ersetzt den jetzigen und kommt selbst als neuer Eintrag dazu.</summary>
+        public void ShowHistory()
+        {
+            History.Flush();
+            HistoryEntry chosen = null;
+            RunDialog(() => { using (var form = new HistoryForm(e => chosen = e)) form.ShowDialog(Visible ? this : null); });
+            if (chosen == null) return;
+            DockConfig other = Transfer.Read(History.PathOf(chosen));
+            if (other == null) { RunDialog(() => Dialogs.Error(this, L.T("HistoryBroken"))); return; }
+            try
+            {
+                Transfer.ExtractFiles(History.PathOf(chosen));
+                ReplaceWith(other);
+                ConfigStore.Save(_config, true);
+                History.Saved(ConfigStore.Serialize(_config), L.T("HistoryBack", chosen.Time.ToLocalTime().ToString("g", L.Culture)));
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { RunDialog(() => Dialogs.Error(this, ex.Message)); }
+        }
+
         /// <summary>Einrichtung beim ersten Start; Abbrechen heißt "später in den Einstellungen".</summary>
         public void RunSetup(bool newUser)
         {
@@ -3376,6 +3397,7 @@ namespace GirAncora
             }
             AddEntry(L.T("SettingsMenu"), () => SettingsRequested?.Invoke());
             AddEntry(L.T("DataMenu"), () => RunDialog(() => { using (var form = new DataForm(_config, ReplaceWith)) form.ShowDialog(this); }));
+            if (!Managed) AddEntry(L.T("HistoryMenu"), ShowHistory);
             ToolStripItemCollection help = AddSubmenu(L.T("HelpMenu")).DropDownItems;
             help.Add(Entry(L.T("AboutMenu"), () => ShowAbout(false)));
             help.Add(Entry(L.T("ReportMenu"), () => RunDialog(() => { using (var form = new ReportForm(S)) form.ShowDialog(this); })));

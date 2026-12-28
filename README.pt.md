@@ -153,6 +153,8 @@ Alemão, inglês, italiano, espanhol, português, turco e francês. O GirAncora 
 
 Os itens e as definições ficam em `%APPDATA%\GirAncora`. Se houver uma pasta `Data` junto do EXE, fica tudo aí (portátil). Em **Dados e cópia de segurança** pode mover a pasta de dados, por exemplo para o OneDrive para partilhar o dock entre vários PCs, exportar tudo para um ficheiro e restaurar uma das 5 últimas cópias automáticas.
 
+**Histórico** no menu de contexto do centro mostra as últimas 20 alterações com imagem e descrição. Um clique repõe um estado anterior com os seus ícones. Várias alterações seguidas contam como uma. O histórico fica neste PC.
+
 ## Internet
 
 Só com o seu consentimento, o GirAncora pergunta ao GitHub uma vez por dia se há uma nova versão. Não instala nada sozinho nem envia dados de utilização. Também só com o seu consentimento, descarrega uma vez por dia as taxas de câmbio do Banco Central Europeu. Para o tempo, só se o ativar, a sua localização arredondada a cerca de 1 km é enviada ao MET Norway. Os calendários são pedidos apenas aos endereços que introduzir.

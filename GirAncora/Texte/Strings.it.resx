@@ -894,6 +894,25 @@
   <data name="SeasonHalloween" xml:space="preserve"><value>Halloween: pipistrelli</value></data>
   <data name="SeasonChristmas" xml:space="preserve"><value>Natale: luci</value></data>
   <data name="SeasonNewYear" xml:space="preserve"><value>Capodanno: fuochi d'artificio</value></data>
+  <data name="HistoryMenu" xml:space="preserve"><value>Cronologia…</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Cronologia</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>Le ultime 20 modifiche ai tuoi dock su questo PC. Scegli uno stato per tornarci; quello attuale resta nell'elenco.</value></data>
+  <data name="HistoryRestore" xml:space="preserve"><value>Ripristina</value></data>
+  <data name="HistoryNow" xml:space="preserve"><value>attuale</value></data>
+  <data name="HistoryFirst" xml:space="preserve"><value>Inizio della cronologia</value></data>
+  <data name="HistoryAdded" xml:space="preserve"><value>Aggiunto: {0}</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Rimosso: {0}</value></data>
+  <data name="HistoryRenamed" xml:space="preserve"><value>{0} ora si chiama {1}</value></data>
+  <data name="HistoryDockAdded" xml:space="preserve"><value>Nuovo dock: {0}</value></data>
+  <data name="HistoryDockRemoved" xml:space="preserve"><value>Dock rimosso: {0}</value></data>
+  <data name="HistoryDesign" xml:space="preserve"><value>Design: {0}</value></data>
+  <data name="HistorySettings" xml:space="preserve"><value>Impostazioni modificate</value></data>
+  <data name="HistoryOrder" xml:space="preserve"><value>Riordinato</value></data>
+  <data name="HistoryEdited" xml:space="preserve"><value>Voce modificata</value></data>
+  <data name="HistoryChanged" xml:space="preserve"><value>Dock modificato</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Ripristinato: stato del {0}</value></data>
+  <data name="HistoryBroken" xml:space="preserve"><value>Questo stato non è più leggibile.</value></data>
+  <data name="Yesterday" xml:space="preserve"><value>Ieri</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

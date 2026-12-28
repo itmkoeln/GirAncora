@@ -894,6 +894,25 @@
   <data name="SeasonHalloween" xml:space="preserve"><value>Cadılar Bayramı: yarasalar</value></data>
   <data name="SeasonChristmas" xml:space="preserve"><value>Noel: ışıklar</value></data>
   <data name="SeasonNewYear" xml:space="preserve"><value>Yılbaşı: havai fişek</value></data>
+  <data name="HistoryMenu" xml:space="preserve"><value>Geçmiş…</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Geçmiş</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>Bu bilgisayardaki dock'larında yapılan son 20 değişiklik. Geri dönmek için birini seç; şimdiki durum listede kalır.</value></data>
+  <data name="HistoryRestore" xml:space="preserve"><value>Geri getir</value></data>
+  <data name="HistoryNow" xml:space="preserve"><value>şimdi</value></data>
+  <data name="HistoryFirst" xml:space="preserve"><value>Geçmişin başlangıcı</value></data>
+  <data name="HistoryAdded" xml:space="preserve"><value>Eklendi: {0}</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Kaldırıldı: {0}</value></data>
+  <data name="HistoryRenamed" xml:space="preserve"><value>{0} artık {1} adında</value></data>
+  <data name="HistoryDockAdded" xml:space="preserve"><value>Yeni dock: {0}</value></data>
+  <data name="HistoryDockRemoved" xml:space="preserve"><value>Dock kaldırıldı: {0}</value></data>
+  <data name="HistoryDesign" xml:space="preserve"><value>Tasarım: {0}</value></data>
+  <data name="HistorySettings" xml:space="preserve"><value>Ayarlar değişti</value></data>
+  <data name="HistoryOrder" xml:space="preserve"><value>Yeniden düzenlendi</value></data>
+  <data name="HistoryEdited" xml:space="preserve"><value>Öğe düzenlendi</value></data>
+  <data name="HistoryChanged" xml:space="preserve"><value>Dock değişti</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Geri getirildi: {0} durumu</value></data>
+  <data name="HistoryBroken" xml:space="preserve"><value>Bu durum artık okunamıyor.</value></data>
+  <data name="Yesterday" xml:space="preserve"><value>Dün</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

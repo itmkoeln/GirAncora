@@ -153,6 +153,8 @@ Deutsch, Englisch, Italienisch, Spanisch, Portugiesisch, Türkisch und Französi
 
 Einträge und Einstellungen liegen in `%APPDATA%\GirAncora`. Liegt neben der EXE ein Ordner `Data`, bleibt alles dort (portabel). Unter **Daten und Sicherung** legst du den Datenordner zum Beispiel nach OneDrive, damit mehrere PCs ein Dock teilen, exportierst alles in eine Datei und stellst eine der letzten 5 automatischen Sicherungen wieder her.
 
+**Verlauf** im Rechtsklick-Menü der Mitte zeigt die letzten 20 Änderungen mit Bild und Beschreibung. Ein Klick holt einen früheren Stand samt Symbolen zurück. Mehrere Änderungen kurz nacheinander zählen als eine. Der Verlauf bleibt auf diesem PC.
+
 ## Internet
 
 Nur mit deiner Zustimmung fragt GirAncora einmal täglich bei GitHub nach einer neuen Version. Es installiert nichts von selbst und sendet keine Nutzungsdaten. Ebenfalls nur mit Zustimmung lädt es einmal täglich die Währungskurse der Europäischen Zentralbank. Für das Wetter geht, nur wenn du es einschaltest, dein auf etwa 1 km gerundeter Ort an MET Norway. Kalender fragt GirAncora nur unter den Adressen ab, die du einträgst.

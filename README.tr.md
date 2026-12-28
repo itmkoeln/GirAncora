@@ -153,6 +153,8 @@ Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce, Türkçe ve Fransızca
 
 Öğeler ve ayarlar `%APPDATA%\GirAncora` klasöründedir. EXE'nin yanında `Data` adlı bir klasör varsa her şey orada tutulur (taşınabilir). **Veriler ve yedekleme** altında veri klasörünü örneğin OneDrive'a taşıyarak dock'u birden çok bilgisayarda paylaşabilir, her şeyi bir dosyaya aktarabilir ve son 5 otomatik yedekten birini geri yükleyebilirsiniz.
 
+Merkezin sağ tıklama menüsündeki **Geçmiş**, son 20 değişikliği resim ve açıklamayla gösterir. Bir tıklama, önceki bir durumu simgeleriyle birlikte geri getirir. Kısa sürede art arda yapılan değişiklikler tek sayılır. Geçmiş bu bilgisayarda kalır.
+
 ## İnternet
 
 GirAncora yalnızca izninizle günde bir kez GitHub'a yeni sürüm olup olmadığını sorar. Kendiliğinden bir şey kurmaz ve kullanım verisi göndermez. Yine yalnızca izninizle, Avrupa Merkez Bankası döviz kurlarını günde bir kez indirir. Hava durumu için, yalnızca açarsanız, yaklaşık 1 km'ye yuvarlanan konumunuz MET Norway'e gönderilir. Takvimler yalnızca girdiğiniz adreslerden istenir.

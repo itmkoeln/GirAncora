@@ -149,6 +149,8 @@ L’allemand, l’anglais, l’espagnol, le français, l’italien, le portugais
 
 Les éléments et les paramètres se trouvent dans `%APPDATA%\GirAncora`. S’il existe un dossier `Data` à côté de l’EXE, tout y reste (portable). Sous **Données et sauvegarde**, vous pouvez déplacer le dossier de données, par exemple dans OneDrive pour que plusieurs PC partagent un dock, tout exporter dans un fichier et restaurer l’une des 5 dernières sauvegardes automatiques.
 
+**Historique**, dans le menu contextuel du centre, montre les 20 dernières modifications avec image et description. Un clic restaure un état antérieur avec ses icônes. Plusieurs modifications rapprochées comptent pour une seule. L’historique reste sur ce PC.
+
 ## Internet
 
 Avec votre accord seulement, GirAncora demande une fois par jour à GitHub s’il existe une nouvelle version. Il n’installe rien de lui-même et n’envoie aucune donnée d’utilisation. Également avec votre accord seulement, il charge une fois par jour les taux de change de la Banque centrale européenne. Pour la météo, et seulement si vous l’activez, votre lieu arrondi à environ 1 km est envoyé à MET Norway. Les calendriers ne sont demandés qu’aux adresses que vous saisissez.

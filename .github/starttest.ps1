@@ -1033,6 +1033,21 @@ Menue 5; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsT
 if (-not $schluessel) { Write-Host '::warning::Der Bildschirm hat hier keine Kennung, Hintergrundbild ungeprüft.' } elseif ($bild -notmatch 'nacht\.png|TranscodedWallpaper') { Mangel "Das Hintergrundbild für die Nacht wird nicht gesetzt: $bild" } else { Write-Host 'OK: Hintergrundbild' }
 Beenden
 
+# Verlauf: Eintrag entfernen und mit eigenem Symbol zurückholen
+Lokal ''; Remove-Item (Join-Path $lokal 'Verlauf') -Recurse -Force -ErrorAction Ignore
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="Shortcut" Name="Rechner"><Target>C:\Windows\System32\calc.exe</Target></DockItem><DockItem Kind="Shortcut" Name="Editor"><Target>C:\Windows\System32\notepad.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Start-Sleep 2; $ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'))
+$r = (Eintrag 'Editor').Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep 1; [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Tippen '{UP}{ENTER}'; Start-Sleep 1; Bild 'verlauf-1'; InsLog 'verlauf-1'
+$h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'ActionRemove')); if ($h -ne [IntPtr]::Zero) { Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'Yes')) }; Start-Sleep 3
+if ((Get-Content $datei -Raw) -match 'notepad') { Mangel 'Der Eintrag wurde nicht entfernt (Verlauf).' }
+MenueMitte '{HOME}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{ENTER}'; Start-Sleep 1; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HistoryTitle'))
+if ($h -eq [IntPtr]::Zero) { Bild 'verlauf-2'; InsLog 'verlauf-2'; Mangel 'Der Verlauf geht nicht auf.'; Zu; Zu } else {
+    Pruefen 'verlauf-2'; InsLog 'verlauf-2'; Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'HistoryRestore')); Start-Sleep 3
+    if ((Get-Content $datei -Raw) -notmatch 'notepad') { Mangel 'Der Verlauf holt den Eintrag nicht zurück.' } else { Write-Host 'OK: Verlauf' }
+    Write-Host "Verlauf: $((([xml](Get-Content (Join-Path $lokal 'Verlauf\Verlauf.xml') -Raw)).ArrayOfHistoryEntry.HistoryEntry.Text) -join ' | ')"
+}
+Beenden
+
 # Laufwerke: eingehängtes Abbild als USB-Ersatz, Netzlaufwerk, Freigabe, Ausgeblendete, Auswerfen mit und ohne Blockade
 $abbild = Join-Path $env:TEMP 'girancora-test.vhdx'; Remove-Item $abbild -Force -ErrorAction Ignore
 function Platte($befehle) { $f = Join-Path $env:TEMP 'platte.txt'; Set-Content $f $befehle; diskpart /s $f | Out-Null }

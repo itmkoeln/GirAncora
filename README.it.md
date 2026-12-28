@@ -153,6 +153,8 @@ Tedesco, inglese, italiano, spagnolo, portoghese, turco e francese. GirAncora se
 
 Voci e impostazioni si trovano in `%APPDATA%\GirAncora`. Se accanto all'EXE c'è una cartella `Data`, tutto resta lì (versione portatile). In **Dati e backup** puoi spostare la cartella dei dati, ad esempio in OneDrive per condividere il dock tra più PC, esportare tutto in un file e ripristinare uno degli ultimi 5 backup automatici.
 
+**Cronologia** nel menu contestuale del centro mostra le ultime 20 modifiche con immagine e descrizione. Un clic ripristina uno stato precedente con le sue icone. Più modifiche ravvicinate contano come una. La cronologia resta su questo PC.
+
 ## Internet
 
 Solo con il tuo consenso GirAncora chiede a GitHub una volta al giorno se c'è una nuova versione. Non installa nulla da solo e non invia dati di utilizzo. Sempre solo con il tuo consenso, scarica una volta al giorno i cambi della Banca centrale europea. Per il meteo, solo se lo attivi, la tua località arrotondata a circa 1 km viene inviata a MET Norway. I calendari vengono richiesti solo agli indirizzi che inserisci.

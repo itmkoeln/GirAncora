@@ -153,6 +153,8 @@ German, English, Italian, Spanish, Portuguese, Turkish and French. GirAncora fol
 
 Items and settings are stored in `%APPDATA%\GirAncora`. If there is a folder named `Data` next to the EXE, everything stays there (portable). Under **Data and backup** you can move the data folder, for example to OneDrive so that several PCs share one dock, export everything to a file and restore one of the last 5 automatic backups.
 
+**History** in the center's context menu shows the last 20 changes with a picture and a description. One click restores an earlier state including its icons. Several changes in quick succession count as one. The history stays on this PC.
+
 ## Internet
 
 Only with your consent, GirAncora asks GitHub once a day whether there is a new version. It installs nothing by itself and sends no usage data. Also only with your consent, it loads the exchange rates of the European Central Bank once a day. For the weather, and only if you turn it on, your location rounded to about 1 km is sent to MET Norway. Calendars are only requested from the addresses you enter.
