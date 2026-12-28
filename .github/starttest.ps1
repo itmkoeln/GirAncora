@@ -1065,6 +1065,26 @@ $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SpaceTitle')); if 
     Pruefen 'dateien-5-platz'; InsLog 'dateien-5-platz'; $zeilen = @([Windows.Automation.AutomationElement]::FromHandle($h).FindAll('Descendants', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }); if (-not ($zeilen -match '^unter, 3')) { Mangel "Der Speicherfresser rechnet falsch: $($zeilen -join ' | ')" } else { Write-Host 'OK: Speicherfresser' } }
 Beenden
 
+# Erinnerungen: Feiertage, Ferien (Hamburg, live), Geburtstag, Countdown, Unwetter (live)
+$morgen = (Get-Date).Date.AddDays(1)
+Lokal '<WeatherOn>true</WeatherOn><Place Name="Hamburg" Lat="53.55" Lon="9.99" /><StormsOn>true</StormsOn>'
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language><AgendaRing>false</AgendaRing><CalendarDays>7</CalendarDays><StormLevel>1</StormLevel><HolidayState>HH</HolidayState><SchoolBreaks>true</SchoolBreaks><Birthdays><Birthday Name=`"Anna Beispiel`" Day=`"$($morgen.Day)`" Month=`"$($morgen.Month)`" Year=`"$($morgen.Year - 40)`" /></Birthdays></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children><DockItem Kind=`"System`" Name=`"Kalender`"><Target>Calendar</Target></DockItem><DockItem Kind=`"System`" Name=`"Wetter`"><Target>Weather</Target></DockItem><DockItem Kind=`"System`" Name=`"Urlaub`"><Target>Countdown:$($morgen.AddDays(9).ToString('yyyy-MM-dd'))</Target></DockItem></Children></Root></GirAncora>" -Encoding utf8
+Starten; Start-Sleep 25; $n = Hier; Pruefen 'erinnern-1'; InsLog 'erinnern-1'
+$c = (Eintrag 'Urlaub').Current.HelpText; if ($c -notmatch 'in 10 Tagen') { Mangel "Der Countdown zählt falsch: $c" } else { Write-Host 'OK: Countdown' }
+Klick (Eintrag 'Kalender'); Start-Sleep 3; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HelperCalendar')); Bild 'erinnern-2'; InsLog 'erinnern-2'
+$t = if ($h -ne [IntPtr]::Zero) { @([Windows.Automation.AutomationElement]::FromHandle($h).FindAll('Descendants', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }) -join ' | ' } else { '' }; Write-Host "Kalender: $t"
+if ($t -notmatch 'Anna Beispiel wird 40') { Mangel 'Der Geburtstag fehlt im Kalender.' } else { Write-Host 'OK: Geburtstag' }
+if ($h -ne [IntPtr]::Zero) { [Test.Maus]::SendMessage($h, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
+Menue 5; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle')); if ($h -ne [IntPtr]::Zero) { Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'PageReminders')); Pruefen 'erinnern-3'; InsLog 'erinnern-3'; Zu }
+Beenden; $l = ([xml](Get-Content (Join-Path $lokal 'Local.xml') -Raw)).LocalState; $f = @($l.Breaks.SchoolBreak); Write-Host "Ferien $($l.BreaksFor): $(($f | ForEach-Object { "$($_.Name) $($_.From.Substring(0, 10))" }) -join ', ')"
+if ($f.Count -eq 0) { Write-Host '::warning::Die Ferienquelle hat nicht geantwortet, Schulferien ungeprüft.' } elseif ($f.Count -lt 3 -or $l.BreaksFor -ne 'HH') { Mangel 'Die Schulferien für Hamburg stimmen nicht.' } else { Write-Host 'OK: Schulferien' }
+try {
+    $dwd = 'https://maps.dwd.de/geoserver/dwd/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=dwd:Warnungen_Gemeinden&outputFormat=application/json&count=60&CQL_FILTER='
+    $a = Invoke-WebRequest ($dwd + [Uri]::EscapeDataString('INTERSECTS(THE_GEOM, POINT(9.99 53.55))')) -TimeoutSec 25; $j = $a.Content | ConvertFrom-Json; Write-Host "DWD Hamburg: $($a.StatusCode), $(@($j.features).Count) Warnungen"
+    $b = (Invoke-WebRequest ($dwd -replace 'count=60&CQL_FILTER=', 'count=1') -TimeoutSec 25).Content | ConvertFrom-Json; if (@($b.features).Count) { $e = $b.features[0].properties; Write-Host "DWD Felder: $(($e.PSObject.Properties | ForEach-Object { "$($_.Name)=$("$($_.Value)" -replace '\s+', ' ')".Substring(0, [Math]::Min(70, "$($_.Name)=$("$($_.Value)" -replace '\s+', ' ')".Length)) }) -join '; ')"
+        foreach ($f in 'EVENT', 'SEVERITY', 'ONSET', 'EXPIRES', 'DESCRIPTION') { if ($e.PSObject.Properties.Name -notcontains $f) { Mangel "Der DWD liefert das Feld $f nicht." } } } else { Write-Host '::warning::Der DWD hat gerade keine einzige Warnung, Felder ungeprüft.' }
+} catch { Write-Host "::warning::Der DWD antwortet nicht: $($_.Exception.Message)" }
+
 # Laufwerke: eingehängtes Abbild als USB-Ersatz, Netzlaufwerk, Freigabe, Ausgeblendete, Auswerfen mit und ohne Blockade
 $abbild = Join-Path $env:TEMP 'girancora-test.vhdx'; Remove-Item $abbild -Force -ErrorAction Ignore
 function Platte($befehle) { $f = Join-Path $env:TEMP 'platte.txt'; Set-Content $f $befehle; diskpart /s $f | Out-Null }

@@ -113,6 +113,8 @@ Para ficheiros há o **Tabuleiro** (arraste ficheiros e pastas para ele e depois
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.
 
+Em **Definições > Lembretes** pode acrescentar: **avisos oficiais de mau tempo** do serviço meteorológico alemão (só Alemanha, nível ajustável), **feriados** dos 16 estados alemães, **férias escolares** e **aniversários**, também de um ficheiro .vcf. Uma **contagem decrescente** das mini ferramentas conta os dias até uma data. O GirAncora também avisa quando o Windows quer reiniciar para atualizações ou a unidade de cópia não é ligada há muito (clique direito na unidade).
+
 ## Notas autocolantes
 
 O botão no canto superior direito da nota define onde ela fica:
@@ -164,6 +166,8 @@ Os itens e as definições ficam em `%APPDATA%\GirAncora`. Se houver uma pasta `
 Só com o seu consentimento, o GirAncora pergunta ao GitHub uma vez por dia se há uma nova versão. Não instala nada sozinho nem envia dados de utilização. Também só com o seu consentimento, descarrega uma vez por dia as taxas de câmbio do Banco Central Europeu. Para o tempo, só se o ativar, a sua localização arredondada a cerca de 1 km é enviada ao MET Norway. Os calendários são pedidos apenas aos endereços que introduzir.
 
 Os servidores CalDAV e o Nextcloud só recebem tarefas, compromissos e notas se os configurar. O GirAncora contacta brevemente os servidores da dock e as partilhas de rede para mostrar se estão acessíveis; pode desativar por item e em **Definições > Funcionalidades**.
+
+Se os ativar, os avisos de mau tempo enviam a sua localização arredondada a cerca de 1 km ao serviço meteorológico alemão e as férias escolares enviam o estado a openholidaysapi.org.
 
 ## Para empresas
 

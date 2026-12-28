@@ -113,6 +113,8 @@ Para archivos están la **Bandeja** (arrastra archivos y carpetas a ella y luego
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.
 
+En **Configuración > Recordatorios** puedes añadir: **avisos oficiales de tiempo severo** del servicio meteorológico alemán (solo Alemania, nivel ajustable), **festivos** de los 16 estados alemanes, **vacaciones escolares** y **cumpleaños**, también desde un archivo .vcf. Una **cuenta atrás** de las mini herramientas cuenta los días hasta una fecha. GirAncora también avisa cuando Windows quiere reiniciarse por actualizaciones o la unidad de copia lleva mucho sin conectarse (clic derecho en la unidad).
+
 ## Notas adhesivas
 
 El botón de arriba a la derecha de la nota decide dónde se guarda:
@@ -164,6 +166,8 @@ Los elementos y la configuración están en `%APPDATA%\GirAncora`. Si junto al E
 Solo con tu permiso, GirAncora pregunta a GitHub una vez al día si hay una versión nueva. No instala nada por su cuenta ni envía datos de uso. También solo con tu permiso, descarga una vez al día los tipos de cambio del Banco Central Europeo. Para el tiempo, solo si lo activas, tu ubicación redondeada a 1 km aprox. se envía a MET Norway. Los calendarios se consultan solo en las direcciones que introduces.
 
 Los servidores CalDAV y Nextcloud solo reciben tareas, citas y notas si los configuras. GirAncora contacta brevemente con los servidores del dock y los recursos compartidos para mostrar si están accesibles; se desactiva por elemento y en **Configuración > Funciones**.
+
+Si los activas, los avisos de tiempo severo envían tu ubicación redondeada a 1 km aprox. al servicio meteorológico alemán, y las vacaciones escolares envían el estado a openholidaysapi.org.
 
 ## Para empresas
 

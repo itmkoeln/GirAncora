@@ -2,6 +2,14 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.31.0 (2026-12-29, intern)
+
+- Countdown: ein Symbol zählt die Tage bis zu einem Datum, einmalig oder jedes Jahr / Countdown: an icon counts the days to a date, once or every year
+- Unwetterwarnungen des Deutschen Wetterdienstes für deinen Ort, nur mit deiner Zustimmung und ab der Stufe, die du wählst / Severe weather warnings from the German weather service for your place, only with your consent and from the level you choose
+- Feiertage aller 16 Bundesländer, Schulferien und Geburtstage im Kalender. Geburtstage lassen sich aus einer .vcf-Datei übernehmen / Public holidays of all 16 German states, school holidays and birthdays in the calendar. Birthdays can be imported from a .vcf file
+- Hinweise, wenn die Sicherungsplatte lange nicht angeschlossen war oder Windows für Updates neu starten möchte / Notices when the backup drive has not been connected for a long time or Windows wants to restart for updates
+- Erinnerungen an Termine und Aufgaben warten jetzt ebenfalls, solange „Nicht stören“ an ist / Reminders for events and tasks now also wait while “Do not disturb” is on
+
 ## 1.30.0 (2026-12-29, intern)
 
 - Ablagefach: Dateien und Ordner kurz ablegen und später in ein anderes Programm ziehen. Aus Ordnern im Dock lassen sich Dateien jetzt auch hinausziehen / Shelf: drop files and folders for a while and drag them into another program later. Files can now also be dragged out of folders in the dock

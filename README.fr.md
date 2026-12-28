@@ -111,6 +111,8 @@ Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, pui
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.
 
+Sous **Paramètres > Rappels**, vous pouvez ajouter : les **alertes officielles d’intempéries** du service météo allemand (Allemagne uniquement, niveau réglable), les **jours fériés** des 16 Länder, les **vacances scolaires** et les **anniversaires**, aussi depuis un fichier .vcf. Un **compte à rebours** des mini-outils compte les jours jusqu’à une date. GirAncora peut aussi prévenir quand Windows veut redémarrer pour des mises à jour ou que le lecteur de sauvegarde n’a pas été branché depuis longtemps (clic droit sur le lecteur).
+
 ## Pense-bêtes
 
 Le bouton en haut à droite d’une note détermine où elle est conservée :
@@ -160,6 +162,8 @@ Les éléments et les paramètres se trouvent dans `%APPDATA%\GirAncora`. S’il
 Avec votre accord seulement, GirAncora demande une fois par jour à GitHub s’il existe une nouvelle version. Il n’installe rien de lui-même et n’envoie aucune donnée d’utilisation. Également avec votre accord seulement, il charge une fois par jour les taux de change de la Banque centrale européenne. Pour la météo, et seulement si vous l’activez, votre lieu arrondi à environ 1 km est envoyé à MET Norway. Les calendriers ne sont demandés qu’aux adresses que vous saisissez.
 
 Les serveurs CalDAV et Nextcloud ne reçoivent tâches, rendez-vous et notes que si vous les configurez. GirAncora contacte brièvement les serveurs du dock et les partages réseau pour indiquer s’ils sont joignables ; cela se désactive par élément et sous **Paramètres > Fonctions**.
+
+Si vous les activez, les alertes d’intempéries envoient votre lieu arrondi à environ 1 km au service météo allemand, et les vacances scolaires envoient le Land à openholidaysapi.org.
 
 ## Pour les organisations
 

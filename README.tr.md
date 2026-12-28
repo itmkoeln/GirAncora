@@ -113,6 +113,8 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.
 
+**Ayarlar > Hatırlatıcılar** altında isteğe bağlı olarak: Alman meteoroloji servisinin resmî **şiddetli hava uyarıları** (yalnızca Almanya, düzey ayarlanabilir), 16 Alman eyaletinin **resmî tatilleri**, **okul tatilleri** ve .vcf dosyasından da alınabilen **doğum günleri**. Mini araçlardaki **geri sayım** bir tarihe kalan günleri sayar. GirAncora, Windows güncellemeler için yeniden başlamak istediğinde veya yedekleme sürücüsü uzun süredir takılmadığında da haber verebilir (sürücüye sağ tıkla).
+
 ## Yapışkan notlar
 
 Notun sağ üstündeki düğme nerede duracağını belirler:
@@ -164,6 +166,8 @@ Merkezin sağ tıklama menüsündeki **Geçmiş**, son 20 değişikliği resim v
 GirAncora yalnızca izninizle günde bir kez GitHub'a yeni sürüm olup olmadığını sorar. Kendiliğinden bir şey kurmaz ve kullanım verisi göndermez. Yine yalnızca izninizle, Avrupa Merkez Bankası döviz kurlarını günde bir kez indirir. Hava durumu için, yalnızca açarsanız, yaklaşık 1 km'ye yuvarlanan konumunuz MET Norway'e gönderilir. Takvimler yalnızca girdiğiniz adreslerden istenir.
 
 CalDAV sunucuları ve Nextcloud; görevleri, randevuları ve notları yalnızca sen kurarsan alır. GirAncora, erişilebilirliği göstermek için dock'taki sunuculara ve ağ paylaşımlarına kısaca bağlanır; bu, her öğe için ve **Ayarlar > Özellikler** altında kapatılabilir.
+
+Açarsan, şiddetli hava uyarıları için yaklaşık 1 km'ye yuvarlanmış konumun Alman meteoroloji servisine, okul tatilleri için eyalet openholidaysapi.org'a gönderilir.
 
 ## Kuruluşlar için
 

@@ -113,6 +113,8 @@ For files there are the **Shelf** (drag files and folders onto it and later drag
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.
 
+Under **Settings > Reminders** you can add: official **severe weather warnings** from the German weather service (Germany only, level adjustable), **public holidays** of all 16 German states, **school holidays** and **birthdays**, also from a .vcf file. A **countdown** from the mini tools counts the days to a date. GirAncora can also tell you when Windows wants to restart for updates or the backup drive has not been connected for a long time (right-click the drive).
+
 ## Sticky notes
 
 The button at the top right of a note sets where it is kept:
@@ -164,6 +166,8 @@ Items and settings are stored in `%APPDATA%\GirAncora`. If there is a folder nam
 Only with your consent, GirAncora asks GitHub once a day whether there is a new version. It installs nothing by itself and sends no usage data. Also only with your consent, it loads the exchange rates of the European Central Bank once a day. For the weather, and only if you turn it on, your location rounded to about 1 km is sent to MET Norway. Calendars are only requested from the addresses you enter.
 
 CalDAV servers and Nextcloud only receive tasks, events and notes if you set them up. GirAncora briefly contacts the servers in the dock and network shares to show whether they can be reached; you can turn this off per item and under **Settings > Features**.
+
+If you turn them on, severe weather warnings send your location rounded to about 1 km to the German weather service, and school holidays send the state to openholidaysapi.org.
 
 ## For organizations
 

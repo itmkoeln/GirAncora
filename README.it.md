@@ -113,6 +113,8 @@ Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali alt
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.
 
+In **Impostazioni > Promemoria** puoi aggiungere: **avvisi ufficiali di maltempo** del servizio meteo tedesco (solo Germania, livello regolabile), **festività** dei 16 Länder, **vacanze scolastiche** e **compleanni**, anche da un file .vcf. Un **conto alla rovescia** dai mini strumenti conta i giorni fino a una data. GirAncora avvisa anche quando Windows vuole riavviarsi per gli aggiornamenti o l'unità di backup non è collegata da molto (clic destro sull'unità).
+
 ## Note adesive
 
 Il pulsante in alto a destra della nota stabilisce dove si trova:
@@ -164,6 +166,8 @@ Voci e impostazioni si trovano in `%APPDATA%\GirAncora`. Se accanto all'EXE c'è
 Solo con il tuo consenso GirAncora chiede a GitHub una volta al giorno se c'è una nuova versione. Non installa nulla da solo e non invia dati di utilizzo. Sempre solo con il tuo consenso, scarica una volta al giorno i cambi della Banca centrale europea. Per il meteo, solo se lo attivi, la tua località arrotondata a circa 1 km viene inviata a MET Norway. I calendari vengono richiesti solo agli indirizzi che inserisci.
 
 I server CalDAV e Nextcloud ricevono attività, appuntamenti e note solo se li configuri. GirAncora contatta brevemente i server nel dock e le condivisioni di rete per mostrare se sono raggiungibili; si disattiva per ogni voce e in **Impostazioni > Funzioni**.
+
+Se li attivi, gli avvisi di maltempo inviano la tua località arrotondata a circa 1 km al servizio meteo tedesco e le vacanze scolastiche inviano il Land a openholidaysapi.org.
 
 ## Per le aziende
 

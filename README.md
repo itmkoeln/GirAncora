@@ -113,6 +113,8 @@ Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.
 
+Unter **Einstellungen > Erinnerungen** kommen auf Wunsch dazu: amtliche **Unwetterwarnungen** des Deutschen Wetterdienstes (nur Deutschland, Stufe wählbar), **Feiertage** aller 16 Bundesländer, **Schulferien** und **Geburtstage**, auch aus einer .vcf-Datei. Ein **Countdown** aus den Mini-Helfern zählt die Tage bis zu einem Datum. GirAncora kann auch Bescheid sagen, wenn Windows für Updates neu starten möchte oder die Sicherungsplatte lange nicht angeschlossen war (Rechtsklick auf das Laufwerk).
+
 ## Notizzettel
 
 Der Knopf rechts oben am Zettel legt fest, wo er liegt:
@@ -164,6 +166,8 @@ Einträge und Einstellungen liegen in `%APPDATA%\GirAncora`. Liegt neben der EXE
 Nur mit deiner Zustimmung fragt GirAncora einmal täglich bei GitHub nach einer neuen Version. Es installiert nichts von selbst und sendet keine Nutzungsdaten. Ebenfalls nur mit Zustimmung lädt es einmal täglich die Währungskurse der Europäischen Zentralbank. Für das Wetter geht, nur wenn du es einschaltest, dein auf etwa 1 km gerundeter Ort an MET Norway. Kalender fragt GirAncora nur unter den Adressen ab, die du einträgst.
 
 CalDAV-Server und Nextcloud bekommen Aufgaben, Termine und Zettel nur, wenn du sie einrichtest. Die Server im Dock und Netzfreigaben fragt GirAncora kurz ab, um ihre Erreichbarkeit zu zeigen; das lässt sich je Eintrag und unter **Einstellungen > Funktionen** abschalten.
+
+Schaltest du sie ein, gehen für Unwetterwarnungen dein auf etwa 1 km gerundeter Ort an den Deutschen Wetterdienst und für Schulferien das Bundesland an openholidaysapi.org.
 
 ## Für Firmen
 
