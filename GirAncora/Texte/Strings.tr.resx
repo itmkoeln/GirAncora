@@ -753,6 +753,29 @@
   <data name="ServerCsvTime" xml:space="preserve"><value>Zaman (başlangıç, 5 dakika)</value></data>
   <data name="ServerCsvMs" xml:space="preserve"><value>Yanıt süresi (ms)</value></data>
   <data name="FolderLoading" xml:space="preserve"><value>Klasör okunuyor…</value></data>
+  <data name="GalleryOwn" xml:space="preserve"><value>Kendi tasarımların</value></data>
+  <data name="OwnDesignNew" xml:space="preserve"><value>Yeni tasarım…</value></data>
+  <data name="OwnDesignEdit" xml:space="preserve"><value>Düzenle…</value></data>
+  <data name="OwnDesignSave" xml:space="preserve"><value>Dosya olarak kaydet…</value></data>
+  <data name="OwnDesignLoad" xml:space="preserve"><value>Dosyadan yükle…</value></data>
+  <data name="OwnDesignTitle" xml:space="preserve"><value>Kendi tasarımın</value></data>
+  <data name="OwnDesignName" xml:space="preserve"><value>Tasarımım</value></data>
+  <data name="OwnDesignPreview" xml:space="preserve"><value>Önizleme</value></data>
+  <data name="OwnDesignBase" xml:space="preserve"><value>Şablon</value></data>
+  <data name="OwnDesignBack" xml:space="preserve"><value>Arka plan</value></data>
+  <data name="OwnDesignHub" xml:space="preserve"><value>Merkez</value></data>
+  <data name="OwnDesignBaseEdge" xml:space="preserve"><value>Şablonun kenarlığı ve parlaklığı</value></data>
+  <data name="OwnDesignBorder" xml:space="preserve"><value>Kenarlık genişliği</value></data>
+  <data name="OwnDesignBorderColor" xml:space="preserve"><value>Kenarlık rengi</value></data>
+  <data name="OwnDesignGloss" xml:space="preserve"><value>Parlaklık</value></data>
+  <data name="IconShape" xml:space="preserve"><value>Simge şekli</value></data>
+  <data name="IconShapeOriginal" xml:space="preserve"><value>Özgün</value></data>
+  <data name="IconShapeCircle" xml:space="preserve"><value>Daire</value></data>
+  <data name="IconShapeRounded" xml:space="preserve"><value>Yuvarlatılmış kare</value></data>
+  <data name="IconShapeSquare" xml:space="preserve"><value>Kare</value></data>
+  <data name="OwnDesignHint" xml:space="preserve"><value>Yazı okunaklı kalacak şekilde uyarlanır. Saydamlığı her zamanki gibi Görünüm altında ayarla.</value></data>
+  <data name="OwnDesignDeleteAsk" xml:space="preserve"><value>“{0}” silinsin mi? Bunu kullanan dock'lar şablonu gösterir.</value></data>
+  <data name="OwnDesignBad" xml:space="preserve"><value>Bu dosya bir GirAncora tasarımı içermiyor.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

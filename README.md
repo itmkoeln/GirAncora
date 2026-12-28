@@ -130,6 +130,8 @@ Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schalte
 
 24 Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale, Longhorn, Klassiker von Windows 3.1 bis Amiga und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
 
+In der Galerie gestaltest du mit **Neues Design** ein eigenes: ein vorhandenes als Vorlage nehmen, Farben, Rand, Glanz und die Form der Symbole (Kreis, abgerundet, Quadrat) ändern. Das Dock zeigt jede Änderung sofort. Eigene Designs lassen sich als `.girdesign`-Datei weitergeben; sie enthält nur Name, Zahlen und Farben.
+
 ## Sprachen
 
 Deutsch, Englisch, Italienisch, Spanisch, Portugiesisch, Türkisch und Französisch. GirAncora folgt der Sprache von Windows; umstellen lässt sie sich unter **Einstellungen > Aussehen**. Für alle anderen Sprachen erscheint Englisch.

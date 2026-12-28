@@ -11,19 +11,20 @@ namespace GirAncora
     /// <summary>Fertige Designs: Fläche, Mitte und Verhalten der Symbole. Farben kommen weiter aus der Palette.</summary>
     internal static class Designs
     {
-        public static bool IsGlass(DockDesign d) { return d == DockDesign.Windows11 || d == DockDesign.Aero || d == DockDesign.Liquid || d == DockDesign.Jade; }
+        public static bool IsGlass(DockDesign d) { d = OwnDesigns.BaseOf(d); return d == DockDesign.Windows11 || d == DockDesign.Aero || d == DockDesign.Liquid || d == DockDesign.Jade; }
         public static bool IsXp(DockDesign d) { return d >= DockDesign.Luna && d <= DockDesign.Jade; }
         /// <summary>Alte Oberflächen: nur das Dock, keine passenden Fenster.</summary>
-        public static bool IsRetro(DockDesign d) { return d >= DockDesign.Win31; }
+        public static bool IsRetro(DockDesign d) { return d >= DockDesign.Win31 && !OwnDesigns.Is(d); }
         /// <summary>Eigene Farben für die Mitte; null = wie das Dock.</summary>
-        public static Palette HubColors(DockDesign d) { return IsXp(d) ? Xp.Of(d).Hub() : IsRetro(d) ? Retro.Hub(d) : null; }
+        public static Palette HubColors(DockDesign d) { return OwnDesigns.Of(d) is OwnDesign o ? OwnDesigns.HubColors(o) : IsXp(d) ? Xp.Of(d).Hub() : IsRetro(d) ? Retro.Hub(d) : null; }
         /// <summary>Symbole wachsen samt Nachbarn und bekommen keine Kachel.</summary>
-        public static bool Magnifies(DockDesign d) { return d == DockDesign.Aqua || d == DockDesign.Liquid; }
+        public static bool Magnifies(DockDesign d) { d = OwnDesigns.BaseOf(d); return d == DockDesign.Aqua || d == DockDesign.Liquid; }
         public static float Zoom(DockDesign d) { return Magnifies(d) ? 0.46f : 0.24f; }
 
         /// <summary>Empfohlene Transparenz in Prozent, beim Auswählen vorgeschlagen.</summary>
         public static int Transparency(DockDesign d)
         {
+            d = OwnDesigns.BaseOf(d);
             switch (d)
             {
                 case DockDesign.Windows11: return 35;
@@ -40,6 +41,7 @@ namespace GirAncora
 
         public static string Name(DockDesign d)
         {
+            if (OwnDesigns.Of(d) is OwnDesign own) return own.Name;
             switch (d)
             {
                 case DockDesign.Windows11: return L.T("DesignWindows11");
@@ -70,11 +72,13 @@ namespace GirAncora
         }
 
         /// <summary>Platz, den ein Design außerhalb der Fläche braucht (Leuchten, Schatten).</summary>
-        public static float Margin(DockDesign d) { return d == DockDesign.Standard || d == DockDesign.Flat ? 0 : 16; }
+        public static float Margin(DockDesign d) { d = OwnDesigns.BaseOf(d); return d == DockDesign.Standard || d == DockDesign.Flat ? 0 : 16; }
 
         /// <summary>Farben für die Dockfläche; Dialoge behalten die neutralen.</summary>
         public static Palette Colors(Palette p, DockDesign d)
         {
+            if (!p.HighContrast && OwnDesigns.Of(d) is OwnDesign own) return OwnDesigns.Colors(own);
+            d = OwnDesigns.BaseOf(d);
             if (IsXp(d) && !p.HighContrast) return Xp.Of(d).Dock();
             if (IsRetro(d) && !p.HighContrast) return Retro.Dock(d);
             if (p.HighContrast || d != DockDesign.Aero && d != DockDesign.Glow) return p;
@@ -90,6 +94,12 @@ namespace GirAncora
         /// <summary>Alles über der getönten Fläche: Glanz, Streifen, Rand. s = Skalierung.</summary>
         public static void Surface(Graphics g, DockDesign d, RectangleF r, Palette p, float opacity, float s)
         {
+            if (OwnDesigns.Of(d) is OwnDesign own)
+            {
+                if (!own.BaseEdge) { OwnDesigns.Edge(g, own, r, s, 1); return; }
+                if (own.Base == DockDesign.Standard) using (Pen rim = Line(p.Text, 40, Math.Max(1, s))) g.DrawEllipse(rim, r);
+            }
+            d = OwnDesigns.BaseOf(d);
             float line = Math.Max(1, s);
             if (IsRetro(d)) { Retro.Surface(g, d, r, p, line); return; }
             switch (d)
@@ -219,6 +229,12 @@ namespace GirAncora
         public static void Hub(Graphics g, DockDesign d, float radius, Palette p, float s, bool filled)
         {
             var r = new RectangleF(-radius, -radius, radius * 2, radius * 2);
+            if (OwnDesigns.Of(d) is OwnDesign own)
+            {
+                if (!own.BaseEdge) { OwnDesigns.Edge(g, own, r, s, 0.6f); return; }
+                filled = true; // die Mitte hat ihre eigene Farbe
+            }
+            d = OwnDesigns.BaseOf(d);
             float line = Math.Max(1, s);
             if (IsRetro(d)) { Retro.HubFace(g, d, r, line, filled); return; }
             switch (d)

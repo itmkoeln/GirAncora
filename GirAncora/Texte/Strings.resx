@@ -753,6 +753,29 @@
   <data name="ServerCsvTime" xml:space="preserve"><value>Time (5 minutes from)</value></data>
   <data name="ServerCsvMs" xml:space="preserve"><value>Response time (ms)</value></data>
   <data name="FolderLoading" xml:space="preserve"><value>Reading folder…</value></data>
+  <data name="GalleryOwn" xml:space="preserve"><value>My own</value></data>
+  <data name="OwnDesignNew" xml:space="preserve"><value>New design…</value></data>
+  <data name="OwnDesignEdit" xml:space="preserve"><value>Edit…</value></data>
+  <data name="OwnDesignSave" xml:space="preserve"><value>Save as file…</value></data>
+  <data name="OwnDesignLoad" xml:space="preserve"><value>Load from file…</value></data>
+  <data name="OwnDesignTitle" xml:space="preserve"><value>Your own design</value></data>
+  <data name="OwnDesignName" xml:space="preserve"><value>My design</value></data>
+  <data name="OwnDesignPreview" xml:space="preserve"><value>Preview</value></data>
+  <data name="OwnDesignBase" xml:space="preserve"><value>Based on</value></data>
+  <data name="OwnDesignBack" xml:space="preserve"><value>Background</value></data>
+  <data name="OwnDesignHub" xml:space="preserve"><value>Center</value></data>
+  <data name="OwnDesignBaseEdge" xml:space="preserve"><value>Border and gloss of the template</value></data>
+  <data name="OwnDesignBorder" xml:space="preserve"><value>Border width</value></data>
+  <data name="OwnDesignBorderColor" xml:space="preserve"><value>Border color</value></data>
+  <data name="OwnDesignGloss" xml:space="preserve"><value>Gloss</value></data>
+  <data name="IconShape" xml:space="preserve"><value>Icon shape</value></data>
+  <data name="IconShapeOriginal" xml:space="preserve"><value>Original</value></data>
+  <data name="IconShapeCircle" xml:space="preserve"><value>Circle</value></data>
+  <data name="IconShapeRounded" xml:space="preserve"><value>Rounded square</value></data>
+  <data name="IconShapeSquare" xml:space="preserve"><value>Square</value></data>
+  <data name="OwnDesignHint" xml:space="preserve"><value>Text adapts so that it stays readable. Set the transparency under Appearance as usual.</value></data>
+  <data name="OwnDesignDeleteAsk" xml:space="preserve"><value>Delete “{0}”? Docks using it will then show the template.</value></data>
+  <data name="OwnDesignBad" xml:space="preserve"><value>This file does not contain a GirAncora design.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

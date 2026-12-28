@@ -85,8 +85,13 @@ namespace GirAncora
         public bool ShouldSerializeRules() { return Rules != null && Rules.Count > 0; }
         public DockItem Root { get; set; } = new DockItem { Kind = ItemKind.Group };
         /// <summary>Eigenes Design; null = wie in den Einstellungen.</summary>
-        public DockDesign? Design { get; set; }
-        public bool ShouldSerializeDesign() { return Design != null; }
+        [XmlIgnore] public DockDesign? Design { get => OwnDesign > 0 ? (DockDesign)(OwnDesigns.First + OwnDesign) : DesignBase; set { OwnDesign = value is DockDesign d && OwnDesigns.Is(d) ? (int)d - OwnDesigns.First : 0; DesignBase = value == null ? (DockDesign?)null : OwnDesigns.BaseOf(value.Value); } }
+        [XmlElement("Design")] public DockDesign? DesignBase { get; set; }
+        public bool ShouldSerializeDesignBase() { return DesignBase != null; }
+        [DefaultValue(0)] public int OwnDesign { get; set; }
+        /// <summary>Nur in weitergegebenen Docks: das eigene Design dazu.</summary>
+        public OwnDesign Shared { get; set; }
+        public bool ShouldSerializeShared() { return Shared != null; }
         /// <summary>Deckkraft in Prozent, nur bei eigenem Design.</summary>
         public int? Opacity { get; set; }
         public bool ShouldSerializeOpacity() { return Design != null && Opacity != null; }

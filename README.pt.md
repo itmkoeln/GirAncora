@@ -130,6 +130,8 @@ Os pontos mostram que programas estão em execução. Em **Definições > Extras
 
 Em **Definições > Aspeto** escolhe um dos 24 designs, entre eles vidro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, clássicos do Windows 3.1 ao Amiga e um como o macOS. O modo claro/escuro, a cor de destaque e os temas de contraste vêm do Windows. Ao abrir, o dock verifica as cores por trás (só na memória, nada é guardado) e coloca uma base atrás de textos e ícones difíceis de ver. A transparência é regulável de 0 a 100 %.
 
+Na galeria, com **Novo design** cria o seu: use um existente como modelo e altere cores, contorno, brilho e a forma dos ícones (círculo, arredondado, quadrado). A dock mostra logo cada alteração. Os designs próprios partilham-se como ficheiro `.girdesign`, que só contém nome, números e cores.
+
 ## Idiomas
 
 Alemão, inglês, italiano, espanhol, português, turco e francês. O GirAncora segue o idioma do Windows; pode alterá-lo em **Definições > Aspeto**. Nos restantes idiomas aparece em inglês.

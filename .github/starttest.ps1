@@ -977,6 +977,21 @@ if ($h -ne [IntPtr]::Zero) {
 } else { Mangel 'Die Einstellungen gehen nicht auf (Galerie).' }
 Beenden
 
+# Eigenes Design: anlegen auf Grundlage von BeOS, speichern, nach dem Neustart noch da; Form der Symbole
+Starten; Menue 5; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle')); $einst = [Windows.Automation.AutomationElement]::FromHandle($h)
+Klick (Knopf $einst 'BeOS'); $g = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'GalleryTitle')); $gal = [Windows.Automation.AutomationElement]::FromHandle($g)
+Klick (Knopf $gal (Text 'de' 'OwnDesignNew')); $e = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'OwnDesignTitle'))
+if ($e -eq [IntPtr]::Zero) { Bild 'eigen-1'; InsLog 'eigen-1'; Mangel 'Der Editor für eigene Designs geht nicht auf.' } else {
+    Tippen '^a'; Tippen 'Werft'; $ed = [Windows.Automation.AutomationElement]::FromHandle($e)
+    Klick (Knopf $ed (Text 'de' 'OwnDesignBaseEdge')); Pruefen 'eigen-1'; InsLog 'eigen-1'
+    Klick (Knopf $ed 'OK'); Start-Sleep 1; Pruefen 'eigen-2'; InsLog 'eigen-2'; Klick (Knopf $gal 'OK'); Klick (Knopf $einst 'OK'); Start-Sleep 1
+    $x = ([xml](Get-Content $datei -Raw)).GirAncora.Settings; $o = @($x.OwnDesigns.OwnDesign)[0]
+    if ($x.Design -ne 'BeOS' -or $x.OwnDesign -ne $o.Id -or $o.Name -ne 'Werft' -or $o.BaseEdge -ne 'false') { Mangel "Das eigene Design wird nicht gespeichert: $($x.Design) $($x.OwnDesign) $($o.OuterXml)" } else { Write-Host 'OK: eigenes Design' }
+    Beenden; $rohtext = (Get-Content $datei -Raw) -replace 'Name="Werft"', 'Name="Werft" Icons="Circle"' -replace 'Back="\d+"', 'Back="6684672"'; Set-Content $datei $rohtext -Encoding utf8
+    Starten; Pruefen 'eigen-3'; InsLog 'eigen-3'
+}
+Beenden; Set-Content $datei ((Get-Content $datei -Raw) -replace '(?s)<OwnDesigns>.*?</OwnDesigns>', '' -replace '<OwnDesign>\d+</OwnDesign>', '') -Encoding utf8
+
 # Laufwerke: eingehängtes Abbild als USB-Ersatz, Netzlaufwerk, Freigabe, Ausgeblendete, Auswerfen mit und ohne Blockade
 $abbild = Join-Path $env:TEMP 'girancora-test.vhdx'; Remove-Item $abbild -Force -ErrorAction Ignore
 function Platte($befehle) { $f = Join-Path $env:TEMP 'platte.txt'; Set-Content $f $befehle; diskpart /s $f | Out-Null }

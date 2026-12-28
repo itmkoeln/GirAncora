@@ -21,6 +21,7 @@ namespace GirAncora
         public static void Write(string file, DockPage page)
         {
             var copy = new DockPage { Id = "", Root = page.Root.Copy(), Design = page.Design, Opacity = page.Opacity };
+            if (page.Design is DockDesign look && OwnDesigns.Of(look) is OwnDesign own) { copy.Shared = own.Copy(); copy.OwnDesign = 0; }
             if (copy.Root.Name.Length == 0 || copy.Root.Name == "Dock") copy.Root.Name = L.T("DockMain");
             string temp = file + ".tmp";
             using (var zip = new ZipArchive(File.Create(temp), ZipArchiveMode.Create))
@@ -86,6 +87,7 @@ namespace GirAncora
                     page.Id = Guid.NewGuid().ToString("N").Substring(0, 8);
                     page.Keys = 0; page.Win = false; page.Rules = new List<DockRule>();
                     page.Root.Kind = ItemKind.Group;
+                    page.OwnDesign = 0; page.Shared?.Tidy();
                     int left = 500;
                     void Walk(DockItem i, int depth)
                     {
@@ -181,6 +183,8 @@ namespace GirAncora
             using (var form = new DockImportForm(page, DockFile.Reveal(file, page))) if (form.ShowDialog(owner) != DialogResult.OK) return null;
             try { DockFile.Unpack(file, page); }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidDataException) { Dialogs.Error(owner, ex.Message); return null; }
+            if (page.Shared != null && OwnDesigns.Add(page.Shared) is OwnDesign own) page.Design = own.Value;
+            page.Shared = null;
             return page;
         }
 

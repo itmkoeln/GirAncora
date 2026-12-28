@@ -95,7 +95,12 @@ namespace GirAncora
         public int RingSpacing { get; set; } = 22;
         public int EllipsePercent { get; set; } = 160;
         public bool CounterRotate { get; set; }
-        public DockDesign Design { get; set; } = DockDesign.Standard;
+        /// <summary>Auch eigene Designs (ab 1000). In der Datei stehen Vorlage und Nummer getrennt, damit ältere Versionen die Vorlage zeigen.</summary>
+        [XmlIgnore] public DockDesign Design { get => OwnDesign > 0 ? (DockDesign)(OwnDesigns.First + OwnDesign) : DesignBase; set { OwnDesign = OwnDesigns.Is(value) ? (int)value - OwnDesigns.First : 0; DesignBase = OwnDesigns.BaseOf(value); } }
+        [XmlElement("Design")] public DockDesign DesignBase { get; set; } = DockDesign.Standard;
+        [DefaultValue(0)] public int OwnDesign { get; set; }
+        [XmlArray("OwnDesigns"), XmlArrayItem("OwnDesign")] public List<OwnDesign> OwnDesignList { get; set; } = new List<OwnDesign>();
+        public bool ShouldSerializeOwnDesignList() { return OwnDesignList.Count > 0; }
         /// <summary>Aussehen der Systemaktionen.</summary>
         public SystemIconStyle SystemIcons { get; set; } = SystemIconStyle.Auto;
         public LabelMode Labels { get; set; } = LabelMode.Hover;

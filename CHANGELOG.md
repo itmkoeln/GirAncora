@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.26.0 (2026-12-29, intern)
+
+- Eigene Designs: ein vorhandenes als Vorlage nehmen und Farben, Mitte, Rand, Glanz und die Form der Symbole ändern. Das Dock zeigt jede Änderung sofort, und die Galerie hat dafür die Gruppe „Eigene“ / Your own designs: take an existing one as a template and change colors, center, border, gloss and the shape of the icons. The dock shows every change right away, and the gallery has a “My own” group for them
+- Eigene Designs als Datei weitergeben; auch ein weitergegebenes Dock bringt seines mit / Share your designs as a file; a shared dock also brings its own along
+
 ## 1.25.0 (2026-12-29, intern)
 
 - Server-Ansicht: alle Server in einem Fenster mit Antwortzeit, letztem Ausfall und Verlauf der letzten 24 Stunden, nach Standort oder Kunde geordnet, mit Notiz und Export als CSV. Eine Gruppe lässt sich auf einmal verbinden / Server view: all servers in one window with response time, last outage and the last 24 hours, sorted by site or customer, with notes and CSV export. A group can be connected all at once

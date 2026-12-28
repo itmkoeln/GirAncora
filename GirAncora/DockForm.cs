@@ -168,6 +168,8 @@ namespace GirAncora
 
         private DockDesign? _previewDesign;
         private DockDesign Design => _colors != null && _colors.HighContrast ? DockDesign.Standard : _previewDesign ?? OwnLook?.Design ?? S.Design;
+        /// <summary>Design, auf dem ein selbst gestaltetes beruht; sonst dasselbe wie Design.</summary>
+        private DockDesign Basis => OwnDesigns.BaseOf(Design);
         /// <summary>Das gezeigte Dock, falls es ein eigenes Design hat.</summary>
         public DockPage OwnLook => _config.Pages.FirstOrDefault(d => d.Id == _dockId && d.Design != null);
         /// <summary>Firmen-Dock: ansehen und starten, aber nicht ändern.</summary>
@@ -1635,7 +1637,7 @@ namespace GirAncora
 
         private void DrawTile(Graphics g, RectangleF box, float opacity)
         {
-            using (GraphicsPath path = RoundRect(RectangleF.Inflate(box, -box.Width * 0.02f, -box.Width * 0.02f), box.Width * 0.2f))
+            using (GraphicsPath path = IconShapes.Path(RectangleF.Inflate(box, -box.Width * 0.02f, -box.Width * 0.02f), box.Width * 0.2f))
             using (var b = new SolidBrush(Color.FromArgb((int)(255 * opacity), Contrast.Mix(_colors.Back, TextColor, 0.12f)))) g.FillPath(b, path);
         }
 
@@ -1945,8 +1947,8 @@ namespace GirAncora
         // Öffnen und Schließen: t läuft von 0 nach 1, beim Schließen zurück.
         private struct Pose { public float Spread, X, Y, Turn, Alpha, Rise; public bool Fan; }
         private OpenStyle Opening => S.Opening;
-        private bool Fans => Opening == OpenStyle.Fan || Opening == OpenStyle.Design && Design == DockDesign.Aqua;
-        private float OpenSeconds => (Fans ? 0.46f : Opening != OpenStyle.Design ? 0.22f : Design == DockDesign.Liquid ? 0.5f : Design == DockDesign.Glow || Design == DockDesign.Aero || Designs.IsXp(Design) ? 0.34f : 0.22f) * (S.AnimationLevel == AnimationLevel.Subtle ? 0.8f : 1);
+        private bool Fans => Opening == OpenStyle.Fan || Opening == OpenStyle.Design && Basis == DockDesign.Aqua;
+        private float OpenSeconds => (Fans ? 0.46f : Opening != OpenStyle.Design ? 0.22f : Basis == DockDesign.Liquid ? 0.5f : Basis == DockDesign.Glow || Basis == DockDesign.Aero || Designs.IsXp(Basis) ? 0.34f : 0.22f) * (S.AnimationLevel == AnimationLevel.Subtle ? 0.8f : 1);
 
         private static float Ease(float t) { t = 1 - Math.Max(0, Math.Min(1, t)); return 1 - t * t * t; }
         /// <summary>Schießt ein wenig über das Ziel hinaus.</summary>
@@ -1958,7 +1960,7 @@ namespace GirAncora
             if (Fans) { float quick = Ease(t * 1.8f); return new Pose { Spread = 1, X = 0.5f + 0.5f * quick, Y = 0.5f + 0.5f * quick, Alpha = quick, Fan = t < 1 }; }
             var p = new Pose { Spread = 0.6f + 0.4f * e, Turn = -(1 - e) * 0.5f, Alpha = e };
             if (Opening == OpenStyle.Design)
-                switch (Design)
+                switch (Basis)
                 {
                     case DockDesign.Windows11: p.Spread = 0.94f + 0.06f * e; p.Turn = 0; p.Rise = (1 - e) * 22 * _scale; break; // steigt auf wie das Startmenü
                     case DockDesign.Luna: case DockDesign.LunaOlive: case DockDesign.LunaSilver: case DockDesign.Royale: case DockDesign.RoyaleNoir: case DockDesign.Zune: case DockDesign.Plex: case DockDesign.Slate: case DockDesign.Jade:
@@ -2087,6 +2089,7 @@ namespace GirAncora
         {
             if (_surface == null || _layout == null) return;
             long started = Stopwatch.GetTimestamp();
+            IconShapes.Current = OwnDesigns.Of(Design)?.Icons ?? IconShape.Original;
             Graphics g = _surface.Graphics;
             g.ResetTransform();
             g.Clear(Color.Transparent);
@@ -2165,7 +2168,7 @@ namespace GirAncora
                 float line = Math.Max(1, _scale);
                 float fade = Math.Min(1, _opacity * 5); // unter 20 % Deckkraft blendet auch der Rand aus
                 if (Design != DockDesign.Standard) Designs.Surface(g, Design, rect, _colors, _opacity, _scale);
-                if (_strongBorder && Design != DockDesign.Glow && _backdrop == null)
+                if (_strongBorder && Basis != DockDesign.Glow && _backdrop == null)
                 {
                     // Wie der Fokusrahmen von Windows 11: zwei Linien, von denen eine immer kontrastiert
                     using (var outer = new Pen(Color.FromArgb((int)(230 * fade), _colors.Dark ? Color.White : Color.FromArgb(0x1A, 0x1A, 0x1A)), line * 1.5f))
@@ -2198,7 +2201,7 @@ namespace GirAncora
                     }
                 }
             }
-            if (Design == DockDesign.Liquid)
+            if (Basis == DockDesign.Liquid)
             {
                 Fill(rect, 0.80f);
                 Fill(Designs.Grow(rect, -7 * _scale), 0.92f);
@@ -2387,6 +2390,7 @@ namespace GirAncora
 
             IconImage icon = _icons.Get(item);
             if (icon.Source == null) { DrawLetterIcon(g, item, box, opacity); return; }
+            if (IconShapes.Current != IconShape.Original) { IconShapes.Draw(g, icon, box, (int)Math.Round(_layout.Icon), opacity); return; }
             if (NeedsPlate(icon)) DrawPlate(g, icon, box, opacity);
             if (opacity < 1)
             {
@@ -2462,7 +2466,7 @@ namespace GirAncora
         /// <summary>Gruppe: Kachel mit Vorschau der ersten vier Symbole.</summary>
         private void DrawGroupIcon(Graphics g, DockItem group, RectangleF box, float opacity)
         {
-            using (GraphicsPath path = RoundRect(box, box.Width * 0.24f))
+            using (GraphicsPath path = IconShapes.Path(box, box.Width * 0.24f))
             using (var brush = new SolidBrush(Color.FromArgb((int)(46 * opacity), TextColor)))
             using (var pen = new Pen(Color.FromArgb((int)(90 * opacity), TextColor), Math.Max(1, box.Width / 56)))
             {
@@ -2496,7 +2500,7 @@ namespace GirAncora
             uint hash = 17;
             foreach (char ch in name) hash = hash * 31 + ch;
             Color[] colors = { Color.FromArgb(38, 110, 190), Color.FromArgb(28, 128, 112), Color.FromArgb(176, 82, 48), Color.FromArgb(140, 62, 120), Color.FromArgb(92, 104, 40), Color.FromArgb(70, 84, 160) };
-            using (GraphicsPath path = RoundRect(box, box.Width * 0.24f))
+            using (GraphicsPath path = IconShapes.Path(box, box.Width * 0.24f))
             using (var brush = new SolidBrush(Color.FromArgb((int)(255 * opacity), colors[hash % (uint)colors.Length])))
                 g.FillPath(brush, path);
             using (var font = new Font(FontName, box.Width * 0.5f, FontStyle.Bold, GraphicsUnit.Pixel))

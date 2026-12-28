@@ -49,6 +49,9 @@ namespace GirAncora
             return _plateNeeded[back] = _sample.Count > 0 && VisibleShare(back) < (_sample.Count > 24 * 24 * 0.6 ? 0.05 : 0.25);
         }
 
+        /// <summary>Füllt seine Fläche fast ganz aus, bringt also eine eigene Kachel mit.</summary>
+        public bool Fills => _sample.Count > 24 * 24 * 0.86;
+
         /// <summary>Kräftigste Farbe des Symbols für das Leuchten; null bei grauen Symbolen.</summary>
         public Color? GlowColor { get; private set; }
 

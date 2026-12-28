@@ -753,6 +753,29 @@
   <data name="ServerCsvTime" xml:space="preserve"><value>Hora (5 minutos desde)</value></data>
   <data name="ServerCsvMs" xml:space="preserve"><value>Tempo de resposta (ms)</value></data>
   <data name="FolderLoading" xml:space="preserve"><value>A ler a pasta…</value></data>
+  <data name="GalleryOwn" xml:space="preserve"><value>Próprios</value></data>
+  <data name="OwnDesignNew" xml:space="preserve"><value>Novo design…</value></data>
+  <data name="OwnDesignEdit" xml:space="preserve"><value>Editar…</value></data>
+  <data name="OwnDesignSave" xml:space="preserve"><value>Guardar como ficheiro…</value></data>
+  <data name="OwnDesignLoad" xml:space="preserve"><value>Carregar de ficheiro…</value></data>
+  <data name="OwnDesignTitle" xml:space="preserve"><value>Design próprio</value></data>
+  <data name="OwnDesignName" xml:space="preserve"><value>O meu design</value></data>
+  <data name="OwnDesignPreview" xml:space="preserve"><value>Pré-visualização</value></data>
+  <data name="OwnDesignBase" xml:space="preserve"><value>Modelo</value></data>
+  <data name="OwnDesignBack" xml:space="preserve"><value>Fundo</value></data>
+  <data name="OwnDesignHub" xml:space="preserve"><value>Centro</value></data>
+  <data name="OwnDesignBaseEdge" xml:space="preserve"><value>Contorno e brilho do modelo</value></data>
+  <data name="OwnDesignBorder" xml:space="preserve"><value>Espessura do contorno</value></data>
+  <data name="OwnDesignBorderColor" xml:space="preserve"><value>Cor do contorno</value></data>
+  <data name="OwnDesignGloss" xml:space="preserve"><value>Brilho</value></data>
+  <data name="IconShape" xml:space="preserve"><value>Forma dos ícones</value></data>
+  <data name="IconShapeOriginal" xml:space="preserve"><value>Original</value></data>
+  <data name="IconShapeCircle" xml:space="preserve"><value>Círculo</value></data>
+  <data name="IconShapeRounded" xml:space="preserve"><value>Quadrado arredondado</value></data>
+  <data name="IconShapeSquare" xml:space="preserve"><value>Quadrado</value></data>
+  <data name="OwnDesignHint" xml:space="preserve"><value>O texto adapta-se para continuar legível. A transparência ajusta-se como sempre em Aspeto.</value></data>
+  <data name="OwnDesignDeleteAsk" xml:space="preserve"><value>Eliminar “{0}”? As docks que o usam passam a mostrar o modelo.</value></data>
+  <data name="OwnDesignBad" xml:space="preserve"><value>Este ficheiro não contém um design do GirAncora.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

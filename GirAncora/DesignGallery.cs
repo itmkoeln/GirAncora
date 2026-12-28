@@ -33,6 +33,7 @@ namespace GirAncora
             {
                 if (_index == value) return;
                 _index = value;
+                if (value == int.MinValue) return; // nur Vorbereitung, damit dieselbe Nummer noch einmal gemeldet wird
                 Text = _none != null && value <= 0 ? _none : Designs.Name(Design);
                 SelectedIndexChanged?.Invoke(this, EventArgs.Empty);
             }
@@ -61,42 +62,136 @@ namespace GirAncora
         private static readonly DockDesign[] ModernOnes = { DockDesign.Standard, DockDesign.Windows11, DockDesign.Flat, DockDesign.Glow, DockDesign.Aqua, DockDesign.Liquid };
         private static readonly DockDesign[] Others = { DockDesign.Platinum, DockDesign.BeOS, DockDesign.NextStep, DockDesign.Amiga };
 
+        /// <summary>Kommt von der App: eigene Designs speichern und zeigen.</summary>
+        public static Action Changed;
+
+        private readonly string _none;
+        private readonly Action<int> _pick;
+        private readonly Panel _page = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
+        private readonly List<DesignTile> _tiles = new List<DesignTile>();
+        private readonly Button _edit, _delete, _save;
+        private int _selected;
+        private int Shift => _none == null ? 0 : 1;
+        private OwnDesign Own => _selected < Shift ? null : OwnDesigns.Of((DockDesign)(_selected - Shift));
+
         public DesignGallery(string none, int selected, Action<int> pick)
         {
+            _none = none; _pick = pick; _selected = Math.Max(0, selected);
             Dialogs.Setup(this, L.T("GalleryTitle"));
             StartPosition = FormStartPosition.CenterParent;
             SuspendLayout();
-            var page = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
-            var rows = new TableLayoutPanel { AutoSize = true, ColumnCount = 1, Location = new Point(12, 4), Padding = new Padding(0, 0, 0, 8) };
+            var bar = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(12, 8, 8, 4) };
+            Button Small(string text, Action click)
+            {
+                var b = new Button { Text = text, AutoSize = true, MinimumSize = new Size(80, 28), Margin = new Padding(3, 3, 5, 3) };
+                b.Click += (s, e) => click();
+                bar.Controls.Add(b);
+                return b;
+            }
+            Small(L.T("OwnDesignNew"), () => { DockDesign from = _selected < Shift ? DockDesign.Standard : (DockDesign)(_selected - Shift); Edit(OwnDesigns.From(from), true); });
+            _edit = Small(L.T("OwnDesignEdit"), () => Edit(Own.Copy(), false));
+            _delete = Small(L.T("TaskDelete"), Delete);
+            _save = Small(L.T("OwnDesignSave"), Save2);
+            Small(L.T("OwnDesignLoad"), Load2);
+            Fill();
+            Controls.Add(_page);
+            Controls.Add(bar);
+            Controls.Add(Dialogs.OkCancel(this));
+            ClientSize = new Size(7 * (DesignTile.W + 6) + 40, Math.Min(none == null ? 680 : 790, Screen.FromPoint(Cursor.Position).WorkingArea.Height * 96 / DeviceDpi - 130));
+            ThemedControls.Apply(this);
+            ResumeLayout(true);
+            Shown += (s, e) => ToChosen();
+        }
+
+        private void ToChosen() { DesignTile now = _tiles.Find(t => t.Chosen); if (now != null) { now.Select(); _page.ScrollControlIntoView(now); } }
+
+        private void Fill()
+        {
+            foreach (Control c in _page.Controls.Cast<Control>().ToList()) c.Dispose();
+            _tiles.Clear();
+            var rows = new TableLayoutPanel { AutoSize = true, ColumnCount = 1, Location = new Point(LogicalToDeviceUnits(12), LogicalToDeviceUnits(4)), Padding = new Padding(0, 0, 0, 8) };
             FlowLayoutPanel flow = null;
-            void Row() { flow = new FlowLayoutPanel { AutoSize = true, MaximumSize = new Size(7 * (DesignTile.W + 6), 0), Margin = Padding.Empty }; rows.Controls.Add(flow); }
-            var tiles = new List<DesignTile>();
-            int shift = none == null ? 0 : 1;
+            void Row() { flow = new FlowLayoutPanel { AutoSize = true, MaximumSize = new Size(LogicalToDeviceUnits(7 * (DesignTile.W + 6)), 0), Margin = Padding.Empty }; rows.Controls.Add(flow); }
             void Tile(int index, DockDesign? design, string text)
             {
-                var tile = new DesignTile(design, text) { Chosen = index == Math.Max(0, selected) };
-                tile.Click += (s, e) => { foreach (DesignTile o in tiles) o.Chosen = o == tile; pick(index); };
+                var tile = new DesignTile(design, text) { Chosen = index == _selected, Size = LogicalToDeviceUnits(new Size(DesignTile.W, DesignTile.H)) };
+                tile.Click += (s, e) => { foreach (DesignTile o in _tiles) o.Chosen = o == tile; _selected = index; Enable(); _pick(index); };
                 tile.DoubleClick += (s, e) => DialogResult = DialogResult.OK;
-                tiles.Add(tile);
+                _tiles.Add(tile);
                 flow.Controls.Add(tile);
             }
             void Group(string title, IEnumerable<DockDesign> designs)
             {
                 rows.Controls.Add(Dialogs.Heading(title));
                 Row();
-                foreach (DockDesign d in designs) Tile((int)d + shift, d, Designs.Name(d));
+                foreach (DockDesign d in designs) Tile((int)d + Shift, d, Designs.Name(d));
             }
-            if (none != null) { Row(); Tile(0, null, none); }
+            if (_none != null) { Row(); Tile(0, null, _none); }
+            if (OwnDesigns.All.Count > 0) Group(L.T("GalleryOwn"), OwnDesigns.All.OrderBy(o => o.Name, StringComparer.CurrentCultureIgnoreCase).Select(o => o.Value));
             Group(L.T("GalleryModern"), ModernOnes);
             Group(L.T("GalleryWindows"), Enum.GetValues(typeof(DockDesign)).Cast<DockDesign>().Except(ModernOnes).Except(Others));
             Group(L.T("GalleryOthers"), Others);
-            page.Controls.Add(rows);
-            Controls.Add(page);
-            Controls.Add(Dialogs.OkCancel(this));
-            ClientSize = new Size(7 * (DesignTile.W + 6) + 40, Math.Min(none == null ? 640 : 760, Screen.FromPoint(Cursor.Position).WorkingArea.Height * 96 / DeviceDpi - 130));
+            _page.Controls.Add(rows);
+            Enable();
+        }
+
+        private void Enable() { _edit.Enabled = _delete.Enabled = _save.Enabled = Own != null; }
+
+        private void Renew(int select)
+        {
+            _selected = select;
+            Changed();
+            Fill();
             ThemedControls.Apply(this);
-            ResumeLayout(true);
-            Shown += (s, e) => { DesignTile now = tiles.Find(t => t.Chosen); if (now != null) { now.Select(); page.ScrollControlIntoView(now); } };
+            ToChosen();
+            _pick(int.MinValue); // auch melden, wenn die Nummer gleich geblieben ist
+            _pick(select);
+        }
+
+        private void Edit(OwnDesign design, bool isNew)
+        {
+            int before = _selected, index = (int)design.Value + Shift;
+            OwnDesigns.Editing = design;
+            void Show2() { _pick(int.MinValue); _pick(index); }
+            Show2();
+            bool ok;
+            try { using (var form = new OwnDesignForm(design, Show2)) ok = form.ShowDialog(this) == DialogResult.OK; }
+            finally { OwnDesigns.Editing = null; }
+            if (!ok) { _pick(int.MinValue); _pick(before); return; }
+            design.Tidy();
+            if (isNew) OwnDesigns.All.Add(design);
+            else OwnDesigns.All[OwnDesigns.All.FindIndex(o => o.Id == design.Id)] = design;
+            Renew(index);
+        }
+
+        private void Delete()
+        {
+            OwnDesign own = Own;
+            if (ChoiceForm.Ask(this, L.T("GalleryTitle"), L.T("OwnDesignDeleteAsk", own.Name), L.T("TaskDelete"), L.T("Cancel")) != 0) return;
+            OwnDesigns.All.Remove(own);
+            Renew((int)own.Base + Shift);
+        }
+
+        private void Save2()
+        {
+            using (var dialog = new SaveFileDialog { FileName = string.Join("-", Own.Name.Split(System.IO.Path.GetInvalidFileNameChars())) + OwnDesigns.Extension, Filter = "GirAncora Design|*" + OwnDesigns.Extension })
+            {
+                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                try { OwnDesigns.Write(dialog.FileName, Own); }
+                catch (Exception ex) when (ex is System.IO.IOException || ex is UnauthorizedAccessException) { Dialogs.Error(this, ex.Message); }
+            }
+        }
+
+        private void Load2()
+        {
+            using (var dialog = new OpenFileDialog { Filter = "GirAncora Design|*" + OwnDesigns.Extension })
+            {
+                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                OwnDesign design = OwnDesigns.Read(dialog.FileName);
+                if (design == null) { Dialogs.Error(this, L.T("OwnDesignBad")); return; }
+                design = OwnDesigns.Add(design);
+                if (design != null) Renew((int)design.Value + Shift);
+            }
         }
     }
 
@@ -147,7 +242,7 @@ namespace GirAncora
             TextRenderer.DrawText(g, Text, Font, r, text, TextFormatFlags.HorizontalCenter | TextFormatFlags.WordBreak | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
 
-        private static Bitmap Draw(DockDesign? design, int size)
+        internal static Bitmap Draw(DockDesign? design, int size)
         {
             var image = new Bitmap(size, size);
             using (Graphics g = Graphics.FromImage(image))
@@ -179,7 +274,7 @@ namespace GirAncora
                 {
                     double a = -Math.PI / 2 + i * Math.PI * 2 / colors.Length;
                     var at = new RectangleF((float)Math.Cos(a) * way - dot / 2, (float)Math.Sin(a) * way - dot / 2, dot, dot);
-                    using (var brush = new SolidBrush(colors[i])) if (Designs.IsRetro(d)) g.FillRectangle(brush, at); else g.FillEllipse(brush, at);
+                    using (var brush = new SolidBrush(colors[i])) { IconShapes.Current = OwnDesigns.Of(d)?.Icons ?? IconShape.Original; if (Designs.IsRetro(OwnDesigns.BaseOf(d)) && IconShapes.Current == IconShape.Original) g.FillRectangle(brush, at); else if (IconShapes.Current == IconShape.Original) g.FillEllipse(brush, at); else using (GraphicsPath shape = IconShapes.Path(at, 0)) g.FillPath(brush, shape); }
                 }
             }
             return image;

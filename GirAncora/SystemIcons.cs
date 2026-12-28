@@ -17,6 +17,7 @@ namespace GirAncora
         public static SystemIconStyle StyleFor(Settings s, DockDesign design)
         {
             if (s.SystemIcons != SystemIconStyle.Auto) return s.SystemIcons;
+            design = OwnDesigns.BaseOf(design);
             if (design == DockDesign.Aero || Designs.IsXp(design) || design == DockDesign.MediaCenter) return SystemIconStyle.Windows7;
             if (Designs.IsRetro(design)) return SystemIconStyle.Windows8; // schlichte Flächen passen am ehesten
             if (Designs.Magnifies(design)) return SystemIconStyle.Windows11; // runde Kacheln passen besser
@@ -25,6 +26,8 @@ namespace GirAncora
 
         /// <summary>Zeichen für Rechenergebnisse in der Suche.</summary>
         public const string Answer = "=";
+
+        private static GraphicsPath GlossRound() { var p = new GraphicsPath(); p.AddEllipse(18, 7, 64, 42); return p; }
 
         private static Color Base(string action)
         {
@@ -67,7 +70,7 @@ namespace GirAncora
                 case SystemIconStyle.Windows7:
                 {
                     line = 7.5f;
-                    using (GraphicsPath path = Round(tile, 17))
+                    using (GraphicsPath path = IconShapes.Path(tile, 17))
                     {
                         using (var shadow = new SolidBrush(Color.FromArgb(a / 5, Color.Black))) { g.TranslateTransform(0, 3); g.FillPath(shadow, path); g.TranslateTransform(0, -3); }
                         using (var fill = new LinearGradientBrush(new RectangleF(0, 0, 100, 101), Tone(Color.White, 0.30f), Tone(Color.Black, 0.38f), 90f)) g.FillPath(fill, path);
@@ -78,25 +81,25 @@ namespace GirAncora
                             using (var brush = new PathGradientBrush(glow) { CenterColor = Color.FromArgb(a * 2 / 3, Contrast.Mix(color, Color.White, 0.55f)), SurroundColors = new[] { Color.FromArgb(0, color) } })
                             { Region old = g.Clip; g.SetClip(path, CombineMode.Intersect); g.FillPath(brush, glow); g.Clip = old; }
                         }
-                        using (GraphicsPath gloss = Gloss(new RectangleF(7, 6.5f, 86, 42), 15))
+                        using (GraphicsPath gloss = IconShapes.Current == IconShape.Circle ? GlossRound() : Gloss(new RectangleF(7, 6.5f, 86, 42), 15))
                         using (var brush = new LinearGradientBrush(new RectangleF(0, 4, 100, 48), Color.FromArgb(a * 7 / 10, Color.White), Color.FromArgb(a / 9, Color.White), 90f)) g.FillPath(brush, gloss);
                         using (var edge = new Pen(Tone(Color.Black, 0.55f), 2)) g.DrawPath(edge, path);
-                        using (GraphicsPath inner = Round(new RectangleF(6, 6, 88, 88), 15))
+                        using (GraphicsPath inner = IconShapes.Path(new RectangleF(6, 6, 88, 88), 15))
                         using (var light = new Pen(Color.FromArgb(a / 2, Color.White), 1.6f)) g.DrawPath(light, inner);
                     }
                     break;
                 }
                 case SystemIconStyle.Windows8:
                     line = 9; bold = 1.12f;
-                    using (var fill = new SolidBrush(Tone(Color.White, 0.04f))) g.FillRectangle(fill, tile);
+                    using (var fill = new SolidBrush(Tone(Color.White, 0.04f))) using (GraphicsPath path = IconShapes.Path(tile, 0)) g.FillPath(fill, path);
                     break;
                 case SystemIconStyle.Windows10:
                     line = 4.2f;
                     // auf hellen Akzentfarben dunkel genug für das weiße Zeichen
-                    using (var fill = new SolidBrush(Color.FromArgb(a, Contrast.Ensure(accent, Color.White, Color.Black, Contrast.Text)))) g.FillRectangle(fill, tile);
+                    using (var fill = new SolidBrush(Color.FromArgb(a, Contrast.Ensure(accent, Color.White, Color.Black, Contrast.Text)))) using (GraphicsPath path = IconShapes.Path(tile, 0)) g.FillPath(fill, path);
                     break;
                 default:
-                    using (GraphicsPath path = Round(tile, 23))
+                    using (GraphicsPath path = IconShapes.Path(tile, 23))
                     {
                         using (var fill = new LinearGradientBrush(new RectangleF(0, 0, 101, 101), Tone(Color.White, 0.22f), Tone(Color.Black, 0.12f), 55f)) g.FillPath(fill, path);
                         using (var edge = new Pen(Color.FromArgb(a / 5, Color.White), 1.5f)) g.DrawPath(edge, path);

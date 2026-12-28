@@ -43,6 +43,7 @@ namespace GirAncora
             foreach (DockItem root in config.Roots) Clean(root);
             if (IsUnc(config.Settings.BackgroundImage)) config.Settings.BackgroundImage = null;
             config.Settings.NetShares = mine.NetShares;
+            foreach (OwnDesign d in config.Settings.OwnDesignList) d.Tidy();
         }
     }
 }
