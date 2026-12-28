@@ -981,6 +981,7 @@ if ((Namen) -notcontains 'TESTSTICK (T:)') { Mangel "Das eingesteckte Laufwerk e
     if (-not (Test-Path T:\Lies.txt)) { Mangel 'Das Laufwerk wurde trotz offener Datei ausgeworfen.' }
     $halter | Stop-Process -Force; Start-Sleep 2
     if ($h -ne [IntPtr]::Zero) { Tippen '{ENTER}'; Start-Sleep 4 }
+    foreach ($i in 1..15) { if (-not (Test-Path T:\)) { break }; Start-Sleep 1 }; Start-Sleep 2
     Pruefen 'laufwerk-4-ausgeworfen'; InsLog 'laufwerk-4-ausgeworfen'
     if (Test-Path T:\) { Mangel 'Das Laufwerk wurde nicht ausgeworfen.' }
     elseif ((Namen) -contains 'TESTSTICK (T:)') { Mangel 'Das ausgeworfene Laufwerk steht noch im Dock.' } else { Write-Host 'OK: ausgeworfen' }
@@ -991,7 +992,7 @@ if ($ring -notcontains 'girtest – localhost (N:)' -or $ring -notcontains 'girt
 if ($ring -match '\(C:\)') { Mangel 'Die interne Festplatte ist nicht ausgeblendet.' }
 $mehr = $ring | Where-Object { $_ -match '^Ausgeblendete zeigen' } | Select-Object -First 1
 if (-not $mehr) { Mangel 'Ausgeblendete Laufwerke lassen sich nicht zeigen.' } else { Druecken $mehr; Start-Sleep 2; if (-not ((Namen) -match '\(C:\)')) { Mangel 'C: fehlt bei den ausgeblendeten.' } else { Write-Host 'OK: Ausgeblendete' }; Pruefen 'laufwerk-6-alle'; InsLog 'laufwerk-6-alle' }
-Tippen '{ESC}'; Zu
+Zu; Start-Sleep 1 # nur zurück, ein zweites Esc blendet das Dock aus
 Menue 4; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle'))
 if ($h -eq [IntPtr]::Zero) { Mangel 'Die Einstellungen gehen nicht auf (Laufwerke).' } else {
     $fenster = [Windows.Automation.AutomationElement]::FromHandle($h)

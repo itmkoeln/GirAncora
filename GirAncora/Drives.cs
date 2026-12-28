@@ -327,14 +327,36 @@ namespace GirAncora
             return DriveWatch.Paused(() =>
             {
                 DateTime start = DateTime.UtcNow.AddSeconds(-1);
-                if (v.Kind == VolumeKind.Optical) return Disk.EjectMedia(v.Letter, false) ? null : "";
+                if (v.Kind == VolumeKind.Optical) return Disk.EjectMedia(v.Letter) ? null : "";
                 for (int attempt = 0; attempt < 3; attempt++)
                 {
-                    if (v.Image ? Disk.EjectMedia(v.Letter, true) : Disk.EjectDevice(v.Letter)) return null;
+                    if (v.Image ? Disk.Release(v.Letter) && (Disk.EjectDevice(v.Letter, true) && Disk.Gone(v) || EjectByShell(v.Letter) && Disk.Gone(v)) : Disk.EjectDevice(v.Letter, false) && Disk.Gone(v)) return null;
+                    if (Disk.Gone(v, 0)) return null;
                     Thread.Sleep(400);
                 }
                 return Blocker(start) ?? "";
             });
+        }
+
+        /// <summary>"Auswerfen" des Explorers; so werden Abbilder ausgehängt.</summary>
+        private static bool EjectByShell(string letter)
+        {
+            bool done = false;
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("Shell.Application", true));
+                    shell.NameSpace(17).ParseName(letter + "\\").InvokeVerb("Eject");
+                    Thread.Sleep(1500); // der Aufruf kehrt sofort zurück und braucht diesen Thread noch
+                    done = true;
+                }
+                catch (Exception ex) when (ex is COMException || ex is Microsoft.CSharp.RuntimeBinder.RuntimeBinderException || ex is TypeLoadException) { Debug.WriteLine(ex.Message); }
+            }) { IsBackground = true };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            thread.Join(8000);
+            return done;
         }
 
         /// <summary>Windows schreibt ins Systemprotokoll, welches Programm das Entfernen verhindert hat (Kernel-PnP, Ereignis 225).</summary>
@@ -446,13 +468,26 @@ namespace GirAncora
             return ok;
         }
 
-        /// <summary>Wie "Hardware sicher entfernen": meldet das ganze Gerät ab.</summary>
-        public static bool EjectDevice(string letter)
+        /// <summary>Ist das Laufwerk wirklich weg? Erst dann heißt es "kann entfernt werden".</summary>
+        public static bool Gone(Volume v, int wait = 3000)
+        {
+            for (int waited = 0; ; waited += 200)
+            {
+                if (GetDriveType(v.Root) == 1 || GuidOf(v.Root) == null) return true;
+                if (waited >= wait) return false;
+                Thread.Sleep(200);
+            }
+        }
+
+        /// <summary>Wie "Hardware sicher entfernen": meldet das ganze Gerät ab. diskOnly: nur den Datenträger, nicht das, woran er hängt.</summary>
+        public static bool EjectDevice(string letter, bool diskOnly)
         {
             int type, number;
             using (SafeFileHandle h = Open(letter, 0)) if (h.IsInvalid || !NumberOf(h, out type, out number)) return false;
             uint? node = NodeOf(type, number);
-            if (node == null || CM_Get_Parent(out uint parent, node.Value, 0) != 0) return false;
+            uint parent = 0;
+            if (node == null || !diskOnly && CM_Get_Parent(out parent, node.Value, 0) != 0) return false;
+            if (diskOnly) parent = node.Value;
             var name = new StringBuilder(260);
             return CM_Request_Device_EjectW(parent, out int veto, name, name.Capacity, 0) == 0 && veto == 0;
         }
@@ -485,15 +520,18 @@ namespace GirAncora
             return null;
         }
 
-        /// <summary>Schublade öffnen oder Abbild aushängen. flush: erst sperren und abmelden, damit nichts verloren geht.</summary>
-        public static bool EjectMedia(string letter, bool flush)
+        /// <summary>Alles geschrieben und nichts mehr offen? Sperrt kurz und meldet das Dateisystem ab.</summary>
+        public static bool Release(string letter)
         {
-            using (SafeFileHandle h = Open(letter, flush ? 0xC0000000 : 0x80000000))
-            {
-                if (h.IsInvalid) return false;
-                if (flush && (!DeviceIoControl(h, 0x90018, null, 0, null, 0, out _, IntPtr.Zero) || !DeviceIoControl(h, 0x90020, null, 0, null, 0, out _, IntPtr.Zero))) return false; // FSCTL_LOCK_VOLUME, FSCTL_DISMOUNT_VOLUME
-                return DeviceIoControl(h, 0x2D4808, null, 0, null, 0, out _, IntPtr.Zero); // IOCTL_STORAGE_EJECT_MEDIA
-            }
+            using (SafeFileHandle h = Open(letter, 0xC0000000))
+                return h.IsInvalid ? Marshal.GetLastWin32Error() == 5 // ohne Rechte prüft es Windows beim Auswerfen selbst
+                    : DeviceIoControl(h, 0x90018, null, 0, null, 0, out _, IntPtr.Zero) && DeviceIoControl(h, 0x90020, null, 0, null, 0, out _, IntPtr.Zero); // FSCTL_LOCK_VOLUME, FSCTL_DISMOUNT_VOLUME
+        }
+
+        /// <summary>Schublade öffnen.</summary>
+        public static bool EjectMedia(string letter)
+        {
+            using (SafeFileHandle h = Open(letter, 0x80000000)) return !h.IsInvalid && DeviceIoControl(h, 0x2D4808, null, 0, null, 0, out _, IntPtr.Zero); // IOCTL_STORAGE_EJECT_MEDIA
         }
     }
 }
