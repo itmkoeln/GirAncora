@@ -1984,7 +1984,7 @@ namespace GirAncora
         private struct Pose { public float Spread, X, Y, Turn, Alpha, Rise; public bool Fan; }
         private OpenStyle Opening => S.Opening;
         private bool Fans => Opening == OpenStyle.Fan || Opening == OpenStyle.Design && Basis == DockDesign.Aqua;
-        private float OpenSeconds => (Fans ? 0.46f : Opening != OpenStyle.Design ? 0.22f : Basis == DockDesign.Liquid ? 0.5f : Basis == DockDesign.Glow || Basis == DockDesign.Aero || Designs.IsXp(Basis) ? 0.34f : 0.22f) * (S.AnimationLevel == AnimationLevel.Subtle ? 0.8f : 1);
+        private float OpenSeconds => (Fans ? 0.46f : Opening != OpenStyle.Design ? 0.22f : Basis == DockDesign.Liquid || Basis == DockDesign.LiquidPhone ? 0.5f : Basis == DockDesign.Glow || Basis == DockDesign.Aero || Designs.IsXp(Basis) ? 0.34f : 0.22f) * (S.AnimationLevel == AnimationLevel.Subtle ? 0.8f : 1);
 
         private static float Ease(float t) { t = 1 - Math.Max(0, Math.Min(1, t)); return 1 - t * t * t; }
         /// <summary>Schießt ein wenig über das Ziel hinaus.</summary>
@@ -2001,10 +2001,12 @@ namespace GirAncora
                     case DockDesign.Windows11: p.Spread = 0.94f + 0.06f * e; p.Turn = 0; p.Rise = (1 - e) * 22 * _scale; break; // steigt auf wie das Startmenü
                     case DockDesign.Luna: case DockDesign.LunaOlive: case DockDesign.LunaSilver: case DockDesign.Royale: case DockDesign.RoyaleNoir: case DockDesign.Zune: case DockDesign.Plex: case DockDesign.Slate: case DockDesign.Jade:
                     case DockDesign.Aero: p.Spread = 0.75f + 0.25f * Back(t, 1.4f * Strength); p.Turn = 0; p.Alpha = Ease(t * 1.8f); break;
-                    case DockDesign.Win31: case DockDesign.Win95: case DockDesign.Win2000: case DockDesign.Platinum: case DockDesign.BeOS: case DockDesign.NextStep: case DockDesign.Amiga:
+                    case DockDesign.Win31: case DockDesign.Win95: case DockDesign.Win2000: case DockDesign.Platinum: case DockDesign.BeOS: case DockDesign.NextStep: case DockDesign.Amiga: case DockDesign.Win1: case DockDesign.System7: case DockDesign.Rhapsody: case DockDesign.OS2:
                     case DockDesign.Flat: p.Spread = 1; p.Turn = 0; break; // blendet nur ein
+                    case DockDesign.Win8: case DockDesign.Win10: case DockDesign.Phone7: case DockDesign.Phone8: p.Spread = 0.9f + 0.1f * e; p.Turn = (1 - e) * 0.35f * Strength; break; // schwenkt herein wie die Kacheln
+                    case DockDesign.Synthwave:
                     case DockDesign.Glow: p.Spread = 0.7f + 0.3f * e; p.Turn = -(1 - e) * 1.8f * Strength; break; // wirbelt herein
-                    case DockDesign.Liquid: // Tropfen, der nachschwingt
+                    case DockDesign.Liquid: case DockDesign.LiquidPhone: // Tropfen, der nachschwingt
                         float wobble = t >= 1 ? 0 : (float)(Math.Exp(-4.5 * t) * Math.Cos(t * 13)) * 0.14f * Strength;
                         p.Spread = 0.5f + 0.5f * Ease(t * 1.7f); p.Turn = 0; p.Alpha = Ease(t * 2.2f);
                         p.X = p.Spread * (1 + wobble); p.Y = p.Spread * (1 - wobble); return p;
@@ -2246,7 +2248,7 @@ namespace GirAncora
                     }
                 }
             }
-            if (Basis == DockDesign.Liquid)
+            if (Basis == DockDesign.Liquid || Basis == DockDesign.LiquidPhone)
             {
                 Fill(rect, 0.80f);
                 Fill(Designs.Grow(rect, -7 * _scale), 0.92f);

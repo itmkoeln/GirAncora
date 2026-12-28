@@ -18,7 +18,9 @@ namespace GirAncora
         {
             if (s.SystemIcons != SystemIconStyle.Auto) return s.SystemIcons;
             design = OwnDesigns.BaseOf(design);
-            if (design == DockDesign.Aero || Designs.IsXp(design) || design == DockDesign.MediaCenter) return SystemIconStyle.Windows7;
+            if (design == DockDesign.Aero || Designs.IsXp(design) || design == DockDesign.MediaCenter || design == DockDesign.VistaBasic || design == DockDesign.BrushedMetal) return SystemIconStyle.Windows7;
+            if (design == DockDesign.Win10) return SystemIconStyle.Windows10;
+            if (design == DockDesign.Synthwave) return SystemIconStyle.Windows11;
             if (Designs.IsRetro(design)) return SystemIconStyle.Windows8; // schlichte Flächen passen am ehesten
             if (Designs.Magnifies(design)) return SystemIconStyle.Windows11; // runde Kacheln passen besser
             return Environment.OSVersion.Version.Build >= 22000 ? SystemIconStyle.Windows11 : SystemIconStyle.Windows10;

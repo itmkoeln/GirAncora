@@ -2,6 +2,10 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.32.0 (2026-12-29, intern)
+
+- Zwölf neue Designs fürs Dock: Windows 1.0, Vista Basic, Windows 8, Windows 10, Windows Phone 7 und 8, Mac System 7, Rhapsody, gebürstetes Metall, iOS Liquid Glass, OS/2 Warp und Synthwave. Die Galerie ist jetzt nach Modern, Windows, Apple und Klassiker geordnet / Twelve new designs for the dock: Windows 1.0, Vista Basic, Windows 8, Windows 10, Windows Phone 7 and 8, Mac System 7, Rhapsody, brushed metal, iOS Liquid Glass, OS/2 Warp and Synthwave. The gallery is now sorted into Modern, Windows, Apple and Classics
+
 ## 1.31.0 (2026-12-29, intern)
 
 - Countdown: ein Symbol zählt die Tage bis zu einem Datum, einmalig oder jedes Jahr / Countdown: an icon counts the days to a date, once or every year

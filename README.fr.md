@@ -141,7 +141,7 @@ Des points indiquent quels programmes sont ouverts. Sous **Paramètres > Extras*
 
 ## Couleurs et lisibilité
 
-Choisissez l’un des 24 styles sous **Paramètres > Apparence**, dont Verre Windows 11, Windows 7 Aero, Windows XP Luna et Royale, Longhorn, des classiques de Windows 3.1 à Amiga et un style façon macOS. Le mode clair ou sombre, la couleur d’accentuation et les thèmes à contraste viennent de Windows. À l’ouverture, le dock vérifie les couleurs derrière lui (en mémoire seulement, rien n’est enregistré) et place un fond derrière les textes et icônes difficiles à voir. La transparence se règle de 0 à 100 %.
+Choisissez l’un des 36 styles sous **Paramètres > Apparence**, dont Verre Windows 11, Windows 7 Aero, Windows XP Luna et Royale, Longhorn, des classiques de Windows 3.1 à Amiga et un style façon macOS. Le mode clair ou sombre, la couleur d’accentuation et les thèmes à contraste viennent de Windows. À l’ouverture, le dock vérifie les couleurs derrière lui (en mémoire seulement, rien n’est enregistré) et place un fond derrière les textes et icônes difficiles à voir. La transparence se règle de 0 à 100 %.
 
 Dans la galerie, **Nouveau style** vous permet de créer le vôtre : prenez un style existant comme modèle et modifiez couleurs, bordure, reflet et forme des icônes (cercle, arrondi, carré). Le dock montre aussitôt chaque changement. Vos styles se partagent sous forme de fichier `.girdesign`, qui ne contient qu’un nom, des nombres et des couleurs.
 
