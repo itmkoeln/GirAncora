@@ -143,6 +143,8 @@ Choose one of 24 designs under **Settings > Appearance**, including Windows 11 g
 
 In the gallery, **New design** lets you create your own: take an existing one as a template and change colors, border, gloss and the shape of the icons (circle, rounded, square). The dock shows every change right away. You can share your designs as a `.girdesign` file; it only contains a name, numbers and colors.
 
+Under **Settings > Mood** the dock changes its design at night (after sunset, at fixed times or together with Windows), and if you like the wallpaper of each monitor too. You can also turn on quiet sounds and decorations for seasons and occasions such as carnival, Easter, Halloween or Christmas. All of it is off by default.
+
 ## Languages
 
 German, English, Italian, Spanish, Portuguese, Turkish and French. GirAncora follows the Windows language; you can change it under **Settings > Appearance**. All other languages fall back to English.

@@ -139,6 +139,8 @@ Choisissez l’un des 24 styles sous **Paramètres > Apparence**, dont Verre Win
 
 Dans la galerie, **Nouveau style** vous permet de créer le vôtre : prenez un style existant comme modèle et modifiez couleurs, bordure, reflet et forme des icônes (cercle, arrondi, carré). Le dock montre aussitôt chaque changement. Vos styles se partagent sous forme de fichier `.girdesign`, qui ne contient qu’un nom, des nombres et des couleurs.
 
+Sous **Paramètres > Ambiance**, le dock change de style la nuit (après le coucher du soleil, à heures fixes ou avec Windows) et, si vous voulez, le papier peint de chaque écran aussi. Vous y activez également des sons discrets et des décorations pour les saisons et les occasions comme le carnaval, Pâques, Halloween ou Noël. Tout est désactivé par défaut.
+
 ## Langues
 
 L’allemand, l’anglais, l’espagnol, le français, l’italien, le portugais et le turc. GirAncora suit la langue de Windows ; vous pouvez la changer sous **Paramètres > Apparence**. Toutes les autres langues passent à l’anglais.

@@ -859,6 +859,41 @@
   <data name="BrightnessReading" xml:space="preserve"><value>Consultando los monitores…</value></data>
   <data name="BrightnessNone" xml:space="preserve"><value>No se puede controlar. En muchos monitores ayuda activar DDC/CI en el menú del monitor.</value></data>
   <data name="BrightnessLinked" xml:space="preserve"><value>Cambiar todos a la vez</value></data>
+  <data name="FeatureMood" xml:space="preserve"><value>Día y noche, estaciones, sonidos, fondo</value></data>
+  <data name="PageMood" xml:space="preserve"><value>Ambiente</value></data>
+  <data name="MoodDayNight" xml:space="preserve"><value>Día y noche</value></data>
+  <data name="NightBy" xml:space="preserve"><value>Es de noche</value></data>
+  <data name="NightBySun" xml:space="preserve"><value>tras la puesta de sol</value></data>
+  <data name="NightByTime" xml:space="preserve"><value>a horas fijas</value></data>
+  <data name="NightByWindows" xml:space="preserve"><value>cuando Windows está oscuro</value></data>
+  <data name="NightTime" xml:space="preserve"><value>Noche desde, hasta</value></data>
+  <data name="NightSunHint" xml:space="preserve"><value>Para la puesta de sol, GirAncora necesita tu lugar: indícalo una vez en Tiempo. Hasta entonces valen las horas fijas.</value></data>
+  <data name="NightSwitch" xml:space="preserve"><value>De noche otro diseño</value></data>
+  <data name="NightDesign" xml:space="preserve"><value>Diseño para la noche</value></data>
+  <data name="Wallpapers" xml:space="preserve"><value>Fondo de escritorio</value></data>
+  <data name="WallpaperOn" xml:space="preserve"><value>Cambiar por monitor entre día y noche</value></data>
+  <data name="WallpaperDay" xml:space="preserve"><value>Día</value></data>
+  <data name="WallpaperNight" xml:space="preserve"><value>Noche</value></data>
+  <data name="Sounds" xml:space="preserve"><value>Sonidos</value></data>
+  <data name="SoundsOn" xml:space="preserve"><value>Al abrir, hacer clic, girar y para temporizadores</value></data>
+  <data name="SoundVolume" xml:space="preserve"><value>Volumen</value></data>
+  <data name="SoundTest" xml:space="preserve"><value>Escuchar</value></data>
+  <data name="Seasons" xml:space="preserve"><value>Estaciones y ocasiones</value></data>
+  <data name="SeasonsOn" xml:space="preserve"><value>Decorar el dock según la época</value></data>
+  <data name="SeasonStrength" xml:space="preserve"><value>Intensidad</value></data>
+  <data name="StrengthLow" xml:space="preserve"><value>discreta</value></data>
+  <data name="StrengthNormal" xml:space="preserve"><value>normal</value></data>
+  <data name="StrengthHigh" xml:space="preserve"><value>fuerte</value></data>
+  <data name="SeasonSpring" xml:space="preserve"><value>Primavera: pétalos</value></data>
+  <data name="SeasonSummer" xml:space="preserve"><value>Verano: sol</value></data>
+  <data name="SeasonAutumn" xml:space="preserve"><value>Otoño: hojas</value></data>
+  <data name="SeasonWinter" xml:space="preserve"><value>Invierno: nieve</value></data>
+  <data name="SeasonCarnival" xml:space="preserve"><value>Carnaval: confeti</value></data>
+  <data name="SeasonEaster" xml:space="preserve"><value>Pascua: huevos de colores</value></data>
+  <data name="SeasonPride" xml:space="preserve"><value>Mes del Orgullo: arcoíris</value></data>
+  <data name="SeasonHalloween" xml:space="preserve"><value>Halloween: murciélagos</value></data>
+  <data name="SeasonChristmas" xml:space="preserve"><value>Navidad: luces</value></data>
+  <data name="SeasonNewYear" xml:space="preserve"><value>Año Nuevo: fuegos artificiales</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

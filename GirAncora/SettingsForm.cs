@@ -48,6 +48,7 @@ namespace GirAncora
             if (Features.On(Features.Drives)) AddPage(nav, L.T("Drives"), FillDrives);
             if (Weather.Allowed || Agenda.Allowed) AddPage(nav, L.T("PageAgenda"), FillAgenda);
             if (Features.On(Features.Focus) || Features.On(Features.Monitors)) AddPage(nav, L.T("PageFocus"), FillFocus);
+            if (Features.On(Features.Mood)) AddPage(nav, L.T("PageMood"), FillMood);
             AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
             FlowLayoutPanel foot = Dialogs.OkCancel(this);
             foot.Controls.Add(_managed);

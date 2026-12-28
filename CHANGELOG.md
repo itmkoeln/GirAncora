@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.28.0 (2026-12-29, intern)
+
+- Tag und Nacht: Das Dock wechselt nachts sein Design, nach Sonnenuntergang, zu festen Zeiten oder zusammen mit Windows. Auf Wunsch wechselt je Monitor auch das Hintergrundbild / Day and night: the dock changes its design at night, after sunset, at fixed times or together with Windows. If you like, the wallpaper of each monitor changes too
+- Schmuck für Jahreszeiten, Karneval, Ostern, Pride Month, Halloween, Weihnachten und Silvester, in drei Stärken und einzeln abwählbar / Decorations for the seasons, carnival, Easter, Pride Month, Halloween, Christmas and New Year, in three strengths and each can be turned off
+- Leise Klänge beim Öffnen, Klicken und Drehen, passend zum Design und einstellbar in der Lautstärke / Quiet sounds when opening, clicking and turning, matching the design and with adjustable volume
+
 ## 1.27.0 (2026-12-29, intern)
 
 - Auslastung von Prozessor, Speicher, Netzwerk und Grafik als Bögen im Dock; ein Klick zeigt die größten Verbraucher / System load of CPU, memory, network and GPU as arcs in the dock; a click shows the biggest consumers

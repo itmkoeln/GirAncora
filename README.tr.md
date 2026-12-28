@@ -143,6 +143,8 @@ Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar
 
 Galeride **Yeni tasarım** ile kendi tasarımını oluşturursun: var olan birini şablon alıp renkleri, kenarlığı, parlaklığı ve simgelerin şeklini (daire, yuvarlatılmış, kare) değiştir. Dock her değişikliği hemen gösterir. Kendi tasarımların `.girdesign` dosyası olarak paylaşılabilir; içinde yalnızca ad, sayılar ve renkler bulunur.
 
+**Ayarlar > Ortam** altında dock geceleri tasarımını değiştirir (gün batımından sonra, sabit saatlerde veya Windows ile birlikte), istersen her monitörün duvar kâğıdını da. Hafif sesleri ve karnaval, Paskalya, Cadılar Bayramı veya Noel gibi günler için süsleri de orada açarsın. Başlangıçta hepsi kapalıdır.
+
 ## Diller
 
 Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce, Türkçe ve Fransızca. GirAncora Windows dilini kullanır; **Ayarlar > Görünüm** bölümünden değiştirebilirsiniz. Diğer tüm dillerde İngilizce gösterilir.

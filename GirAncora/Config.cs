@@ -122,6 +122,21 @@ namespace GirAncora
         /// <summary>Stand der Einstellungen; ältere Dateien werden in Upgrade angepasst.</summary>
         public int Revision { get; set; }
 
+        // Stimmung
+        public NightBy NightBy { get; set; } = NightBy.Time;
+        public string NightTime { get; set; } = "20:00-07:00";
+        public bool NightSwitch { get; set; }
+        /// <summary>Als Zahl, damit auch eigene Designs (ab 1000) hineinpassen.</summary>
+        public int NightDesignId { get; set; } = (int)DockDesign.Glow;
+        [XmlIgnore] public DockDesign NightDesign { get => (DockDesign)NightDesignId; set => NightDesignId = (int)value; }
+        public int NightOpacity { get; set; } = 92;
+        public bool Seasons { get; set; }
+        public int SeasonStrength { get; set; } = 2;
+        /// <summary>Abgewählte Anlässe, durch Semikolon getrennt.</summary>
+        public string SeasonsOff { get; set; }
+        public bool Sounds { get; set; }
+        public int SoundVolume { get; set; } = 40;
+
         /// <summary>Weltuhr.</summary>
         public List<ClockPlace> Clocks { get; set; } = new List<ClockPlace>();
         public bool ShouldSerializeClocks() { return Clocks.Count > 0; }

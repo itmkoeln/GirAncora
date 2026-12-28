@@ -168,7 +168,7 @@ namespace GirAncora
         // ------------------------------------------------------------------ Design und Glas
 
         private DockDesign? _previewDesign;
-        private DockDesign Design => _colors != null && _colors.HighContrast ? DockDesign.Standard : _previewDesign ?? OwnLook?.Design ?? S.Design;
+        private DockDesign Design => _colors != null && _colors.HighContrast ? DockDesign.Standard : _previewDesign ?? OwnLook?.Design ?? (Mood.NightLook ? S.NightDesign : S.Design);
         /// <summary>Design, auf dem ein selbst gestaltetes beruht; sonst dasselbe wie Design.</summary>
         private DockDesign Basis => OwnDesigns.BaseOf(Design);
         /// <summary>Das gezeigte Dock, falls es ein eigenes Design hat.</summary>
@@ -178,8 +178,8 @@ namespace GirAncora
         private static bool IsManaged(DockItem item) { return Policy.Current.IsOff(Policy.CustomItems) || Policy.Current.Docks.Any(d => AllItems(d.Root).Contains(item)); }
         private int Opacity100
         {
-            get => _previewOpacity ?? OwnLook?.EffectiveOpacity ?? S.BackOpacity;
-            set { if (OwnLook != null) OwnLook.Opacity = value; else S.BackOpacity = value; }
+            get => _previewOpacity ?? OwnLook?.EffectiveOpacity ?? (Mood.NightLook ? S.NightOpacity : S.BackOpacity);
+            set { if (OwnLook != null) OwnLook.Opacity = value; else if (Mood.NightLook) S.NightOpacity = value; else S.BackOpacity = value; }
         }
         private Backdrop _backdrop;   // unscharfer Bildschirm hinter dem Dock; null = ohne Glas
         private DateTime _backdropAt;
@@ -508,6 +508,8 @@ namespace GirAncora
             if (!Visible) CaptureBeforeShow(center);
             if (!Visible && S.CheckContrast) _probe.Capture(Screen.FromPoint(center).Bounds);
             _open = UseAnimation ? 0 : 1;
+            _seasonFor = UseAnimation ? SeasonSeconds : 0;
+            if (!quiet) Sounds.Play(Sounds.Kind.Open, Design);
             Rebuild();
             _suspended = false;
             if (!Visible) Show();
@@ -523,6 +525,7 @@ namespace GirAncora
         public void HideDock()
         {
             _anim.Stop(); _watch.Stop();
+            if (Visible && !_suspended) Sounds.Play(Sounds.Kind.Close, Design);
             PlayClosing();
             _suspended = false;
             CancelDrag();
@@ -1093,6 +1096,7 @@ namespace GirAncora
         /// <summary>Starten mit Klick-Animation, egal ob per Maus oder Tastatur.</summary>
         private void ClickCell(Cell cell, bool asAdmin = false)
         {
+            Sounds.Play(Sounds.Kind.Click, Design);
             if (UseAnimation) { cell.Clicked = _clock.ElapsedMilliseconds; StartAnimation(); }
             if (Searching) SearchRank.Chosen(cell.Item);
             Activate(cell.Item, asAdmin);
@@ -2045,6 +2049,7 @@ namespace GirAncora
             if (_clock.ElapsedMilliseconds - _attentionSince < PulseMs && _cells.Any(c => c.Item.Kind == ItemKind.Group ? AllItems(c.Item).Any(Flashes) : Flashes(c.Item))) busy = true;
             if (_hideWhenDone && !_cells.Any(c => c.Clicked >= 0 && now - c.Clicked < ClickMs * 0.6f)) { HideDock(); return; }
             if (Arriving) busy = true;
+            if (_seasonFor > 0) { _seasonFor -= dt; _seasonTime += dt * Math.Min(1, _seasonFor); if (Seasons.Today() != Occasion.None) busy = true; else _seasonFor = 0; }
             if (!busy) _anim.Stop();
             Render();
         }
@@ -2082,6 +2087,7 @@ namespace GirAncora
 
         private void Rotate(double steps)
         {
+            Sounds.Play(Sounds.Kind.Turn, Design);
             _targetRotation += steps * _layout.Step;
             StartAnimation();
         }
@@ -2107,6 +2113,9 @@ namespace GirAncora
             float Size0(float from, float to, float room) => from <= 0 || _enter >= 1 ? 1 : Math.Min(room / to, 1 + (from / to - 1) * (1 - enter));
             DrawBackground(g, Math.Min((cx - 2) / _layout.Extent.Width, pose.X * Size0(_fromExtent.Width, _layout.Extent.Width, cx - 2)), Math.Min((cy - 2) / _layout.Extent.Height, pose.Y * Size0(_fromExtent.Height, _layout.Extent.Height, cy - 2)));
 
+            Occasion season = _colors.HighContrast ? Occasion.None : Seasons.Today();
+            if (season != Occasion.None) Seasons.Draw(g, season, _layout.Extent.Width * pose.X - 2, _layout.Extent.Height * pose.Y - 2, S.SeasonStrength, _seasonTime, _scale, _colors.Dark);
+
             PointF[] positions = _layout.Positions(_rotation + pose.Turn - (1 - enter) * 0.22, pose.Spread * (0.82f + 0.18f * enter));
             _contentOpacity = enter;
             bool still = _rotation == _targetRotation && _open >= 1 && _enter >= 1;
@@ -2131,6 +2140,10 @@ namespace GirAncora
             FrameTime = FrameTime == 0 ? ms : FrameTime * 0.95 + ms * 0.05;
         }
 
+        /// <summary>Schnee, Blätter und Co. bewegen sich nach dem Öffnen eine Weile und bleiben dann stehen; das spart Strom.</summary>
+        private const float SeasonSeconds = 12;
+        private float _seasonFor;
+        private double _seasonTime;
         private float _contentOpacity = 1;
         /// <summary>Mittlere Zeichenzeit eines Bildes in Millisekunden, für den Fehlerbericht.</summary>
         public static double FrameTime { get; private set; }

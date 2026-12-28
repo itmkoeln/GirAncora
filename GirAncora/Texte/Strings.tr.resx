@@ -859,6 +859,41 @@
   <data name="BrightnessReading" xml:space="preserve"><value>Monitörler sorgulanıyor…</value></data>
   <data name="BrightnessNone" xml:space="preserve"><value>Denetlenemiyor. Birçok monitörde, monitörün menüsünden DDC/CI'yi açmak yardımcı olur.</value></data>
   <data name="BrightnessLinked" xml:space="preserve"><value>Hepsini birlikte değiştir</value></data>
+  <data name="FeatureMood" xml:space="preserve"><value>Gündüz ve gece, mevsimler, sesler, duvar kâğıdı</value></data>
+  <data name="PageMood" xml:space="preserve"><value>Ortam</value></data>
+  <data name="MoodDayNight" xml:space="preserve"><value>Gündüz ve gece</value></data>
+  <data name="NightBy" xml:space="preserve"><value>Gece</value></data>
+  <data name="NightBySun" xml:space="preserve"><value>gün batımından sonra</value></data>
+  <data name="NightByTime" xml:space="preserve"><value>sabit saatlerde</value></data>
+  <data name="NightByWindows" xml:space="preserve"><value>Windows koyu olduğunda</value></data>
+  <data name="NightTime" xml:space="preserve"><value>Gece başlangıç, bitiş</value></data>
+  <data name="NightSunHint" xml:space="preserve"><value>Gün batımı için GirAncora konumunu bilmeli: Hava durumu altında bir kez gir. O zamana kadar sabit saatler geçerlidir.</value></data>
+  <data name="NightSwitch" xml:space="preserve"><value>Geceleri başka bir tasarım</value></data>
+  <data name="NightDesign" xml:space="preserve"><value>Gece tasarımı</value></data>
+  <data name="Wallpapers" xml:space="preserve"><value>Duvar kâğıdı</value></data>
+  <data name="WallpaperOn" xml:space="preserve"><value>Her monitörde gündüz ve geceye göre değiştir</value></data>
+  <data name="WallpaperDay" xml:space="preserve"><value>Gündüz</value></data>
+  <data name="WallpaperNight" xml:space="preserve"><value>Gece</value></data>
+  <data name="Sounds" xml:space="preserve"><value>Sesler</value></data>
+  <data name="SoundsOn" xml:space="preserve"><value>Açarken, tıklarken, döndürürken ve zamanlayıcılarda</value></data>
+  <data name="SoundVolume" xml:space="preserve"><value>Ses düzeyi</value></data>
+  <data name="SoundTest" xml:space="preserve"><value>Dinle</value></data>
+  <data name="Seasons" xml:space="preserve"><value>Mevsimler ve özel günler</value></data>
+  <data name="SeasonsOn" xml:space="preserve"><value>Dock'u buna göre süsle</value></data>
+  <data name="SeasonStrength" xml:space="preserve"><value>Güç</value></data>
+  <data name="StrengthLow" xml:space="preserve"><value>hafif</value></data>
+  <data name="StrengthNormal" xml:space="preserve"><value>normal</value></data>
+  <data name="StrengthHigh" xml:space="preserve"><value>güçlü</value></data>
+  <data name="SeasonSpring" xml:space="preserve"><value>İlkbahar: çiçekler</value></data>
+  <data name="SeasonSummer" xml:space="preserve"><value>Yaz: güneş</value></data>
+  <data name="SeasonAutumn" xml:space="preserve"><value>Sonbahar: yapraklar</value></data>
+  <data name="SeasonWinter" xml:space="preserve"><value>Kış: kar</value></data>
+  <data name="SeasonCarnival" xml:space="preserve"><value>Karnaval: konfeti</value></data>
+  <data name="SeasonEaster" xml:space="preserve"><value>Paskalya: renkli yumurtalar</value></data>
+  <data name="SeasonPride" xml:space="preserve"><value>Onur Ayı: gökkuşağı</value></data>
+  <data name="SeasonHalloween" xml:space="preserve"><value>Cadılar Bayramı: yarasalar</value></data>
+  <data name="SeasonChristmas" xml:space="preserve"><value>Noel: ışıklar</value></data>
+  <data name="SeasonNewYear" xml:space="preserve"><value>Yılbaşı: havai fişek</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

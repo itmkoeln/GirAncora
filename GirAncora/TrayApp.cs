@@ -115,6 +115,9 @@ namespace GirAncora
                 Batteries.Want();
                 foreach (DeviceBattery b in Batteries.TakeWarnings(_config.Settings.DeviceWarnAt)) Quiet.Notice(L.T("BatteryLow", b.Name), L.T("BatteryLowText", b.Percent));
             };
+            Mood.Changed += () => _docks.Each(d => d.SettingsChanged());
+            _minute.Tick += (s, e) => Mood.Check();
+            _ui.Post(_ => Mood.Check(true), null);
             _focus.Tick += (s, e) => { Pomodoro.Tick(); Quiet.Check(); ScreenDimmer.Check(); };
             _focus.Start();
             _minute.Start();
@@ -147,7 +150,7 @@ namespace GirAncora
         {
             if (e.Category == UserPreferenceCategory.General || e.Category == UserPreferenceCategory.Color
                 || e.Category == UserPreferenceCategory.VisualStyle || e.Category == UserPreferenceCategory.Accessibility)
-                _ui.Post(_ => _docks.Each(d => d.ThemeChanged()), null);
+                _ui.Post(_ => { _docks.Each(d => d.ThemeChanged()); Mood.Check(); }, null);
         }
 
         private static string MonitorSet() { return string.Join("|", Layouts.MonitorsNow().OrderBy(k => k, StringComparer.Ordinal)); }
@@ -223,6 +226,7 @@ namespace GirAncora
             oldMenu?.Dispose();
             ApplyTriggers();
             NoteStore.Apply();
+            Mood.Check(true);
             _docks.Each(d => d.SettingsChanged());
             _ui.Post(_ => { if (!_dock.IsDisposed) _docks.Arrange(); }, null); // erst nach dem Dialog, der gerade noch offen sein kann
         }

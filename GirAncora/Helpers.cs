@@ -244,7 +244,7 @@ namespace GirAncora
         {
             if (++_rings > 48) { _sound.Stop(); return; }
             if (Quiet.Active) return; // zeigt sich, bleibt aber still
-            Native.PlaySoundFile(@"Media\Windows Notify Calendar.wav");
+            if (Sounds.On) Sounds.Play(Sounds.Kind.Timer, Features.Settings().Design); else Native.PlaySoundFile(@"Media\Windows Notify Calendar.wav");
         }
     }
 

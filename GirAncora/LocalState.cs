@@ -53,6 +53,9 @@ namespace GirAncora
         public string OldExe { get; set; }
         public string NotifiedVersion { get; set; }
 
+        public bool WallpaperOn { get; set; }
+        public System.Collections.Generic.List<MonitorWallpaper> Wallpapers { get; set; } = new System.Collections.Generic.List<MonitorWallpaper>();
+
         /// <summary>Nicht stören bis (UTC); Skip: Automatik bis dahin aufgehoben.</summary>
         public DateTime? QuietUntil { get; set; }
         public DateTime? QuietSkip { get; set; }
