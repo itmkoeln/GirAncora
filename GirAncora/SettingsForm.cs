@@ -497,6 +497,9 @@ namespace GirAncora
             Check(t, L.T("AnimateGlow"), Result.AnimateGlow, v => Result.AnimateGlow = v);
             Combo(t, L.T("HoverMotion"), Result.HoverMotion, v => Result.HoverMotion = (HoverMotion)v,
                 new[] { new Choice { Value = HoverMotion.None, Text = L.T("MotionNone") }, new Choice { Value = HoverMotion.Wiggle, Text = L.T("MotionWiggle") }, new Choice { Value = HoverMotion.Bounce, Text = L.T("MotionBounce") }, new Choice { Value = HoverMotion.Turn, Text = L.T("MotionTurn") } });
+            Check(t, L.T("Swing"), Result.Swing, v => Result.Swing = v);
+            Check(t, L.T("Orbit"), Result.Orbit, v => Result.Orbit = v);
+            Check(t, L.T("HandCursor"), Result.HandCursor, v => Result.HandCursor = v);
             Check(t, L.T("DesignFade"), Result.DesignFade, v => Result.DesignFade = v);
             Check(t, L.T("Splash"), Result.Splash, v => Result.Splash = v);
         }

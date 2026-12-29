@@ -48,13 +48,14 @@ namespace GirAncora
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-                AppDomain.CurrentDomain.UnhandledException += (s, e) => { if (e.ExceptionObject is Exception ex) ErrorLog.Write(ex); };
+                AppDomain.CurrentDomain.UnhandledException += (s, e) => { if (e.ExceptionObject is Exception ex) ErrorLog.Write(ex); SafeStart.Crashed(); };
                 Application.ThreadException += (s, e) =>
                 {
                     ErrorLog.Write(e.Exception);
                     Dialogs.Error(null, L.T("UnexpectedError") + "\n" + e.Exception.Message + "\n\n" + L.T("ReportWhere"));
                 };
 
+                NetLog.Start();
                 bool startHidden = args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
                 using (var app = new TrayApp(showEvent, quitEvent, startHidden))
                     Application.Run(app);

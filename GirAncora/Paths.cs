@@ -45,6 +45,7 @@ namespace GirAncora
             foreach (DockItem root in config.Roots) Clean(root);
             if (IsUnc(config.Settings.BackgroundImage)) config.Settings.BackgroundImage = null;
             if (IsUnc(config.Settings.HubImage)) config.Settings.HubImage = null;
+            if (IsUnc(config.Settings.SoundFolder)) config.Settings.SoundFolder = null;
             config.Settings.NetShares = mine.NetShares;
             foreach (DriveRule r in config.Settings.DriveRules) r.Run = null; // nichts Fremdes startet beim Einstecken von selbst
             foreach (OwnDesign d in config.Settings.OwnDesignList) d.Tidy();

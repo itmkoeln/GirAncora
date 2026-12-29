@@ -59,6 +59,10 @@ namespace GirAncora
             Check(t, L.T("StartSound"), Result.StartSound, v => Result.StartSound = v);
             var volume = new TrackBar { Minimum = 5, Maximum = 100, Value = Math.Clamp(Result.SoundVolume, 5, 100), TickStyle = TickStyle.None, SmallChange = 5, LargeChange = 20, Width = 190, AutoSize = false, Height = 28, AccessibleName = L.T("SoundVolume") };
             if (Allow("SoundVolume", volume)) Row(t, "   " + L.T("SoundVolume"), volume);
+            var folder = new Button { AutoSize = true, MinimumSize = new Size(150, 28) };
+            void ShowFolder() { folder.Text = string.IsNullOrEmpty(Result.SoundFolder) ? L.T("SoundFolderPick") : System.IO.Path.GetFileName(Result.SoundFolder.TrimEnd('\\')) + "  ✕"; }
+            folder.Click += (s, e) => { if (!string.IsNullOrEmpty(Result.SoundFolder)) { Result.SoundFolder = null; ShowFolder(); return; } using (var d = new FolderBrowserDialog { Description = L.T("SoundFolderHint"), UseDescriptionForTitle = true }) if (d.ShowDialog(this) == DialogResult.OK) { Result.SoundFolder = d.SelectedPath; ShowFolder(); } };
+            ShowFolder(); Row(t, "   " + L.T("SoundFolder"), folder);
             CanReset("Result.SoundVolume", volume, v => volume.Value = (int)v);
             _apply.Add(() => Result.SoundVolume = volume.Value);
             var listen = new Button { Text = L.T("SoundTest"), AutoSize = true, MinimumSize = new Size(110, 28) };

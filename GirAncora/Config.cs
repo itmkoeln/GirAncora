@@ -123,6 +123,13 @@ namespace GirAncora
         public string Language { get; set; } = "";
 
         public DockShape Shape { get; set; } = DockShape.Circle;
+        /// <summary>Symbole wandern langsam um die Mitte, solange niemand das Dock benutzt.</summary>
+        public bool Orbit { get; set; }
+        /// <summary>Das Dock pendelt beim Verschieben und gibt weich nach.</summary>
+        public bool Swing { get; set; }
+        public bool HandCursor { get; set; }
+        /// <summary>Ordner mit eigenen Klängen: open.wav, close.wav, click.wav, turn.wav, timer.wav, start.wav.</summary>
+        public string SoundFolder { get; set; }
         /// <summary>Eigenes Bild oder Logo in der Mitte.</summary>
         public string HubImage { get; set; }
         public HubAction HubClick { get; set; }

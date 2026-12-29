@@ -148,6 +148,10 @@ Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, pui
 
 **Plus avec les notes :** La coche dans l’en-tête transforme la note en **Liste à cocher** ; un clic sur une case la coche. Dans le menu **⋯**, insérez une image (aussi avec `Ctrl+V`) ou liez la note à un programme. La recherche du dock trouve aussi les notes.
 
+**Sécurité et aperçu :** **Caméra et micro** montre qui écoute ou regarde en ce moment et coupe le micro. **Contrôle de sécurité** résume ce que Windows signale sur l’antivirus, le pare-feu, les mises à jour et le chiffrement. **Connexions propres** liste chaque serveur web contacté par GirAncora. **Utilisation** montre vos lancements les plus fréquents ; **Copier le dock en image** et **Imprimer le dock** partagent le dock.
+
+**Icônes personnelles et mouvement :** Clic droit, **Concevoir une icône** transforme signe, emoji, couleurs et forme en icône. À la page des animations, faites balancer le dock au déplacement ou tourner les icônes au repos. Vos sons vont en WAV dans un dossier. Si GirAncora plante deux fois, il propose de rétablir seulement l’apparence ; à la main avec le paramètre `--safe`.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

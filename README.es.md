@@ -150,6 +150,10 @@ Para archivos están la **Bandeja** (arrastra archivos y carpetas a ella y luego
 
 **Más con las notas:** La marca de la cabecera convierte la nota en **Lista de verificación**; un clic en una casilla la marca. En el menú **⋯** insertas una imagen (también con `Ctrl+V`) o vinculas la nota a un programa. La búsqueda del dock también encuentra notas.
 
+**Seguridad y resumen:** **Cámara y micrófono** muestra quién escucha o mira ahora y silencia el micrófono. **Comprobación de seguridad** resume lo que Windows informa sobre antivirus, cortafuegos, actualizaciones y cifrado. **Conexiones propias** enumera cada servidor web que GirAncora ha contactado. **Uso** muestra tus inicios más frecuentes; **Copiar el dock como imagen** y **Imprimir el dock** comparten el dock.
+
+**Iconos propios y movimiento:** Clic derecho, **Diseñar icono** convierte signo, emoji, colores y forma en un icono. En la página de animaciones haces que el dock se balancee al moverlo o que los iconos giren en reposo. Tus sonidos van como WAV en una carpeta. Si GirAncora falla dos veces, ofrece restablecer solo el aspecto; a mano, con el parámetro `--safe`.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.

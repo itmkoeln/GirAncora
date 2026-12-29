@@ -150,6 +150,10 @@ Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später
 
 **Mehr mit Zetteln:** Das Häkchen im Kopf macht aus dem Zettel eine **Checkliste**; ein Klick auf ein Kästchen hakt ab. Im Menü **⋯** fügst du ein Bild ein (auch mit `Strg+V`) oder bindest den Zettel an ein Programm. Die Suche im Dock findet auch Zettel.
 
+**Sicherheit und Überblick:** **Kamera und Mikrofon** zeigt, wer gerade zuhört oder zusieht, und schaltet das Mikrofon stumm. **Sicherheits-Check** fasst zusammen, was Windows über Virenschutz, Firewall, Updates und Verschlüsselung meldet. **Eigene Verbindungen** listet jeden Webserver, den GirAncora selbst angesprochen hat. **Nutzung** zeigt deine häufigsten Starts, **Dock als Bild kopieren** und **Dock drucken** geben das Dock weiter.
+
+**Eigene Symbole und Bewegung:** Rechtsklick, **Symbol gestalten** macht aus Zeichen, Emoji, Farben und Form ein Symbol. Auf der Seite Animationen lässt du das Dock beim Verschieben pendeln oder die Symbole im Leerlauf wandern. Eigene Klänge legst du als WAV in einen Ordner. Stürzt GirAncora zweimal ab, bietet es an, nur das Aussehen zurückzusetzen; von Hand geht das mit dem Startparameter `--safe`.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

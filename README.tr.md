@@ -150,6 +150,10 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Notlarla daha fazlası:** Başlıktaki işaret notu **Kontrol listesi** yapar; kutuya tık işaretler. **⋯** menüsünde resim eklersin (`Ctrl+V` ile de) veya notu bir programa bağlarsın. Dock araması notları da bulur.
 
+**Güvenlik ve genel bakış:** **Kamera ve mikrofon** şu anda kimin dinlediğini veya izlediğini gösterir ve mikrofonu kapatır. **Güvenlik denetimi** Windows’un virüs koruması, güvenlik duvarı, güncellemeler ve şifreleme hakkında bildirdiklerini özetler. **Kendi bağlantıları** GirAncora’nın bağlandığı her web sunucusunu listeler. **Kullanım** en sık başlatmalarını gösterir, **Dock’u resim olarak kopyala** ve **Dock’u yazdır** dock’u paylaşır.
+
+**Kendi simgelerin ve hareket:** Sağ tık, **Simge tasarla** işaret, emoji, renk ve biçimden simge yapar. Animasyon sayfasında dock’u taşırken sallandırır veya simgeleri boştayken döndürürsün. Kendi seslerin WAV olarak bir klasöre girer. GirAncora iki kez çökerse yalnızca görünümü sıfırlamayı önerir; elle `--safe` parametresiyle olur.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

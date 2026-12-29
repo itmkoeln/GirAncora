@@ -150,6 +150,10 @@ Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali alt
 
 **Di più con le note:** Il segno di spunta in alto trasforma la nota in **Lista di controllo**; un clic su una casella la spunta. Nel menu **⋯** inserisci un’immagine (anche con `Ctrl+V`) o leghi la nota a un programma. Anche la ricerca del dock trova le note.
 
+**Sicurezza e panoramica:** **Fotocamera e microfono** mostra chi ascolta o guarda in questo momento e disattiva il microfono. **Controllo di sicurezza** riassume ciò che Windows riferisce su antivirus, firewall, aggiornamenti e cifratura. **Connessioni proprie** elenca ogni server web contattato da GirAncora. **Utilizzo** mostra gli avvii più frequenti; **Copia il dock come immagine** e **Stampa il dock** condividono il dock.
+
+**Icone proprie e movimento:** Clic destro, **Crea icona** trasforma segno, emoji, colori e forma in un’icona. Nella pagina animazioni fai oscillare il dock quando lo sposti o girare le icone a riposo. I tuoi suoni vanno come WAV in una cartella. Se GirAncora si arresta due volte, propone di ripristinare solo l’aspetto; a mano con il parametro `--safe`.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

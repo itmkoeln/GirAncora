@@ -1549,6 +1549,50 @@
   <data name="NotePicture" xml:space="preserve"><value>Resim ekle…</value></data>
   <data name="NotePictureDrop" xml:space="preserve"><value>Resmi kaldır</value></data>
   <data name="NoteProgram" xml:space="preserve"><value>Yalnızca {0} ile göster</value></data>
+  <data name="FeatureSafety" xml:space="preserve"><value>Güvenlik ve genel bakış (kamera, denetim, bağlantılar)</value></data>
+  <data name="CameraMic" xml:space="preserve"><value>Kamera ve mikrofon</value></data>
+  <data name="Camera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="Microphone" xml:space="preserve"><value>Mikrofon</value></data>
+  <data name="CameraUsed" xml:space="preserve"><value>{0} kamerayı kullanıyor</value></data>
+  <data name="MicUsed" xml:space="preserve"><value>{0} mikrofonu kullanıyor</value></data>
+  <data name="CaptureNone" xml:space="preserve"><value>Kimse dinlemiyor veya izlemiyor</value></data>
+  <data name="CaptureNow" xml:space="preserve"><value>şu anda</value></data>
+  <data name="MicOn" xml:space="preserve"><value>Mikrofon açık</value></data>
+  <data name="MicOff" xml:space="preserve"><value>Mikrofon kapalı</value></data>
+  <data name="SecurityCheck" xml:space="preserve"><value>Güvenlik denetimi</value></data>
+  <data name="CheckBad" xml:space="preserve"><value>lütfen bak</value></data>
+  <data name="CheckUnknown" xml:space="preserve"><value>bilgi yok</value></data>
+  <data name="CheckVirus" xml:space="preserve"><value>Virüs koruması</value></data>
+  <data name="CheckFirewall" xml:space="preserve"><value>Güvenlik duvarı</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Windows güncellemeleri</value></data>
+  <data name="CheckUac" xml:space="preserve"><value>Kullanıcı hesabı denetimi</value></data>
+  <data name="CheckDisk" xml:space="preserve"><value>Şifreli sürücü</value></data>
+  <data name="CheckSecureBoot" xml:space="preserve"><value>Güvenli önyükleme</value></data>
+  <data name="CheckHint" xml:space="preserve"><value>GirAncora yalnızca Windows’un bildirdiğini gösterir, bir şey değiştirmez.</value></data>
+  <data name="NetLog" xml:space="preserve"><value>Kendi bağlantıları</value></data>
+  <data name="NetLogHint" xml:space="preserve"><value>GirAncora’nın başlangıçtan beri bağlandığı her web sunucusu. Ağ sürücüleri ve sunucularının kısa denetimi dahil değil.</value></data>
+  <data name="NetLogEmpty" xml:space="preserve"><value>Başlangıçtan beri bağlantı yok.</value></data>
+  <data name="UsageStats" xml:space="preserve"><value>Kullanım</value></data>
+  <data name="UsageNone" xml:space="preserve"><value>Henüz bir şey sayılmadı. “En çok kullanılanlar” simgesi bir dock’ta olmalı.</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Dock’tan başlatmalar; eskiler giderek az sayılır. Bu bilgisayarda kalır.</value></data>
+  <data name="DockPicture" xml:space="preserve"><value>Dock’u resim olarak kopyala</value></data>
+  <data name="DockPictureDone" xml:space="preserve"><value>Resim panoda</value></data>
+  <data name="DockPrint" xml:space="preserve"><value>Dock’u yazdır</value></data>
+  <data name="SafeStartQuestion" xml:space="preserve"><value>GirAncora az önce çöktü. Görünüm başa alınsın mı? Simgelerin ve dock’ların kalır.</value></data>
+  <data name="IconMaker" xml:space="preserve"><value>Simge tasarla</value></data>
+  <data name="IconMakerMenu" xml:space="preserve"><value>Simge tasarla…</value></data>
+  <data name="IconSign" xml:space="preserve"><value>İşaret veya emoji</value></data>
+  <data name="IconForm" xml:space="preserve"><value>Biçim</value></data>
+  <data name="IconColors" xml:space="preserve"><value>Renkler</value></data>
+  <data name="IconInk" xml:space="preserve"><value>Yazı rengi</value></data>
+  <data name="IconRound" xml:space="preserve"><value>Yuvarlatılmış</value></data>
+  <data name="IconBare" xml:space="preserve"><value>Yalnızca işaret</value></data>
+  <data name="Swing" xml:space="preserve"><value>Dock taşınırken sallanır</value></data>
+  <data name="Orbit" xml:space="preserve"><value>Boştayken simgeler ortada döner</value></data>
+  <data name="HandCursor" xml:space="preserve"><value>Simgelerde el imleci</value></data>
+  <data name="SoundFolder" xml:space="preserve"><value>Kendi seslerin</value></data>
+  <data name="SoundFolderPick" xml:space="preserve"><value>Klasör seç…</value></data>
+  <data name="SoundFolderHint" xml:space="preserve"><value>open.wav, close.wav, click.wav, turn.wav, timer.wav, start.wav içeren klasör</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

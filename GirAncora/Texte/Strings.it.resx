@@ -1549,6 +1549,50 @@
   <data name="NotePicture" xml:space="preserve"><value>Inserisci immagine…</value></data>
   <data name="NotePictureDrop" xml:space="preserve"><value>Rimuovi immagine</value></data>
   <data name="NoteProgram" xml:space="preserve"><value>Mostra solo con {0}</value></data>
+  <data name="FeatureSafety" xml:space="preserve"><value>Sicurezza e panoramica (fotocamera, controllo, connessioni)</value></data>
+  <data name="CameraMic" xml:space="preserve"><value>Fotocamera e microfono</value></data>
+  <data name="Camera" xml:space="preserve"><value>Fotocamera</value></data>
+  <data name="Microphone" xml:space="preserve"><value>Microfono</value></data>
+  <data name="CameraUsed" xml:space="preserve"><value>{0} usa la fotocamera</value></data>
+  <data name="MicUsed" xml:space="preserve"><value>{0} usa il microfono</value></data>
+  <data name="CaptureNone" xml:space="preserve"><value>Nessuno ascolta o guarda</value></data>
+  <data name="CaptureNow" xml:space="preserve"><value>proprio ora</value></data>
+  <data name="MicOn" xml:space="preserve"><value>Microfono attivo</value></data>
+  <data name="MicOff" xml:space="preserve"><value>Microfono muto</value></data>
+  <data name="SecurityCheck" xml:space="preserve"><value>Controllo di sicurezza</value></data>
+  <data name="CheckBad" xml:space="preserve"><value>da controllare</value></data>
+  <data name="CheckUnknown" xml:space="preserve"><value>nessuna informazione</value></data>
+  <data name="CheckVirus" xml:space="preserve"><value>Protezione antivirus</value></data>
+  <data name="CheckFirewall" xml:space="preserve"><value>Firewall</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Aggiornamenti di Windows</value></data>
+  <data name="CheckUac" xml:space="preserve"><value>Controllo account utente</value></data>
+  <data name="CheckDisk" xml:space="preserve"><value>Unità cifrata</value></data>
+  <data name="CheckSecureBoot" xml:space="preserve"><value>Avvio protetto</value></data>
+  <data name="CheckHint" xml:space="preserve"><value>GirAncora mostra solo ciò che Windows riferisce e non cambia nulla.</value></data>
+  <data name="NetLog" xml:space="preserve"><value>Connessioni proprie</value></data>
+  <data name="NetLogHint" xml:space="preserve"><value>Ogni server web contattato da GirAncora dall’avvio. Escluse le unità di rete e il breve controllo dei tuoi server.</value></data>
+  <data name="NetLogEmpty" xml:space="preserve"><value>Nessuna connessione dall’avvio.</value></data>
+  <data name="UsageStats" xml:space="preserve"><value>Utilizzo</value></data>
+  <data name="UsageNone" xml:space="preserve"><value>Ancora nulla. Serve l’icona «Più usati» in un dock.</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Avvii dal dock; i più vecchi contano meno. Resta su questo PC.</value></data>
+  <data name="DockPicture" xml:space="preserve"><value>Copia il dock come immagine</value></data>
+  <data name="DockPictureDone" xml:space="preserve"><value>Immagine negli appunti</value></data>
+  <data name="DockPrint" xml:space="preserve"><value>Stampa il dock</value></data>
+  <data name="SafeStartQuestion" xml:space="preserve"><value>GirAncora si è arrestato di recente. Ripristinare l’aspetto iniziale? Icone e dock restano.</value></data>
+  <data name="IconMaker" xml:space="preserve"><value>Crea icona</value></data>
+  <data name="IconMakerMenu" xml:space="preserve"><value>Crea icona…</value></data>
+  <data name="IconSign" xml:space="preserve"><value>Segno o emoji</value></data>
+  <data name="IconForm" xml:space="preserve"><value>Forma</value></data>
+  <data name="IconColors" xml:space="preserve"><value>Colori</value></data>
+  <data name="IconInk" xml:space="preserve"><value>Colore del testo</value></data>
+  <data name="IconRound" xml:space="preserve"><value>Arrotondato</value></data>
+  <data name="IconBare" xml:space="preserve"><value>Solo il segno</value></data>
+  <data name="Swing" xml:space="preserve"><value>Il dock oscilla quando lo sposti</value></data>
+  <data name="Orbit" xml:space="preserve"><value>Le icone girano al centro a riposo</value></data>
+  <data name="HandCursor" xml:space="preserve"><value>Puntatore a mano sulle icone</value></data>
+  <data name="SoundFolder" xml:space="preserve"><value>Suoni propri</value></data>
+  <data name="SoundFolderPick" xml:space="preserve"><value>Scegli cartella…</value></data>
+  <data name="SoundFolderHint" xml:space="preserve"><value>Cartella con open.wav, close.wav, click.wav, turn.wav, timer.wav, start.wav</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

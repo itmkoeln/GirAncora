@@ -361,13 +361,21 @@ namespace GirAncora
             long now = Environment.TickCount64;
             if (kind == Kind.Turn && now - _last < 70) return;
             _last = now;
+            if (Own(s, kind)) return;
             Play(kind, GroupOf(design), s.SoundVolume);
+        }
+
+        private static bool Own(Settings s, Kind kind)
+        {
+            if (string.IsNullOrEmpty(s.SoundFolder)) return false;
+            string file = System.IO.Path.Combine(s.SoundFolder, kind.ToString().ToLowerInvariant() + ".wav");
+            return System.IO.File.Exists(file) && Native.PlaySound(file, IntPtr.Zero, 0x20000 | 0x1 | 0x2);
         }
 
         /// <summary>Beim Programmstart; hat einen eigenen Schalter.</summary>
         public static void PlayStart(Settings s)
         {
-            if (s.StartSound && Mood.On && !Quiet.Active && s.SoundVolume > 0) Play(Kind.Start, GroupOf(s.Design), s.SoundVolume);
+            if (s.StartSound && Mood.On && !Quiet.Active && s.SoundVolume > 0 && !Own(s, Kind.Start)) Play(Kind.Start, GroupOf(s.Design), s.SoundVolume);
         }
 
         internal static void Play(Kind kind, int group, int volume)

@@ -2133,6 +2133,7 @@ namespace GirAncora
             // Gedämpfte Feder: nimmt Schwung mit, schwingt etwa 6 % über und rastet weich ein.
             if (Math.Abs(diff) > 0.0008 || Math.Abs(_turnSpeed) > 0.01) { Spring.Step(ref _rotation, ref _turnSpeed, _targetRotation, 13, Damping(1, 0.66, 0.42), dt); busy = true; }
             else { _rotation = _targetRotation; _turnSpeed = 0; }
+            if (_swing != 0 || _swingSpeed != 0) { Spring.Step(ref _swing, ref _swingSpeed, 0, 9, .28, dt); if (Math.Abs(_swing) < .05 && Math.Abs(_swingSpeed) < .5) _swing = _swingSpeed = 0; else busy = true; }
             if (_labelFor != _hot) { _labelFor = _hot; _labelIn = 0; if (_hot != null) _hot.Moved = now; }
             if (_labelIn < 1 && _hot != null) { _labelIn = Math.Min(1, _labelIn + dt / 0.16f); busy = true; }
             foreach (Cell c in _cells)
@@ -2207,6 +2208,7 @@ namespace GirAncora
             g.Clear(Color.Transparent);
             float cx = _surface.Size.Width / 2, cy = _surface.Size.Height / 2, rx = cx - 2 - Math.Abs(_layout.Shift.X), ry = cy - 2 - Math.Abs(_layout.Shift.Y);
             g.TranslateTransform(cx, cy);
+            if (_swing != 0) { g.RotateTransform((float)_swing); g.ScaleTransform(1 - (float)Math.Abs(_swing) * .006f, 1 + (float)Math.Abs(_swing) * .003f); } // pendelt und gibt etwas nach
 
             Pose pose = PoseAt(_open);
             float ease = pose.Alpha;
@@ -2937,6 +2939,7 @@ namespace GirAncora
             if (hot == _hot && hub == _hubHot && media == _mediaHot) return;
             _mediaHot = media;
             _hot = hot; _hubHot = hub; _keyboardFocus = false;
+            if (S.HandCursor || Cursor == Cursors.Hand) Cursor = S.HandCursor && (hot != null || hub) ? Cursors.Hand : Cursors.Default;
             if (hot == null) _dwellOn = null;
             if (animate) Dwell(hot);
             if (animate) { Render(); StartAnimation(); }
@@ -3027,7 +3030,9 @@ namespace GirAncora
                 else if ((moved || _movingDock) && !S.DockLocked)
                 {
                     if (!_movingDock) { _movingDock = true; RefreshBackdrop(true); }
+                    int before = _center.X;
                     _center = new Point(_pressCenter.X + screen.X - _pressPoint.X, _pressCenter.Y + screen.Y - _pressPoint.Y);
+                    if (S.Swing && UseAnimation) { _swingSpeed = Math.Clamp(_swingSpeed - (_center.X - before) * 1.6 / _dpi, -60, 60); StartAnimation(); }
                     if (_backdrop != null) { _background?.Dispose(); _background = null; } // Glas zeigt die neue Stelle
                     Render();
                 }
@@ -3550,6 +3555,7 @@ namespace GirAncora
             if (ParentOf(item) is DockItem home && _config.Roots.Contains(home)) AddEntry(L.T("GuestAllow"), () => { item.ForGuests = !item.ForGuests; SaveConfig(); }, item.ForGuests);
             if (item.Kind == ItemKind.Group) AddEntry(L.T("LockGroup"), () => { if (item.Locked) Verify.Ask(this, L.T("LockOpen", item.Name), () => { item.Locked = false; SaveConfig(); Render(); }); else { item.Locked = true; SaveConfig(); Render(); } }, item.Locked);
             AddEntry(L.T("ChangeIcon"), () => ChangeIcon(item));
+            if (item.Kind != ItemKind.Gap) AddEntry(L.T("IconMakerMenu"), () => RunDialog(() => { using (var form = new IconMakerForm(item.Name)) if (form.ShowDialog(Visible ? this : null) == DialogResult.OK && form.Result != null) { item.IconPath = form.Result; SaveConfig(); Rebuild(); StartAnimation(); } }));
             if (item.Kind != ItemKind.Gap) AddEntry(L.T("ItemMoreMenu"), () => RunDialog(() => { using (var form = new ItemMoreForm(item)) if (form.ShowDialog(Visible ? this : null) == DialogResult.OK) { SaveConfig(); Rebuild(); StartAnimation(); } }));
             else AddEntry(L.T("GapLine"), () => { item.Name = item.Name == "|" ? "" : "|"; SaveConfig(); Render(); }, item.Name == "|");
             AddEntry(L.T("PropertiesMenu"), () => Edit(item), false, item.Kind != ItemKind.Gap);
@@ -3592,12 +3598,13 @@ namespace GirAncora
                 if (DrivesOn) add.Add(Entry(L.T("DrivesMenu"), () => SettingsPageRequested?.Invoke(L.T("Drives"))));
                 add.Add(new ToolStripSeparator());
                 add.Add(Entry(L.T("NewGroupMenu"), () => AddNew(new DockItem { Kind = ItemKind.Group, Name = L.T("NewGroup") }, L.T("NewGroup"))));
-                add.Add(Entry(L.T("GapMenu"), () => AddItems(new List<DockItem> { new DockItem { Kind = ItemKind.Gap, Name = "|" } })));
                 add.Add(Entry(L.T("SequenceMenu"), () => AddNew(new DockItem { Kind = ItemKind.Sequence, Name = L.T("Sequence") }, "")));
                 add.Add(Entry(L.T("SystemMenu"), () => AddSystemActions(false)));
                 add.Add(Entry(L.T("HelpersMenu"), () => AddSystemActions(true)));
-                ToolStripItemCollection ready = AddSubmenu(L.T("TemplateMenu")).DropDownItems;
-                foreach ((string name, DockItem[] items) in DockTemplates.All()) ready.Add(Entry(name, () => AddTemplate(name, items)));
+                var ready = new ToolStripMenuItem(L.T("TemplateMenu"));
+                foreach ((string name, DockItem[] items) in DockTemplates.All()) ready.DropDownItems.Add(Entry(name, () => AddTemplate(name, items)));
+                add.Add(Entry(L.T("GapMenu"), () => AddItems(new List<DockItem> { new DockItem { Kind = ItemKind.Gap, Name = "|" } })));
+                add.Add(ready);
                 if (Current.Children.Count > 2) AddEntry(L.T("GroupMenu"), MakeGroup);
                 if (Current.Kind == ItemKind.Group && _path.Count > 1 && Current.Children.Count > 0) { DockItem group = Current; AddEntry(L.T("StartAll"), () => StartAll(group.Children, S.SwitchToWindow, group.Name)); }
                 _menu.Items.Add(new ToolStripSeparator());

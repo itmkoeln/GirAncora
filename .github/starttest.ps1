@@ -1219,6 +1219,14 @@ $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'Hel
 if ((Get-Content (Join-Path $lokal 'Notes.xml') -Raw -Encoding utf8) -notmatch '☐ Milch\s+☐ Brot') { Mangel 'Die Checkliste auf dem Zettel fehlt.' } else { Write-Host 'OK: Checkliste' }
 Remove-Item (Join-Path $lokal 'Notes.xml') -ErrorAction Ignore
 
+# Sicherheit und Überblick
+$werk = 'CameraMic', 'SecurityCheck', 'UsageStats', 'DockPicture', 'Rates', 'NetLog'
+$neu = ($werk | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join ''
+Lokal ''; Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language><Swing>true</Swing><Orbit>true</Orbit></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$neu</Children></Root></GirAncora>" -Encoding utf8
+foreach ($h in 'CameraMic', 'SecurityCheck', 'UsageStats', 'DockPicture') { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 2; Pruefen "sicher-$h"; InsLog "sicher-$h"; if ($h -eq 'DockPicture' -and -not [System.Windows.Forms.Clipboard]::ContainsImage()) { Mangel 'Das Bild des Docks fehlt.' }; Beenden }
+Starten; Hier | Out-Null; Druecken 'Rates'; Start-Sleep 6; Tippen '{ESC}'; Hier | Out-Null; Druecken 'NetLog'; Start-Sleep 1; Pruefen 'sicher-NetLog'; InsLog 'sicher-NetLog'
+$w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'NetLog'))); [System.Windows.Forms.Clipboard]::Clear(); Klick (Knopf $w (Text 'de' 'PutCopy')); $t = [System.Windows.Forms.Clipboard]::GetText(); Write-Host "Verbindungen: $t"; if ($t -notmatch 'ecb\.europa\.eu') { Mangel 'Die eigene Verbindung steht nicht in der Liste.' } else { Write-Host 'OK: eigene Verbindungen' }; Beenden
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

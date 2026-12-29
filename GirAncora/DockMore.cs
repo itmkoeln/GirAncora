@@ -114,6 +114,36 @@ namespace GirAncora
             return _task;
         }
 
+        private double _swing, _swingSpeed;
+
+        /// <summary>Langsamer Umlauf der Symbole, solange die Maus nicht auf dem Dock ist; einmal herum dauert rund drei Minuten.</summary>
+        private void Circle(double seconds)
+        {
+            if (!S.Orbit || IsFlow || S.Shape == DockShape.Bar || _dragging || _menuOpen || Searching || _keyboardFocus || _anim.Enabled || _cells.Count < 2 || Bounds.Contains(Cursor.Position)) return;
+            _rotation = _targetRotation += seconds * Math.PI * 2 / 180;
+        }
+
+        /// <summary>Das Dock als Bild mit durchsichtigem Rand, so wie es gerade aussieht.</summary>
+        internal Bitmap Portrait()
+        {
+            if (_surface == null || _layout == null) return null;
+            Render();
+            RectangleF body = _layout.Body; body.Offset(_surface.Size.Width / 2f, _surface.Size.Height / 2f); body.Inflate(34 * _scale, 34 * _scale);
+            Rectangle part = Rectangle.Intersect(Rectangle.Ceiling(body), new Rectangle(Point.Empty, _surface.Size));
+            var b = new Bitmap(part.Width, part.Height);
+            using (Bitmap all = _surface.Copy()) using (Graphics g = Graphics.FromImage(b)) g.DrawImage(all, new Rectangle(Point.Empty, part.Size), part, GraphicsUnit.Pixel);
+            return b;
+        }
+
+        /// <summary>Namen und Ziele aller Einträge, Gruppen eingerückt.</summary>
+        internal List<string> Contents()
+        {
+            var lines = new List<string>();
+            void Add(DockItem root, string gap) { foreach (DockItem i in root.Children.Where(c => c.Kind != ItemKind.Gap && !Features.Hides(c))) { lines.Add(gap + i.Name + (i.Kind == ItemKind.Shortcut && !string.IsNullOrEmpty(i.Target) ? "   " + i.Target : "")); if (!Locks.Closed(i)) Add(i, gap + "      "); } }
+            Add(Root, "");
+            return lines;
+        }
+
         private Bitmap _coverSource, _coverSoft;
 
         /// <summary>Albumbild des laufenden Titels, weichgezeichnet und gedämpft, damit Symbole und Namen lesbar bleiben.</summary>

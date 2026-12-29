@@ -175,6 +175,25 @@ namespace GirAncora
             return _meter != null && _meter.GetPeakValue(out float peak) == 0 ? Math.Clamp(peak, 0, 1) : 0;
         }
 
+        /// <summary>null: kein Mikrofon.</summary>
+        public static bool? MicMuted() { bool? muted = null; Mic(v => { if (v.GetMute(out bool m) == 0) muted = m; }); return muted; }
+        public static void MuteMic(bool mute) { Mic(v => { Guid none = Guid.Empty; v.SetMute(mute, ref none); }); }
+        private static void Mic(Action<IAudioEndpointVolume> act)
+        {
+            Use(all =>
+            {
+                IMMDevice device = null; object volume = null;
+                try
+                {
+                    if (all.GetDefaultAudioEndpoint(1, 2, out device) != 0) return false; // Aufnahme, Kommunikation
+                    Guid iid = typeof(IAudioEndpointVolume).GUID;
+                    if (device.Activate(ref iid, 23, IntPtr.Zero, out volume) == 0) act((IAudioEndpointVolume)volume);
+                    return true;
+                }
+                finally { Free(volume, device); }
+            }, false);
+        }
+
         /// <summary>Schaltet das Ausgabegerät stumm, egal wie es vorher stand.</summary>
         public static void Silence()
         {
@@ -196,7 +215,7 @@ namespace GirAncora
         [ComImport, Guid("C02216F6-8C67-4B5B-9D00-D008E73E0064"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
         private interface IAudioMeterInformation { [PreserveSig] int GetPeakValue(out float peak); }
         [ComImport, Guid("5CDF2C82-841E-4546-9722-0CF74078229A"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-        private interface IAudioEndpointVolume { void A(); void B(); void C(); void D(); void E(); void F(); void G(); void H(); void I(); void J(); void K(); [PreserveSig] int SetMute([MarshalAs(UnmanagedType.Bool)] bool mute, ref Guid context); }
+        private interface IAudioEndpointVolume { void A(); void B(); void C(); void D(); void E(); void F(); void G(); void H(); void I(); void J(); void K(); [PreserveSig] int SetMute([MarshalAs(UnmanagedType.Bool)] bool mute, ref Guid context); [PreserveSig] int GetMute([MarshalAs(UnmanagedType.Bool)] out bool mute); }
 
         [StructLayout(LayoutKind.Sequential)] private struct PropertyKey { public Guid Id; public int Number; }
         [StructLayout(LayoutKind.Explicit, Size = 24)] private struct PropVariant { [FieldOffset(0)] public short Type; [FieldOffset(8)] public IntPtr Value; }

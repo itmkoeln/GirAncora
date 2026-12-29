@@ -84,6 +84,7 @@ namespace GirAncora
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             Quiet.Tell = (title, text, click) => { _balloonClick = click; _tray.ShowBalloonTip(12000, title.Length > 63 ? title.Substring(0, 62) + "…" : title, text.Length > 255 ? text.Substring(0, 254) + "…" : text, ToolTipIcon.Info); };
             Helpers.SaveConfig = () => _dock.SaveConfig();
+            SafeTools.Dock = () => _docks.AtMouse;
             PresentTools.GuestRequested = () => GuestMode.Toggle(_docks.AtMouse, () => _config.Roots.Any(r => r.Children.Any(c => c.ForGuests)));
             GuestMode.Changed += () => _docks.Each(d => d.SettingsChanged());
             Presenting.Changed += () => _docks.Each(d => d.SettingsChanged());
@@ -133,7 +134,7 @@ namespace GirAncora
             DriveWatch.Arrived += id => _ui.Post(_ => { if (!_dock.IsDisposed && Features.On(Features.Drives)) _dock.RunOnArrival(id); }, null);
             void WatchArrivals() { if (Features.On(Features.Drives) && _config.Settings.DriveRules.Any(r => r.Run != null || r.BackupDays > 0)) DriveWatch.Want(); }
             WatchArrivals();
-            _minute.Tick += (s, e) => { WatchArrivals(); DailyChecks.Run(); DayTools.Tick(); ScreenTime.Tick(); ClosedApps.Tick(Features.On(Features.Rings) && _config.Roots.Any(r => r.Children.Any(c => c.Target == RingTools.Closed || c.Children.Any(x => x.Target == RingTools.Closed)))); };
+            _minute.Tick += (s, e) => { WatchArrivals(); DailyChecks.Run(); SafeStart.Well(); DayTools.Tick(); ScreenTime.Tick(); ClosedApps.Tick(Features.On(Features.Rings) && _config.Roots.Any(r => r.Children.Any(c => c.Target == RingTools.Closed || c.Children.Any(x => x.Target == RingTools.Closed)))); };
             _focus.Tick += (s, e) => { SwitchList.Tick(); NoteStore.Follow(); Pomodoro.Tick(); Quiet.Check(); ScreenDimmer.Check(); };
             _focus.Start();
             _minute.Start();

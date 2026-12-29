@@ -150,6 +150,10 @@ For files there are the **Shelf** (drag files and folders onto it and later drag
 
 **More with notes:** The check mark in the header turns the note into a **Checklist**; a click on a box ticks it off. In the **⋯** menu you insert a picture (also with `Ctrl+V`) or tie the note to a program. The dock search finds notes too.
 
+**Security and overview:** **Camera and microphone** shows who is listening or watching right now and mutes the microphone. **Security check** sums up what Windows reports about virus protection, firewall, updates and encryption. **Own connections** lists every web server GirAncora itself has contacted. **Usage** shows your most frequent starts, **Copy dock as picture** and **Print dock** pass the dock on.
+
+**Own icons and motion:** Right-click, **Design icon** turns a sign, emoji, colors and shape into an icon. On the animations page you let the dock swing when moved or the icons circle when idle. Own sounds go into a folder as WAV. If GirAncora crashes twice, it offers to reset only the look; by hand this works with the start parameter `--safe`.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.
