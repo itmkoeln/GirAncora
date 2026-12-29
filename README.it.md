@@ -238,7 +238,7 @@ In **Impostazioni > Aspetto > Atmosfera** il dock cambia design di notte (dopo i
 
 ## Lingue
 
-Tedesco, inglese, italiano, spagnolo, portoghese, turco e francese. GirAncora segue la lingua di Windows; puoi cambiarla in **Impostazioni > Aspetto**. Per tutte le altre lingue viene usato l'inglese.
+Tedesco, inglese, italiano, spagnolo, portoghese, turco, francese, olandese, polacco, ucraino, danese, svedese, norvegese e kölsch. Le ultime sette sono nuove e non ancora riviste da madrelingua; lì il manuale è in inglese, per il kölsch in tedesco. GirAncora segue la lingua di Windows; puoi cambiarla in **Impostazioni > Aspetto**. Per tutte le altre lingue viene usato l'inglese.
 
 ## Dati
 

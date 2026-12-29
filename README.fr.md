@@ -234,7 +234,7 @@ Sous **Paramètres > Apparence > Ambiance**, le dock change de style la nuit (ap
 
 ## Langues
 
-L’allemand, l’anglais, l’espagnol, le français, l’italien, le portugais et le turc. GirAncora suit la langue de Windows ; vous pouvez la changer sous **Paramètres > Apparence**. Toutes les autres langues passent à l’anglais.
+L’allemand, l’anglais, l’espagnol, le français, l’italien, le portugais, le turc, le néerlandais, le polonais, l’ukrainien, le danois, le suédois, le norvégien et le kölsch. Les sept dernières sont nouvelles et n’ont pas encore été relues par des locuteurs natifs ; le manuel y est en anglais, en allemand pour le kölsch. GirAncora suit la langue de Windows ; vous pouvez la changer sous **Paramètres > Apparence**. Toutes les autres langues passent à l’anglais.
 
 ## Données
 

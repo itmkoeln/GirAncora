@@ -1,0 +1,1782 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppRunning" xml:space="preserve"><value>GirAncora is actief</value></data>
+  <data name="AppRunningText" xml:space="preserve"><value>Openen met {0} of met dit pictogram.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Onverwachte fout:</value></data>
+  <data name="ShowDock" xml:space="preserve"><value>Dock tonen</value></data>
+  <data name="SettingsMenu" xml:space="preserve"><value>Instellingen…</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>GirAncora – Instellingen</value></data>
+  <data name="OpenDataFolder" xml:space="preserve"><value>Gegevensmap openen</value></data>
+  <data name="Exit" xml:space="preserve"><value>Afsluiten</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>GirAncora afsluiten</value></data>
+  <data name="AboutMenu" xml:space="preserve"><value>Info en licenties…</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Info en licenties</value></data>
+  <data name="HotkeyTakenTitle" xml:space="preserve"><value>Sneltoets al in gebruik</value></data>
+  <data name="HotkeyTaken" xml:space="preserve"><value>{0} wordt al door een ander programma gebruikt. Wijzig dit in de instellingen.</value></data>
+  <data name="ConfigFromBackup" xml:space="preserve"><value>De configuratie kon niet worden gelezen. De laatste back-up is geladen.</value></data>
+  <data name="ConfigReset" xml:space="preserve"><value>De configuratie kon niet worden gelezen. Het dock start met standaarditems; het oude bestand staat in de gegevensmap als "{0}".</value></data>
+  <data name="ConfigSaveFailed" xml:space="preserve"><value>De configuratie kon niet worden opgeslagen.</value></data>
+  <data name="Transparency" xml:space="preserve"><value>Transparantie</value></data>
+  <data name="ShowAllInExplorer" xml:space="preserve"><value>Alles in Verkenner tonen</value></data>
+  <data name="OneLevelUp" xml:space="preserve"><value>Eén niveau omhoog</value></data>
+  <data name="DropFilesHere" xml:space="preserve"><value>Sleep bestanden hierheen</value></data>
+  <data name="AddFailed" xml:space="preserve"><value>"{0}" kon niet worden toegevoegd.</value></data>
+  <data name="Open" xml:space="preserve"><value>Openen</value></data>
+  <data name="RunAsAdmin" xml:space="preserve"><value>Als administrator uitvoeren</value></data>
+  <data name="ShowInExplorer" xml:space="preserve"><value>In Verkenner tonen</value></data>
+  <data name="ChangeIcon" xml:space="preserve"><value>Pictogram wijzigen…</value></data>
+  <data name="PropertiesMenu" xml:space="preserve"><value>Eigenschappen…</value></data>
+  <data name="Properties" xml:space="preserve"><value>Eigenschappen</value></data>
+  <data name="Remove" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="AddAppMenu" xml:space="preserve"><value>Geïnstalleerde app…</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Geïnstalleerde app toevoegen</value></data>
+  <data name="AddFileMenu" xml:space="preserve"><value>Bestand of programma…</value></data>
+  <data name="AddFile" xml:space="preserve"><value>Bestand of programma toevoegen</value></data>
+  <data name="AddFolderMenu" xml:space="preserve"><value>Map…</value></data>
+  <data name="AddUrlMenu" xml:space="preserve"><value>Webadres…</value></data>
+  <data name="AddUrl" xml:space="preserve"><value>Webadres toevoegen</value></data>
+  <data name="NewGroupMenu" xml:space="preserve"><value>Groep…</value></data>
+  <data name="NewGroup" xml:space="preserve"><value>Nieuwe groep</value></data>
+  <data name="Group" xml:space="preserve"><value>Groep</value></data>
+  <data name="Hide" xml:space="preserve"><value>Verbergen</value></data>
+  <data name="LiveFolderHint" xml:space="preserve"><value>De inhoud van deze map verschijnt in het dock en blijft altijd actueel.</value></data>
+  <data name="RemoveGroupQuestion" xml:space="preserve"><value>Groep "{0}" ({1} items) uit het dock verwijderen?</value></data>
+  <data name="RemoveQuestion" xml:space="preserve"><value>"{0}" uit het dock verwijderen?</value></data>
+  <data name="RemoveNote" xml:space="preserve"><value>De bestanden en programma's zelf blijven bestaan.</value></data>
+  <data name="NoTarget" xml:space="preserve"><value>Voor "{0}" is geen doel ingesteld.</value></data>
+  <data name="StartFailed" xml:space="preserve"><value>"{0}" kon niet worden gestart.</value></data>
+  <data name="PickIconTitle" xml:space="preserve"><value>Kies een pictogram voor "{0}"</value></data>
+  <data name="FilterIcons" xml:space="preserve"><value>Pictogrammen, afbeeldingen en programma's</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>Alle bestanden</value></data>
+  <data name="FilterPrograms" xml:space="preserve"><value>Programma's</value></data>
+  <data name="FilterImages" xml:space="preserve"><value>Afbeeldingen</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Add" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="Name" xml:space="preserve"><value>Naam</value></data>
+  <data name="Folder" xml:space="preserve"><value>Map</value></data>
+  <data name="Target" xml:space="preserve"><value>Doel</value></data>
+  <data name="Arguments" xml:space="preserve"><value>Argumenten</value></data>
+  <data name="WorkingFolder" xml:space="preserve"><value>Werkmap</value></data>
+  <data name="CustomIcon" xml:space="preserve"><value>Eigen pictogram</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Altijd als administrator uitvoeren</value></data>
+  <data name="IconHint" xml:space="preserve"><value>Zonder eigen pictogram wordt het grootste programmapictogram gebruikt.</value></data>
+  <data name="EnterTarget" xml:space="preserve"><value>Voer een doel in.</value></data>
+  <data name="AppPickerHint" xml:space="preserve"><value>Zoek en kies een of meer apps (Ctrl+klik):</value></data>
+  <data name="AppPickerEmpty" xml:space="preserve"><value>Windows gaf geen lijst met apps. Gebruik "Bestand of programma toevoegen".</value></data>
+  <data name="PageLook" xml:space="preserve"><value>Uiterlijk</value></data>
+  <data name="PageLayout" xml:space="preserve"><value>Indeling</value></data>
+  <data name="PageControl" xml:space="preserve"><value>Bediening</value></data>
+  <data name="Language" xml:space="preserve"><value>Taal</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>Zoals Windows</value></data>
+  <data name="Shape" xml:space="preserve"><value>Vorm</value></data>
+  <data name="ShapeCircle" xml:space="preserve"><value>Cirkel</value></data>
+  <data name="ShapeEllipse" xml:space="preserve"><value>Ovaal</value></data>
+  <data name="ShapeSpiral" xml:space="preserve"><value>Spiraal</value></data>
+  <data name="IconSize" xml:space="preserve"><value>Pictogramgrootte (px)</value></data>
+  <data name="InnerRadius" xml:space="preserve"><value>Binnenstraal (px)</value></data>
+  <data name="IconSpacing" xml:space="preserve"><value>Afstand tussen pictogrammen (px)</value></data>
+  <data name="RingSpacing" xml:space="preserve"><value>Afstand tussen ringen (px)</value></data>
+  <data name="OvalWidth" xml:space="preserve"><value>Breedte ovaal (%)</value></data>
+  <data name="CounterRotate" xml:space="preserve"><value>Ringen om en om tegengesteld draaien</value></data>
+  <data name="Colors" xml:space="preserve"><value>Kleuren</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Donker</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Licht</value></data>
+  <data name="ThemeCustom" xml:space="preserve"><value>Eigen kleuren</value></data>
+  <data name="CustomBackground" xml:space="preserve"><value>Eigen achtergrond</value></data>
+  <data name="CustomAccent" xml:space="preserve"><value>Eigen accent</value></data>
+  <data name="BackgroundImage" xml:space="preserve"><value>Achtergrondafbeelding</value></data>
+  <data name="Labels" xml:space="preserve"><value>Bijschriften</value></data>
+  <data name="LabelsHover" xml:space="preserve"><value>Bij aanwijzen met de muis</value></data>
+  <data name="Always" xml:space="preserve"><value>Altijd</value></data>
+  <data name="Never" xml:space="preserve"><value>Nooit</value></data>
+  <data name="CheckContrast" xml:space="preserve"><value>Leesbaarheid op de achtergrond controleren</value></data>
+  <data name="Animations" xml:space="preserve"><value>Animaties (via Extern bureaublad altijd uit)</value></data>
+  <data name="KeyCtrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="KeyShift" xml:space="preserve"><value>Shift</value></data>
+  <data name="KeySpace" xml:space="preserve"><value>Spatie</value></data>
+  <data name="MiddleButton" xml:space="preserve"><value>Middelste muisknop</value></data>
+  <data name="DoNotUse" xml:space="preserve"><value>Niet gebruiken</value></data>
+  <data name="OpensDock" xml:space="preserve"><value>Opent het dock</value></data>
+  <data name="CtrlOpensDock" xml:space="preserve"><value>Opent met Ctrl het dock</value></data>
+  <data name="ScreenEdge" xml:space="preserve"><value>Schermrand</value></data>
+  <data name="EdgeLeft" xml:space="preserve"><value>Links</value></data>
+  <data name="EdgeRight" xml:space="preserve"><value>Rechts</value></data>
+  <data name="EdgeTop" xml:space="preserve"><value>Boven</value></data>
+  <data name="EdgeBottom" xml:space="preserve"><value>Onder</value></data>
+  <data name="EdgeAny" xml:space="preserve"><value>Elke rand</value></data>
+  <data name="HideAfterLaunch" xml:space="preserve"><value>Verbergen na het starten van een programma</value></data>
+  <data name="HideOnClickOutside" xml:space="preserve"><value>Verbergen bij klikken buiten het dock</value></data>
+  <data name="KeepOnScreen" xml:space="preserve"><value>Altijd volledig in beeld houden</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Met Windows starten</value></data>
+  <data name="AutostartFailed" xml:space="preserve"><value>De opstartinstelling kon niet worden gewijzigd:</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>De sneltoets die het dock opent werkt overal in Windows en heeft daarom Ctrl, Alt of Win nodig. Alleen functietoetsen werken op zichzelf.</value></data>
+  <data name="KeepInFront" xml:space="preserve"><value>Op de voorgrond houden</value></data>
+  <data name="KeepBehind" xml:space="preserve"><value>Op de achtergrond houden (achter vensters)</value></data>
+  <data name="Layer" xml:space="preserve"><value>Laag</value></data>
+  <data name="LayerFront" xml:space="preserve"><value>Boven alle vensters</value></data>
+  <data name="LayerDesktop" xml:space="preserve"><value>Op het bureaublad, achter vensters</value></data>
+  <data name="PageShortcuts" xml:space="preserve"><value>Sneltoetsen</value></data>
+  <data name="OpenAt" xml:space="preserve"><value>Dock openen</value></data>
+  <data name="OpenAtLast" xml:space="preserve"><value>Op de laatste positie</value></data>
+  <data name="OpenAtMouse" xml:space="preserve"><value>Bij de muisaanwijzer</value></data>
+  <data name="OpenAtCenter" xml:space="preserve"><value>In het midden van het scherm</value></data>
+  <data name="ShowAtStartup" xml:space="preserve"><value>Meteen tonen als Windows start</value></data>
+  <data name="ActionToggleDock" xml:space="preserve"><value>Dock openen/sluiten (overal)</value></data>
+  <data name="ActionRotateLeft" xml:space="preserve"><value>Naar links draaien</value></data>
+  <data name="ActionRotateRight" xml:space="preserve"><value>Naar rechts draaien</value></data>
+  <data name="ActionNextIcon" xml:space="preserve"><value>Volgend pictogram</value></data>
+  <data name="ActionPreviousIcon" xml:space="preserve"><value>Vorig pictogram</value></data>
+  <data name="ActionStart" xml:space="preserve"><value>Starten</value></data>
+  <data name="ActionStartAsAdmin" xml:space="preserve"><value>Als administrator starten</value></data>
+  <data name="ActionBack" xml:space="preserve"><value>Terug/sluiten</value></data>
+  <data name="ActionEdit" xml:space="preserve"><value>Eigenschappen</value></data>
+  <data name="ActionRemove" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="ActionSettings" xml:space="preserve"><value>Instellingen openen</value></data>
+  <data name="PressKeys" xml:space="preserve"><value>Druk op de toetsen…</value></data>
+  <data name="ShortcutsReset" xml:space="preserve"><value>Standaard herstellen</value></data>
+  <data name="ShortcutTwice" xml:space="preserve"><value>{0} is dubbel toegewezen: “{1}” en “{2}”.</value></data>
+  <data name="ShortcutTypesText" xml:space="preserve"><value>{0} is nodig om in het dock te zoeken. Combineer het voor “{1}” met Ctrl of Alt.</value></data>
+  <data name="KeyEnter" xml:space="preserve"><value>Enter</value></data>
+  <data name="KeyDelete" xml:space="preserve"><value>Del</value></data>
+  <data name="KeyPageUp" xml:space="preserve"><value>Page Up</value></data>
+  <data name="KeyPageDown" xml:space="preserve"><value>Page Down</value></data>
+  <data name="AboutHeading" xml:space="preserve"><value>Over GirAncora</value></data>
+  <data name="AboutComponents" xml:space="preserve"><value>{0} onderdelen van derden</value></data>
+  <data name="AboutCount" xml:space="preserve"><value>{0} / {1} onderdelen</value></data>
+  <data name="AboutIntro" xml:space="preserve"><value>GirAncora is vrije software onder de MIT-licentie. Voor de volgende onderdelen van derden gelden de opensourcelicenties van hun auteurs.</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Versiegeschiedenis</value></data>
+  <data name="TabLicenses" xml:space="preserve"><value>Licenties van derden</value></data>
+  <data name="FilterAllChip" xml:space="preserve"><value>Alle</value></data>
+  <data name="CategoryMain" xml:space="preserve"><value>Belangrijkste onderdelen</value></data>
+  <data name="CategoryLibrary" xml:space="preserve"><value>Onderdeel van .NET</value></data>
+  <data name="SearchComponents" xml:space="preserve"><value>Naam, auteur of licentie</value></data>
+  <data name="NothingFound" xml:space="preserve"><value>Niets gevonden</value></data>
+  <data name="Changes" xml:space="preserve"><value>{0} wijzigingen</value></data>
+  <data name="DescRuntime" xml:space="preserve"><value>Runtime waarop GirAncora draait.</value></data>
+  <data name="DescDesktop" xml:space="preserve"><value>Windows Forms: vensters, dialogen en menu's.</value></data>
+  <data name="DescInno" xml:space="preserve"><value>Installatie- en verwijderprogramma.</value></data>
+  <data name="DescLibrary" xml:space="preserve"><value>Onderdeel van {0}.</value></data>
+  <data name="SwitchToWindow" xml:space="preserve"><value>Naar het venster van lopende programma's gaan</value></data>
+  <data name="HideInFullscreen" xml:space="preserve"><value>Verbergen bij volledig scherm (presentatie, video)</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Opnieuw openen</value></data>
+  <data name="AddToDock" xml:space="preserve"><value>Aan dock toevoegen</value></data>
+  <data name="PinOffer" xml:space="preserve"><value>{0} vastmaken?</value></data>
+  <data name="GroupMenu" xml:space="preserve"><value>Items groeperen…</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Items groeperen</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Deze items komen in de groep:</value></data>
+  <data name="GroupNeedsTwo" xml:space="preserve"><value>Vink minstens twee items aan.</value></data>
+  <data name="SortFolders" xml:space="preserve"><value>Mappen</value></data>
+  <data name="SortWeb" xml:space="preserve"><value>Web</value></data>
+  <data name="SortTools" xml:space="preserve"><value>Hulpmiddelen</value></data>
+  <data name="SortDocuments" xml:space="preserve"><value>Documenten</value></data>
+  <data name="FullTitle" xml:space="preserve"><value>Je dock wordt vol</value></data>
+  <data name="FullText" xml:space="preserve"><value>Er staan nu {0} items. Om ze snel te blijven vinden, kun je iets wijzigen:</value></data>
+  <data name="FullGroup" xml:space="preserve"><value>Items groeperen</value></data>
+  <data name="FullEnlarge" xml:space="preserve"><value>Cirkel vergroten</value></data>
+  <data name="FullLeave" xml:space="preserve"><value>Zo laten</value></data>
+  <data name="DataMenu" xml:space="preserve"><value>Gegevens en back-up…</value></data>
+  <data name="DataTitle" xml:space="preserve"><value>Gegevens en back-up</value></data>
+  <data name="DataFolder" xml:space="preserve"><value>Gegevensmap</value></data>
+  <data name="DataFolderHint" xml:space="preserve"><value>Hier worden items en instellingen opgeslagen. In OneDrive of op een netwerkschijf delen meerdere pc's hetzelfde dock.</value></data>
+  <data name="DataFolderPortable" xml:space="preserve"><value>Draagbare modus: alles staat naast het programma.</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Wijzigen…</value></data>
+  <data name="Backup" xml:space="preserve"><value>Automatische back-up</value></data>
+  <data name="BackupHint" xml:space="preserve"><value>Na elke wijziging; de laatste 5 versies blijven bewaard. Liefst een map op een andere schijf of in de cloud.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Back-up niet mogelijk: {0} is niet bereikbaar. Tot die tijd staan back-ups op deze pc.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Back-up terugzetten…</value></data>
+  <data name="NoBackups" xml:space="preserve"><value>Er is nog geen back-up.</value></data>
+  <data name="Transfer" xml:space="preserve"><value>Exporteren en importeren</value></data>
+  <data name="TransferHint" xml:space="preserve"><value>Eén bestand met items, pictogrammen en instellingen.</value></data>
+  <data name="Export" xml:space="preserve"><value>Exporteren…</value></data>
+  <data name="Import" xml:space="preserve"><value>Importeren…</value></data>
+  <data name="ImportQuestion" xml:space="preserve"><value>Je dock hierdoor vervangen? Het bevat {0} items ({1}). Van je huidige dock wordt eerst een back-up gemaakt. Importeer alleen bestanden die je vertrouwt: items kunnen elk programma starten. Netwerkpictogrammen en beheerdersrechten worden niet uit andermans bestanden overgenomen.</value></data>
+  <data name="ImportYes" xml:space="preserve"><value>Vervangen</value></data>
+  <data name="NotADock" xml:space="preserve"><value>"{0}" is geen leesbaar GirAncora-bestand.</value></data>
+  <data name="FolderNotWritable" xml:space="preserve"><value>"{0}" is niet beschrijfbaar.</value></data>
+  <data name="FolderHasDock" xml:space="preserve"><value>Deze map bevat al een dock, bijvoorbeeld van een andere pc. Welk dock moet worden gebruikt?</value></data>
+  <data name="UseThatDock" xml:space="preserve"><value>Dock in de map gebruiken</value></data>
+  <data name="ReplaceWithMine" xml:space="preserve"><value>Vervangen door mijn huidige</value></data>
+  <data name="DataOffline" xml:space="preserve"><value>De gegevensmap {0} is niet bereikbaar. GirAncora werkt met de laatst bekende stand en synchroniseert later.</value></data>
+  <data name="ConflictTitle" xml:space="preserve"><value>Op twee pc's gewijzigd</value></data>
+  <data name="ConflictText" xml:space="preserve"><value>Het dock is ook op {0} gewijzigd ({1}). Welke versie moet gelden? De andere blijft als back-up bewaard.</value></data>
+  <data name="ConflictMine" xml:space="preserve"><value>Deze pc behouden ({0})</value></data>
+  <data name="ConflictTheirs" xml:space="preserve"><value>Versie van {0} gebruiken</value></data>
+  <data name="Close" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>GirAncora instellen</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>Welkom bij GirAncora</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Vijf korte vragen. Alles kan later worden gewijzigd.</value></data>
+  <data name="SetupLayer" xml:space="preserve"><value>Waar moet het dock staan?</value></data>
+  <data name="SetupFront" xml:space="preserve"><value>Vooraan, boven alle vensters</value></data>
+  <data name="SetupDesktop" xml:space="preserve"><value>Op het bureaublad, achter de vensters</value></data>
+  <data name="SetupStart" xml:space="preserve"><value>Moet het er altijd zijn?</value></data>
+  <data name="SetupUpdates" xml:space="preserve"><value>Nieuwe versies melden?</value></data>
+  <data name="SetupUpdatesHint" xml:space="preserve"><value>Vraagt eens per dag bij GitHub na; GitHub ziet je IP-adres. Er wordt niets automatisch geïnstalleerd.</value></data>
+  <data name="SetupBackup" xml:space="preserve"><value>Waar moeten back-ups komen?</value></data>
+  <data name="SetupBackupYes" xml:space="preserve"><value>Automatisch in deze map back-uppen</value></data>
+  <data name="SetupDone" xml:space="preserve"><value>Aan de slag</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Op nieuwe versies controleren</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Versie {0} is beschikbaar</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Klik hier om te bekijken en te installeren.</value></data>
+  <data name="ReportMenu" xml:space="preserve"><value>Probleem melden…</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Probleem melden</value></data>
+  <data name="ReportHint" xml:space="preserve"><value>Deze gegevens helpen bij het zoeken. Lees ze door en verwijder wat je niet wilt delen. Ze worden naar het klembord gekopieerd; plak ze in het formulier op GitHub. Daar is het bericht openbaar.</value></data>
+  <data name="ReportSend" xml:space="preserve"><value>Kopiëren en GitHub openen</value></data>
+  <data name="ReportWhere" xml:space="preserve"><value>Geef dit door via “Probleem melden” in het menu.</value></data>
+  <data name="InternalBuild" xml:space="preserve"><value>interne build</value></data>
+  <data name="ActionNextDock" xml:space="preserve"><value>Volgend dock</value></data>
+  <data name="ActionPreviousDock" xml:space="preserve"><value>Vorig dock</value></data>
+  <data name="AddMenu" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="DocksMenu" xml:space="preserve"><value>Docks</value></data>
+  <data name="DockMain" xml:space="preserve"><value>Standaard</value></data>
+  <data name="DocksEdit" xml:space="preserve"><value>Docks beheren…</value></data>
+  <data name="DockNewMenu" xml:space="preserve"><value>Nieuw dock…</value></data>
+  <data name="DocksTitle" xml:space="preserve"><value>Docks beheren</value></data>
+  <data name="DockNew" xml:space="preserve"><value>Nieuw</value></data>
+  <data name="DockNewName" xml:space="preserve"><value>Dock {0}</value></data>
+  <data name="DockKey" xml:space="preserve"><value>Eigen sneltoets (overal in Windows)</value></data>
+  <data name="DockWhen" xml:space="preserve"><value>Automatisch tonen wanneer</value></data>
+  <data name="DockMainHint" xml:space="preserve"><value>Het standaarddock verschijnt als geen ander dock aan zijn voorwaarden voldoet.</value></data>
+  <data name="DockRulesHint" xml:space="preserve"><value>Zonder voorwaarde alleen handmatig. Passen meerdere docks, dan wint het bovenste in de lijst.</value></data>
+  <data name="DockRemoveQuestion" xml:space="preserve"><value>“{0}” met {1} items verwijderen? De programma's zelf blijven geïnstalleerd.</value></data>
+  <data name="DocksWheel" xml:space="preserve"><value>Muiswiel boven het midden wisselt van dock</value></data>
+  <data name="DocksAuto" xml:space="preserve"><value>Docks automatisch op voorwaarde wisselen</value></data>
+  <data name="MoveToDock" xml:space="preserve"><value>Naar ander dock verplaatsen</value></data>
+  <data name="RulesAny" xml:space="preserve"><value>een voorwaarde klopt</value></data>
+  <data name="RulesAll" xml:space="preserve"><value>alle voorwaarden kloppen</value></data>
+  <data name="RuleAdd" xml:space="preserve"><value>Voorwaarde…</value></data>
+  <data name="RuleTitle" xml:space="preserve"><value>Voorwaarde</value></data>
+  <data name="RuleTime" xml:space="preserve"><value>Tijd en weekdag</value></data>
+  <data name="RuleProgram" xml:space="preserve"><value>Actief programma</value></data>
+  <data name="RuleNetwork" xml:space="preserve"><value>Netwerk</value></data>
+  <data name="RuleMonitors" xml:space="preserve"><value>Aantal monitoren</value></data>
+  <data name="RuleRemote" xml:space="preserve"><value>Verbonden via Extern bureaublad</value></data>
+  <data name="RuleBattery" xml:space="preserve"><value>Op batterij</value></data>
+  <data name="RuleFile" xml:space="preserve"><value>Bestand of map bestaat</value></data>
+  <data name="RuleProgramHint" xml:space="preserve"><value>Naam van de EXE, bijvoorbeeld code.exe. Meerdere scheiden met een puntkomma.</value></data>
+  <data name="RuleNetworkHint" xml:space="preserve"><value>Naam van het netwerk of domein. Verbonden: {0}</value></data>
+  <data name="RuleFileHint" xml:space="preserve"><value>Voor al het andere: een eigen script kan het bestand maken en verwijderen, of een schijf is er wel of niet.</value></data>
+  <data name="RuleFrom" xml:space="preserve"><value>Van</value></data>
+  <data name="RuleTo" xml:space="preserve"><value>tot</value></data>
+  <data name="RuleMonitorCount" xml:space="preserve"><value>Precies</value></data>
+  <data name="RuleNot" xml:space="preserve"><value>Omkeren: geldt als dit niet zo is</value></data>
+  <data name="RuleNotShort" xml:space="preserve"><value>Niet: {0}</value></data>
+  <data name="RuleIncomplete" xml:space="preserve"><value>Vul de voorwaarde aan.</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Reeks</value></data>
+  <data name="SequenceMenu" xml:space="preserve"><value>Reeks (meerdere programma's)…</value></data>
+  <data name="SequenceTitle" xml:space="preserve"><value>Reeks</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>Eén klik start alles op volgorde. Een tweede klik breekt af.</value></data>
+  <data name="SeqPauseBefore" xml:space="preserve"><value>Pauze vóór deze stap (s)</value></data>
+  <data name="SeqSeconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="SeqSkipRunning" xml:space="preserve"><value>Niet starten wat al draait</value></data>
+  <data name="SeqFromDock" xml:space="preserve"><value>Uit het dock</value></data>
+  <data name="SeqApp" xml:space="preserve"><value>Apps…</value></data>
+  <data name="SeqFile" xml:space="preserve"><value>Bestand…</value></data>
+  <data name="SeqEmpty" xml:space="preserve"><value>De reeks heeft minstens één stap nodig.</value></data>
+  <data name="StartAll" xml:space="preserve"><value>Alles starten</value></data>
+  <data name="StartAllQuestion" xml:space="preserve"><value>{0} items tegelijk starten?</value></data>
+  <data name="SystemMenu" xml:space="preserve"><value>Systeemacties…</value></data>
+  <data name="SystemTitle" xml:space="preserve"><value>Systeemacties</value></data>
+  <data name="SystemHint" xml:space="preserve"><value>Wat moet er in het dock? Voor afmelden, opnieuw opstarten en afsluiten wordt altijd eerst gevraagd.</value></data>
+  <data name="SysQuestion" xml:space="preserve"><value>Niet-opgeslagen werk in open programma's kan verloren gaan.</value></data>
+  <data name="SysLock" xml:space="preserve"><value>Vergrendelen</value></data>
+  <data name="SysSignOut" xml:space="preserve"><value>Afmelden</value></data>
+  <data name="SysRestart" xml:space="preserve"><value>Opnieuw opstarten</value></data>
+  <data name="SysShutdown" xml:space="preserve"><value>Afsluiten</value></data>
+  <data name="SysVolumeUp" xml:space="preserve"><value>Harder</value></data>
+  <data name="SysVolumeDown" xml:space="preserve"><value>Zachter</value></data>
+  <data name="SysMute" xml:space="preserve"><value>Dempen</value></data>
+  <data name="SysPlayPause" xml:space="preserve"><value>Afspelen/pauze</value></data>
+  <data name="SysNextTrack" xml:space="preserve"><value>Volgend nummer</value></data>
+  <data name="SysPreviousTrack" xml:space="preserve"><value>Vorig nummer</value></data>
+  <data name="SysRecycleBin" xml:space="preserve"><value>Prullenbak</value></data>
+  <data name="SysEmptyBin" xml:space="preserve"><value>Prullenbak leegmaken</value></data>
+  <data name="SysScreenshot" xml:space="preserve"><value>Schermafbeelding</value></data>
+  <data name="Design" xml:space="preserve"><value>Ontwerp</value></data>
+  <data name="DesignStandard" xml:space="preserve"><value>Standaard</value></data>
+  <data name="DesignWindows11" xml:space="preserve"><value>Windows 11 glas</value></data>
+  <data name="DesignAero" xml:space="preserve"><value>Windows 7 Aero</value></data>
+  <data name="DesignFlat" xml:space="preserve"><value>Eenvoudig en vlak</value></data>
+  <data name="DesignGlow" xml:space="preserve"><value>Donker met gloeiende rand</value></data>
+  <data name="DesignAqua" xml:space="preserve"><value>Zoals Mac OS X</value></data>
+  <data name="DesignLuna" xml:space="preserve"><value>Windows XP Luna blauw</value></data>
+  <data name="DesignLunaOlive" xml:space="preserve"><value>Windows XP Luna olijfgroen</value></data>
+  <data name="DesignLunaSilver" xml:space="preserve"><value>Windows XP Luna zilver</value></data>
+  <data name="DesignRoyale" xml:space="preserve"><value>Windows XP Royale blauw</value></data>
+  <data name="DesignRoyaleNoir" xml:space="preserve"><value>Windows XP Royale Noir</value></data>
+  <data name="DesignZune" xml:space="preserve"><value>Windows XP Zune</value></data>
+  <data name="DesignLiquid" xml:space="preserve"><value>Zoals macOS Golden Gate</value></data>
+  <data name="SystemIconStyle" xml:space="preserve"><value>Pictogrammen van systeemacties</value></data>
+  <data name="SetupDesign" xml:space="preserve"><value>Hoe moet het eruitzien?</value></data>
+  <data name="DockLookSame" xml:space="preserve"><value>Zoals in de instellingen</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Zoeken openen</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Typ om te zoeken</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>Nieuwe sneltoetsen in het dock</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>Zodat er niets per ongeluk gebeurt: zoeken met {0} of een klik op het midden, bewerken {1}, verwijderen {2}. Je eigen sneltoetsen blijven.</value></data>
+  <data name="SettingsPages" xml:space="preserve"><value>Beeldscherm;Geluid;Meldingen;Energie en slaapstand;Opslag;Multitasking;Over deze pc;Bluetooth en apparaten;Printers en scanners;Muis en touchpad;Wi-Fi;VPN;Achtergrond;Thema's;Taakbalk;Geïnstalleerde apps;Standaard-apps;Opstart-apps;Account;Datum en tijd;Taal en regio;Toegankelijkheid;Privacy;Windows Update</value></data>
+  <data name="RecentShow" xml:space="preserve"><value>Recente bestanden tonen</value></data>
+  <data name="RecentNone" xml:space="preserve"><value>Geen recente bestanden</value></data>
+  <data name="Copied" xml:space="preserve"><value>Gekopieerd</value></data>
+  <data name="PutOne" xml:space="preserve"><value>“{0}” in de map “{1}” zetten?</value></data>
+  <data name="PutMany" xml:space="preserve"><value>{0} bestanden in de map “{1}” zetten?</value></data>
+  <data name="PutCopy" xml:space="preserve"><value>Kopiëren</value></data>
+  <data name="PutMove" xml:space="preserve"><value>Verplaatsen</value></data>
+  <data name="FileActionFailed" xml:space="preserve"><value>Dat is niet gelukt in “{0}”.</value></data>
+  <data name="RatesOffer" xml:space="preserve"><value>Wisselkoersen laden…</value></data>
+  <data name="RatesTitle" xml:space="preserve"><value>Wisselkoersen</value></data>
+  <data name="RatesQuestion" xml:space="preserve"><value>De koersen komen van de Europese Centrale Bank, hoogstens één keer per dag en alleen als je valuta omrekent. De ECB ziet je IP-adres, verder niets.</value></data>
+  <data name="RatesYes" xml:space="preserve"><value>Toestaan en laden</value></data>
+  <data name="RatesFailed" xml:space="preserve"><value>Koersen niet beschikbaar</value></data>
+  <data name="RatesCheck" xml:space="preserve"><value>ECB-wisselkoersen laden voor omrekenen</value></data>
+  <data name="Managed" xml:space="preserve"><value>Een deel hiervan beheert je organisatie.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Extra's</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Items</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>In het midden tonen</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Bediening</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Punt onder lopende programma's</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Voorbeelden in de vensterring</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Tijd</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Datum</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Batterij</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>Wi-Fi en netwerk</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Gamepad gebruiken</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>De knoppen View en Menu samen roepen het dock op. A start, B gaat terug, LB en RB wisselen van dock. Zonder focus reageert het niet, zodat spellen niet gestoord worden.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Ingedrukt houden, slepen, loslaten</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab kiest, Enter start, de menutoets opent het menu, {0} zoekt.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>actief</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Help</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Wat is er nieuw…</value></data>
+  <data name="News" xml:space="preserve"><value>Wat is er nieuw</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Korte rondleiding…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>Een korte rondleiding door GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora heeft nieuwe dingen geleerd. Klik hier voor vijf korte kaarten.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Overslaan</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Terug</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Volgende</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Klik op het midden en typ;Bestanden horen erbij;Meerdere docks;Maak het van jou;Nog sneller</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Of {0}. Zoeken vindt alle apps en de pagina's van de Windows-instellingen. Rekenen kan ook: 12*7 of 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Houd een programma ingedrukt en de recente bestanden verschijnen als ring. Sleep een bestand op een programma om het daar te openen.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>Eén voor het werk, één voor thuis: rechtsklik op het midden, dan Docks. Wisselen met het muiswiel boven het midden of automatisch.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Onder Instellingen &gt; Uiterlijk vind je veel ontwerpen. Klok, batterij en volume in het midden zet je aan onder Extra's.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Houd de middelste muisknop ingedrukt, sleep in een richting, laat los. Dit en de schermrand vind je onder Instellingen &gt; Bediening.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Tip</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Af en toe een tip tonen</value></data>
+  <data name="Tips" xml:space="preserve"><value>Middelklik op een groep start alles erin;Shift+klik opent een nieuw venster in plaats van het bestaande;Ctrl+muiswiel wijzigt de transparantie;Een reeks start meerdere programma's na elkaar: rechtsklik op het midden, Toevoegen;Zoeken rekent valuta om: 20 usd in eur;Elk dock kan een eigen ontwerp hebben: Docks beheren;Alles in één bestand bewaren: Gegevens en back-up, Exporteren;Vergrendelen, volume of schermafbeelding in het dock: Toevoegen, Systeemacties</value></data>
+  <data name="BadgeWindows" xml:space="preserve"><value>Aantal open vensters op het pictogram</value></data>
+  <data name="BadgeUnread" xml:space="preserve"><value>Aantal ongelezen op het pictogram (uit de venstertitel)</value></data>
+  <data name="BadgeAttention" xml:space="preserve"><value>Waarschuwen als een programma in de taakbalk knippert</value></data>
+  <data name="AccessUnread" xml:space="preserve"><value>{0} ongelezen</value></data>
+  <data name="AccessAttention" xml:space="preserve"><value>vraagt aandacht</value></data>
+  <data name="WindowPlace" xml:space="preserve"><value>Vensterpositie</value></data>
+  <data name="PlaceNone" xml:space="preserve"><value>Programma bepaalt</value></data>
+  <data name="PlaceMax" xml:space="preserve"><value>Gemaximaliseerd</value></data>
+  <data name="PlaceLeft" xml:space="preserve"><value>Linkerhelft</value></data>
+  <data name="PlaceRight" xml:space="preserve"><value>Rechterhelft</value></data>
+  <data name="PlaceTop" xml:space="preserve"><value>Bovenste helft</value></data>
+  <data name="PlaceBottom" xml:space="preserve"><value>Onderste helft</value></data>
+  <data name="PlaceTopLeft" xml:space="preserve"><value>Kwart linksboven</value></data>
+  <data name="PlaceTopRight" xml:space="preserve"><value>Kwart rechtsboven</value></data>
+  <data name="PlaceBottomLeft" xml:space="preserve"><value>Kwart linksonder</value></data>
+  <data name="PlaceBottomRight" xml:space="preserve"><value>Kwart rechtsonder</value></data>
+  <data name="PlaceThird1" xml:space="preserve"><value>Linker derde</value></data>
+  <data name="PlaceThird2" xml:space="preserve"><value>Middelste derde</value></data>
+  <data name="PlaceThird3" xml:space="preserve"><value>Rechter derde</value></data>
+  <data name="PlaceCenter" xml:space="preserve"><value>Gecentreerd</value></data>
+  <data name="PlaceOwn" xml:space="preserve"><value>Eigen grootte…</value></data>
+  <data name="PlaceMonitor" xml:space="preserve"><value>Monitor {0}</value></data>
+  <data name="PlaceMonitorMouse" xml:space="preserve"><value>Monitor met de muis</value></data>
+  <data name="PlaceX" xml:space="preserve"><value>Links</value></data>
+  <data name="PlaceY" xml:space="preserve"><value>Boven</value></data>
+  <data name="PlaceW" xml:space="preserve"><value>Breedte</value></data>
+  <data name="PlaceH" xml:space="preserve"><value>Hoogte</value></data>
+  <data name="PlaceRemember" xml:space="preserve"><value>Huidige vensterpositie onthouden</value></data>
+  <data name="PlaceForget" xml:space="preserve"><value>Vensterpositie vergeten</value></data>
+  <data name="SeqCapture" xml:space="preserve"><value>Open vensters met hun posities toevoegen</value></data>
+  <data name="PageAnimation" xml:space="preserve"><value>Animaties</value></data>
+  <data name="Opening" xml:space="preserve"><value>Openen en sluiten</value></data>
+  <data name="OpeningGrow" xml:space="preserve"><value>Groeien en draaien</value></data>
+  <data name="OpeningFan" xml:space="preserve"><value>Pictogrammen waaieren uit</value></data>
+  <data name="OpeningDesign" xml:space="preserve"><value>Passend bij het ontwerp</value></data>
+  <data name="AnimationLevel" xml:space="preserve"><value>Sterkte</value></data>
+  <data name="LevelSubtle" xml:space="preserve"><value>Subtiel</value></data>
+  <data name="LevelNormal" xml:space="preserve"><value>Normaal</value></data>
+  <data name="LevelLively" xml:space="preserve"><value>Levendig</value></data>
+  <data name="AnimateTurn" xml:space="preserve"><value>Draaien met vaart en vering</value></data>
+  <data name="AnimateRoom" xml:space="preserve"><value>Buren maken plaats</value></data>
+  <data name="AnimateGlow" xml:space="preserve"><value>Gloed in de kleur van het pictogram</value></data>
+  <data name="HubMedia" xml:space="preserve"><value>Media met knoppen zolang iets speelt</value></data>
+  <data name="HelpersMenu" xml:space="preserve"><value>Minihulpjes…</value></data>
+  <data name="HelpersTitle" xml:space="preserve"><value>Minihulpjes toevoegen</value></data>
+  <data name="HelpersHint" xml:space="preserve"><value>Kleine hulpmiddelen die als pictogram in het dock staan.</value></data>
+  <data name="HelperTimer" xml:space="preserve"><value>Timer en wekker</value></data>
+  <data name="HelperNotes" xml:space="preserve"><value>Notitieblaadjes</value></data>
+  <data name="HelperPicker" xml:space="preserve"><value>Kleurenkiezer</value></data>
+  <data name="HelperRuler" xml:space="preserve"><value>Schermliniaal</value></data>
+  <data name="AlarmText" xml:space="preserve"><value>Tekst</value></data>
+  <data name="AlarmMinutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="AlarmTimer" xml:space="preserve"><value>Timer</value></data>
+  <data name="AlarmClock" xml:space="preserve"><value>Wekker</value></data>
+  <data name="AlarmDaily" xml:space="preserve"><value>dagelijks</value></data>
+  <data name="AlarmStart" xml:space="preserve"><value>Starten</value></data>
+  <data name="AlarmDone" xml:space="preserve"><value>De tijd is om</value></data>
+  <data name="AlarmStop" xml:space="preserve"><value>Uitzetten</value></data>
+  <data name="AlarmSnooze" xml:space="preserve"><value>Nog 5 minuten</value></data>
+  <data name="NoteNew" xml:space="preserve"><value>Nieuwe notitie</value></data>
+  <data name="NoteColor" xml:space="preserve"><value>Kleur wijzigen</value></data>
+  <data name="NoteDelete" xml:space="preserve"><value>Notitie verwijderen</value></data>
+  <data name="NoteDeleteQuestion" xml:space="preserve"><value>Deze notitie met tekst verwijderen?</value></data>
+  <data name="ColorCopied" xml:space="preserve"><value>{0} gekopieerd</value></data>
+  <data name="RulerTurn" xml:space="preserve"><value>Draaien (spatie)</value></data>
+  <data name="PageAgenda" xml:space="preserve"><value>Weer, agenda</value></data>
+  <data name="PageAgendaMenu" xml:space="preserve"><value>Weer en agenda instellen…</value></data>
+  <data name="HelperWeather" xml:space="preserve"><value>Weer</value></data>
+  <data name="HelperCalendar" xml:space="preserve"><value>Agenda</value></data>
+  <data name="WeatherNames" xml:space="preserve"><value>Helder;Vrij helder;Half bewolkt;Bewolkt;Mist;Regen;Buien;Natte sneeuw;Sneeuw;Onweer;Lichte regen;Zware regen</value></data>
+  <data name="WeatherOn" xml:space="preserve"><value>Weer tonen</value></data>
+  <data name="WeatherConsent" xml:space="preserve"><value>Door dit in te schakelen ga je ermee akkoord dat de locatie, afgerond op ca. 1 km, naar MET Norway gaat, de Noorse weerdienst. Verder wordt niets verzonden.</value></data>
+  <data name="WeatherPlace" xml:space="preserve"><value>Locatie</value></data>
+  <data name="PlaceChoose" xml:space="preserve"><value>Locatie kiezen…</value></data>
+  <data name="PlaceWindows" xml:space="preserve"><value>Locatie van Windows</value></data>
+  <data name="PlaceTitle" xml:space="preserve"><value>Locatie voor het weer</value></data>
+  <data name="PlaceHint" xml:space="preserve"><value>Typ een plaats of coördinaten zoals 50.94, 6.96. Er wordt alleen op deze pc gezocht.</value></data>
+  <data name="HubWeather" xml:space="preserve"><value>Temperatuur in het midden</value></data>
+  <data name="HubEvent" xml:space="preserve"><value>Volgende afspraak in het midden</value></data>
+  <data name="AgendaRing" xml:space="preserve"><value>Klik op het pictogram</value></data>
+  <data name="AgendaAsRing" xml:space="preserve"><value>Als ring tonen</value></data>
+  <data name="AgendaAsWindow" xml:space="preserve"><value>Als venster tonen</value></data>
+  <data name="WeatherNoData" xml:space="preserve"><value>Nog geen verwachting. GirAncora blijft het proberen zodra er internet is.</value></data>
+  <data name="WeatherRain" xml:space="preserve"><value>Regen</value></data>
+  <data name="RainNone" xml:space="preserve"><value>Geen regen in de komende {0} uur</value></data>
+  <data name="RainSum" xml:space="preserve"><value>{0} in de komende {1} uur</value></data>
+  <data name="WeatherFacts" xml:space="preserve"><value>Wind, zon, UV</value></data>
+  <data name="WeatherWind" xml:space="preserve"><value>Wind</value></data>
+  <data name="WeatherHumidity" xml:space="preserve"><value>Luchtvochtigheid</value></data>
+  <data name="WeatherUv" xml:space="preserve"><value>UV vandaag</value></data>
+  <data name="Sunrise" xml:space="preserve"><value>Zonsopgang</value></data>
+  <data name="Sunset" xml:space="preserve"><value>Zonsondergang</value></data>
+  <data name="WeatherWeek" xml:space="preserve"><value>7 dagen</value></data>
+  <data name="WeatherSource" xml:space="preserve"><value>Gegevens: MET Norway, plaatsen: GeoNames (beide CC BY 4.0)</value></data>
+  <data name="Today" xml:space="preserve"><value>Vandaag</value></data>
+  <data name="Tomorrow" xml:space="preserve"><value>Morgen</value></data>
+  <data name="AllDay" xml:space="preserve"><value>hele dag</value></data>
+  <data name="AllDayShort" xml:space="preserve"><value>Dag</value></data>
+  <data name="CalendarHint" xml:space="preserve"><value>Afspraken blijven op deze pc en het agenda-adres wordt versleuteld bewaard. Titels verschijnen alleen zolang de muis erop wijst.</value></data>
+  <data name="CalendarAddLink" xml:space="preserve"><value>Agendalink…</value></data>
+  <data name="CalendarAddOutlook" xml:space="preserve"><value>Outlook</value></data>
+  <data name="CalendarLinkTitle" xml:space="preserve"><value>Agenda toevoegen</value></data>
+  <data name="CalendarLinkHint" xml:space="preserve"><value>Adres in iCal-indeling, bijvoorbeeld uit Google Agenda (“Geheim adres in iCal-indeling”), Outlook.com (“Een agenda publiceren”, ICS) of Nextcloud. Behandel het als een wachtwoord.</value></data>
+  <data name="CalendarAddress" xml:space="preserve"><value>Adres</value></data>
+  <data name="CalendarBadAddress" xml:space="preserve"><value>Dit adres is niet bruikbaar. Het moet met https:// of webcal:// beginnen of een bestaand ICS-bestand zijn.</value></data>
+  <data name="CalendarOtherPc" xml:space="preserve"><value>Voer het adres op deze pc opnieuw in</value></data>
+  <data name="CalendarUnreachable" xml:space="preserve"><value>niet bereikbaar, laatst bekende stand</value></data>
+  <data name="OutlookNotRunning" xml:space="preserve"><value>Outlook is niet gestart</value></data>
+  <data name="CalendarRefresh" xml:space="preserve"><value>Vernieuwen</value></data>
+  <data name="CalendarEmpty" xml:space="preserve"><value>Geen afspraken in deze periode.</value></data>
+  <data name="CalendarJoin" xml:space="preserve"><value>Deelnemen</value></data>
+  <data name="CalendarDays" xml:space="preserve"><value>Afspraken tonen</value></data>
+  <data name="DaysToday" xml:space="preserve"><value>alleen vandaag</value></data>
+  <data name="DaysTomorrow" xml:space="preserve"><value>vandaag en morgen</value></data>
+  <data name="DaysWeek" xml:space="preserve"><value>de komende 7 dagen</value></data>
+  <data name="ReminderMinutes" xml:space="preserve"><value>Aan afspraken herinneren</value></data>
+  <data name="MinutesBefore" xml:space="preserve"><value>{0} min van tevoren</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Afspraak</value></data>
+  <data name="ReminderText" xml:space="preserve"><value>Afspraak om {0}</value></data>
+  <data name="HelperTasks" xml:space="preserve"><value>Taken</value></data>
+  <data name="ActionNewTask" xml:space="preserve"><value>Taak toevoegen (overal)</value></data>
+  <data name="TaskNew" xml:space="preserve"><value>Nieuwe taak</value></data>
+  <data name="TaskAdd" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="TaskHint" xml:space="preserve"><value>Met datum: “Tandarts bellen morgen 14:00”. In de dockzoekfunctie begint een taak met +.</value></data>
+  <data name="TaskAll" xml:space="preserve"><value>Alle lijsten</value></data>
+  <data name="TaskLists" xml:space="preserve"><value>Lijsten…</value></data>
+  <data name="TaskOnPc" xml:space="preserve"><value>deze pc</value></data>
+  <data name="TaskInFolder" xml:space="preserve"><value>gegevensmap</value></data>
+  <data name="TaskListPc" xml:space="preserve"><value>Nieuwe lijst op deze pc…</value></data>
+  <data name="TaskListFolder" xml:space="preserve"><value>Nieuwe lijst in de gegevensmap (alle pc's)…</value></data>
+  <data name="TaskListDav" xml:space="preserve"><value>Nextcloud, Synology of andere server…</value></data>
+  <data name="TaskListName" xml:space="preserve"><value>Naam van de lijst</value></data>
+  <data name="TaskListRename" xml:space="preserve"><value>Lijst hernoemen…</value></data>
+  <data name="TaskListDelete" xml:space="preserve"><value>Lijst verwijderen…</value></data>
+  <data name="TaskListDetach" xml:space="preserve"><value>Lijst ontkoppelen…</value></data>
+  <data name="TaskListDeleteQuestion" xml:space="preserve"><value>“{0}” met alle taken verwijderen?</value></data>
+  <data name="TaskListDetachQuestion" xml:space="preserve"><value>“{0}” uit GirAncora verwijderen? Op de server blijft alles staan.</value></data>
+  <data name="TaskListGone" xml:space="preserve"><value>Deze lijst bestaat niet meer.</value></data>
+  <data name="TaskShowDone" xml:space="preserve"><value>Voltooide tonen</value></data>
+  <data name="TaskReminders" xml:space="preserve"><value>Aan taken herinneren</value></data>
+  <data name="TaskNone" xml:space="preserve"><value>Niets te doen.</value></data>
+  <data name="TaskEdit" xml:space="preserve"><value>Taak bewerken</value></data>
+  <data name="TaskDue" xml:space="preserve"><value>Vervalt</value></data>
+  <data name="TaskTime" xml:space="preserve"><value>Tijd</value></data>
+  <data name="TaskRepeat" xml:space="preserve"><value>Herhalen</value></data>
+  <data name="TaskRules" xml:space="preserve"><value>nooit;elke dag;maandag t/m vrijdag;elke week;om de twee weken;elke maand;elk jaar</value></data>
+  <data name="TaskRuleOther" xml:space="preserve"><value>anders (van de server)</value></data>
+  <data name="TaskDelete" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="TaskDueTitle" xml:space="preserve"><value>Taak vervalt</value></data>
+  <data name="TaskDone" xml:space="preserve"><value>Klaar</value></data>
+  <data name="TaskLater" xml:space="preserve"><value>Over 1 uur</value></data>
+  <data name="TaskNext" xml:space="preserve"><value>Volgende keer: {0}</value></data>
+  <data name="TaskWindow" xml:space="preserve"><value>Takenvenster</value></data>
+  <data name="TaskAdded" xml:space="preserve"><value>Toegevoegd aan {0}</value></data>
+  <data name="CalendarAddDav" xml:space="preserve"><value>CalDAV-server…</value></data>
+  <data name="DavTitle" xml:space="preserve"><value>Met een CalDAV-server verbinden</value></data>
+  <data name="DavHint" xml:space="preserve"><value>Gebruik een apart app-wachtwoord in plaats van je gewone: Nextcloud onder Instellingen &gt; Beveiliging, iCloud onder account.apple.com &gt; Appspecifieke wachtwoorden. Het wordt versleuteld op deze pc bewaard.</value></data>
+  <data name="DavServer" xml:space="preserve"><value>Server</value></data>
+  <data name="DavUser" xml:space="preserve"><value>Gebruikersnaam</value></data>
+  <data name="DavPassword" xml:space="preserve"><value>App-wachtwoord</value></data>
+  <data name="DavSearch" xml:space="preserve"><value>Zoeken</value></data>
+  <data name="DavSearching" xml:space="preserve"><value>Zoeken…</value></data>
+  <data name="DavChoose" xml:space="preserve"><value>Wat moet GirAncora gebruiken? Afspraken worden alleen gelezen, taken ook gewijzigd.</value></data>
+  <data name="DavNothing" xml:space="preserve"><value>Hier zijn geen agenda's of takenlijsten gevonden.</value></data>
+  <data name="DavBadAddress" xml:space="preserve"><value>Het adres moet met https:// beginnen, anders kan het wachtwoord op het netwerk worden meegelezen.</value></data>
+  <data name="DavLogin" xml:space="preserve"><value>Gebruikersnaam of wachtwoord klopt niet.</value></data>
+  <data name="DavOtherServer" xml:space="preserve"><value>De server verwijst door naar {0}. Daar stuurt GirAncora je wachtwoord niet naartoe.</value></data>
+  <data name="DavCertificate" xml:space="preserve"><value>Windows vertrouwt het certificaat van deze server niet.</value></data>
+  <data name="DavTrustQuestion" xml:space="preserve"><value>Windows vertrouwt het certificaat van deze server niet. Bij een NAS in je eigen netwerk is dat normaal, bij een server op internet een waarschuwing.\n\nVingerafdruk (SHA-256):\n{0}\n\nPrecies dit certificaat vertrouwen?</value></data>
+  <data name="DavChanged" xml:space="preserve"><value>De taak is ondertussen elders gewijzigd. Je ziet nu de nieuwe stand.</value></data>
+  <data name="DavReadOnly" xml:space="preserve"><value>Deze lijst is alleen-lezen.</value></data>
+  <data name="DavApple" xml:space="preserve"><value>Apple Herinneringen is zo niet bereikbaar.</value></data>
+  <data name="NotePlace" xml:space="preserve"><value>Opslagplaats</value></data>
+  <data name="NoteLocal" xml:space="preserve"><value>Alleen op deze pc</value></data>
+  <data name="NoteShared" xml:space="preserve"><value>Op alle pc's (gegevensmap)</value></data>
+  <data name="NoteCloud" xml:space="preserve"><value>In Nextcloud (app Notities)</value></data>
+  <data name="NoteCloudTitle" xml:space="preserve"><value>Met Nextcloud-notities verbinden</value></data>
+  <data name="NoteCloudHint" xml:space="preserve"><value>In je Nextcloud gebruikt GirAncora alleen de categorie “GirAncora” van de app Notities. Wat daarin staat, verschijnt als notitieblaadje, ook vanaf je telefoon. Maak een app-wachtwoord aan onder Instellingen &gt; Beveiliging.</value></data>
+  <data name="NoteCloudChange" xml:space="preserve"><value>Aanmelding wijzigen…</value></data>
+  <data name="NoteCloudDetach" xml:space="preserve"><value>Nextcloud ontkoppelen…</value></data>
+  <data name="NoteCloudDetachQuestion" xml:space="preserve"><value>Nextcloud ontkoppelen? De notities blijven op de server en verdwijnen van deze pc.</value></data>
+  <data name="NoteNoApp" xml:space="preserve"><value>Hier antwoordt geen app Notities. Klopt het adres, en is de app “Notities” op je Nextcloud geïnstalleerd?</value></data>
+  <data name="NoteReadOnly" xml:space="preserve"><value>Deze notitie is alleen-lezen.</value></data>
+  <data name="NoteNoFolder" xml:space="preserve"><value>De gegevensmap is nu niet bereikbaar. Je wijzigingen worden daar later opgeslagen.</value></data>
+  <data name="NoteConflict" xml:space="preserve"><value>Tegelijk elders gewijzigd. Dit is jouw versie:</value></data>
+  <data name="NoteDeleteEverywhere" xml:space="preserve"><value>Deze notitie overal verwijderen, ook op je andere apparaten?</value></data>
+  <data name="HoverStyle" xml:space="preserve"><value>Pictogram onder de muis</value></data>
+  <data name="HoverGrow" xml:space="preserve"><value>groeit</value></data>
+  <data name="HoverShrink" xml:space="preserve"><value>krimpt iets</value></data>
+  <data name="HoverNone" xml:space="preserve"><value>blijft even groot</value></data>
+  <data name="PageMonitors" xml:space="preserve"><value>Monitoren</value></data>
+  <data name="MonitorsMode" xml:space="preserve"><value>Docks tonen</value></data>
+  <data name="MonitorsOne" xml:space="preserve"><value>één dock, vrij te verplaatsen</value></data>
+  <data name="MonitorsAll" xml:space="preserve"><value>op elke monitor</value></data>
+  <data name="MonitorsChosen" xml:space="preserve"><value>alleen op gekozen monitoren</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>GirAncora onthoudt deze instellingen voor precies deze monitoren. Met andere, bijvoorbeeld op kantoor of onderweg, stel je ze één keer in en daarna wisselt het vanzelf. Zonder eigen instelling verhuist het dock van een losgekoppelde monitor naar de hoofdmonitor.</value></data>
+  <data name="MonitorAuto" xml:space="preserve"><value>automatisch (op voorwaarden)</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>hoofdmonitor</value></data>
+  <data name="MonitorTaken" xml:space="preserve"><value>Monitor {0} heeft al een dock</value></data>
+  <data name="MonitorsMenu" xml:space="preserve"><value>Over monitoren verdelen…</value></data>
+  <data name="OpenHere" xml:space="preserve"><value>Programma's op de monitor van het dock openen</value></data>
+  <data name="RunningHere" xml:space="preserve"><value>Punten alleen voor vensters op deze monitor</value></data>
+  <data name="MoveWindow" xml:space="preserve"><value>Venster verplaatsen</value></data>
+  <data name="ActionNextMonitor" xml:space="preserve"><value>Venster naar volgende monitor (overal)</value></data>
+  <data name="MonitorProfile" xml:space="preserve"><value>Profiel</value></data>
+  <data name="MonitorProfileMenu" xml:space="preserve"><value>Monitorprofiel</value></data>
+  <data name="MonitorProfileName" xml:space="preserve"><value>Profiel {0}</value></data>
+  <data name="MonitorProfileNew" xml:space="preserve"><value>Nieuw profiel</value></data>
+  <data name="MonitorProfileRename" xml:space="preserve"><value>Profiel hernoemen</value></data>
+  <data name="MonitorProfileDelete" xml:space="preserve"><value>Profiel verwijderen</value></data>
+  <data name="MonitorMix" xml:space="preserve"><value>Combinatie</value></data>
+  <data name="MonitorMixHint" xml:space="preserve"><value>Van links naar rechts, bijvoorbeeld 1/2/1. 0 = geen dock, a = automatisch.</value></data>
+  <data name="MonitorNewDock" xml:space="preserve"><value>(nieuw dock)</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Nieuwe versie</value></data>
+  <data name="UpdateInstalled" xml:space="preserve"><value>Geïnstalleerd: {0}</value></data>
+  <data name="UpdateHow" xml:space="preserve"><value>GirAncora downloadt de nieuwe versie van GitHub, controleert de controlesom en start opnieuw. Je docks en instellingen blijven.</value></data>
+  <data name="UpdateManual" xml:space="preserve"><value>De programmamap is tegen schrijven beveiligd. Haal de nieuwe versie van de downloadpagina.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Nu bijwerken</value></data>
+  <data name="UpdatePage" xml:space="preserve"><value>Downloadpagina</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Later</value></data>
+  <data name="UpdateLoading" xml:space="preserve"><value>Downloaden…</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>Installeren…</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Dat is niet gelukt, er is niets gewijzigd.</value></data>
+  <data name="UpdateNoFile" xml:space="preserve"><value>Voor {0} is er geen controlesom.</value></data>
+  <data name="UpdateBroken" xml:space="preserve"><value>Het bestand klopt niet met de controlesom en is weggegooid.</value></data>
+  <data name="DockShare" xml:space="preserve"><value>Dit dock delen…</value></data>
+  <data name="DockImportMenu" xml:space="preserve"><value>Dock uit bestand toevoegen…</value></data>
+  <data name="DockImport" xml:space="preserve"><value>Dock toevoegen</value></data>
+  <data name="DockImportHint" xml:space="preserve"><value>Voeg alleen docks toe van mensen die je vertrouwt: een klik op een item start precies wat hier staat. “Als administrator uitvoeren” wordt niet overgenomen.</value></data>
+  <data name="LayoutsMenu" xml:space="preserve"><value>Vensterindelingen</value></data>
+  <data name="LayoutsTitle" xml:space="preserve"><value>Vensterindelingen</value></data>
+  <data name="LayoutSaveMenu" xml:space="preserve"><value>Huidige schikking opslaan…</value></data>
+  <data name="LayoutEditMenu" xml:space="preserve"><value>Indelingen beheren…</value></data>
+  <data name="LayoutNew" xml:space="preserve"><value>Nieuw</value></data>
+  <data name="LayoutNewName" xml:space="preserve"><value>Indeling {0}</value></data>
+  <data name="LayoutKey" xml:space="preserve"><value>Eigen sneltoets</value></data>
+  <data name="LayoutAuto" xml:space="preserve"><value>Automatisch toepassen</value></data>
+  <data name="LayoutAutoOff" xml:space="preserve"><value>Nooit, alleen handmatig</value></data>
+  <data name="LayoutAutoMonitors" xml:space="preserve"><value>Als precies deze monitoren zijn aangesloten ({0})</value></data>
+  <data name="LayoutAutoProfile" xml:space="preserve"><value>Met het monitorprofiel “{0}”</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>Zonder deze schakelaar worden automatisch alleen open vensters geschikt. Bij monitoren geldt dit ook na de slaapstand.</value></data>
+  <data name="LayoutDrop" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="LayoutRefresh" xml:space="preserve"><value>Opnieuw vastleggen</value></data>
+  <data name="LayoutToDock" xml:space="preserve"><value>Aan dock toevoegen</value></data>
+  <data name="LayoutsHint" xml:space="preserve"><value>Indelingen gelden alleen voor deze pc. Geminimaliseerde vensters worden niet vastgelegd en venstertitels niet opgeslagen.</value></data>
+  <data name="LayoutEmpty" xml:space="preserve"><value>Er is geen open venster waarvan de positie kan worden opgeslagen.</value></data>
+  <data name="LayoutMissing" xml:space="preserve"><value>Deze indeling bestaat niet op deze pc.</value></data>
+  <data name="LayoutDone" xml:space="preserve"><value>{0} geschikt, {1} gestart</value></data>
+  <data name="LayoutFailed" xml:space="preserve"><value>Niet mogelijk: {0}</value></data>
+  <data name="SettingsFind" xml:space="preserve"><value>Zoeken</value></data>
+  <data name="TaskPartOverdue" xml:space="preserve"><value>Te laat</value></data>
+  <data name="TaskPartWeek" xml:space="preserve"><value>Komende 7 dagen</value></data>
+  <data name="TaskPartLater" xml:space="preserve"><value>Later</value></data>
+  <data name="TaskPartNone" xml:space="preserve"><value>Zonder datum</value></data>
+  <data name="TaskPartDone" xml:space="preserve"><value>Klaar</value></data>
+  <data name="TaskMoveToday" xml:space="preserve"><value>Naar vandaag verplaatsen</value></data>
+  <data name="TaskMoveTomorrow" xml:space="preserve"><value>Naar morgen verplaatsen</value></data>
+  <data name="TaskMoveWeek" xml:space="preserve"><value>Naar maandag verplaatsen</value></data>
+  <data name="DesignPlex" xml:space="preserve"><value>Longhorn Plex (lichtblauw)</value></data>
+  <data name="DesignSlate" xml:space="preserve"><value>Longhorn Slate (leigrijs)</value></data>
+  <data name="DesignJade" xml:space="preserve"><value>Longhorn Jade (groen glas)</value></data>
+  <data name="LayoutTimed" xml:space="preserve"><value>Om</value></data>
+  <data name="LayoutSchedule" xml:space="preserve"><value>Schema</value></data>
+  <data name="LayoutDock" xml:space="preserve"><value>Samen met een dock</value></data>
+  <data name="LayoutDockNone" xml:space="preserve"><value>Geen</value></data>
+  <data name="LayoutWithDock" xml:space="preserve"><value>met het dock “{0}”</value></data>
+  <data name="LayoutAutoStart" xml:space="preserve"><value>Ook ontbrekende programma's starten</value></data>
+  <data name="LayoutProfile" xml:space="preserve"><value>Profiel</value></data>
+  <data name="LayoutOpenFolder" xml:space="preserve"><value>Opent deze map</value></data>
+  <data name="LayoutOpenWeb" xml:space="preserve"><value>Opent deze pagina's</value></data>
+  <data name="LayoutOpenFile" xml:space="preserve"><value>Opent dit bestand</value></data>
+  <data name="LayoutOpenFolderHint" xml:space="preserve"><value>Leeg laten als de map niet uitmaakt.</value></data>
+  <data name="LayoutOpenWebHint" xml:space="preserve"><value>Meerdere adressen met spaties scheiden. Ze openen in een nieuw venster als er nog een browservenster ontbreekt.</value></data>
+  <data name="LayoutOpenFileHint" xml:space="preserve"><value>Leeg laten om alleen het programma te openen.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Melding</value></data>
+  <data name="Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="No" xml:space="preserve"><value>Nee</value></data>
+  <data name="DesignWin31" xml:space="preserve"><value>Windows 3.1</value></data>
+  <data name="DesignWin95" xml:space="preserve"><value>Windows 95/98</value></data>
+  <data name="DesignWin2000" xml:space="preserve"><value>Windows 2000</value></data>
+  <data name="DesignMediaCenter" xml:space="preserve"><value>Media Center</value></data>
+  <data name="DesignPlatinum" xml:space="preserve"><value>Mac OS 9 (Platinum)</value></data>
+  <data name="DesignBeOS" xml:space="preserve"><value>BeOS</value></data>
+  <data name="DesignNextStep" xml:space="preserve"><value>NeXTSTEP</value></data>
+  <data name="DesignAmiga" xml:space="preserve"><value>Amiga Workbench</value></data>
+  <data name="Servers" xml:space="preserve"><value>Servers</value></data>
+  <data name="ServerMenu" xml:space="preserve"><value>Servers…</value></data>
+  <data name="ServerTitle" xml:space="preserve"><value>Server toevoegen</value></data>
+  <data name="ServerKind" xml:space="preserve"><value>Verbinding</value></data>
+  <data name="ServerRdp" xml:space="preserve"><value>Extern bureaublad</value></data>
+  <data name="ServerWeb" xml:space="preserve"><value>Webinterface</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>Adres</value></data>
+  <data name="ServerFull" xml:space="preserve"><value>Volledig scherm</value></data>
+  <data name="ServerAdmin" xml:space="preserve"><value>Verbinden om de server te beheren (/admin)</value></data>
+  <data name="ServerCheck" xml:space="preserve"><value>Tonen of hij bereikbaar is</value></data>
+  <data name="ServerInGroup" xml:space="preserve"><value>In de groep “Servers” zetten</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>GirAncora bewaart geen wachtwoorden. Windows of de browser regelt het aanmelden.</value></data>
+  <data name="ServerImport" xml:space="preserve"><value>.rdp-bestanden importeren…</value></data>
+  <data name="ServerBad" xml:space="preserve"><value>Voer een geldig adres in, bijvoorbeeld server01, 10.0.0.5:3389 of https://nas:5001.</value></data>
+  <data name="ServerUp" xml:space="preserve"><value>bereikbaar</value></data>
+  <data name="ServerDown" xml:space="preserve"><value>niet bereikbaar</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>Ontwerp kiezen</value></data>
+  <data name="GalleryModern" xml:space="preserve"><value>Modern</value></data>
+  <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="GalleryOthers" xml:space="preserve"><value>Klassiekers</value></data>
+  <data name="GalleryChosen" xml:space="preserve"><value>gekozen</value></data>
+  <data name="Drives" xml:space="preserve"><value>Stations</value></data>
+  <data name="DrivesMenu" xml:space="preserve"><value>Stations…</value></data>
+  <data name="DrivesRing" xml:space="preserve"><value>Pictogram “Stations” in het dock</value></data>
+  <data name="DrivesUsb" xml:space="preserve"><value>USB-sticks tonen bij insteken</value></data>
+  <data name="DrivesUsbDock" xml:space="preserve"><value>In dit dock</value></data>
+  <data name="DrivesPinHint" xml:space="preserve"><value>Eén station vastmaken: rechtsklik erop.</value></data>
+  <data name="DriveClickText" xml:space="preserve"><value>Klik op een station</value></data>
+  <data name="DriveClickExplorer" xml:space="preserve"><value>In Verkenner openen</value></data>
+  <data name="DriveWarnText" xml:space="preserve"><value>Waarschuwen als er minder vrij is dan (%)</value></data>
+  <data name="DrivesWhich" xml:space="preserve"><value>Deze stations tonen</value></data>
+  <data name="DrivesWhichHint" xml:space="preserve"><value>GirAncora herkent USB-sticks aan het apparaat, ook als ze een andere letter krijgen.</value></data>
+  <data name="DrivesShares" xml:space="preserve"><value>Gedeelde mappen zonder letter</value></data>
+  <data name="DrivesSharesHint" xml:space="preserve"><value>Eén per regel, bijvoorbeeld \\nas\data. Netwerkstations met een letter vindt GirAncora zelf.</value></data>
+  <data name="DrivesAutoHide" xml:space="preserve"><value>Automatisch verbergen</value></data>
+  <data name="HideFixed" xml:space="preserve"><value>Interne schijven</value></data>
+  <data name="HideCards" xml:space="preserve"><value>Lege kaartlezers</value></data>
+  <data name="HideDiscs" xml:space="preserve"><value>Dvd-stations zonder schijf</value></data>
+  <data name="HideFloppyText" xml:space="preserve"><value>Diskettestations</value></data>
+  <data name="HideOffline" xml:space="preserve"><value>Verbroken netwerkstations</value></data>
+  <data name="DrivesHidden" xml:space="preserve"><value>Verborgen tonen ({0})</value></data>
+  <data name="DrivesNone" xml:space="preserve"><value>Geen station om te tonen</value></data>
+  <data name="DrivesLooking" xml:space="preserve"><value>Stations zoeken…</value></data>
+  <data name="DrivesSettings" xml:space="preserve"><value>Instellingen voor stations…</value></data>
+  <data name="DriveUsb" xml:space="preserve"><value>USB-stick</value></data>
+  <data name="DriveCard" xml:space="preserve"><value>Kaartlezer</value></data>
+  <data name="DriveOptical" xml:space="preserve"><value>Dvd-station</value></data>
+  <data name="DriveFloppy" xml:space="preserve"><value>Diskettestation</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Netwerkstation</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Lokale schijf</value></data>
+  <data name="DriveAway" xml:space="preserve"><value>niet verbonden</value></data>
+  <data name="DriveOffline" xml:space="preserve"><value>niet bereikbaar</value></data>
+  <data name="DriveEmpty" xml:space="preserve"><value>geen medium geplaatst</value></data>
+  <data name="DriveFree" xml:space="preserve"><value>{0} vrij van {1}</value></data>
+  <data name="DriveEject" xml:space="preserve"><value>Uitwerpen</value></data>
+  <data name="DriveEjecting" xml:space="preserve"><value>Uitwerpen…</value></data>
+  <data name="DriveSafe" xml:space="preserve"><value>“{0}” kan worden verwijderd</value></data>
+  <data name="DriveBusy" xml:space="preserve"><value>“{0}” is nog in gebruik</value></data>
+  <data name="DriveBlockedBy" xml:space="preserve"><value>Dit programma heeft er nog iets op open: {0}. Sluit de bestanden daar en probeer het opnieuw.</value></data>
+  <data name="DriveBlocked" xml:space="preserve"><value>Windows heeft het station nog niet vrijgegeven en noemt geen programma. Vaak staat er nog een venster of bestand open.</value></data>
+  <data name="DriveRetry" xml:space="preserve"><value>Opnieuw proberen</value></data>
+  <data name="DriveReconnect" xml:space="preserve"><value>Opnieuw verbinden</value></data>
+  <data name="DriveConnecting" xml:space="preserve"><value>Verbinden…</value></data>
+  <data name="DriveConnected" xml:space="preserve"><value>{0} is verbonden</value></data>
+  <data name="DriveRename" xml:space="preserve"><value>In het dock hernoemen…</value></data>
+  <data name="DrivePin" xml:space="preserve"><value>Aan het dock vastmaken</value></data>
+  <data name="DrivePinned" xml:space="preserve"><value>Vastgemaakt aan “{0}”</value></data>
+  <data name="DriveHide" xml:space="preserve"><value>Dit station verbergen</value></data>
+  <data name="DriveUnhide" xml:space="preserve"><value>Dit station altijd tonen</value></data>
+  <data name="PageFeatures" xml:space="preserve"><value>Functies</value></data>
+  <data name="FeaturesTitle" xml:space="preserve"><value>Wat wil je gebruiken?</value></data>
+  <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora kan nu stations tonen. Klik hier en kies wat je wilt.</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Nieuw</value></data>
+  <data name="FeaturesAll" xml:space="preserve"><value>Functies</value></data>
+  <data name="FeaturesHint" xml:space="preserve"><value>Wat je uitzet, verdwijnt uit dock, menu's en instellingen. Er wordt niets gewist. Je kunt het altijd wijzigen onder Instellingen &gt; Functies.</value></data>
+  <data name="FeatureHelpers" xml:space="preserve"><value>Timer, notitieblaadjes, kleurenkiezer en liniaal</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Geavanceerd</value></data>
+  <data name="AdvancedOpen" xml:space="preserve"><value>uitgeklapt</value></data>
+  <data name="ResetPage" xml:space="preserve"><value>Deze pagina herstellen</value></data>
+  <data name="ServerView" xml:space="preserve"><value>Serveroverzicht</value></data>
+  <data name="ServerWatchAll" xml:space="preserve"><value>Voortdurend controleren</value></data>
+  <data name="ServerCsv" xml:space="preserve"><value>Verloop als CSV opslaan…</value></data>
+  <data name="ServerViewHint" xml:space="preserve"><value>De balk toont de laatste 24 uur: halve hoogte is bereikbaar, volle hoogte is uitgevallen, alleen de lijn is niet gecontroleerd. Zonder “Voortdurend controleren” kijkt GirAncora alleen zolang een dock met de server of dit venster open is en iemand de pc gebruikt. Klik om te verbinden, rechtsklik voor groep en notitie.</value></data>
+  <data name="ServerViewEmpty" xml:space="preserve"><value>Nog geen servers. Rechtsklik op het dock en kies Toevoegen &gt; Servers.</value></data>
+  <data name="ServerNoSite" xml:space="preserve"><value>Geen groep</value></data>
+  <data name="ServerSite" xml:space="preserve"><value>Locatie of klant</value></data>
+  <data name="ServerNote" xml:space="preserve"><value>Notitie</value></data>
+  <data name="ServerNoteHint" xml:space="preserve"><value>Geen wachtwoorden: de notitie wordt onversleuteld bewaard.</value></data>
+  <data name="ServerDetails" xml:space="preserve"><value>Groep en notitie…</value></data>
+  <data name="ServerConnect" xml:space="preserve"><value>Verbinden</value></data>
+  <data name="ServerConnectAll" xml:space="preserve"><value>Alles verbinden</value></data>
+  <data name="ServerConnectAllAsk" xml:space="preserve"><value>{0} verbindingen met “{1}” tegelijk openen?</value></data>
+  <data name="ServerUnchecked" xml:space="preserve"><value>niet gecontroleerd</value></data>
+  <data name="ServerAtLeast" xml:space="preserve"><value>minstens {0}</value></data>
+  <data name="ServerDownSince" xml:space="preserve"><value>Uitgevallen sinds {0} ({1})</value></data>
+  <data name="ServerLastOutage" xml:space="preserve"><value>Laatste storing {0}, duurde {1}</value></data>
+  <data name="ServerNoOutage" xml:space="preserve"><value>Geen storing bekend</value></data>
+  <data name="ServerDays" xml:space="preserve"><value>{0} d</value></data>
+  <data name="ServerCsvTime" xml:space="preserve"><value>Tijd (5 minuten vanaf)</value></data>
+  <data name="ServerCsvMs" xml:space="preserve"><value>Responstijd (ms)</value></data>
+  <data name="FolderLoading" xml:space="preserve"><value>Map lezen…</value></data>
+  <data name="GalleryOwn" xml:space="preserve"><value>Eigen</value></data>
+  <data name="OwnDesignNew" xml:space="preserve"><value>Nieuw ontwerp…</value></data>
+  <data name="OwnDesignEdit" xml:space="preserve"><value>Bewerken…</value></data>
+  <data name="OwnDesignSave" xml:space="preserve"><value>Als bestand opslaan…</value></data>
+  <data name="OwnDesignLoad" xml:space="preserve"><value>Uit bestand laden…</value></data>
+  <data name="OwnDesignTitle" xml:space="preserve"><value>Eigen ontwerp</value></data>
+  <data name="OwnDesignName" xml:space="preserve"><value>Mijn ontwerp</value></data>
+  <data name="OwnDesignPreview" xml:space="preserve"><value>Voorbeeld</value></data>
+  <data name="OwnDesignBase" xml:space="preserve"><value>Gebaseerd op</value></data>
+  <data name="OwnDesignBack" xml:space="preserve"><value>Achtergrond</value></data>
+  <data name="OwnDesignHub" xml:space="preserve"><value>Midden</value></data>
+  <data name="OwnDesignBaseEdge" xml:space="preserve"><value>Rand en glans van de sjabloon</value></data>
+  <data name="OwnDesignBorder" xml:space="preserve"><value>Randbreedte</value></data>
+  <data name="OwnDesignBorderColor" xml:space="preserve"><value>Randkleur</value></data>
+  <data name="OwnDesignGloss" xml:space="preserve"><value>Glans</value></data>
+  <data name="IconShape" xml:space="preserve"><value>Vorm van de pictogrammen</value></data>
+  <data name="IconShapeOriginal" xml:space="preserve"><value>Origineel</value></data>
+  <data name="IconShapeCircle" xml:space="preserve"><value>Cirkel</value></data>
+  <data name="IconShapeRounded" xml:space="preserve"><value>Afgerond vierkant</value></data>
+  <data name="IconShapeSquare" xml:space="preserve"><value>Vierkant</value></data>
+  <data name="OwnDesignHint" xml:space="preserve"><value>Tekst past zich aan zodat die leesbaar blijft. De transparantie stel je zoals altijd in onder Uiterlijk.</value></data>
+  <data name="OwnDesignDeleteAsk" xml:space="preserve"><value>“{0}” verwijderen? Docks met dit ontwerp tonen dan de sjabloon.</value></data>
+  <data name="OwnDesignBad" xml:space="preserve"><value>Dit bestand bevat geen GirAncora-ontwerp.</value></data>
+  <data name="FeatureDisplays" xml:space="preserve"><value>Systeembelasting, batterijen en wereldklok</value></data>
+  <data name="FeatureFocus" xml:space="preserve"><value>Niet storen, pomodoro en pauzes</value></data>
+  <data name="FeatureMonitors" xml:space="preserve"><value>Dimmen, helderheid en vensters wisselen</value></data>
+  <data name="LoadTitle" xml:space="preserve"><value>Systeembelasting</value></data>
+  <data name="LoadCpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="LoadRam" xml:space="preserve"><value>Geheugen</value></data>
+  <data name="LoadNet" xml:space="preserve"><value>Netwerk</value></data>
+  <data name="LoadGpu" xml:space="preserve"><value>GPU</value></data>
+  <data name="LoadTopCpu" xml:space="preserve"><value>Meeste CPU</value></data>
+  <data name="LoadTopRam" xml:space="preserve"><value>Meeste geheugen</value></data>
+  <data name="LoadTaskManager" xml:space="preserve"><value>Taakbeheer openen</value></data>
+  <data name="LoadMeasuring" xml:space="preserve"><value>Meten…</value></data>
+  <data name="Batteries" xml:space="preserve"><value>Batterijniveaus</value></data>
+  <data name="BatteryPc" xml:space="preserve"><value>Deze pc</value></data>
+  <data name="BatteryController" xml:space="preserve"><value>Controller {0}</value></data>
+  <data name="BatteryNone" xml:space="preserve"><value>Geen batterij gevonden</value></data>
+  <data name="BatteryHint" xml:space="preserve"><value>Dit toont wat Windows weet: Bluetooth-apparaten, Xbox-controllers en de pc zelf. Apparaten met een eigen draadloze ontvanger melden zich vaak alleen bij de software van de fabrikant.</value></data>
+  <data name="BatteryLow" xml:space="preserve"><value>{0}: batterij bijna leeg</value></data>
+  <data name="BatteryLowText" xml:space="preserve"><value>Nog {0}%.</value></data>
+  <data name="HubDevices" xml:space="preserve"><value>Laagste batterij van een apparaat tonen</value></data>
+  <data name="DeviceWarn" xml:space="preserve"><value>Melden als een apparaat bijna leeg is</value></data>
+  <data name="DeviceWarnAt" xml:space="preserve"><value>   bij … % batterij</value></data>
+  <data name="WorldClock" xml:space="preserve"><value>Wereldklok</value></data>
+  <data name="ClockTomorrow" xml:space="preserve"><value>morgen</value></data>
+  <data name="ClockYesterday" xml:space="preserve"><value>gisteren</value></data>
+  <data name="ClockNone" xml:space="preserve"><value>Wereldklok: nog geen plaatsen</value></data>
+  <data name="ClockFirst" xml:space="preserve"><value>Op het pictogram tonen</value></data>
+  <data name="ClockCity" xml:space="preserve"><value>Stad of tijdzone</value></data>
+  <data name="ClockHint" xml:space="preserve"><value>De eerste plaats is de wijzerplaat op het pictogram, overdag licht en 's nachts donker. De ring eromheen toont 24 uur met een punt per plaats. Met F2 hernoem je een plaats.</value></data>
+  <data name="ClockUnknown" xml:space="preserve"><value>GirAncora kent deze plaats niet. Kies een stad in dezelfde tijdzone; daarna kun je hem met F2 hernoemen.</value></data>
+  <data name="Quiet" xml:space="preserve"><value>Niet storen</value></data>
+  <data name="QuietOff" xml:space="preserve"><value>uit</value></data>
+  <data name="QuietUntil" xml:space="preserve"><value>tot {0}</value></data>
+  <data name="QuietBySchedule" xml:space="preserve"><value>volgens schema</value></data>
+  <data name="QuietByEvent" xml:space="preserve"><value>tijdens een afspraak</value></data>
+  <data name="QuietByWindows" xml:space="preserve"><value>zoals in Windows ingesteld</value></data>
+  <data name="QuietMissed" xml:space="preserve"><value>{0} meldingen terwijl je niet gestoord wilde worden</value></data>
+  <data name="QuietMinutes" xml:space="preserve"><value>{0} minuten</value></data>
+  <data name="QuietHour" xml:space="preserve"><value>1 uur</value></data>
+  <data name="QuietHours" xml:space="preserve"><value>{0} uur</value></data>
+  <data name="QuietTomorrow" xml:space="preserve"><value>Tot morgenochtend 8 uur</value></data>
+  <data name="QuietHint" xml:space="preserve"><value>Meldingen van GirAncora wachten en komen daarna samen; getallen en knipperen op het dock pauzeren. Timers en wekkers verschijnen wel, maar stil.</value></data>
+  <data name="QuietSchedule" xml:space="preserve"><value>Volgens schema</value></data>
+  <data name="QuietTime" xml:space="preserve"><value>Tijd</value></data>
+  <data name="QuietFrom" xml:space="preserve"><value>Van</value></data>
+  <data name="QuietTo" xml:space="preserve"><value>Tot</value></data>
+  <data name="QuietInEvents" xml:space="preserve"><value>Tijdens afspraken</value></data>
+  <data name="QuietWithWindows" xml:space="preserve"><value>Samen met “Niet storen” in Windows</value></data>
+  <data name="Pomodoro" xml:space="preserve"><value>Pomodoro</value></data>
+  <data name="PomoWork" xml:space="preserve"><value>Werk</value></data>
+  <data name="PomoShort" xml:space="preserve"><value>Korte pauze</value></data>
+  <data name="PomoLong" xml:space="preserve"><value>Lange pauze</value></data>
+  <data name="PomoOff" xml:space="preserve"><value>Klaar</value></data>
+  <data name="PomoStart" xml:space="preserve"><value>Starten</value></data>
+  <data name="PomoPause" xml:space="preserve"><value>Pauze</value></data>
+  <data name="PomoResume" xml:space="preserve"><value>Hervatten</value></data>
+  <data name="PomoSkip" xml:space="preserve"><value>Overslaan</value></data>
+  <data name="PomoStop" xml:space="preserve"><value>Stoppen</value></data>
+  <data name="PomoHint" xml:space="preserve"><value>Tijden en rondes stel je in onder Instellingen &gt; Focus en pauzes.</value></data>
+  <data name="PomoBreakTitle" xml:space="preserve"><value>Tijd voor een pauze</value></data>
+  <data name="PomoBreakText" xml:space="preserve"><value>{0} minuten. Sta even op en kijk in de verte.</value></data>
+  <data name="PomoBackTitle" xml:space="preserve"><value>Weer aan het werk</value></data>
+  <data name="PomoBackText" xml:space="preserve"><value>{0} minuten werk, ronde {1} van {2}.</value></data>
+  <data name="PomoWorkMinutes" xml:space="preserve"><value>Werk (minuten)</value></data>
+  <data name="PomoShortMinutes" xml:space="preserve"><value>Korte pauze (minuten)</value></data>
+  <data name="PomoLongMinutes" xml:space="preserve"><value>Lange pauze (minuten)</value></data>
+  <data name="PomoRounds" xml:space="preserve"><value>Rondes tot de lange pauze</value></data>
+  <data name="PomoQuiet" xml:space="preserve"><value>Niet storen tijdens het werk</value></data>
+  <data name="PomoDim" xml:space="preserve"><value>Andere monitoren dimmen tijdens het werk</value></data>
+  <data name="BreakTitle" xml:space="preserve"><value>Pauzeherinnering</value></data>
+  <data name="BreakText" xml:space="preserve"><value>Je werkt al {0} minuten aan één stuk. Een korte pauze doet goed.</value></data>
+  <data name="BreakEvery" xml:space="preserve"><value>Na … minuten werk (0 = uit)</value></data>
+  <data name="PageFocus" xml:space="preserve"><value>Focus en pauzes</value></data>
+  <data name="SwapWindows" xml:space="preserve"><value>Vensters tussen monitoren wisselen</value></data>
+  <data name="SwapOnlyOne" xml:space="preserve"><value>Hiervoor zijn minstens twee monitoren nodig.</value></data>
+  <data name="DimOthers" xml:space="preserve"><value>Andere monitoren dimmen</value></data>
+  <data name="DimFullscreen" xml:space="preserve"><value>Automatisch als een programma op volledig scherm staat</value></data>
+  <data name="DimLevel" xml:space="preserve"><value>Sterkte (%)</value></data>
+  <data name="DimHint" xml:space="preserve"><value>De monitor waarop je werkt blijft helder, net als die met de muis.</value></data>
+  <data name="Brightness" xml:space="preserve"><value>Helderheid van de monitoren</value></data>
+  <data name="BrightnessReading" xml:space="preserve"><value>Monitoren vragen…</value></data>
+  <data name="BrightnessNone" xml:space="preserve"><value>Niet regelbaar. Bij veel monitoren helpt het om DDC/CI in het monitormenu aan te zetten.</value></data>
+  <data name="BrightnessLinked" xml:space="preserve"><value>Alles samen wijzigen</value></data>
+  <data name="FeatureMood" xml:space="preserve"><value>Dag en nacht, seizoenen, geluiden, bureaubladachtergrond</value></data>
+  <data name="PageMood" xml:space="preserve"><value>Sfeer</value></data>
+  <data name="MoodDayNight" xml:space="preserve"><value>Dag en nacht</value></data>
+  <data name="NightBy" xml:space="preserve"><value>Nacht is</value></data>
+  <data name="NightBySun" xml:space="preserve"><value>na zonsondergang</value></data>
+  <data name="NightByTime" xml:space="preserve"><value>op vaste tijden</value></data>
+  <data name="NightByWindows" xml:space="preserve"><value>als Windows donker is</value></data>
+  <data name="NightTime" xml:space="preserve"><value>Nacht van, tot</value></data>
+  <data name="NightSunHint" xml:space="preserve"><value>Voor zonsondergang heeft GirAncora je plaats nodig: vul die één keer in onder Weer. Tot dan gelden de vaste tijden.</value></data>
+  <data name="NightSwitch" xml:space="preserve"><value>Ander ontwerp 's nachts</value></data>
+  <data name="NightDesign" xml:space="preserve"><value>Ontwerp voor de nacht</value></data>
+  <data name="Wallpapers" xml:space="preserve"><value>Bureaubladachtergrond</value></data>
+  <data name="WallpaperOn" xml:space="preserve"><value>Per monitor wisselen voor dag en nacht</value></data>
+  <data name="WallpaperDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="WallpaperNight" xml:space="preserve"><value>Nacht</value></data>
+  <data name="Sounds" xml:space="preserve"><value>Geluiden</value></data>
+  <data name="SoundsOn" xml:space="preserve"><value>Bij openen, klikken, draaien en timers</value></data>
+  <data name="SoundVolume" xml:space="preserve"><value>Volume</value></data>
+  <data name="SoundTest" xml:space="preserve"><value>Beluisteren</value></data>
+  <data name="Seasons" xml:space="preserve"><value>Seizoenen en gelegenheden</value></data>
+  <data name="SeasonsOn" xml:space="preserve"><value>Het dock passend versieren</value></data>
+  <data name="SeasonStrength" xml:space="preserve"><value>Sterkte</value></data>
+  <data name="StrengthLow" xml:space="preserve"><value>subtiel</value></data>
+  <data name="StrengthNormal" xml:space="preserve"><value>normaal</value></data>
+  <data name="StrengthHigh" xml:space="preserve"><value>sterk</value></data>
+  <data name="SeasonSpring" xml:space="preserve"><value>Lente: bloesem</value></data>
+  <data name="SeasonSummer" xml:space="preserve"><value>Zomer: zon</value></data>
+  <data name="SeasonAutumn" xml:space="preserve"><value>Herfst: bladeren</value></data>
+  <data name="SeasonWinter" xml:space="preserve"><value>Winter: sneeuw</value></data>
+  <data name="SeasonCarnival" xml:space="preserve"><value>Carnaval: confetti</value></data>
+  <data name="SeasonEaster" xml:space="preserve"><value>Pasen: gekleurde eieren</value></data>
+  <data name="SeasonPride" xml:space="preserve"><value>Pride-maand: regenboog</value></data>
+  <data name="SeasonHalloween" xml:space="preserve"><value>Halloween: vleermuizen</value></data>
+  <data name="SeasonChristmas" xml:space="preserve"><value>Kerst: lichtsnoer</value></data>
+  <data name="SeasonNewYear" xml:space="preserve"><value>Oud en nieuw: vuurwerk</value></data>
+  <data name="HistoryMenu" xml:space="preserve"><value>Verloop…</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Verloop</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>De laatste 20 wijzigingen aan je docks op deze pc. Kies een stand om ernaar terug te keren; de huidige blijft in de lijst.</value></data>
+  <data name="HistoryRestore" xml:space="preserve"><value>Terugzetten</value></data>
+  <data name="HistoryNow" xml:space="preserve"><value>nu</value></data>
+  <data name="HistoryFirst" xml:space="preserve"><value>Begin van het verloop</value></data>
+  <data name="HistoryAdded" xml:space="preserve"><value>Toegevoegd: {0}</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Verwijderd: {0}</value></data>
+  <data name="HistoryRenamed" xml:space="preserve"><value>{0} heet nu {1}</value></data>
+  <data name="HistoryDockAdded" xml:space="preserve"><value>Nieuw dock: {0}</value></data>
+  <data name="HistoryDockRemoved" xml:space="preserve"><value>Dock verwijderd: {0}</value></data>
+  <data name="HistoryDesign" xml:space="preserve"><value>Ontwerp: {0}</value></data>
+  <data name="HistorySettings" xml:space="preserve"><value>Instellingen gewijzigd</value></data>
+  <data name="HistoryOrder" xml:space="preserve"><value>Anders gerangschikt</value></data>
+  <data name="HistoryEdited" xml:space="preserve"><value>Item bewerkt</value></data>
+  <data name="HistoryChanged" xml:space="preserve"><value>Dock gewijzigd</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Teruggezet: stand van {0}</value></data>
+  <data name="HistoryBroken" xml:space="preserve"><value>Deze stand is niet meer leesbaar.</value></data>
+  <data name="Yesterday" xml:space="preserve"><value>Gisteren</value></data>
+  <data name="FeatureFiles" xml:space="preserve"><value>Plank, downloads, printer, schijfgebruik</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Plank</value></data>
+  <data name="ShelfEmpty" xml:space="preserve"><value>De plank is leeg. Sleep bestanden of mappen op het pictogram.</value></data>
+  <data name="ShelfTookOne" xml:space="preserve"><value>{0} ligt op de plank</value></data>
+  <data name="ShelfTook" xml:space="preserve"><value>{0} bestanden liggen op de plank</value></data>
+  <data name="ShelfRemove" xml:space="preserve"><value>Van de plank halen</value></data>
+  <data name="ShelfCopyAll" xml:space="preserve"><value>Alles kopiëren (om te plakken)</value></data>
+  <data name="ShelfCopied" xml:space="preserve"><value>{0} gekopieerd. Plakken met Ctrl+V.</value></data>
+  <data name="ShelfClear" xml:space="preserve"><value>Plank leegmaken</value></data>
+  <data name="ShelfDays" xml:space="preserve"><value>Weghalen na … dagen (0 = nooit)</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Downloads</value></data>
+  <data name="DownloadsEmpty" xml:space="preserve"><value>In de map Downloads staat niets.</value></data>
+  <data name="DownloadsFolder" xml:space="preserve"><value>Map openen</value></data>
+  <data name="Printer" xml:space="preserve"><value>Printer</value></data>
+  <data name="PrinterChoose" xml:space="preserve"><value>Printer kiezen</value></data>
+  <data name="PrinterDefault" xml:space="preserve"><value>Standaardprinter</value></data>
+  <data name="PrinterNone" xml:space="preserve"><value>Er is geen printer ingesteld.</value></data>
+  <data name="Printing" xml:space="preserve"><value>Naar de printer sturen…</value></data>
+  <data name="PrintSent" xml:space="preserve"><value>{0} naar de printer gestuurd</value></data>
+  <data name="PrintFailed" xml:space="preserve"><value>Windows kent geen programma dat dit kan afdrukken: {0}</value></data>
+  <data name="SpaceMenu" xml:space="preserve"><value>Wat neemt de ruimte in?</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Schijfgebruik</value></data>
+  <data name="SpaceUp" xml:space="preserve"><value>Omhoog</value></data>
+  <data name="SpaceStop" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="SpaceAgain" xml:space="preserve"><value>Opnieuw lezen</value></data>
+  <data name="SpaceBusy" xml:space="preserve"><value>{0} in {1} bestanden, nog bezig…</value></data>
+  <data name="SpaceDone" xml:space="preserve"><value>{0} in {1} bestanden</value></data>
+  <data name="SpaceHint" xml:space="preserve"><value>Dubbelklik opent een map. Er wordt alleen gelezen en niets gewist. Bestanden die alleen in de cloud staan tellen niet mee; beveiligde systeemmappen ontbreken.</value></data>
+  <data name="ItemRulesMenu" xml:space="preserve"><value>Alleen tonen wanneer…</value></data>
+  <data name="ItemRulesTitle" xml:space="preserve"><value>{0} alleen tonen wanneer</value></data>
+  <data name="ItemRulesHint" xml:space="preserve"><value>Zonder voorwaarde is het pictogram er altijd. Verborgen pictogrammen vind je terug met een rechtsklik op het midden.</value></data>
+  <data name="ItemsHidden" xml:space="preserve"><value>Nu verborgen ({0})</value></data>
+  <data name="DriveRun" xml:space="preserve"><value>Starten bij insteken</value></data>
+  <data name="DriveRunNone" xml:space="preserve"><value>Niets</value></data>
+  <data name="PageReminders" xml:space="preserve"><value>Herinneringen</value></data>
+  <data name="Storms" xml:space="preserve"><value>Noodweer</value></data>
+  <data name="StormsOn" xml:space="preserve"><value>Officiële waarschuwingen van de Duitse weerdienst</value></data>
+  <data name="StormsHint" xml:space="preserve"><value>GirAncora vraagt de DWD elke tien minuten en stuurt je plaats {0}, afgerond op ca. 1 km.</value></data>
+  <data name="StormsNotHere" xml:space="preserve"><value>Alleen voor plaatsen in Duitsland. De plaats stel je in onder Weer.</value></data>
+  <data name="StormLevel" xml:space="preserve"><value>Waarschuwen vanaf niveau</value></data>
+  <data name="Storm1" xml:space="preserve"><value>Weerwaarschuwing</value></data>
+  <data name="Storm2" xml:space="preserve"><value>Opvallend weer</value></data>
+  <data name="Storm3" xml:space="preserve"><value>Noodweer</value></data>
+  <data name="Storm4" xml:space="preserve"><value>Extreem noodweer</value></data>
+  <data name="StormSource" xml:space="preserve"><value>Bron: Deutscher Wetterdienst</value></data>
+  <data name="QuietStorm" xml:space="preserve"><value>Extreem noodweer ook melden bij “Niet storen”</value></data>
+  <data name="Holidays" xml:space="preserve"><value>Feestdagen en schoolvakanties (Duitsland)</value></data>
+  <data name="HolidayState" xml:space="preserve"><value>Deelstaat</value></data>
+  <data name="HolidayNone" xml:space="preserve"><value>geen feestdagen</value></data>
+  <data name="SchoolBreaks" xml:space="preserve"><value>Ook schoolvakanties</value></data>
+  <data name="SchoolBreaksHint" xml:space="preserve"><value>Feestdagen worden berekend. Schoolvakanties haalt GirAncora om de twee weken van openholidaysapi.org (ODbL); alleen de deelstaat wordt verzonden. Beide staan in de agenda.</value></data>
+  <data name="Birthdays" xml:space="preserve"><value>Verjaardagen</value></data>
+  <data name="BirthdaysEdit" xml:space="preserve"><value>Verjaardagen bewerken…</value></data>
+  <data name="BirthdayNotice" xml:space="preserve"><value>Op de dag zelf herinneren</value></data>
+  <data name="BirthdayAhead" xml:space="preserve"><value>Ook … dagen ervoor (0 = nee)</value></data>
+  <data name="BirthdayTurns" xml:space="preserve"><value>{0} wordt {1}</value></data>
+  <data name="BirthdayOf" xml:space="preserve"><value>Verjaardag: {0}</value></data>
+  <data name="BirthdayToday" xml:space="preserve"><value>Er is vandaag iemand jarig</value></data>
+  <data name="BirthdaySoon" xml:space="preserve"><value>Verjaardag over {0} dagen</value></data>
+  <data name="BirthdayClick" xml:space="preserve"><value>Klik om te zien wie.</value></data>
+  <data name="BirthdayImport" xml:space="preserve"><value>Importeren uit .vcf…</value></data>
+  <data name="BirthdayFound" xml:space="preserve"><value>{0} verjaardagen geïmporteerd</value></data>
+  <data name="BirthdayDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="BirthdayMonth" xml:space="preserve"><value>Maand</value></data>
+  <data name="BirthdayYear" xml:space="preserve"><value>Jaar</value></data>
+  <data name="BirthdayBad" xml:space="preserve"><value>Vul naam, dag en maand in; het jaar mag ontbreken.</value></data>
+  <data name="BirthdayHint" xml:space="preserve"><value>De lijst hoort bij je dockinstellingen en staat onversleuteld in je gegevensmap. Contacten uit Outlook, iCloud of Google kun je daar als .vcf opslaan.</value></data>
+  <data name="Countdown" xml:space="preserve"><value>Aftellen</value></data>
+  <data name="CountdownDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="CountdownYearly" xml:space="preserve"><value>Elk jaar</value></data>
+  <data name="CountdownUnset" xml:space="preserve"><value>Klik om een dag te kiezen</value></data>
+  <data name="CountdownDays" xml:space="preserve"><value>over {0} dagen</value></data>
+  <data name="CountdownPast" xml:space="preserve"><value>{0} dagen geleden</value></data>
+  <data name="CountdownUnit" xml:space="preserve"><value>dagen</value></data>
+  <data name="CountdownOne" xml:space="preserve"><value>dag</value></data>
+  <data name="CountdownAgo" xml:space="preserve"><value>dagen geleden</value></data>
+  <data name="BackupRemind" xml:space="preserve"><value>Aan de back-up herinneren</value></data>
+  <data name="BackupAfter" xml:space="preserve"><value>na {0} dagen zonder dit station</value></data>
+  <data name="BackupDue" xml:space="preserve"><value>Back-up te laat</value></data>
+  <data name="BackupDueText" xml:space="preserve"><value>“{0}” was al {1} dagen niet aangesloten.</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Melden als Windows voor updates opnieuw wil opstarten</value></data>
+  <data name="RestartDue" xml:space="preserve"><value>Windows wil opnieuw opstarten</value></data>
+  <data name="RestartDueText" xml:space="preserve"><value>Updates zijn pas na een herstart klaar. Klik om Windows Update te openen.</value></data>
+  <data name="GalleryApple" xml:space="preserve"><value>Apple</value></data>
+  <data name="DesignWin1" xml:space="preserve"><value>Windows 1.0</value></data>
+  <data name="DesignVistaBasic" xml:space="preserve"><value>Windows Vista Basic</value></data>
+  <data name="DesignWin8" xml:space="preserve"><value>Windows 8/8.1</value></data>
+  <data name="DesignWin10" xml:space="preserve"><value>Windows 10</value></data>
+  <data name="DesignPhone7" xml:space="preserve"><value>Windows Phone 7</value></data>
+  <data name="DesignPhone8" xml:space="preserve"><value>Windows Phone 8</value></data>
+  <data name="DesignSystem7" xml:space="preserve"><value>Mac System 7</value></data>
+  <data name="DesignRhapsody" xml:space="preserve"><value>Rhapsody</value></data>
+  <data name="DesignOS2" xml:space="preserve"><value>OS/2 Warp</value></data>
+  <data name="DesignSynthwave" xml:space="preserve"><value>Synthwave</value></data>
+  <data name="DesignBrushed" xml:space="preserve"><value>Geborsteld metaal</value></data>
+  <data name="DesignLiquidPhone" xml:space="preserve"><value>Zoals iOS (Liquid Glass)</value></data>
+  <data name="ShapeHalf" xml:space="preserve"><value>Halve cirkel</value></data>
+  <data name="HalfSide" xml:space="preserve"><value>Halve cirkel wijst</value></data>
+  <data name="SideUp" xml:space="preserve"><value>Omhoog</value></data>
+  <data name="SideDown" xml:space="preserve"><value>Omlaag</value></data>
+  <data name="SideLeft" xml:space="preserve"><value>Links</value></data>
+  <data name="SideRight" xml:space="preserve"><value>Rechts</value></data>
+  <data name="IconPack" xml:space="preserve"><value>Pictogrampakket</value></data>
+  <data name="PackNone" xml:space="preserve"><value>Eigen pictogrammen van de programma's</value></data>
+  <data name="PackLines" xml:space="preserve"><value>Lijnen</value></data>
+  <data name="PackFlat" xml:space="preserve"><value>Kleurig, vlak</value></data>
+  <data name="PackGlass" xml:space="preserve"><value>Glas</value></data>
+  <data name="PackPixel" xml:space="preserve"><value>Pixels</value></data>
+  <data name="LiveBack" xml:space="preserve"><value>Bewegende achtergrond</value></data>
+  <data name="LiveNone" xml:space="preserve"><value>Geen</value></data>
+  <data name="LiveGradient" xml:space="preserve"><value>Kleurverloop</value></data>
+  <data name="LiveStars" xml:space="preserve"><value>Sterren</value></data>
+  <data name="LiveWaves" xml:space="preserve"><value>Golven</value></data>
+  <data name="LiveNeon" xml:space="preserve"><value>Neonraster</value></data>
+  <data name="TouchHead" xml:space="preserve"><value>Aanraken en pen</value></data>
+  <data name="Grip" xml:space="preserve"><value>Greep aan de schermrand</value></data>
+  <data name="TouchPercent" xml:space="preserve"><value>Dockgrootte bij aanraken (%)</value></data>
+  <data name="NoteDraw" xml:space="preserve"><value>Tekenen</value></data>
+  <data name="NoteDrawHint" xml:space="preserve"><value>Teken hier met pen, vinger of muis. De gum of de rechtermuisknop wist een streep.</value></data>
+  <data name="NoteInkClear" xml:space="preserve"><value>Tekening verwijderen</value></data>
+  <data name="MostUsed" xml:space="preserve"><value>Meest gebruikt</value></data>
+  <data name="MostUsedEmpty" xml:space="preserve"><value>Nog leeg. Vanaf nu telt wat je met GirAncora start.</value></data>
+  <data name="MostUsedForget" xml:space="preserve"><value>Uit “Meest gebruikt” verwijderen</value></data>
+  <data name="MostUsedClear" xml:space="preserve"><value>Telling wissen</value></data>
+  <data name="MostUsedCleared" xml:space="preserve"><value>Telling gewist</value></data>
+  <data name="Projects" xml:space="preserve"><value>Projecten</value></data>
+  <data name="ProjectsEmpty" xml:space="preserve"><value>De gekozen mappen hebben geen submappen.</value></data>
+  <data name="ProjectsChoose" xml:space="preserve"><value>Kies de map met je projecten</value></data>
+  <data name="ProjectsAdd" xml:space="preserve"><value>Projectmap toevoegen…</value></data>
+  <data name="ProjectsRemove" xml:space="preserve"><value>Projectmap verwijderen</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Bladwijzers</value></data>
+  <data name="BookmarksOther" xml:space="preserve"><value>Andere bladwijzers</value></data>
+  <data name="BookmarksFrom" xml:space="preserve"><value>Bladwijzers uit</value></data>
+  <data name="BookmarksEmpty" xml:space="preserve"><value>Geen bladwijzers gevonden in Edge, Chrome, Vivaldi, Brave of Firefox.</value></data>
+  <data name="BookmarksFailed" xml:space="preserve"><value>De bladwijzers zijn nu niet leesbaar.</value></data>
+  <data name="FeatureRings" xml:space="preserve"><value>Ringen: meest gebruikt, projecten, bladwijzers</value></data>
+  <data name="FeaturesIcon" xml:space="preserve"><value>Pictogram “{0}” aan het dock toevoegen</value></data>
+  <data name="FeaturesTouch" xml:space="preserve"><value>Greep aan de rechterrand en een groter dock bij aanraken</value></data>
+  <data name="FeaturesMore" xml:space="preserve"><value>Wereldklok, systeembelasting, pomodoro, aftellen, plank en meer vind je in het menu van het midden onder Toevoegen.</value></data>
+  <data name="ManualMenu" xml:space="preserve"><value>Handleiding…</value></data>
+  <data name="ManualTitle" xml:space="preserve"><value>GirAncora – Handleiding</value></data>
+  <data name="ManualFind" xml:space="preserve"><value>In de handleiding zoeken</value></data>
+  <data name="ManualNothing" xml:space="preserve"><value>Niets gevonden</value></data>
+  <data name="PackSystem" xml:space="preserve"><value>Passend bij het ontwerp</value></data>
+  <data name="IconExport" xml:space="preserve"><value>Pictogrammen als afbeeldingen opslaan…</value></data>
+  <data name="IconExportDone" xml:space="preserve"><value>{0} pictogrammen opgeslagen:</value></data>
+  <data name="DesignWinMe" xml:space="preserve"><value>Windows Me</value></data>
+  <data name="DesignGnome" xml:space="preserve"><value>GNOME</value></data>
+  <data name="DesignPlasma" xml:space="preserve"><value>KDE Plasma</value></data>
+  <data name="DesignCosmic" xml:space="preserve"><value>COSMIC</value></data>
+  <data name="DesignUnity" xml:space="preserve"><value>Unity</value></data>
+  <data name="DesignCinnamon" xml:space="preserve"><value>Cinnamon</value></data>
+  <data name="DesignMate" xml:space="preserve"><value>MATE</value></data>
+  <data name="DesignLxde" xml:space="preserve"><value>LXDE</value></data>
+  <data name="DesignGnome2" xml:space="preserve"><value>GNOME 2</value></data>
+  <data name="DesignKde3" xml:space="preserve"><value>KDE 3</value></data>
+  <data name="DesignEnlightenment" xml:space="preserve"><value>Enlightenment</value></data>
+  <data name="DesignCde" xml:space="preserve"><value>CDE</value></data>
+  <data name="DesignOpenWindows" xml:space="preserve"><value>OpenWindows</value></data>
+  <data name="DesignIrix" xml:space="preserve"><value>IRIX</value></data>
+  <data name="DesignRiscOs" xml:space="preserve"><value>RISC OS</value></data>
+  <data name="DesignGem" xml:space="preserve"><value>GEM</value></data>
+  <data name="DesignPalm" xml:space="preserve"><value>Palm OS</value></data>
+  <data name="DesignSymbian" xml:space="preserve"><value>Symbian</value></data>
+  <data name="DesignWebOs" xml:space="preserve"><value>webOS</value></data>
+  <data name="DesignSteampunk" xml:space="preserve"><value>Steampunk</value></data>
+  <data name="DesignWinBob" xml:space="preserve"><value>Bob</value></data>
+  <data name="DesignWinPlus" xml:space="preserve"><value>Plus!</value></data>
+  <data name="DesignSkinPlayer" xml:space="preserve"><value>Mediaspeler jaren 90</value></data>
+  <data name="DesignWood" xml:space="preserve"><value>Hout</value></data>
+  <data name="DesignLeather" xml:space="preserve"><value>Leer</value></data>
+  <data name="DesignPaper" xml:space="preserve"><value>Papier</value></data>
+  <data name="DesignBrass" xml:space="preserve"><value>Messing</value></data>
+  <data name="DesignClockwork" xml:space="preserve"><value>Uurwerk</value></data>
+  <data name="DesignCompass" xml:space="preserve"><value>Kompas</value></data>
+  <data name="DesignVinyl" xml:space="preserve"><value>Grammofoonplaat</value></data>
+  <data name="DesignSciFi" xml:space="preserve"><value>Bedieningspaneel</value></data>
+  <data name="DesignNeonSign" xml:space="preserve"><value>Neonreclame</value></data>
+  <data name="DesignArcade" xml:space="preserve"><value>Speelhal</value></data>
+  <data name="DesignTube" xml:space="preserve"><value>Beeldbuis</value></data>
+  <data name="DesignPixelArt" xml:space="preserve"><value>Pixelwereld</value></data>
+  <data name="DesignCarnival" xml:space="preserve"><value>Carnaval</value></data>
+  <data name="GalleryLinux" xml:space="preserve"><value>Linux en Unix</value></data>
+  <data name="GalleryFantasy" xml:space="preserve"><value>Fantasie en ambacht</value></data>
+  <data name="PlainWindows" xml:space="preserve"><value>Vensters en menu's modern houden</value></data>
+  <data name="HoverMotion" xml:space="preserve"><value>Beweging bij aanwijzen</value></data>
+  <data name="MotionNone" xml:space="preserve"><value>geen</value></data>
+  <data name="MotionWiggle" xml:space="preserve"><value>wiebelt</value></data>
+  <data name="MotionBounce" xml:space="preserve"><value>stuitert</value></data>
+  <data name="MotionTurn" xml:space="preserve"><value>draait één keer</value></data>
+  <data name="DesignFade" xml:space="preserve"><value>Overvloeien tussen ontwerpen</value></data>
+  <data name="Splash" xml:space="preserve"><value>Startafbeelding tonen</value></data>
+  <data name="StartSound" xml:space="preserve"><value>Melodie bij het starten van GirAncora</value></data>
+  <data name="TimeTravel" xml:space="preserve"><value>Tijdreis</value></data>
+  <data name="TimePlay" xml:space="preserve"><value>Afspelen</value></data>
+  <data name="TimeStop" xml:space="preserve"><value>Pauze</value></data>
+  <data name="PageOverview" xml:space="preserve"><value>Overzicht</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Rechtsklik op een instelling om die favoriet te maken of te herstellen.</value></data>
+  <data name="Favorites" xml:space="preserve"><value>Favorieten</value></data>
+  <data name="FavoritesNone" xml:space="preserve"><value>Nog geen favorieten.</value></data>
+  <data name="FavoriteAdd" xml:space="preserve"><value>Aan favorieten toevoegen</value></data>
+  <data name="FavoriteRemove" xml:space="preserve"><value>Uit favorieten verwijderen</value></data>
+  <data name="ResetOne" xml:space="preserve"><value>Standaardwaarde herstellen</value></data>
+  <data name="RecentSettings" xml:space="preserve"><value>Onlangs gewijzigd</value></data>
+  <data name="RecentSettingsNone" xml:space="preserve"><value>Nog niets gewijzigd.</value></data>
+  <data name="ChangedSettings" xml:space="preserve"><value>Wijkt af van de standaard</value></data>
+  <data name="ChangedSettingsNone" xml:space="preserve"><value>Alles staat op standaard.</value></data>
+  <data name="OpenSetting" xml:space="preserve"><value>Wijzigen</value></data>
+  <data name="ValueOn" xml:space="preserve"><value>aan</value></data>
+  <data name="ValueOff" xml:space="preserve"><value>uit</value></data>
+  <data name="PreviewStart" xml:space="preserve"><value>Voorbeeld op het dock</value></data>
+  <data name="PreviewBefore" xml:space="preserve"><value>Voor tonen</value></data>
+  <data name="PreviewAfter" xml:space="preserve"><value>Na tonen</value></data>
+  <data name="GroupTime" xml:space="preserve"><value>Tijd en afspraken</value></data>
+  <data name="GroupFiles" xml:space="preserve"><value>Notities, bestanden, programma's</value></data>
+  <data name="GroupScreen" xml:space="preserve"><value>Scherm</value></data>
+  <data name="GroupDisplays" xml:space="preserve"><value>Meters</value></data>
+  <data name="WordsTimer" xml:space="preserve"><value>timer,wekker</value></data>
+  <data name="WordsTask" xml:space="preserve"><value>taak,todo</value></data>
+  <data name="WordsNote" xml:space="preserve"><value>notitie</value></data>
+  <data name="WordsQuiet" xml:space="preserve"><value>niet storen,stil</value></data>
+  <data name="WordsOff" xml:space="preserve"><value>uit,einde</value></data>
+  <data name="CommandTimer" xml:space="preserve"><value>Timer {0} starten</value></data>
+  <data name="CommandAlarm" xml:space="preserve"><value>Wekker op {0} zetten</value></data>
+  <data name="CommandNote" xml:space="preserve"><value>Notitieblaadje: {0}</value></data>
+  <data name="CommandQuiet" xml:space="preserve"><value>{0} niet storen</value></data>
+  <data name="CommandQuietOff" xml:space="preserve"><value>Niet storen beëindigen</value></data>
+  <data name="CommandDone" xml:space="preserve"><value>Klaar</value></data>
+  <data name="SearchHead" xml:space="preserve"><value>In het dock zoeken</value></data>
+  <data name="SearchCommands" xml:space="preserve"><value>Opdrachten en instellingen vinden</value></data>
+  <data name="SearchCommandsHint" xml:space="preserve"><value>Bijvoorbeeld: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
+  <data name="SearchWeb" xml:space="preserve"><value>Zoeken op internet met afkortingen (g Keulen)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Emoji's vinden en kopiëren (:lachen)</value></data>
+  <data name="SearchContacts" xml:space="preserve"><value>Contacten vinden (mail en telefoon)</value></data>
+  <data name="ContactsPath" xml:space="preserve"><value>vCard-bestand of map</value></data>
+  <data name="WebShortcuts" xml:space="preserve"><value>Afkortingen voor zoeken op internet</value></data>
+  <data name="DesignRotary" xml:space="preserve"><value>Draaischijf</value></data>
+  <data name="DesignLens" xml:space="preserve"><value>Cameralens</value></data>
+  <data name="DesignSpeedo" xml:space="preserve"><value>Snelheidsmeter</value></data>
+  <data name="DesignVault" xml:space="preserve"><value>Kluisdeur</value></data>
+  <data name="DesignRadar" xml:space="preserve"><value>Radarscherm</value></data>
+  <data name="DesignCoffee" xml:space="preserve"><value>Koffiekopje</value></data>
+  <data name="DesignRoulette" xml:space="preserve"><value>Roulette</value></data>
+  <data name="DesignRim" xml:space="preserve"><value>Lichtmetalen velg</value></data>
+  <data name="DesignDarts" xml:space="preserve"><value>Dartbord</value></data>
+  <data name="DesignDisco" xml:space="preserve"><value>Discobal</value></data>
+  <data name="DesignFootball" xml:space="preserve"><value>Voetbal</value></data>
+  <data name="DesignPizza" xml:space="preserve"><value>Pizza</value></data>
+  <data name="DesignAurora" xml:space="preserve"><value>Noorderlicht</value></data>
+  <data name="DesignUnderwater" xml:space="preserve"><value>Onder water</value></data>
+  <data name="DesignCologne" xml:space="preserve"><value>Keulen bij nacht</value></data>
+  <data name="DesignHamburg" xml:space="preserve"><value>Hamburg bij nacht</value></data>
+  <data name="DesignBerlin" xml:space="preserve"><value>Berlijn bij nacht</value></data>
+  <data name="DesignMunich" xml:space="preserve"><value>München bij nacht</value></data>
+  <data name="DesignFrankfurt" xml:space="preserve"><value>Frankfurt bij nacht</value></data>
+  <data name="DesignLondon" xml:space="preserve"><value>Londen bij nacht</value></data>
+  <data name="DesignParis" xml:space="preserve"><value>Parijs bij nacht</value></data>
+  <data name="DesignNewYork" xml:space="preserve"><value>New York bij nacht</value></data>
+  <data name="DesignTokyo" xml:space="preserve"><value>Tokio bij nacht</value></data>
+  <data name="DesignSydney" xml:space="preserve"><value>Sydney bij nacht</value></data>
+  <data name="DesignNorthSea" xml:space="preserve"><value>Noordzee</value></data>
+  <data name="DesignAlps" xml:space="preserve"><value>Alpen bij dageraad</value></data>
+  <data name="DesignSakura" xml:space="preserve"><value>Kersenbloesem</value></data>
+  <data name="DesignAutumn" xml:space="preserve"><value>Herfstbos</value></data>
+  <data name="DesignWinter" xml:space="preserve"><value>IJs en sneeuw</value></data>
+  <data name="DesignLavender" xml:space="preserve"><value>Lavendelveld</value></data>
+  <data name="DesignDosText" xml:space="preserve"><value>DOS-tekstmodus</value></data>
+  <data name="DesignWinNT4" xml:space="preserve"><value>Windows NT 4</value></data>
+  <data name="DesignAndroid" xml:space="preserve"><value>Android</value></data>
+  <data name="DesignChromeOs" xml:space="preserve"><value>ChromeOS</value></data>
+  <data name="DesignTeletext" xml:space="preserve"><value>Teletekst</value></data>
+  <data name="DesignPocketPc" xml:space="preserve"><value>Pocket PC</value></data>
+  <data name="DesignCalculator" xml:space="preserve"><value>Rekenmachine</value></data>
+  <data name="DesignCassette" xml:space="preserve"><value>Cassettedeck</value></data>
+  <data name="DesignTubeRadio" xml:space="preserve"><value>Buizenradio</value></data>
+  <data name="DesignNixie" xml:space="preserve"><value>Nixiebuizen</value></data>
+  <data name="DesignCircuit" xml:space="preserve"><value>Printplaat</value></data>
+  <data name="DesignEPaper" xml:space="preserve"><value>E-paper</value></data>
+  <data name="DesignStarChart" xml:space="preserve"><value>Sterrenkaart</value></data>
+  <data name="DesignMarble" xml:space="preserve"><value>Marmer</value></data>
+  <data name="DesignStainedGlass" xml:space="preserve"><value>Glas-in-lood</value></data>
+  <data name="DesignPorcelain" xml:space="preserve"><value>Porselein</value></data>
+  <data name="DesignCarbon" xml:space="preserve"><value>Koolstofvezel</value></data>
+  <data name="DesignDenim" xml:space="preserve"><value>Spijkerstof</value></data>
+  <data name="DesignCork" xml:space="preserve"><value>Prikbord</value></data>
+  <data name="DesignChalkboard" xml:space="preserve"><value>Schoolbord</value></data>
+  <data name="DesignSeventies" xml:space="preserve"><value>Behang uit de jaren 70</value></data>
+  <data name="DesignBlueprint" xml:space="preserve"><value>Blauwdruk</value></data>
+  <data name="DesignArtDeco" xml:space="preserve"><value>Art deco</value></data>
+  <data name="DesignComic" xml:space="preserve"><value>Strip</value></data>
+  <data name="DesignMosaic" xml:space="preserve"><value>Mozaïek</value></data>
+  <data name="DesignWatercolor" xml:space="preserve"><value>Aquarel</value></data>
+  <data name="DesignCrossStitch" xml:space="preserve"><value>Kruissteek</value></data>
+  <data name="DesignGraffiti" xml:space="preserve"><value>Graffiti</value></data>
+  <data name="DesignEasterEgg" xml:space="preserve"><value>Paasei</value></data>
+  <data name="DesignPumpkin" xml:space="preserve"><value>Halloweenpompoen</value></data>
+  <data name="DesignBauble" xml:space="preserve"><value>Kerstbal</value></data>
+  <data name="DesignNewYear" xml:space="preserve"><value>Oudejaarsavond</value></data>
+  <data name="DesignPride" xml:space="preserve"><value>Pride</value></data>
+  <data name="GalleryPlaces" xml:space="preserve"><value>Plaatsen en natuur</value></data>
+  <data name="GalleryThings" xml:space="preserve"><value>Voorwerpen en techniek</value></data>
+  <data name="GalleryArts" xml:space="preserve"><value>Materialen en kunst</value></data>
+  <data name="GalleryFeasts" xml:space="preserve"><value>Feesten</value></data>
+  <data name="Mixer" xml:space="preserve"><value>Volume per programma</value></data>
+  <data name="MixerDevice" xml:space="preserve"><value>Uitvoerapparaat</value></data>
+  <data name="MixerPrograms" xml:space="preserve"><value>Programma's</value></data>
+  <data name="MixerSystem" xml:space="preserve"><value>Systeemgeluiden</value></data>
+  <data name="MixerEmpty" xml:space="preserve"><value>Er speelt nu geen programma geluid af.</value></data>
+  <data name="MixerMute" xml:space="preserve"><value>Dempen</value></data>
+  <data name="MixerMuteHint" xml:space="preserve"><value>Vinkje = gedempt</value></data>
+  <data name="FeatureSound" xml:space="preserve"><value>Volume en uitvoerapparaat</value></data>
+  <data name="RingEmpty" xml:space="preserve"><value>Hier is nu niets.</value></data>
+  <data name="ReadText" xml:space="preserve"><value>Tekst van het scherm lezen</value></data>
+  <data name="ReadTextHint" xml:space="preserve"><value>Sleep een kader om de tekst. Esc breekt af.</value></data>
+  <data name="ReadTextDone" xml:space="preserve"><value>Gekopieerd: {0}</value></data>
+  <data name="ReadTextNone" xml:space="preserve"><value>Geen tekst herkend.</value></data>
+  <data name="ReadTextFailed" xml:space="preserve"><value>De tekstherkenning van Windows ontbreekt. Installeer die in Windows bij de opties van je taal.</value></data>
+  <data name="SeeThrough" xml:space="preserve"><value>Vensters doorzichtig maken</value></data>
+  <data name="SeeThroughFailed" xml:space="preserve"><value>Dit venster kan niet worden gewijzigd. Meestal draait het als administrator.</value></data>
+  <data name="SeeThroughReset" xml:space="preserve"><value>Alles weer normaal</value></data>
+  <data name="Desktops" xml:space="preserve"><value>Virtuele bureaubladen</value></data>
+  <data name="DesktopName" xml:space="preserve"><value>Bureaublad {0}</value></data>
+  <data name="DesktopNew" xml:space="preserve"><value>Nieuw bureaublad</value></data>
+  <data name="DesktopClose" xml:space="preserve"><value>Dit bureaublad sluiten</value></data>
+  <data name="RuleDesktop" xml:space="preserve"><value>Virtueel bureaublad</value></data>
+  <data name="RuleDesktopHint" xml:space="preserve"><value>Naam of nummer, meerdere scheiden met ; Beschikbaar: {0}</value></data>
+  <data name="FeatureTech" xml:space="preserve"><value>Techniek (GitHub, services, poorten, WSL, Docker, Git)</value></data>
+  <data name="GadgetSetup" xml:space="preserve"><value>Instellen…</value></data>
+  <data name="ToolCancelled" xml:space="preserve"><value>Geannuleerd</value></data>
+  <data name="GitHub" xml:space="preserve"><value>GitHub</value></data>
+  <data name="GitHubHint" xml:space="preserve"><value>Eén project per regel, bijvoorbeeld itmkoeln/GirAncora. Bij het openen van de ring wordt api.github.com gevraagd.</value></data>
+  <data name="GitHubToken" xml:space="preserve"><value>Eigen token (alleen voor privéprojecten)</value></data>
+  <data name="GitHubTokenHint" xml:space="preserve"><value>Liefst een alleen-lezen-token. Het wordt versleuteld op deze pc bewaard. Leeg = geen wijziging, “-” wist het.</value></data>
+  <data name="GitHubEmpty" xml:space="preserve"><value>Geen geldig project ingevoerd.</value></data>
+  <data name="GitHubMissing" xml:space="preserve"><value>niet gevonden of privé</value></data>
+  <data name="GitHubRunning" xml:space="preserve"><value>○ build bezig</value></data>
+  <data name="GitHubBuild" xml:space="preserve"><value>build</value></data>
+  <data name="GitHubIssues" xml:space="preserve"><value>{0} open</value></data>
+  <data name="GitHubLimit" xml:space="preserve"><value>Te veel aanvragen, probeer het later</value></data>
+  <data name="GitHubDenied" xml:space="preserve"><value>Token geweigerd</value></data>
+  <data name="GitHubOffline" xml:space="preserve"><value>geen antwoord</value></data>
+  <data name="Services" xml:space="preserve"><value>Windows-services</value></data>
+  <data name="ServicesHint" xml:space="preserve"><value>Deze services staan in de ring. Windows vraagt om beheerdersrechten als je ze start of stopt.</value></data>
+  <data name="ServiceRunning" xml:space="preserve"><value>actief, klik stopt</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>gestopt, klik start</value></data>
+  <data name="ServiceBusy" xml:space="preserve"><value>verandert</value></data>
+  <data name="ServiceStarting" xml:space="preserve"><value>{0} wordt gestart</value></data>
+  <data name="ServiceStopping" xml:space="preserve"><value>{0} wordt gestopt</value></data>
+  <data name="NetInfo" xml:space="preserve"><value>Netwerkinfo</value></data>
+  <data name="NetComputer" xml:space="preserve"><value>Computernaam</value></data>
+  <data name="NetGateway" xml:space="preserve"><value>Router</value></data>
+  <data name="Ports" xml:space="preserve"><value>Poorten in gebruik</value></data>
+  <data name="PortsEmpty" xml:space="preserve"><value>Behalve Windows wacht geen programma op verbindingen.</value></data>
+  <data name="WslEmpty" xml:space="preserve"><value>WSL is niet ingesteld.</value></data>
+  <data name="DockerEmpty" xml:space="preserve"><value>Docker draait niet of heeft geen containers.</value></data>
+  <data name="GitStatus" xml:space="preserve"><value>Git-status</value></data>
+  <data name="GitEmpty" xml:space="preserve"><value>Geen Git-project in de projectmappen</value></data>
+  <data name="GitChanged" xml:space="preserve"><value>{0} gewijzigd</value></data>
+  <data name="GitClean" xml:space="preserve"><value>schoon</value></data>
+  <data name="GroupTech" xml:space="preserve"><value>Techniek</value></data>
+  <data name="GroupTools" xml:space="preserve"><value>Hulpmiddelen</value></data>
+  <data name="FeatureTools" xml:space="preserve"><value>Hulpmiddelen (wachtwoord, QR-code, stopwatch, loep, omrekenen en meer)</value></data>
+  <data name="Password" xml:space="preserve"><value>Wachtwoordgenerator</value></data>
+  <data name="PasswordLength" xml:space="preserve"><value>Lengte</value></data>
+  <data name="PasswordDigits" xml:space="preserve"><value>Cijfers</value></data>
+  <data name="PasswordSigns" xml:space="preserve"><value>Speciale tekens</value></data>
+  <data name="PasswordClear" xml:space="preserve"><value>Geen tekens die op elkaar lijken (l, I, 1, O, 0)</value></data>
+  <data name="PasswordCopied" xml:space="preserve"><value>Gekopieerd, over 30 seconden weer weg</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>GirAncora bewaart het wachtwoord nergens en houdt het uit de klembordgeschiedenis.</value></data>
+  <data name="QrCode" xml:space="preserve"><value>QR-code</value></data>
+  <data name="QrText" xml:space="preserve"><value>Tekst of link</value></data>
+  <data name="QrWifi" xml:space="preserve"><value>Wifi voor gasten</value></data>
+  <data name="QrWifiName" xml:space="preserve"><value>Naam van het wifi</value></data>
+  <data name="QrWifiKey" xml:space="preserve"><value>Wifi-sleutel (wordt niet bewaard)</value></data>
+  <data name="QrTooLong" xml:space="preserve"><value>De tekst is te lang voor een QR-code.</value></data>
+  <data name="QrSave" xml:space="preserve"><value>Als PNG opslaan…</value></data>
+  <data name="Stopwatch" xml:space="preserve"><value>Stopwatch</value></data>
+  <data name="StopwatchRound" xml:space="preserve"><value>Ronde</value></data>
+  <data name="StopwatchReset" xml:space="preserve"><value>Wissen</value></data>
+  <data name="StopwatchPause" xml:space="preserve"><value>Pauze</value></data>
+  <data name="TeaTimer" xml:space="preserve"><value>Thee en keuken</value></data>
+  <data name="TeaPresets" xml:space="preserve"><value>Groene thee 2; Zwarte thee 4; Kruidenthee 8; Zacht ei 5; Hard ei 10; Pasta 9; Pizza 12</value></data>
+  <data name="TeaHint" xml:space="preserve"><value>Eén regel per timer: naam en minuten, bijvoorbeeld “Rijst 12” of “Espresso 0:25”.</value></data>
+  <data name="PowerTimer" xml:space="preserve"><value>Na een tijd uitschakelen</value></data>
+  <data name="PowerSleep" xml:space="preserve"><value>Slaapstand</value></data>
+  <data name="PowerHibernate" xml:space="preserve"><value>Sluimerstand</value></data>
+  <data name="PowerIn" xml:space="preserve"><value>Over minuten</value></data>
+  <data name="PowerAt" xml:space="preserve"><value>Om</value></data>
+  <data name="PowerNone" xml:space="preserve"><value>Niets gepland</value></data>
+  <data name="PowerLater" xml:space="preserve"><value>15 minuten later</value></data>
+  <data name="PowerHint" xml:space="preserve"><value>Eén minuut ervoor kun je in een melding annuleren. Programma's met niet-opgeslagen werk houden het uitschakelen tegen.</value></data>
+  <data name="Terminal" xml:space="preserve"><value>Snelle terminal</value></data>
+  <data name="Magnifier" xml:space="preserve"><value>Schermloep</value></data>
+  <data name="Palette" xml:space="preserve"><value>Kleurenpalet</value></data>
+  <data name="PaletteHint" xml:space="preserve"><value>Klik kopieert een kleur en gebruikt die als achtergrond, rechtsklik als tekstkleur.</value></data>
+  <data name="PalettePick" xml:space="preserve"><value>Kleur opnemen</value></data>
+  <data name="PaletteContrast" xml:space="preserve"><value>Contrast {0} : 1, {1}</value></data>
+  <data name="PaletteLarge" xml:space="preserve"><value>alleen voor grote tekst</value></data>
+  <data name="PaletteWeak" xml:space="preserve"><value>te zwak om te lezen</value></data>
+  <data name="Converter" xml:space="preserve"><value>Omrekenen</value></data>
+  <data name="ConverterUnits" xml:space="preserve"><value>Eenheden</value></data>
+  <data name="ConverterKinds" xml:space="preserve"><value>Lengte, Gewicht, Volume, Oppervlakte, Snelheid, Temperatuur, Gegevens, Tijd, Druk, Energie, Vermogen</value></data>
+  <data name="ConverterWeek" xml:space="preserve"><value>Week {0}, dag {1} van het jaar</value></data>
+  <data name="ConverterDays" xml:space="preserve"><value>Dagen ertussen: {0}</value></data>
+  <data name="ConverterCountry" xml:space="preserve"><value>Land en landnummer</value></data>
+  <data name="ConverterCountryHint" xml:space="preserve"><value>Land of +49</value></data>
+  <data name="TextCount" xml:space="preserve"><value>Woorden en tekens tellen</value></data>
+  <data name="TextCountResult" xml:space="preserve"><value>{0} woorden, {1} tekens, {2} zonder spaties, {3} regels, ca. {4} min leestijd</value></data>
+  <data name="TextCountPaste" xml:space="preserve"><value>Plakken</value></data>
+  <data name="Subnet" xml:space="preserve"><value>Subnetcalculator</value></data>
+  <data name="SubnetHint" xml:space="preserve"><value>Adres met lengte of masker, bijvoorbeeld 10.0.0.5/20 of 10.0.0.5 255.255.240.0</value></data>
+  <data name="SubnetWrong" xml:space="preserve"><value>Geen geldig IPv4-adres met netwerk</value></data>
+  <data name="SubnetNet" xml:space="preserve"><value>Netwerk</value></data>
+  <data name="SubnetMask" xml:space="preserve"><value>Masker</value></data>
+  <data name="SubnetWild" xml:space="preserve"><value>Wildcard</value></data>
+  <data name="SubnetFirst" xml:space="preserve"><value>Eerste</value></data>
+  <data name="SubnetLast" xml:space="preserve"><value>Laatste</value></data>
+  <data name="SubnetHosts" xml:space="preserve"><value>Hosts</value></data>
+  <data name="CheatSheet" xml:space="preserve"><value>Spiekbriefje</value></data>
+  <data name="CheatHint" xml:space="preserve"><value>Sneltoetsen en notities per programma. Opent bij het programma dat net vooraan stond.</value></data>
+  <data name="CheatWindows" xml:space="preserve"><value>Win+E  Verkenner; Win+D  Bureaublad tonen; Win+L  Vergrendelen; Win+I  Instellingen; Win+V  Klembordgeschiedenis; Win+Shift+S  Schermafbeelding; Win+Pijl  Venster vastklikken; Win+Shift+Pijl  Venster naar andere monitor; Win+Tab  Taakweergave; Win+Ctrl+Pijl  Bureaublad wisselen; Win+P  Beeldschermen; Win+.  Emoji's; Win+X  Snelmenu; Ctrl+Shift+Esc  Taakbeheer; Alt+F4  Sluiten; F2  Naam wijzigen</value></data>
+  <data name="GroupDay" xml:space="preserve"><value>Dag en alledaags</value></data>
+  <data name="FeatureDay" xml:space="preserve"><value>Dag en alledaags (dagoverzicht, gewoontes, termijnen, pakketten en meer)</value></data>
+  <data name="DayOverview" xml:space="preserve"><value>Dagoverzicht</value></data>
+  <data name="DayEmpty" xml:space="preserve"><value>Voor vandaag is niets gepland.</value></data>
+  <data name="DayAuto" xml:space="preserve"><value>Tonen bij de eerste aanmelding van de dag</value></data>
+  <data name="OwnBirthday" xml:space="preserve"><value>Gefeliciteerd!</value></data>
+  <data name="OwnBirthdayText" xml:space="preserve"><value>GirAncora wenst je een prachtige dag.</value></data>
+  <data name="OwnBirthdayTell" xml:space="preserve"><value>Mij op mijn verjaardag feliciteren</value></data>
+  <data name="WeekReview" xml:space="preserve"><value>Weekoverzicht</value></data>
+  <data name="WeekTasks" xml:space="preserve"><value>Taken gedaan: {0}</value></data>
+  <data name="WeekEvents" xml:space="preserve"><value>Afspraken: {0}</value></data>
+  <data name="WeekAuto" xml:space="preserve"><value>Vrijdags vanzelf tonen</value></data>
+  <data name="DayRing" xml:space="preserve"><value>Dagring</value></data>
+  <data name="Habits" xml:space="preserve"><value>Gewoontes</value></data>
+  <data name="HabitsHint" xml:space="preserve"><value>Eén gewoonte per regel, hoogstens 12, bijvoorbeeld “Wandelen” of “Woordjes”.</value></data>
+  <data name="HabitsLive" xml:space="preserve"><value>{0} van {1} vandaag</value></data>
+  <data name="HabitsStreak" xml:space="preserve"><value>{0} dagen op rij</value></data>
+  <data name="HabitsWeek" xml:space="preserve"><value>Laatste zeven dagen</value></data>
+  <data name="WorkEnd" xml:space="preserve"><value>Einde van de werkdag</value></data>
+  <data name="WorkEndOn" xml:space="preserve"><value>Aan het einde van de werkdag herinneren</value></data>
+  <data name="WorkEndLeft" xml:space="preserve"><value>nog {0}</value></data>
+  <data name="WorkEndNow" xml:space="preserve"><value>Tijd om naar huis te gaan!</value></data>
+  <data name="WorkEndOpen" xml:space="preserve"><value>Vandaag nog open: {0} taken. Morgen is er weer een dag.</value></data>
+  <data name="WorkEndText" xml:space="preserve"><value>Fijne avond.</value></data>
+  <data name="Water" xml:space="preserve"><value>Water drinken</value></data>
+  <data name="WaterLive" xml:space="preserve"><value>{0} van {1} glazen</value></data>
+  <data name="WaterDone" xml:space="preserve"><value>Gehaald: {0} glazen</value></data>
+  <data name="WaterTime" xml:space="preserve"><value>Tijd voor een glas, tot nu toe {0} van {1}. Een klik telt het.</value></data>
+  <data name="WaterGoal" xml:space="preserve"><value>Glazen per dag</value></data>
+  <data name="WaterEvery" xml:space="preserve"><value>Herinneren na minuten (0 = nooit)</value></data>
+  <data name="Deadlines" xml:space="preserve"><value>Termijnen en bonnen</value></data>
+  <data name="DeadlineHint" xml:space="preserve"><value>Contracten, abonnementen, garanties: GirAncora herinnert je op tijd, een dag ervoor en op de dag zelf.</value></data>
+  <data name="DeadlineName" xml:space="preserve"><value>Waarvoor?</value></data>
+  <data name="DeadlineEnd" xml:space="preserve"><value>Einde</value></data>
+  <data name="DeadlineLeft" xml:space="preserve"><value>Nog</value></data>
+  <data name="DeadlineDays" xml:space="preserve"><value>{0} dagen</value></data>
+  <data name="DeadlineBefore" xml:space="preserve"><value>Dagen vooraf herinneren</value></data>
+  <data name="DeadlineFile" xml:space="preserve"><value>Bon…</value></data>
+  <data name="DeadlineOpen" xml:space="preserve"><value>Bon tonen</value></data>
+  <data name="DeadlineGone" xml:space="preserve"><value>Het bestand is er niet meer.</value></data>
+  <data name="DeadlineAdd" xml:space="preserve"><value>Toevoegen</value></data>
+  <data name="Parcels" xml:space="preserve"><value>Pakketten</value></data>
+  <data name="ParcelsHint" xml:space="preserve"><value>Per regel dienst, nummer en eventueel een naam, bijvoorbeeld “DHL 00340434161094 Schoenen”. Een klik opent de pagina van de dienst; GirAncora vraagt zelf niets op. Diensten: {0}</value></data>
+  <data name="Flashcards" xml:space="preserve"><value>Leerkaartjes</value></data>
+  <data name="FlashcardsHint" xml:space="preserve"><value>Eén regel per kaart: vraag = antwoord, bijvoorbeeld “het anker = l’ancora”.</value></data>
+  <data name="FlashcardTurn" xml:space="preserve"><value>Omdraaien</value></data>
+  <data name="FlashcardYes" xml:space="preserve"><value>Geweten</value></data>
+  <data name="FlashcardNo" xml:space="preserve"><value>Niet geweten</value></data>
+  <data name="FlashcardsNone" xml:space="preserve"><value>Nog geen kaartjes. Voer ze in onder “Instellen”.</value></data>
+  <data name="FlashcardsDone" xml:space="preserve"><value>Klaar voor vandaag.</value></data>
+  <data name="FlashcardsLeft" xml:space="preserve"><value>vandaag nog {0}, in totaal {1}</value></data>
+  <data name="Budget" xml:space="preserve"><value>Huishoudboekje</value></data>
+  <data name="BudgetAmount" xml:space="preserve"><value>Bedrag</value></data>
+  <data name="BudgetWhat" xml:space="preserve"><value>Waarvoor</value></data>
+  <data name="BudgetOut" xml:space="preserve"><value>Uitgave</value></data>
+  <data name="BudgetIn" xml:space="preserve"><value>Inkomst</value></data>
+  <data name="BudgetSum" xml:space="preserve"><value>Inkomsten {0}, uitgaven {1}, over {2}</value></data>
+  <data name="StudyTime" xml:space="preserve"><value>Studietijd</value></data>
+  <data name="StudyHint" xml:space="preserve"><value>Kies of typ een vak en start.</value></data>
+  <data name="StudyDefault" xml:space="preserve"><value>Aan het studeren</value></data>
+  <data name="StudyStop" xml:space="preserve"><value>Stoppen</value></data>
+  <data name="StudySum" xml:space="preserve"><value>vandaag {0}, week {1}</value></data>
+  <data name="Shopping" xml:space="preserve"><value>Boodschappenlijst</value></data>
+  <data name="ShoppingHint" xml:space="preserve"><value>Eén regel per artikel. De lijst staat ook bij je taken; maak hem in de gegevensmap of Nextcloud om hem te delen.</value></data>
+  <data name="ShoppingAdd" xml:space="preserve"><value>Toevoegen…</value></data>
+  <data name="Advent" xml:space="preserve"><value>Adventskalender</value></data>
+  <data name="AdventEarly" xml:space="preserve"><value>Nog niet!</value></data>
+  <data name="AdventHint" xml:space="preserve"><value>Elke dag één deurtje; gemiste mag je inhalen.</value></data>
+  <data name="AdventWait" xml:space="preserve"><value>Nog {0} dagen tot het eerste deurtje.</value></data>
+  <data name="BatteryCare" xml:space="preserve"><value>Batterijverzorging</value></data>
+  <data name="BatteryCareOn" xml:space="preserve"><value>Melden bij 80% en bij 20%</value></data>
+  <data name="BatteryCareHint" xml:space="preserve"><value>Tussen 20 en 80% veroudert een batterij het langzaamst.</value></data>
+  <data name="BatteryCareFull" xml:space="preserve"><value>{0}% geladen, de stekker mag eruit.</value></data>
+  <data name="BatteryCareLow" xml:space="preserve"><value>Nog maar {0}%, laad op.</value></data>
+  <data name="BatteryCareReport" xml:space="preserve"><value>Windows-rapport openen</value></data>
+  <data name="BatteryCareNone" xml:space="preserve"><value>Deze pc heeft geen batterij.</value></data>
+  <data name="GroupPresent" xml:space="preserve"><value>Presenteren en bediening</value></data>
+  <data name="FeaturePresent" xml:space="preserve"><value>Presenteren en bediening (presentatiemodus, tekenen, spotlight, schakelaars en meer)</value></data>
+  <data name="Presenting" xml:space="preserve"><value>Presentatiemodus</value></data>
+  <data name="PresentingOn" xml:space="preserve"><value>Afspraken, taken, notities en meldingen zijn verborgen.</value></data>
+  <data name="PresentingOff" xml:space="preserve"><value>Alles is weer zichtbaar.</value></data>
+  <data name="ShowKeys" xml:space="preserve"><value>Toetsen tonen</value></data>
+  <data name="ShowKeysOn" xml:space="preserve"><value>Alleen toetscombinaties verschijnen, nooit getypte tekst.</value></data>
+  <data name="Sketch" xml:space="preserve"><value>Op het scherm tekenen</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>Slepen tekent, met Shift wordt het een pijl. 1–5 kleur, + en - breedte, Backspace verwijdert de laatste streek, Ctrl+C kopieert, Esc stopt</value></data>
+  <data name="Spotlight" xml:space="preserve"><value>Spotlight</value></data>
+  <data name="PointerHalo" xml:space="preserve"><value>Muisaanwijzer markeren</value></data>
+  <data name="BigCountdown" xml:space="preserve"><value>Grote aftelklok</value></data>
+  <data name="BigCountdownText" xml:space="preserve"><value>Tekst eronder, bijv. “Zo terug”</value></data>
+  <data name="Signs" xml:space="preserve"><value>Speciale tekens</value></data>
+  <data name="SignsHint" xml:space="preserve"><value>Gescheiden door spaties of regels. Een klik in de ring kopieert.</value></data>
+  <data name="Switches" xml:space="preserve"><value>Schakelaars</value></data>
+  <data name="SwitchDark" xml:space="preserve"><value>Donkere modus van Windows</value></data>
+  <data name="SwitchAwake" xml:space="preserve"><value>Pc wakker houden</value></data>
+  <data name="SwitchCaps" xml:space="preserve"><value>Caps Lock melden</value></data>
+  <data name="CapsOn" xml:space="preserve"><value>Caps Lock aan</value></data>
+  <data name="CapsOff" xml:space="preserve"><value>Caps Lock uit</value></data>
+  <data name="Panic" xml:space="preserve"><value>Noodknop</value></data>
+  <data name="GuestMode" xml:space="preserve"><value>Gastmodus</value></data>
+  <data name="GuestNone" xml:space="preserve"><value>Sta eerst pictogrammen toe: rechtsklik op een pictogram, “In gastmodus tonen”.</value></data>
+  <data name="GuestAllow" xml:space="preserve"><value>In gastmodus tonen</value></data>
+  <data name="GuestEnter" xml:space="preserve"><value>Gastmodus inschakelen</value></data>
+  <data name="GuestLeave" xml:space="preserve"><value>Gastmodus verlaten</value></data>
+  <data name="GuestOn" xml:space="preserve"><value>Gastmodus aan</value></data>
+  <data name="GuestOff" xml:space="preserve"><value>Gastmodus uit</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Groep vergrendelen</value></data>
+  <data name="LockOpen" xml:space="preserve"><value>Groep “{0}” openen</value></data>
+  <data name="DockLocked" xml:space="preserve"><value>Dock vergrendelen: niets verschuift per ongeluk</value></data>
+  <data name="FlickLaunch" xml:space="preserve"><value>Rechterknop van het midden naar een pictogram slepen start het</value></data>
+  <data name="DwellClick" xml:space="preserve"><value>Klik door stilstaan na tienden van een seconde (0 = uit)</value></data>
+  <data name="Running" xml:space="preserve"><value>Lopende programma's</value></data>
+  <data name="RunningEmpty" xml:space="preserve"><value>Er draait geen programma met een venster.</value></data>
+  <data name="Browsers" xml:space="preserve"><value>Browsers en profielen</value></data>
+  <data name="BrowsersEmpty" xml:space="preserve"><value>Geen bekende browser gevonden.</value></data>
+  <data name="Templates" xml:space="preserve"><value>Bestandssjablonen</value></data>
+  <data name="TemplatesHint" xml:space="preserve"><value>Kies de map met sjablonen</value></data>
+  <data name="TemplatesEmpty" xml:space="preserve"><value>De sjabloonmap is leeg.</value></data>
+  <data name="ClosedApps" xml:space="preserve"><value>Onlangs gesloten</value></data>
+  <data name="ClosedAppsEmpty" xml:space="preserve"><value>Er is nog niets gesloten.</value></data>
+  <data name="OfficeRecent" xml:space="preserve"><value>Recente Office-bestanden</value></data>
+  <data name="OfficeRecentEmpty" xml:space="preserve"><value>Geen Office-bestanden gevonden.</value></data>
+  <data name="MailDraft" xml:space="preserve"><value>Mailconcept</value></data>
+  <data name="MailDraftHint" xml:space="preserve"><value>Per regel: naam; adres; onderwerp; tekst. Een klik opent het concept in je mailprogramma.</value></data>
+  <data name="SendKeys" xml:space="preserve"><value>Sneltoetsen versturen</value></data>
+  <data name="SendKeysHint" xml:space="preserve"><value>Per regel naam = toetsen, bijvoorbeeld “Nieuw tabblad = Ctrl+T”. De toetsen gaan naar het programma dat vooraan staat.</value></data>
+  <data name="ItemMore" xml:space="preserve"><value>Meer eigenschappen</value></data>
+  <data name="ItemMoreMenu" xml:space="preserve"><value>Meer eigenschappen…</value></data>
+  <data name="ItemMoreHint" xml:space="preserve"><value>Doelen zijn programma's, bestanden, mappen of webadressen. Leeg = zoals voorheen.</value></data>
+  <data name="CtrlTarget" xml:space="preserve"><value>Ctrl+klik opent</value></data>
+  <data name="MiddleTarget" xml:space="preserve"><value>Middelklik opent</value></data>
+  <data name="BadgeSign" xml:space="preserve"><value>Teken op het pictogram</value></data>
+  <data name="BrowserFor" xml:space="preserve"><value>Openen met</value></data>
+  <data name="BrowserDefault" xml:space="preserve"><value>Standaardbrowser</value></data>
+  <data name="AsUser" xml:space="preserve"><value>Als andere gebruiker uitvoeren</value></data>
+  <data name="AsList" xml:space="preserve"><value>Als lijst openen</value></data>
+  <data name="GroupTint" xml:space="preserve"><value>Groepskleur</value></data>
+  <data name="TintNone" xml:space="preserve"><value>Geen</value></data>
+  <data name="GapMenu" xml:space="preserve"><value>Scheidingslijn</value></data>
+  <data name="GapLine" xml:space="preserve"><value>Lijn tonen</value></data>
+  <data name="TemplateMenu" xml:space="preserve"><value>Nieuw dock van sjabloon</value></data>
+  <data name="TemplateDone" xml:space="preserve"><value>Dock “{0}” gemaakt</value></data>
+  <data name="TemplateOffice" xml:space="preserve"><value>Kantoor</value></data>
+  <data name="TemplateAdmin" xml:space="preserve"><value>Beheer</value></data>
+  <data name="TemplateDev" xml:space="preserve"><value>Ontwikkeling</value></data>
+  <data name="TemplateSchool" xml:space="preserve"><value>School en studie</value></data>
+  <data name="TemplateShow" xml:space="preserve"><value>Presenteren</value></data>
+  <data name="TemplateManage" xml:space="preserve"><value>Computerbeheer</value></data>
+  <data name="ShapeHoneycomb" xml:space="preserve"><value>Honingraat</value></data>
+  <data name="ShapeSquare" xml:space="preserve"><value>Vierkant</value></data>
+  <data name="ShapeQuarter" xml:space="preserve"><value>Kwartcirkel</value></data>
+  <data name="ShapeBar" xml:space="preserve"><value>Balk</value></data>
+  <data name="HubTask" xml:space="preserve"><value>Volgende taak in het midden</value></data>
+  <data name="HubClick" xml:space="preserve"><value>Klik op het midden</value></data>
+  <data name="HubClickAuto" xml:space="preserve"><value>Zoals voorheen (sluit of zoekt)</value></data>
+  <data name="HubClickSettings" xml:space="preserve"><value>Instellingen openen</value></data>
+  <data name="HubWheel" xml:space="preserve"><value>Muiswiel boven het midden</value></data>
+  <data name="HubWheelRotate" xml:space="preserve"><value>Dock draaien</value></data>
+  <data name="HubWheelVolume" xml:space="preserve"><value>Volume</value></data>
+  <data name="HubImage" xml:space="preserve"><value>Eigen afbeelding in het midden</value></data>
+  <data name="GroupHover" xml:space="preserve"><value>Groepen openen als de muis erop rust</value></data>
+  <data name="NetSpeed" xml:space="preserve"><value>Internetsnelheid</value></data>
+  <data name="SpeedStart" xml:space="preserve"><value>Meten</value></data>
+  <data name="SpeedHint" xml:space="preserve"><value>Meet de download van GitHub, hoogstens 50 MB per keer. Alleen het resultaat wordt bewaard.</value></data>
+  <data name="ScreenTime" xml:space="preserve"><value>Schermtijd</value></data>
+  <data name="ScreenTimeOn" xml:space="preserve"><value>Schermtijd tellen</value></data>
+  <data name="ScreenTimeClear" xml:space="preserve"><value>Alles wissen</value></data>
+  <data name="ScreenTimeHint" xml:space="preserve"><value>Telt alleen welk programma vooraan staat terwijl je actief bent. De cijfers blijven 60 dagen op deze pc.</value></data>
+  <data name="SunMoon" xml:space="preserve"><value>Zon en maan</value></data>
+  <data name="MoonPhases" xml:space="preserve"><value>Nieuwe maan, wassende sikkel, eerste kwartier, wassende maan, volle maan, afnemende maan, laatste kwartier, afnemende sikkel</value></data>
+  <data name="MoonLit" xml:space="preserve"><value>{0}% verlicht</value></data>
+  <data name="MoonFull" xml:space="preserve"><value>Volle maan op {0}</value></data>
+  <data name="MoonNew" xml:space="preserve"><value>Nieuwe maan op {0}</value></data>
+  <data name="SunNoPlace" xml:space="preserve"><value>Voor de zon is een plaats nodig: Instellingen &gt; Weer, agenda.</value></data>
+  <data name="SunNever" xml:space="preserve"><value>Vandaag gaat de zon hier niet op of onder.</value></data>
+  <data name="SunTimes" xml:space="preserve"><value>Zonsopgang {0}, zonsondergang {1}, daglengte {2}</value></data>
+  <data name="SunLonger" xml:space="preserve"><value>Morgen {0} minuten langer licht</value></data>
+  <data name="SunShorter" xml:space="preserve"><value>Morgen {0} minuten korter licht</value></data>
+  <data name="Pollen" xml:space="preserve"><value>Pollen (Duitsland)</value></data>
+  <data name="PollenKinds" xml:space="preserve"><value>Hazelaar, els, es, berk, grassen, rogge, bijvoet, ambrosia</value></data>
+  <data name="PollenLevels" xml:space="preserve"><value>geen, zeer laag, laag, laag tot gemiddeld, gemiddeld, gemiddeld tot hoog, hoog</value></data>
+  <data name="PollenSource" xml:space="preserve"><value>Bron: Deutscher Wetterdienst (CC BY 4.0). De regio blijft op deze pc.</value></data>
+  <data name="Rates" xml:space="preserve"><value>Wisselkoersen</value></data>
+  <data name="RatesSource" xml:space="preserve"><value>Referentiekoersen van de Europese Centrale Bank, 90 dagen, eens per werkdag</value></data>
+  <data name="RainRadar" xml:space="preserve"><value>Regenradar (Duitsland)</value></data>
+  <data name="RadarAhead" xml:space="preserve"><value>verwachting</value></data>
+  <data name="RadarSource" xml:space="preserve"><value>Bron: Deutscher Wetterdienst (CC BY 4.0). Heel Duitsland wordt geladen, je plaats wordt niet verzonden.</value></data>
+  <data name="WeatherPlaces" xml:space="preserve"><value>Weer elders</value></data>
+  <data name="WeatherPlacesHint" xml:space="preserve"><value>Eén plaats per regel, bijvoorbeeld Lissabon. De plaatsen, afgerond op ca. 1 km, gaan naar MET Norway als je de ring opent.</value></data>
+  <data name="WeatherPlacesNone" xml:space="preserve"><value>Geen van de plaatsen is bekend.</value></data>
+  <data name="FeatureMedia" xml:space="preserve"><value>Media (spellen, radio, slaaptimer, spraakmemo, OBS)</value></data>
+  <data name="Games" xml:space="preserve"><value>Spellen</value></data>
+  <data name="GamesEmpty" xml:space="preserve"><value>Geen spellen van Steam, Epic of GOG gevonden.</value></data>
+  <data name="Radio" xml:space="preserve"><value>Internetradio</value></data>
+  <data name="RadioHint" xml:space="preserve"><value>Per regel naam = adres van de zender (http of https, bijvoorbeeld een MP3-stream).</value></data>
+  <data name="RadioStop" xml:space="preserve"><value>Uitzetten</value></data>
+  <data name="RadioFailed" xml:space="preserve"><value>De zender kan niet worden afgespeeld.</value></data>
+  <data name="SleepTimer" xml:space="preserve"><value>Slaaptimer</value></data>
+  <data name="SleepMinutes" xml:space="preserve"><value>{0} minuten</value></data>
+  <data name="SleepSet" xml:space="preserve"><value>Muziek uit over {0} minuten</value></data>
+  <data name="VoiceMemo" xml:space="preserve"><value>Spraakmemo</value></data>
+  <data name="MemoFolder" xml:space="preserve"><value>Spraakmemo's</value></data>
+  <data name="MemoOn" xml:space="preserve"><value>Opname loopt, klik nogmaals om op te slaan.</value></data>
+  <data name="MemoFailed" xml:space="preserve"><value>Geen microfoon of toegang geblokkeerd</value></data>
+  <data name="ObsHint" xml:space="preserve"><value>Adres van OBS. Zet het in OBS aan onder Hulpmiddelen &gt; WebSocket-serverinstellingen.</value></data>
+  <data name="ObsPassword" xml:space="preserve"><value>Serverwachtwoord</value></data>
+  <data name="ObsPasswordHint" xml:space="preserve"><value>Versleuteld op deze pc bewaard. “-” wist het.</value></data>
+  <data name="ObsEmpty" xml:space="preserve"><value>OBS Studio antwoordt niet.</value></data>
+  <data name="ObsRecord" xml:space="preserve"><value>Opname</value></data>
+  <data name="ObsStream" xml:space="preserve"><value>Stream</value></data>
+  <data name="LiveMusic" xml:space="preserve"><value>Muziekvisualisatie</value></data>
+  <data name="LiveCover" xml:space="preserve"><value>Albumhoes</value></data>
+  <data name="NoteCheck" xml:space="preserve"><value>Afvinklijst</value></data>
+  <data name="NotePicture" xml:space="preserve"><value>Afbeelding invoegen…</value></data>
+  <data name="NotePictureDrop" xml:space="preserve"><value>Afbeelding verwijderen</value></data>
+  <data name="NoteProgram" xml:space="preserve"><value>Alleen tonen met {0}</value></data>
+  <data name="FeatureSafety" xml:space="preserve"><value>Veiligheid en overzicht (camera, veiligheidscontrole, eigen verbindingen)</value></data>
+  <data name="CameraMic" xml:space="preserve"><value>Camera en microfoon</value></data>
+  <data name="Camera" xml:space="preserve"><value>Camera</value></data>
+  <data name="Microphone" xml:space="preserve"><value>Microfoon</value></data>
+  <data name="CameraUsed" xml:space="preserve"><value>{0} gebruikt de camera</value></data>
+  <data name="MicUsed" xml:space="preserve"><value>{0} gebruikt de microfoon</value></data>
+  <data name="CaptureNone" xml:space="preserve"><value>Niemand luistert of kijkt mee</value></data>
+  <data name="CaptureNow" xml:space="preserve"><value>nu</value></data>
+  <data name="MicOn" xml:space="preserve"><value>Microfoon aan</value></data>
+  <data name="MicOff" xml:space="preserve"><value>Microfoon gedempt</value></data>
+  <data name="SecurityCheck" xml:space="preserve"><value>Veiligheidscontrole</value></data>
+  <data name="CheckBad" xml:space="preserve"><value>controleren</value></data>
+  <data name="CheckUnknown" xml:space="preserve"><value>geen gegevens</value></data>
+  <data name="CheckVirus" xml:space="preserve"><value>Virusbescherming</value></data>
+  <data name="CheckFirewall" xml:space="preserve"><value>Firewall</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Windows-updates</value></data>
+  <data name="CheckUac" xml:space="preserve"><value>Gebruikersaccountbeheer</value></data>
+  <data name="CheckDisk" xml:space="preserve"><value>Versleutelde schijf</value></data>
+  <data name="CheckSecureBoot" xml:space="preserve"><value>Secure Boot</value></data>
+  <data name="CheckHint" xml:space="preserve"><value>GirAncora toont alleen wat Windows zelf meldt en verandert niets.</value></data>
+  <data name="NetLog" xml:space="preserve"><value>Eigen verbindingen</value></data>
+  <data name="NetLogHint" xml:space="preserve"><value>Elke webserver waarmee GirAncora sinds de start contact had. Netwerkstations en de korte controle van je servers tellen niet mee.</value></data>
+  <data name="NetLogEmpty" xml:space="preserve"><value>Geen verbinding sinds de start.</value></data>
+  <data name="UsageStats" xml:space="preserve"><value>Gebruik</value></data>
+  <data name="UsageNone" xml:space="preserve"><value>Nog niets geteld. Hiervoor moet het pictogram “Meest gebruikt” in een dock staan.</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Starts vanuit het dock; oudere tellen steeds minder. Blijft op deze pc.</value></data>
+  <data name="DockPicture" xml:space="preserve"><value>Dock als afbeelding kopiëren</value></data>
+  <data name="DockPictureDone" xml:space="preserve"><value>Afbeelding op het klembord</value></data>
+  <data name="DockPrint" xml:space="preserve"><value>Dock afdrukken</value></data>
+  <data name="SafeStartQuestion" xml:space="preserve"><value>GirAncora is onlangs vastgelopen. Het uiterlijk terugzetten? Je pictogrammen en docks blijven.</value></data>
+  <data name="IconMaker" xml:space="preserve"><value>Pictogram ontwerpen</value></data>
+  <data name="IconMakerMenu" xml:space="preserve"><value>Pictogram ontwerpen…</value></data>
+  <data name="IconSign" xml:space="preserve"><value>Teken of emoji</value></data>
+  <data name="IconForm" xml:space="preserve"><value>Vorm</value></data>
+  <data name="IconColors" xml:space="preserve"><value>Kleuren</value></data>
+  <data name="IconInk" xml:space="preserve"><value>Tekstkleur</value></data>
+  <data name="IconRound" xml:space="preserve"><value>Afgerond</value></data>
+  <data name="IconBare" xml:space="preserve"><value>Alleen teken</value></data>
+  <data name="Swing" xml:space="preserve"><value>Dock schommelt bij verplaatsen</value></data>
+  <data name="Orbit" xml:space="preserve"><value>Pictogrammen draaien in rust om het midden</value></data>
+  <data name="HandCursor" xml:space="preserve"><value>Handje boven pictogrammen</value></data>
+  <data name="SoundFolder" xml:space="preserve"><value>Eigen geluiden</value></data>
+  <data name="SoundFolderPick" xml:space="preserve"><value>Map kiezen…</value></data>
+  <data name="SoundFolderHint" xml:space="preserve"><value>Map met open.wav, close.wav, click.wav, turn.wav, timer.wav, start.wav</value></data>
+  <data name="FeaturePlaces" xml:space="preserve"><value>Thuis, werk, onderweg (FRITZ!Box, helpdesk, wifi, resolutie)</value></data>
+  <data name="FritzOpen" xml:space="preserve"><value>Interface openen</value></data>
+  <data name="FritzHint" xml:space="preserve"><value>Alleen de FRITZ!Box in je thuisnetwerk (fritz.box) wordt gevraagd, zonder wachtwoord.</value></data>
+  <data name="FritzOnline" xml:space="preserve"><value>verbonden met internet</value></data>
+  <data name="FritzOffline" xml:space="preserve"><value>niet verbonden</value></data>
+  <data name="FritzSince" xml:space="preserve"><value>sinds {0} dagen, {1} u, {2} min</value></data>
+  <data name="FritzMissing" xml:space="preserve"><value>Geen FRITZ!Box gevonden, of “Statusinformatie via UPnP” staat daar uit.</value></data>
+  <data name="HelpDesk" xml:space="preserve"><value>Helpdesk</value></data>
+  <data name="HelpProfile" xml:space="preserve"><value>Pc-profiel kopiëren</value></data>
+  <data name="HelpProfileDone" xml:space="preserve"><value>Profiel op het klembord</value></data>
+  <data name="HelpDrives" xml:space="preserve"><value>Netwerkstations opnieuw verbinden</value></data>
+  <data name="HelpDrivesNone" xml:space="preserve"><value>Geen netwerkstations ingesteld</value></data>
+  <data name="HelpDrivesDone" xml:space="preserve"><value>{0} van {1} stations verbonden</value></data>
+  <data name="HelpPolicy" xml:space="preserve"><value>Beleid bijwerken</value></data>
+  <data name="HelpPolicyDone" xml:space="preserve"><value>Beleid is actueel</value></data>
+  <data name="HelpPolicyFailed" xml:space="preserve"><value>Het beleid kon niet worden bijgewerkt.</value></data>
+  <data name="HelpPassword" xml:space="preserve"><value>Wanneer verloopt mijn wachtwoord?</value></data>
+  <data name="HelpPasswordLocal" xml:space="preserve"><value>Dit account hoort bij geen domein.</value></data>
+  <data name="HelpPasswordNever" xml:space="preserve"><value>Het wachtwoord verloopt niet.</value></data>
+  <data name="HelpPasswordUntil" xml:space="preserve"><value>Geldig tot {0}, nog {1} dagen</value></data>
+  <data name="HelpPrinters" xml:space="preserve"><value>Printers</value></data>
+  <data name="HelpNet" xml:space="preserve"><value>Netwerkstatus</value></data>
+  <data name="HelpRemote" xml:space="preserve"><value>Hulp op afstand</value></data>
+  <data name="HelpUser" xml:space="preserve"><value>Gebruiker</value></data>
+  <data name="HelpModel" xml:space="preserve"><value>Apparaat</value></data>
+  <data name="HelpFree" xml:space="preserve"><value>{0} van {1} GB vrij</value></data>
+  <data name="HelpScreen" xml:space="preserve"><value>Scherm</value></data>
+  <data name="HelpUptime" xml:space="preserve"><value>Actief sinds</value></data>
+  <data name="Announcements" xml:space="preserve"><value>Mededelingen</value></data>
+  <data name="AnnounceHint" xml:space="preserve"><value>Pad of https-adres van een tekstbestand, bijvoorbeeld met IT-storingen en termijnen. GirAncora kijkt elke tien minuten en meldt nieuws.</value></data>
+  <data name="AnnounceNone" xml:space="preserve"><value>Geen mededelingen</value></data>
+  <data name="AnnounceNoText" xml:space="preserve"><value>Op het adres staat een webpagina in plaats van een tekstbestand.</value></data>
+  <data name="WifiProfiles" xml:space="preserve"><value>Bekende wifi-netwerken</value></data>
+  <data name="WifiEmpty" xml:space="preserve"><value>Geen wifi-apparaat of geen bekende netwerken</value></data>
+  <data name="WifiJoining" xml:space="preserve"><value>Verbinden met {0}</value></data>
+  <data name="Commute" xml:space="preserve"><value>Routes met verkeer</value></data>
+  <data name="CommuteHint" xml:space="preserve"><value>Per regel naam = start &gt; bestemming, bijvoorbeeld “Werk = Keulen &gt; Bonn”. Een klik opent Google Maps in de browser.</value></data>
+  <data name="ScreenMode" xml:space="preserve"><value>Resolutie en verversingssnelheid</value></data>
+  <data name="ScreenModeKeep" xml:space="preserve"><value>Deze instelling houden? Terug over {0} seconden.</value></data>
+  <data name="ScreenModeYes" xml:space="preserve"><value>Behouden</value></data>
+  <data name="ScreenModeFailed" xml:space="preserve"><value>Dat kan de monitor niet.</value></data>
+  <data name="StateTravel" xml:space="preserve"><value>Reismodus (spaart stroom)</value></data>
+  <data name="StateSaveLow" xml:space="preserve"><value>Sparen onder 20% batterij</value></data>
+  <data name="StateLiving" xml:space="preserve"><value>Huiskamerweergave (groot)</value></data>
+  <data name="StateOffline" xml:space="preserve"><value>Offline melden</value></data>
+  <data name="OfflineNow" xml:space="preserve"><value>Geen netwerk</value></data>
+  <data name="OnlineAgain" xml:space="preserve"><value>Weer online</value></data>
+  <data name="ServerPause" xml:space="preserve"><value>Onderhoud: 4 uur niet controleren</value></data>
+  <data name="RdpView" xml:space="preserve"><value>Weergave van de verbinding</value></data>
+  <data name="RdpDefault" xml:space="preserve"><value>Zoals in Windows ingesteld</value></data>
+  <data name="RdpFull" xml:space="preserve"><value>Volledig scherm</value></data>
+  <data name="RdpAll" xml:space="preserve"><value>Alle monitoren</value></data>
+  <data name="LeftHanded" xml:space="preserve"><value>Linkshandig: vensters links van het dock openen</value></data>
+  <data name="LabelPercent" xml:space="preserve"><value>Grootte van bijschriften (%)</value></data>
+  <data name="FeatureDesk" xml:space="preserve"><value>Meldingen en besprekingen</value></data>
+  <data name="NoticeLog" xml:space="preserve"><value>Meldingengeschiedenis</value></data>
+  <data name="NoticeNew" xml:space="preserve"><value>{0} nieuw</value></data>
+  <data name="NoticeLater" xml:space="preserve"><value>Over 15 minuten</value></data>
+  <data name="NoticeAgain" xml:space="preserve"><value>Komt over 15 minuten terug</value></data>
+  <data name="NoticeHint" xml:space="preserve"><value>Meldingen van GirAncora sinds de start. Meldingen van andere programma's mag alleen Windows zelf lezen.</value></data>
+  <data name="OwnNotices" xml:space="preserve"><value>Meldingen in de stijl van het dock tonen</value></data>
+  <data name="Meeting" xml:space="preserve"><value>Bespreking</value></data>
+  <data name="MeetingIn" xml:space="preserve"><value>over {0} min</value></data>
+  <data name="MeetingNone" xml:space="preserve"><value>Geen afspraak met tijd in zicht.</value></data>
+  <data name="MeetingNote" xml:space="preserve"><value>Notitie maken</value></data>
+  <data name="MeetingAuto" xml:space="preserve"><value>Automatisch</value></data>
+  <data name="MeetingLayout" xml:space="preserve"><value>5 minuten ervoor schikken</value></data>
+  <data name="MeetingNoLayout" xml:space="preserve"><value>Geen indeling</value></data>
+  <data name="MeetingHide" xml:space="preserve"><value>Presentatiemodus bij onlinevergaderingen</value></data>
+  <data name="MeetingGap" xml:space="preserve"><value>Waarschuwen als afspraken zonder pauze volgen</value></data>
+  <data name="MeetingTight" xml:space="preserve"><value>Daarna nauwelijks pauze</value></data>
+  <data name="MeetingTightText" xml:space="preserve"><value>Eindigt {0}, volgende om {1}: {2}</value></data>
+  <data name="SnapZones" xml:space="preserve"><value>Vensters schikken</value></data>
+  <data name="ZoneLeft" xml:space="preserve"><value>Linkerhelft</value></data>
+  <data name="ZoneRight" xml:space="preserve"><value>Rechterhelft</value></data>
+  <data name="ZoneThird1" xml:space="preserve"><value>Linker derde</value></data>
+  <data name="ZoneThird2" xml:space="preserve"><value>Middelste derde</value></data>
+  <data name="ZoneThird3" xml:space="preserve"><value>Rechter derde</value></data>
+  <data name="ZoneMiddle" xml:space="preserve"><value>Midden</value></data>
+  <data name="ZoneTop" xml:space="preserve"><value>Boven</value></data>
+  <data name="ZoneBottom" xml:space="preserve"><value>Onder</value></data>
+  <data name="ZoneTile" xml:space="preserve"><value>Alles naast elkaar</value></data>
+  <data name="ZoneStack" xml:space="preserve"><value>Alles trapsgewijs</value></data>
+  <data name="ZoneBack" xml:space="preserve"><value>Vorige schikking</value></data>
+  <data name="CopyPath" xml:space="preserve"><value>Pad kopiëren</value></data>
+  <data name="Checksum" xml:space="preserve"><value>Controlesom</value></data>
+  <data name="ChecksumDone" xml:space="preserve"><value>SHA-256 gekopieerd</value></data>
+  <data name="ChecksumCompare" xml:space="preserve"><value>Vergelijken met…</value></data>
+  <data name="ChecksumSame" xml:space="preserve"><value>klopt</value></data>
+  <data name="ChecksumDifferent" xml:space="preserve"><value>klopt niet</value></data>
+  <data name="MailFiles" xml:space="preserve"><value>Per mail versturen</value></data>
+  <data name="MailFilesPaste" xml:space="preserve"><value>De bestanden staan op het klembord: voeg ze met Ctrl+V toe aan de nieuwe mail.</value></data>
+  <data name="PdfTool" xml:space="preserve"><value>Pdf samenvoegen en splitsen</value></data>
+  <data name="PdfHint" xml:space="preserve"><value>Sleep pdf-bestanden hierheen of op het pictogram. Alles gebeurt op deze pc, de originelen blijven ongemoeid.</value></data>
+  <data name="PdfMerge" xml:space="preserve"><value>Alles samenvoegen…</value></data>
+  <data name="PdfPages" xml:space="preserve"><value>Pagina's</value></data>
+  <data name="PdfTake" xml:space="preserve"><value>Eruit halen…</value></data>
+  <data name="PdfLocked" xml:space="preserve"><value>Het pdf-bestand is met een wachtwoord beveiligd.</value></data>
+  <data name="PdfBroken" xml:space="preserve"><value>Het pdf-bestand is beschadigd of de pagina's bestaan niet.</value></data>
+  <data name="DoorUnknown" xml:space="preserve"><value>Dit commando ken ik niet</value></data>
+  <data name="DoorMissing" xml:space="preserve"><value>Niet in het dock: {0}</value></data>
+  <data name="DoorQuestion" xml:space="preserve"><value>Een link wil iets uit het dock starten:\n\n{0}\n\nStarten?</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>girancora://-links accepteren</value></data>
+  <data name="SelfTest" xml:space="preserve"><value>Zelftest</value></data>
+  <data name="SelfTestHint" xml:space="preserve"><value>Controleert GirAncora op deze pc. Er wordt niets verzonden.</value></data>
+  <data name="TestSystem" xml:space="preserve"><value>{0}, .NET {1}</value></data>
+  <data name="TestScreens" xml:space="preserve"><value>Schermen: {0}</value></data>
+  <data name="TestFolder" xml:space="preserve"><value>Gegevensmap beschrijfbaar: {0}</value></data>
+  <data name="TestConfig" xml:space="preserve"><value>Opgeslagen dock leesbaar</value></data>
+  <data name="TestBackups" xml:space="preserve"><value>Back-ups: {0}</value></data>
+  <data name="TestTargets" xml:space="preserve"><value>Doelen van de items: {0}</value></data>
+  <data name="TestAllFound" xml:space="preserve"><value>alles gevonden</value></data>
+  <data name="TestKeys" xml:space="preserve"><value>Elders gebruikte sneltoetsen: {0}</value></data>
+  <data name="TestAllFree" xml:space="preserve"><value>geen</value></data>
+  <data name="TestErrors" xml:space="preserve"><value>Fouten in de laatste 7 dagen: {0}</value></data>
+  <data name="TestMemory" xml:space="preserve"><value>Geheugen: {0} MB, één beeld in {1} ms</value></data>
+  <data name="TestStart" xml:space="preserve"><value>Start met Windows: {0}</value></data>
+  <data name="TestYes" xml:space="preserve"><value>ja</value></data>
+  <data name="TestNo" xml:space="preserve"><value>nee</value></data>
+  <data name="TestLinks" xml:space="preserve"><value>girancora://-links zijn aangemeld</value></data>
+  <data name="Journal" xml:space="preserve"><value>24 uur lang een logboek voor probleemoplossing schrijven</value></data>
+  <data name="JournalHint" xml:space="preserve"><value>Blijft op deze pc en noemt geen programma's, bestanden of taken. “Probleem melden” toont het voordat je iets verstuurt.</value></data>
+  <data name="Extensions" xml:space="preserve"><value>Extensies</value></data>
+  <data name="ExtensionsEmpty" xml:space="preserve"><value>Geen gegevens. Rechtsklik &gt; “Instellen…” opent de map met een voorbeeld.</value></data>
+  <data name="ExtensionBroken" xml:space="preserve"><value>{0}.json is niet leesbaar</value></data>
+  <data name="ExtensionQuestion" xml:space="preserve"><value>“{0}” wil openen:\n\n{1}\n\nOpenen?</value></data>
+  <data name="AdoptMenu" xml:space="preserve"><value>Overnemen van taakbalk, Startmenu…</value></data>
+  <data name="Adopt" xml:space="preserve"><value>Programma's overnemen</value></data>
+  <data name="AdoptHint" xml:space="preserve"><value>Kopieert de snelkoppelingen naar het dock; taakbalk en Startmenu blijven zoals ze zijn. Kies voor een ander dockprogramma de map met zijn snelkoppelingen.</value></data>
+  <data name="AdoptSources" xml:space="preserve"><value>Taakbalk;Startmenu;Bureaublad;Map kiezen…</value></data>
+  <data name="AdoptNone" xml:space="preserve"><value>Hier staan geen snelkoppelingen.</value></data>
+  <data name="AdoptAdd" xml:space="preserve"><value>Overnemen</value></data>
+  <data name="TaskRank" xml:space="preserve"><value>Prioriteit</value></data>
+  <data name="TaskRanks" xml:space="preserve"><value>Geen;Hoog;Gemiddeld;Laag</value></data>
+  <data name="TaskSteps" xml:space="preserve"><value>Stappen</value></data>
+  <data name="TaskStepNew" xml:space="preserve"><value>Nieuwe stap</value></data>
+  <data name="TaskStepHint" xml:space="preserve"><value>Del verwijdert de gekozen stap.</value></data>
+  <data name="TaskNotes" xml:space="preserve"><value>Notitie</value></data>
+  <data name="TaskListColor" xml:space="preserve"><value>Kleur van de lijst…</value></data>
+  <data name="TaskListNoColor" xml:space="preserve"><value>Kleur verwijderen</value></data>
+  <data name="TopicTour" xml:space="preserve"><value>Nieuw per thema</value></data>
+  <data name="TopicOn" xml:space="preserve"><value>Dit thema inschakelen</value></data>
+  <data name="TopicAdd" xml:space="preserve"><value>Passende pictogrammen als groep in het dock zetten</value></data>
+  <data name="TopicLooks" xml:space="preserve"><value>Meer dan 100 nieuwe ontwerpen</value></data>
+  <data name="TopicLooksText" xml:space="preserve"><value>Oude systemen, steden bij nacht, materialen, seizoenen. Vensters en menu's gaan mee als je wilt. Te vinden onder Instellingen &gt; Uiterlijk.</value></data>
+  <data name="TopicSearch" xml:space="preserve"><value>Zoeken met opdrachten</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Typ gewoon: “timer 5 thee”, “notitie melk”, “g weer” voor zoeken op internet of “:lachen” voor een emoji.</value></data>
+  <data name="TopicSound" xml:space="preserve"><value>Geluid en scherm</value></data>
+  <data name="TopicSoundText" xml:space="preserve"><value>Volume per programma, uitvoerapparaat wisselen, tekst van het scherm lezen, vensters doorzichtig maken.</value></data>
+  <data name="TopicTools" xml:space="preserve"><value>Kleine hulpjes</value></data>
+  <data name="TopicToolsText" xml:space="preserve"><value>QR-codes, stopwatch, wachtwoorden, omrekenen, loep, kleurenpalet, spiekbriefjes en meer, alles zonder internet.</value></data>
+  <data name="TopicDay" xml:space="preserve"><value>Je dag</value></data>
+  <data name="TopicDayText" xml:space="preserve"><value>Dagring, gewoontes, tijd per project, leerkaartjes, pakketten, contracten met termijnen.</value></data>
+  <data name="TopicRings" xml:space="preserve"><value>Meer ringen en vormen</value></data>
+  <data name="TopicRingsText" xml:space="preserve"><value>Lopende programma's, browsers met profielen, onlangs gesloten. Het dock kan ook een honingraat, raster, kwartcirkel of balk zijn.</value></data>
+  <data name="TopicMedia" xml:space="preserve"><value>Media en notities</value></data>
+  <data name="TopicMediaText" xml:space="preserve"><value>Radio, spellen, OBS, slaaptimer. Notities kunnen vinkjes, afbeeldingen en een vast programma hebben.</value></data>
+  <data name="TopicDesk" xml:space="preserve"><value>Meldingen en besprekingen</value></data>
+  <data name="TopicDeskText" xml:space="preserve"><value>Geschiedenis van meldingen, besprekingen voorbereiden, vensters op helften en derden zetten.</value></data>
+  <data name="TopicPresent" xml:space="preserve"><value>Presenteren en gasten</value></data>
+  <data name="TopicPresentText" xml:space="preserve"><value>Op het scherm tekenen, spotlight, toetsen tonen, grote aftelklok, gastmodus en vergrendelde groepen.</value></data>
+  <data name="TopicTech" xml:space="preserve"><value>Techniek</value></data>
+  <data name="TopicTechText" xml:space="preserve"><value>Services, poorten, netwerk, GitHub, Docker, WSL en eigen gegevens uit JSON-bestanden.</value></data>
+  <data name="TopicSafety" xml:space="preserve"><value>Veiligheid</value></data>
+  <data name="TopicSafetyText" xml:space="preserve"><value>Wie camera en microfoon gebruikt, veiligheidsoverzicht, elke verbinding van GirAncora, noodknop.</value></data>
+  <data name="TopicPlaces" xml:space="preserve"><value>Thuis, werk, onderweg</value></data>
+  <data name="TopicPlacesText" xml:space="preserve"><value>FRITZ!Box, zelfhulp voor collega's, mededelingen, wifi-profielen, weg naar het werk, resolutie wijzigen.</value></data>
+  <data name="TopicLinks" xml:space="preserve"><value>Links en opdrachten</value></data>
+  <data name="TopicLinksText" xml:space="preserve"><value>Andere programma's en webpagina's kunnen het dock tonen of een timer zetten. Voordat een link iets start, wordt het je gevraagd.</value></data>
+  <data name="ItemExplorer" xml:space="preserve"><value>Verkenner</value></data>
+  <data name="ItemNotepad" xml:space="preserve"><value>Kladblok</value></data>
+  <data name="ItemCalculator" xml:space="preserve"><value>Rekenmachine</value></data>
+  <data name="ItemTaskManager" xml:space="preserve"><value>Taakbeheer</value></data>
+  <data name="ItemCmd" xml:space="preserve"><value>Opdrachtprompt</value></data>
+  <data name="ItemRemoteDesktop" xml:space="preserve"><value>Extern bureaublad</value></data>
+  <data name="ItemServerManager" xml:space="preserve"><value>Serverbeheer</value></data>
+  <data name="ItemAdministration" xml:space="preserve"><value>Beheer</value></data>
+  <data name="ItemComputerManagement" xml:space="preserve"><value>Computerbeheer</value></data>
+  <data name="ItemServices" xml:space="preserve"><value>Services</value></data>
+  <data name="ItemEventViewer" xml:space="preserve"><value>Logboeken</value></data>
+  <data name="ItemDeviceManager" xml:space="preserve"><value>Apparaatbeheer</value></data>
+  <data name="ItemDiskManagement" xml:space="preserve"><value>Schijfbeheer</value></data>
+  <data name="ItemRegistry" xml:space="preserve"><value>Register-editor</value></data>
+  <data name="ItemControlPanel" xml:space="preserve"><value>Configuratiescherm</value></data>
+  <data name="ItemDesktop" xml:space="preserve"><value>Bureaublad</value></data>
+  <data name="ItemDocuments" xml:space="preserve"><value>Documenten</value></data>
+</root>

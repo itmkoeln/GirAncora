@@ -1733,6 +1733,35 @@
   <data name="TaskNotes" xml:space="preserve"><value>Not</value></data>
   <data name="TaskListColor" xml:space="preserve"><value>Liste rengi…</value></data>
   <data name="TaskListNoColor" xml:space="preserve"><value>Rengi kaldır</value></data>
+  <data name="TopicTour" xml:space="preserve"><value>Konulara göre yenilikler</value></data>
+  <data name="TopicOn" xml:space="preserve"><value>Bu konuyu aç</value></data>
+  <data name="TopicAdd" xml:space="preserve"><value>Uygun simgeleri grup olarak dock’a koy</value></data>
+  <data name="TopicLooks" xml:space="preserve"><value>100’den fazla yeni tasarım</value></data>
+  <data name="TopicLooksText" xml:space="preserve"><value>Eski sistemler, gece şehirler, malzemeler, mevsimler. İstersen pencereler ve menüler de uyar. Ayarlar &gt; Görünüm altında.</value></data>
+  <data name="TopicSearch" xml:space="preserve"><value>Komutlu arama</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Yazman yeter: “timer 5 çay”, “not süt”, web araması için “g hava” veya emoji için “:gül”.</value></data>
+  <data name="TopicSound" xml:space="preserve"><value>Ses ve ekran</value></data>
+  <data name="TopicSoundText" xml:space="preserve"><value>Program başına ses, çıkış aygıtını değiştirme, ekrandan metin okuma, saydam pencereler.</value></data>
+  <data name="TopicTools" xml:space="preserve"><value>Küçük yardımcılar</value></data>
+  <data name="TopicToolsText" xml:space="preserve"><value>QR kodları, kronometre, parolalar, dönüştürücü, büyüteç, renk paleti, kopya kâğıtları ve dahası, hepsi internetsiz.</value></data>
+  <data name="TopicDay" xml:space="preserve"><value>Günün</value></data>
+  <data name="TopicDayText" xml:space="preserve"><value>Gün halkası, alışkanlıklar, proje süresi, bilgi kartları, kargolar, süreli sözleşmeler.</value></data>
+  <data name="TopicRings" xml:space="preserve"><value>Daha çok halka ve şekil</value></data>
+  <data name="TopicRingsText" xml:space="preserve"><value>Çalışan programlar, profilli tarayıcılar, son kapatılanlar. Dock petek, ızgara, çeyrek daire veya çubuk da olabilir.</value></data>
+  <data name="TopicMedia" xml:space="preserve"><value>Medya ve notlar</value></data>
+  <data name="TopicMediaText" xml:space="preserve"><value>Radyo, oyunlar, OBS, uyku zamanlayıcısı. Notlarda işaret, resim ve sabit program olabilir.</value></data>
+  <data name="TopicDesk" xml:space="preserve"><value>Bildirimler ve toplantılar</value></data>
+  <data name="TopicDeskText" xml:space="preserve"><value>Bildirim geçmişi, toplantı hazırlığı, pencereleri yarım ve üçte bire yerleştirme.</value></data>
+  <data name="TopicPresent" xml:space="preserve"><value>Sunum ve konuklar</value></data>
+  <data name="TopicPresentText" xml:space="preserve"><value>Ekrana çizim, spot ışığı, tuş gösterimi, büyük geri sayım, konuk modu ve kilitli gruplar.</value></data>
+  <data name="TopicTech" xml:space="preserve"><value>Teknik</value></data>
+  <data name="TopicTechText" xml:space="preserve"><value>Hizmetler, bağlantı noktaları, ağ, GitHub, Docker, WSL ve JSON dosyalarından kendi verilerin.</value></data>
+  <data name="TopicSafety" xml:space="preserve"><value>Güvenlik</value></data>
+  <data name="TopicSafetyText" xml:space="preserve"><value>Kamerayı ve mikrofonu kim kullanıyor, güvenlik özeti, GirAncora’nın her bağlantısı, acil durum düğmesi.</value></data>
+  <data name="TopicPlaces" xml:space="preserve"><value>Ev, iş, yol</value></data>
+  <data name="TopicPlacesText" xml:space="preserve"><value>FRITZ!Box, iş arkadaşları için yardım, duyurular, Wi-Fi profilleri, iş yolu, çözünürlük değiştirme.</value></data>
+  <data name="TopicLinks" xml:space="preserve"><value>Bağlantılar ve komutlar</value></data>
+  <data name="TopicLinksText" xml:space="preserve"><value>Diğer programlar ve web sayfaları dock’u gösterebilir veya zamanlayıcı kurabilir. Bir bağlantı bir şey başlatmadan önce sana sorulur.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

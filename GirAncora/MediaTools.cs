@@ -103,7 +103,7 @@ namespace GirAncora
         private static IntPtr _player;
         private static readonly object Gate = new object();
         public static string Now { get; private set; }
-        private static string Standard => L.Culture.TwoLetterISOLanguageName == "de" ? "Deutschlandfunk = https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3\nDeutschlandfunk Kultur = https://st02.sslstream.dlf.de/dlf/02/128/mp3/stream.mp3\nDeutschlandfunk Nova = https://st03.sslstream.dlf.de/dlf/03/128/mp3/stream.mp3" : "";
+        private static string Standard => L.Culture.TwoLetterISOLanguageName is "de" or "ksh" ? "Deutschlandfunk = https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3\nDeutschlandfunk Kultur = https://st02.sslstream.dlf.de/dlf/02/128/mp3/stream.mp3\nDeutschlandfunk Nova = https://st03.sslstream.dlf.de/dlf/03/128/mp3/stream.mp3" : "";
         public static void Setup() { LinesForm.Edit(MediaTools.Radio, L.T("Radio"), L.T("RadioHint"), Standard); }
 
         public static List<(string Name, string Url)> Stations()

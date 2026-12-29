@@ -238,7 +238,7 @@ Under **Settings > Appearance > Mood** the dock changes its design at night (aft
 
 ## Languages
 
-German, English, Italian, Spanish, Portuguese, Turkish and French. GirAncora follows the Windows language; you can change it under **Settings > Appearance**. All other languages fall back to English.
+German, English, Italian, Spanish, Portuguese, Turkish, French, Dutch, Polish, Ukrainian, Danish, Swedish, Norwegian and Kölsch. The last seven are new and not yet checked by native speakers; the manual appears in English there, for Kölsch in German. GirAncora follows the Windows language; you can change it under **Settings > Appearance**. All other languages fall back to English.
 
 ## Data
 

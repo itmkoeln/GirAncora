@@ -1,0 +1,1782 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppRunning" xml:space="preserve"><value>GirAncora працює</value></data>
+  <data name="AppRunningText" xml:space="preserve"><value>Відкрийте через {0} або цим значком.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Неочікувана помилка:</value></data>
+  <data name="ShowDock" xml:space="preserve"><value>Показати док</value></data>
+  <data name="SettingsMenu" xml:space="preserve"><value>Налаштування…</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>GirAncora – Налаштування</value></data>
+  <data name="OpenDataFolder" xml:space="preserve"><value>Відкрити папку даних</value></data>
+  <data name="Exit" xml:space="preserve"><value>Вийти</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Закрити GirAncora</value></data>
+  <data name="AboutMenu" xml:space="preserve"><value>Про програму та ліцензії…</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Про програму та ліцензії</value></data>
+  <data name="HotkeyTakenTitle" xml:space="preserve"><value>Сполучення вже зайняте</value></data>
+  <data name="HotkeyTaken" xml:space="preserve"><value>{0} вже використовує інша програма. Змініть це в налаштуваннях.</value></data>
+  <data name="ConfigFromBackup" xml:space="preserve"><value>Не вдалося прочитати конфігурацію. Завантажено останню копію.</value></data>
+  <data name="ConfigReset" xml:space="preserve"><value>Не вдалося прочитати конфігурацію. Док запускається зі стандартними елементами; старий файл лежить у папці даних як «{0}».</value></data>
+  <data name="ConfigSaveFailed" xml:space="preserve"><value>Не вдалося зберегти конфігурацію.</value></data>
+  <data name="Transparency" xml:space="preserve"><value>Прозорість</value></data>
+  <data name="ShowAllInExplorer" xml:space="preserve"><value>Показати все у Провіднику</value></data>
+  <data name="OneLevelUp" xml:space="preserve"><value>На рівень вище</value></data>
+  <data name="DropFilesHere" xml:space="preserve"><value>Перетягніть файли сюди</value></data>
+  <data name="AddFailed" xml:space="preserve"><value>Не вдалося додати «{0}».</value></data>
+  <data name="Open" xml:space="preserve"><value>Відкрити</value></data>
+  <data name="RunAsAdmin" xml:space="preserve"><value>Запустити як адміністратор</value></data>
+  <data name="ShowInExplorer" xml:space="preserve"><value>Показати у Провіднику</value></data>
+  <data name="ChangeIcon" xml:space="preserve"><value>Змінити значок…</value></data>
+  <data name="PropertiesMenu" xml:space="preserve"><value>Властивості…</value></data>
+  <data name="Properties" xml:space="preserve"><value>Властивості</value></data>
+  <data name="Remove" xml:space="preserve"><value>Вилучити</value></data>
+  <data name="AddAppMenu" xml:space="preserve"><value>Встановлена програма…</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Додати встановлену програму</value></data>
+  <data name="AddFileMenu" xml:space="preserve"><value>Файл або програма…</value></data>
+  <data name="AddFile" xml:space="preserve"><value>Додати файл або програму</value></data>
+  <data name="AddFolderMenu" xml:space="preserve"><value>Папка…</value></data>
+  <data name="AddUrlMenu" xml:space="preserve"><value>Вебадреса…</value></data>
+  <data name="AddUrl" xml:space="preserve"><value>Додати вебадресу</value></data>
+  <data name="NewGroupMenu" xml:space="preserve"><value>Група…</value></data>
+  <data name="NewGroup" xml:space="preserve"><value>Нова група</value></data>
+  <data name="Group" xml:space="preserve"><value>Група</value></data>
+  <data name="Hide" xml:space="preserve"><value>Сховати</value></data>
+  <data name="LiveFolderHint" xml:space="preserve"><value>Вміст цієї папки з’являється в доці й завжди актуальний.</value></data>
+  <data name="RemoveGroupQuestion" xml:space="preserve"><value>Вилучити групу «{0}» (елементів: {1}) з дока?</value></data>
+  <data name="RemoveQuestion" xml:space="preserve"><value>Вилучити «{0}» з дока?</value></data>
+  <data name="RemoveNote" xml:space="preserve"><value>Самі файли та програми залишаться.</value></data>
+  <data name="NoTarget" xml:space="preserve"><value>Для «{0}» не задано ціль.</value></data>
+  <data name="StartFailed" xml:space="preserve"><value>Не вдалося запустити «{0}».</value></data>
+  <data name="PickIconTitle" xml:space="preserve"><value>Виберіть значок для «{0}»</value></data>
+  <data name="FilterIcons" xml:space="preserve"><value>Значки, зображення та програми</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>Усі файли</value></data>
+  <data name="FilterPrograms" xml:space="preserve"><value>Програми</value></data>
+  <data name="FilterImages" xml:space="preserve"><value>Зображення</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Add" xml:space="preserve"><value>Додати</value></data>
+  <data name="Name" xml:space="preserve"><value>Назва</value></data>
+  <data name="Folder" xml:space="preserve"><value>Папка</value></data>
+  <data name="Target" xml:space="preserve"><value>Ціль</value></data>
+  <data name="Arguments" xml:space="preserve"><value>Аргументи</value></data>
+  <data name="WorkingFolder" xml:space="preserve"><value>Робоча папка</value></data>
+  <data name="CustomIcon" xml:space="preserve"><value>Власний значок</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Завжди запускати як адміністратор</value></data>
+  <data name="IconHint" xml:space="preserve"><value>Без власного значка береться найбільший значок програми.</value></data>
+  <data name="EnterTarget" xml:space="preserve"><value>Вкажіть ціль.</value></data>
+  <data name="AppPickerHint" xml:space="preserve"><value>Знайдіть і виберіть одну чи кілька програм (Ctrl+клац):</value></data>
+  <data name="AppPickerEmpty" xml:space="preserve"><value>Windows не надав списку програм. Скористайтеся «Додати файл або програму».</value></data>
+  <data name="PageLook" xml:space="preserve"><value>Вигляд</value></data>
+  <data name="PageLayout" xml:space="preserve"><value>Розташування</value></data>
+  <data name="PageControl" xml:space="preserve"><value>Керування</value></data>
+  <data name="Language" xml:space="preserve"><value>Мова</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>Як у Windows</value></data>
+  <data name="Shape" xml:space="preserve"><value>Форма</value></data>
+  <data name="ShapeCircle" xml:space="preserve"><value>Коло</value></data>
+  <data name="ShapeEllipse" xml:space="preserve"><value>Овал</value></data>
+  <data name="ShapeSpiral" xml:space="preserve"><value>Спіраль</value></data>
+  <data name="IconSize" xml:space="preserve"><value>Розмір значків (px)</value></data>
+  <data name="InnerRadius" xml:space="preserve"><value>Внутрішній радіус (px)</value></data>
+  <data name="IconSpacing" xml:space="preserve"><value>Відстань між значками (px)</value></data>
+  <data name="RingSpacing" xml:space="preserve"><value>Відстань між кільцями (px)</value></data>
+  <data name="OvalWidth" xml:space="preserve"><value>Ширина овалу (%)</value></data>
+  <data name="CounterRotate" xml:space="preserve"><value>Обертати кільця через одне в протилежний бік</value></data>
+  <data name="Colors" xml:space="preserve"><value>Кольори</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Темний</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Світлий</value></data>
+  <data name="ThemeCustom" xml:space="preserve"><value>Власні кольори</value></data>
+  <data name="CustomBackground" xml:space="preserve"><value>Власне тло</value></data>
+  <data name="CustomAccent" xml:space="preserve"><value>Власний акцент</value></data>
+  <data name="BackgroundImage" xml:space="preserve"><value>Зображення тла</value></data>
+  <data name="Labels" xml:space="preserve"><value>Підписи</value></data>
+  <data name="LabelsHover" xml:space="preserve"><value>При наведенні миші</value></data>
+  <data name="Always" xml:space="preserve"><value>Завжди</value></data>
+  <data name="Never" xml:space="preserve"><value>Ніколи</value></data>
+  <data name="CheckContrast" xml:space="preserve"><value>Перевіряти читабельність на тлі</value></data>
+  <data name="Animations" xml:space="preserve"><value>Анімації (через віддалений стіл завжди вимкнені)</value></data>
+  <data name="KeyCtrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="KeyShift" xml:space="preserve"><value>Shift</value></data>
+  <data name="KeySpace" xml:space="preserve"><value>Пробіл</value></data>
+  <data name="MiddleButton" xml:space="preserve"><value>Середня кнопка миші</value></data>
+  <data name="DoNotUse" xml:space="preserve"><value>Не використовувати</value></data>
+  <data name="OpensDock" xml:space="preserve"><value>Відкриває док</value></data>
+  <data name="CtrlOpensDock" xml:space="preserve"><value>З Ctrl відкриває док</value></data>
+  <data name="ScreenEdge" xml:space="preserve"><value>Край екрана</value></data>
+  <data name="EdgeLeft" xml:space="preserve"><value>Ліворуч</value></data>
+  <data name="EdgeRight" xml:space="preserve"><value>Праворуч</value></data>
+  <data name="EdgeTop" xml:space="preserve"><value>Згори</value></data>
+  <data name="EdgeBottom" xml:space="preserve"><value>Знизу</value></data>
+  <data name="EdgeAny" xml:space="preserve"><value>Будь-який край</value></data>
+  <data name="HideAfterLaunch" xml:space="preserve"><value>Ховати після запуску програми</value></data>
+  <data name="HideOnClickOutside" xml:space="preserve"><value>Ховати при клацанні поза доком</value></data>
+  <data name="KeepOnScreen" xml:space="preserve"><value>Завжди повністю на екрані</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Запускати разом з Windows</value></data>
+  <data name="AutostartFailed" xml:space="preserve"><value>Не вдалося змінити автозапуск:</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Сполучення, що відкриває док, діє всюди у Windows, тому потребує Ctrl, Alt або Win. Самі по собі працюють лише функціональні клавіші.</value></data>
+  <data name="KeepInFront" xml:space="preserve"><value>Тримати на передньому плані</value></data>
+  <data name="KeepBehind" xml:space="preserve"><value>Тримати на задньому плані (за вікнами)</value></data>
+  <data name="Layer" xml:space="preserve"><value>Шар</value></data>
+  <data name="LayerFront" xml:space="preserve"><value>Над усіма вікнами</value></data>
+  <data name="LayerDesktop" xml:space="preserve"><value>На робочому столі, за вікнами</value></data>
+  <data name="PageShortcuts" xml:space="preserve"><value>Сполучення клавіш</value></data>
+  <data name="OpenAt" xml:space="preserve"><value>Відкривати док</value></data>
+  <data name="OpenAtLast" xml:space="preserve"><value>На останньому місці</value></data>
+  <data name="OpenAtMouse" xml:space="preserve"><value>Біля вказівника миші</value></data>
+  <data name="OpenAtCenter" xml:space="preserve"><value>У центрі екрана</value></data>
+  <data name="ShowAtStartup" xml:space="preserve"><value>Показувати одразу під час запуску Windows</value></data>
+  <data name="ActionToggleDock" xml:space="preserve"><value>Відкрити/закрити док (будь-де)</value></data>
+  <data name="ActionRotateLeft" xml:space="preserve"><value>Обернути ліворуч</value></data>
+  <data name="ActionRotateRight" xml:space="preserve"><value>Обернути праворуч</value></data>
+  <data name="ActionNextIcon" xml:space="preserve"><value>Наступний значок</value></data>
+  <data name="ActionPreviousIcon" xml:space="preserve"><value>Попередній значок</value></data>
+  <data name="ActionStart" xml:space="preserve"><value>Запустити</value></data>
+  <data name="ActionStartAsAdmin" xml:space="preserve"><value>Запустити як адміністратор</value></data>
+  <data name="ActionBack" xml:space="preserve"><value>Назад/закрити</value></data>
+  <data name="ActionEdit" xml:space="preserve"><value>Властивості</value></data>
+  <data name="ActionRemove" xml:space="preserve"><value>Вилучити</value></data>
+  <data name="ActionSettings" xml:space="preserve"><value>Відкрити налаштування</value></data>
+  <data name="PressKeys" xml:space="preserve"><value>Натисніть клавіші…</value></data>
+  <data name="ShortcutsReset" xml:space="preserve"><value>Відновити стандартні</value></data>
+  <data name="ShortcutTwice" xml:space="preserve"><value>{0} призначено двічі: «{1}» і «{2}».</value></data>
+  <data name="ShortcutTypesText" xml:space="preserve"><value>{0} потрібна для пошуку в доці. Для «{1}» поєднайте її з Ctrl або Alt.</value></data>
+  <data name="KeyEnter" xml:space="preserve"><value>Enter</value></data>
+  <data name="KeyDelete" xml:space="preserve"><value>Del</value></data>
+  <data name="KeyPageUp" xml:space="preserve"><value>Page Up</value></data>
+  <data name="KeyPageDown" xml:space="preserve"><value>Page Down</value></data>
+  <data name="AboutHeading" xml:space="preserve"><value>Про GirAncora</value></data>
+  <data name="AboutComponents" xml:space="preserve"><value>Сторонні компоненти: {0}</value></data>
+  <data name="AboutCount" xml:space="preserve"><value>Компоненти: {0} / {1}</value></data>
+  <data name="AboutIntro" xml:space="preserve"><value>GirAncora — вільна програма за ліцензією MIT. На подані сторонні компоненти діють відкриті ліцензії їхніх авторів.</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Історія версій</value></data>
+  <data name="TabLicenses" xml:space="preserve"><value>Сторонні ліцензії</value></data>
+  <data name="FilterAllChip" xml:space="preserve"><value>Усі</value></data>
+  <data name="CategoryMain" xml:space="preserve"><value>Основні компоненти</value></data>
+  <data name="CategoryLibrary" xml:space="preserve"><value>Входить до .NET</value></data>
+  <data name="SearchComponents" xml:space="preserve"><value>Назва, автор або ліцензія</value></data>
+  <data name="NothingFound" xml:space="preserve"><value>Нічого не знайдено</value></data>
+  <data name="Changes" xml:space="preserve"><value>Змін: {0}</value></data>
+  <data name="DescRuntime" xml:space="preserve"><value>Середовище, у якому працює GirAncora.</value></data>
+  <data name="DescDesktop" xml:space="preserve"><value>Windows Forms: вікна, діалоги та меню.</value></data>
+  <data name="DescInno" xml:space="preserve"><value>Програма встановлення та видалення.</value></data>
+  <data name="DescLibrary" xml:space="preserve"><value>Частина {0}.</value></data>
+  <data name="SwitchToWindow" xml:space="preserve"><value>Переходити до вікна запущених програм</value></data>
+  <data name="HideInFullscreen" xml:space="preserve"><value>Ховати на весь екран (презентація, відео)</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Відкрити нове</value></data>
+  <data name="AddToDock" xml:space="preserve"><value>Додати до дока</value></data>
+  <data name="PinOffer" xml:space="preserve"><value>Закріпити {0}?</value></data>
+  <data name="GroupMenu" xml:space="preserve"><value>Згрупувати елементи…</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Згрупувати елементи</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Ці елементи потраплять до групи:</value></data>
+  <data name="GroupNeedsTwo" xml:space="preserve"><value>Позначте щонайменше два елементи.</value></data>
+  <data name="SortFolders" xml:space="preserve"><value>Папки</value></data>
+  <data name="SortWeb" xml:space="preserve"><value>Web</value></data>
+  <data name="SortTools" xml:space="preserve"><value>Інструменти</value></data>
+  <data name="SortDocuments" xml:space="preserve"><value>Документи</value></data>
+  <data name="FullTitle" xml:space="preserve"><value>Ваш док заповнюється</value></data>
+  <data name="FullText" xml:space="preserve"><value>Тут уже елементів: {0}. Щоб швидко їх знаходити, можна щось змінити:</value></data>
+  <data name="FullGroup" xml:space="preserve"><value>Згрупувати елементи</value></data>
+  <data name="FullEnlarge" xml:space="preserve"><value>Збільшити коло</value></data>
+  <data name="FullLeave" xml:space="preserve"><value>Залишити як є</value></data>
+  <data name="DataMenu" xml:space="preserve"><value>Дані та резервна копія…</value></data>
+  <data name="DataTitle" xml:space="preserve"><value>Дані та резервна копія</value></data>
+  <data name="DataFolder" xml:space="preserve"><value>Папка даних</value></data>
+  <data name="DataFolderHint" xml:space="preserve"><value>Тут зберігаються елементи й налаштування. В OneDrive чи на мережевому диску кілька ПК мають спільний док.</value></data>
+  <data name="DataFolderPortable" xml:space="preserve"><value>Портативний режим: усе зберігається поруч із програмою.</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Змінити…</value></data>
+  <data name="Backup" xml:space="preserve"><value>Автоматична копія</value></data>
+  <data name="BackupHint" xml:space="preserve"><value>Після кожної зміни; зберігаються останні 5 версій. Найкраще — папка на іншому диску чи в хмарі.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Резервна копія неможлива: {0} недоступно. Доти копії зберігаються на цьому ПК.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Відновити копію…</value></data>
+  <data name="NoBackups" xml:space="preserve"><value>Резервної копії ще немає.</value></data>
+  <data name="Transfer" xml:space="preserve"><value>Експорт та імпорт</value></data>
+  <data name="TransferHint" xml:space="preserve"><value>Один файл з елементами, значками та налаштуваннями.</value></data>
+  <data name="Export" xml:space="preserve"><value>Експорт…</value></data>
+  <data name="Import" xml:space="preserve"><value>Імпорт…</value></data>
+  <data name="ImportQuestion" xml:space="preserve"><value>Замінити ваш док цим? У ньому елементів: {0} ({1}). Спершу буде копія поточного дока. Імпортуйте лише файли, яким довіряєте: елементи можуть запускати будь-яку програму. Мережеві значки та права адміністратора з чужих файлів не беруться.</value></data>
+  <data name="ImportYes" xml:space="preserve"><value>Замінити</value></data>
+  <data name="NotADock" xml:space="preserve"><value>«{0}» не є читабельним файлом GirAncora.</value></data>
+  <data name="FolderNotWritable" xml:space="preserve"><value>У «{0}» не можна писати.</value></data>
+  <data name="FolderHasDock" xml:space="preserve"><value>У цій папці вже є док, наприклад з іншого ПК. Який використати?</value></data>
+  <data name="UseThatDock" xml:space="preserve"><value>Використати док з папки</value></data>
+  <data name="ReplaceWithMine" xml:space="preserve"><value>Замінити моїм поточним</value></data>
+  <data name="DataOffline" xml:space="preserve"><value>Папка даних {0} недоступна. GirAncora працює з останнім відомим станом і синхронізується пізніше.</value></data>
+  <data name="ConflictTitle" xml:space="preserve"><value>Змінено на двох ПК</value></data>
+  <data name="ConflictText" xml:space="preserve"><value>Док змінено також на {0} ({1}). Яку версію залишити? Інша збережеться як копія.</value></data>
+  <data name="ConflictMine" xml:space="preserve"><value>Залишити цей ПК ({0})</value></data>
+  <data name="ConflictTheirs" xml:space="preserve"><value>Узяти версію з {0}</value></data>
+  <data name="Close" xml:space="preserve"><value>Закрити</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>Налаштування GirAncora</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>Вітаємо в GirAncora</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>П’ять коротких запитань. Усе можна змінити пізніше.</value></data>
+  <data name="SetupLayer" xml:space="preserve"><value>Де має бути док?</value></data>
+  <data name="SetupFront" xml:space="preserve"><value>Спереду, над усіма вікнами</value></data>
+  <data name="SetupDesktop" xml:space="preserve"><value>На робочому столі, за вікнами</value></data>
+  <data name="SetupStart" xml:space="preserve"><value>Чи має він бути завжди?</value></data>
+  <data name="SetupUpdates" xml:space="preserve"><value>Повідомляти про нові версії?</value></data>
+  <data name="SetupUpdatesHint" xml:space="preserve"><value>Раз на день запитує GitHub; GitHub бачить вашу IP-адресу. Нічого не встановлюється автоматично.</value></data>
+  <data name="SetupBackup" xml:space="preserve"><value>Куди зберігати копії?</value></data>
+  <data name="SetupBackupYes" xml:space="preserve"><value>Автоматично копіювати в цю папку</value></data>
+  <data name="SetupDone" xml:space="preserve"><value>Почнімо</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Перевіряти нові версії</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Доступна версія {0}</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Клацніть, щоб переглянути та встановити.</value></data>
+  <data name="ReportMenu" xml:space="preserve"><value>Повідомити про проблему…</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Повідомити про проблему</value></data>
+  <data name="ReportHint" xml:space="preserve"><value>Ці дані допомагають знайти помилку. Прочитайте й вилучіть те, чим не хочете ділитися. Вони копіюються в буфер; вставте їх у форму на GitHub. Там звіт публічний.</value></data>
+  <data name="ReportSend" xml:space="preserve"><value>Копіювати й відкрити GitHub</value></data>
+  <data name="ReportWhere" xml:space="preserve"><value>Щоб передати це, скористайтеся «Повідомити про проблему» в меню.</value></data>
+  <data name="InternalBuild" xml:space="preserve"><value>внутрішня збірка</value></data>
+  <data name="ActionNextDock" xml:space="preserve"><value>Наступний док</value></data>
+  <data name="ActionPreviousDock" xml:space="preserve"><value>Попередній док</value></data>
+  <data name="AddMenu" xml:space="preserve"><value>Додати</value></data>
+  <data name="DocksMenu" xml:space="preserve"><value>Доки</value></data>
+  <data name="DockMain" xml:space="preserve"><value>Стандартний</value></data>
+  <data name="DocksEdit" xml:space="preserve"><value>Керувати доками…</value></data>
+  <data name="DockNewMenu" xml:space="preserve"><value>Новий док…</value></data>
+  <data name="DocksTitle" xml:space="preserve"><value>Керування доками</value></data>
+  <data name="DockNew" xml:space="preserve"><value>Новий</value></data>
+  <data name="DockNewName" xml:space="preserve"><value>Dock {0}</value></data>
+  <data name="DockKey" xml:space="preserve"><value>Власне сполучення (будь-де у Windows)</value></data>
+  <data name="DockWhen" xml:space="preserve"><value>Показувати автоматично, коли</value></data>
+  <data name="DockMainHint" xml:space="preserve"><value>Стандартний док з’являється, коли не виконано умови жодного іншого.</value></data>
+  <data name="DockRulesHint" xml:space="preserve"><value>Без умови лише вручну. Якщо підходять кілька доків, перемагає вищий у списку.</value></data>
+  <data name="DockRemoveQuestion" xml:space="preserve"><value>Вилучити «{0}» (елементів: {1})? Самі програми залишаться.</value></data>
+  <data name="DocksWheel" xml:space="preserve"><value>Коліщатко над центром перемикає доки</value></data>
+  <data name="DocksAuto" xml:space="preserve"><value>Перемикати доки автоматично за умовою</value></data>
+  <data name="MoveToDock" xml:space="preserve"><value>Перемістити в інший док</value></data>
+  <data name="RulesAny" xml:space="preserve"><value>виконано будь-яку умову</value></data>
+  <data name="RulesAll" xml:space="preserve"><value>виконано всі умови</value></data>
+  <data name="RuleAdd" xml:space="preserve"><value>Умова…</value></data>
+  <data name="RuleTitle" xml:space="preserve"><value>Умова</value></data>
+  <data name="RuleTime" xml:space="preserve"><value>Час і день тижня</value></data>
+  <data name="RuleProgram" xml:space="preserve"><value>Активна програма</value></data>
+  <data name="RuleNetwork" xml:space="preserve"><value>Мережа</value></data>
+  <data name="RuleMonitors" xml:space="preserve"><value>Кількість моніторів</value></data>
+  <data name="RuleRemote" xml:space="preserve"><value>Підключення через віддалений стіл</value></data>
+  <data name="RuleBattery" xml:space="preserve"><value>Від батареї</value></data>
+  <data name="RuleFile" xml:space="preserve"><value>Файл або папка існує</value></data>
+  <data name="RuleProgramHint" xml:space="preserve"><value>Назва EXE, наприклад code.exe. Кілька розділяйте крапкою з комою.</value></data>
+  <data name="RuleNetworkHint" xml:space="preserve"><value>Назва мережі або домену. Підключено: {0}</value></data>
+  <data name="RuleFileHint" xml:space="preserve"><value>Для всього іншого: власний скрипт може створювати й вилучати файл, або диск є чи його немає.</value></data>
+  <data name="RuleFrom" xml:space="preserve"><value>Від</value></data>
+  <data name="RuleTo" xml:space="preserve"><value>до</value></data>
+  <data name="RuleMonitorCount" xml:space="preserve"><value>Точно</value></data>
+  <data name="RuleNot" xml:space="preserve"><value>Навпаки: діє, коли це не так</value></data>
+  <data name="RuleNotShort" xml:space="preserve"><value>Не: {0}</value></data>
+  <data name="RuleIncomplete" xml:space="preserve"><value>Доповніть умову.</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Послідовність</value></data>
+  <data name="SequenceMenu" xml:space="preserve"><value>Послідовність (кілька програм)…</value></data>
+  <data name="SequenceTitle" xml:space="preserve"><value>Послідовність</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>Одне клацання запускає все по черзі. Друге скасовує.</value></data>
+  <data name="SeqPauseBefore" xml:space="preserve"><value>Пауза перед цим кроком (с)</value></data>
+  <data name="SeqSeconds" xml:space="preserve"><value>{0} с</value></data>
+  <data name="SeqSkipRunning" xml:space="preserve"><value>Не запускати те, що вже працює</value></data>
+  <data name="SeqFromDock" xml:space="preserve"><value>З дока</value></data>
+  <data name="SeqApp" xml:space="preserve"><value>Програми…</value></data>
+  <data name="SeqFile" xml:space="preserve"><value>Файл…</value></data>
+  <data name="SeqEmpty" xml:space="preserve"><value>Послідовність потребує хоча б одного кроку.</value></data>
+  <data name="StartAll" xml:space="preserve"><value>Запустити все</value></data>
+  <data name="StartAllQuestion" xml:space="preserve"><value>Запустити одразу елементів: {0}?</value></data>
+  <data name="SystemMenu" xml:space="preserve"><value>Системні дії…</value></data>
+  <data name="SystemTitle" xml:space="preserve"><value>Системні дії</value></data>
+  <data name="SystemHint" xml:space="preserve"><value>Що додати до дока? Перед виходом, перезапуском і вимкненням завжди буде запитання.</value></data>
+  <data name="SysQuestion" xml:space="preserve"><value>Незбережена робота у відкритих програмах може зникнути.</value></data>
+  <data name="SysLock" xml:space="preserve"><value>Заблокувати</value></data>
+  <data name="SysSignOut" xml:space="preserve"><value>Вийти з системи</value></data>
+  <data name="SysRestart" xml:space="preserve"><value>Перезапустити</value></data>
+  <data name="SysShutdown" xml:space="preserve"><value>Вимкнути</value></data>
+  <data name="SysVolumeUp" xml:space="preserve"><value>Гучніше</value></data>
+  <data name="SysVolumeDown" xml:space="preserve"><value>Тихіше</value></data>
+  <data name="SysMute" xml:space="preserve"><value>Вимкнути звук</value></data>
+  <data name="SysPlayPause" xml:space="preserve"><value>Відтворити/пауза</value></data>
+  <data name="SysNextTrack" xml:space="preserve"><value>Наступна композиція</value></data>
+  <data name="SysPreviousTrack" xml:space="preserve"><value>Попередня композиція</value></data>
+  <data name="SysRecycleBin" xml:space="preserve"><value>Кошик</value></data>
+  <data name="SysEmptyBin" xml:space="preserve"><value>Очистити кошик</value></data>
+  <data name="SysScreenshot" xml:space="preserve"><value>Знімок екрана</value></data>
+  <data name="Design" xml:space="preserve"><value>Дизайн</value></data>
+  <data name="DesignStandard" xml:space="preserve"><value>Стандартний</value></data>
+  <data name="DesignWindows11" xml:space="preserve"><value>Скло Windows 11</value></data>
+  <data name="DesignAero" xml:space="preserve"><value>Windows 7 Aero</value></data>
+  <data name="DesignFlat" xml:space="preserve"><value>Простий і плаский</value></data>
+  <data name="DesignGlow" xml:space="preserve"><value>Темний зі світним краєм</value></data>
+  <data name="DesignAqua" xml:space="preserve"><value>Як Mac OS X</value></data>
+  <data name="DesignLuna" xml:space="preserve"><value>Windows XP Luna синій</value></data>
+  <data name="DesignLunaOlive" xml:space="preserve"><value>Windows XP Luna оливковий</value></data>
+  <data name="DesignLunaSilver" xml:space="preserve"><value>Windows XP Luna сріблястий</value></data>
+  <data name="DesignRoyale" xml:space="preserve"><value>Windows XP Royale синій</value></data>
+  <data name="DesignRoyaleNoir" xml:space="preserve"><value>Windows XP Royale Noir</value></data>
+  <data name="DesignZune" xml:space="preserve"><value>Windows XP Zune</value></data>
+  <data name="DesignLiquid" xml:space="preserve"><value>Як macOS Golden Gate</value></data>
+  <data name="SystemIconStyle" xml:space="preserve"><value>Значки системних дій</value></data>
+  <data name="SetupDesign" xml:space="preserve"><value>Який вигляд він матиме?</value></data>
+  <data name="DockLookSame" xml:space="preserve"><value>Як у налаштуваннях</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Відкрити пошук</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Пишіть для пошуку</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>Нові сполучення в доці</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>Щоб нічого не сталося випадково: пошук {0} або клац по центру, редагування {1}, вилучення {2}. Ваші власні сполучення залишаються.</value></data>
+  <data name="SettingsPages" xml:space="preserve"><value>Дисплей;Звук;Сповіщення;Живлення та сон;Сховище;Багатозадачність;Про цей ПК;Bluetooth і пристрої;Принтери та сканери;Миша й сенсорна панель;Wi-Fi;VPN;Тло;Теми;Панель завдань;Встановлені програми;Стандартні програми;Автозапуск програм;Обліковий запис;Дата й час;Мова та регіон;Спеціальні можливості;Конфіденційність;Windows Update</value></data>
+  <data name="RecentShow" xml:space="preserve"><value>Показати останні файли</value></data>
+  <data name="RecentNone" xml:space="preserve"><value>Немає останніх файлів</value></data>
+  <data name="Copied" xml:space="preserve"><value>Скопійовано</value></data>
+  <data name="PutOne" xml:space="preserve"><value>Покласти «{0}» у папку «{1}»?</value></data>
+  <data name="PutMany" xml:space="preserve"><value>Покласти файлів {0} у папку «{1}»?</value></data>
+  <data name="PutCopy" xml:space="preserve"><value>Копіювати</value></data>
+  <data name="PutMove" xml:space="preserve"><value>Перемістити</value></data>
+  <data name="FileActionFailed" xml:space="preserve"><value>Не вдалося в «{0}».</value></data>
+  <data name="RatesOffer" xml:space="preserve"><value>Завантажити курси валют…</value></data>
+  <data name="RatesTitle" xml:space="preserve"><value>Курси валют</value></data>
+  <data name="RatesQuestion" xml:space="preserve"><value>Курси надходять від Європейського центрального банку, щонайбільше раз на день і лише коли ви перераховуєте валюту. ЄЦБ бачить вашу IP-адресу, більш нічого.</value></data>
+  <data name="RatesYes" xml:space="preserve"><value>Дозволити й завантажити</value></data>
+  <data name="RatesFailed" xml:space="preserve"><value>Курси недоступні</value></data>
+  <data name="RatesCheck" xml:space="preserve"><value>Завантажувати курси ЄЦБ для перерахунку</value></data>
+  <data name="Managed" xml:space="preserve"><value>Частиною цього керує ваша організація.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Додатково</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Елементи</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>Показувати в центрі</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Керування</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Крапка під запущеними програмами</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Мініатюри в кільці вікон</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Час</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Дата</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Батарея</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>Wi-Fi та мережа</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Гучність</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Використовувати геймпад</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>Кнопки View і Menu разом викликають док. A запускає, B повертає, LB і RB перемикають доки. Без фокуса він не реагує, тож ігри не страждають.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Утримати, потягнути, відпустити</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab вибирає, Enter запускає, клавіша меню відкриває меню, {0} шукає.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>працює</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Довідка</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Що нового…</value></data>
+  <data name="News" xml:space="preserve"><value>Що нового</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Короткий огляд…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>Короткий огляд GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora навчилася нового. Клацніть, щоб побачити п’ять коротких карток.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Пропустити</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Назад</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Далі</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Клацніть центр і пишіть;Файли теж тут;Кілька доків;Зробіть своїм;Ще швидше</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Або {0}. Пошук знаходить усі програми та сторінки налаштувань Windows. Він ще й рахує: 12*7 або 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Утримуйте програму — і її останні файли з’являться кільцем. Перетягніть файл на програму, щоб відкрити його там.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>Один для роботи, один для дому: клацніть центр правою кнопкою, далі Доки. Перемикайте коліщатком над центром або автоматично.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Багато дизайнів — у Налаштування &gt; Вигляд. Годинник, батарею та гучність у центрі увімкніть у «Додатково».</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Утримуйте середню кнопку, потягніть у потрібний бік, відпустіть. Це та край екрана — у Налаштування &gt; Керування.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Порада</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Інколи показувати пораду</value></data>
+  <data name="Tips" xml:space="preserve"><value>Середній клац по групі запускає все в ній;Shift+клац відкриває нове вікно замість наявного;Ctrl+коліщатко змінює прозорість;Послідовність запускає кілька програм по черзі: правий клац по центру, Додати;Пошук перераховує валюти: 20 usd in eur;Кожен док може мати власний дизайн: Керувати доками;Зберегти все в один файл: Дані та резервна копія, Експорт;Блокування, гучність чи знімок екрана в доці: Додати, Системні дії</value></data>
+  <data name="BadgeWindows" xml:space="preserve"><value>Кількість відкритих вікон на значку</value></data>
+  <data name="BadgeUnread" xml:space="preserve"><value>Кількість непрочитаних на значку (із заголовка вікна)</value></data>
+  <data name="BadgeAttention" xml:space="preserve"><value>Сповіщати, коли програма блимає на панелі завдань</value></data>
+  <data name="AccessUnread" xml:space="preserve"><value>Непрочитаних: {0}</value></data>
+  <data name="AccessAttention" xml:space="preserve"><value>потребує уваги</value></data>
+  <data name="WindowPlace" xml:space="preserve"><value>Розташування вікна</value></data>
+  <data name="PlaceNone" xml:space="preserve"><value>Вирішує програма</value></data>
+  <data name="PlaceMax" xml:space="preserve"><value>На весь екран</value></data>
+  <data name="PlaceLeft" xml:space="preserve"><value>Ліва половина</value></data>
+  <data name="PlaceRight" xml:space="preserve"><value>Права половина</value></data>
+  <data name="PlaceTop" xml:space="preserve"><value>Верхня половина</value></data>
+  <data name="PlaceBottom" xml:space="preserve"><value>Нижня половина</value></data>
+  <data name="PlaceTopLeft" xml:space="preserve"><value>Чверть угорі ліворуч</value></data>
+  <data name="PlaceTopRight" xml:space="preserve"><value>Чверть угорі праворуч</value></data>
+  <data name="PlaceBottomLeft" xml:space="preserve"><value>Чверть унизу ліворуч</value></data>
+  <data name="PlaceBottomRight" xml:space="preserve"><value>Чверть унизу праворуч</value></data>
+  <data name="PlaceThird1" xml:space="preserve"><value>Ліва третина</value></data>
+  <data name="PlaceThird2" xml:space="preserve"><value>Середня третина</value></data>
+  <data name="PlaceThird3" xml:space="preserve"><value>Права третина</value></data>
+  <data name="PlaceCenter" xml:space="preserve"><value>По центру</value></data>
+  <data name="PlaceOwn" xml:space="preserve"><value>Власний розмір…</value></data>
+  <data name="PlaceMonitor" xml:space="preserve"><value>Монітор {0}</value></data>
+  <data name="PlaceMonitorMouse" xml:space="preserve"><value>Монітор з мишею</value></data>
+  <data name="PlaceX" xml:space="preserve"><value>Ліворуч</value></data>
+  <data name="PlaceY" xml:space="preserve"><value>Згори</value></data>
+  <data name="PlaceW" xml:space="preserve"><value>Ширина</value></data>
+  <data name="PlaceH" xml:space="preserve"><value>Висота</value></data>
+  <data name="PlaceRemember" xml:space="preserve"><value>Запам’ятати поточне місце вікна</value></data>
+  <data name="PlaceForget" xml:space="preserve"><value>Забути місце вікна</value></data>
+  <data name="SeqCapture" xml:space="preserve"><value>Додати відкриті вікна з їхніми місцями</value></data>
+  <data name="PageAnimation" xml:space="preserve"><value>Анімації</value></data>
+  <data name="Opening" xml:space="preserve"><value>Відкривання й закривання</value></data>
+  <data name="OpeningGrow" xml:space="preserve"><value>Зростання й обертання</value></data>
+  <data name="OpeningFan" xml:space="preserve"><value>Значки розгортаються віялом</value></data>
+  <data name="OpeningDesign" xml:space="preserve"><value>Відповідно до дизайну</value></data>
+  <data name="AnimationLevel" xml:space="preserve"><value>Сила</value></data>
+  <data name="LevelSubtle" xml:space="preserve"><value>Стримано</value></data>
+  <data name="LevelNormal" xml:space="preserve"><value>Звичайно</value></data>
+  <data name="LevelLively" xml:space="preserve"><value>Жваво</value></data>
+  <data name="AnimateTurn" xml:space="preserve"><value>Обертання з розгоном і пружиною</value></data>
+  <data name="AnimateRoom" xml:space="preserve"><value>Сусіди дають місце</value></data>
+  <data name="AnimateGlow" xml:space="preserve"><value>Сяйво в колір значка</value></data>
+  <data name="HubMedia" xml:space="preserve"><value>Медіа з кнопками, поки щось грає</value></data>
+  <data name="HelpersMenu" xml:space="preserve"><value>Мініінструменти…</value></data>
+  <data name="HelpersTitle" xml:space="preserve"><value>Додати мініінструменти</value></data>
+  <data name="HelpersHint" xml:space="preserve"><value>Маленькі інструменти у вигляді значків у доці.</value></data>
+  <data name="HelperTimer" xml:space="preserve"><value>Таймер і будильник</value></data>
+  <data name="HelperNotes" xml:space="preserve"><value>Нотатки</value></data>
+  <data name="HelperPicker" xml:space="preserve"><value>Піпетка кольору</value></data>
+  <data name="HelperRuler" xml:space="preserve"><value>Екранна лінійка</value></data>
+  <data name="AlarmText" xml:space="preserve"><value>Текст</value></data>
+  <data name="AlarmMinutes" xml:space="preserve"><value>{0} хв</value></data>
+  <data name="AlarmTimer" xml:space="preserve"><value>Таймер</value></data>
+  <data name="AlarmClock" xml:space="preserve"><value>Будильник</value></data>
+  <data name="AlarmDaily" xml:space="preserve"><value>щодня</value></data>
+  <data name="AlarmStart" xml:space="preserve"><value>Почати</value></data>
+  <data name="AlarmDone" xml:space="preserve"><value>Час вийшов</value></data>
+  <data name="AlarmStop" xml:space="preserve"><value>Вимкнути</value></data>
+  <data name="AlarmSnooze" xml:space="preserve"><value>Ще 5 хвилин</value></data>
+  <data name="NoteNew" xml:space="preserve"><value>Нова нотатка</value></data>
+  <data name="NoteColor" xml:space="preserve"><value>Змінити колір</value></data>
+  <data name="NoteDelete" xml:space="preserve"><value>Вилучити нотатку</value></data>
+  <data name="NoteDeleteQuestion" xml:space="preserve"><value>Вилучити цю нотатку з текстом?</value></data>
+  <data name="ColorCopied" xml:space="preserve"><value>{0} скопійовано</value></data>
+  <data name="RulerTurn" xml:space="preserve"><value>Обернути (пробіл)</value></data>
+  <data name="PageAgenda" xml:space="preserve"><value>Погода, календар</value></data>
+  <data name="PageAgendaMenu" xml:space="preserve"><value>Налаштувати погоду й календар…</value></data>
+  <data name="HelperWeather" xml:space="preserve"><value>Погода</value></data>
+  <data name="HelperCalendar" xml:space="preserve"><value>Календар</value></data>
+  <data name="WeatherNames" xml:space="preserve"><value>Ясно;Малохмарно;Мінлива хмарність;Хмарно;Туман;Дощ;Короткі дощі;Мокрий сніг;Сніг;Гроза;Невеликий дощ;Сильний дощ</value></data>
+  <data name="WeatherOn" xml:space="preserve"><value>Показувати погоду</value></data>
+  <data name="WeatherConsent" xml:space="preserve"><value>Вмикаючи це, ви погоджуєтеся, що місце, округлене приблизно до 1 км, надсилається до MET Norway, норвезької метеослужби. Більше нічого не надсилається.</value></data>
+  <data name="WeatherPlace" xml:space="preserve"><value>Місце</value></data>
+  <data name="PlaceChoose" xml:space="preserve"><value>Вибрати місце…</value></data>
+  <data name="PlaceWindows" xml:space="preserve"><value>Місцезнаходження Windows</value></data>
+  <data name="PlaceTitle" xml:space="preserve"><value>Місце для погоди</value></data>
+  <data name="PlaceHint" xml:space="preserve"><value>Введіть місто або координати, як-от 50.94, 6.96. Пошук іде лише на цьому ПК.</value></data>
+  <data name="HubWeather" xml:space="preserve"><value>Температура в центрі</value></data>
+  <data name="HubEvent" xml:space="preserve"><value>Наступна подія в центрі</value></data>
+  <data name="AgendaRing" xml:space="preserve"><value>Клацання по значку</value></data>
+  <data name="AgendaAsRing" xml:space="preserve"><value>Показати кільцем</value></data>
+  <data name="AgendaAsWindow" xml:space="preserve"><value>Показати вікном</value></data>
+  <data name="WeatherNoData" xml:space="preserve"><value>Прогнозу ще немає. GirAncora спробує знову, щойно з’явиться інтернет.</value></data>
+  <data name="WeatherRain" xml:space="preserve"><value>Дощ</value></data>
+  <data name="RainNone" xml:space="preserve"><value>Без дощу найближчі {0} год</value></data>
+  <data name="RainSum" xml:space="preserve"><value>{0} у найближчі {1} год</value></data>
+  <data name="WeatherFacts" xml:space="preserve"><value>Вітер, сонце, УФ</value></data>
+  <data name="WeatherWind" xml:space="preserve"><value>Вітер</value></data>
+  <data name="WeatherHumidity" xml:space="preserve"><value>Вологість</value></data>
+  <data name="WeatherUv" xml:space="preserve"><value>УФ сьогодні</value></data>
+  <data name="Sunrise" xml:space="preserve"><value>Схід сонця</value></data>
+  <data name="Sunset" xml:space="preserve"><value>Захід сонця</value></data>
+  <data name="WeatherWeek" xml:space="preserve"><value>7 днів</value></data>
+  <data name="WeatherSource" xml:space="preserve"><value>Дані: MET Norway, місця: GeoNames (обидва CC BY 4.0)</value></data>
+  <data name="Today" xml:space="preserve"><value>Сьогодні</value></data>
+  <data name="Tomorrow" xml:space="preserve"><value>Завтра</value></data>
+  <data name="AllDay" xml:space="preserve"><value>весь день</value></data>
+  <data name="AllDayShort" xml:space="preserve"><value>День</value></data>
+  <data name="CalendarHint" xml:space="preserve"><value>Події залишаються на цьому ПК, адреса календаря зберігається зашифровано. Назви видно лише під мишею.</value></data>
+  <data name="CalendarAddLink" xml:space="preserve"><value>Посилання на календар…</value></data>
+  <data name="CalendarAddOutlook" xml:space="preserve"><value>Outlook</value></data>
+  <data name="CalendarLinkTitle" xml:space="preserve"><value>Додати календар</value></data>
+  <data name="CalendarLinkHint" xml:space="preserve"><value>Адреса у форматі iCal, наприклад із Google Календаря («Секретна адреса у форматі iCal»), Outlook.com («Опублікувати календар», ICS) або Nextcloud. Бережіть її, як пароль.</value></data>
+  <data name="CalendarAddress" xml:space="preserve"><value>Адреса</value></data>
+  <data name="CalendarBadAddress" xml:space="preserve"><value>Цю адресу не можна використати. Вона має починатися з https:// чи webcal:// або бути наявним файлом ICS.</value></data>
+  <data name="CalendarOtherPc" xml:space="preserve"><value>Введіть адресу знову на цьому ПК</value></data>
+  <data name="CalendarUnreachable" xml:space="preserve"><value>недоступно, останній відомий стан</value></data>
+  <data name="OutlookNotRunning" xml:space="preserve"><value>Outlook не запущено</value></data>
+  <data name="CalendarRefresh" xml:space="preserve"><value>Оновити</value></data>
+  <data name="CalendarEmpty" xml:space="preserve"><value>Немає подій у цей період.</value></data>
+  <data name="CalendarJoin" xml:space="preserve"><value>Приєднатися</value></data>
+  <data name="CalendarDays" xml:space="preserve"><value>Показувати події</value></data>
+  <data name="DaysToday" xml:space="preserve"><value>лише сьогодні</value></data>
+  <data name="DaysTomorrow" xml:space="preserve"><value>сьогодні й завтра</value></data>
+  <data name="DaysWeek" xml:space="preserve"><value>наступні 7 днів</value></data>
+  <data name="ReminderMinutes" xml:space="preserve"><value>Нагадувати про події</value></data>
+  <data name="MinutesBefore" xml:space="preserve"><value>за {0} хв</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Подія</value></data>
+  <data name="ReminderText" xml:space="preserve"><value>Подія о {0}</value></data>
+  <data name="HelperTasks" xml:space="preserve"><value>Завдання</value></data>
+  <data name="ActionNewTask" xml:space="preserve"><value>Додати завдання (будь-де)</value></data>
+  <data name="TaskNew" xml:space="preserve"><value>Нове завдання</value></data>
+  <data name="TaskAdd" xml:space="preserve"><value>Додати</value></data>
+  <data name="TaskHint" xml:space="preserve"><value>З терміном: «Подзвонити стоматологу завтра 14:00». У пошуку дока завдання починається з +.</value></data>
+  <data name="TaskAll" xml:space="preserve"><value>Усі списки</value></data>
+  <data name="TaskLists" xml:space="preserve"><value>Списки…</value></data>
+  <data name="TaskOnPc" xml:space="preserve"><value>цей ПК</value></data>
+  <data name="TaskInFolder" xml:space="preserve"><value>папка даних</value></data>
+  <data name="TaskListPc" xml:space="preserve"><value>Новий список на цьому ПК…</value></data>
+  <data name="TaskListFolder" xml:space="preserve"><value>Новий список у папці даних (усі ПК)…</value></data>
+  <data name="TaskListDav" xml:space="preserve"><value>Nextcloud, Synology чи інший сервер…</value></data>
+  <data name="TaskListName" xml:space="preserve"><value>Назва списку</value></data>
+  <data name="TaskListRename" xml:space="preserve"><value>Перейменувати список…</value></data>
+  <data name="TaskListDelete" xml:space="preserve"><value>Вилучити список…</value></data>
+  <data name="TaskListDetach" xml:space="preserve"><value>Від’єднати список…</value></data>
+  <data name="TaskListDeleteQuestion" xml:space="preserve"><value>Вилучити «{0}» з усіма завданнями?</value></data>
+  <data name="TaskListDetachQuestion" xml:space="preserve"><value>Вилучити «{0}» з GirAncora? На сервері все залишиться.</value></data>
+  <data name="TaskListGone" xml:space="preserve"><value>Цього списку вже немає.</value></data>
+  <data name="TaskShowDone" xml:space="preserve"><value>Показати виконані</value></data>
+  <data name="TaskReminders" xml:space="preserve"><value>Нагадувати про завдання</value></data>
+  <data name="TaskNone" xml:space="preserve"><value>Нічого робити.</value></data>
+  <data name="TaskEdit" xml:space="preserve"><value>Редагувати завдання</value></data>
+  <data name="TaskDue" xml:space="preserve"><value>Термін</value></data>
+  <data name="TaskTime" xml:space="preserve"><value>Час</value></data>
+  <data name="TaskRepeat" xml:space="preserve"><value>Повторювати</value></data>
+  <data name="TaskRules" xml:space="preserve"><value>ніколи;щодня;з понеділка до п’ятниці;щотижня;що два тижні;щомісяця;щороку</value></data>
+  <data name="TaskRuleOther" xml:space="preserve"><value>інше (із сервера)</value></data>
+  <data name="TaskDelete" xml:space="preserve"><value>Вилучити</value></data>
+  <data name="TaskDueTitle" xml:space="preserve"><value>Час завдання</value></data>
+  <data name="TaskDone" xml:space="preserve"><value>Готово</value></data>
+  <data name="TaskLater" xml:space="preserve"><value>За 1 годину</value></data>
+  <data name="TaskNext" xml:space="preserve"><value>Наступного разу: {0}</value></data>
+  <data name="TaskWindow" xml:space="preserve"><value>Вікно завдань</value></data>
+  <data name="TaskAdded" xml:space="preserve"><value>Додано до {0}</value></data>
+  <data name="CalendarAddDav" xml:space="preserve"><value>Сервер CalDAV…</value></data>
+  <data name="DavTitle" xml:space="preserve"><value>Під’єднатися до сервера CalDAV</value></data>
+  <data name="DavHint" xml:space="preserve"><value>Використайте окремий пароль програми замість звичайного: Nextcloud у Налаштування &gt; Безпека, iCloud на account.apple.com &gt; Паролі для програм. Він зберігається на цьому ПК зашифровано.</value></data>
+  <data name="DavServer" xml:space="preserve"><value>Сервер</value></data>
+  <data name="DavUser" xml:space="preserve"><value>Ім’я користувача</value></data>
+  <data name="DavPassword" xml:space="preserve"><value>Пароль програми</value></data>
+  <data name="DavSearch" xml:space="preserve"><value>Шукати</value></data>
+  <data name="DavSearching" xml:space="preserve"><value>Пошук…</value></data>
+  <data name="DavChoose" xml:space="preserve"><value>Що має використовувати GirAncora? Події лише читаються, завдання також змінюються.</value></data>
+  <data name="DavNothing" xml:space="preserve"><value>Календарів чи списків завдань тут не знайдено.</value></data>
+  <data name="DavBadAddress" xml:space="preserve"><value>Адреса має починатися з https://, інакше пароль можна прочитати в мережі.</value></data>
+  <data name="DavLogin" xml:space="preserve"><value>Неправильне ім’я користувача або пароль.</value></data>
+  <data name="DavOtherServer" xml:space="preserve"><value>Сервер переспрямовує на {0}. GirAncora не надсилає туди ваш пароль.</value></data>
+  <data name="DavCertificate" xml:space="preserve"><value>Windows не довіряє сертифікату цього сервера.</value></data>
+  <data name="DavTrustQuestion" xml:space="preserve"><value>Windows не довіряє сертифікату цього сервера. Для NAS у власній мережі це нормально, для сервера в інтернеті — тривожний знак.\n\nВідбиток (SHA-256):\n{0}\n\nДовіряти саме цьому сертифікату?</value></data>
+  <data name="DavChanged" xml:space="preserve"><value>Завдання тим часом змінили деінде. Тепер ви бачите новий стан.</value></data>
+  <data name="DavReadOnly" xml:space="preserve"><value>Цей список лише для читання.</value></data>
+  <data name="DavApple" xml:space="preserve"><value>«Нагадування» Apple так недоступні.</value></data>
+  <data name="NotePlace" xml:space="preserve"><value>Місце зберігання</value></data>
+  <data name="NoteLocal" xml:space="preserve"><value>Лише на цьому ПК</value></data>
+  <data name="NoteShared" xml:space="preserve"><value>На всіх ПК (папка даних)</value></data>
+  <data name="NoteCloud" xml:space="preserve"><value>У Nextcloud (програма «Нотатки»)</value></data>
+  <data name="NoteCloudTitle" xml:space="preserve"><value>Під’єднати нотатки Nextcloud</value></data>
+  <data name="NoteCloudHint" xml:space="preserve"><value>У вашому Nextcloud GirAncora використовує лише категорію «GirAncora» програми «Нотатки». Усе з неї з’являється нотаткою, також із телефона. Створіть пароль програми в Налаштування &gt; Безпека.</value></data>
+  <data name="NoteCloudChange" xml:space="preserve"><value>Змінити вхід…</value></data>
+  <data name="NoteCloudDetach" xml:space="preserve"><value>Від’єднати Nextcloud…</value></data>
+  <data name="NoteCloudDetachQuestion" xml:space="preserve"><value>Від’єднати Nextcloud? Нотатки залишаться на сервері та зникнуть із цього ПК.</value></data>
+  <data name="NoteNoApp" xml:space="preserve"><value>Тут не відповідає програма нотаток. Чи правильна адреса і чи встановлено «Нотатки» у вашому Nextcloud?</value></data>
+  <data name="NoteReadOnly" xml:space="preserve"><value>Ця нотатка лише для читання.</value></data>
+  <data name="NoteNoFolder" xml:space="preserve"><value>Папка даних зараз недоступна. Ваші зміни збережуться там пізніше.</value></data>
+  <data name="NoteConflict" xml:space="preserve"><value>Водночас змінено деінде. Це ваша версія:</value></data>
+  <data name="NoteDeleteEverywhere" xml:space="preserve"><value>Вилучити цю нотатку всюди, також на інших пристроях?</value></data>
+  <data name="HoverStyle" xml:space="preserve"><value>Значок під мишею</value></data>
+  <data name="HoverGrow" xml:space="preserve"><value>збільшується</value></data>
+  <data name="HoverShrink" xml:space="preserve"><value>трохи зменшується</value></data>
+  <data name="HoverNone" xml:space="preserve"><value>не змінює розміру</value></data>
+  <data name="PageMonitors" xml:space="preserve"><value>Монітори</value></data>
+  <data name="MonitorsMode" xml:space="preserve"><value>Показувати доки</value></data>
+  <data name="MonitorsOne" xml:space="preserve"><value>один док, вільно переміщуваний</value></data>
+  <data name="MonitorsAll" xml:space="preserve"><value>на кожному моніторі</value></data>
+  <data name="MonitorsChosen" xml:space="preserve"><value>лише на вибраних моніторах</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>GirAncora пам’ятає ці налаштування саме для цих моніторів. Для інших, скажімо в офісі чи в дорозі, налаштуйте один раз — далі перемикатиметься само. Без власних налаштувань док від’єднаного монітора переходить на головний.</value></data>
+  <data name="MonitorAuto" xml:space="preserve"><value>автоматично (за умовами)</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>головний монітор</value></data>
+  <data name="MonitorTaken" xml:space="preserve"><value>На моніторі {0} вже є док</value></data>
+  <data name="MonitorsMenu" xml:space="preserve"><value>Розподілити по моніторах…</value></data>
+  <data name="OpenHere" xml:space="preserve"><value>Відкривати програми на моніторі дока</value></data>
+  <data name="RunningHere" xml:space="preserve"><value>Крапки лише для вікон на цьому моніторі</value></data>
+  <data name="MoveWindow" xml:space="preserve"><value>Перемістити вікно</value></data>
+  <data name="ActionNextMonitor" xml:space="preserve"><value>Вікно на наступний монітор (будь-де)</value></data>
+  <data name="MonitorProfile" xml:space="preserve"><value>Профіль</value></data>
+  <data name="MonitorProfileMenu" xml:space="preserve"><value>Профіль моніторів</value></data>
+  <data name="MonitorProfileName" xml:space="preserve"><value>Профіль {0}</value></data>
+  <data name="MonitorProfileNew" xml:space="preserve"><value>Новий профіль</value></data>
+  <data name="MonitorProfileRename" xml:space="preserve"><value>Перейменувати профіль</value></data>
+  <data name="MonitorProfileDelete" xml:space="preserve"><value>Вилучити профіль</value></data>
+  <data name="MonitorMix" xml:space="preserve"><value>Комбінація</value></data>
+  <data name="MonitorMixHint" xml:space="preserve"><value>Зліва направо, наприклад 1/2/1. 0 = без дока, a = автоматично.</value></data>
+  <data name="MonitorNewDock" xml:space="preserve"><value>(новий док)</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Нова версія</value></data>
+  <data name="UpdateInstalled" xml:space="preserve"><value>Встановлено: {0}</value></data>
+  <data name="UpdateHow" xml:space="preserve"><value>GirAncora завантажує нову версію з GitHub, звіряє контрольну суму й перезапускається. Доки та налаштування зберігаються.</value></data>
+  <data name="UpdateManual" xml:space="preserve"><value>Папка програми захищена від запису. Візьміть нову версію зі сторінки завантаження.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Оновити зараз</value></data>
+  <data name="UpdatePage" xml:space="preserve"><value>Сторінка завантаження</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Пізніше</value></data>
+  <data name="UpdateLoading" xml:space="preserve"><value>Завантаження…</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>Встановлення…</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Не вдалося, нічого не змінено.</value></data>
+  <data name="UpdateNoFile" xml:space="preserve"><value>Для {0} немає контрольної суми.</value></data>
+  <data name="UpdateBroken" xml:space="preserve"><value>Файл не збігається з контрольною сумою, його відкинуто.</value></data>
+  <data name="DockShare" xml:space="preserve"><value>Поділитися цим доком…</value></data>
+  <data name="DockImportMenu" xml:space="preserve"><value>Додати док із файлу…</value></data>
+  <data name="DockImport" xml:space="preserve"><value>Додати док</value></data>
+  <data name="DockImportHint" xml:space="preserve"><value>Додавайте доки лише від людей, яким довіряєте: клац запускає саме те, що тут указано. «Запустити як адміністратор» не переноситься.</value></data>
+  <data name="LayoutsMenu" xml:space="preserve"><value>Розкладки вікон</value></data>
+  <data name="LayoutsTitle" xml:space="preserve"><value>Розкладки вікон</value></data>
+  <data name="LayoutSaveMenu" xml:space="preserve"><value>Зберегти поточне розташування…</value></data>
+  <data name="LayoutEditMenu" xml:space="preserve"><value>Керувати розкладками…</value></data>
+  <data name="LayoutNew" xml:space="preserve"><value>Нова</value></data>
+  <data name="LayoutNewName" xml:space="preserve"><value>Розкладка {0}</value></data>
+  <data name="LayoutKey" xml:space="preserve"><value>Власне сполучення</value></data>
+  <data name="LayoutAuto" xml:space="preserve"><value>Застосовувати автоматично</value></data>
+  <data name="LayoutAutoOff" xml:space="preserve"><value>Ніколи, лише вручну</value></data>
+  <data name="LayoutAutoMonitors" xml:space="preserve"><value>Коли під’єднано саме ці монітори ({0})</value></data>
+  <data name="LayoutAutoProfile" xml:space="preserve"><value>З профілем моніторів «{0}»</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>Без цього перемикача автоматично впорядковуються лише відкриті вікна. З моніторами діє й після сну.</value></data>
+  <data name="LayoutDrop" xml:space="preserve"><value>Вилучити</value></data>
+  <data name="LayoutRefresh" xml:space="preserve"><value>Записати знову</value></data>
+  <data name="LayoutToDock" xml:space="preserve"><value>Додати до дока</value></data>
+  <data name="LayoutsHint" xml:space="preserve"><value>Розкладки діють лише на цьому ПК. Згорнуті вікна не записуються, заголовки не зберігаються.</value></data>
+  <data name="LayoutEmpty" xml:space="preserve"><value>Немає відкритого вікна, місце якого можна зберегти.</value></data>
+  <data name="LayoutMissing" xml:space="preserve"><value>Цієї розкладки немає на цьому ПК.</value></data>
+  <data name="LayoutDone" xml:space="preserve"><value>Впорядковано: {0}, запущено: {1}</value></data>
+  <data name="LayoutFailed" xml:space="preserve"><value>Неможливо: {0}</value></data>
+  <data name="SettingsFind" xml:space="preserve"><value>Пошук</value></data>
+  <data name="TaskPartOverdue" xml:space="preserve"><value>Прострочено</value></data>
+  <data name="TaskPartWeek" xml:space="preserve"><value>Наступні 7 днів</value></data>
+  <data name="TaskPartLater" xml:space="preserve"><value>Пізніше</value></data>
+  <data name="TaskPartNone" xml:space="preserve"><value>Без дати</value></data>
+  <data name="TaskPartDone" xml:space="preserve"><value>Виконано</value></data>
+  <data name="TaskMoveToday" xml:space="preserve"><value>Перенести на сьогодні</value></data>
+  <data name="TaskMoveTomorrow" xml:space="preserve"><value>Перенести на завтра</value></data>
+  <data name="TaskMoveWeek" xml:space="preserve"><value>Перенести на понеділок</value></data>
+  <data name="DesignPlex" xml:space="preserve"><value>Longhorn Plex (блакитний)</value></data>
+  <data name="DesignSlate" xml:space="preserve"><value>Longhorn Slate (сланцевий)</value></data>
+  <data name="DesignJade" xml:space="preserve"><value>Longhorn Jade (зелене скло)</value></data>
+  <data name="LayoutTimed" xml:space="preserve"><value>О</value></data>
+  <data name="LayoutSchedule" xml:space="preserve"><value>Розклад</value></data>
+  <data name="LayoutDock" xml:space="preserve"><value>Разом із доком</value></data>
+  <data name="LayoutDockNone" xml:space="preserve"><value>Немає</value></data>
+  <data name="LayoutWithDock" xml:space="preserve"><value>з доком «{0}»</value></data>
+  <data name="LayoutAutoStart" xml:space="preserve"><value>Також запускати відсутні програми</value></data>
+  <data name="LayoutProfile" xml:space="preserve"><value>Профіль</value></data>
+  <data name="LayoutOpenFolder" xml:space="preserve"><value>Відкриває цю папку</value></data>
+  <data name="LayoutOpenWeb" xml:space="preserve"><value>Відкриває ці сторінки</value></data>
+  <data name="LayoutOpenFile" xml:space="preserve"><value>Відкриває цей файл</value></data>
+  <data name="LayoutOpenFolderHint" xml:space="preserve"><value>Залиште порожнім, якщо папка не важлива.</value></data>
+  <data name="LayoutOpenWebHint" xml:space="preserve"><value>Кілька адрес розділяйте пробілами. Вони відкриються в новому вікні, якщо бракує вікна браузера.</value></data>
+  <data name="LayoutOpenFileHint" xml:space="preserve"><value>Залиште порожнім, щоб відкрити лише програму.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Повідомлення</value></data>
+  <data name="Yes" xml:space="preserve"><value>Так</value></data>
+  <data name="No" xml:space="preserve"><value>Ні</value></data>
+  <data name="DesignWin31" xml:space="preserve"><value>Windows 3.1</value></data>
+  <data name="DesignWin95" xml:space="preserve"><value>Windows 95/98</value></data>
+  <data name="DesignWin2000" xml:space="preserve"><value>Windows 2000</value></data>
+  <data name="DesignMediaCenter" xml:space="preserve"><value>Media Center</value></data>
+  <data name="DesignPlatinum" xml:space="preserve"><value>Mac OS 9 (Platinum)</value></data>
+  <data name="DesignBeOS" xml:space="preserve"><value>BeOS</value></data>
+  <data name="DesignNextStep" xml:space="preserve"><value>NeXTSTEP</value></data>
+  <data name="DesignAmiga" xml:space="preserve"><value>Amiga Workbench</value></data>
+  <data name="Servers" xml:space="preserve"><value>Сервери</value></data>
+  <data name="ServerMenu" xml:space="preserve"><value>Сервери…</value></data>
+  <data name="ServerTitle" xml:space="preserve"><value>Додати сервер</value></data>
+  <data name="ServerKind" xml:space="preserve"><value>З’єднання</value></data>
+  <data name="ServerRdp" xml:space="preserve"><value>Віддалений стіл</value></data>
+  <data name="ServerWeb" xml:space="preserve"><value>Вебінтерфейс</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>Адреса</value></data>
+  <data name="ServerFull" xml:space="preserve"><value>На весь екран</value></data>
+  <data name="ServerAdmin" xml:space="preserve"><value>Під’єднатися для адміністрування сервера (/admin)</value></data>
+  <data name="ServerCheck" xml:space="preserve"><value>Показувати, чи доступний</value></data>
+  <data name="ServerInGroup" xml:space="preserve"><value>Покласти в групу «Сервери»</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>GirAncora не зберігає паролів. Вхід бере на себе Windows або браузер.</value></data>
+  <data name="ServerImport" xml:space="preserve"><value>Імпортувати файли .rdp…</value></data>
+  <data name="ServerBad" xml:space="preserve"><value>Введіть правильну адресу, наприклад server01, 10.0.0.5:3389 чи https://nas:5001.</value></data>
+  <data name="ServerUp" xml:space="preserve"><value>доступний</value></data>
+  <data name="ServerDown" xml:space="preserve"><value>недоступний</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>Вибрати дизайн</value></data>
+  <data name="GalleryModern" xml:space="preserve"><value>Сучасні</value></data>
+  <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="GalleryOthers" xml:space="preserve"><value>Класика</value></data>
+  <data name="GalleryChosen" xml:space="preserve"><value>вибрано</value></data>
+  <data name="Drives" xml:space="preserve"><value>Диски</value></data>
+  <data name="DrivesMenu" xml:space="preserve"><value>Диски…</value></data>
+  <data name="DrivesRing" xml:space="preserve"><value>Значок «Диски» в доці</value></data>
+  <data name="DrivesUsb" xml:space="preserve"><value>Показувати USB-накопичувачі під час під’єднання</value></data>
+  <data name="DrivesUsbDock" xml:space="preserve"><value>У цьому доці</value></data>
+  <data name="DrivesPinHint" xml:space="preserve"><value>Щоб закріпити окремий диск, клацніть його правою кнопкою.</value></data>
+  <data name="DriveClickText" xml:space="preserve"><value>Клацання по диску</value></data>
+  <data name="DriveClickExplorer" xml:space="preserve"><value>Відкрити у Провіднику</value></data>
+  <data name="DriveWarnText" xml:space="preserve"><value>Попереджати, коли вільно менше ніж (%)</value></data>
+  <data name="DrivesWhich" xml:space="preserve"><value>Показувати ці диски</value></data>
+  <data name="DrivesWhichHint" xml:space="preserve"><value>GirAncora впізнає USB-накопичувачі за пристроєм, навіть якщо літера інша.</value></data>
+  <data name="DrivesShares" xml:space="preserve"><value>Спільні папки без літери</value></data>
+  <data name="DrivesSharesHint" xml:space="preserve"><value>По одній у рядку, наприклад \\nas\data. Мережеві диски з літерою GirAncora знаходить сама.</value></data>
+  <data name="DrivesAutoHide" xml:space="preserve"><value>Ховати автоматично</value></data>
+  <data name="HideFixed" xml:space="preserve"><value>Внутрішні диски</value></data>
+  <data name="HideCards" xml:space="preserve"><value>Порожні кардридери</value></data>
+  <data name="HideDiscs" xml:space="preserve"><value>DVD-приводи без диска</value></data>
+  <data name="HideFloppyText" xml:space="preserve"><value>Дисководи</value></data>
+  <data name="HideOffline" xml:space="preserve"><value>Від’єднані мережеві диски</value></data>
+  <data name="DrivesHidden" xml:space="preserve"><value>Показати приховані ({0})</value></data>
+  <data name="DrivesNone" xml:space="preserve"><value>Немає дисків для показу</value></data>
+  <data name="DrivesLooking" xml:space="preserve"><value>Пошук дисків…</value></data>
+  <data name="DrivesSettings" xml:space="preserve"><value>Налаштування дисків…</value></data>
+  <data name="DriveUsb" xml:space="preserve"><value>USB-накопичувач</value></data>
+  <data name="DriveCard" xml:space="preserve"><value>Кардридер</value></data>
+  <data name="DriveOptical" xml:space="preserve"><value>DVD-привід</value></data>
+  <data name="DriveFloppy" xml:space="preserve"><value>Дисковод</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Мережевий диск</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Локальний диск</value></data>
+  <data name="DriveAway" xml:space="preserve"><value>не під’єднано</value></data>
+  <data name="DriveOffline" xml:space="preserve"><value>недоступний</value></data>
+  <data name="DriveEmpty" xml:space="preserve"><value>немає носія</value></data>
+  <data name="DriveFree" xml:space="preserve"><value>Вільно {0} з {1}</value></data>
+  <data name="DriveEject" xml:space="preserve"><value>Витягнути</value></data>
+  <data name="DriveEjecting" xml:space="preserve"><value>Витягування…</value></data>
+  <data name="DriveSafe" xml:space="preserve"><value>«{0}» можна від’єднати</value></data>
+  <data name="DriveBusy" xml:space="preserve"><value>«{0}» ще використовується</value></data>
+  <data name="DriveBlockedBy" xml:space="preserve"><value>Ця програма ще має там щось відкрите: {0}. Закрийте файли та спробуйте знову.</value></data>
+  <data name="DriveBlocked" xml:space="preserve"><value>Windows ще не звільнив диск і не називає програми. Часто ще відкрите вікно чи файл.</value></data>
+  <data name="DriveRetry" xml:space="preserve"><value>Спробувати знову</value></data>
+  <data name="DriveReconnect" xml:space="preserve"><value>Під’єднати знову</value></data>
+  <data name="DriveConnecting" xml:space="preserve"><value>З’єднання…</value></data>
+  <data name="DriveConnected" xml:space="preserve"><value>{0} під’єднано</value></data>
+  <data name="DriveRename" xml:space="preserve"><value>Перейменувати в доці…</value></data>
+  <data name="DrivePin" xml:space="preserve"><value>Закріпити в доці</value></data>
+  <data name="DrivePinned" xml:space="preserve"><value>Закріплено в «{0}»</value></data>
+  <data name="DriveHide" xml:space="preserve"><value>Сховати цей диск</value></data>
+  <data name="DriveUnhide" xml:space="preserve"><value>Завжди показувати цей диск</value></data>
+  <data name="PageFeatures" xml:space="preserve"><value>Функції</value></data>
+  <data name="FeaturesTitle" xml:space="preserve"><value>Чим хочете користуватися?</value></data>
+  <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora тепер може показувати диски. Клацніть і виберіть.</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Нове</value></data>
+  <data name="FeaturesAll" xml:space="preserve"><value>Функції</value></data>
+  <data name="FeaturesHint" xml:space="preserve"><value>Вимкнене зникає з дока, меню та налаштувань. Нічого не вилучається. Змінити можна будь-коли в Налаштування &gt; Функції.</value></data>
+  <data name="FeatureHelpers" xml:space="preserve"><value>Таймер, нотатки, піпетка та лінійка</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Додатково</value></data>
+  <data name="AdvancedOpen" xml:space="preserve"><value>розгорнуто</value></data>
+  <data name="ResetPage" xml:space="preserve"><value>Скинути цю сторінку</value></data>
+  <data name="ServerView" xml:space="preserve"><value>Огляд серверів</value></data>
+  <data name="ServerWatchAll" xml:space="preserve"><value>Перевіряти постійно</value></data>
+  <data name="ServerCsv" xml:space="preserve"><value>Зберегти історію як CSV…</value></data>
+  <data name="ServerViewHint" xml:space="preserve"><value>Смуга показує останні 24 години: пів висоти — доступний, повна — не працює, лише лінія — не перевірялося. Без «Перевіряти постійно» GirAncora перевіряє, лише поки відкрито док із сервером чи це вікно і хтось користується ПК. Клац — під’єднатися, правий клац — група й нотатка.</value></data>
+  <data name="ServerViewEmpty" xml:space="preserve"><value>Серверів ще немає. Клацніть док правою кнопкою й виберіть Додати &gt; Сервери.</value></data>
+  <data name="ServerNoSite" xml:space="preserve"><value>Без групи</value></data>
+  <data name="ServerSite" xml:space="preserve"><value>Місце або клієнт</value></data>
+  <data name="ServerNote" xml:space="preserve"><value>Нотатка</value></data>
+  <data name="ServerNoteHint" xml:space="preserve"><value>Без паролів: нотатка зберігається незашифрованою.</value></data>
+  <data name="ServerDetails" xml:space="preserve"><value>Група й нотатка…</value></data>
+  <data name="ServerConnect" xml:space="preserve"><value>Під’єднатися</value></data>
+  <data name="ServerConnectAll" xml:space="preserve"><value>Під’єднати всі</value></data>
+  <data name="ServerConnectAllAsk" xml:space="preserve"><value>Відкрити одразу з’єднань {0} з «{1}»?</value></data>
+  <data name="ServerUnchecked" xml:space="preserve"><value>не перевірено</value></data>
+  <data name="ServerAtLeast" xml:space="preserve"><value>щонайменше {0}</value></data>
+  <data name="ServerDownSince" xml:space="preserve"><value>Не працює з {0} ({1})</value></data>
+  <data name="ServerLastOutage" xml:space="preserve"><value>Останній збій {0}, тривав {1}</value></data>
+  <data name="ServerNoOutage" xml:space="preserve"><value>Збоїв не відомо</value></data>
+  <data name="ServerDays" xml:space="preserve"><value>{0} д</value></data>
+  <data name="ServerCsvTime" xml:space="preserve"><value>Час (5 хвилин від)</value></data>
+  <data name="ServerCsvMs" xml:space="preserve"><value>Час відповіді (мс)</value></data>
+  <data name="FolderLoading" xml:space="preserve"><value>Читання папки…</value></data>
+  <data name="GalleryOwn" xml:space="preserve"><value>Власні</value></data>
+  <data name="OwnDesignNew" xml:space="preserve"><value>Новий дизайн…</value></data>
+  <data name="OwnDesignEdit" xml:space="preserve"><value>Редагувати…</value></data>
+  <data name="OwnDesignSave" xml:space="preserve"><value>Зберегти як файл…</value></data>
+  <data name="OwnDesignLoad" xml:space="preserve"><value>Завантажити з файлу…</value></data>
+  <data name="OwnDesignTitle" xml:space="preserve"><value>Власний дизайн</value></data>
+  <data name="OwnDesignName" xml:space="preserve"><value>Мій дизайн</value></data>
+  <data name="OwnDesignPreview" xml:space="preserve"><value>Попередній перегляд</value></data>
+  <data name="OwnDesignBase" xml:space="preserve"><value>На основі</value></data>
+  <data name="OwnDesignBack" xml:space="preserve"><value>Тло</value></data>
+  <data name="OwnDesignHub" xml:space="preserve"><value>Центр</value></data>
+  <data name="OwnDesignBaseEdge" xml:space="preserve"><value>Край і блиск шаблону</value></data>
+  <data name="OwnDesignBorder" xml:space="preserve"><value>Товщина краю</value></data>
+  <data name="OwnDesignBorderColor" xml:space="preserve"><value>Колір краю</value></data>
+  <data name="OwnDesignGloss" xml:space="preserve"><value>Блиск</value></data>
+  <data name="IconShape" xml:space="preserve"><value>Форма значків</value></data>
+  <data name="IconShapeOriginal" xml:space="preserve"><value>Оригінал</value></data>
+  <data name="IconShapeCircle" xml:space="preserve"><value>Коло</value></data>
+  <data name="IconShapeRounded" xml:space="preserve"><value>Заокруглений квадрат</value></data>
+  <data name="IconShapeSquare" xml:space="preserve"><value>Квадрат</value></data>
+  <data name="OwnDesignHint" xml:space="preserve"><value>Текст підлаштовується, щоб бути читабельним. Прозорість задавайте, як завжди, у «Вигляд».</value></data>
+  <data name="OwnDesignDeleteAsk" xml:space="preserve"><value>Вилучити «{0}»? Доки з ним покажуть шаблон.</value></data>
+  <data name="OwnDesignBad" xml:space="preserve"><value>У цьому файлі немає дизайну GirAncora.</value></data>
+  <data name="FeatureDisplays" xml:space="preserve"><value>Навантаження, батареї та світовий годинник</value></data>
+  <data name="FeatureFocus" xml:space="preserve"><value>Не турбувати, помодоро й перерви</value></data>
+  <data name="FeatureMonitors" xml:space="preserve"><value>Затемнення, яскравість і обмін вікон</value></data>
+  <data name="LoadTitle" xml:space="preserve"><value>Навантаження системи</value></data>
+  <data name="LoadCpu" xml:space="preserve"><value>Процесор</value></data>
+  <data name="LoadRam" xml:space="preserve"><value>Пам’ять</value></data>
+  <data name="LoadNet" xml:space="preserve"><value>Мережа</value></data>
+  <data name="LoadGpu" xml:space="preserve"><value>Графіка</value></data>
+  <data name="LoadTopCpu" xml:space="preserve"><value>Найбільше процесора</value></data>
+  <data name="LoadTopRam" xml:space="preserve"><value>Найбільше пам’яті</value></data>
+  <data name="LoadTaskManager" xml:space="preserve"><value>Відкрити Диспетчер завдань</value></data>
+  <data name="LoadMeasuring" xml:space="preserve"><value>Вимірювання…</value></data>
+  <data name="Batteries" xml:space="preserve"><value>Рівні заряду</value></data>
+  <data name="BatteryPc" xml:space="preserve"><value>Цей ПК</value></data>
+  <data name="BatteryController" xml:space="preserve"><value>Контролер {0}</value></data>
+  <data name="BatteryNone" xml:space="preserve"><value>Батарею не знайдено</value></data>
+  <data name="BatteryHint" xml:space="preserve"><value>Показує те, що знає Windows: пристрої Bluetooth, контролери Xbox і сам ПК. Пристрої з власним приймачем часто звітують лише програмі виробника.</value></data>
+  <data name="BatteryLow" xml:space="preserve"><value>{0}: батарея сідає</value></data>
+  <data name="BatteryLowText" xml:space="preserve"><value>Залишилося {0} %.</value></data>
+  <data name="HubDevices" xml:space="preserve"><value>Показувати найнижчий заряд пристрою</value></data>
+  <data name="DeviceWarn" xml:space="preserve"><value>Повідомляти, коли пристрій майже розряджений</value></data>
+  <data name="DeviceWarnAt" xml:space="preserve"><value>   при … % заряду</value></data>
+  <data name="WorldClock" xml:space="preserve"><value>Світовий годинник</value></data>
+  <data name="ClockTomorrow" xml:space="preserve"><value>завтра</value></data>
+  <data name="ClockYesterday" xml:space="preserve"><value>вчора</value></data>
+  <data name="ClockNone" xml:space="preserve"><value>Світовий годинник: ще немає місць</value></data>
+  <data name="ClockFirst" xml:space="preserve"><value>Показати на значку</value></data>
+  <data name="ClockCity" xml:space="preserve"><value>Місто або часовий пояс</value></data>
+  <data name="ClockHint" xml:space="preserve"><value>Перше місце — циферблат на значку, світлий удень і темний уночі. Кільце довкола показує 24 години з крапкою для кожного місця. F2 перейменовує місце.</value></data>
+  <data name="ClockUnknown" xml:space="preserve"><value>GirAncora не знає цього місця. Виберіть місто в тому ж поясі; потім перейменуєте через F2.</value></data>
+  <data name="Quiet" xml:space="preserve"><value>Не турбувати</value></data>
+  <data name="QuietOff" xml:space="preserve"><value>вимкнено</value></data>
+  <data name="QuietUntil" xml:space="preserve"><value>до {0}</value></data>
+  <data name="QuietBySchedule" xml:space="preserve"><value>за розкладом</value></data>
+  <data name="QuietByEvent" xml:space="preserve"><value>під час події</value></data>
+  <data name="QuietByWindows" xml:space="preserve"><value>як задано у Windows</value></data>
+  <data name="QuietMissed" xml:space="preserve"><value>Повідомлень, поки вас не турбували: {0}</value></data>
+  <data name="QuietMinutes" xml:space="preserve"><value>{0} хвилин</value></data>
+  <data name="QuietHour" xml:space="preserve"><value>1 година</value></data>
+  <data name="QuietHours" xml:space="preserve"><value>{0} год</value></data>
+  <data name="QuietTomorrow" xml:space="preserve"><value>До 8 ранку завтра</value></data>
+  <data name="QuietHint" xml:space="preserve"><value>Повідомлення GirAncora чекають і надходять разом потім; числа й блимання на доці зупиняються. Таймери й будильники з’являються, але беззвучно.</value></data>
+  <data name="QuietSchedule" xml:space="preserve"><value>За розкладом</value></data>
+  <data name="QuietTime" xml:space="preserve"><value>Час</value></data>
+  <data name="QuietFrom" xml:space="preserve"><value>Від</value></data>
+  <data name="QuietTo" xml:space="preserve"><value>До</value></data>
+  <data name="QuietInEvents" xml:space="preserve"><value>Під час подій</value></data>
+  <data name="QuietWithWindows" xml:space="preserve"><value>Разом із «Не турбувати» у Windows</value></data>
+  <data name="Pomodoro" xml:space="preserve"><value>Pomodoro</value></data>
+  <data name="PomoWork" xml:space="preserve"><value>Робота</value></data>
+  <data name="PomoShort" xml:space="preserve"><value>Коротка перерва</value></data>
+  <data name="PomoLong" xml:space="preserve"><value>Довга перерва</value></data>
+  <data name="PomoOff" xml:space="preserve"><value>Готово</value></data>
+  <data name="PomoStart" xml:space="preserve"><value>Почати</value></data>
+  <data name="PomoPause" xml:space="preserve"><value>Пауза</value></data>
+  <data name="PomoResume" xml:space="preserve"><value>Продовжити</value></data>
+  <data name="PomoSkip" xml:space="preserve"><value>Пропустити</value></data>
+  <data name="PomoStop" xml:space="preserve"><value>Зупинити</value></data>
+  <data name="PomoHint" xml:space="preserve"><value>Час і раунди задайте в Налаштування &gt; Зосередження й перерви.</value></data>
+  <data name="PomoBreakTitle" xml:space="preserve"><value>Час на перерву</value></data>
+  <data name="PomoBreakText" xml:space="preserve"><value>{0} хвилин. Встаньте на мить і подивіться вдалину.</value></data>
+  <data name="PomoBackTitle" xml:space="preserve"><value>Назад до роботи</value></data>
+  <data name="PomoBackText" xml:space="preserve"><value>{0} хвилин роботи, раунд {1} з {2}.</value></data>
+  <data name="PomoWorkMinutes" xml:space="preserve"><value>Робота (хвилини)</value></data>
+  <data name="PomoShortMinutes" xml:space="preserve"><value>Коротка перерва (хвилини)</value></data>
+  <data name="PomoLongMinutes" xml:space="preserve"><value>Довга перерва (хвилини)</value></data>
+  <data name="PomoRounds" xml:space="preserve"><value>Раундів до довгої перерви</value></data>
+  <data name="PomoQuiet" xml:space="preserve"><value>Не турбувати під час роботи</value></data>
+  <data name="PomoDim" xml:space="preserve"><value>Затемнювати інші монітори під час роботи</value></data>
+  <data name="BreakTitle" xml:space="preserve"><value>Нагадування про перерву</value></data>
+  <data name="BreakText" xml:space="preserve"><value>Ви працюєте {0} хвилин поспіль. Коротка перерва на користь.</value></data>
+  <data name="BreakEvery" xml:space="preserve"><value>Через … хвилин роботи (0 = вимк.)</value></data>
+  <data name="PageFocus" xml:space="preserve"><value>Зосередження й перерви</value></data>
+  <data name="SwapWindows" xml:space="preserve"><value>Обміняти вікна між моніторами</value></data>
+  <data name="SwapOnlyOne" xml:space="preserve"><value>Потрібно щонайменше два монітори.</value></data>
+  <data name="DimOthers" xml:space="preserve"><value>Затемнити інші монітори</value></data>
+  <data name="DimFullscreen" xml:space="preserve"><value>Автоматично, коли програма на весь екран</value></data>
+  <data name="DimLevel" xml:space="preserve"><value>Сила (%)</value></data>
+  <data name="DimHint" xml:space="preserve"><value>Монітор, за яким ви працюєте, і той, де миша, лишаються яскравими.</value></data>
+  <data name="Brightness" xml:space="preserve"><value>Яскравість моніторів</value></data>
+  <data name="BrightnessReading" xml:space="preserve"><value>Запит до моніторів…</value></data>
+  <data name="BrightnessNone" xml:space="preserve"><value>Керувати не можна. На багатьох моніторах допомагає ввімкнути DDC/CI в їхньому меню.</value></data>
+  <data name="BrightnessLinked" xml:space="preserve"><value>Змінювати всі разом</value></data>
+  <data name="FeatureMood" xml:space="preserve"><value>День і ніч, пори року, звуки, шпалери</value></data>
+  <data name="PageMood" xml:space="preserve"><value>Настрій</value></data>
+  <data name="MoodDayNight" xml:space="preserve"><value>День і ніч</value></data>
+  <data name="NightBy" xml:space="preserve"><value>Ніч настає</value></data>
+  <data name="NightBySun" xml:space="preserve"><value>після заходу сонця</value></data>
+  <data name="NightByTime" xml:space="preserve"><value>у визначений час</value></data>
+  <data name="NightByWindows" xml:space="preserve"><value>коли Windows темний</value></data>
+  <data name="NightTime" xml:space="preserve"><value>Ніч від, до</value></data>
+  <data name="NightSunHint" xml:space="preserve"><value>Для заходу сонця GirAncora потрібне ваше місце: укажіть його один раз у «Погода». Доти діє визначений час.</value></data>
+  <data name="NightSwitch" xml:space="preserve"><value>Інший дизайн уночі</value></data>
+  <data name="NightDesign" xml:space="preserve"><value>Дизайн для ночі</value></data>
+  <data name="Wallpapers" xml:space="preserve"><value>Шпалери</value></data>
+  <data name="WallpaperOn" xml:space="preserve"><value>Змінювати на кожному моніторі для дня й ночі</value></data>
+  <data name="WallpaperDay" xml:space="preserve"><value>День</value></data>
+  <data name="WallpaperNight" xml:space="preserve"><value>Ніч</value></data>
+  <data name="Sounds" xml:space="preserve"><value>Звуки</value></data>
+  <data name="SoundsOn" xml:space="preserve"><value>Під час відкриття, клацання, обертання й таймерів</value></data>
+  <data name="SoundVolume" xml:space="preserve"><value>Гучність</value></data>
+  <data name="SoundTest" xml:space="preserve"><value>Прослухати</value></data>
+  <data name="Seasons" xml:space="preserve"><value>Пори року та свята</value></data>
+  <data name="SeasonsOn" xml:space="preserve"><value>Прикрашати док відповідно</value></data>
+  <data name="SeasonStrength" xml:space="preserve"><value>Сила</value></data>
+  <data name="StrengthLow" xml:space="preserve"><value>стримано</value></data>
+  <data name="StrengthNormal" xml:space="preserve"><value>звичайно</value></data>
+  <data name="StrengthHigh" xml:space="preserve"><value>сильно</value></data>
+  <data name="SeasonSpring" xml:space="preserve"><value>Весна: цвіт</value></data>
+  <data name="SeasonSummer" xml:space="preserve"><value>Літо: сонце</value></data>
+  <data name="SeasonAutumn" xml:space="preserve"><value>Осінь: листя</value></data>
+  <data name="SeasonWinter" xml:space="preserve"><value>Зима: сніг</value></data>
+  <data name="SeasonCarnival" xml:space="preserve"><value>Карнавал: конфеті</value></data>
+  <data name="SeasonEaster" xml:space="preserve"><value>Великдень: писанки</value></data>
+  <data name="SeasonPride" xml:space="preserve"><value>Місяць прайду: веселка</value></data>
+  <data name="SeasonHalloween" xml:space="preserve"><value>Гелловін: кажани</value></data>
+  <data name="SeasonChristmas" xml:space="preserve"><value>Різдво: гірлянда</value></data>
+  <data name="SeasonNewYear" xml:space="preserve"><value>Новий рік: феєрверк</value></data>
+  <data name="HistoryMenu" xml:space="preserve"><value>Історія…</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Історія</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>Останні 20 змін ваших доків на цьому ПК. Виберіть стан, щоб повернутися; поточний залишиться у списку.</value></data>
+  <data name="HistoryRestore" xml:space="preserve"><value>Відновити</value></data>
+  <data name="HistoryNow" xml:space="preserve"><value>зараз</value></data>
+  <data name="HistoryFirst" xml:space="preserve"><value>Початок історії</value></data>
+  <data name="HistoryAdded" xml:space="preserve"><value>Додано: {0}</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Вилучено: {0}</value></data>
+  <data name="HistoryRenamed" xml:space="preserve"><value>{0} тепер називається {1}</value></data>
+  <data name="HistoryDockAdded" xml:space="preserve"><value>Новий док: {0}</value></data>
+  <data name="HistoryDockRemoved" xml:space="preserve"><value>Док вилучено: {0}</value></data>
+  <data name="HistoryDesign" xml:space="preserve"><value>Дизайн: {0}</value></data>
+  <data name="HistorySettings" xml:space="preserve"><value>Змінено налаштування</value></data>
+  <data name="HistoryOrder" xml:space="preserve"><value>Змінено порядок</value></data>
+  <data name="HistoryEdited" xml:space="preserve"><value>Змінено елемент</value></data>
+  <data name="HistoryChanged" xml:space="preserve"><value>Змінено док</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Відновлено: стан {0}</value></data>
+  <data name="HistoryBroken" xml:space="preserve"><value>Цей стан уже не можна прочитати.</value></data>
+  <data name="Yesterday" xml:space="preserve"><value>Учора</value></data>
+  <data name="FeatureFiles" xml:space="preserve"><value>Полиця, завантаження, принтер, використання диска</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Полиця</value></data>
+  <data name="ShelfEmpty" xml:space="preserve"><value>Полиця порожня. Перетягніть файли чи папки на значок.</value></data>
+  <data name="ShelfTookOne" xml:space="preserve"><value>{0} на полиці</value></data>
+  <data name="ShelfTook" xml:space="preserve"><value>Файлів на полиці: {0}</value></data>
+  <data name="ShelfRemove" xml:space="preserve"><value>Зняти з полиці</value></data>
+  <data name="ShelfCopyAll" xml:space="preserve"><value>Копіювати все (для вставлення)</value></data>
+  <data name="ShelfCopied" xml:space="preserve"><value>{0} скопійовано. Вставте через Ctrl+V.</value></data>
+  <data name="ShelfClear" xml:space="preserve"><value>Очистити полицю</value></data>
+  <data name="ShelfDays" xml:space="preserve"><value>Вилучати через … днів (0 = ніколи)</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Завантаження</value></data>
+  <data name="DownloadsEmpty" xml:space="preserve"><value>У папці завантажень нічого немає.</value></data>
+  <data name="DownloadsFolder" xml:space="preserve"><value>Відкрити папку</value></data>
+  <data name="Printer" xml:space="preserve"><value>Принтер</value></data>
+  <data name="PrinterChoose" xml:space="preserve"><value>Вибрати принтер</value></data>
+  <data name="PrinterDefault" xml:space="preserve"><value>Стандартний принтер</value></data>
+  <data name="PrinterNone" xml:space="preserve"><value>Принтер не налаштовано.</value></data>
+  <data name="Printing" xml:space="preserve"><value>Надсилання на принтер…</value></data>
+  <data name="PrintSent" xml:space="preserve"><value>{0} надіслано на принтер</value></data>
+  <data name="PrintFailed" xml:space="preserve"><value>Windows не знає програми, що це надрукує: {0}</value></data>
+  <data name="SpaceMenu" xml:space="preserve"><value>Що займає місце?</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Використання диска</value></data>
+  <data name="SpaceUp" xml:space="preserve"><value>Угору</value></data>
+  <data name="SpaceStop" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="SpaceAgain" xml:space="preserve"><value>Прочитати знову</value></data>
+  <data name="SpaceBusy" xml:space="preserve"><value>{0} у {1} файлах, читання триває…</value></data>
+  <data name="SpaceDone" xml:space="preserve"><value>{0} у {1} файлах</value></data>
+  <data name="SpaceHint" xml:space="preserve"><value>Подвійне клацання відкриває папку. Тут лише читання, нічого не вилучається. Файли, що є тільки в хмарі, не враховуються; захищених системних папок немає.</value></data>
+  <data name="ItemRulesMenu" xml:space="preserve"><value>Показувати лише коли…</value></data>
+  <data name="ItemRulesTitle" xml:space="preserve"><value>Показувати {0} лише коли</value></data>
+  <data name="ItemRulesHint" xml:space="preserve"><value>Без умови значок є завжди. Приховані значки знайдете правим клацанням по центру.</value></data>
+  <data name="ItemsHidden" xml:space="preserve"><value>Зараз приховано ({0})</value></data>
+  <data name="DriveRun" xml:space="preserve"><value>Запускати під час під’єднання</value></data>
+  <data name="DriveRunNone" xml:space="preserve"><value>Нічого</value></data>
+  <data name="PageReminders" xml:space="preserve"><value>Нагадування</value></data>
+  <data name="Storms" xml:space="preserve"><value>Негода</value></data>
+  <data name="StormsOn" xml:space="preserve"><value>Офіційні попередження німецької метеослужби</value></data>
+  <data name="StormsHint" xml:space="preserve"><value>GirAncora запитує DWD що десять хвилин і надсилає ваше місце {0}, округлене приблизно до 1 км.</value></data>
+  <data name="StormsNotHere" xml:space="preserve"><value>Лише для місць у Німеччині. Місце задайте у «Погода».</value></data>
+  <data name="StormLevel" xml:space="preserve"><value>Попереджати від рівня</value></data>
+  <data name="Storm1" xml:space="preserve"><value>Попередження про погоду</value></data>
+  <data name="Storm2" xml:space="preserve"><value>Значна погода</value></data>
+  <data name="Storm3" xml:space="preserve"><value>Негода</value></data>
+  <data name="Storm4" xml:space="preserve"><value>Екстремальна негода</value></data>
+  <data name="StormSource" xml:space="preserve"><value>Джерело: Deutscher Wetterdienst</value></data>
+  <data name="QuietStorm" xml:space="preserve"><value>Повідомляти про екстремальну негоду навіть у «Не турбувати»</value></data>
+  <data name="Holidays" xml:space="preserve"><value>Свята й шкільні канікули (Німеччина)</value></data>
+  <data name="HolidayState" xml:space="preserve"><value>Федеральна земля</value></data>
+  <data name="HolidayNone" xml:space="preserve"><value>без свят</value></data>
+  <data name="SchoolBreaks" xml:space="preserve"><value>Також шкільні канікули</value></data>
+  <data name="SchoolBreaksHint" xml:space="preserve"><value>Свята обчислюються. Канікули GirAncora завантажує що два тижні з openholidaysapi.org (ODbL); надсилається лише земля. Обидва є в календарі.</value></data>
+  <data name="Birthdays" xml:space="preserve"><value>Дні народження</value></data>
+  <data name="BirthdaysEdit" xml:space="preserve"><value>Редагувати дні народження…</value></data>
+  <data name="BirthdayNotice" xml:space="preserve"><value>Нагадати того дня</value></data>
+  <data name="BirthdayAhead" xml:space="preserve"><value>Також за … днів (0 = ні)</value></data>
+  <data name="BirthdayTurns" xml:space="preserve"><value>{0} виповнюється {1}</value></data>
+  <data name="BirthdayOf" xml:space="preserve"><value>День народження: {0}</value></data>
+  <data name="BirthdayToday" xml:space="preserve"><value>Сьогодні день народження</value></data>
+  <data name="BirthdaySoon" xml:space="preserve"><value>День народження через {0} днів</value></data>
+  <data name="BirthdayClick" xml:space="preserve"><value>Клацніть, щоб побачити чий.</value></data>
+  <data name="BirthdayImport" xml:space="preserve"><value>Імпорт із .vcf…</value></data>
+  <data name="BirthdayFound" xml:space="preserve"><value>Імпортовано днів народження: {0}</value></data>
+  <data name="BirthdayDay" xml:space="preserve"><value>День</value></data>
+  <data name="BirthdayMonth" xml:space="preserve"><value>Місяць</value></data>
+  <data name="BirthdayYear" xml:space="preserve"><value>Рік</value></data>
+  <data name="BirthdayBad" xml:space="preserve"><value>Укажіть ім’я, день і місяць; рік можна пропустити.</value></data>
+  <data name="BirthdayHint" xml:space="preserve"><value>Список є частиною налаштувань дока й лежить у папці даних незашифрованим. Контакти з Outlook, iCloud чи Google можна зберегти там як .vcf.</value></data>
+  <data name="Countdown" xml:space="preserve"><value>Зворотний відлік</value></data>
+  <data name="CountdownDay" xml:space="preserve"><value>День</value></data>
+  <data name="CountdownYearly" xml:space="preserve"><value>Щороку</value></data>
+  <data name="CountdownUnset" xml:space="preserve"><value>Клацніть, щоб вибрати день</value></data>
+  <data name="CountdownDays" xml:space="preserve"><value>через {0} днів</value></data>
+  <data name="CountdownPast" xml:space="preserve"><value>{0} днів тому</value></data>
+  <data name="CountdownUnit" xml:space="preserve"><value>днів</value></data>
+  <data name="CountdownOne" xml:space="preserve"><value>день</value></data>
+  <data name="CountdownAgo" xml:space="preserve"><value>днів тому</value></data>
+  <data name="BackupRemind" xml:space="preserve"><value>Нагадувати про резервну копію</value></data>
+  <data name="BackupAfter" xml:space="preserve"><value>після {0} днів без цього диска</value></data>
+  <data name="BackupDue" xml:space="preserve"><value>Давно не було копії</value></data>
+  <data name="BackupDueText" xml:space="preserve"><value>«{0}» не під’єднувався {1} днів.</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Повідомляти, коли Windows хоче перезапуститися</value></data>
+  <data name="RestartDue" xml:space="preserve"><value>Windows хоче перезапуститися</value></data>
+  <data name="RestartDueText" xml:space="preserve"><value>Оновлення завершаться лише після перезапуску. Клацніть, щоб відкрити Windows Update.</value></data>
+  <data name="GalleryApple" xml:space="preserve"><value>Apple</value></data>
+  <data name="DesignWin1" xml:space="preserve"><value>Windows 1.0</value></data>
+  <data name="DesignVistaBasic" xml:space="preserve"><value>Windows Vista Basic</value></data>
+  <data name="DesignWin8" xml:space="preserve"><value>Windows 8/8.1</value></data>
+  <data name="DesignWin10" xml:space="preserve"><value>Windows 10</value></data>
+  <data name="DesignPhone7" xml:space="preserve"><value>Windows Phone 7</value></data>
+  <data name="DesignPhone8" xml:space="preserve"><value>Windows Phone 8</value></data>
+  <data name="DesignSystem7" xml:space="preserve"><value>Mac System 7</value></data>
+  <data name="DesignRhapsody" xml:space="preserve"><value>Rhapsody</value></data>
+  <data name="DesignOS2" xml:space="preserve"><value>OS/2 Warp</value></data>
+  <data name="DesignSynthwave" xml:space="preserve"><value>Synthwave</value></data>
+  <data name="DesignBrushed" xml:space="preserve"><value>Матований метал</value></data>
+  <data name="DesignLiquidPhone" xml:space="preserve"><value>Як iOS (Liquid Glass)</value></data>
+  <data name="ShapeHalf" xml:space="preserve"><value>Півколо</value></data>
+  <data name="HalfSide" xml:space="preserve"><value>Півколо спрямоване</value></data>
+  <data name="SideUp" xml:space="preserve"><value>Угору</value></data>
+  <data name="SideDown" xml:space="preserve"><value>Униз</value></data>
+  <data name="SideLeft" xml:space="preserve"><value>Ліворуч</value></data>
+  <data name="SideRight" xml:space="preserve"><value>Праворуч</value></data>
+  <data name="IconPack" xml:space="preserve"><value>Набір значків</value></data>
+  <data name="PackNone" xml:space="preserve"><value>Власні значки програм</value></data>
+  <data name="PackLines" xml:space="preserve"><value>Лінії</value></data>
+  <data name="PackFlat" xml:space="preserve"><value>Барвисті, плоскі</value></data>
+  <data name="PackGlass" xml:space="preserve"><value>Скло</value></data>
+  <data name="PackPixel" xml:space="preserve"><value>Пікселі</value></data>
+  <data name="LiveBack" xml:space="preserve"><value>Рухоме тло</value></data>
+  <data name="LiveNone" xml:space="preserve"><value>Немає</value></data>
+  <data name="LiveGradient" xml:space="preserve"><value>Градієнт</value></data>
+  <data name="LiveStars" xml:space="preserve"><value>Зірки</value></data>
+  <data name="LiveWaves" xml:space="preserve"><value>Хвилі</value></data>
+  <data name="LiveNeon" xml:space="preserve"><value>Неонова сітка</value></data>
+  <data name="TouchHead" xml:space="preserve"><value>Дотик і перо</value></data>
+  <data name="Grip" xml:space="preserve"><value>Ручка біля краю екрана</value></data>
+  <data name="TouchPercent" xml:space="preserve"><value>Розмір дока при дотику (%)</value></data>
+  <data name="NoteDraw" xml:space="preserve"><value>Малювати</value></data>
+  <data name="NoteDrawHint" xml:space="preserve"><value>Малюйте тут пером, пальцем чи мишею. Гумка або права кнопка стирає штрих.</value></data>
+  <data name="NoteInkClear" xml:space="preserve"><value>Вилучити малюнок</value></data>
+  <data name="MostUsed" xml:space="preserve"><value>Найуживаніше</value></data>
+  <data name="MostUsedEmpty" xml:space="preserve"><value>Поки порожньо. Відтепер рахується те, що ви запускаєте через GirAncora.</value></data>
+  <data name="MostUsedForget" xml:space="preserve"><value>Вилучити з «Найуживаніше»</value></data>
+  <data name="MostUsedClear" xml:space="preserve"><value>Обнулити лік</value></data>
+  <data name="MostUsedCleared" xml:space="preserve"><value>Лік обнулено</value></data>
+  <data name="Projects" xml:space="preserve"><value>Проєкти</value></data>
+  <data name="ProjectsEmpty" xml:space="preserve"><value>У вибраних папках немає підпапок.</value></data>
+  <data name="ProjectsChoose" xml:space="preserve"><value>Виберіть папку з проєктами</value></data>
+  <data name="ProjectsAdd" xml:space="preserve"><value>Додати папку проєктів…</value></data>
+  <data name="ProjectsRemove" xml:space="preserve"><value>Вилучити папку проєктів</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Закладки</value></data>
+  <data name="BookmarksOther" xml:space="preserve"><value>Інші закладки</value></data>
+  <data name="BookmarksFrom" xml:space="preserve"><value>Закладки з</value></data>
+  <data name="BookmarksEmpty" xml:space="preserve"><value>Закладок в Edge, Chrome, Vivaldi, Brave чи Firefox не знайдено.</value></data>
+  <data name="BookmarksFailed" xml:space="preserve"><value>Закладки зараз не прочитати.</value></data>
+  <data name="FeatureRings" xml:space="preserve"><value>Кільця: найуживаніше, проєкти, закладки</value></data>
+  <data name="FeaturesIcon" xml:space="preserve"><value>Додати значок «{0}» до дока</value></data>
+  <data name="FeaturesTouch" xml:space="preserve"><value>Ручка праворуч і більший док для дотику</value></data>
+  <data name="FeaturesMore" xml:space="preserve"><value>Світовий годинник, навантаження, помодоро, відлік, полиця та інше — у меню центра, «Додати».</value></data>
+  <data name="ManualMenu" xml:space="preserve"><value>Посібник…</value></data>
+  <data name="ManualTitle" xml:space="preserve"><value>GirAncora – Посібник</value></data>
+  <data name="ManualFind" xml:space="preserve"><value>Шукати в посібнику</value></data>
+  <data name="ManualNothing" xml:space="preserve"><value>Нічого не знайдено</value></data>
+  <data name="PackSystem" xml:space="preserve"><value>Відповідно до дизайну</value></data>
+  <data name="IconExport" xml:space="preserve"><value>Зберегти значки як зображення…</value></data>
+  <data name="IconExportDone" xml:space="preserve"><value>Збережено значків: {0}</value></data>
+  <data name="DesignWinMe" xml:space="preserve"><value>Windows Me</value></data>
+  <data name="DesignGnome" xml:space="preserve"><value>GNOME</value></data>
+  <data name="DesignPlasma" xml:space="preserve"><value>KDE Plasma</value></data>
+  <data name="DesignCosmic" xml:space="preserve"><value>COSMIC</value></data>
+  <data name="DesignUnity" xml:space="preserve"><value>Unity</value></data>
+  <data name="DesignCinnamon" xml:space="preserve"><value>Cinnamon</value></data>
+  <data name="DesignMate" xml:space="preserve"><value>MATE</value></data>
+  <data name="DesignLxde" xml:space="preserve"><value>LXDE</value></data>
+  <data name="DesignGnome2" xml:space="preserve"><value>GNOME 2</value></data>
+  <data name="DesignKde3" xml:space="preserve"><value>KDE 3</value></data>
+  <data name="DesignEnlightenment" xml:space="preserve"><value>Enlightenment</value></data>
+  <data name="DesignCde" xml:space="preserve"><value>CDE</value></data>
+  <data name="DesignOpenWindows" xml:space="preserve"><value>OpenWindows</value></data>
+  <data name="DesignIrix" xml:space="preserve"><value>IRIX</value></data>
+  <data name="DesignRiscOs" xml:space="preserve"><value>RISC OS</value></data>
+  <data name="DesignGem" xml:space="preserve"><value>GEM</value></data>
+  <data name="DesignPalm" xml:space="preserve"><value>Palm OS</value></data>
+  <data name="DesignSymbian" xml:space="preserve"><value>Symbian</value></data>
+  <data name="DesignWebOs" xml:space="preserve"><value>webOS</value></data>
+  <data name="DesignSteampunk" xml:space="preserve"><value>Steampunk</value></data>
+  <data name="DesignWinBob" xml:space="preserve"><value>Bob</value></data>
+  <data name="DesignWinPlus" xml:space="preserve"><value>Plus!</value></data>
+  <data name="DesignSkinPlayer" xml:space="preserve"><value>Медіаплеєр 90-х</value></data>
+  <data name="DesignWood" xml:space="preserve"><value>Дерево</value></data>
+  <data name="DesignLeather" xml:space="preserve"><value>Шкіра</value></data>
+  <data name="DesignPaper" xml:space="preserve"><value>Папір</value></data>
+  <data name="DesignBrass" xml:space="preserve"><value>Латунь</value></data>
+  <data name="DesignClockwork" xml:space="preserve"><value>Годинниковий механізм</value></data>
+  <data name="DesignCompass" xml:space="preserve"><value>Компас</value></data>
+  <data name="DesignVinyl" xml:space="preserve"><value>Платівка</value></data>
+  <data name="DesignSciFi" xml:space="preserve"><value>Пульт керування</value></data>
+  <data name="DesignNeonSign" xml:space="preserve"><value>Неонова вивіска</value></data>
+  <data name="DesignArcade" xml:space="preserve"><value>Аркада</value></data>
+  <data name="DesignTube" xml:space="preserve"><value>Кінескопний монітор</value></data>
+  <data name="DesignPixelArt" xml:space="preserve"><value>Піксельний світ</value></data>
+  <data name="DesignCarnival" xml:space="preserve"><value>Карнавал</value></data>
+  <data name="GalleryLinux" xml:space="preserve"><value>Linux і Unix</value></data>
+  <data name="GalleryFantasy" xml:space="preserve"><value>Фантазія та ремесло</value></data>
+  <data name="PlainWindows" xml:space="preserve"><value>Залишити вікна й меню сучасними</value></data>
+  <data name="HoverMotion" xml:space="preserve"><value>Рух при наведенні</value></data>
+  <data name="MotionNone" xml:space="preserve"><value>немає</value></data>
+  <data name="MotionWiggle" xml:space="preserve"><value>хитається</value></data>
+  <data name="MotionBounce" xml:space="preserve"><value>підстрибує</value></data>
+  <data name="MotionTurn" xml:space="preserve"><value>обертається раз</value></data>
+  <data name="DesignFade" xml:space="preserve"><value>Плавний перехід між дизайнами</value></data>
+  <data name="Splash" xml:space="preserve"><value>Показувати стартове зображення</value></data>
+  <data name="StartSound" xml:space="preserve"><value>Мелодія під час запуску GirAncora</value></data>
+  <data name="TimeTravel" xml:space="preserve"><value>Подорож у часі</value></data>
+  <data name="TimePlay" xml:space="preserve"><value>Відтворити</value></data>
+  <data name="TimeStop" xml:space="preserve"><value>Пауза</value></data>
+  <data name="PageOverview" xml:space="preserve"><value>Огляд</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Клацніть налаштування правою кнопкою, щоб додати до вибраного або скинути.</value></data>
+  <data name="Favorites" xml:space="preserve"><value>Вибране</value></data>
+  <data name="FavoritesNone" xml:space="preserve"><value>Вибраного ще немає.</value></data>
+  <data name="FavoriteAdd" xml:space="preserve"><value>Додати до вибраного</value></data>
+  <data name="FavoriteRemove" xml:space="preserve"><value>Вилучити з вибраного</value></data>
+  <data name="ResetOne" xml:space="preserve"><value>Скинути до стандартного</value></data>
+  <data name="RecentSettings" xml:space="preserve"><value>Нещодавно змінено</value></data>
+  <data name="RecentSettingsNone" xml:space="preserve"><value>Ще нічого не змінено.</value></data>
+  <data name="ChangedSettings" xml:space="preserve"><value>Відрізняється від стандартного</value></data>
+  <data name="ChangedSettingsNone" xml:space="preserve"><value>Усе стандартне.</value></data>
+  <data name="OpenSetting" xml:space="preserve"><value>Змінити</value></data>
+  <data name="ValueOn" xml:space="preserve"><value>увімк.</value></data>
+  <data name="ValueOff" xml:space="preserve"><value>вимк.</value></data>
+  <data name="PreviewStart" xml:space="preserve"><value>Перегляд на доці</value></data>
+  <data name="PreviewBefore" xml:space="preserve"><value>Показати до</value></data>
+  <data name="PreviewAfter" xml:space="preserve"><value>Показати після</value></data>
+  <data name="GroupTime" xml:space="preserve"><value>Час і дати</value></data>
+  <data name="GroupFiles" xml:space="preserve"><value>Нотатки, файли, програми</value></data>
+  <data name="GroupScreen" xml:space="preserve"><value>Екран</value></data>
+  <data name="GroupDisplays" xml:space="preserve"><value>Показники</value></data>
+  <data name="WordsTimer" xml:space="preserve"><value>таймер,будильник</value></data>
+  <data name="WordsTask" xml:space="preserve"><value>завдання,справа</value></data>
+  <data name="WordsNote" xml:space="preserve"><value>нотатка</value></data>
+  <data name="WordsQuiet" xml:space="preserve"><value>не турбувати,тиша</value></data>
+  <data name="WordsOff" xml:space="preserve"><value>вимк,кінець</value></data>
+  <data name="CommandTimer" xml:space="preserve"><value>Запустити таймер {0}</value></data>
+  <data name="CommandAlarm" xml:space="preserve"><value>Будильник на {0}</value></data>
+  <data name="CommandNote" xml:space="preserve"><value>Нотатка: {0}</value></data>
+  <data name="CommandQuiet" xml:space="preserve"><value>Не турбувати {0}</value></data>
+  <data name="CommandQuietOff" xml:space="preserve"><value>Завершити «Не турбувати»</value></data>
+  <data name="CommandDone" xml:space="preserve"><value>Готово</value></data>
+  <data name="SearchHead" xml:space="preserve"><value>Пошук у доці</value></data>
+  <data name="SearchCommands" xml:space="preserve"><value>Знаходити команди й налаштування</value></data>
+  <data name="SearchCommandsHint" xml:space="preserve"><value>Наприклад: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
+  <data name="SearchWeb" xml:space="preserve"><value>Вебпошук зі скороченнями (g Кельн)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Знаходити й копіювати емодзі (:сміх)</value></data>
+  <data name="SearchContacts" xml:space="preserve"><value>Знаходити контакти (пошта й телефон)</value></data>
+  <data name="ContactsPath" xml:space="preserve"><value>Файл vCard або папка</value></data>
+  <data name="WebShortcuts" xml:space="preserve"><value>Скорочення вебпошуку</value></data>
+  <data name="DesignRotary" xml:space="preserve"><value>Телефонний диск</value></data>
+  <data name="DesignLens" xml:space="preserve"><value>Об’єктив</value></data>
+  <data name="DesignSpeedo" xml:space="preserve"><value>Спідометр</value></data>
+  <data name="DesignVault" xml:space="preserve"><value>Двері сейфа</value></data>
+  <data name="DesignRadar" xml:space="preserve"><value>Екран радара</value></data>
+  <data name="DesignCoffee" xml:space="preserve"><value>Чашка кави</value></data>
+  <data name="DesignRoulette" xml:space="preserve"><value>Рулетка</value></data>
+  <data name="DesignRim" xml:space="preserve"><value>Литий диск</value></data>
+  <data name="DesignDarts" xml:space="preserve"><value>Дартс</value></data>
+  <data name="DesignDisco" xml:space="preserve"><value>Дискокуля</value></data>
+  <data name="DesignFootball" xml:space="preserve"><value>Футбольний м’яч</value></data>
+  <data name="DesignPizza" xml:space="preserve"><value>Піца</value></data>
+  <data name="DesignAurora" xml:space="preserve"><value>Північне сяйво</value></data>
+  <data name="DesignUnderwater" xml:space="preserve"><value>Під водою</value></data>
+  <data name="DesignCologne" xml:space="preserve"><value>Кельн уночі</value></data>
+  <data name="DesignHamburg" xml:space="preserve"><value>Гамбург уночі</value></data>
+  <data name="DesignBerlin" xml:space="preserve"><value>Берлін уночі</value></data>
+  <data name="DesignMunich" xml:space="preserve"><value>Мюнхен уночі</value></data>
+  <data name="DesignFrankfurt" xml:space="preserve"><value>Франкфурт уночі</value></data>
+  <data name="DesignLondon" xml:space="preserve"><value>Лондон уночі</value></data>
+  <data name="DesignParis" xml:space="preserve"><value>Париж уночі</value></data>
+  <data name="DesignNewYork" xml:space="preserve"><value>Нью-Йорк уночі</value></data>
+  <data name="DesignTokyo" xml:space="preserve"><value>Токіо вночі</value></data>
+  <data name="DesignSydney" xml:space="preserve"><value>Сідней уночі</value></data>
+  <data name="DesignNorthSea" xml:space="preserve"><value>Північне море</value></data>
+  <data name="DesignAlps" xml:space="preserve"><value>Альпи на світанку</value></data>
+  <data name="DesignSakura" xml:space="preserve"><value>Вишневий цвіт</value></data>
+  <data name="DesignAutumn" xml:space="preserve"><value>Осінній ліс</value></data>
+  <data name="DesignWinter" xml:space="preserve"><value>Лід і сніг</value></data>
+  <data name="DesignLavender" xml:space="preserve"><value>Лавандове поле</value></data>
+  <data name="DesignDosText" xml:space="preserve"><value>Текстовий режим DOS</value></data>
+  <data name="DesignWinNT4" xml:space="preserve"><value>Windows NT 4</value></data>
+  <data name="DesignAndroid" xml:space="preserve"><value>Android</value></data>
+  <data name="DesignChromeOs" xml:space="preserve"><value>ChromeOS</value></data>
+  <data name="DesignTeletext" xml:space="preserve"><value>Телетекст</value></data>
+  <data name="DesignPocketPc" xml:space="preserve"><value>Pocket PC</value></data>
+  <data name="DesignCalculator" xml:space="preserve"><value>Калькулятор</value></data>
+  <data name="DesignCassette" xml:space="preserve"><value>Касетний магнітофон</value></data>
+  <data name="DesignTubeRadio" xml:space="preserve"><value>Ламповий радіоприймач</value></data>
+  <data name="DesignNixie" xml:space="preserve"><value>Лампи Nixie</value></data>
+  <data name="DesignCircuit" xml:space="preserve"><value>Друкована плата</value></data>
+  <data name="DesignEPaper" xml:space="preserve"><value>Електронний папір</value></data>
+  <data name="DesignStarChart" xml:space="preserve"><value>Зоряна мапа</value></data>
+  <data name="DesignMarble" xml:space="preserve"><value>Мармур</value></data>
+  <data name="DesignStainedGlass" xml:space="preserve"><value>Вітраж</value></data>
+  <data name="DesignPorcelain" xml:space="preserve"><value>Порцеляна</value></data>
+  <data name="DesignCarbon" xml:space="preserve"><value>Карбон</value></data>
+  <data name="DesignDenim" xml:space="preserve"><value>Джинс</value></data>
+  <data name="DesignCork" xml:space="preserve"><value>Коркова дошка</value></data>
+  <data name="DesignChalkboard" xml:space="preserve"><value>Шкільна дошка</value></data>
+  <data name="DesignSeventies" xml:space="preserve"><value>Шпалери 70-х</value></data>
+  <data name="DesignBlueprint" xml:space="preserve"><value>Креслення</value></data>
+  <data name="DesignArtDeco" xml:space="preserve"><value>Ар-деко</value></data>
+  <data name="DesignComic" xml:space="preserve"><value>Комікс</value></data>
+  <data name="DesignMosaic" xml:space="preserve"><value>Мозаїка</value></data>
+  <data name="DesignWatercolor" xml:space="preserve"><value>Акварель</value></data>
+  <data name="DesignCrossStitch" xml:space="preserve"><value>Вишивка хрестиком</value></data>
+  <data name="DesignGraffiti" xml:space="preserve"><value>Графіті</value></data>
+  <data name="DesignEasterEgg" xml:space="preserve"><value>Писанка</value></data>
+  <data name="DesignPumpkin" xml:space="preserve"><value>Гарбуз на Гелловін</value></data>
+  <data name="DesignBauble" xml:space="preserve"><value>Ялинкова куля</value></data>
+  <data name="DesignNewYear" xml:space="preserve"><value>Новорічна ніч</value></data>
+  <data name="DesignPride" xml:space="preserve"><value>Прайд</value></data>
+  <data name="GalleryPlaces" xml:space="preserve"><value>Місця та природа</value></data>
+  <data name="GalleryThings" xml:space="preserve"><value>Речі та техніка</value></data>
+  <data name="GalleryArts" xml:space="preserve"><value>Матеріали та мистецтво</value></data>
+  <data name="GalleryFeasts" xml:space="preserve"><value>Свята</value></data>
+  <data name="Mixer" xml:space="preserve"><value>Гучність програм</value></data>
+  <data name="MixerDevice" xml:space="preserve"><value>Пристрій виведення</value></data>
+  <data name="MixerPrograms" xml:space="preserve"><value>Програми</value></data>
+  <data name="MixerSystem" xml:space="preserve"><value>Звуки системи</value></data>
+  <data name="MixerEmpty" xml:space="preserve"><value>Жодна програма зараз не відтворює звук.</value></data>
+  <data name="MixerMute" xml:space="preserve"><value>Вимкнути звук</value></data>
+  <data name="MixerMuteHint" xml:space="preserve"><value>Позначка = без звуку</value></data>
+  <data name="FeatureSound" xml:space="preserve"><value>Гучність і пристрій виведення</value></data>
+  <data name="RingEmpty" xml:space="preserve"><value>Зараз тут нічого немає.</value></data>
+  <data name="ReadText" xml:space="preserve"><value>Зчитати текст з екрана</value></data>
+  <data name="ReadTextHint" xml:space="preserve"><value>Обведіть текст рамкою. Esc скасовує.</value></data>
+  <data name="ReadTextDone" xml:space="preserve"><value>Скопійовано: {0}</value></data>
+  <data name="ReadTextNone" xml:space="preserve"><value>Текст не розпізнано.</value></data>
+  <data name="ReadTextFailed" xml:space="preserve"><value>Розпізнавання тексту Windows недоступне. Встановіть його в параметрах вашої мови.</value></data>
+  <data name="SeeThrough" xml:space="preserve"><value>Прозорі вікна</value></data>
+  <data name="SeeThroughFailed" xml:space="preserve"><value>Це вікно не змінити. Зазвичай воно працює від адміністратора.</value></data>
+  <data name="SeeThroughReset" xml:space="preserve"><value>Усе знову звичайне</value></data>
+  <data name="Desktops" xml:space="preserve"><value>Віртуальні столи</value></data>
+  <data name="DesktopName" xml:space="preserve"><value>Стіл {0}</value></data>
+  <data name="DesktopNew" xml:space="preserve"><value>Новий стіл</value></data>
+  <data name="DesktopClose" xml:space="preserve"><value>Закрити цей стіл</value></data>
+  <data name="RuleDesktop" xml:space="preserve"><value>Віртуальний стіл</value></data>
+  <data name="RuleDesktopHint" xml:space="preserve"><value>Назва або номер, кілька через ; Доступні: {0}</value></data>
+  <data name="FeatureTech" xml:space="preserve"><value>Техніка (GitHub, служби, порти, WSL, Docker, Git)</value></data>
+  <data name="GadgetSetup" xml:space="preserve"><value>Налаштувати…</value></data>
+  <data name="ToolCancelled" xml:space="preserve"><value>Скасовано</value></data>
+  <data name="GitHub" xml:space="preserve"><value>GitHub</value></data>
+  <data name="GitHubHint" xml:space="preserve"><value>По одному проєкту в рядку, наприклад itmkoeln/GirAncora. Під час відкриття кільця запитується api.github.com.</value></data>
+  <data name="GitHubToken" xml:space="preserve"><value>Власний токен (лише для приватних проєктів)</value></data>
+  <data name="GitHubTokenHint" xml:space="preserve"><value>Найкраще токен лише для читання. Він зберігається зашифровано на цьому ПК. Порожньо = без змін, «-» вилучає.</value></data>
+  <data name="GitHubEmpty" xml:space="preserve"><value>Не вказано правильного проєкту.</value></data>
+  <data name="GitHubMissing" xml:space="preserve"><value>не знайдено або приватний</value></data>
+  <data name="GitHubRunning" xml:space="preserve"><value>○ триває збірка</value></data>
+  <data name="GitHubBuild" xml:space="preserve"><value>збірка</value></data>
+  <data name="GitHubIssues" xml:space="preserve"><value>відкритих: {0}</value></data>
+  <data name="GitHubLimit" xml:space="preserve"><value>Забагато запитів, спробуйте пізніше</value></data>
+  <data name="GitHubDenied" xml:space="preserve"><value>Токен відхилено</value></data>
+  <data name="GitHubOffline" xml:space="preserve"><value>немає відповіді</value></data>
+  <data name="Services" xml:space="preserve"><value>Служби Windows</value></data>
+  <data name="ServicesHint" xml:space="preserve"><value>Ці служби є в кільці. Для запуску чи зупинки Windows питає права адміністратора.</value></data>
+  <data name="ServiceRunning" xml:space="preserve"><value>працює, клац зупиняє</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>зупинено, клац запускає</value></data>
+  <data name="ServiceBusy" xml:space="preserve"><value>змінюється</value></data>
+  <data name="ServiceStarting" xml:space="preserve"><value>{0} запускається</value></data>
+  <data name="ServiceStopping" xml:space="preserve"><value>{0} зупиняється</value></data>
+  <data name="NetInfo" xml:space="preserve"><value>Дані мережі</value></data>
+  <data name="NetComputer" xml:space="preserve"><value>Ім’я комп’ютера</value></data>
+  <data name="NetGateway" xml:space="preserve"><value>Маршрутизатор</value></data>
+  <data name="Ports" xml:space="preserve"><value>Зайняті порти</value></data>
+  <data name="PortsEmpty" xml:space="preserve"><value>Крім Windows, жодна програма не чекає з’єднань.</value></data>
+  <data name="WslEmpty" xml:space="preserve"><value>WSL не налаштовано.</value></data>
+  <data name="DockerEmpty" xml:space="preserve"><value>Docker не працює або не має контейнерів.</value></data>
+  <data name="GitStatus" xml:space="preserve"><value>Стан Git</value></data>
+  <data name="GitEmpty" xml:space="preserve"><value>У папках проєктів немає проєкту Git</value></data>
+  <data name="GitChanged" xml:space="preserve"><value>змінено: {0}</value></data>
+  <data name="GitClean" xml:space="preserve"><value>чисто</value></data>
+  <data name="GroupTech" xml:space="preserve"><value>Техніка</value></data>
+  <data name="GroupTools" xml:space="preserve"><value>Інструменти</value></data>
+  <data name="FeatureTools" xml:space="preserve"><value>Інструменти (пароль, QR-код, секундомір, лупа, конвертер та інше)</value></data>
+  <data name="Password" xml:space="preserve"><value>Генератор паролів</value></data>
+  <data name="PasswordLength" xml:space="preserve"><value>Довжина</value></data>
+  <data name="PasswordDigits" xml:space="preserve"><value>Цифри</value></data>
+  <data name="PasswordSigns" xml:space="preserve"><value>Спеціальні знаки</value></data>
+  <data name="PasswordClear" xml:space="preserve"><value>Без схожих знаків (l, I, 1, O, 0)</value></data>
+  <data name="PasswordCopied" xml:space="preserve"><value>Скопійовано, зникне за 30 секунд</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>GirAncora ніде не зберігає пароль і не пускає його в історію буфера.</value></data>
+  <data name="QrCode" xml:space="preserve"><value>QR-код</value></data>
+  <data name="QrText" xml:space="preserve"><value>Текст або посилання</value></data>
+  <data name="QrWifi" xml:space="preserve"><value>Wi-Fi для гостей</value></data>
+  <data name="QrWifiName" xml:space="preserve"><value>Назва Wi-Fi</value></data>
+  <data name="QrWifiKey" xml:space="preserve"><value>Ключ Wi-Fi (не зберігається)</value></data>
+  <data name="QrTooLong" xml:space="preserve"><value>Текст задовгий для QR-коду.</value></data>
+  <data name="QrSave" xml:space="preserve"><value>Зберегти як PNG…</value></data>
+  <data name="Stopwatch" xml:space="preserve"><value>Секундомір</value></data>
+  <data name="StopwatchRound" xml:space="preserve"><value>Коло</value></data>
+  <data name="StopwatchReset" xml:space="preserve"><value>Скинути</value></data>
+  <data name="StopwatchPause" xml:space="preserve"><value>Пауза</value></data>
+  <data name="TeaTimer" xml:space="preserve"><value>Чай і кухня</value></data>
+  <data name="TeaPresets" xml:space="preserve"><value>Зелений чай 2; Чорний чай 4; Трав’яний чай 8; Яйце некруте 5; Яйце круте 10; Паста 9; Піца 12</value></data>
+  <data name="TeaHint" xml:space="preserve"><value>Один рядок на таймер: назва й хвилини, наприклад «Рис 12» або «Еспресо 0:25».</value></data>
+  <data name="PowerTimer" xml:space="preserve"><value>Вимкнути через час</value></data>
+  <data name="PowerSleep" xml:space="preserve"><value>Сон</value></data>
+  <data name="PowerHibernate" xml:space="preserve"><value>Глибокий сон</value></data>
+  <data name="PowerIn" xml:space="preserve"><value>Через хвилин</value></data>
+  <data name="PowerAt" xml:space="preserve"><value>О</value></data>
+  <data name="PowerNone" xml:space="preserve"><value>Нічого не заплановано</value></data>
+  <data name="PowerLater" xml:space="preserve"><value>На 15 хвилин пізніше</value></data>
+  <data name="PowerHint" xml:space="preserve"><value>За хвилину до цього можна скасувати у сповіщенні. Програми з незбереженою роботою стримують вимкнення.</value></data>
+  <data name="Terminal" xml:space="preserve"><value>Швидкий термінал</value></data>
+  <data name="Magnifier" xml:space="preserve"><value>Екранна лупа</value></data>
+  <data name="Palette" xml:space="preserve"><value>Палітра кольорів</value></data>
+  <data name="PaletteHint" xml:space="preserve"><value>Клац копіює колір і бере його тлом, правий клац — кольором тексту.</value></data>
+  <data name="PalettePick" xml:space="preserve"><value>Узяти колір</value></data>
+  <data name="PaletteContrast" xml:space="preserve"><value>Контраст {0} : 1, {1}</value></data>
+  <data name="PaletteLarge" xml:space="preserve"><value>лише для великого тексту</value></data>
+  <data name="PaletteWeak" xml:space="preserve"><value>заслабкий для читання</value></data>
+  <data name="Converter" xml:space="preserve"><value>Конвертер</value></data>
+  <data name="ConverterUnits" xml:space="preserve"><value>Одиниці</value></data>
+  <data name="ConverterKinds" xml:space="preserve"><value>Довжина, Маса, Об’єм, Площа, Швидкість, Температура, Дані, Час, Тиск, Енергія, Потужність</value></data>
+  <data name="ConverterWeek" xml:space="preserve"><value>Тиждень {0}, день {1} року</value></data>
+  <data name="ConverterDays" xml:space="preserve"><value>Днів між ними: {0}</value></data>
+  <data name="ConverterCountry" xml:space="preserve"><value>Країна й код</value></data>
+  <data name="ConverterCountryHint" xml:space="preserve"><value>Країна або +49</value></data>
+  <data name="TextCount" xml:space="preserve"><value>Порахувати слова та знаки</value></data>
+  <data name="TextCountResult" xml:space="preserve"><value>Слів {0}, знаків {1}, без пробілів {2}, рядків {3}, читати близько {4} хв</value></data>
+  <data name="TextCountPaste" xml:space="preserve"><value>Вставити</value></data>
+  <data name="Subnet" xml:space="preserve"><value>Калькулятор підмереж</value></data>
+  <data name="SubnetHint" xml:space="preserve"><value>Адреса з довжиною чи маскою, наприклад 10.0.0.5/20 або 10.0.0.5 255.255.240.0</value></data>
+  <data name="SubnetWrong" xml:space="preserve"><value>Неправильна адреса IPv4 з мережею</value></data>
+  <data name="SubnetNet" xml:space="preserve"><value>Мережа</value></data>
+  <data name="SubnetMask" xml:space="preserve"><value>Маска</value></data>
+  <data name="SubnetWild" xml:space="preserve"><value>Wildcard</value></data>
+  <data name="SubnetFirst" xml:space="preserve"><value>Перша</value></data>
+  <data name="SubnetLast" xml:space="preserve"><value>Остання</value></data>
+  <data name="SubnetHosts" xml:space="preserve"><value>Хости</value></data>
+  <data name="CheatSheet" xml:space="preserve"><value>Шпаргалка</value></data>
+  <data name="CheatHint" xml:space="preserve"><value>Сполучення й нотатки для програм. Відкривається на програмі, що була спереду.</value></data>
+  <data name="CheatWindows" xml:space="preserve"><value>Win+E  Провідник; Win+D  Показати стіл; Win+L  Заблокувати; Win+I  Параметри; Win+V  Історія буфера; Win+Shift+S  Знімок екрана; Win+Стрілка  Прикріпити вікно; Win+Shift+Стрілка  Вікно на інший монітор; Win+Tab  Подання завдань; Win+Ctrl+Стрілка  Змінити стіл; Win+P  Екрани; Win+.  Емодзі; Win+X  Швидке меню; Ctrl+Shift+Esc  Диспетчер завдань; Alt+F4  Закрити; F2  Перейменувати</value></data>
+  <data name="GroupDay" xml:space="preserve"><value>День і побут</value></data>
+  <data name="FeatureDay" xml:space="preserve"><value>День і побут (огляд дня, звички, терміни, посилки та інше)</value></data>
+  <data name="DayOverview" xml:space="preserve"><value>Огляд дня</value></data>
+  <data name="DayEmpty" xml:space="preserve"><value>На сьогодні нічого не заплановано.</value></data>
+  <data name="DayAuto" xml:space="preserve"><value>Показувати під час першого входу за день</value></data>
+  <data name="OwnBirthday" xml:space="preserve"><value>З днем народження!</value></data>
+  <data name="OwnBirthdayText" xml:space="preserve"><value>GirAncora бажає вам чудового дня.</value></data>
+  <data name="OwnBirthdayTell" xml:space="preserve"><value>Вітати мене з днем народження</value></data>
+  <data name="WeekReview" xml:space="preserve"><value>Підсумок тижня</value></data>
+  <data name="WeekTasks" xml:space="preserve"><value>Виконано завдань: {0}</value></data>
+  <data name="WeekEvents" xml:space="preserve"><value>Подій: {0}</value></data>
+  <data name="WeekAuto" xml:space="preserve"><value>Показувати само щоп’ятниці</value></data>
+  <data name="DayRing" xml:space="preserve"><value>Кільце дня</value></data>
+  <data name="Habits" xml:space="preserve"><value>Звички</value></data>
+  <data name="HabitsHint" xml:space="preserve"><value>Одна звичка в рядку, до 12, наприклад «Прогулянка» або «Слова».</value></data>
+  <data name="HabitsLive" xml:space="preserve"><value>{0} з {1} сьогодні</value></data>
+  <data name="HabitsStreak" xml:space="preserve"><value>{0} днів поспіль</value></data>
+  <data name="HabitsWeek" xml:space="preserve"><value>Останні сім днів</value></data>
+  <data name="WorkEnd" xml:space="preserve"><value>Кінець роботи</value></data>
+  <data name="WorkEndOn" xml:space="preserve"><value>Нагадати про кінець роботи</value></data>
+  <data name="WorkEndLeft" xml:space="preserve"><value>ще {0}</value></data>
+  <data name="WorkEndNow" xml:space="preserve"><value>Час додому!</value></data>
+  <data name="WorkEndOpen" xml:space="preserve"><value>Залишилося завдань: {0}. Завтра буде новий день.</value></data>
+  <data name="WorkEndText" xml:space="preserve"><value>Гарного вечора.</value></data>
+  <data name="Water" xml:space="preserve"><value>Пити воду</value></data>
+  <data name="WaterLive" xml:space="preserve"><value>{0} з {1} склянок</value></data>
+  <data name="WaterDone" xml:space="preserve"><value>Готово: {0} склянок</value></data>
+  <data name="WaterTime" xml:space="preserve"><value>Час на склянку, поки {0} з {1}. Клац її зарахує.</value></data>
+  <data name="WaterGoal" xml:space="preserve"><value>Склянок на день</value></data>
+  <data name="WaterEvery" xml:space="preserve"><value>Нагадати через хвилин (0 = ніколи)</value></data>
+  <data name="Deadlines" xml:space="preserve"><value>Терміни та чеки</value></data>
+  <data name="DeadlineHint" xml:space="preserve"><value>Договори, підписки, гарантії: GirAncora нагадує заздалегідь, за день і того дня.</value></data>
+  <data name="DeadlineName" xml:space="preserve"><value>Що саме?</value></data>
+  <data name="DeadlineEnd" xml:space="preserve"><value>Кінець</value></data>
+  <data name="DeadlineLeft" xml:space="preserve"><value>Залишилося</value></data>
+  <data name="DeadlineDays" xml:space="preserve"><value>{0} днів</value></data>
+  <data name="DeadlineBefore" xml:space="preserve"><value>Нагадати за днів</value></data>
+  <data name="DeadlineFile" xml:space="preserve"><value>Чек…</value></data>
+  <data name="DeadlineOpen" xml:space="preserve"><value>Показати чек</value></data>
+  <data name="DeadlineGone" xml:space="preserve"><value>Файлу вже немає.</value></data>
+  <data name="DeadlineAdd" xml:space="preserve"><value>Додати</value></data>
+  <data name="Parcels" xml:space="preserve"><value>Посилки</value></data>
+  <data name="ParcelsHint" xml:space="preserve"><value>У рядку служба, номер і за бажання назва, наприклад «DHL 00340434161094 Взуття». Клац відкриває сторінку служби; сама GirAncora нічого не запитує. Служби: {0}</value></data>
+  <data name="Flashcards" xml:space="preserve"><value>Картки</value></data>
+  <data name="FlashcardsHint" xml:space="preserve"><value>Один рядок на картку: питання = відповідь, наприклад «якір = l’ancora».</value></data>
+  <data name="FlashcardTurn" xml:space="preserve"><value>Перевернути</value></data>
+  <data name="FlashcardYes" xml:space="preserve"><value>Знаю</value></data>
+  <data name="FlashcardNo" xml:space="preserve"><value>Не знаю</value></data>
+  <data name="FlashcardsNone" xml:space="preserve"><value>Карток ще немає. Додайте їх у «Налаштувати».</value></data>
+  <data name="FlashcardsDone" xml:space="preserve"><value>На сьогодні все.</value></data>
+  <data name="FlashcardsLeft" xml:space="preserve"><value>сьогодні ще {0}, усього {1}</value></data>
+  <data name="Budget" xml:space="preserve"><value>Домашній бюджет</value></data>
+  <data name="BudgetAmount" xml:space="preserve"><value>Сума</value></data>
+  <data name="BudgetWhat" xml:space="preserve"><value>На що</value></data>
+  <data name="BudgetOut" xml:space="preserve"><value>Витрата</value></data>
+  <data name="BudgetIn" xml:space="preserve"><value>Дохід</value></data>
+  <data name="BudgetSum" xml:space="preserve"><value>Доходи {0}, витрати {1}, залишок {2}</value></data>
+  <data name="StudyTime" xml:space="preserve"><value>Час навчання</value></data>
+  <data name="StudyHint" xml:space="preserve"><value>Виберіть або введіть предмет і почніть.</value></data>
+  <data name="StudyDefault" xml:space="preserve"><value>Навчання триває</value></data>
+  <data name="StudyStop" xml:space="preserve"><value>Зупинити</value></data>
+  <data name="StudySum" xml:space="preserve"><value>сьогодні {0}, тиждень {1}</value></data>
+  <data name="Shopping" xml:space="preserve"><value>Список покупок</value></data>
+  <data name="ShoppingHint" xml:space="preserve"><value>Один рядок на товар. Список є і в завданнях; створіть його в папці даних чи Nextcloud, щоб поділитися.</value></data>
+  <data name="ShoppingAdd" xml:space="preserve"><value>Додати…</value></data>
+  <data name="Advent" xml:space="preserve"><value>Адвент-календар</value></data>
+  <data name="AdventEarly" xml:space="preserve"><value>Ще ні!</value></data>
+  <data name="AdventHint" xml:space="preserve"><value>Одні дверцята на день; пропущені можна надолужити.</value></data>
+  <data name="AdventWait" xml:space="preserve"><value>{0} днів до перших дверцят.</value></data>
+  <data name="BatteryCare" xml:space="preserve"><value>Догляд за батареєю</value></data>
+  <data name="BatteryCareOn" xml:space="preserve"><value>Повідомляти за 80 % і 20 %</value></data>
+  <data name="BatteryCareHint" xml:space="preserve"><value>Між 20 і 80 % батарея старіє найповільніше.</value></data>
+  <data name="BatteryCareFull" xml:space="preserve"><value>Заряджено {0} %, можна від’єднати.</value></data>
+  <data name="BatteryCareLow" xml:space="preserve"><value>Залишилося лише {0} %, зарядіть.</value></data>
+  <data name="BatteryCareReport" xml:space="preserve"><value>Відкрити звіт Windows</value></data>
+  <data name="BatteryCareNone" xml:space="preserve"><value>У цього ПК немає батареї.</value></data>
+  <data name="GroupPresent" xml:space="preserve"><value>Показ і керування</value></data>
+  <data name="FeaturePresent" xml:space="preserve"><value>Показ і керування (режим показу, малювання, прожектор, перемикачі та інше)</value></data>
+  <data name="Presenting" xml:space="preserve"><value>Режим показу</value></data>
+  <data name="PresentingOn" xml:space="preserve"><value>Події, завдання, нотатки та сповіщення приховано.</value></data>
+  <data name="PresentingOff" xml:space="preserve"><value>Усе знову видно.</value></data>
+  <data name="ShowKeys" xml:space="preserve"><value>Показувати клавіші</value></data>
+  <data name="ShowKeysOn" xml:space="preserve"><value>Видно лише комбінації клавіш, ніколи набраний текст.</value></data>
+  <data name="Sketch" xml:space="preserve"><value>Малювати на екрані</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>Перетягування малює, із Shift виходить стрілка. 1–5 колір, + і - товщина, Backspace стирає останній штрих, Ctrl+C копіює, Esc завершує</value></data>
+  <data name="Spotlight" xml:space="preserve"><value>Прожектор</value></data>
+  <data name="PointerHalo" xml:space="preserve"><value>Виділити вказівник</value></data>
+  <data name="BigCountdown" xml:space="preserve"><value>Великий відлік</value></data>
+  <data name="BigCountdownText" xml:space="preserve"><value>Текст унизу, напр. «Зараз повернемося»</value></data>
+  <data name="Signs" xml:space="preserve"><value>Спеціальні знаки</value></data>
+  <data name="SignsHint" xml:space="preserve"><value>Через пробіли або рядки. Клац у кільці копіює.</value></data>
+  <data name="Switches" xml:space="preserve"><value>Перемикачі</value></data>
+  <data name="SwitchDark" xml:space="preserve"><value>Темний режим Windows</value></data>
+  <data name="SwitchAwake" xml:space="preserve"><value>Не давати ПК заснути</value></data>
+  <data name="SwitchCaps" xml:space="preserve"><value>Повідомляти про Caps Lock</value></data>
+  <data name="CapsOn" xml:space="preserve"><value>Caps Lock увімкнено</value></data>
+  <data name="CapsOff" xml:space="preserve"><value>Caps Lock вимкнено</value></data>
+  <data name="Panic" xml:space="preserve"><value>Аварійна кнопка</value></data>
+  <data name="GuestMode" xml:space="preserve"><value>Гостьовий режим</value></data>
+  <data name="GuestNone" xml:space="preserve"><value>Спершу дозвольте значки: правий клац по значку, «Показувати в гостьовому режимі».</value></data>
+  <data name="GuestAllow" xml:space="preserve"><value>Показувати в гостьовому режимі</value></data>
+  <data name="GuestEnter" xml:space="preserve"><value>Увімкнути гостьовий режим</value></data>
+  <data name="GuestLeave" xml:space="preserve"><value>Вийти з гостьового режиму</value></data>
+  <data name="GuestOn" xml:space="preserve"><value>Гостьовий режим увімкнено</value></data>
+  <data name="GuestOff" xml:space="preserve"><value>Гостьовий режим вимкнено</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Заблокувати групу</value></data>
+  <data name="LockOpen" xml:space="preserve"><value>Відкрити групу «{0}»</value></data>
+  <data name="DockLocked" xml:space="preserve"><value>Закріпити док: нічого не зсунеться випадково</value></data>
+  <data name="FlickLaunch" xml:space="preserve"><value>Потягнути правою кнопкою від центра до значка — запустити</value></data>
+  <data name="DwellClick" xml:space="preserve"><value>Клац затримкою, десяті секунди (0 = вимк.)</value></data>
+  <data name="Running" xml:space="preserve"><value>Запущені програми</value></data>
+  <data name="RunningEmpty" xml:space="preserve"><value>Немає запущених програм із вікном.</value></data>
+  <data name="Browsers" xml:space="preserve"><value>Браузери та профілі</value></data>
+  <data name="BrowsersEmpty" xml:space="preserve"><value>Відомого браузера не знайдено.</value></data>
+  <data name="Templates" xml:space="preserve"><value>Шаблони файлів</value></data>
+  <data name="TemplatesHint" xml:space="preserve"><value>Виберіть папку із шаблонами</value></data>
+  <data name="TemplatesEmpty" xml:space="preserve"><value>Папка шаблонів порожня.</value></data>
+  <data name="ClosedApps" xml:space="preserve"><value>Нещодавно закриті</value></data>
+  <data name="ClosedAppsEmpty" xml:space="preserve"><value>Ще нічого не закрито.</value></data>
+  <data name="OfficeRecent" xml:space="preserve"><value>Останні файли Office</value></data>
+  <data name="OfficeRecentEmpty" xml:space="preserve"><value>Файлів Office не знайдено.</value></data>
+  <data name="MailDraft" xml:space="preserve"><value>Чернетка листа</value></data>
+  <data name="MailDraftHint" xml:space="preserve"><value>У рядку: назва; адреса; тема; текст. Клац відкриває чернетку в поштовій програмі.</value></data>
+  <data name="SendKeys" xml:space="preserve"><value>Надсилати сполучення</value></data>
+  <data name="SendKeysHint" xml:space="preserve"><value>У рядку назва = клавіші, наприклад «Нова вкладка = Ctrl+T». Клавіші йдуть програмі, що спереду.</value></data>
+  <data name="ItemMore" xml:space="preserve"><value>Інші властивості</value></data>
+  <data name="ItemMoreMenu" xml:space="preserve"><value>Інші властивості…</value></data>
+  <data name="ItemMoreHint" xml:space="preserve"><value>Цілі — програми, файли, папки чи вебадреси. Порожньо = як раніше.</value></data>
+  <data name="CtrlTarget" xml:space="preserve"><value>Ctrl+клац відкриває</value></data>
+  <data name="MiddleTarget" xml:space="preserve"><value>Середній клац відкриває</value></data>
+  <data name="BadgeSign" xml:space="preserve"><value>Позначка на значку</value></data>
+  <data name="BrowserFor" xml:space="preserve"><value>Відкрити в</value></data>
+  <data name="BrowserDefault" xml:space="preserve"><value>Стандартний браузер</value></data>
+  <data name="AsUser" xml:space="preserve"><value>Запустити від іншого користувача</value></data>
+  <data name="AsList" xml:space="preserve"><value>Відкрити списком</value></data>
+  <data name="GroupTint" xml:space="preserve"><value>Колір групи</value></data>
+  <data name="TintNone" xml:space="preserve"><value>Немає</value></data>
+  <data name="GapMenu" xml:space="preserve"><value>Роздільник</value></data>
+  <data name="GapLine" xml:space="preserve"><value>Показувати лінію</value></data>
+  <data name="TemplateMenu" xml:space="preserve"><value>Новий док із шаблону</value></data>
+  <data name="TemplateDone" xml:space="preserve"><value>Док «{0}» створено</value></data>
+  <data name="TemplateOffice" xml:space="preserve"><value>Офіс</value></data>
+  <data name="TemplateAdmin" xml:space="preserve"><value>Адміністрування</value></data>
+  <data name="TemplateDev" xml:space="preserve"><value>Розробка</value></data>
+  <data name="TemplateSchool" xml:space="preserve"><value>Школа й навчання</value></data>
+  <data name="TemplateShow" xml:space="preserve"><value>Показ</value></data>
+  <data name="TemplateManage" xml:space="preserve"><value>Керування комп’ютером</value></data>
+  <data name="ShapeHoneycomb" xml:space="preserve"><value>Стільники</value></data>
+  <data name="ShapeSquare" xml:space="preserve"><value>Квадрат</value></data>
+  <data name="ShapeQuarter" xml:space="preserve"><value>Чверть кола</value></data>
+  <data name="ShapeBar" xml:space="preserve"><value>Смуга</value></data>
+  <data name="HubTask" xml:space="preserve"><value>Наступне завдання в центрі</value></data>
+  <data name="HubClick" xml:space="preserve"><value>Клацання по центру</value></data>
+  <data name="HubClickAuto" xml:space="preserve"><value>Як раніше (закриває чи шукає)</value></data>
+  <data name="HubClickSettings" xml:space="preserve"><value>Відкрити налаштування</value></data>
+  <data name="HubWheel" xml:space="preserve"><value>Коліщатко над центром</value></data>
+  <data name="HubWheelRotate" xml:space="preserve"><value>Обертати док</value></data>
+  <data name="HubWheelVolume" xml:space="preserve"><value>Гучність</value></data>
+  <data name="HubImage" xml:space="preserve"><value>Власне зображення в центрі</value></data>
+  <data name="GroupHover" xml:space="preserve"><value>Відкривати групи, коли миша затримується</value></data>
+  <data name="NetSpeed" xml:space="preserve"><value>Швидкість інтернету</value></data>
+  <data name="SpeedStart" xml:space="preserve"><value>Виміряти</value></data>
+  <data name="SpeedHint" xml:space="preserve"><value>Вимірює завантаження з GitHub, щонайбільше 50 МБ за раз. Зберігається лише результат.</value></data>
+  <data name="ScreenTime" xml:space="preserve"><value>Екранний час</value></data>
+  <data name="ScreenTimeOn" xml:space="preserve"><value>Рахувати екранний час</value></data>
+  <data name="ScreenTimeClear" xml:space="preserve"><value>Вилучити все</value></data>
+  <data name="ScreenTimeHint" xml:space="preserve"><value>Рахує лише, яка програма спереду, поки ви активні. Дані лишаються на цьому ПК 60 днів.</value></data>
+  <data name="SunMoon" xml:space="preserve"><value>Сонце й місяць</value></data>
+  <data name="MoonPhases" xml:space="preserve"><value>Новий місяць, молодий серп, перша чверть, зростаючий місяць, повний місяць, спадний місяць, остання чверть, старий серп</value></data>
+  <data name="MoonLit" xml:space="preserve"><value>освітлено {0} %</value></data>
+  <data name="MoonFull" xml:space="preserve"><value>Повний місяць {0}</value></data>
+  <data name="MoonNew" xml:space="preserve"><value>Новий місяць {0}</value></data>
+  <data name="SunNoPlace" xml:space="preserve"><value>Для сонця потрібне місце: Налаштування &gt; Погода, календар.</value></data>
+  <data name="SunNever" xml:space="preserve"><value>Сьогодні сонце тут не сходить і не заходить.</value></data>
+  <data name="SunTimes" xml:space="preserve"><value>Схід {0}, захід {1}, довжина дня {2}</value></data>
+  <data name="SunLonger" xml:space="preserve"><value>Завтра на {0} хв більше світла</value></data>
+  <data name="SunShorter" xml:space="preserve"><value>Завтра на {0} хв менше світла</value></data>
+  <data name="Pollen" xml:space="preserve"><value>Пилок (Німеччина)</value></data>
+  <data name="PollenKinds" xml:space="preserve"><value>Ліщина, вільха, ясен, береза, трави, жито, полин, амброзія</value></data>
+  <data name="PollenLevels" xml:space="preserve"><value>немає, дуже низький, низький, низький до середнього, середній, середній до високого, високий</value></data>
+  <data name="PollenSource" xml:space="preserve"><value>Джерело: Deutscher Wetterdienst (CC BY 4.0). Регіон лишається на цьому ПК.</value></data>
+  <data name="Rates" xml:space="preserve"><value>Курси валют</value></data>
+  <data name="RatesSource" xml:space="preserve"><value>Довідкові курси Європейського центрального банку, 90 днів, раз на робочий день</value></data>
+  <data name="RainRadar" xml:space="preserve"><value>Радар опадів (Німеччина)</value></data>
+  <data name="RadarAhead" xml:space="preserve"><value>прогноз</value></data>
+  <data name="RadarSource" xml:space="preserve"><value>Джерело: Deutscher Wetterdienst (CC BY 4.0). Завантажується вся Німеччина, ваше місце не надсилається.</value></data>
+  <data name="WeatherPlaces" xml:space="preserve"><value>Погода деінде</value></data>
+  <data name="WeatherPlacesHint" xml:space="preserve"><value>Одне місце в рядку, наприклад Лісабон. Місця, округлені приблизно до 1 км, надсилаються MET Norway під час відкриття кільця.</value></data>
+  <data name="WeatherPlacesNone" xml:space="preserve"><value>Жодне з місць не відоме.</value></data>
+  <data name="FeatureMedia" xml:space="preserve"><value>Медіа (ігри, радіо, таймер сну, голосова нотатка, OBS)</value></data>
+  <data name="Games" xml:space="preserve"><value>Ігри</value></data>
+  <data name="GamesEmpty" xml:space="preserve"><value>Ігор зі Steam, Epic чи GOG не знайдено.</value></data>
+  <data name="Radio" xml:space="preserve"><value>Інтернет-радіо</value></data>
+  <data name="RadioHint" xml:space="preserve"><value>У рядку назва = адреса станції (http чи https, наприклад потік MP3).</value></data>
+  <data name="RadioStop" xml:space="preserve"><value>Вимкнути</value></data>
+  <data name="RadioFailed" xml:space="preserve"><value>Станцію не вдається відтворити.</value></data>
+  <data name="SleepTimer" xml:space="preserve"><value>Таймер сну</value></data>
+  <data name="SleepMinutes" xml:space="preserve"><value>{0} хвилин</value></data>
+  <data name="SleepSet" xml:space="preserve"><value>Музика вимкнеться через {0} хвилин</value></data>
+  <data name="VoiceMemo" xml:space="preserve"><value>Голосова нотатка</value></data>
+  <data name="MemoFolder" xml:space="preserve"><value>Голосові нотатки</value></data>
+  <data name="MemoOn" xml:space="preserve"><value>Іде запис, клацніть ще раз, щоб зберегти.</value></data>
+  <data name="MemoFailed" xml:space="preserve"><value>Немає мікрофона або доступ заблоковано</value></data>
+  <data name="ObsHint" xml:space="preserve"><value>Адреса OBS. Увімкніть в OBS: Інструменти &gt; Параметри сервера WebSocket.</value></data>
+  <data name="ObsPassword" xml:space="preserve"><value>Пароль сервера</value></data>
+  <data name="ObsPasswordHint" xml:space="preserve"><value>Зберігається зашифровано на цьому ПК. «-» вилучає.</value></data>
+  <data name="ObsEmpty" xml:space="preserve"><value>OBS Studio не відповідає.</value></data>
+  <data name="ObsRecord" xml:space="preserve"><value>Запис</value></data>
+  <data name="ObsStream" xml:space="preserve"><value>Трансляція</value></data>
+  <data name="LiveMusic" xml:space="preserve"><value>Візуалізація музики</value></data>
+  <data name="LiveCover" xml:space="preserve"><value>Обкладинка альбому</value></data>
+  <data name="NoteCheck" xml:space="preserve"><value>Контрольний список</value></data>
+  <data name="NotePicture" xml:space="preserve"><value>Вставити зображення…</value></data>
+  <data name="NotePictureDrop" xml:space="preserve"><value>Вилучити зображення</value></data>
+  <data name="NoteProgram" xml:space="preserve"><value>Показувати лише з {0}</value></data>
+  <data name="FeatureSafety" xml:space="preserve"><value>Безпека й огляд (камера, перевірка безпеки, власні з’єднання)</value></data>
+  <data name="CameraMic" xml:space="preserve"><value>Камера й мікрофон</value></data>
+  <data name="Camera" xml:space="preserve"><value>Камера</value></data>
+  <data name="Microphone" xml:space="preserve"><value>Мікрофон</value></data>
+  <data name="CameraUsed" xml:space="preserve"><value>{0} використовує камеру</value></data>
+  <data name="MicUsed" xml:space="preserve"><value>{0} використовує мікрофон</value></data>
+  <data name="CaptureNone" xml:space="preserve"><value>Ніхто не слухає й не дивиться</value></data>
+  <data name="CaptureNow" xml:space="preserve"><value>зараз</value></data>
+  <data name="MicOn" xml:space="preserve"><value>Мікрофон увімкнено</value></data>
+  <data name="MicOff" xml:space="preserve"><value>Мікрофон вимкнено</value></data>
+  <data name="SecurityCheck" xml:space="preserve"><value>Перевірка безпеки</value></data>
+  <data name="CheckBad" xml:space="preserve"><value>перевірте</value></data>
+  <data name="CheckUnknown" xml:space="preserve"><value>немає даних</value></data>
+  <data name="CheckVirus" xml:space="preserve"><value>Захист від вірусів</value></data>
+  <data name="CheckFirewall" xml:space="preserve"><value>Брандмауер</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Оновлення Windows</value></data>
+  <data name="CheckUac" xml:space="preserve"><value>Контроль облікових записів</value></data>
+  <data name="CheckDisk" xml:space="preserve"><value>Зашифрований диск</value></data>
+  <data name="CheckSecureBoot" xml:space="preserve"><value>Secure Boot</value></data>
+  <data name="CheckHint" xml:space="preserve"><value>GirAncora показує лише те, що повідомляє сам Windows, і нічого не змінює.</value></data>
+  <data name="NetLog" xml:space="preserve"><value>Власні з’єднання</value></data>
+  <data name="NetLogHint" xml:space="preserve"><value>Кожен вебсервер, до якого GirAncora зверталася від запуску. Без мережевих дисків і короткої перевірки ваших серверів.</value></data>
+  <data name="NetLogEmpty" xml:space="preserve"><value>З’єднань від запуску не було.</value></data>
+  <data name="UsageStats" xml:space="preserve"><value>Використання</value></data>
+  <data name="UsageNone" xml:space="preserve"><value>Ще нічого не пораховано. Для цього значок «Найуживаніше» має бути в доці.</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Запуски з дока; давніші важать дедалі менше. Лишається на цьому ПК.</value></data>
+  <data name="DockPicture" xml:space="preserve"><value>Копіювати док як зображення</value></data>
+  <data name="DockPictureDone" xml:space="preserve"><value>Зображення в буфері</value></data>
+  <data name="DockPrint" xml:space="preserve"><value>Надрукувати док</value></data>
+  <data name="SafeStartQuestion" xml:space="preserve"><value>GirAncora нещодавно аварійно завершилася. Скинути вигляд? Значки й доки залишаться.</value></data>
+  <data name="IconMaker" xml:space="preserve"><value>Створити значок</value></data>
+  <data name="IconMakerMenu" xml:space="preserve"><value>Створити значок…</value></data>
+  <data name="IconSign" xml:space="preserve"><value>Знак або емодзі</value></data>
+  <data name="IconForm" xml:space="preserve"><value>Форма</value></data>
+  <data name="IconColors" xml:space="preserve"><value>Кольори</value></data>
+  <data name="IconInk" xml:space="preserve"><value>Колір тексту</value></data>
+  <data name="IconRound" xml:space="preserve"><value>Заокруглена</value></data>
+  <data name="IconBare" xml:space="preserve"><value>Лише знак</value></data>
+  <data name="Swing" xml:space="preserve"><value>Док гойдається під час переміщення</value></data>
+  <data name="Orbit" xml:space="preserve"><value>Значки кружляють довкола центра в спокої</value></data>
+  <data name="HandCursor" xml:space="preserve"><value>Вказівник-рука над значками</value></data>
+  <data name="SoundFolder" xml:space="preserve"><value>Власні звуки</value></data>
+  <data name="SoundFolderPick" xml:space="preserve"><value>Вибрати папку…</value></data>
+  <data name="SoundFolderHint" xml:space="preserve"><value>Папка з open.wav, close.wav, click.wav, turn.wav, timer.wav, start.wav</value></data>
+  <data name="FeaturePlaces" xml:space="preserve"><value>Дім, робота, дорога (FRITZ!Box, самодопомога, Wi-Fi, роздільність)</value></data>
+  <data name="FritzOpen" xml:space="preserve"><value>Відкрити інтерфейс</value></data>
+  <data name="FritzHint" xml:space="preserve"><value>Запитується лише FRITZ!Box у домашній мережі (fritz.box), без пароля.</value></data>
+  <data name="FritzOnline" xml:space="preserve"><value>з’єднано з інтернетом</value></data>
+  <data name="FritzOffline" xml:space="preserve"><value>не з’єднано</value></data>
+  <data name="FritzSince" xml:space="preserve"><value>уже {0} днів, {1} год, {2} хв</value></data>
+  <data name="FritzMissing" xml:space="preserve"><value>FRITZ!Box не знайдено, або там вимкнено «інформацію про стан через UPnP».</value></data>
+  <data name="HelpDesk" xml:space="preserve"><value>Самодопомога</value></data>
+  <data name="HelpProfile" xml:space="preserve"><value>Копіювати опис ПК</value></data>
+  <data name="HelpProfileDone" xml:space="preserve"><value>Опис у буфері</value></data>
+  <data name="HelpDrives" xml:space="preserve"><value>Під’єднати мережеві диски знову</value></data>
+  <data name="HelpDrivesNone" xml:space="preserve"><value>Мережевих дисків не налаштовано</value></data>
+  <data name="HelpDrivesDone" xml:space="preserve"><value>Під’єднано {0} з {1} дисків</value></data>
+  <data name="HelpPolicy" xml:space="preserve"><value>Оновити політики</value></data>
+  <data name="HelpPolicyDone" xml:space="preserve"><value>Політики актуальні</value></data>
+  <data name="HelpPolicyFailed" xml:space="preserve"><value>Не вдалося оновити політики.</value></data>
+  <data name="HelpPassword" xml:space="preserve"><value>Коли спливає мій пароль?</value></data>
+  <data name="HelpPasswordLocal" xml:space="preserve"><value>Цей запис не належить домену.</value></data>
+  <data name="HelpPasswordNever" xml:space="preserve"><value>Пароль не спливає.</value></data>
+  <data name="HelpPasswordUntil" xml:space="preserve"><value>Дійсний до {0}, ще {1} днів</value></data>
+  <data name="HelpPrinters" xml:space="preserve"><value>Принтери</value></data>
+  <data name="HelpNet" xml:space="preserve"><value>Стан мережі</value></data>
+  <data name="HelpRemote" xml:space="preserve"><value>Швидка допомога</value></data>
+  <data name="HelpUser" xml:space="preserve"><value>Користувач</value></data>
+  <data name="HelpModel" xml:space="preserve"><value>Пристрій</value></data>
+  <data name="HelpFree" xml:space="preserve"><value>{0} з {1} ГБ вільно</value></data>
+  <data name="HelpScreen" xml:space="preserve"><value>Екран</value></data>
+  <data name="HelpUptime" xml:space="preserve"><value>Час роботи</value></data>
+  <data name="Announcements" xml:space="preserve"><value>Оголошення</value></data>
+  <data name="AnnounceHint" xml:space="preserve"><value>Шлях або https-адреса текстового файлу, наприклад зі збоями ІТ і датами. GirAncora перевіряє що десять хвилин і повідомляє нове.</value></data>
+  <data name="AnnounceNone" xml:space="preserve"><value>Оголошень немає</value></data>
+  <data name="AnnounceNoText" xml:space="preserve"><value>За адресою вебсторінка, а не текстовий файл.</value></data>
+  <data name="WifiProfiles" xml:space="preserve"><value>Відомі мережі Wi-Fi</value></data>
+  <data name="WifiEmpty" xml:space="preserve"><value>Немає пристрою Wi-Fi або відомих мереж</value></data>
+  <data name="WifiJoining" xml:space="preserve"><value>З’єднання з {0}</value></data>
+  <data name="Commute" xml:space="preserve"><value>Маршрути з трафіком</value></data>
+  <data name="CommuteHint" xml:space="preserve"><value>У рядку назва = старт &gt; ціль, наприклад «Робота = Кельн &gt; Бонн». Клац відкриває Google Maps у браузері.</value></data>
+  <data name="ScreenMode" xml:space="preserve"><value>Роздільність і частота</value></data>
+  <data name="ScreenModeKeep" xml:space="preserve"><value>Залишити? Повернення через {0} с.</value></data>
+  <data name="ScreenModeYes" xml:space="preserve"><value>Залишити</value></data>
+  <data name="ScreenModeFailed" xml:space="preserve"><value>Монітор цього не може.</value></data>
+  <data name="StateTravel" xml:space="preserve"><value>Режим подорожі (заощаджує енергію)</value></data>
+  <data name="StateSaveLow" xml:space="preserve"><value>Заощаджувати нижче 20 % заряду</value></data>
+  <data name="StateLiving" xml:space="preserve"><value>Режим вітальні (великий)</value></data>
+  <data name="StateOffline" xml:space="preserve"><value>Повідомляти про офлайн</value></data>
+  <data name="OfflineNow" xml:space="preserve"><value>Немає мережі</value></data>
+  <data name="OnlineAgain" xml:space="preserve"><value>Знову в мережі</value></data>
+  <data name="ServerPause" xml:space="preserve"><value>Обслуговування: не перевіряти 4 години</value></data>
+  <data name="RdpView" xml:space="preserve"><value>Вигляд з’єднання</value></data>
+  <data name="RdpDefault" xml:space="preserve"><value>Як у Windows</value></data>
+  <data name="RdpFull" xml:space="preserve"><value>На весь екран</value></data>
+  <data name="RdpAll" xml:space="preserve"><value>Усі монітори</value></data>
+  <data name="LeftHanded" xml:space="preserve"><value>Для шульг: вікна ліворуч від дока</value></data>
+  <data name="LabelPercent" xml:space="preserve"><value>Розмір підписів (%)</value></data>
+  <data name="FeatureDesk" xml:space="preserve"><value>Сповіщення та зустрічі</value></data>
+  <data name="NoticeLog" xml:space="preserve"><value>Історія сповіщень</value></data>
+  <data name="NoticeNew" xml:space="preserve"><value>нових: {0}</value></data>
+  <data name="NoticeLater" xml:space="preserve"><value>Через 15 хвилин</value></data>
+  <data name="NoticeAgain" xml:space="preserve"><value>Повернеться через 15 хвилин</value></data>
+  <data name="NoticeHint" xml:space="preserve"><value>Сповіщення GirAncora від запуску. Сповіщення інших програм може читати лише Windows.</value></data>
+  <data name="OwnNotices" xml:space="preserve"><value>Показувати сповіщення в стилі дока</value></data>
+  <data name="Meeting" xml:space="preserve"><value>Зустріч</value></data>
+  <data name="MeetingIn" xml:space="preserve"><value>через {0} хв</value></data>
+  <data name="MeetingNone" xml:space="preserve"><value>Найближчих подій із часом немає.</value></data>
+  <data name="MeetingNote" xml:space="preserve"><value>Створити нотатку</value></data>
+  <data name="MeetingAuto" xml:space="preserve"><value>Автоматично</value></data>
+  <data name="MeetingLayout" xml:space="preserve"><value>Упорядкувати за 5 хвилин</value></data>
+  <data name="MeetingNoLayout" xml:space="preserve"><value>Без розкладки</value></data>
+  <data name="MeetingHide" xml:space="preserve"><value>Режим показу під час онлайн-зустрічей</value></data>
+  <data name="MeetingGap" xml:space="preserve"><value>Попереджати про події без перерви</value></data>
+  <data name="MeetingTight" xml:space="preserve"><value>Після неї майже без перерви</value></data>
+  <data name="MeetingTightText" xml:space="preserve"><value>Кінець {0}, наступна о {1}: {2}</value></data>
+  <data name="SnapZones" xml:space="preserve"><value>Упорядкувати вікна</value></data>
+  <data name="ZoneLeft" xml:space="preserve"><value>Ліва половина</value></data>
+  <data name="ZoneRight" xml:space="preserve"><value>Права половина</value></data>
+  <data name="ZoneThird1" xml:space="preserve"><value>Ліва третина</value></data>
+  <data name="ZoneThird2" xml:space="preserve"><value>Середня третина</value></data>
+  <data name="ZoneThird3" xml:space="preserve"><value>Права третина</value></data>
+  <data name="ZoneMiddle" xml:space="preserve"><value>Центр</value></data>
+  <data name="ZoneTop" xml:space="preserve"><value>Згори</value></data>
+  <data name="ZoneBottom" xml:space="preserve"><value>Знизу</value></data>
+  <data name="ZoneTile" xml:space="preserve"><value>Усі поруч</value></data>
+  <data name="ZoneStack" xml:space="preserve"><value>Усі каскадом</value></data>
+  <data name="ZoneBack" xml:space="preserve"><value>Попереднє розташування</value></data>
+  <data name="CopyPath" xml:space="preserve"><value>Копіювати шлях</value></data>
+  <data name="Checksum" xml:space="preserve"><value>Контрольна сума</value></data>
+  <data name="ChecksumDone" xml:space="preserve"><value>SHA-256 скопійовано</value></data>
+  <data name="ChecksumCompare" xml:space="preserve"><value>Порівняти з…</value></data>
+  <data name="ChecksumSame" xml:space="preserve"><value>збігається</value></data>
+  <data name="ChecksumDifferent" xml:space="preserve"><value>не збігається</value></data>
+  <data name="MailFiles" xml:space="preserve"><value>Надіслати поштою</value></data>
+  <data name="MailFilesPaste" xml:space="preserve"><value>Файли в буфері: додайте їх до нового листа через Ctrl+V.</value></data>
+  <data name="PdfTool" xml:space="preserve"><value>Об’єднати й розділити PDF</value></data>
+  <data name="PdfHint" xml:space="preserve"><value>Перетягніть файли PDF сюди або на значок. Усе відбувається на цьому ПК, оригінали не змінюються.</value></data>
+  <data name="PdfMerge" xml:space="preserve"><value>Об’єднати всі…</value></data>
+  <data name="PdfPages" xml:space="preserve"><value>Сторінки</value></data>
+  <data name="PdfTake" xml:space="preserve"><value>Витягти…</value></data>
+  <data name="PdfLocked" xml:space="preserve"><value>Файл PDF захищено паролем.</value></data>
+  <data name="PdfBroken" xml:space="preserve"><value>Файл PDF пошкоджено або таких сторінок немає.</value></data>
+  <data name="DoorUnknown" xml:space="preserve"><value>Я не знаю цієї команди</value></data>
+  <data name="DoorMissing" xml:space="preserve"><value>Немає в доці: {0}</value></data>
+  <data name="DoorQuestion" xml:space="preserve"><value>Посилання хоче запустити щось із дока:\n\n{0}\n\nЗапустити?</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>Приймати посилання girancora://</value></data>
+  <data name="SelfTest" xml:space="preserve"><value>Самоперевірка</value></data>
+  <data name="SelfTestHint" xml:space="preserve"><value>Перевіряє GirAncora на цьому ПК. Нічого не надсилається.</value></data>
+  <data name="TestSystem" xml:space="preserve"><value>{0}, .NET {1}</value></data>
+  <data name="TestScreens" xml:space="preserve"><value>Екрани: {0}</value></data>
+  <data name="TestFolder" xml:space="preserve"><value>Папка даних доступна для запису: {0}</value></data>
+  <data name="TestConfig" xml:space="preserve"><value>Збережений док читається</value></data>
+  <data name="TestBackups" xml:space="preserve"><value>Резервні копії: {0}</value></data>
+  <data name="TestTargets" xml:space="preserve"><value>Цілі елементів: {0}</value></data>
+  <data name="TestAllFound" xml:space="preserve"><value>усі знайдено</value></data>
+  <data name="TestKeys" xml:space="preserve"><value>Зайняті сполучення: {0}</value></data>
+  <data name="TestAllFree" xml:space="preserve"><value>немає</value></data>
+  <data name="TestErrors" xml:space="preserve"><value>Помилок за останні 7 днів: {0}</value></data>
+  <data name="TestMemory" xml:space="preserve"><value>Пам’ять: {0} МБ, один кадр за {1} мс</value></data>
+  <data name="TestStart" xml:space="preserve"><value>Запускається з Windows: {0}</value></data>
+  <data name="TestYes" xml:space="preserve"><value>так</value></data>
+  <data name="TestNo" xml:space="preserve"><value>ні</value></data>
+  <data name="TestLinks" xml:space="preserve"><value>Посилання girancora:// зареєстровано</value></data>
+  <data name="Journal" xml:space="preserve"><value>Писати журнал діагностики 24 години</value></data>
+  <data name="JournalHint" xml:space="preserve"><value>Лишається на цьому ПК і не називає програм, файлів чи завдань. «Повідомити про проблему» покаже його перед надсиланням.</value></data>
+  <data name="Extensions" xml:space="preserve"><value>Розширення</value></data>
+  <data name="ExtensionsEmpty" xml:space="preserve"><value>Немає даних. Правий клац &gt; «Налаштувати…» відкриває папку з прикладом.</value></data>
+  <data name="ExtensionBroken" xml:space="preserve"><value>{0}.json не читається</value></data>
+  <data name="ExtensionQuestion" xml:space="preserve"><value>«{0}» хоче відкрити:\n\n{1}\n\nВідкрити?</value></data>
+  <data name="AdoptMenu" xml:space="preserve"><value>Перенести з панелі завдань, меню «Пуск»…</value></data>
+  <data name="Adopt" xml:space="preserve"><value>Перенести програми</value></data>
+  <data name="AdoptHint" xml:space="preserve"><value>Копіює ярлики в док; панель завдань і меню «Пуск» не змінюються. Для іншого дока виберіть папку з його ярликами.</value></data>
+  <data name="AdoptSources" xml:space="preserve"><value>Панель завдань;Меню «Пуск»;Робочий стіл;Вибрати папку…</value></data>
+  <data name="AdoptNone" xml:space="preserve"><value>Ярликів тут немає.</value></data>
+  <data name="AdoptAdd" xml:space="preserve"><value>Перенести</value></data>
+  <data name="TaskRank" xml:space="preserve"><value>Пріоритет</value></data>
+  <data name="TaskRanks" xml:space="preserve"><value>Немає;Високий;Середній;Низький</value></data>
+  <data name="TaskSteps" xml:space="preserve"><value>Кроки</value></data>
+  <data name="TaskStepNew" xml:space="preserve"><value>Новий крок</value></data>
+  <data name="TaskStepHint" xml:space="preserve"><value>Del вилучає вибраний крок.</value></data>
+  <data name="TaskNotes" xml:space="preserve"><value>Нотатка</value></data>
+  <data name="TaskListColor" xml:space="preserve"><value>Колір списку…</value></data>
+  <data name="TaskListNoColor" xml:space="preserve"><value>Прибрати колір</value></data>
+  <data name="TopicTour" xml:space="preserve"><value>Нове за темами</value></data>
+  <data name="TopicOn" xml:space="preserve"><value>Увімкнути цю тему</value></data>
+  <data name="TopicAdd" xml:space="preserve"><value>Додати відповідні значки в док групою</value></data>
+  <data name="TopicLooks" xml:space="preserve"><value>Понад 100 нових дизайнів</value></data>
+  <data name="TopicLooksText" xml:space="preserve"><value>Старі системи, міста вночі, матеріали, пори року. За бажання вікна й меню теж змінюються. Шукайте в Налаштування &gt; Вигляд.</value></data>
+  <data name="TopicSearch" xml:space="preserve"><value>Пошук із командами</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Просто пишіть: «таймер 5 чай», «нотатка молоко», «g погода» для вебпошуку або «:сміх» для емодзі.</value></data>
+  <data name="TopicSound" xml:space="preserve"><value>Звук і екран</value></data>
+  <data name="TopicSoundText" xml:space="preserve"><value>Гучність програм, зміна пристрою, текст з екрана, прозорі вікна.</value></data>
+  <data name="TopicTools" xml:space="preserve"><value>Маленькі помічники</value></data>
+  <data name="TopicToolsText" xml:space="preserve"><value>QR-коди, секундомір, паролі, конвертер, лупа, палітра, шпаргалки та інше — усе без інтернету.</value></data>
+  <data name="TopicDay" xml:space="preserve"><value>Ваш день</value></data>
+  <data name="TopicDayText" xml:space="preserve"><value>Кільце дня, звички, час на проєкт, картки, посилки, договори з термінами.</value></data>
+  <data name="TopicRings" xml:space="preserve"><value>Більше кілець і форм</value></data>
+  <data name="TopicRingsText" xml:space="preserve"><value>Запущені програми, браузери з профілями, нещодавно закриті. Док буває й стільниками, сіткою, чвертю кола чи смугою.</value></data>
+  <data name="TopicMedia" xml:space="preserve"><value>Медіа та нотатки</value></data>
+  <data name="TopicMediaText" xml:space="preserve"><value>Радіо, ігри, OBS, таймер сну. Нотатки можуть мати позначки, зображення й закріплену програму.</value></data>
+  <data name="TopicDesk" xml:space="preserve"><value>Сповіщення та зустрічі</value></data>
+  <data name="TopicDeskText" xml:space="preserve"><value>Історія сповіщень, підготовка зустрічей, вікна на половинах і третинах.</value></data>
+  <data name="TopicPresent" xml:space="preserve"><value>Показ і гості</value></data>
+  <data name="TopicPresentText" xml:space="preserve"><value>Малювання на екрані, прожектор, показ клавіш, великий відлік, гостьовий режим і заблоковані групи.</value></data>
+  <data name="TopicTech" xml:space="preserve"><value>Техніка</value></data>
+  <data name="TopicTechText" xml:space="preserve"><value>Служби, порти, мережа, GitHub, Docker, WSL і власні дані з файлів JSON.</value></data>
+  <data name="TopicSafety" xml:space="preserve"><value>Безпека</value></data>
+  <data name="TopicSafetyText" xml:space="preserve"><value>Хто використовує камеру й мікрофон, огляд безпеки, кожне з’єднання GirAncora, аварійна кнопка.</value></data>
+  <data name="TopicPlaces" xml:space="preserve"><value>Дім, робота, дорога</value></data>
+  <data name="TopicPlacesText" xml:space="preserve"><value>FRITZ!Box, самодопомога для колег, оголошення, профілі Wi-Fi, шлях на роботу, зміна роздільності.</value></data>
+  <data name="TopicLinks" xml:space="preserve"><value>Посилання та команди</value></data>
+  <data name="TopicLinksText" xml:space="preserve"><value>Інші програми та вебсторінки можуть показати док чи поставити таймер. Перш ніж посилання щось запустить, вас запитають.</value></data>
+  <data name="ItemExplorer" xml:space="preserve"><value>Провідник</value></data>
+  <data name="ItemNotepad" xml:space="preserve"><value>Блокнот</value></data>
+  <data name="ItemCalculator" xml:space="preserve"><value>Калькулятор</value></data>
+  <data name="ItemTaskManager" xml:space="preserve"><value>Диспетчер завдань</value></data>
+  <data name="ItemCmd" xml:space="preserve"><value>Командний рядок</value></data>
+  <data name="ItemRemoteDesktop" xml:space="preserve"><value>Віддалений стіл</value></data>
+  <data name="ItemServerManager" xml:space="preserve"><value>Диспетчер сервера</value></data>
+  <data name="ItemAdministration" xml:space="preserve"><value>Адміністрування</value></data>
+  <data name="ItemComputerManagement" xml:space="preserve"><value>Керування комп’ютером</value></data>
+  <data name="ItemServices" xml:space="preserve"><value>Служби</value></data>
+  <data name="ItemEventViewer" xml:space="preserve"><value>Перегляд подій</value></data>
+  <data name="ItemDeviceManager" xml:space="preserve"><value>Диспетчер пристроїв</value></data>
+  <data name="ItemDiskManagement" xml:space="preserve"><value>Керування дисками</value></data>
+  <data name="ItemRegistry" xml:space="preserve"><value>Редактор реєстру</value></data>
+  <data name="ItemControlPanel" xml:space="preserve"><value>Панель керування</value></data>
+  <data name="ItemDesktop" xml:space="preserve"><value>Робочий стіл</value></data>
+  <data name="ItemDocuments" xml:space="preserve"><value>Документи</value></data>
+</root>

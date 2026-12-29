@@ -75,6 +75,12 @@ Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 Name: "pt"; MessagesFile: "compiler:Languages\Portuguese.isl"
 Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
+Name: "nl"; MessagesFile: "compiler:Languages\Dutch.isl"
+Name: "pl"; MessagesFile: "compiler:Languages\Polish.isl"
+Name: "uk"; MessagesFile: "compiler:Languages\Ukrainian.isl"
+Name: "da"; MessagesFile: "compiler:Languages\Danish.isl"
+Name: "sv"; MessagesFile: "compiler:Languages\Swedish.isl"
+Name: "no"; MessagesFile: "compiler:Languages\Norwegian.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -99,6 +105,9 @@ Name: "{autodesktop}\GirAncora"; Filename: "{app}\GirAncora.exe"; Tasks: desktop
 ; Derselbe Eintrag wie "Mit Windows starten" in den Einstellungen des Programms
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "GirAncora"; ValueData: """{app}\GirAncora.exe"" --tray"; Tasks: autostart
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "GirAncora"; Flags: uninsdeletevalue; Check: not IsAdminInstallMode
+
+; Anmeldung der girancora://-Links, falls eingeschaltet, beim Entfernen mitnehmen
+Root: HKCU; Subkey: "Software\Classes\girancora"; ValueType: none; Flags: dontcreatekey uninsdeletekey; Check: not IsAdminInstallMode
 
 ; Der Installer hat nach dem Autostart gefragt: Die Einrichtung des Programms übernimmt diese Antwort.
 Root: HKCU; Subkey: "Software\GirAncora"; ValueType: dword; ValueName: "AutostartAsked"; ValueData: 1; Flags: uninsdeletekey; Check: not IsAdminInstallMode

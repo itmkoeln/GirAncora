@@ -244,7 +244,7 @@ namespace GirAncora
                 string language = L.Culture.TwoLetterISOLanguageName;
                 if (_language == language && Cached.TryGetTarget(out List<Entry> known)) return known;
                 int column = Array.IndexOf(new[] { "de", "en", "es", "fr", "it", "pt", "tr" }, language);
-                if (column < 0) column = 1;
+                if (column < 0) column = language == "ksh" ? 0 : 1;
                 var list = new List<Entry>(1600);
                 using (Stream s = typeof(Emojis).Assembly.GetManifestResourceStream("Emojis.txt.gz")) using (var r = new StreamReader(new GZipStream(s, CompressionMode.Decompress), Encoding.UTF8))
                     for (string line = r.ReadLine(); line != null; line = r.ReadLine())

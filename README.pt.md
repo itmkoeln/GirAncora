@@ -238,7 +238,7 @@ Em **Definições > Aspeto > Ambiente**, a dock muda de design à noite (após o
 
 ## Idiomas
 
-Alemão, inglês, italiano, espanhol, português, turco e francês. O GirAncora segue o idioma do Windows; pode alterá-lo em **Definições > Aspeto**. Nos restantes idiomas aparece em inglês.
+Alemão, inglês, italiano, espanhol, português, turco, francês, neerlandês, polaco, ucraniano, dinamarquês, sueco, norueguês e kölsch. Os últimos sete são novos e ainda não foram revistos por falantes nativos; aí o manual aparece em inglês, e em alemão para o kölsch. O GirAncora segue o idioma do Windows; pode alterá-lo em **Definições > Aspeto**. Nos restantes idiomas aparece em inglês.
 
 ## Dados
 

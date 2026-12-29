@@ -13,18 +13,25 @@ namespace GirAncora
     internal static class L
     {
         private static readonly ResourceManager Resources = new ResourceManager("GirAncora.Strings", typeof(L).Assembly);
-        private static readonly CultureInfo WindowsCulture = CultureInfo.CurrentUICulture;
+        private static readonly CultureInfo WindowsCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is "nb" or "nn" ? CultureInfo.GetCultureInfo("no") : CultureInfo.CurrentUICulture;
 
         /// <summary>Kürzel und Eigenname der verfügbaren Sprachen.</summary>
         public static readonly IReadOnlyList<KeyValuePair<string, string>> Languages = new[]
         {
+            KeyValuePair.Create("da", "Dansk"),
             KeyValuePair.Create("de", "Deutsch"),
             KeyValuePair.Create("en", "English"),
             KeyValuePair.Create("es", "Español"),
             KeyValuePair.Create("fr", "Français"),
             KeyValuePair.Create("it", "Italiano"),
+            KeyValuePair.Create("ksh", "Kölsch"),
+            KeyValuePair.Create("nl", "Nederlands"),
+            KeyValuePair.Create("no", "Norsk"),
+            KeyValuePair.Create("pl", "Polski"),
             KeyValuePair.Create("pt", "Português"),
-            KeyValuePair.Create("tr", "Türkçe")
+            KeyValuePair.Create("sv", "Svenska"),
+            KeyValuePair.Create("tr", "Türkçe"),
+            KeyValuePair.Create("uk", "Українська")
         };
 
         public static bool IsSupported(string language) { return Languages.Any(l => l.Key == language); }

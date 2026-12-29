@@ -1,0 +1,1782 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppRunning" xml:space="preserve"><value>GirAncora är igång</value></data>
+  <data name="AppRunningText" xml:space="preserve"><value>Öppna med {0} eller med den här ikonen.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Oväntat fel:</value></data>
+  <data name="ShowDock" xml:space="preserve"><value>Visa dockan</value></data>
+  <data name="SettingsMenu" xml:space="preserve"><value>Inställningar…</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>GirAncora – Inställningar</value></data>
+  <data name="OpenDataFolder" xml:space="preserve"><value>Öppna datamappen</value></data>
+  <data name="Exit" xml:space="preserve"><value>Avsluta</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Avsluta GirAncora</value></data>
+  <data name="AboutMenu" xml:space="preserve"><value>Om och licenser…</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Om och licenser</value></data>
+  <data name="HotkeyTakenTitle" xml:space="preserve"><value>Kortkommandot används redan</value></data>
+  <data name="HotkeyTaken" xml:space="preserve"><value>{0} används redan av ett annat program. Ändra det i inställningarna.</value></data>
+  <data name="ConfigFromBackup" xml:space="preserve"><value>Konfigurationen kunde inte läsas. Den senaste säkerhetskopian lästes in.</value></data>
+  <data name="ConfigReset" xml:space="preserve"><value>Konfigurationen kunde inte läsas. Dockan startar med standardposter; den gamla filen ligger i datamappen som "{0}".</value></data>
+  <data name="ConfigSaveFailed" xml:space="preserve"><value>Konfigurationen kunde inte sparas.</value></data>
+  <data name="Transparency" xml:space="preserve"><value>Genomskinlighet</value></data>
+  <data name="ShowAllInExplorer" xml:space="preserve"><value>Visa alla i Utforskaren</value></data>
+  <data name="OneLevelUp" xml:space="preserve"><value>En nivå upp</value></data>
+  <data name="DropFilesHere" xml:space="preserve"><value>Dra filer hit</value></data>
+  <data name="AddFailed" xml:space="preserve"><value>"{0}" kunde inte läggas till.</value></data>
+  <data name="Open" xml:space="preserve"><value>Öppna</value></data>
+  <data name="RunAsAdmin" xml:space="preserve"><value>Kör som administratör</value></data>
+  <data name="ShowInExplorer" xml:space="preserve"><value>Visa i Utforskaren</value></data>
+  <data name="ChangeIcon" xml:space="preserve"><value>Byt ikon…</value></data>
+  <data name="PropertiesMenu" xml:space="preserve"><value>Egenskaper…</value></data>
+  <data name="Properties" xml:space="preserve"><value>Egenskaper</value></data>
+  <data name="Remove" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="AddAppMenu" xml:space="preserve"><value>Installerad app…</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Lägg till installerad app</value></data>
+  <data name="AddFileMenu" xml:space="preserve"><value>Fil eller program…</value></data>
+  <data name="AddFile" xml:space="preserve"><value>Lägg till fil eller program</value></data>
+  <data name="AddFolderMenu" xml:space="preserve"><value>Mapp…</value></data>
+  <data name="AddUrlMenu" xml:space="preserve"><value>Webbadress…</value></data>
+  <data name="AddUrl" xml:space="preserve"><value>Lägg till webbadress</value></data>
+  <data name="NewGroupMenu" xml:space="preserve"><value>Grupp…</value></data>
+  <data name="NewGroup" xml:space="preserve"><value>Ny grupp</value></data>
+  <data name="Group" xml:space="preserve"><value>Grupp</value></data>
+  <data name="Hide" xml:space="preserve"><value>Dölj</value></data>
+  <data name="LiveFolderHint" xml:space="preserve"><value>Mappens innehåll visas i dockan och är alltid aktuellt.</value></data>
+  <data name="RemoveGroupQuestion" xml:space="preserve"><value>Ta bort gruppen "{0}" ({1} poster) från dockan?</value></data>
+  <data name="RemoveQuestion" xml:space="preserve"><value>Ta bort "{0}" från dockan?</value></data>
+  <data name="RemoveNote" xml:space="preserve"><value>Själva filerna och programmen finns kvar.</value></data>
+  <data name="NoTarget" xml:space="preserve"><value>Inget mål är angett för "{0}".</value></data>
+  <data name="StartFailed" xml:space="preserve"><value>"{0}" kunde inte startas.</value></data>
+  <data name="PickIconTitle" xml:space="preserve"><value>Välj en ikon för "{0}"</value></data>
+  <data name="FilterIcons" xml:space="preserve"><value>Ikoner, bilder och program</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>Alla filer</value></data>
+  <data name="FilterPrograms" xml:space="preserve"><value>Program</value></data>
+  <data name="FilterImages" xml:space="preserve"><value>Bilder</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Add" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="Name" xml:space="preserve"><value>Namn</value></data>
+  <data name="Folder" xml:space="preserve"><value>Mapp</value></data>
+  <data name="Target" xml:space="preserve"><value>Mål</value></data>
+  <data name="Arguments" xml:space="preserve"><value>Argument</value></data>
+  <data name="WorkingFolder" xml:space="preserve"><value>Arbetsmapp</value></data>
+  <data name="CustomIcon" xml:space="preserve"><value>Egen ikon</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Kör alltid som administratör</value></data>
+  <data name="IconHint" xml:space="preserve"><value>Utan egen ikon används programmets största ikon.</value></data>
+  <data name="EnterTarget" xml:space="preserve"><value>Ange ett mål.</value></data>
+  <data name="AppPickerHint" xml:space="preserve"><value>Sök och välj en eller flera appar (Ctrl+klick):</value></data>
+  <data name="AppPickerEmpty" xml:space="preserve"><value>Windows gav ingen applista. Använd "Lägg till fil eller program".</value></data>
+  <data name="PageLook" xml:space="preserve"><value>Utseende</value></data>
+  <data name="PageLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="PageControl" xml:space="preserve"><value>Styrning</value></data>
+  <data name="Language" xml:space="preserve"><value>Språk</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>Som Windows</value></data>
+  <data name="Shape" xml:space="preserve"><value>Form</value></data>
+  <data name="ShapeCircle" xml:space="preserve"><value>Cirkel</value></data>
+  <data name="ShapeEllipse" xml:space="preserve"><value>Oval</value></data>
+  <data name="ShapeSpiral" xml:space="preserve"><value>Spiral</value></data>
+  <data name="IconSize" xml:space="preserve"><value>Ikonstorlek (px)</value></data>
+  <data name="InnerRadius" xml:space="preserve"><value>Inre radie (px)</value></data>
+  <data name="IconSpacing" xml:space="preserve"><value>Avstånd mellan ikoner (px)</value></data>
+  <data name="RingSpacing" xml:space="preserve"><value>Avstånd mellan ringar (px)</value></data>
+  <data name="OvalWidth" xml:space="preserve"><value>Ovalens bredd (%)</value></data>
+  <data name="CounterRotate" xml:space="preserve"><value>Vrid varannan ring åt motsatt håll</value></data>
+  <data name="Colors" xml:space="preserve"><value>Färger</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Mörk</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Ljus</value></data>
+  <data name="ThemeCustom" xml:space="preserve"><value>Egna färger</value></data>
+  <data name="CustomBackground" xml:space="preserve"><value>Egen bakgrund</value></data>
+  <data name="CustomAccent" xml:space="preserve"><value>Egen accentfärg</value></data>
+  <data name="BackgroundImage" xml:space="preserve"><value>Bakgrundsbild</value></data>
+  <data name="Labels" xml:space="preserve"><value>Etiketter</value></data>
+  <data name="LabelsHover" xml:space="preserve"><value>När musen är över</value></data>
+  <data name="Always" xml:space="preserve"><value>Alltid</value></data>
+  <data name="Never" xml:space="preserve"><value>Aldrig</value></data>
+  <data name="CheckContrast" xml:space="preserve"><value>Kontrollera läsbarheten mot bakgrunden</value></data>
+  <data name="Animations" xml:space="preserve"><value>Animationer (alltid av via Fjärrskrivbord)</value></data>
+  <data name="KeyCtrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="KeyShift" xml:space="preserve"><value>Skift</value></data>
+  <data name="KeySpace" xml:space="preserve"><value>Blanksteg</value></data>
+  <data name="MiddleButton" xml:space="preserve"><value>Mittenknappen</value></data>
+  <data name="DoNotUse" xml:space="preserve"><value>Använd inte</value></data>
+  <data name="OpensDock" xml:space="preserve"><value>Öppnar dockan</value></data>
+  <data name="CtrlOpensDock" xml:space="preserve"><value>Öppnar dockan med Ctrl</value></data>
+  <data name="ScreenEdge" xml:space="preserve"><value>Skärmkant</value></data>
+  <data name="EdgeLeft" xml:space="preserve"><value>Vänster</value></data>
+  <data name="EdgeRight" xml:space="preserve"><value>Höger</value></data>
+  <data name="EdgeTop" xml:space="preserve"><value>Överkant</value></data>
+  <data name="EdgeBottom" xml:space="preserve"><value>Nederkant</value></data>
+  <data name="EdgeAny" xml:space="preserve"><value>Valfri kant</value></data>
+  <data name="HideAfterLaunch" xml:space="preserve"><value>Dölj efter start av ett program</value></data>
+  <data name="HideOnClickOutside" xml:space="preserve"><value>Dölj vid klick utanför</value></data>
+  <data name="KeepOnScreen" xml:space="preserve"><value>Håll alltid helt på skärmen</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Starta med Windows</value></data>
+  <data name="AutostartFailed" xml:space="preserve"><value>Startinställningen kunde inte ändras:</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Kortkommandot som öppnar dockan fungerar överallt i Windows och behöver därför Ctrl, Alt eller Win. Bara funktionstangenter fungerar ensamma.</value></data>
+  <data name="KeepInFront" xml:space="preserve"><value>Håll längst fram</value></data>
+  <data name="KeepBehind" xml:space="preserve"><value>Håll i bakgrunden (bakom fönster)</value></data>
+  <data name="Layer" xml:space="preserve"><value>Lager</value></data>
+  <data name="LayerFront" xml:space="preserve"><value>Ovanför alla fönster</value></data>
+  <data name="LayerDesktop" xml:space="preserve"><value>På skrivbordet, bakom fönster</value></data>
+  <data name="PageShortcuts" xml:space="preserve"><value>Kortkommandon</value></data>
+  <data name="OpenAt" xml:space="preserve"><value>Öppna dockan</value></data>
+  <data name="OpenAtLast" xml:space="preserve"><value>På senaste platsen</value></data>
+  <data name="OpenAtMouse" xml:space="preserve"><value>Vid muspekaren</value></data>
+  <data name="OpenAtCenter" xml:space="preserve"><value>Mitt på skärmen</value></data>
+  <data name="ShowAtStartup" xml:space="preserve"><value>Visa direkt när Windows startar</value></data>
+  <data name="ActionToggleDock" xml:space="preserve"><value>Öppna/stäng dockan (överallt)</value></data>
+  <data name="ActionRotateLeft" xml:space="preserve"><value>Vrid åt vänster</value></data>
+  <data name="ActionRotateRight" xml:space="preserve"><value>Vrid åt höger</value></data>
+  <data name="ActionNextIcon" xml:space="preserve"><value>Nästa ikon</value></data>
+  <data name="ActionPreviousIcon" xml:space="preserve"><value>Föregående ikon</value></data>
+  <data name="ActionStart" xml:space="preserve"><value>Starta</value></data>
+  <data name="ActionStartAsAdmin" xml:space="preserve"><value>Starta som administratör</value></data>
+  <data name="ActionBack" xml:space="preserve"><value>Tillbaka/stäng</value></data>
+  <data name="ActionEdit" xml:space="preserve"><value>Egenskaper</value></data>
+  <data name="ActionRemove" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="ActionSettings" xml:space="preserve"><value>Öppna inställningar</value></data>
+  <data name="PressKeys" xml:space="preserve"><value>Tryck på tangenter…</value></data>
+  <data name="ShortcutsReset" xml:space="preserve"><value>Återställ standard</value></data>
+  <data name="ShortcutTwice" xml:space="preserve"><value>{0} är tilldelat två gånger: ”{1}” och ”{2}”.</value></data>
+  <data name="ShortcutTypesText" xml:space="preserve"><value>{0} behövs för att söka i dockan. Kombinera med Ctrl eller Alt för ”{1}”.</value></data>
+  <data name="KeyEnter" xml:space="preserve"><value>Retur</value></data>
+  <data name="KeyDelete" xml:space="preserve"><value>Del</value></data>
+  <data name="KeyPageUp" xml:space="preserve"><value>Page Up</value></data>
+  <data name="KeyPageDown" xml:space="preserve"><value>Page Down</value></data>
+  <data name="AboutHeading" xml:space="preserve"><value>Om GirAncora</value></data>
+  <data name="AboutComponents" xml:space="preserve"><value>{0} tredjepartskomponenter</value></data>
+  <data name="AboutCount" xml:space="preserve"><value>{0} / {1} komponenter</value></data>
+  <data name="AboutIntro" xml:space="preserve"><value>GirAncora är fri programvara under MIT-licensen. För följande tredjepartskomponenter gäller upphovspersonernas öppna licenser.</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Versionshistorik</value></data>
+  <data name="TabLicenses" xml:space="preserve"><value>Tredjepartslicenser</value></data>
+  <data name="FilterAllChip" xml:space="preserve"><value>Alla</value></data>
+  <data name="CategoryMain" xml:space="preserve"><value>Huvudkomponenter</value></data>
+  <data name="CategoryLibrary" xml:space="preserve"><value>Ingår i .NET</value></data>
+  <data name="SearchComponents" xml:space="preserve"><value>Namn, upphovsperson eller licens</value></data>
+  <data name="NothingFound" xml:space="preserve"><value>Inget hittades</value></data>
+  <data name="Changes" xml:space="preserve"><value>{0} ändringar</value></data>
+  <data name="DescRuntime" xml:space="preserve"><value>Körmiljön som GirAncora körs på.</value></data>
+  <data name="DescDesktop" xml:space="preserve"><value>Windows Forms: fönster, dialogrutor och menyer.</value></data>
+  <data name="DescInno" xml:space="preserve"><value>Installations- och avinstallationsprogram.</value></data>
+  <data name="DescLibrary" xml:space="preserve"><value>Del av {0}.</value></data>
+  <data name="SwitchToWindow" xml:space="preserve"><value>Växla till fönstret för program som körs</value></data>
+  <data name="HideInFullscreen" xml:space="preserve"><value>Dölj i helskärm (presentation, video)</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Öppna ny</value></data>
+  <data name="AddToDock" xml:space="preserve"><value>Lägg till i dockan</value></data>
+  <data name="PinOffer" xml:space="preserve"><value>Fästa {0}?</value></data>
+  <data name="GroupMenu" xml:space="preserve"><value>Gruppera poster…</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Gruppera poster</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Dessa poster läggs i gruppen:</value></data>
+  <data name="GroupNeedsTwo" xml:space="preserve"><value>Markera minst två poster.</value></data>
+  <data name="SortFolders" xml:space="preserve"><value>Mappar</value></data>
+  <data name="SortWeb" xml:space="preserve"><value>Web</value></data>
+  <data name="SortTools" xml:space="preserve"><value>Verktyg</value></data>
+  <data name="SortDocuments" xml:space="preserve"><value>Dokument</value></data>
+  <data name="FullTitle" xml:space="preserve"><value>Dockan börjar bli full</value></data>
+  <data name="FullText" xml:space="preserve"><value>Det finns nu {0} poster här. För att hitta dem snabbt kan du ändra något:</value></data>
+  <data name="FullGroup" xml:space="preserve"><value>Gruppera poster</value></data>
+  <data name="FullEnlarge" xml:space="preserve"><value>Förstora cirkeln</value></data>
+  <data name="FullLeave" xml:space="preserve"><value>Låt vara</value></data>
+  <data name="DataMenu" xml:space="preserve"><value>Data och säkerhetskopia…</value></data>
+  <data name="DataTitle" xml:space="preserve"><value>Data och säkerhetskopia</value></data>
+  <data name="DataFolder" xml:space="preserve"><value>Datamapp</value></data>
+  <data name="DataFolderHint" xml:space="preserve"><value>Här sparas poster och inställningar. I OneDrive eller på en nätverksenhet delar flera datorer samma docka.</value></data>
+  <data name="DataFolderPortable" xml:space="preserve"><value>Portabelt läge: allt sparas bredvid programmet.</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Ändra…</value></data>
+  <data name="Backup" xml:space="preserve"><value>Automatisk säkerhetskopia</value></data>
+  <data name="BackupHint" xml:space="preserve"><value>Efter varje ändring; de senaste 5 versionerna sparas. Helst en mapp på en annan disk eller i molnet.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Säkerhetskopiering omöjlig: {0} kan inte nås. Tills dess sparas kopiorna på den här datorn.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Återställ säkerhetskopia…</value></data>
+  <data name="NoBackups" xml:space="preserve"><value>Det finns ingen säkerhetskopia än.</value></data>
+  <data name="Transfer" xml:space="preserve"><value>Export och import</value></data>
+  <data name="TransferHint" xml:space="preserve"><value>En fil med poster, ikoner och inställningar.</value></data>
+  <data name="Export" xml:space="preserve"><value>Exportera…</value></data>
+  <data name="Import" xml:space="preserve"><value>Importera…</value></data>
+  <data name="ImportQuestion" xml:space="preserve"><value>Ersätta dockan med den här? Den innehåller {0} poster ({1}). Din nuvarande docka säkerhetskopieras först. Importera bara filer du litar på: poster kan starta vilket program som helst. Nätverksikoner och administratörsrättigheter tas inte över från andras filer.</value></data>
+  <data name="ImportYes" xml:space="preserve"><value>Ersätt</value></data>
+  <data name="NotADock" xml:space="preserve"><value>"{0}" är ingen läsbar GirAncora-fil.</value></data>
+  <data name="FolderNotWritable" xml:space="preserve"><value>"{0}" är skrivskyddad.</value></data>
+  <data name="FolderHasDock" xml:space="preserve"><value>Mappen innehåller redan en docka, till exempel från en annan dator. Vilken ska användas?</value></data>
+  <data name="UseThatDock" xml:space="preserve"><value>Använd dockan i mappen</value></data>
+  <data name="ReplaceWithMine" xml:space="preserve"><value>Ersätt med min nuvarande</value></data>
+  <data name="DataOffline" xml:space="preserve"><value>Datamappen {0} kan inte nås. GirAncora använder senast kända läge och synkroniserar senare.</value></data>
+  <data name="ConflictTitle" xml:space="preserve"><value>Ändrad på två datorer</value></data>
+  <data name="ConflictText" xml:space="preserve"><value>Dockan ändrades även på {0} ({1}). Vilken version ska gälla? Den andra sparas som kopia.</value></data>
+  <data name="ConflictMine" xml:space="preserve"><value>Behåll den här datorn ({0})</value></data>
+  <data name="ConflictTheirs" xml:space="preserve"><value>Använd versionen från {0}</value></data>
+  <data name="Close" xml:space="preserve"><value>Stäng</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>Konfigurera GirAncora</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>Välkommen till GirAncora</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Fem korta frågor. Allt kan ändras senare.</value></data>
+  <data name="SetupLayer" xml:space="preserve"><value>Var ska dockan vara?</value></data>
+  <data name="SetupFront" xml:space="preserve"><value>Längst fram, ovanför alla fönster</value></data>
+  <data name="SetupDesktop" xml:space="preserve"><value>På skrivbordet, bakom fönstren</value></data>
+  <data name="SetupStart" xml:space="preserve"><value>Ska den alltid synas?</value></data>
+  <data name="SetupUpdates" xml:space="preserve"><value>Meddela om nya versioner?</value></data>
+  <data name="SetupUpdatesHint" xml:space="preserve"><value>Frågar GitHub en gång om dagen; GitHub ser din IP-adress. Inget installeras automatiskt.</value></data>
+  <data name="SetupBackup" xml:space="preserve"><value>Var ska säkerhetskopiorna ligga?</value></data>
+  <data name="SetupBackupYes" xml:space="preserve"><value>Säkerhetskopiera automatiskt till denna mapp</value></data>
+  <data name="SetupDone" xml:space="preserve"><value>Kör igång</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Sök efter nya versioner</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Version {0} finns</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Klicka här för att visa och installera.</value></data>
+  <data name="ReportMenu" xml:space="preserve"><value>Rapportera problem…</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Rapportera problem</value></data>
+  <data name="ReportHint" xml:space="preserve"><value>Uppgifterna hjälper till att hitta felet. Läs igenom och ta bort det du inte vill dela. De kopieras till urklipp; klistra in dem i formuläret på GitHub. Där är rapporten offentlig.</value></data>
+  <data name="ReportSend" xml:space="preserve"><value>Kopiera och öppna GitHub</value></data>
+  <data name="ReportWhere" xml:space="preserve"><value>Använd ”Rapportera problem” i menyn för att skicka detta vidare.</value></data>
+  <data name="InternalBuild" xml:space="preserve"><value>intern version</value></data>
+  <data name="ActionNextDock" xml:space="preserve"><value>Nästa docka</value></data>
+  <data name="ActionPreviousDock" xml:space="preserve"><value>Föregående docka</value></data>
+  <data name="AddMenu" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="DocksMenu" xml:space="preserve"><value>Dockor</value></data>
+  <data name="DockMain" xml:space="preserve"><value>Standard</value></data>
+  <data name="DocksEdit" xml:space="preserve"><value>Hantera dockor…</value></data>
+  <data name="DockNewMenu" xml:space="preserve"><value>Ny docka…</value></data>
+  <data name="DocksTitle" xml:space="preserve"><value>Hantera dockor</value></data>
+  <data name="DockNew" xml:space="preserve"><value>Ny</value></data>
+  <data name="DockNewName" xml:space="preserve"><value>Dock {0}</value></data>
+  <data name="DockKey" xml:space="preserve"><value>Eget kortkommando (överallt i Windows)</value></data>
+  <data name="DockWhen" xml:space="preserve"><value>Visa automatiskt när</value></data>
+  <data name="DockMainHint" xml:space="preserve"><value>Standarddockan visas när ingen annan dockas villkor stämmer.</value></data>
+  <data name="DockRulesHint" xml:space="preserve"><value>Utan villkor bara för hand. Passar flera dockor gäller den översta i listan.</value></data>
+  <data name="DockRemoveQuestion" xml:space="preserve"><value>Ta bort ”{0}” med {1} poster? Själva programmen är kvar.</value></data>
+  <data name="DocksWheel" xml:space="preserve"><value>Mushjulet över mitten byter docka</value></data>
+  <data name="DocksAuto" xml:space="preserve"><value>Byt docka automatiskt efter villkor</value></data>
+  <data name="MoveToDock" xml:space="preserve"><value>Flytta till en annan docka</value></data>
+  <data name="RulesAny" xml:space="preserve"><value>något villkor stämmer</value></data>
+  <data name="RulesAll" xml:space="preserve"><value>alla villkor stämmer</value></data>
+  <data name="RuleAdd" xml:space="preserve"><value>Villkor…</value></data>
+  <data name="RuleTitle" xml:space="preserve"><value>Villkor</value></data>
+  <data name="RuleTime" xml:space="preserve"><value>Tid och veckodag</value></data>
+  <data name="RuleProgram" xml:space="preserve"><value>Aktivt program</value></data>
+  <data name="RuleNetwork" xml:space="preserve"><value>Nätverk</value></data>
+  <data name="RuleMonitors" xml:space="preserve"><value>Antal skärmar</value></data>
+  <data name="RuleRemote" xml:space="preserve"><value>Ansluten via Fjärrskrivbord</value></data>
+  <data name="RuleBattery" xml:space="preserve"><value>På batteri</value></data>
+  <data name="RuleFile" xml:space="preserve"><value>Fil eller mapp finns</value></data>
+  <data name="RuleProgramHint" xml:space="preserve"><value>EXE-filens namn, till exempel code.exe. Skilj flera åt med semikolon.</value></data>
+  <data name="RuleNetworkHint" xml:space="preserve"><value>Nätverkets eller domänens namn. Ansluten: {0}</value></data>
+  <data name="RuleFileHint" xml:space="preserve"><value>För allt annat: ett eget skript kan skapa och ta bort filen, eller så finns en enhet eller inte.</value></data>
+  <data name="RuleFrom" xml:space="preserve"><value>Från</value></data>
+  <data name="RuleTo" xml:space="preserve"><value>till</value></data>
+  <data name="RuleMonitorCount" xml:space="preserve"><value>Exakt</value></data>
+  <data name="RuleNot" xml:space="preserve"><value>Vänd: gäller när det inte är så</value></data>
+  <data name="RuleNotShort" xml:space="preserve"><value>Inte: {0}</value></data>
+  <data name="RuleIncomplete" xml:space="preserve"><value>Fyll i villkoret.</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Sekvens</value></data>
+  <data name="SequenceMenu" xml:space="preserve"><value>Sekvens (flera program)…</value></data>
+  <data name="SequenceTitle" xml:space="preserve"><value>Sekvens</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>Ett klick startar allt i ordning. Ett andra klick avbryter.</value></data>
+  <data name="SeqPauseBefore" xml:space="preserve"><value>Paus före detta steg (s)</value></data>
+  <data name="SeqSeconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="SeqSkipRunning" xml:space="preserve"><value>Starta inte det som redan körs</value></data>
+  <data name="SeqFromDock" xml:space="preserve"><value>Från dockan</value></data>
+  <data name="SeqApp" xml:space="preserve"><value>Appar…</value></data>
+  <data name="SeqFile" xml:space="preserve"><value>Fil…</value></data>
+  <data name="SeqEmpty" xml:space="preserve"><value>Sekvensen behöver minst ett steg.</value></data>
+  <data name="StartAll" xml:space="preserve"><value>Starta alla</value></data>
+  <data name="StartAllQuestion" xml:space="preserve"><value>Starta {0} poster samtidigt?</value></data>
+  <data name="SystemMenu" xml:space="preserve"><value>Systemåtgärder…</value></data>
+  <data name="SystemTitle" xml:space="preserve"><value>Systemåtgärder</value></data>
+  <data name="SystemHint" xml:space="preserve"><value>Vad ska in i dockan? Före utloggning, omstart och avstängning frågas alltid.</value></data>
+  <data name="SysQuestion" xml:space="preserve"><value>Osparat arbete i öppna program kan gå förlorat.</value></data>
+  <data name="SysLock" xml:space="preserve"><value>Lås</value></data>
+  <data name="SysSignOut" xml:space="preserve"><value>Logga ut</value></data>
+  <data name="SysRestart" xml:space="preserve"><value>Starta om</value></data>
+  <data name="SysShutdown" xml:space="preserve"><value>Stäng av</value></data>
+  <data name="SysVolumeUp" xml:space="preserve"><value>Högre volym</value></data>
+  <data name="SysVolumeDown" xml:space="preserve"><value>Lägre volym</value></data>
+  <data name="SysMute" xml:space="preserve"><value>Ljud av</value></data>
+  <data name="SysPlayPause" xml:space="preserve"><value>Spela/paus</value></data>
+  <data name="SysNextTrack" xml:space="preserve"><value>Nästa spår</value></data>
+  <data name="SysPreviousTrack" xml:space="preserve"><value>Föregående spår</value></data>
+  <data name="SysRecycleBin" xml:space="preserve"><value>Papperskorgen</value></data>
+  <data name="SysEmptyBin" xml:space="preserve"><value>Töm papperskorgen</value></data>
+  <data name="SysScreenshot" xml:space="preserve"><value>Skärmbild</value></data>
+  <data name="Design" xml:space="preserve"><value>Design</value></data>
+  <data name="DesignStandard" xml:space="preserve"><value>Standard</value></data>
+  <data name="DesignWindows11" xml:space="preserve"><value>Windows 11 glas</value></data>
+  <data name="DesignAero" xml:space="preserve"><value>Windows 7 Aero</value></data>
+  <data name="DesignFlat" xml:space="preserve"><value>Enkel och platt</value></data>
+  <data name="DesignGlow" xml:space="preserve"><value>Mörk med lysande kant</value></data>
+  <data name="DesignAqua" xml:space="preserve"><value>Som Mac OS X</value></data>
+  <data name="DesignLuna" xml:space="preserve"><value>Windows XP Luna blå</value></data>
+  <data name="DesignLunaOlive" xml:space="preserve"><value>Windows XP Luna olivgrön</value></data>
+  <data name="DesignLunaSilver" xml:space="preserve"><value>Windows XP Luna silver</value></data>
+  <data name="DesignRoyale" xml:space="preserve"><value>Windows XP Royale blå</value></data>
+  <data name="DesignRoyaleNoir" xml:space="preserve"><value>Windows XP Royale Noir</value></data>
+  <data name="DesignZune" xml:space="preserve"><value>Windows XP Zune</value></data>
+  <data name="DesignLiquid" xml:space="preserve"><value>Som macOS Golden Gate</value></data>
+  <data name="SystemIconStyle" xml:space="preserve"><value>Systemåtgärdernas ikoner</value></data>
+  <data name="SetupDesign" xml:space="preserve"><value>Hur ska den se ut?</value></data>
+  <data name="DockLookSame" xml:space="preserve"><value>Som i inställningarna</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Öppna sökning</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Skriv för att söka</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>Nya kortkommandon i dockan</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>För att inget ska ske av misstag: sök med {0} eller ett klick i mitten, redigera {1}, ta bort {2}. Dina egna kortkommandon behålls.</value></data>
+  <data name="SettingsPages" xml:space="preserve"><value>Bildskärm;Ljud;Meddelanden;Ström och viloläge;Lagring;Multikörning;Om den här datorn;Bluetooth och enheter;Skrivare och skannrar;Mus och pekplatta;Wi-Fi;VPN;Bakgrund;Teman;Aktivitetsfältet;Installerade appar;Standardappar;Startappar;Konto;Datum och tid;Språk och region;Hjälpmedel;Sekretess;Windows Update</value></data>
+  <data name="RecentShow" xml:space="preserve"><value>Visa senaste filer</value></data>
+  <data name="RecentNone" xml:space="preserve"><value>Inga senaste filer</value></data>
+  <data name="Copied" xml:space="preserve"><value>Kopierat</value></data>
+  <data name="PutOne" xml:space="preserve"><value>Lägga ”{0}” i mappen ”{1}”?</value></data>
+  <data name="PutMany" xml:space="preserve"><value>Lägga {0} filer i mappen ”{1}”?</value></data>
+  <data name="PutCopy" xml:space="preserve"><value>Kopiera</value></data>
+  <data name="PutMove" xml:space="preserve"><value>Flytta</value></data>
+  <data name="FileActionFailed" xml:space="preserve"><value>Det gick inte i ”{0}”.</value></data>
+  <data name="RatesOffer" xml:space="preserve"><value>Hämta valutakurser…</value></data>
+  <data name="RatesTitle" xml:space="preserve"><value>Valutakurser</value></data>
+  <data name="RatesQuestion" xml:space="preserve"><value>Kurserna kommer från Europeiska centralbanken, högst en gång om dagen och bara när du räknar om valuta. ECB ser din IP-adress, inget annat.</value></data>
+  <data name="RatesYes" xml:space="preserve"><value>Tillåt och hämta</value></data>
+  <data name="RatesFailed" xml:space="preserve"><value>Kurserna är inte tillgängliga</value></data>
+  <data name="RatesCheck" xml:space="preserve"><value>Hämta ECB:s valutakurser för omräkning</value></data>
+  <data name="Managed" xml:space="preserve"><value>Delar av detta hanteras av din organisation.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Extra</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Poster</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>Visa i mitten</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Styrning</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Punkt under program som körs</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Förhandsvisning i fönsterringen</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Tid</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Datum</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Batteri</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>Wi-Fi och nätverk</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Volym</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Använd handkontroll</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>Visa och Meny tillsammans öppnar dockan. A startar, B går tillbaka, LB och RB byter docka. Utan fokus reagerar den inte, så spel störs inte.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Håll, dra, släpp</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tabb väljer, Retur startar, menytangenten öppnar menyn, {0} söker.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>igång</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Hjälp</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Nyheter…</value></data>
+  <data name="News" xml:space="preserve"><value>Nyheter</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Snabb rundtur…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>En snabb rundtur i GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora har lärt sig nya saker. Klicka här för fem korta kort.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Hoppa över</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Tillbaka</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Nästa</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Klicka i mitten och skriv;Filer hör till;Flera dockor;Gör den till din;Ännu snabbare</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Eller {0}. Sökningen hittar alla appar och sidorna i Windows inställningar. Den räknar också: 12*7 eller 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Håll ner på ett program så visas dess senaste filer som en ring. Dra en fil till ett program för att öppna den där.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>En för jobbet, en för hemmet: högerklicka i mitten, sedan Dockor. Byt med mushjulet över mitten eller automatiskt.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Du hittar många designer under Inställningar &gt; Utseende. Slå på klocka, batteri och volym i mitten under Extra.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Håll mittenknappen, dra åt ett håll, släpp. Detta och skärmkanten finns under Inställningar &gt; Styrning.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Tips</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Visa ett tips då och då</value></data>
+  <data name="Tips" xml:space="preserve"><value>Mittenklicka på en grupp för att starta allt i den;Skift+klick öppnar ett nytt fönster i stället för det befintliga;Ctrl+mushjul ändrar genomskinligheten;En sekvens startar flera program i ordning: högerklicka i mitten, Lägg till;Sökningen räknar om valuta: 20 usd in eur;Varje docka kan ha egen design: Hantera dockor;Spara allt i en fil: Data och säkerhetskopia, Exportera;Lås, volym eller skärmbild i dockan: Lägg till, Systemåtgärder</value></data>
+  <data name="BadgeWindows" xml:space="preserve"><value>Antal öppna fönster på ikonen</value></data>
+  <data name="BadgeUnread" xml:space="preserve"><value>Antal olästa på ikonen (från fönstertiteln)</value></data>
+  <data name="BadgeAttention" xml:space="preserve"><value>Varna när ett program blinkar i aktivitetsfältet</value></data>
+  <data name="AccessUnread" xml:space="preserve"><value>{0} olästa</value></data>
+  <data name="AccessAttention" xml:space="preserve"><value>vill ha uppmärksamhet</value></data>
+  <data name="WindowPlace" xml:space="preserve"><value>Fönsterplats</value></data>
+  <data name="PlaceNone" xml:space="preserve"><value>Programmet bestämmer</value></data>
+  <data name="PlaceMax" xml:space="preserve"><value>Maximerat</value></data>
+  <data name="PlaceLeft" xml:space="preserve"><value>Vänster halva</value></data>
+  <data name="PlaceRight" xml:space="preserve"><value>Höger halva</value></data>
+  <data name="PlaceTop" xml:space="preserve"><value>Övre halva</value></data>
+  <data name="PlaceBottom" xml:space="preserve"><value>Nedre halva</value></data>
+  <data name="PlaceTopLeft" xml:space="preserve"><value>Fjärdedel uppe till vänster</value></data>
+  <data name="PlaceTopRight" xml:space="preserve"><value>Fjärdedel uppe till höger</value></data>
+  <data name="PlaceBottomLeft" xml:space="preserve"><value>Fjärdedel nere till vänster</value></data>
+  <data name="PlaceBottomRight" xml:space="preserve"><value>Fjärdedel nere till höger</value></data>
+  <data name="PlaceThird1" xml:space="preserve"><value>Vänster tredjedel</value></data>
+  <data name="PlaceThird2" xml:space="preserve"><value>Mittersta tredjedelen</value></data>
+  <data name="PlaceThird3" xml:space="preserve"><value>Höger tredjedel</value></data>
+  <data name="PlaceCenter" xml:space="preserve"><value>Centrerat</value></data>
+  <data name="PlaceOwn" xml:space="preserve"><value>Egen storlek…</value></data>
+  <data name="PlaceMonitor" xml:space="preserve"><value>Skärm {0}</value></data>
+  <data name="PlaceMonitorMouse" xml:space="preserve"><value>Skärmen med musen</value></data>
+  <data name="PlaceX" xml:space="preserve"><value>Vänster</value></data>
+  <data name="PlaceY" xml:space="preserve"><value>Överst</value></data>
+  <data name="PlaceW" xml:space="preserve"><value>Bredd</value></data>
+  <data name="PlaceH" xml:space="preserve"><value>Höjd</value></data>
+  <data name="PlaceRemember" xml:space="preserve"><value>Kom ihåg fönstrets plats</value></data>
+  <data name="PlaceForget" xml:space="preserve"><value>Glöm fönstrets plats</value></data>
+  <data name="SeqCapture" xml:space="preserve"><value>Lägg till öppna fönster med platser</value></data>
+  <data name="PageAnimation" xml:space="preserve"><value>Animationer</value></data>
+  <data name="Opening" xml:space="preserve"><value>Öppna och stäng</value></data>
+  <data name="OpeningGrow" xml:space="preserve"><value>Väx och vrid</value></data>
+  <data name="OpeningFan" xml:space="preserve"><value>Ikonerna fälls ut</value></data>
+  <data name="OpeningDesign" xml:space="preserve"><value>Passar designen</value></data>
+  <data name="AnimationLevel" xml:space="preserve"><value>Styrka</value></data>
+  <data name="LevelSubtle" xml:space="preserve"><value>Diskret</value></data>
+  <data name="LevelNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="LevelLively" xml:space="preserve"><value>Livlig</value></data>
+  <data name="AnimateTurn" xml:space="preserve"><value>Vrid med fart och fjädring</value></data>
+  <data name="AnimateRoom" xml:space="preserve"><value>Grannar ger plats</value></data>
+  <data name="AnimateGlow" xml:space="preserve"><value>Glöd i ikonens färg</value></data>
+  <data name="HubMedia" xml:space="preserve"><value>Media med knappar när något spelas</value></data>
+  <data name="HelpersMenu" xml:space="preserve"><value>Småverktyg…</value></data>
+  <data name="HelpersTitle" xml:space="preserve"><value>Lägg till småverktyg</value></data>
+  <data name="HelpersHint" xml:space="preserve"><value>Små verktyg som ligger som ikoner i dockan.</value></data>
+  <data name="HelperTimer" xml:space="preserve"><value>Timer och alarm</value></data>
+  <data name="HelperNotes" xml:space="preserve"><value>Notislappar</value></data>
+  <data name="HelperPicker" xml:space="preserve"><value>Färgpipett</value></data>
+  <data name="HelperRuler" xml:space="preserve"><value>Skärmlinjal</value></data>
+  <data name="AlarmText" xml:space="preserve"><value>Text</value></data>
+  <data name="AlarmMinutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="AlarmTimer" xml:space="preserve"><value>Timer</value></data>
+  <data name="AlarmClock" xml:space="preserve"><value>Alarm</value></data>
+  <data name="AlarmDaily" xml:space="preserve"><value>varje dag</value></data>
+  <data name="AlarmStart" xml:space="preserve"><value>Starta</value></data>
+  <data name="AlarmDone" xml:space="preserve"><value>Tiden är ute</value></data>
+  <data name="AlarmStop" xml:space="preserve"><value>Stäng av</value></data>
+  <data name="AlarmSnooze" xml:space="preserve"><value>5 minuter till</value></data>
+  <data name="NoteNew" xml:space="preserve"><value>Ny lapp</value></data>
+  <data name="NoteColor" xml:space="preserve"><value>Byt färg</value></data>
+  <data name="NoteDelete" xml:space="preserve"><value>Ta bort lapp</value></data>
+  <data name="NoteDeleteQuestion" xml:space="preserve"><value>Ta bort lappen och dess text?</value></data>
+  <data name="ColorCopied" xml:space="preserve"><value>{0} kopierat</value></data>
+  <data name="RulerTurn" xml:space="preserve"><value>Vrid (blanksteg)</value></data>
+  <data name="PageAgenda" xml:space="preserve"><value>Väder, kalender</value></data>
+  <data name="PageAgendaMenu" xml:space="preserve"><value>Ställ in väder och kalender…</value></data>
+  <data name="HelperWeather" xml:space="preserve"><value>Väder</value></data>
+  <data name="HelperCalendar" xml:space="preserve"><value>Kalender</value></data>
+  <data name="WeatherNames" xml:space="preserve"><value>Klart;Mest klart;Halvklart;Molnigt;Dimma;Regn;Skurar;Snöblandat regn;Snö;Åska;Lätt regn;Kraftigt regn</value></data>
+  <data name="WeatherOn" xml:space="preserve"><value>Visa väder</value></data>
+  <data name="WeatherConsent" xml:space="preserve"><value>Genom att slå på detta godkänner du att platsen, avrundad till cirka 1 km, skickas till MET Norway, Norges väderinstitut. Inget annat skickas.</value></data>
+  <data name="WeatherPlace" xml:space="preserve"><value>Plats</value></data>
+  <data name="PlaceChoose" xml:space="preserve"><value>Välj plats…</value></data>
+  <data name="PlaceWindows" xml:space="preserve"><value>Windows plats</value></data>
+  <data name="PlaceTitle" xml:space="preserve"><value>Plats för vädret</value></data>
+  <data name="PlaceHint" xml:space="preserve"><value>Skriv en ort eller koordinater som 50.94, 6.96. Sökningen sker bara på den här datorn.</value></data>
+  <data name="HubWeather" xml:space="preserve"><value>Temperatur i mitten</value></data>
+  <data name="HubEvent" xml:space="preserve"><value>Nästa händelse i mitten</value></data>
+  <data name="AgendaRing" xml:space="preserve"><value>Klick på ikonen</value></data>
+  <data name="AgendaAsRing" xml:space="preserve"><value>Visa som ring</value></data>
+  <data name="AgendaAsWindow" xml:space="preserve"><value>Visa som fönster</value></data>
+  <data name="WeatherNoData" xml:space="preserve"><value>Ingen prognos än. GirAncora försöker igen när internet finns.</value></data>
+  <data name="WeatherRain" xml:space="preserve"><value>Regn</value></data>
+  <data name="RainNone" xml:space="preserve"><value>Inget regn de närmaste {0} timmarna</value></data>
+  <data name="RainSum" xml:space="preserve"><value>{0} de närmaste {1} timmarna</value></data>
+  <data name="WeatherFacts" xml:space="preserve"><value>Vind, sol, UV</value></data>
+  <data name="WeatherWind" xml:space="preserve"><value>Vind</value></data>
+  <data name="WeatherHumidity" xml:space="preserve"><value>Luftfuktighet</value></data>
+  <data name="WeatherUv" xml:space="preserve"><value>UV i dag</value></data>
+  <data name="Sunrise" xml:space="preserve"><value>Soluppgång</value></data>
+  <data name="Sunset" xml:space="preserve"><value>Solnedgång</value></data>
+  <data name="WeatherWeek" xml:space="preserve"><value>7 dagar</value></data>
+  <data name="WeatherSource" xml:space="preserve"><value>Data: MET Norway, orter: GeoNames (båda CC BY 4.0)</value></data>
+  <data name="Today" xml:space="preserve"><value>I dag</value></data>
+  <data name="Tomorrow" xml:space="preserve"><value>I morgon</value></data>
+  <data name="AllDay" xml:space="preserve"><value>hela dagen</value></data>
+  <data name="AllDayShort" xml:space="preserve"><value>Dag</value></data>
+  <data name="CalendarHint" xml:space="preserve"><value>Händelser stannar på den här datorn och kalenderadressen sparas krypterad. Titlar syns bara när musen pekar på dem.</value></data>
+  <data name="CalendarAddLink" xml:space="preserve"><value>Kalenderlänk…</value></data>
+  <data name="CalendarAddOutlook" xml:space="preserve"><value>Outlook</value></data>
+  <data name="CalendarLinkTitle" xml:space="preserve"><value>Lägg till kalender</value></data>
+  <data name="CalendarLinkHint" xml:space="preserve"><value>Adress i iCal-format, till exempel från Google Kalender (”Hemlig adress i iCal-format”), Outlook.com (”Publicera en kalender”, ICS) eller Nextcloud. Behandla den som ett lösenord.</value></data>
+  <data name="CalendarAddress" xml:space="preserve"><value>Adress</value></data>
+  <data name="CalendarBadAddress" xml:space="preserve"><value>Adressen går inte att använda. Den måste börja med https:// eller webcal://, eller vara en befintlig ICS-fil.</value></data>
+  <data name="CalendarOtherPc" xml:space="preserve"><value>Ange adressen igen på den här datorn</value></data>
+  <data name="CalendarUnreachable" xml:space="preserve"><value>kan inte nås, visar senast kända läge</value></data>
+  <data name="OutlookNotRunning" xml:space="preserve"><value>Outlook körs inte</value></data>
+  <data name="CalendarRefresh" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="CalendarEmpty" xml:space="preserve"><value>Inga händelser under perioden.</value></data>
+  <data name="CalendarJoin" xml:space="preserve"><value>Anslut</value></data>
+  <data name="CalendarDays" xml:space="preserve"><value>Visa händelser</value></data>
+  <data name="DaysToday" xml:space="preserve"><value>bara i dag</value></data>
+  <data name="DaysTomorrow" xml:space="preserve"><value>i dag och i morgon</value></data>
+  <data name="DaysWeek" xml:space="preserve"><value>de närmaste 7 dagarna</value></data>
+  <data name="ReminderMinutes" xml:space="preserve"><value>Påminn om händelser</value></data>
+  <data name="MinutesBefore" xml:space="preserve"><value>{0} min före</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Händelse</value></data>
+  <data name="ReminderText" xml:space="preserve"><value>Händelse kl. {0}</value></data>
+  <data name="HelperTasks" xml:space="preserve"><value>Uppgifter</value></data>
+  <data name="ActionNewTask" xml:space="preserve"><value>Lägg till uppgift (överallt)</value></data>
+  <data name="TaskNew" xml:space="preserve"><value>Ny uppgift</value></data>
+  <data name="TaskAdd" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="TaskHint" xml:space="preserve"><value>Med datum: ”Ring tandläkaren i morgon 14:00”. I dockans sökning börjar en uppgift med +.</value></data>
+  <data name="TaskAll" xml:space="preserve"><value>Alla listor</value></data>
+  <data name="TaskLists" xml:space="preserve"><value>Listor…</value></data>
+  <data name="TaskOnPc" xml:space="preserve"><value>den här datorn</value></data>
+  <data name="TaskInFolder" xml:space="preserve"><value>datamappen</value></data>
+  <data name="TaskListPc" xml:space="preserve"><value>Ny lista på den här datorn…</value></data>
+  <data name="TaskListFolder" xml:space="preserve"><value>Ny lista i datamappen (alla datorer)…</value></data>
+  <data name="TaskListDav" xml:space="preserve"><value>Nextcloud, Synology eller annan server…</value></data>
+  <data name="TaskListName" xml:space="preserve"><value>Listans namn</value></data>
+  <data name="TaskListRename" xml:space="preserve"><value>Byt namn på listan…</value></data>
+  <data name="TaskListDelete" xml:space="preserve"><value>Ta bort listan…</value></data>
+  <data name="TaskListDetach" xml:space="preserve"><value>Koppla från listan…</value></data>
+  <data name="TaskListDeleteQuestion" xml:space="preserve"><value>Ta bort ”{0}” och alla uppgifter?</value></data>
+  <data name="TaskListDetachQuestion" xml:space="preserve"><value>Ta bort ”{0}” från GirAncora? Allt finns kvar på servern.</value></data>
+  <data name="TaskListGone" xml:space="preserve"><value>Listan finns inte längre.</value></data>
+  <data name="TaskShowDone" xml:space="preserve"><value>Visa klara</value></data>
+  <data name="TaskReminders" xml:space="preserve"><value>Påminn om uppgifter</value></data>
+  <data name="TaskNone" xml:space="preserve"><value>Inget att göra.</value></data>
+  <data name="TaskEdit" xml:space="preserve"><value>Redigera uppgift</value></data>
+  <data name="TaskDue" xml:space="preserve"><value>Klar senast</value></data>
+  <data name="TaskTime" xml:space="preserve"><value>Tid</value></data>
+  <data name="TaskRepeat" xml:space="preserve"><value>Upprepa</value></data>
+  <data name="TaskRules" xml:space="preserve"><value>aldrig;varje dag;måndag till fredag;varje vecka;varannan vecka;varje månad;varje år</value></data>
+  <data name="TaskRuleOther" xml:space="preserve"><value>annat (från servern)</value></data>
+  <data name="TaskDelete" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="TaskDueTitle" xml:space="preserve"><value>Uppgift att göra nu</value></data>
+  <data name="TaskDone" xml:space="preserve"><value>Klart</value></data>
+  <data name="TaskLater" xml:space="preserve"><value>Om 1 timme</value></data>
+  <data name="TaskNext" xml:space="preserve"><value>Nästa gång: {0}</value></data>
+  <data name="TaskWindow" xml:space="preserve"><value>Uppgiftsfönster</value></data>
+  <data name="TaskAdded" xml:space="preserve"><value>Tillagd i {0}</value></data>
+  <data name="CalendarAddDav" xml:space="preserve"><value>CalDAV-server…</value></data>
+  <data name="DavTitle" xml:space="preserve"><value>Anslut till CalDAV-server</value></data>
+  <data name="DavHint" xml:space="preserve"><value>Använd ett separat applösenord i stället för ditt vanliga: Nextcloud under Inställningar &gt; Säkerhet, iCloud under account.apple.com &gt; Appspecifika lösenord. Det sparas krypterat på den här datorn.</value></data>
+  <data name="DavServer" xml:space="preserve"><value>Server</value></data>
+  <data name="DavUser" xml:space="preserve"><value>Användarnamn</value></data>
+  <data name="DavPassword" xml:space="preserve"><value>Applösenord</value></data>
+  <data name="DavSearch" xml:space="preserve"><value>Sök</value></data>
+  <data name="DavSearching" xml:space="preserve"><value>Söker…</value></data>
+  <data name="DavChoose" xml:space="preserve"><value>Vad ska GirAncora använda? Händelser läses bara, uppgifter ändras också.</value></data>
+  <data name="DavNothing" xml:space="preserve"><value>Inga kalendrar eller uppgiftslistor hittades här.</value></data>
+  <data name="DavBadAddress" xml:space="preserve"><value>Adressen måste börja med https://, annars kan lösenordet läsas i nätverket.</value></data>
+  <data name="DavLogin" xml:space="preserve"><value>Fel användarnamn eller lösenord.</value></data>
+  <data name="DavOtherServer" xml:space="preserve"><value>Servern hänvisar vidare till {0}. GirAncora skickar inte ditt lösenord dit.</value></data>
+  <data name="DavCertificate" xml:space="preserve"><value>Windows litar inte på serverns certifikat.</value></data>
+  <data name="DavTrustQuestion" xml:space="preserve"><value>Windows litar inte på serverns certifikat. Det är normalt för en NAS i ditt eget nätverk men en varningssignal för en server på internet.\n\nFingeravtryck (SHA-256):\n{0}\n\nLita på just detta certifikat?</value></data>
+  <data name="DavChanged" xml:space="preserve"><value>Uppgiften ändrades någon annanstans under tiden. Nu ser du det nya läget.</value></data>
+  <data name="DavReadOnly" xml:space="preserve"><value>Listan är skrivskyddad.</value></data>
+  <data name="DavApple" xml:space="preserve"><value>Apples Påminnelser kan inte nås så här.</value></data>
+  <data name="NotePlace" xml:space="preserve"><value>Plats</value></data>
+  <data name="NoteLocal" xml:space="preserve"><value>Bara på den här datorn</value></data>
+  <data name="NoteShared" xml:space="preserve"><value>På alla datorer (datamapp)</value></data>
+  <data name="NoteCloud" xml:space="preserve"><value>I Nextcloud (appen Anteckningar)</value></data>
+  <data name="NoteCloudTitle" xml:space="preserve"><value>Anslut till Nextcloud Anteckningar</value></data>
+  <data name="NoteCloudHint" xml:space="preserve"><value>I din Nextcloud använder GirAncora bara kategorin ”GirAncora” i appen Anteckningar. Det som ligger där visas som notislapp, även från mobilen. Skapa ett applösenord under Inställningar &gt; Säkerhet.</value></data>
+  <data name="NoteCloudChange" xml:space="preserve"><value>Ändra inloggning…</value></data>
+  <data name="NoteCloudDetach" xml:space="preserve"><value>Koppla från Nextcloud…</value></data>
+  <data name="NoteCloudDetachQuestion" xml:space="preserve"><value>Koppla från Nextcloud? Lapparna finns kvar på servern och försvinner från den här datorn.</value></data>
+  <data name="NoteNoApp" xml:space="preserve"><value>Ingen anteckningsapp svarar här. Stämmer adressen, och är appen ”Anteckningar” installerad i din Nextcloud?</value></data>
+  <data name="NoteReadOnly" xml:space="preserve"><value>Lappen är skrivskyddad.</value></data>
+  <data name="NoteNoFolder" xml:space="preserve"><value>Datamappen kan inte nås just nu. Dina ändringar sparas där senare.</value></data>
+  <data name="NoteConflict" xml:space="preserve"><value>Ändrades samtidigt någon annanstans. Detta är din version:</value></data>
+  <data name="NoteDeleteEverywhere" xml:space="preserve"><value>Ta bort lappen överallt, även på dina andra enheter?</value></data>
+  <data name="HoverStyle" xml:space="preserve"><value>Ikon under musen</value></data>
+  <data name="HoverGrow" xml:space="preserve"><value>växer</value></data>
+  <data name="HoverShrink" xml:space="preserve"><value>krymper lite</value></data>
+  <data name="HoverNone" xml:space="preserve"><value>behåller storleken</value></data>
+  <data name="PageMonitors" xml:space="preserve"><value>Skärmar</value></data>
+  <data name="MonitorsMode" xml:space="preserve"><value>Visa dockor</value></data>
+  <data name="MonitorsOne" xml:space="preserve"><value>en docka, fritt flyttbar</value></data>
+  <data name="MonitorsAll" xml:space="preserve"><value>på varje skärm</value></data>
+  <data name="MonitorsChosen" xml:space="preserve"><value>bara på valda skärmar</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>GirAncora minns inställningarna för just dessa skärmar. Med andra, till exempel på jobbet eller på resa, ställer du in dem en gång och sedan växlar det av sig självt. Utan egen inställning flyttar en urkopplad skärms docka till huvudskärmen.</value></data>
+  <data name="MonitorAuto" xml:space="preserve"><value>automatiskt (enligt villkor)</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>huvudskärm</value></data>
+  <data name="MonitorTaken" xml:space="preserve"><value>Skärm {0} har redan en docka</value></data>
+  <data name="MonitorsMenu" xml:space="preserve"><value>Fördela på skärmar…</value></data>
+  <data name="OpenHere" xml:space="preserve"><value>Öppna program på dockans skärm</value></data>
+  <data name="RunningHere" xml:space="preserve"><value>Punkter bara för fönster på den här skärmen</value></data>
+  <data name="MoveWindow" xml:space="preserve"><value>Flytta fönster</value></data>
+  <data name="ActionNextMonitor" xml:space="preserve"><value>Fönster till nästa skärm (överallt)</value></data>
+  <data name="MonitorProfile" xml:space="preserve"><value>Profil</value></data>
+  <data name="MonitorProfileMenu" xml:space="preserve"><value>Skärmprofil</value></data>
+  <data name="MonitorProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="MonitorProfileNew" xml:space="preserve"><value>Ny profil</value></data>
+  <data name="MonitorProfileRename" xml:space="preserve"><value>Byt namn på profil</value></data>
+  <data name="MonitorProfileDelete" xml:space="preserve"><value>Ta bort profil</value></data>
+  <data name="MonitorMix" xml:space="preserve"><value>Kombination</value></data>
+  <data name="MonitorMixHint" xml:space="preserve"><value>Från vänster till höger, till exempel 1/2/1. 0 = ingen docka, a = automatiskt.</value></data>
+  <data name="MonitorNewDock" xml:space="preserve"><value>(ny docka)</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Ny version</value></data>
+  <data name="UpdateInstalled" xml:space="preserve"><value>Installerad: {0}</value></data>
+  <data name="UpdateHow" xml:space="preserve"><value>GirAncora hämtar den nya versionen från GitHub, kontrollerar kontrollsumman och startar om. Dina dockor och inställningar behålls.</value></data>
+  <data name="UpdateManual" xml:space="preserve"><value>Programmappen är skrivskyddad. Hämta den nya versionen från nedladdningssidan.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Uppdatera nu</value></data>
+  <data name="UpdatePage" xml:space="preserve"><value>Nedladdningssida</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Senare</value></data>
+  <data name="UpdateLoading" xml:space="preserve"><value>Hämtar…</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>Installerar…</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Det gick inte, inget har ändrats.</value></data>
+  <data name="UpdateNoFile" xml:space="preserve"><value>Kontrollsumma saknas för {0}.</value></data>
+  <data name="UpdateBroken" xml:space="preserve"><value>Filen stämmer inte med kontrollsumman och har kastats.</value></data>
+  <data name="DockShare" xml:space="preserve"><value>Dela dockan…</value></data>
+  <data name="DockImportMenu" xml:space="preserve"><value>Lägg till docka från fil…</value></data>
+  <data name="DockImport" xml:space="preserve"><value>Lägg till docka</value></data>
+  <data name="DockImportHint" xml:space="preserve"><value>Lägg bara till dockor från personer du litar på: ett klick startar exakt det som står här. ”Kör som administratör” tas inte med.</value></data>
+  <data name="LayoutsMenu" xml:space="preserve"><value>Fönsterlayouter</value></data>
+  <data name="LayoutsTitle" xml:space="preserve"><value>Fönsterlayouter</value></data>
+  <data name="LayoutSaveMenu" xml:space="preserve"><value>Spara nuvarande placering…</value></data>
+  <data name="LayoutEditMenu" xml:space="preserve"><value>Hantera layouter…</value></data>
+  <data name="LayoutNew" xml:space="preserve"><value>Ny</value></data>
+  <data name="LayoutNewName" xml:space="preserve"><value>Layout {0}</value></data>
+  <data name="LayoutKey" xml:space="preserve"><value>Eget kortkommando</value></data>
+  <data name="LayoutAuto" xml:space="preserve"><value>Använd automatiskt</value></data>
+  <data name="LayoutAutoOff" xml:space="preserve"><value>Aldrig, bara för hand</value></data>
+  <data name="LayoutAutoMonitors" xml:space="preserve"><value>När just dessa skärmar är anslutna ({0})</value></data>
+  <data name="LayoutAutoProfile" xml:space="preserve"><value>Med skärmprofilen ”{0}”</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>Utan reglaget ordnas bara öppna fönster automatiskt. Med skärmar gäller det även efter viloläge.</value></data>
+  <data name="LayoutDrop" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="LayoutRefresh" xml:space="preserve"><value>Spela in igen</value></data>
+  <data name="LayoutToDock" xml:space="preserve"><value>Lägg till i dockan</value></data>
+  <data name="LayoutsHint" xml:space="preserve"><value>Layouter gäller bara den här datorn. Minimerade fönster tas inte med och fönstertitlar sparas inte.</value></data>
+  <data name="LayoutEmpty" xml:space="preserve"><value>Det finns inget öppet fönster att spara platsen för.</value></data>
+  <data name="LayoutMissing" xml:space="preserve"><value>Layouten finns inte på den här datorn.</value></data>
+  <data name="LayoutDone" xml:space="preserve"><value>{0} ordnade, {1} startade</value></data>
+  <data name="LayoutFailed" xml:space="preserve"><value>Inte möjligt: {0}</value></data>
+  <data name="SettingsFind" xml:space="preserve"><value>Sök</value></data>
+  <data name="TaskPartOverdue" xml:space="preserve"><value>Försenad</value></data>
+  <data name="TaskPartWeek" xml:space="preserve"><value>Närmaste 7 dagarna</value></data>
+  <data name="TaskPartLater" xml:space="preserve"><value>Senare</value></data>
+  <data name="TaskPartNone" xml:space="preserve"><value>Utan datum</value></data>
+  <data name="TaskPartDone" xml:space="preserve"><value>Klart</value></data>
+  <data name="TaskMoveToday" xml:space="preserve"><value>Flytta till i dag</value></data>
+  <data name="TaskMoveTomorrow" xml:space="preserve"><value>Flytta till i morgon</value></data>
+  <data name="TaskMoveWeek" xml:space="preserve"><value>Flytta till måndag</value></data>
+  <data name="DesignPlex" xml:space="preserve"><value>Longhorn Plex (ljusblå)</value></data>
+  <data name="DesignSlate" xml:space="preserve"><value>Longhorn Slate (skiffergrå)</value></data>
+  <data name="DesignJade" xml:space="preserve"><value>Longhorn Jade (grönt glas)</value></data>
+  <data name="LayoutTimed" xml:space="preserve"><value>Kl.</value></data>
+  <data name="LayoutSchedule" xml:space="preserve"><value>Schema</value></data>
+  <data name="LayoutDock" xml:space="preserve"><value>Tillsammans med en docka</value></data>
+  <data name="LayoutDockNone" xml:space="preserve"><value>Ingen</value></data>
+  <data name="LayoutWithDock" xml:space="preserve"><value>med dockan ”{0}”</value></data>
+  <data name="LayoutAutoStart" xml:space="preserve"><value>Starta även program som saknas</value></data>
+  <data name="LayoutProfile" xml:space="preserve"><value>Profil</value></data>
+  <data name="LayoutOpenFolder" xml:space="preserve"><value>Öppnar den här mappen</value></data>
+  <data name="LayoutOpenWeb" xml:space="preserve"><value>Öppnar dessa sidor</value></data>
+  <data name="LayoutOpenFile" xml:space="preserve"><value>Öppnar den här filen</value></data>
+  <data name="LayoutOpenFolderHint" xml:space="preserve"><value>Lämna tomt om mappen inte spelar någon roll.</value></data>
+  <data name="LayoutOpenWebHint" xml:space="preserve"><value>Skilj flera adresser åt med blanksteg. De öppnas i ett nytt fönster om ett webbläsarfönster saknas.</value></data>
+  <data name="LayoutOpenFileHint" xml:space="preserve"><value>Lämna tomt för att bara öppna programmet.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Meddelande</value></data>
+  <data name="Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="No" xml:space="preserve"><value>Nej</value></data>
+  <data name="DesignWin31" xml:space="preserve"><value>Windows 3.1</value></data>
+  <data name="DesignWin95" xml:space="preserve"><value>Windows 95/98</value></data>
+  <data name="DesignWin2000" xml:space="preserve"><value>Windows 2000</value></data>
+  <data name="DesignMediaCenter" xml:space="preserve"><value>Media Center</value></data>
+  <data name="DesignPlatinum" xml:space="preserve"><value>Mac OS 9 (Platinum)</value></data>
+  <data name="DesignBeOS" xml:space="preserve"><value>BeOS</value></data>
+  <data name="DesignNextStep" xml:space="preserve"><value>NeXTSTEP</value></data>
+  <data name="DesignAmiga" xml:space="preserve"><value>Amiga Workbench</value></data>
+  <data name="Servers" xml:space="preserve"><value>Servrar</value></data>
+  <data name="ServerMenu" xml:space="preserve"><value>Servrar…</value></data>
+  <data name="ServerTitle" xml:space="preserve"><value>Lägg till server</value></data>
+  <data name="ServerKind" xml:space="preserve"><value>Anslutning</value></data>
+  <data name="ServerRdp" xml:space="preserve"><value>Fjärrskrivbord</value></data>
+  <data name="ServerWeb" xml:space="preserve"><value>Webbgränssnitt</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>Adress</value></data>
+  <data name="ServerFull" xml:space="preserve"><value>Helskärm</value></data>
+  <data name="ServerAdmin" xml:space="preserve"><value>Anslut för att administrera servern (/admin)</value></data>
+  <data name="ServerCheck" xml:space="preserve"><value>Visa om den kan nås</value></data>
+  <data name="ServerInGroup" xml:space="preserve"><value>Lägg i gruppen ”Servrar”</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>GirAncora sparar inga lösenord. Windows eller webbläsaren sköter inloggningen.</value></data>
+  <data name="ServerImport" xml:space="preserve"><value>Importera .rdp-filer…</value></data>
+  <data name="ServerBad" xml:space="preserve"><value>Ange en giltig adress, till exempel server01, 10.0.0.5:3389 eller https://nas:5001.</value></data>
+  <data name="ServerUp" xml:space="preserve"><value>kan nås</value></data>
+  <data name="ServerDown" xml:space="preserve"><value>kan inte nås</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>Välj design</value></data>
+  <data name="GalleryModern" xml:space="preserve"><value>Modernt</value></data>
+  <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="GalleryOthers" xml:space="preserve"><value>Klassiker</value></data>
+  <data name="GalleryChosen" xml:space="preserve"><value>vald</value></data>
+  <data name="Drives" xml:space="preserve"><value>Enheter</value></data>
+  <data name="DrivesMenu" xml:space="preserve"><value>Enheter…</value></data>
+  <data name="DrivesRing" xml:space="preserve"><value>Ikonen ”Enheter” i dockan</value></data>
+  <data name="DrivesUsb" xml:space="preserve"><value>Visa USB-minnen när de sätts i</value></data>
+  <data name="DrivesUsbDock" xml:space="preserve"><value>I den här dockan</value></data>
+  <data name="DrivesPinHint" xml:space="preserve"><value>Högerklicka på en enhet för att fästa den.</value></data>
+  <data name="DriveClickText" xml:space="preserve"><value>Klick på en enhet</value></data>
+  <data name="DriveClickExplorer" xml:space="preserve"><value>Öppna i Utforskaren</value></data>
+  <data name="DriveWarnText" xml:space="preserve"><value>Varna när mindre är ledigt än (%)</value></data>
+  <data name="DrivesWhich" xml:space="preserve"><value>Visa dessa enheter</value></data>
+  <data name="DrivesWhichHint" xml:space="preserve"><value>GirAncora känner igen USB-minnen på enheten, även om de får en annan bokstav.</value></data>
+  <data name="DrivesShares" xml:space="preserve"><value>Resurser utan bokstav</value></data>
+  <data name="DrivesSharesHint" xml:space="preserve"><value>En per rad, till exempel \\nas\data. Nätverksenheter med bokstav hittar GirAncora själv.</value></data>
+  <data name="DrivesAutoHide" xml:space="preserve"><value>Dölj automatiskt</value></data>
+  <data name="HideFixed" xml:space="preserve"><value>Interna diskar</value></data>
+  <data name="HideCards" xml:space="preserve"><value>Tomma kortläsare</value></data>
+  <data name="HideDiscs" xml:space="preserve"><value>DVD-enheter utan skiva</value></data>
+  <data name="HideFloppyText" xml:space="preserve"><value>Diskettenheter</value></data>
+  <data name="HideOffline" xml:space="preserve"><value>Frånkopplade nätverksenheter</value></data>
+  <data name="DrivesHidden" xml:space="preserve"><value>Visa dolda ({0})</value></data>
+  <data name="DrivesNone" xml:space="preserve"><value>Ingen enhet att visa</value></data>
+  <data name="DrivesLooking" xml:space="preserve"><value>Söker enheter…</value></data>
+  <data name="DrivesSettings" xml:space="preserve"><value>Enhetsinställningar…</value></data>
+  <data name="DriveUsb" xml:space="preserve"><value>USB-minne</value></data>
+  <data name="DriveCard" xml:space="preserve"><value>Kortläsare</value></data>
+  <data name="DriveOptical" xml:space="preserve"><value>DVD-enhet</value></data>
+  <data name="DriveFloppy" xml:space="preserve"><value>Diskettenhet</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Nätverksenhet</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Lokal disk</value></data>
+  <data name="DriveAway" xml:space="preserve"><value>inte ansluten</value></data>
+  <data name="DriveOffline" xml:space="preserve"><value>kan inte nås</value></data>
+  <data name="DriveEmpty" xml:space="preserve"><value>inget medium isatt</value></data>
+  <data name="DriveFree" xml:space="preserve"><value>{0} ledigt av {1}</value></data>
+  <data name="DriveEject" xml:space="preserve"><value>Mata ut</value></data>
+  <data name="DriveEjecting" xml:space="preserve"><value>Matar ut…</value></data>
+  <data name="DriveSafe" xml:space="preserve"><value>”{0}” kan tas bort</value></data>
+  <data name="DriveBusy" xml:space="preserve"><value>”{0}” används fortfarande</value></data>
+  <data name="DriveBlockedBy" xml:space="preserve"><value>Det här programmet har fortfarande något öppet där: {0}. Stäng filerna och försök igen.</value></data>
+  <data name="DriveBlocked" xml:space="preserve"><value>Windows har inte släppt enheten än och nämner inget program. Ofta är ett fönster eller en fil fortfarande öppen.</value></data>
+  <data name="DriveRetry" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="DriveReconnect" xml:space="preserve"><value>Anslut igen</value></data>
+  <data name="DriveConnecting" xml:space="preserve"><value>Ansluter…</value></data>
+  <data name="DriveConnected" xml:space="preserve"><value>{0} är ansluten</value></data>
+  <data name="DriveRename" xml:space="preserve"><value>Byt namn i dockan…</value></data>
+  <data name="DrivePin" xml:space="preserve"><value>Fäst i dockan</value></data>
+  <data name="DrivePinned" xml:space="preserve"><value>Fäst i ”{0}”</value></data>
+  <data name="DriveHide" xml:space="preserve"><value>Dölj enheten</value></data>
+  <data name="DriveUnhide" xml:space="preserve"><value>Visa alltid enheten</value></data>
+  <data name="PageFeatures" xml:space="preserve"><value>Funktioner</value></data>
+  <data name="FeaturesTitle" xml:space="preserve"><value>Vad vill du använda?</value></data>
+  <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora kan nu visa enheter. Klicka här och välj vad du vill ha.</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Nytt</value></data>
+  <data name="FeaturesAll" xml:space="preserve"><value>Funktioner</value></data>
+  <data name="FeaturesHint" xml:space="preserve"><value>Det du stänger av försvinner från dockan, menyer och inställningar. Inget raderas. Du kan alltid ändra under Inställningar &gt; Funktioner.</value></data>
+  <data name="FeatureHelpers" xml:space="preserve"><value>Timer, notislappar, färgpipett och linjal</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Avancerat</value></data>
+  <data name="AdvancedOpen" xml:space="preserve"><value>utfällt</value></data>
+  <data name="ResetPage" xml:space="preserve"><value>Återställ sidan</value></data>
+  <data name="ServerView" xml:space="preserve"><value>Serveröversikt</value></data>
+  <data name="ServerWatchAll" xml:space="preserve"><value>Kontrollera hela tiden</value></data>
+  <data name="ServerCsv" xml:space="preserve"><value>Spara historik som CSV…</value></data>
+  <data name="ServerViewHint" xml:space="preserve"><value>Stapeln visar de senaste 24 timmarna: halv höjd är nåbar, full höjd är nere, bara linjen är inte kontrollerat. Utan ”Kontrollera hela tiden” kollar GirAncora bara när en docka med servern eller detta fönster är öppet och någon använder datorn. Klicka för att ansluta, högerklicka för grupp och anteckning.</value></data>
+  <data name="ServerViewEmpty" xml:space="preserve"><value>Inga servrar än. Högerklicka på dockan och välj Lägg till &gt; Servrar.</value></data>
+  <data name="ServerNoSite" xml:space="preserve"><value>Ingen grupp</value></data>
+  <data name="ServerSite" xml:space="preserve"><value>Plats eller kund</value></data>
+  <data name="ServerNote" xml:space="preserve"><value>Anteckning</value></data>
+  <data name="ServerNoteHint" xml:space="preserve"><value>Inga lösenord: anteckningen sparas okrypterad.</value></data>
+  <data name="ServerDetails" xml:space="preserve"><value>Grupp och anteckning…</value></data>
+  <data name="ServerConnect" xml:space="preserve"><value>Anslut</value></data>
+  <data name="ServerConnectAll" xml:space="preserve"><value>Anslut alla</value></data>
+  <data name="ServerConnectAllAsk" xml:space="preserve"><value>Öppna {0} anslutningar till ”{1}” samtidigt?</value></data>
+  <data name="ServerUnchecked" xml:space="preserve"><value>inte kontrollerad</value></data>
+  <data name="ServerAtLeast" xml:space="preserve"><value>minst {0}</value></data>
+  <data name="ServerDownSince" xml:space="preserve"><value>Nere sedan {0} ({1})</value></data>
+  <data name="ServerLastOutage" xml:space="preserve"><value>Senaste avbrott {0}, varade {1}</value></data>
+  <data name="ServerNoOutage" xml:space="preserve"><value>Inget känt avbrott</value></data>
+  <data name="ServerDays" xml:space="preserve"><value>{0} d</value></data>
+  <data name="ServerCsvTime" xml:space="preserve"><value>Tid (5 minuter från)</value></data>
+  <data name="ServerCsvMs" xml:space="preserve"><value>Svarstid (ms)</value></data>
+  <data name="FolderLoading" xml:space="preserve"><value>Läser mapp…</value></data>
+  <data name="GalleryOwn" xml:space="preserve"><value>Egna</value></data>
+  <data name="OwnDesignNew" xml:space="preserve"><value>Ny design…</value></data>
+  <data name="OwnDesignEdit" xml:space="preserve"><value>Redigera…</value></data>
+  <data name="OwnDesignSave" xml:space="preserve"><value>Spara som fil…</value></data>
+  <data name="OwnDesignLoad" xml:space="preserve"><value>Läs in från fil…</value></data>
+  <data name="OwnDesignTitle" xml:space="preserve"><value>Egen design</value></data>
+  <data name="OwnDesignName" xml:space="preserve"><value>Min design</value></data>
+  <data name="OwnDesignPreview" xml:space="preserve"><value>Förhandsvisning</value></data>
+  <data name="OwnDesignBase" xml:space="preserve"><value>Baserad på</value></data>
+  <data name="OwnDesignBack" xml:space="preserve"><value>Bakgrund</value></data>
+  <data name="OwnDesignHub" xml:space="preserve"><value>Mitten</value></data>
+  <data name="OwnDesignBaseEdge" xml:space="preserve"><value>Mallens kant och glans</value></data>
+  <data name="OwnDesignBorder" xml:space="preserve"><value>Kantens bredd</value></data>
+  <data name="OwnDesignBorderColor" xml:space="preserve"><value>Kantens färg</value></data>
+  <data name="OwnDesignGloss" xml:space="preserve"><value>Glans</value></data>
+  <data name="IconShape" xml:space="preserve"><value>Ikonform</value></data>
+  <data name="IconShapeOriginal" xml:space="preserve"><value>Original</value></data>
+  <data name="IconShapeCircle" xml:space="preserve"><value>Cirkel</value></data>
+  <data name="IconShapeRounded" xml:space="preserve"><value>Rundad kvadrat</value></data>
+  <data name="IconShapeSquare" xml:space="preserve"><value>Kvadrat</value></data>
+  <data name="OwnDesignHint" xml:space="preserve"><value>Texten anpassas så att den går att läsa. Genomskinligheten ställer du in under Utseende som vanligt.</value></data>
+  <data name="OwnDesignDeleteAsk" xml:space="preserve"><value>Ta bort ”{0}”? Dockor som använder den visar då mallen.</value></data>
+  <data name="OwnDesignBad" xml:space="preserve"><value>Filen innehåller ingen GirAncora-design.</value></data>
+  <data name="FeatureDisplays" xml:space="preserve"><value>Systembelastning, batterier och världsklocka</value></data>
+  <data name="FeatureFocus" xml:space="preserve"><value>Stör ej, pomodoro och pauser</value></data>
+  <data name="FeatureMonitors" xml:space="preserve"><value>Dimma, ljusstyrka och byt fönster</value></data>
+  <data name="LoadTitle" xml:space="preserve"><value>Systembelastning</value></data>
+  <data name="LoadCpu" xml:space="preserve"><value>Processor</value></data>
+  <data name="LoadRam" xml:space="preserve"><value>Minne</value></data>
+  <data name="LoadNet" xml:space="preserve"><value>Nätverk</value></data>
+  <data name="LoadGpu" xml:space="preserve"><value>Grafik</value></data>
+  <data name="LoadTopCpu" xml:space="preserve"><value>Mest processor</value></data>
+  <data name="LoadTopRam" xml:space="preserve"><value>Mest minne</value></data>
+  <data name="LoadTaskManager" xml:space="preserve"><value>Öppna Aktivitetshanteraren</value></data>
+  <data name="LoadMeasuring" xml:space="preserve"><value>Mäter…</value></data>
+  <data name="Batteries" xml:space="preserve"><value>Batterinivåer</value></data>
+  <data name="BatteryPc" xml:space="preserve"><value>Den här datorn</value></data>
+  <data name="BatteryController" xml:space="preserve"><value>Handkontroll {0}</value></data>
+  <data name="BatteryNone" xml:space="preserve"><value>Inget batteri hittades</value></data>
+  <data name="BatteryHint" xml:space="preserve"><value>Här visas det Windows vet: Bluetooth-enheter, Xbox-kontroller och själva datorn. Enheter med egen trådlös mottagare rapporterar ofta bara till tillverkarens program.</value></data>
+  <data name="BatteryLow" xml:space="preserve"><value>{0}: lågt batteri</value></data>
+  <data name="BatteryLowText" xml:space="preserve"><value>{0} % kvar.</value></data>
+  <data name="HubDevices" xml:space="preserve"><value>Visa enhetens lägsta batteri</value></data>
+  <data name="DeviceWarn" xml:space="preserve"><value>Säg till när en enhet nästan är tom</value></data>
+  <data name="DeviceWarnAt" xml:space="preserve"><value>   vid … % batteri</value></data>
+  <data name="WorldClock" xml:space="preserve"><value>Världsklocka</value></data>
+  <data name="ClockTomorrow" xml:space="preserve"><value>i morgon</value></data>
+  <data name="ClockYesterday" xml:space="preserve"><value>i går</value></data>
+  <data name="ClockNone" xml:space="preserve"><value>Världsklocka: inga platser än</value></data>
+  <data name="ClockFirst" xml:space="preserve"><value>Visa på ikonen</value></data>
+  <data name="ClockCity" xml:space="preserve"><value>Stad eller tidszon</value></data>
+  <data name="ClockHint" xml:space="preserve"><value>Den första platsen är urtavlan på ikonen, ljus på dagen och mörk på natten. Ringen runt visar 24 timmar med en punkt per plats. Tryck F2 för att byta namn.</value></data>
+  <data name="ClockUnknown" xml:space="preserve"><value>GirAncora känner inte till platsen. Välj en stad i samma tidszon; du kan byta namn med F2 efteråt.</value></data>
+  <data name="Quiet" xml:space="preserve"><value>Stör ej</value></data>
+  <data name="QuietOff" xml:space="preserve"><value>av</value></data>
+  <data name="QuietUntil" xml:space="preserve"><value>till {0}</value></data>
+  <data name="QuietBySchedule" xml:space="preserve"><value>enligt schema</value></data>
+  <data name="QuietByEvent" xml:space="preserve"><value>under en händelse</value></data>
+  <data name="QuietByWindows" xml:space="preserve"><value>som i Windows</value></data>
+  <data name="QuietMissed" xml:space="preserve"><value>{0} meddelanden medan du inte ville bli störd</value></data>
+  <data name="QuietMinutes" xml:space="preserve"><value>{0} minuter</value></data>
+  <data name="QuietHour" xml:space="preserve"><value>1 timme</value></data>
+  <data name="QuietHours" xml:space="preserve"><value>{0} timmar</value></data>
+  <data name="QuietTomorrow" xml:space="preserve"><value>Till klockan 8 i morgon</value></data>
+  <data name="QuietHint" xml:space="preserve"><value>GirAncoras meddelanden väntar och kommer samlat efteråt; siffror och blinkande pausar. Timer och alarm visas ändå, men tyst.</value></data>
+  <data name="QuietSchedule" xml:space="preserve"><value>Enligt schema</value></data>
+  <data name="QuietTime" xml:space="preserve"><value>Tid</value></data>
+  <data name="QuietFrom" xml:space="preserve"><value>Från</value></data>
+  <data name="QuietTo" xml:space="preserve"><value>Till</value></data>
+  <data name="QuietInEvents" xml:space="preserve"><value>Under kalenderhändelser</value></data>
+  <data name="QuietWithWindows" xml:space="preserve"><value>Tillsammans med ”Stör ej” i Windows</value></data>
+  <data name="Pomodoro" xml:space="preserve"><value>Pomodoro</value></data>
+  <data name="PomoWork" xml:space="preserve"><value>Arbete</value></data>
+  <data name="PomoShort" xml:space="preserve"><value>Kort paus</value></data>
+  <data name="PomoLong" xml:space="preserve"><value>Lång paus</value></data>
+  <data name="PomoOff" xml:space="preserve"><value>Redo</value></data>
+  <data name="PomoStart" xml:space="preserve"><value>Starta</value></data>
+  <data name="PomoPause" xml:space="preserve"><value>Paus</value></data>
+  <data name="PomoResume" xml:space="preserve"><value>Fortsätt</value></data>
+  <data name="PomoSkip" xml:space="preserve"><value>Hoppa över</value></data>
+  <data name="PomoStop" xml:space="preserve"><value>Stoppa</value></data>
+  <data name="PomoHint" xml:space="preserve"><value>Ställ in tider och rundor under Inställningar &gt; Fokus och pauser.</value></data>
+  <data name="PomoBreakTitle" xml:space="preserve"><value>Dags för paus</value></data>
+  <data name="PomoBreakText" xml:space="preserve"><value>{0} minuter. Res dig en stund och titta ut i fjärran.</value></data>
+  <data name="PomoBackTitle" xml:space="preserve"><value>Tillbaka till arbetet</value></data>
+  <data name="PomoBackText" xml:space="preserve"><value>{0} minuters arbete, runda {1} av {2}.</value></data>
+  <data name="PomoWorkMinutes" xml:space="preserve"><value>Arbete (minuter)</value></data>
+  <data name="PomoShortMinutes" xml:space="preserve"><value>Kort paus (minuter)</value></data>
+  <data name="PomoLongMinutes" xml:space="preserve"><value>Lång paus (minuter)</value></data>
+  <data name="PomoRounds" xml:space="preserve"><value>Rundor till den långa pausen</value></data>
+  <data name="PomoQuiet" xml:space="preserve"><value>Stör ej under arbete</value></data>
+  <data name="PomoDim" xml:space="preserve"><value>Dimma andra skärmar under arbete</value></data>
+  <data name="BreakTitle" xml:space="preserve"><value>Pauspåminnelse</value></data>
+  <data name="BreakText" xml:space="preserve"><value>Du har arbetat {0} minuter i sträck. En kort paus gör gott.</value></data>
+  <data name="BreakEvery" xml:space="preserve"><value>Efter … minuters arbete (0 = av)</value></data>
+  <data name="PageFocus" xml:space="preserve"><value>Fokus och pauser</value></data>
+  <data name="SwapWindows" xml:space="preserve"><value>Byt fönster mellan skärmar</value></data>
+  <data name="SwapOnlyOne" xml:space="preserve"><value>Det krävs minst två skärmar.</value></data>
+  <data name="DimOthers" xml:space="preserve"><value>Dimma andra skärmar</value></data>
+  <data name="DimFullscreen" xml:space="preserve"><value>Automatiskt när ett program är i helskärm</value></data>
+  <data name="DimLevel" xml:space="preserve"><value>Styrka (%)</value></data>
+  <data name="DimHint" xml:space="preserve"><value>Skärmen du arbetar på förblir ljus, liksom den med musen.</value></data>
+  <data name="Brightness" xml:space="preserve"><value>Skärmarnas ljusstyrka</value></data>
+  <data name="BrightnessReading" xml:space="preserve"><value>Frågar skärmarna…</value></data>
+  <data name="BrightnessNone" xml:space="preserve"><value>Går inte att styra. På många skärmar hjälper det att slå på DDC/CI i skärmens meny.</value></data>
+  <data name="BrightnessLinked" xml:space="preserve"><value>Ändra alla tillsammans</value></data>
+  <data name="FeatureMood" xml:space="preserve"><value>Dag och natt, årstider, ljud, bakgrundsbild</value></data>
+  <data name="PageMood" xml:space="preserve"><value>Stämning</value></data>
+  <data name="MoodDayNight" xml:space="preserve"><value>Dag och natt</value></data>
+  <data name="NightBy" xml:space="preserve"><value>Natt är</value></data>
+  <data name="NightBySun" xml:space="preserve"><value>efter solnedgången</value></data>
+  <data name="NightByTime" xml:space="preserve"><value>på fasta tider</value></data>
+  <data name="NightByWindows" xml:space="preserve"><value>när Windows är mörkt</value></data>
+  <data name="NightTime" xml:space="preserve"><value>Natt från, till</value></data>
+  <data name="NightSunHint" xml:space="preserve"><value>För solnedgången behöver GirAncora din plats: ange den en gång under Väder. Tills dess gäller de fasta tiderna.</value></data>
+  <data name="NightSwitch" xml:space="preserve"><value>Annan design på natten</value></data>
+  <data name="NightDesign" xml:space="preserve"><value>Design för natten</value></data>
+  <data name="Wallpapers" xml:space="preserve"><value>Bakgrundsbild</value></data>
+  <data name="WallpaperOn" xml:space="preserve"><value>Byt per skärm för dag och natt</value></data>
+  <data name="WallpaperDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="WallpaperNight" xml:space="preserve"><value>Natt</value></data>
+  <data name="Sounds" xml:space="preserve"><value>Ljud</value></data>
+  <data name="SoundsOn" xml:space="preserve"><value>När man öppnar, klickar, vrider och för timer</value></data>
+  <data name="SoundVolume" xml:space="preserve"><value>Volym</value></data>
+  <data name="SoundTest" xml:space="preserve"><value>Lyssna</value></data>
+  <data name="Seasons" xml:space="preserve"><value>Årstider och högtider</value></data>
+  <data name="SeasonsOn" xml:space="preserve"><value>Dekorera dockan därefter</value></data>
+  <data name="SeasonStrength" xml:space="preserve"><value>Styrka</value></data>
+  <data name="StrengthLow" xml:space="preserve"><value>diskret</value></data>
+  <data name="StrengthNormal" xml:space="preserve"><value>normal</value></data>
+  <data name="StrengthHigh" xml:space="preserve"><value>stark</value></data>
+  <data name="SeasonSpring" xml:space="preserve"><value>Vår: blommor</value></data>
+  <data name="SeasonSummer" xml:space="preserve"><value>Sommar: sol</value></data>
+  <data name="SeasonAutumn" xml:space="preserve"><value>Höst: löv</value></data>
+  <data name="SeasonWinter" xml:space="preserve"><value>Vinter: snö</value></data>
+  <data name="SeasonCarnival" xml:space="preserve"><value>Karneval: konfetti</value></data>
+  <data name="SeasonEaster" xml:space="preserve"><value>Påsk: färgade ägg</value></data>
+  <data name="SeasonPride" xml:space="preserve"><value>Pridemånaden: regnbåge</value></data>
+  <data name="SeasonHalloween" xml:space="preserve"><value>Halloween: fladdermöss</value></data>
+  <data name="SeasonChristmas" xml:space="preserve"><value>Jul: ljusslinga</value></data>
+  <data name="SeasonNewYear" xml:space="preserve"><value>Nyår: fyrverkeri</value></data>
+  <data name="HistoryMenu" xml:space="preserve"><value>Historik…</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Historik</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>De senaste 20 ändringarna av dina dockor på den här datorn. Välj ett läge att återgå till; det nuvarande finns kvar i listan.</value></data>
+  <data name="HistoryRestore" xml:space="preserve"><value>Återställ</value></data>
+  <data name="HistoryNow" xml:space="preserve"><value>nu</value></data>
+  <data name="HistoryFirst" xml:space="preserve"><value>Historikens början</value></data>
+  <data name="HistoryAdded" xml:space="preserve"><value>Tillagt: {0}</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Borttaget: {0}</value></data>
+  <data name="HistoryRenamed" xml:space="preserve"><value>{0} heter nu {1}</value></data>
+  <data name="HistoryDockAdded" xml:space="preserve"><value>Ny docka: {0}</value></data>
+  <data name="HistoryDockRemoved" xml:space="preserve"><value>Docka borttagen: {0}</value></data>
+  <data name="HistoryDesign" xml:space="preserve"><value>Design: {0}</value></data>
+  <data name="HistorySettings" xml:space="preserve"><value>Inställningar ändrade</value></data>
+  <data name="HistoryOrder" xml:space="preserve"><value>Omordnat</value></data>
+  <data name="HistoryEdited" xml:space="preserve"><value>Post redigerad</value></data>
+  <data name="HistoryChanged" xml:space="preserve"><value>Docka ändrad</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Återställt: läget {0}</value></data>
+  <data name="HistoryBroken" xml:space="preserve"><value>Det här läget kan inte läsas längre.</value></data>
+  <data name="Yesterday" xml:space="preserve"><value>I går</value></data>
+  <data name="FeatureFiles" xml:space="preserve"><value>Hylla, hämtningar, skrivare, diskanvändning</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Hylla</value></data>
+  <data name="ShelfEmpty" xml:space="preserve"><value>Hyllan är tom. Dra filer eller mappar till ikonen.</value></data>
+  <data name="ShelfTookOne" xml:space="preserve"><value>{0} ligger på hyllan</value></data>
+  <data name="ShelfTook" xml:space="preserve"><value>{0} filer ligger på hyllan</value></data>
+  <data name="ShelfRemove" xml:space="preserve"><value>Ta bort från hyllan</value></data>
+  <data name="ShelfCopyAll" xml:space="preserve"><value>Kopiera allt (för att klistra in)</value></data>
+  <data name="ShelfCopied" xml:space="preserve"><value>{0} kopierat. Klistra in med Ctrl+V.</value></data>
+  <data name="ShelfClear" xml:space="preserve"><value>Töm hyllan</value></data>
+  <data name="ShelfDays" xml:space="preserve"><value>Ta bort efter … dagar (0 = aldrig)</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Hämtningar</value></data>
+  <data name="DownloadsEmpty" xml:space="preserve"><value>Det finns inget i mappen Hämtningar.</value></data>
+  <data name="DownloadsFolder" xml:space="preserve"><value>Öppna mapp</value></data>
+  <data name="Printer" xml:space="preserve"><value>Skrivare</value></data>
+  <data name="PrinterChoose" xml:space="preserve"><value>Välj skrivare</value></data>
+  <data name="PrinterDefault" xml:space="preserve"><value>Standardskrivare</value></data>
+  <data name="PrinterNone" xml:space="preserve"><value>Ingen skrivare är konfigurerad.</value></data>
+  <data name="Printing" xml:space="preserve"><value>Skickar till skrivaren…</value></data>
+  <data name="PrintSent" xml:space="preserve"><value>{0} skickat till skrivaren</value></data>
+  <data name="PrintFailed" xml:space="preserve"><value>Windows känner inte till något program som kan skriva ut detta: {0}</value></data>
+  <data name="SpaceMenu" xml:space="preserve"><value>Vad tar upp utrymmet?</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Diskanvändning</value></data>
+  <data name="SpaceUp" xml:space="preserve"><value>Upp</value></data>
+  <data name="SpaceStop" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="SpaceAgain" xml:space="preserve"><value>Läs igen</value></data>
+  <data name="SpaceBusy" xml:space="preserve"><value>{0} i {1} filer, läser fortfarande…</value></data>
+  <data name="SpaceDone" xml:space="preserve"><value>{0} i {1} filer</value></data>
+  <data name="SpaceHint" xml:space="preserve"><value>Dubbelklicka för att öppna en mapp. Här läses bara, inget raderas. Filer som bara finns i molnet räknas inte; skyddade systemmappar saknas.</value></data>
+  <data name="ItemRulesMenu" xml:space="preserve"><value>Visa bara när…</value></data>
+  <data name="ItemRulesTitle" xml:space="preserve"><value>Visa {0} bara när</value></data>
+  <data name="ItemRulesHint" xml:space="preserve"><value>Utan villkor syns ikonen alltid. Dolda ikoner hittar du genom att högerklicka i mitten.</value></data>
+  <data name="ItemsHidden" xml:space="preserve"><value>Dolda just nu ({0})</value></data>
+  <data name="DriveRun" xml:space="preserve"><value>Starta när den ansluts</value></data>
+  <data name="DriveRunNone" xml:space="preserve"><value>Inget</value></data>
+  <data name="PageReminders" xml:space="preserve"><value>Påminnelser</value></data>
+  <data name="Storms" xml:space="preserve"><value>Oväder</value></data>
+  <data name="StormsOn" xml:space="preserve"><value>Officiella varningar från tyska vädertjänsten</value></data>
+  <data name="StormsHint" xml:space="preserve"><value>GirAncora frågar DWD var tionde minut och skickar din plats {0}, avrundad till cirka 1 km.</value></data>
+  <data name="StormsNotHere" xml:space="preserve"><value>Bara för orter i Tyskland. Ange orten under Väder.</value></data>
+  <data name="StormLevel" xml:space="preserve"><value>Varna från nivå</value></data>
+  <data name="Storm1" xml:space="preserve"><value>Vädervarning</value></data>
+  <data name="Storm2" xml:space="preserve"><value>Besvärligt väder</value></data>
+  <data name="Storm3" xml:space="preserve"><value>Oväder</value></data>
+  <data name="Storm4" xml:space="preserve"><value>Extremt oväder</value></data>
+  <data name="StormSource" xml:space="preserve"><value>Källa: Deutscher Wetterdienst</value></data>
+  <data name="QuietStorm" xml:space="preserve"><value>Meddela extremt oväder även under ”Stör ej”</value></data>
+  <data name="Holidays" xml:space="preserve"><value>Helgdagar och skollov (Tyskland)</value></data>
+  <data name="HolidayState" xml:space="preserve"><value>Delstat</value></data>
+  <data name="HolidayNone" xml:space="preserve"><value>inga helgdagar</value></data>
+  <data name="SchoolBreaks" xml:space="preserve"><value>Ta med skollov</value></data>
+  <data name="SchoolBreaksHint" xml:space="preserve"><value>Helgdagar räknas ut. Skollov hämtar GirAncora varannan vecka från openholidaysapi.org (ODbL); bara delstaten skickas. Båda visas i kalendern.</value></data>
+  <data name="Birthdays" xml:space="preserve"><value>Födelsedagar</value></data>
+  <data name="BirthdaysEdit" xml:space="preserve"><value>Redigera födelsedagar…</value></data>
+  <data name="BirthdayNotice" xml:space="preserve"><value>Påminn samma dag</value></data>
+  <data name="BirthdayAhead" xml:space="preserve"><value>Även … dagar före (0 = nej)</value></data>
+  <data name="BirthdayTurns" xml:space="preserve"><value>{0} fyller {1}</value></data>
+  <data name="BirthdayOf" xml:space="preserve"><value>Födelsedag: {0}</value></data>
+  <data name="BirthdayToday" xml:space="preserve"><value>Någon fyller år i dag</value></data>
+  <data name="BirthdaySoon" xml:space="preserve"><value>Födelsedag om {0} dagar</value></data>
+  <data name="BirthdayClick" xml:space="preserve"><value>Klicka för att se vem.</value></data>
+  <data name="BirthdayImport" xml:space="preserve"><value>Importera från .vcf…</value></data>
+  <data name="BirthdayFound" xml:space="preserve"><value>{0} födelsedagar importerade</value></data>
+  <data name="BirthdayDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="BirthdayMonth" xml:space="preserve"><value>Månad</value></data>
+  <data name="BirthdayYear" xml:space="preserve"><value>År</value></data>
+  <data name="BirthdayBad" xml:space="preserve"><value>Ange namn, dag och månad; året får utelämnas.</value></data>
+  <data name="BirthdayHint" xml:space="preserve"><value>Listan hör till dockans inställningar och ligger okrypterad i datamappen. Kontakter från Outlook, iCloud eller Google kan sparas som .vcf där.</value></data>
+  <data name="Countdown" xml:space="preserve"><value>Nedräkning</value></data>
+  <data name="CountdownDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="CountdownYearly" xml:space="preserve"><value>Varje år</value></data>
+  <data name="CountdownUnset" xml:space="preserve"><value>Klicka för att välja en dag</value></data>
+  <data name="CountdownDays" xml:space="preserve"><value>om {0} dagar</value></data>
+  <data name="CountdownPast" xml:space="preserve"><value>för {0} dagar sedan</value></data>
+  <data name="CountdownUnit" xml:space="preserve"><value>dagar</value></data>
+  <data name="CountdownOne" xml:space="preserve"><value>dag</value></data>
+  <data name="CountdownAgo" xml:space="preserve"><value>dagar sedan</value></data>
+  <data name="BackupRemind" xml:space="preserve"><value>Påminn mig om säkerhetskopia</value></data>
+  <data name="BackupAfter" xml:space="preserve"><value>efter {0} dagar utan enheten</value></data>
+  <data name="BackupDue" xml:space="preserve"><value>Dags att säkerhetskopiera</value></data>
+  <data name="BackupDueText" xml:space="preserve"><value>”{0}” har inte varit ansluten på {1} dagar.</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Säg till när Windows vill starta om för uppdateringar</value></data>
+  <data name="RestartDue" xml:space="preserve"><value>Windows vill starta om</value></data>
+  <data name="RestartDueText" xml:space="preserve"><value>Uppdateringar är klara först efter omstart. Klicka för att öppna Windows Update.</value></data>
+  <data name="GalleryApple" xml:space="preserve"><value>Apple</value></data>
+  <data name="DesignWin1" xml:space="preserve"><value>Windows 1.0</value></data>
+  <data name="DesignVistaBasic" xml:space="preserve"><value>Windows Vista Basic</value></data>
+  <data name="DesignWin8" xml:space="preserve"><value>Windows 8/8.1</value></data>
+  <data name="DesignWin10" xml:space="preserve"><value>Windows 10</value></data>
+  <data name="DesignPhone7" xml:space="preserve"><value>Windows Phone 7</value></data>
+  <data name="DesignPhone8" xml:space="preserve"><value>Windows Phone 8</value></data>
+  <data name="DesignSystem7" xml:space="preserve"><value>Mac System 7</value></data>
+  <data name="DesignRhapsody" xml:space="preserve"><value>Rhapsody</value></data>
+  <data name="DesignOS2" xml:space="preserve"><value>OS/2 Warp</value></data>
+  <data name="DesignSynthwave" xml:space="preserve"><value>Synthwave</value></data>
+  <data name="DesignBrushed" xml:space="preserve"><value>Borstad metall</value></data>
+  <data name="DesignLiquidPhone" xml:space="preserve"><value>Som iOS (Liquid Glass)</value></data>
+  <data name="ShapeHalf" xml:space="preserve"><value>Halvcirkel</value></data>
+  <data name="HalfSide" xml:space="preserve"><value>Halvcirkeln pekar</value></data>
+  <data name="SideUp" xml:space="preserve"><value>Uppåt</value></data>
+  <data name="SideDown" xml:space="preserve"><value>Nedåt</value></data>
+  <data name="SideLeft" xml:space="preserve"><value>Åt vänster</value></data>
+  <data name="SideRight" xml:space="preserve"><value>Åt höger</value></data>
+  <data name="IconPack" xml:space="preserve"><value>Ikonpaket</value></data>
+  <data name="PackNone" xml:space="preserve"><value>Programmens egna ikoner</value></data>
+  <data name="PackLines" xml:space="preserve"><value>Linjer</value></data>
+  <data name="PackFlat" xml:space="preserve"><value>Färgglatt, platt</value></data>
+  <data name="PackGlass" xml:space="preserve"><value>Glas</value></data>
+  <data name="PackPixel" xml:space="preserve"><value>Pixlar</value></data>
+  <data name="LiveBack" xml:space="preserve"><value>Rörlig bakgrund</value></data>
+  <data name="LiveNone" xml:space="preserve"><value>Ingen</value></data>
+  <data name="LiveGradient" xml:space="preserve"><value>Toning</value></data>
+  <data name="LiveStars" xml:space="preserve"><value>Stjärnor</value></data>
+  <data name="LiveWaves" xml:space="preserve"><value>Vågor</value></data>
+  <data name="LiveNeon" xml:space="preserve"><value>Neonrutnät</value></data>
+  <data name="TouchHead" xml:space="preserve"><value>Pekskärm och penna</value></data>
+  <data name="Grip" xml:space="preserve"><value>Handtag vid skärmkanten</value></data>
+  <data name="TouchPercent" xml:space="preserve"><value>Dockans storlek vid beröring (%)</value></data>
+  <data name="NoteDraw" xml:space="preserve"><value>Rita</value></data>
+  <data name="NoteDrawHint" xml:space="preserve"><value>Rita här med penna, finger eller mus. Suddgummit eller höger musknapp tar bort ett streck.</value></data>
+  <data name="NoteInkClear" xml:space="preserve"><value>Ta bort teckning</value></data>
+  <data name="MostUsed" xml:space="preserve"><value>Mest använda</value></data>
+  <data name="MostUsedEmpty" xml:space="preserve"><value>Tomt än. Från och med nu räknas det du startar med GirAncora.</value></data>
+  <data name="MostUsedForget" xml:space="preserve"><value>Ta bort från ”Mest använda”</value></data>
+  <data name="MostUsedClear" xml:space="preserve"><value>Nollställ räkningen</value></data>
+  <data name="MostUsedCleared" xml:space="preserve"><value>Räkningen nollställd</value></data>
+  <data name="Projects" xml:space="preserve"><value>Projekt</value></data>
+  <data name="ProjectsEmpty" xml:space="preserve"><value>De valda mapparna har inga undermappar.</value></data>
+  <data name="ProjectsChoose" xml:space="preserve"><value>Välj mappen med dina projekt</value></data>
+  <data name="ProjectsAdd" xml:space="preserve"><value>Lägg till projektmapp…</value></data>
+  <data name="ProjectsRemove" xml:space="preserve"><value>Ta bort projektmapp</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Bokmärken</value></data>
+  <data name="BookmarksOther" xml:space="preserve"><value>Andra bokmärken</value></data>
+  <data name="BookmarksFrom" xml:space="preserve"><value>Bokmärken från</value></data>
+  <data name="BookmarksEmpty" xml:space="preserve"><value>Inga bokmärken hittades i Edge, Chrome, Vivaldi, Brave eller Firefox.</value></data>
+  <data name="BookmarksFailed" xml:space="preserve"><value>Bokmärkena kan inte läsas just nu.</value></data>
+  <data name="FeatureRings" xml:space="preserve"><value>Ringar: mest använda, projekt, bokmärken</value></data>
+  <data name="FeaturesIcon" xml:space="preserve"><value>Lägg till ikonen ”{0}” i dockan</value></data>
+  <data name="FeaturesTouch" xml:space="preserve"><value>Handtag vid höger kant och större docka vid beröring</value></data>
+  <data name="FeaturesMore" xml:space="preserve"><value>Världsklocka, systembelastning, pomodoro, nedräkning, hylla med mera finns i mittens meny under Lägg till.</value></data>
+  <data name="ManualMenu" xml:space="preserve"><value>Handbok…</value></data>
+  <data name="ManualTitle" xml:space="preserve"><value>GirAncora – Handbok</value></data>
+  <data name="ManualFind" xml:space="preserve"><value>Sök i handboken</value></data>
+  <data name="ManualNothing" xml:space="preserve"><value>Inget hittades</value></data>
+  <data name="PackSystem" xml:space="preserve"><value>Passar designen</value></data>
+  <data name="IconExport" xml:space="preserve"><value>Spara ikoner som bilder…</value></data>
+  <data name="IconExportDone" xml:space="preserve"><value>{0} ikoner sparade:</value></data>
+  <data name="DesignWinMe" xml:space="preserve"><value>Windows Me</value></data>
+  <data name="DesignGnome" xml:space="preserve"><value>GNOME</value></data>
+  <data name="DesignPlasma" xml:space="preserve"><value>KDE Plasma</value></data>
+  <data name="DesignCosmic" xml:space="preserve"><value>COSMIC</value></data>
+  <data name="DesignUnity" xml:space="preserve"><value>Unity</value></data>
+  <data name="DesignCinnamon" xml:space="preserve"><value>Cinnamon</value></data>
+  <data name="DesignMate" xml:space="preserve"><value>MATE</value></data>
+  <data name="DesignLxde" xml:space="preserve"><value>LXDE</value></data>
+  <data name="DesignGnome2" xml:space="preserve"><value>GNOME 2</value></data>
+  <data name="DesignKde3" xml:space="preserve"><value>KDE 3</value></data>
+  <data name="DesignEnlightenment" xml:space="preserve"><value>Enlightenment</value></data>
+  <data name="DesignCde" xml:space="preserve"><value>CDE</value></data>
+  <data name="DesignOpenWindows" xml:space="preserve"><value>OpenWindows</value></data>
+  <data name="DesignIrix" xml:space="preserve"><value>IRIX</value></data>
+  <data name="DesignRiscOs" xml:space="preserve"><value>RISC OS</value></data>
+  <data name="DesignGem" xml:space="preserve"><value>GEM</value></data>
+  <data name="DesignPalm" xml:space="preserve"><value>Palm OS</value></data>
+  <data name="DesignSymbian" xml:space="preserve"><value>Symbian</value></data>
+  <data name="DesignWebOs" xml:space="preserve"><value>webOS</value></data>
+  <data name="DesignSteampunk" xml:space="preserve"><value>Steampunk</value></data>
+  <data name="DesignWinBob" xml:space="preserve"><value>Bob</value></data>
+  <data name="DesignWinPlus" xml:space="preserve"><value>Plus!</value></data>
+  <data name="DesignSkinPlayer" xml:space="preserve"><value>Mediespelare 90-tal</value></data>
+  <data name="DesignWood" xml:space="preserve"><value>Trä</value></data>
+  <data name="DesignLeather" xml:space="preserve"><value>Läder</value></data>
+  <data name="DesignPaper" xml:space="preserve"><value>Papper</value></data>
+  <data name="DesignBrass" xml:space="preserve"><value>Mässing</value></data>
+  <data name="DesignClockwork" xml:space="preserve"><value>Urverk</value></data>
+  <data name="DesignCompass" xml:space="preserve"><value>Kompass</value></data>
+  <data name="DesignVinyl" xml:space="preserve"><value>Vinylskiva</value></data>
+  <data name="DesignSciFi" xml:space="preserve"><value>Kontrollpanel</value></data>
+  <data name="DesignNeonSign" xml:space="preserve"><value>Neonskylt</value></data>
+  <data name="DesignArcade" xml:space="preserve"><value>Arkadhall</value></data>
+  <data name="DesignTube" xml:space="preserve"><value>Bildrörsskärm</value></data>
+  <data name="DesignPixelArt" xml:space="preserve"><value>Pixelvärld</value></data>
+  <data name="DesignCarnival" xml:space="preserve"><value>Karneval</value></data>
+  <data name="GalleryLinux" xml:space="preserve"><value>Linux och Unix</value></data>
+  <data name="GalleryFantasy" xml:space="preserve"><value>Fantasi och hantverk</value></data>
+  <data name="PlainWindows" xml:space="preserve"><value>Behåll fönster och menyer moderna</value></data>
+  <data name="HoverMotion" xml:space="preserve"><value>Rörelse när musen är över</value></data>
+  <data name="MotionNone" xml:space="preserve"><value>ingen</value></data>
+  <data name="MotionWiggle" xml:space="preserve"><value>vickar</value></data>
+  <data name="MotionBounce" xml:space="preserve"><value>studsar</value></data>
+  <data name="MotionTurn" xml:space="preserve"><value>snurrar ett varv</value></data>
+  <data name="DesignFade" xml:space="preserve"><value>Tona mellan designer</value></data>
+  <data name="Splash" xml:space="preserve"><value>Visa startbild</value></data>
+  <data name="StartSound" xml:space="preserve"><value>Melodi när GirAncora startar</value></data>
+  <data name="TimeTravel" xml:space="preserve"><value>Tidsresa</value></data>
+  <data name="TimePlay" xml:space="preserve"><value>Spela</value></data>
+  <data name="TimeStop" xml:space="preserve"><value>Paus</value></data>
+  <data name="PageOverview" xml:space="preserve"><value>Översikt</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Högerklicka på en inställning för att göra den till favorit eller återställa den.</value></data>
+  <data name="Favorites" xml:space="preserve"><value>Favoriter</value></data>
+  <data name="FavoritesNone" xml:space="preserve"><value>Inga favoriter än.</value></data>
+  <data name="FavoriteAdd" xml:space="preserve"><value>Lägg till i favoriter</value></data>
+  <data name="FavoriteRemove" xml:space="preserve"><value>Ta bort från favoriter</value></data>
+  <data name="ResetOne" xml:space="preserve"><value>Återställ till standard</value></data>
+  <data name="RecentSettings" xml:space="preserve"><value>Nyligen ändrat</value></data>
+  <data name="RecentSettingsNone" xml:space="preserve"><value>Inget ändrat än.</value></data>
+  <data name="ChangedSettings" xml:space="preserve"><value>Avviker från standard</value></data>
+  <data name="ChangedSettingsNone" xml:space="preserve"><value>Allt är som standard.</value></data>
+  <data name="OpenSetting" xml:space="preserve"><value>Ändra</value></data>
+  <data name="ValueOn" xml:space="preserve"><value>på</value></data>
+  <data name="ValueOff" xml:space="preserve"><value>av</value></data>
+  <data name="PreviewStart" xml:space="preserve"><value>Förhandsvisa på dockan</value></data>
+  <data name="PreviewBefore" xml:space="preserve"><value>Visa före</value></data>
+  <data name="PreviewAfter" xml:space="preserve"><value>Visa efter</value></data>
+  <data name="GroupTime" xml:space="preserve"><value>Tid och datum</value></data>
+  <data name="GroupFiles" xml:space="preserve"><value>Lappar, filer, program</value></data>
+  <data name="GroupScreen" xml:space="preserve"><value>Skärm</value></data>
+  <data name="GroupDisplays" xml:space="preserve"><value>Visningar</value></data>
+  <data name="WordsTimer" xml:space="preserve"><value>timer,alarm</value></data>
+  <data name="WordsTask" xml:space="preserve"><value>uppgift,todo</value></data>
+  <data name="WordsNote" xml:space="preserve"><value>anteckning</value></data>
+  <data name="WordsQuiet" xml:space="preserve"><value>stör ej,tyst</value></data>
+  <data name="WordsOff" xml:space="preserve"><value>av,slut</value></data>
+  <data name="CommandTimer" xml:space="preserve"><value>Starta timer {0}</value></data>
+  <data name="CommandAlarm" xml:space="preserve"><value>Ställ alarm på {0}</value></data>
+  <data name="CommandNote" xml:space="preserve"><value>Notislapp: {0}</value></data>
+  <data name="CommandQuiet" xml:space="preserve"><value>Stör ej i {0}</value></data>
+  <data name="CommandQuietOff" xml:space="preserve"><value>Avsluta stör ej</value></data>
+  <data name="CommandDone" xml:space="preserve"><value>Klart</value></data>
+  <data name="SearchHead" xml:space="preserve"><value>Sök i dockan</value></data>
+  <data name="SearchCommands" xml:space="preserve"><value>Hitta kommandon och inställningar</value></data>
+  <data name="SearchCommandsHint" xml:space="preserve"><value>Till exempel: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
+  <data name="SearchWeb" xml:space="preserve"><value>Webbsökning med förkortningar (g Köln)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Hitta och kopiera emojier (:skratt)</value></data>
+  <data name="SearchContacts" xml:space="preserve"><value>Hitta kontakter (e-post och telefon)</value></data>
+  <data name="ContactsPath" xml:space="preserve"><value>vCard-fil eller mapp</value></data>
+  <data name="WebShortcuts" xml:space="preserve"><value>Förkortningar för webbsökning</value></data>
+  <data name="DesignRotary" xml:space="preserve"><value>Fingerskiva</value></data>
+  <data name="DesignLens" xml:space="preserve"><value>Kameraobjektiv</value></data>
+  <data name="DesignSpeedo" xml:space="preserve"><value>Hastighetsmätare</value></data>
+  <data name="DesignVault" xml:space="preserve"><value>Valvdörr</value></data>
+  <data name="DesignRadar" xml:space="preserve"><value>Radarskärm</value></data>
+  <data name="DesignCoffee" xml:space="preserve"><value>Kaffekopp</value></data>
+  <data name="DesignRoulette" xml:space="preserve"><value>Roulett</value></data>
+  <data name="DesignRim" xml:space="preserve"><value>Aluminiumfälg</value></data>
+  <data name="DesignDarts" xml:space="preserve"><value>Darttavla</value></data>
+  <data name="DesignDisco" xml:space="preserve"><value>Discokula</value></data>
+  <data name="DesignFootball" xml:space="preserve"><value>Fotboll</value></data>
+  <data name="DesignPizza" xml:space="preserve"><value>Pizza</value></data>
+  <data name="DesignAurora" xml:space="preserve"><value>Norrsken</value></data>
+  <data name="DesignUnderwater" xml:space="preserve"><value>Under vattnet</value></data>
+  <data name="DesignCologne" xml:space="preserve"><value>Köln på natten</value></data>
+  <data name="DesignHamburg" xml:space="preserve"><value>Hamburg på natten</value></data>
+  <data name="DesignBerlin" xml:space="preserve"><value>Berlin på natten</value></data>
+  <data name="DesignMunich" xml:space="preserve"><value>München på natten</value></data>
+  <data name="DesignFrankfurt" xml:space="preserve"><value>Frankfurt på natten</value></data>
+  <data name="DesignLondon" xml:space="preserve"><value>London på natten</value></data>
+  <data name="DesignParis" xml:space="preserve"><value>Paris på natten</value></data>
+  <data name="DesignNewYork" xml:space="preserve"><value>New York på natten</value></data>
+  <data name="DesignTokyo" xml:space="preserve"><value>Tokyo på natten</value></data>
+  <data name="DesignSydney" xml:space="preserve"><value>Sydney på natten</value></data>
+  <data name="DesignNorthSea" xml:space="preserve"><value>Nordsjön</value></data>
+  <data name="DesignAlps" xml:space="preserve"><value>Alperna i gryningen</value></data>
+  <data name="DesignSakura" xml:space="preserve"><value>Körsbärsblom</value></data>
+  <data name="DesignAutumn" xml:space="preserve"><value>Höstskog</value></data>
+  <data name="DesignWinter" xml:space="preserve"><value>Is och snö</value></data>
+  <data name="DesignLavender" xml:space="preserve"><value>Lavendelfält</value></data>
+  <data name="DesignDosText" xml:space="preserve"><value>DOS-textläge</value></data>
+  <data name="DesignWinNT4" xml:space="preserve"><value>Windows NT 4</value></data>
+  <data name="DesignAndroid" xml:space="preserve"><value>Android</value></data>
+  <data name="DesignChromeOs" xml:space="preserve"><value>ChromeOS</value></data>
+  <data name="DesignTeletext" xml:space="preserve"><value>Text-TV</value></data>
+  <data name="DesignPocketPc" xml:space="preserve"><value>Pocket PC</value></data>
+  <data name="DesignCalculator" xml:space="preserve"><value>Miniräknare</value></data>
+  <data name="DesignCassette" xml:space="preserve"><value>Kassettdäck</value></data>
+  <data name="DesignTubeRadio" xml:space="preserve"><value>Rörradio</value></data>
+  <data name="DesignNixie" xml:space="preserve"><value>Nixierör</value></data>
+  <data name="DesignCircuit" xml:space="preserve"><value>Kretskort</value></data>
+  <data name="DesignEPaper" xml:space="preserve"><value>E-papper</value></data>
+  <data name="DesignStarChart" xml:space="preserve"><value>Stjärnkarta</value></data>
+  <data name="DesignMarble" xml:space="preserve"><value>Marmor</value></data>
+  <data name="DesignStainedGlass" xml:space="preserve"><value>Målat glas</value></data>
+  <data name="DesignPorcelain" xml:space="preserve"><value>Porslin</value></data>
+  <data name="DesignCarbon" xml:space="preserve"><value>Kolfiber</value></data>
+  <data name="DesignDenim" xml:space="preserve"><value>Denim</value></data>
+  <data name="DesignCork" xml:space="preserve"><value>Anslagstavla</value></data>
+  <data name="DesignChalkboard" xml:space="preserve"><value>Skoltavla</value></data>
+  <data name="DesignSeventies" xml:space="preserve"><value>70-talstapet</value></data>
+  <data name="DesignBlueprint" xml:space="preserve"><value>Ritning</value></data>
+  <data name="DesignArtDeco" xml:space="preserve"><value>Art déco</value></data>
+  <data name="DesignComic" xml:space="preserve"><value>Serie</value></data>
+  <data name="DesignMosaic" xml:space="preserve"><value>Mosaik</value></data>
+  <data name="DesignWatercolor" xml:space="preserve"><value>Akvarell</value></data>
+  <data name="DesignCrossStitch" xml:space="preserve"><value>Korsstygn</value></data>
+  <data name="DesignGraffiti" xml:space="preserve"><value>Graffiti</value></data>
+  <data name="DesignEasterEgg" xml:space="preserve"><value>Påskägg</value></data>
+  <data name="DesignPumpkin" xml:space="preserve"><value>Halloweenpumpa</value></data>
+  <data name="DesignBauble" xml:space="preserve"><value>Julgranskula</value></data>
+  <data name="DesignNewYear" xml:space="preserve"><value>Nyårsafton</value></data>
+  <data name="DesignPride" xml:space="preserve"><value>Pride</value></data>
+  <data name="GalleryPlaces" xml:space="preserve"><value>Platser och natur</value></data>
+  <data name="GalleryThings" xml:space="preserve"><value>Föremål och teknik</value></data>
+  <data name="GalleryArts" xml:space="preserve"><value>Material och konst</value></data>
+  <data name="GalleryFeasts" xml:space="preserve"><value>Högtider</value></data>
+  <data name="Mixer" xml:space="preserve"><value>Volym per program</value></data>
+  <data name="MixerDevice" xml:space="preserve"><value>Utenhet</value></data>
+  <data name="MixerPrograms" xml:space="preserve"><value>Program</value></data>
+  <data name="MixerSystem" xml:space="preserve"><value>Systemljud</value></data>
+  <data name="MixerEmpty" xml:space="preserve"><value>Inget program spelar ljud just nu.</value></data>
+  <data name="MixerMute" xml:space="preserve"><value>Ljud av</value></data>
+  <data name="MixerMuteHint" xml:space="preserve"><value>Bock = ljud av</value></data>
+  <data name="FeatureSound" xml:space="preserve"><value>Volym och utenhet</value></data>
+  <data name="RingEmpty" xml:space="preserve"><value>Här finns inget just nu.</value></data>
+  <data name="ReadText" xml:space="preserve"><value>Läs text från skärmen</value></data>
+  <data name="ReadTextHint" xml:space="preserve"><value>Dra en ram runt texten. Esc avbryter.</value></data>
+  <data name="ReadTextDone" xml:space="preserve"><value>Kopierat: {0}</value></data>
+  <data name="ReadTextNone" xml:space="preserve"><value>Ingen text hittades.</value></data>
+  <data name="ReadTextFailed" xml:space="preserve"><value>Windows textigenkänning finns inte. Installera den i Windows under språkets alternativ.</value></data>
+  <data name="SeeThrough" xml:space="preserve"><value>Gör fönster genomskinliga</value></data>
+  <data name="SeeThroughFailed" xml:space="preserve"><value>Fönstret kan inte ändras. Oftast körs det som administratör.</value></data>
+  <data name="SeeThroughReset" xml:space="preserve"><value>Allt tillbaka till det normala</value></data>
+  <data name="Desktops" xml:space="preserve"><value>Virtuella skrivbord</value></data>
+  <data name="DesktopName" xml:space="preserve"><value>Skrivbord {0}</value></data>
+  <data name="DesktopNew" xml:space="preserve"><value>Nytt skrivbord</value></data>
+  <data name="DesktopClose" xml:space="preserve"><value>Stäng skrivbordet</value></data>
+  <data name="RuleDesktop" xml:space="preserve"><value>Virtuellt skrivbord</value></data>
+  <data name="RuleDesktopHint" xml:space="preserve"><value>Namn eller nummer, skilj flera med ; Finns: {0}</value></data>
+  <data name="FeatureTech" xml:space="preserve"><value>Teknik (GitHub, tjänster, portar, WSL, Docker, Git)</value></data>
+  <data name="GadgetSetup" xml:space="preserve"><value>Konfigurera…</value></data>
+  <data name="ToolCancelled" xml:space="preserve"><value>Avbrutet</value></data>
+  <data name="GitHub" xml:space="preserve"><value>GitHub</value></data>
+  <data name="GitHubHint" xml:space="preserve"><value>Ett projekt per rad, till exempel itmkoeln/GirAncora. api.github.com tillfrågas när du öppnar ringen.</value></data>
+  <data name="GitHubToken" xml:space="preserve"><value>Egen token (bara för privata projekt)</value></data>
+  <data name="GitHubTokenHint" xml:space="preserve"><value>Helst en token med läsrätt. Den sparas krypterad på den här datorn. Tomt = ingen ändring, ”-” raderar.</value></data>
+  <data name="GitHubEmpty" xml:space="preserve"><value>Inget giltigt projekt angett.</value></data>
+  <data name="GitHubMissing" xml:space="preserve"><value>hittades inte eller privat</value></data>
+  <data name="GitHubRunning" xml:space="preserve"><value>○ bygge pågår</value></data>
+  <data name="GitHubBuild" xml:space="preserve"><value>bygge</value></data>
+  <data name="GitHubIssues" xml:space="preserve"><value>{0} öppna</value></data>
+  <data name="GitHubLimit" xml:space="preserve"><value>För många förfrågningar, försök senare</value></data>
+  <data name="GitHubDenied" xml:space="preserve"><value>Token avvisad</value></data>
+  <data name="GitHubOffline" xml:space="preserve"><value>inget svar</value></data>
+  <data name="Services" xml:space="preserve"><value>Windows-tjänster</value></data>
+  <data name="ServicesHint" xml:space="preserve"><value>Dessa tjänster visas i ringen. Windows ber om administratörsrättigheter när du startar eller stoppar dem.</value></data>
+  <data name="ServiceRunning" xml:space="preserve"><value>körs, klick stoppar</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>stoppad, klick startar</value></data>
+  <data name="ServiceBusy" xml:space="preserve"><value>ändras</value></data>
+  <data name="ServiceStarting" xml:space="preserve"><value>{0} startar</value></data>
+  <data name="ServiceStopping" xml:space="preserve"><value>{0} stoppas</value></data>
+  <data name="NetInfo" xml:space="preserve"><value>Nätverksinfo</value></data>
+  <data name="NetComputer" xml:space="preserve"><value>Datornamn</value></data>
+  <data name="NetGateway" xml:space="preserve"><value>Router</value></data>
+  <data name="Ports" xml:space="preserve"><value>Portar som används</value></data>
+  <data name="PortsEmpty" xml:space="preserve"><value>Förutom Windows väntar inget program på anslutningar.</value></data>
+  <data name="WslEmpty" xml:space="preserve"><value>WSL är inte konfigurerat.</value></data>
+  <data name="DockerEmpty" xml:space="preserve"><value>Docker körs inte eller saknar behållare.</value></data>
+  <data name="GitStatus" xml:space="preserve"><value>Git-status</value></data>
+  <data name="GitEmpty" xml:space="preserve"><value>Inget Git-projekt i projektmapparna</value></data>
+  <data name="GitChanged" xml:space="preserve"><value>{0} ändrade</value></data>
+  <data name="GitClean" xml:space="preserve"><value>rent</value></data>
+  <data name="GroupTech" xml:space="preserve"><value>Teknik</value></data>
+  <data name="GroupTools" xml:space="preserve"><value>Verktyg</value></data>
+  <data name="FeatureTools" xml:space="preserve"><value>Verktyg (lösenord, QR-kod, tidtagarur, förstoringsglas, omvandlare med mera)</value></data>
+  <data name="Password" xml:space="preserve"><value>Lösenordsgenerator</value></data>
+  <data name="PasswordLength" xml:space="preserve"><value>Längd</value></data>
+  <data name="PasswordDigits" xml:space="preserve"><value>Siffror</value></data>
+  <data name="PasswordSigns" xml:space="preserve"><value>Specialtecken</value></data>
+  <data name="PasswordClear" xml:space="preserve"><value>Inga tecken som liknar varandra (l, I, 1, O, 0)</value></data>
+  <data name="PasswordCopied" xml:space="preserve"><value>Kopierat, borta igen om 30 sekunder</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>GirAncora sparar inte lösenordet och håller det utanför urklippshistoriken.</value></data>
+  <data name="QrCode" xml:space="preserve"><value>QR-kod</value></data>
+  <data name="QrText" xml:space="preserve"><value>Text eller länk</value></data>
+  <data name="QrWifi" xml:space="preserve"><value>Wi-Fi för gäster</value></data>
+  <data name="QrWifiName" xml:space="preserve"><value>Wi-Fi-namn</value></data>
+  <data name="QrWifiKey" xml:space="preserve"><value>Wi-Fi-nyckel (sparas inte)</value></data>
+  <data name="QrTooLong" xml:space="preserve"><value>Texten är för lång för en QR-kod.</value></data>
+  <data name="QrSave" xml:space="preserve"><value>Spara som PNG…</value></data>
+  <data name="Stopwatch" xml:space="preserve"><value>Tidtagarur</value></data>
+  <data name="StopwatchRound" xml:space="preserve"><value>Varv</value></data>
+  <data name="StopwatchReset" xml:space="preserve"><value>Nollställ</value></data>
+  <data name="StopwatchPause" xml:space="preserve"><value>Paus</value></data>
+  <data name="TeaTimer" xml:space="preserve"><value>Te och kök</value></data>
+  <data name="TeaPresets" xml:space="preserve"><value>Grönt te 2; Svart te 4; Örtte 8; Löskokt ägg 5; Hårdkokt ägg 10; Pasta 9; Pizza 12</value></data>
+  <data name="TeaHint" xml:space="preserve"><value>En rad per timer: namn och minuter, till exempel ”Ris 12” eller ”Espresso 0:25”.</value></data>
+  <data name="PowerTimer" xml:space="preserve"><value>Stäng av efter en tid</value></data>
+  <data name="PowerSleep" xml:space="preserve"><value>Viloläge</value></data>
+  <data name="PowerHibernate" xml:space="preserve"><value>Strömsparläge</value></data>
+  <data name="PowerIn" xml:space="preserve"><value>Om minuter</value></data>
+  <data name="PowerAt" xml:space="preserve"><value>Klockan</value></data>
+  <data name="PowerNone" xml:space="preserve"><value>Inget planerat</value></data>
+  <data name="PowerLater" xml:space="preserve"><value>15 minuter senare</value></data>
+  <data name="PowerHint" xml:space="preserve"><value>En minut innan kan du avbryta i ett meddelande. Program med osparat arbete hindrar avstängningen.</value></data>
+  <data name="Terminal" xml:space="preserve"><value>Snabbterminal</value></data>
+  <data name="Magnifier" xml:space="preserve"><value>Skärmförstoringsglas</value></data>
+  <data name="Palette" xml:space="preserve"><value>Färgpalett</value></data>
+  <data name="PaletteHint" xml:space="preserve"><value>Klick kopierar en färg och använder den som bakgrund, högerklick som textfärg.</value></data>
+  <data name="PalettePick" xml:space="preserve"><value>Hämta en färg</value></data>
+  <data name="PaletteContrast" xml:space="preserve"><value>Kontrast {0} : 1, {1}</value></data>
+  <data name="PaletteLarge" xml:space="preserve"><value>bara för stor text</value></data>
+  <data name="PaletteWeak" xml:space="preserve"><value>för svag för att läsa</value></data>
+  <data name="Converter" xml:space="preserve"><value>Omvandlare</value></data>
+  <data name="ConverterUnits" xml:space="preserve"><value>Enheter</value></data>
+  <data name="ConverterKinds" xml:space="preserve"><value>Längd, Vikt, Volym, Yta, Hastighet, Temperatur, Data, Tid, Tryck, Energi, Effekt</value></data>
+  <data name="ConverterWeek" xml:space="preserve"><value>Vecka {0}, dag {1} på året</value></data>
+  <data name="ConverterDays" xml:space="preserve"><value>Dagar emellan: {0}</value></data>
+  <data name="ConverterCountry" xml:space="preserve"><value>Land och riktnummer</value></data>
+  <data name="ConverterCountryHint" xml:space="preserve"><value>Land eller +49</value></data>
+  <data name="TextCount" xml:space="preserve"><value>Räkna ord och tecken</value></data>
+  <data name="TextCountResult" xml:space="preserve"><value>{0} ord, {1} tecken, {2} utan blanksteg, {3} rader, cirka {4} min att läsa</value></data>
+  <data name="TextCountPaste" xml:space="preserve"><value>Klistra in</value></data>
+  <data name="Subnet" xml:space="preserve"><value>Nätmaskräknare</value></data>
+  <data name="SubnetHint" xml:space="preserve"><value>Adress med längd eller mask, till exempel 10.0.0.5/20 eller 10.0.0.5 255.255.240.0</value></data>
+  <data name="SubnetWrong" xml:space="preserve"><value>Ingen giltig IPv4-adress med nät</value></data>
+  <data name="SubnetNet" xml:space="preserve"><value>Nätverk</value></data>
+  <data name="SubnetMask" xml:space="preserve"><value>Mask</value></data>
+  <data name="SubnetWild" xml:space="preserve"><value>Wildcard</value></data>
+  <data name="SubnetFirst" xml:space="preserve"><value>Första</value></data>
+  <data name="SubnetLast" xml:space="preserve"><value>Sista</value></data>
+  <data name="SubnetHosts" xml:space="preserve"><value>Värdar</value></data>
+  <data name="CheatSheet" xml:space="preserve"><value>Fusklapp</value></data>
+  <data name="CheatHint" xml:space="preserve"><value>Kortkommandon och anteckningar per program. Öppnas vid programmet som nyss var främst.</value></data>
+  <data name="CheatWindows" xml:space="preserve"><value>Win+E  Utforskaren; Win+D  Visa skrivbordet; Win+L  Lås; Win+I  Inställningar; Win+V  Urklippshistorik; Win+Skift+S  Skärmbild; Win+Pil  Fäst fönster; Win+Skift+Pil  Fönster till annan skärm; Win+Tabb  Aktivitetsvy; Win+Ctrl+Pil  Byt skrivbord; Win+P  Skärmar; Win+.  Emojier; Win+X  Snabbmeny; Ctrl+Skift+Esc  Aktivitetshanteraren; Alt+F4  Stäng; F2  Byt namn</value></data>
+  <data name="GroupDay" xml:space="preserve"><value>Dag och vardag</value></data>
+  <data name="FeatureDay" xml:space="preserve"><value>Dag och vardag (dagsöversikt, vanor, tidsfrister, paket med mera)</value></data>
+  <data name="DayOverview" xml:space="preserve"><value>Dagsöversikt</value></data>
+  <data name="DayEmpty" xml:space="preserve"><value>Inget planerat i dag.</value></data>
+  <data name="DayAuto" xml:space="preserve"><value>Visa vid dagens första inloggning</value></data>
+  <data name="OwnBirthday" xml:space="preserve"><value>Grattis på födelsedagen!</value></data>
+  <data name="OwnBirthdayText" xml:space="preserve"><value>GirAncora önskar dig en underbar dag.</value></data>
+  <data name="OwnBirthdayTell" xml:space="preserve"><value>Gratulera mig på födelsedagen</value></data>
+  <data name="WeekReview" xml:space="preserve"><value>Veckan som gick</value></data>
+  <data name="WeekTasks" xml:space="preserve"><value>Klara uppgifter: {0}</value></data>
+  <data name="WeekEvents" xml:space="preserve"><value>Händelser: {0}</value></data>
+  <data name="WeekAuto" xml:space="preserve"><value>Visa av sig själv på fredagar</value></data>
+  <data name="DayRing" xml:space="preserve"><value>Dagsring</value></data>
+  <data name="Habits" xml:space="preserve"><value>Vanor</value></data>
+  <data name="HabitsHint" xml:space="preserve"><value>En vana per rad, högst 12, till exempel ”Promenad” eller ”Glosor”.</value></data>
+  <data name="HabitsLive" xml:space="preserve"><value>{0} av {1} i dag</value></data>
+  <data name="HabitsStreak" xml:space="preserve"><value>{0} dagar i rad</value></data>
+  <data name="HabitsWeek" xml:space="preserve"><value>Senaste sju dagarna</value></data>
+  <data name="WorkEnd" xml:space="preserve"><value>Arbetsdagens slut</value></data>
+  <data name="WorkEndOn" xml:space="preserve"><value>Påminn mig när arbetsdagen är slut</value></data>
+  <data name="WorkEndLeft" xml:space="preserve"><value>{0} kvar</value></data>
+  <data name="WorkEndNow" xml:space="preserve"><value>Dags att gå hem!</value></data>
+  <data name="WorkEndOpen" xml:space="preserve"><value>Kvar i dag: {0} uppgifter. I morgon är en ny dag.</value></data>
+  <data name="WorkEndText" xml:space="preserve"><value>Ha en skön kväll.</value></data>
+  <data name="Water" xml:space="preserve"><value>Drick vatten</value></data>
+  <data name="WaterLive" xml:space="preserve"><value>{0} av {1} glas</value></data>
+  <data name="WaterDone" xml:space="preserve"><value>Klart: {0} glas</value></data>
+  <data name="WaterTime" xml:space="preserve"><value>Dags för ett glas, {0} av {1} hittills. Klick räknar det.</value></data>
+  <data name="WaterGoal" xml:space="preserve"><value>Glas per dag</value></data>
+  <data name="WaterEvery" xml:space="preserve"><value>Påminn efter minuter (0 = aldrig)</value></data>
+  <data name="Deadlines" xml:space="preserve"><value>Tidsfrister och kvitton</value></data>
+  <data name="DeadlineHint" xml:space="preserve"><value>Avtal, prenumerationer, garantier: GirAncora påminner i förväg, en dag före och samma dag.</value></data>
+  <data name="DeadlineName" xml:space="preserve"><value>Vad gäller det?</value></data>
+  <data name="DeadlineEnd" xml:space="preserve"><value>Slut</value></data>
+  <data name="DeadlineLeft" xml:space="preserve"><value>Kvar</value></data>
+  <data name="DeadlineDays" xml:space="preserve"><value>{0} dagar</value></data>
+  <data name="DeadlineBefore" xml:space="preserve"><value>Påminn dagar före</value></data>
+  <data name="DeadlineFile" xml:space="preserve"><value>Kvitto…</value></data>
+  <data name="DeadlineOpen" xml:space="preserve"><value>Visa kvitto</value></data>
+  <data name="DeadlineGone" xml:space="preserve"><value>Filen är borta.</value></data>
+  <data name="DeadlineAdd" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="Parcels" xml:space="preserve"><value>Paket</value></data>
+  <data name="ParcelsHint" xml:space="preserve"><value>Per rad tjänst, nummer och eventuellt ett namn, till exempel ”DHL 00340434161094 Skor”. Klick öppnar tjänstens sida; GirAncora frågar inget själv. Tjänster: {0}</value></data>
+  <data name="Flashcards" xml:space="preserve"><value>Glosekort</value></data>
+  <data name="FlashcardsHint" xml:space="preserve"><value>En rad per kort: fråga = svar, till exempel ”ankaret = l’ancora”.</value></data>
+  <data name="FlashcardTurn" xml:space="preserve"><value>Vänd</value></data>
+  <data name="FlashcardYes" xml:space="preserve"><value>Kunde det</value></data>
+  <data name="FlashcardNo" xml:space="preserve"><value>Visste inte</value></data>
+  <data name="FlashcardsNone" xml:space="preserve"><value>Inga kort än. Skriv in dem under ”Konfigurera”.</value></data>
+  <data name="FlashcardsDone" xml:space="preserve"><value>Klart för i dag.</value></data>
+  <data name="FlashcardsLeft" xml:space="preserve"><value>{0} kvar i dag, {1} totalt</value></data>
+  <data name="Budget" xml:space="preserve"><value>Hushållsbudget</value></data>
+  <data name="BudgetAmount" xml:space="preserve"><value>Belopp</value></data>
+  <data name="BudgetWhat" xml:space="preserve"><value>Till vad</value></data>
+  <data name="BudgetOut" xml:space="preserve"><value>Utgift</value></data>
+  <data name="BudgetIn" xml:space="preserve"><value>Inkomst</value></data>
+  <data name="BudgetSum" xml:space="preserve"><value>Inkomster {0}, utgifter {1}, kvar {2}</value></data>
+  <data name="StudyTime" xml:space="preserve"><value>Studietid</value></data>
+  <data name="StudyHint" xml:space="preserve"><value>Välj eller skriv ett ämne och starta.</value></data>
+  <data name="StudyDefault" xml:space="preserve"><value>Studerar</value></data>
+  <data name="StudyStop" xml:space="preserve"><value>Stoppa</value></data>
+  <data name="StudySum" xml:space="preserve"><value>i dag {0}, vecka {1}</value></data>
+  <data name="Shopping" xml:space="preserve"><value>Inköpslista</value></data>
+  <data name="ShoppingHint" xml:space="preserve"><value>En rad per vara. Listan syns också bland uppgifterna; skapa den i datamappen eller Nextcloud för att dela den.</value></data>
+  <data name="ShoppingAdd" xml:space="preserve"><value>Lägg till…</value></data>
+  <data name="Advent" xml:space="preserve"><value>Adventskalender</value></data>
+  <data name="AdventEarly" xml:space="preserve"><value>Inte än!</value></data>
+  <data name="AdventHint" xml:space="preserve"><value>En lucka om dagen; missade får du öppna i efterhand.</value></data>
+  <data name="AdventWait" xml:space="preserve"><value>{0} dagar till första luckan.</value></data>
+  <data name="BatteryCare" xml:space="preserve"><value>Batterivård</value></data>
+  <data name="BatteryCareOn" xml:space="preserve"><value>Säg till vid 80 % och vid 20 %</value></data>
+  <data name="BatteryCareHint" xml:space="preserve"><value>Mellan 20 och 80 % åldras ett batteri långsammast.</value></data>
+  <data name="BatteryCareFull" xml:space="preserve"><value>{0} % laddat, du kan dra ur sladden.</value></data>
+  <data name="BatteryCareLow" xml:space="preserve"><value>Bara {0} % kvar, ladda gärna.</value></data>
+  <data name="BatteryCareReport" xml:space="preserve"><value>Öppna Windows rapport</value></data>
+  <data name="BatteryCareNone" xml:space="preserve"><value>Datorn har inget batteri.</value></data>
+  <data name="GroupPresent" xml:space="preserve"><value>Presentera och styra</value></data>
+  <data name="FeaturePresent" xml:space="preserve"><value>Presentera och styra (presentationsläge, rita, strålkastare, reglage med mera)</value></data>
+  <data name="Presenting" xml:space="preserve"><value>Presentationsläge</value></data>
+  <data name="PresentingOn" xml:space="preserve"><value>Händelser, uppgifter, lappar och meddelanden är dolda.</value></data>
+  <data name="PresentingOff" xml:space="preserve"><value>Allt syns igen.</value></data>
+  <data name="ShowKeys" xml:space="preserve"><value>Visa tangenter</value></data>
+  <data name="ShowKeysOn" xml:space="preserve"><value>Bara tangentkombinationer visas, aldrig skriven text.</value></data>
+  <data name="Sketch" xml:space="preserve"><value>Rita på skärmen</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>Dra för att rita, med Skift blir det en pil. 1–5 färg, + och - bredd, Backsteg tar bort senaste strecket, Ctrl+C kopierar, Esc avslutar</value></data>
+  <data name="Spotlight" xml:space="preserve"><value>Strålkastare</value></data>
+  <data name="PointerHalo" xml:space="preserve"><value>Framhäv muspekaren</value></data>
+  <data name="BigCountdown" xml:space="preserve"><value>Stor nedräkning</value></data>
+  <data name="BigCountdownText" xml:space="preserve"><value>Text under, t.ex. ”Strax tillbaka”</value></data>
+  <data name="Signs" xml:space="preserve"><value>Specialtecken</value></data>
+  <data name="SignsHint" xml:space="preserve"><value>Åtskilda med blanksteg eller rader. Klick i ringen kopierar.</value></data>
+  <data name="Switches" xml:space="preserve"><value>Reglage</value></data>
+  <data name="SwitchDark" xml:space="preserve"><value>Windows mörka läge</value></data>
+  <data name="SwitchAwake" xml:space="preserve"><value>Håll datorn vaken</value></data>
+  <data name="SwitchCaps" xml:space="preserve"><value>Meddela Caps Lock</value></data>
+  <data name="CapsOn" xml:space="preserve"><value>Caps Lock på</value></data>
+  <data name="CapsOff" xml:space="preserve"><value>Caps Lock av</value></data>
+  <data name="Panic" xml:space="preserve"><value>Panikknapp</value></data>
+  <data name="GuestMode" xml:space="preserve"><value>Gästläge</value></data>
+  <data name="GuestNone" xml:space="preserve"><value>Tillåt först några ikoner: högerklicka på en ikon, ”Visa i gästläge”.</value></data>
+  <data name="GuestAllow" xml:space="preserve"><value>Visa i gästläge</value></data>
+  <data name="GuestEnter" xml:space="preserve"><value>Slå på gästläge</value></data>
+  <data name="GuestLeave" xml:space="preserve"><value>Lämna gästläge</value></data>
+  <data name="GuestOn" xml:space="preserve"><value>Gästläge på</value></data>
+  <data name="GuestOff" xml:space="preserve"><value>Gästläge av</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Lås grupp</value></data>
+  <data name="LockOpen" xml:space="preserve"><value>Öppna gruppen ”{0}”</value></data>
+  <data name="DockLocked" xml:space="preserve"><value>Lås dockan: inget flyttas av misstag</value></data>
+  <data name="FlickLaunch" xml:space="preserve"><value>Dra med högerknappen från mitten till en ikon för att starta den</value></data>
+  <data name="DwellClick" xml:space="preserve"><value>Klick genom att vila efter tiondels sekunder (0 = av)</value></data>
+  <data name="Running" xml:space="preserve"><value>Program som körs</value></data>
+  <data name="RunningEmpty" xml:space="preserve"><value>Inget program med fönster körs.</value></data>
+  <data name="Browsers" xml:space="preserve"><value>Webbläsare och profiler</value></data>
+  <data name="BrowsersEmpty" xml:space="preserve"><value>Ingen känd webbläsare hittades.</value></data>
+  <data name="Templates" xml:space="preserve"><value>Filmallar</value></data>
+  <data name="TemplatesHint" xml:space="preserve"><value>Välj mappen med mallar</value></data>
+  <data name="TemplatesEmpty" xml:space="preserve"><value>Mallmappen är tom.</value></data>
+  <data name="ClosedApps" xml:space="preserve"><value>Nyligen stängda</value></data>
+  <data name="ClosedAppsEmpty" xml:space="preserve"><value>Inget har stängts än.</value></data>
+  <data name="OfficeRecent" xml:space="preserve"><value>Senaste Office-filer</value></data>
+  <data name="OfficeRecentEmpty" xml:space="preserve"><value>Inga Office-filer hittades.</value></data>
+  <data name="MailDraft" xml:space="preserve"><value>E-postutkast</value></data>
+  <data name="MailDraftHint" xml:space="preserve"><value>Per rad: namn; adress; ämne; text. Klick öppnar utkastet i ditt e-postprogram.</value></data>
+  <data name="SendKeys" xml:space="preserve"><value>Skicka kortkommandon</value></data>
+  <data name="SendKeysHint" xml:space="preserve"><value>Per rad namn = tangenter, till exempel ”Ny flik = Ctrl+T”. Tangenterna går till programmet längst fram.</value></data>
+  <data name="ItemMore" xml:space="preserve"><value>Fler egenskaper</value></data>
+  <data name="ItemMoreMenu" xml:space="preserve"><value>Fler egenskaper…</value></data>
+  <data name="ItemMoreHint" xml:space="preserve"><value>Mål är program, filer, mappar eller webbadresser. Tomt = som förut.</value></data>
+  <data name="CtrlTarget" xml:space="preserve"><value>Ctrl+klick öppnar</value></data>
+  <data name="MiddleTarget" xml:space="preserve"><value>Mittenklick öppnar</value></data>
+  <data name="BadgeSign" xml:space="preserve"><value>Märke på ikonen</value></data>
+  <data name="BrowserFor" xml:space="preserve"><value>Öppna med</value></data>
+  <data name="BrowserDefault" xml:space="preserve"><value>Standardwebbläsare</value></data>
+  <data name="AsUser" xml:space="preserve"><value>Kör som annan användare</value></data>
+  <data name="AsList" xml:space="preserve"><value>Öppna som lista</value></data>
+  <data name="GroupTint" xml:space="preserve"><value>Gruppfärg</value></data>
+  <data name="TintNone" xml:space="preserve"><value>Ingen</value></data>
+  <data name="GapMenu" xml:space="preserve"><value>Avdelare</value></data>
+  <data name="GapLine" xml:space="preserve"><value>Visa linje</value></data>
+  <data name="TemplateMenu" xml:space="preserve"><value>Ny docka från mall</value></data>
+  <data name="TemplateDone" xml:space="preserve"><value>Dockan ”{0}” skapad</value></data>
+  <data name="TemplateOffice" xml:space="preserve"><value>Kontor</value></data>
+  <data name="TemplateAdmin" xml:space="preserve"><value>Administration</value></data>
+  <data name="TemplateDev" xml:space="preserve"><value>Utveckling</value></data>
+  <data name="TemplateSchool" xml:space="preserve"><value>Skola och studier</value></data>
+  <data name="TemplateShow" xml:space="preserve"><value>Presentera</value></data>
+  <data name="TemplateManage" xml:space="preserve"><value>Datorhantering</value></data>
+  <data name="ShapeHoneycomb" xml:space="preserve"><value>Bikaka</value></data>
+  <data name="ShapeSquare" xml:space="preserve"><value>Kvadrat</value></data>
+  <data name="ShapeQuarter" xml:space="preserve"><value>Kvartscirkel</value></data>
+  <data name="ShapeBar" xml:space="preserve"><value>Rad</value></data>
+  <data name="HubTask" xml:space="preserve"><value>Nästa uppgift i mitten</value></data>
+  <data name="HubClick" xml:space="preserve"><value>Klick i mitten</value></data>
+  <data name="HubClickAuto" xml:space="preserve"><value>Som förut (stänger eller söker)</value></data>
+  <data name="HubClickSettings" xml:space="preserve"><value>Öppna inställningar</value></data>
+  <data name="HubWheel" xml:space="preserve"><value>Mushjulet över mitten</value></data>
+  <data name="HubWheelRotate" xml:space="preserve"><value>Vrid dockan</value></data>
+  <data name="HubWheelVolume" xml:space="preserve"><value>Volym</value></data>
+  <data name="HubImage" xml:space="preserve"><value>Egen bild i mitten</value></data>
+  <data name="GroupHover" xml:space="preserve"><value>Öppna grupper när musen vilar på dem</value></data>
+  <data name="NetSpeed" xml:space="preserve"><value>Internethastighet</value></data>
+  <data name="SpeedStart" xml:space="preserve"><value>Mät</value></data>
+  <data name="SpeedHint" xml:space="preserve"><value>Mäter hämtningen från GitHub, högst 50 MB per gång. Bara resultatet sparas.</value></data>
+  <data name="ScreenTime" xml:space="preserve"><value>Skärmtid</value></data>
+  <data name="ScreenTimeOn" xml:space="preserve"><value>Räkna skärmtid</value></data>
+  <data name="ScreenTimeClear" xml:space="preserve"><value>Ta bort allt</value></data>
+  <data name="ScreenTimeHint" xml:space="preserve"><value>Räknar bara vilket program som är främst medan du är aktiv. Siffrorna stannar på den här datorn i 60 dagar.</value></data>
+  <data name="SunMoon" xml:space="preserve"><value>Sol och måne</value></data>
+  <data name="MoonPhases" xml:space="preserve"><value>Nymåne, tilltagande skära, första kvarteret, tilltagande måne, fullmåne, avtagande måne, sista kvarteret, avtagande skära</value></data>
+  <data name="MoonLit" xml:space="preserve"><value>{0} % belyst</value></data>
+  <data name="MoonFull" xml:space="preserve"><value>Fullmåne {0}</value></data>
+  <data name="MoonNew" xml:space="preserve"><value>Nymåne {0}</value></data>
+  <data name="SunNoPlace" xml:space="preserve"><value>Solen behöver en plats: Inställningar &gt; Väder, kalender.</value></data>
+  <data name="SunNever" xml:space="preserve"><value>I dag går solen inte upp eller ner här.</value></data>
+  <data name="SunTimes" xml:space="preserve"><value>Soluppgång {0}, solnedgång {1}, daglängd {2}</value></data>
+  <data name="SunLonger" xml:space="preserve"><value>I morgon {0} minuter mer ljus</value></data>
+  <data name="SunShorter" xml:space="preserve"><value>I morgon {0} minuter mindre ljus</value></data>
+  <data name="Pollen" xml:space="preserve"><value>Pollen (Tyskland)</value></data>
+  <data name="PollenKinds" xml:space="preserve"><value>Hassel, al, ask, björk, gräs, råg, gråbo, ambrosia</value></data>
+  <data name="PollenLevels" xml:space="preserve"><value>ingen, mycket låg, låg, låg till måttlig, måttlig, måttlig till hög, hög</value></data>
+  <data name="PollenSource" xml:space="preserve"><value>Källa: Deutscher Wetterdienst (CC BY 4.0). Regionen stannar på den här datorn.</value></data>
+  <data name="Rates" xml:space="preserve"><value>Valutakurser</value></data>
+  <data name="RatesSource" xml:space="preserve"><value>Europeiska centralbankens referenskurser, 90 dagar, en gång per bankdag</value></data>
+  <data name="RainRadar" xml:space="preserve"><value>Regnradar (Tyskland)</value></data>
+  <data name="RadarAhead" xml:space="preserve"><value>prognos</value></data>
+  <data name="RadarSource" xml:space="preserve"><value>Källa: Deutscher Wetterdienst (CC BY 4.0). Hela Tyskland laddas, din plats skickas inte.</value></data>
+  <data name="WeatherPlaces" xml:space="preserve"><value>Väder på andra orter</value></data>
+  <data name="WeatherPlacesHint" xml:space="preserve"><value>En ort per rad, till exempel Lissabon. Orterna, avrundade till cirka 1 km, skickas till MET Norway när du öppnar ringen.</value></data>
+  <data name="WeatherPlacesNone" xml:space="preserve"><value>Ingen av orterna är känd.</value></data>
+  <data name="FeatureMedia" xml:space="preserve"><value>Media (spel, radio, sovtimer, röstmemo, OBS)</value></data>
+  <data name="Games" xml:space="preserve"><value>Spel</value></data>
+  <data name="GamesEmpty" xml:space="preserve"><value>Inga spel från Steam, Epic eller GOG hittades.</value></data>
+  <data name="Radio" xml:space="preserve"><value>Internetradio</value></data>
+  <data name="RadioHint" xml:space="preserve"><value>Per rad namn = stationens adress (http eller https, till exempel en MP3-ström).</value></data>
+  <data name="RadioStop" xml:space="preserve"><value>Stäng av</value></data>
+  <data name="RadioFailed" xml:space="preserve"><value>Stationen kan inte spelas.</value></data>
+  <data name="SleepTimer" xml:space="preserve"><value>Sovtimer</value></data>
+  <data name="SleepMinutes" xml:space="preserve"><value>{0} minuter</value></data>
+  <data name="SleepSet" xml:space="preserve"><value>Musiken av om {0} minuter</value></data>
+  <data name="VoiceMemo" xml:space="preserve"><value>Röstmemo</value></data>
+  <data name="MemoFolder" xml:space="preserve"><value>Röstmemon</value></data>
+  <data name="MemoOn" xml:space="preserve"><value>Spelar in, klicka igen för att spara.</value></data>
+  <data name="MemoFailed" xml:space="preserve"><value>Ingen mikrofon eller åtkomst blockerad</value></data>
+  <data name="ObsHint" xml:space="preserve"><value>OBS adress. Slå på det i OBS under Verktyg &gt; Inställningar för WebSocket-server.</value></data>
+  <data name="ObsPassword" xml:space="preserve"><value>Serverlösenord</value></data>
+  <data name="ObsPasswordHint" xml:space="preserve"><value>Sparas krypterat på den här datorn. ”-” raderar det.</value></data>
+  <data name="ObsEmpty" xml:space="preserve"><value>OBS Studio svarar inte.</value></data>
+  <data name="ObsRecord" xml:space="preserve"><value>Inspelning</value></data>
+  <data name="ObsStream" xml:space="preserve"><value>Ström</value></data>
+  <data name="LiveMusic" xml:space="preserve"><value>Musikvisualisering</value></data>
+  <data name="LiveCover" xml:space="preserve"><value>Skivomslag</value></data>
+  <data name="NoteCheck" xml:space="preserve"><value>Checklista</value></data>
+  <data name="NotePicture" xml:space="preserve"><value>Infoga bild…</value></data>
+  <data name="NotePictureDrop" xml:space="preserve"><value>Ta bort bild</value></data>
+  <data name="NoteProgram" xml:space="preserve"><value>Visa bara med {0}</value></data>
+  <data name="FeatureSafety" xml:space="preserve"><value>Säkerhet och översikt (kamera, säkerhetskontroll, egna anslutningar)</value></data>
+  <data name="CameraMic" xml:space="preserve"><value>Kamera och mikrofon</value></data>
+  <data name="Camera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="Microphone" xml:space="preserve"><value>Mikrofon</value></data>
+  <data name="CameraUsed" xml:space="preserve"><value>{0} använder kameran</value></data>
+  <data name="MicUsed" xml:space="preserve"><value>{0} använder mikrofonen</value></data>
+  <data name="CaptureNone" xml:space="preserve"><value>Ingen lyssnar eller tittar</value></data>
+  <data name="CaptureNow" xml:space="preserve"><value>just nu</value></data>
+  <data name="MicOn" xml:space="preserve"><value>Mikrofon på</value></data>
+  <data name="MicOff" xml:space="preserve"><value>Mikrofon avstängd</value></data>
+  <data name="SecurityCheck" xml:space="preserve"><value>Säkerhetskontroll</value></data>
+  <data name="CheckBad" xml:space="preserve"><value>kontrollera</value></data>
+  <data name="CheckUnknown" xml:space="preserve"><value>ingen uppgift</value></data>
+  <data name="CheckVirus" xml:space="preserve"><value>Virusskydd</value></data>
+  <data name="CheckFirewall" xml:space="preserve"><value>Brandvägg</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Windows-uppdateringar</value></data>
+  <data name="CheckUac" xml:space="preserve"><value>Kontroll av användarkonto</value></data>
+  <data name="CheckDisk" xml:space="preserve"><value>Krypterad enhet</value></data>
+  <data name="CheckSecureBoot" xml:space="preserve"><value>Secure Boot</value></data>
+  <data name="CheckHint" xml:space="preserve"><value>GirAncora visar bara det Windows själv rapporterar och ändrar inget.</value></data>
+  <data name="NetLog" xml:space="preserve"><value>Egna anslutningar</value></data>
+  <data name="NetLogHint" xml:space="preserve"><value>Varje webbserver GirAncora har kontaktat sedan start. Nätverksenheter och den korta kontrollen av dina servrar ingår inte.</value></data>
+  <data name="NetLogEmpty" xml:space="preserve"><value>Ingen anslutning sedan start.</value></data>
+  <data name="UsageStats" xml:space="preserve"><value>Användning</value></data>
+  <data name="UsageNone" xml:space="preserve"><value>Inget räknat än. Ikonen ”Mest använda” måste finnas i en docka.</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Starter från dockan; äldre räknas allt mindre. Stannar på den här datorn.</value></data>
+  <data name="DockPicture" xml:space="preserve"><value>Kopiera dockan som bild</value></data>
+  <data name="DockPictureDone" xml:space="preserve"><value>Bilden finns i urklipp</value></data>
+  <data name="DockPrint" xml:space="preserve"><value>Skriv ut dockan</value></data>
+  <data name="SafeStartQuestion" xml:space="preserve"><value>GirAncora kraschade nyligen. Återställa utseendet? Dina ikoner och dockor finns kvar.</value></data>
+  <data name="IconMaker" xml:space="preserve"><value>Skapa ikon</value></data>
+  <data name="IconMakerMenu" xml:space="preserve"><value>Skapa ikon…</value></data>
+  <data name="IconSign" xml:space="preserve"><value>Tecken eller emoji</value></data>
+  <data name="IconForm" xml:space="preserve"><value>Form</value></data>
+  <data name="IconColors" xml:space="preserve"><value>Färger</value></data>
+  <data name="IconInk" xml:space="preserve"><value>Textfärg</value></data>
+  <data name="IconRound" xml:space="preserve"><value>Rundad</value></data>
+  <data name="IconBare" xml:space="preserve"><value>Bara tecken</value></data>
+  <data name="Swing" xml:space="preserve"><value>Dockan gungar när den flyttas</value></data>
+  <data name="Orbit" xml:space="preserve"><value>Ikoner kretsar kring mitten i vila</value></data>
+  <data name="HandCursor" xml:space="preserve"><value>Handpekare över ikoner</value></data>
+  <data name="SoundFolder" xml:space="preserve"><value>Egna ljud</value></data>
+  <data name="SoundFolderPick" xml:space="preserve"><value>Välj mapp…</value></data>
+  <data name="SoundFolderHint" xml:space="preserve"><value>Mapp med open.wav, close.wav, click.wav, turn.wav, timer.wav, start.wav</value></data>
+  <data name="FeaturePlaces" xml:space="preserve"><value>Hemma, jobb, på väg (FRITZ!Box, självhjälp, Wi-Fi, upplösning)</value></data>
+  <data name="FritzOpen" xml:space="preserve"><value>Öppna gränssnitt</value></data>
+  <data name="FritzHint" xml:space="preserve"><value>Bara FRITZ!Box i ditt hemnätverk (fritz.box) tillfrågas, utan lösenord.</value></data>
+  <data name="FritzOnline" xml:space="preserve"><value>ansluten till internet</value></data>
+  <data name="FritzOffline" xml:space="preserve"><value>inte ansluten</value></data>
+  <data name="FritzSince" xml:space="preserve"><value>sedan {0} dagar, {1} tim, {2} min</value></data>
+  <data name="FritzMissing" xml:space="preserve"><value>Ingen FRITZ!Box hittades, eller så är ”statusinformation via UPnP” avstängt där.</value></data>
+  <data name="HelpDesk" xml:space="preserve"><value>Självhjälp</value></data>
+  <data name="HelpProfile" xml:space="preserve"><value>Kopiera datorprofil</value></data>
+  <data name="HelpProfileDone" xml:space="preserve"><value>Profilen finns i urklipp</value></data>
+  <data name="HelpDrives" xml:space="preserve"><value>Anslut nätverksenheter igen</value></data>
+  <data name="HelpDrivesNone" xml:space="preserve"><value>Inga nätverksenheter konfigurerade</value></data>
+  <data name="HelpDrivesDone" xml:space="preserve"><value>{0} av {1} enheter anslutna</value></data>
+  <data name="HelpPolicy" xml:space="preserve"><value>Uppdatera principer</value></data>
+  <data name="HelpPolicyDone" xml:space="preserve"><value>Principerna är aktuella</value></data>
+  <data name="HelpPolicyFailed" xml:space="preserve"><value>Principerna kunde inte uppdateras.</value></data>
+  <data name="HelpPassword" xml:space="preserve"><value>När går mitt lösenord ut?</value></data>
+  <data name="HelpPasswordLocal" xml:space="preserve"><value>Kontot tillhör ingen domän.</value></data>
+  <data name="HelpPasswordNever" xml:space="preserve"><value>Lösenordet går inte ut.</value></data>
+  <data name="HelpPasswordUntil" xml:space="preserve"><value>Giltigt till {0}, {1} dagar kvar</value></data>
+  <data name="HelpPrinters" xml:space="preserve"><value>Skrivare</value></data>
+  <data name="HelpNet" xml:space="preserve"><value>Nätverksstatus</value></data>
+  <data name="HelpRemote" xml:space="preserve"><value>Snabbhjälp</value></data>
+  <data name="HelpUser" xml:space="preserve"><value>Användare</value></data>
+  <data name="HelpModel" xml:space="preserve"><value>Enhet</value></data>
+  <data name="HelpFree" xml:space="preserve"><value>{0} av {1} GB ledigt</value></data>
+  <data name="HelpScreen" xml:space="preserve"><value>Skärm</value></data>
+  <data name="HelpUptime" xml:space="preserve"><value>Igång sedan</value></data>
+  <data name="Announcements" xml:space="preserve"><value>Meddelanden</value></data>
+  <data name="AnnounceHint" xml:space="preserve"><value>Sökväg eller https-adress till en textfil, till exempel med IT-störningar och datum. GirAncora kollar var tionde minut och meddelar nyheter.</value></data>
+  <data name="AnnounceNone" xml:space="preserve"><value>Inga meddelanden</value></data>
+  <data name="AnnounceNoText" xml:space="preserve"><value>På adressen finns en webbsida i stället för en textfil.</value></data>
+  <data name="WifiProfiles" xml:space="preserve"><value>Kända Wi-Fi-nätverk</value></data>
+  <data name="WifiEmpty" xml:space="preserve"><value>Ingen Wi-Fi-enhet eller inga kända nätverk</value></data>
+  <data name="WifiJoining" xml:space="preserve"><value>Ansluter till {0}</value></data>
+  <data name="Commute" xml:space="preserve"><value>Vägar med trafik</value></data>
+  <data name="CommuteHint" xml:space="preserve"><value>Per rad namn = start &gt; mål, till exempel ”Jobb = Köln &gt; Bonn”. Klick öppnar Google Maps i webbläsaren.</value></data>
+  <data name="ScreenMode" xml:space="preserve"><value>Upplösning och uppdateringsfrekvens</value></data>
+  <data name="ScreenModeKeep" xml:space="preserve"><value>Behålla inställningen? Tillbaka om {0} sekunder.</value></data>
+  <data name="ScreenModeYes" xml:space="preserve"><value>Behåll</value></data>
+  <data name="ScreenModeFailed" xml:space="preserve"><value>Det klarar inte skärmen.</value></data>
+  <data name="StateTravel" xml:space="preserve"><value>Reseläge (sparar ström)</value></data>
+  <data name="StateSaveLow" xml:space="preserve"><value>Spara under 20 % batteri</value></data>
+  <data name="StateLiving" xml:space="preserve"><value>Vardagsrumsläge (stort)</value></data>
+  <data name="StateOffline" xml:space="preserve"><value>Meddela offline</value></data>
+  <data name="OfflineNow" xml:space="preserve"><value>Inget nätverk</value></data>
+  <data name="OnlineAgain" xml:space="preserve"><value>Online igen</value></data>
+  <data name="ServerPause" xml:space="preserve"><value>Underhåll: kontrollera inte på 4 timmar</value></data>
+  <data name="RdpView" xml:space="preserve"><value>Anslutningens visning</value></data>
+  <data name="RdpDefault" xml:space="preserve"><value>Som i Windows</value></data>
+  <data name="RdpFull" xml:space="preserve"><value>Helskärm</value></data>
+  <data name="RdpAll" xml:space="preserve"><value>Alla skärmar</value></data>
+  <data name="LeftHanded" xml:space="preserve"><value>Vänsterhänt: öppna fönster till vänster om dockan</value></data>
+  <data name="LabelPercent" xml:space="preserve"><value>Etiketternas storlek (%)</value></data>
+  <data name="FeatureDesk" xml:space="preserve"><value>Meddelanden och möten</value></data>
+  <data name="NoticeLog" xml:space="preserve"><value>Meddelandehistorik</value></data>
+  <data name="NoticeNew" xml:space="preserve"><value>{0} nya</value></data>
+  <data name="NoticeLater" xml:space="preserve"><value>Om 15 minuter</value></data>
+  <data name="NoticeAgain" xml:space="preserve"><value>Kommer tillbaka om 15 minuter</value></data>
+  <data name="NoticeHint" xml:space="preserve"><value>GirAncoras meddelanden sedan start. Andra programs meddelanden får bara Windows läsa.</value></data>
+  <data name="OwnNotices" xml:space="preserve"><value>Visa meddelanden i dockans stil</value></data>
+  <data name="Meeting" xml:space="preserve"><value>Möte</value></data>
+  <data name="MeetingIn" xml:space="preserve"><value>om {0} min</value></data>
+  <data name="MeetingNone" xml:space="preserve"><value>Ingen händelse med tid i sikte.</value></data>
+  <data name="MeetingNote" xml:space="preserve"><value>Skapa lapp</value></data>
+  <data name="MeetingAuto" xml:space="preserve"><value>Automatiskt</value></data>
+  <data name="MeetingLayout" xml:space="preserve"><value>Ordna 5 minuter före</value></data>
+  <data name="MeetingNoLayout" xml:space="preserve"><value>Ingen layout</value></data>
+  <data name="MeetingHide" xml:space="preserve"><value>Presentationsläge under onlinemöten</value></data>
+  <data name="MeetingGap" xml:space="preserve"><value>Varna när händelser följer utan paus</value></data>
+  <data name="MeetingTight" xml:space="preserve"><value>Knappt någon paus efteråt</value></data>
+  <data name="MeetingTightText" xml:space="preserve"><value>Slutar {0}, nästa kl. {1}: {2}</value></data>
+  <data name="SnapZones" xml:space="preserve"><value>Ordna fönster</value></data>
+  <data name="ZoneLeft" xml:space="preserve"><value>Vänster halva</value></data>
+  <data name="ZoneRight" xml:space="preserve"><value>Höger halva</value></data>
+  <data name="ZoneThird1" xml:space="preserve"><value>Vänster tredjedel</value></data>
+  <data name="ZoneThird2" xml:space="preserve"><value>Mittersta tredjedelen</value></data>
+  <data name="ZoneThird3" xml:space="preserve"><value>Höger tredjedel</value></data>
+  <data name="ZoneMiddle" xml:space="preserve"><value>Mitten</value></data>
+  <data name="ZoneTop" xml:space="preserve"><value>Överst</value></data>
+  <data name="ZoneBottom" xml:space="preserve"><value>Nederst</value></data>
+  <data name="ZoneTile" xml:space="preserve"><value>Alla sida vid sida</value></data>
+  <data name="ZoneStack" xml:space="preserve"><value>Alla överlappande</value></data>
+  <data name="ZoneBack" xml:space="preserve"><value>Föregående placering</value></data>
+  <data name="CopyPath" xml:space="preserve"><value>Kopiera sökväg</value></data>
+  <data name="Checksum" xml:space="preserve"><value>Kontrollsumma</value></data>
+  <data name="ChecksumDone" xml:space="preserve"><value>SHA-256 kopierad</value></data>
+  <data name="ChecksumCompare" xml:space="preserve"><value>Jämför med…</value></data>
+  <data name="ChecksumSame" xml:space="preserve"><value>stämmer</value></data>
+  <data name="ChecksumDifferent" xml:space="preserve"><value>stämmer inte</value></data>
+  <data name="MailFiles" xml:space="preserve"><value>Skicka med e-post</value></data>
+  <data name="MailFilesPaste" xml:space="preserve"><value>Filerna finns i urklipp: bifoga dem i det nya brevet med Ctrl+V.</value></data>
+  <data name="PdfTool" xml:space="preserve"><value>Slå ihop och dela PDF</value></data>
+  <data name="PdfHint" xml:space="preserve"><value>Dra PDF-filer hit eller till ikonen. Allt sker på den här datorn, originalen rörs inte.</value></data>
+  <data name="PdfMerge" xml:space="preserve"><value>Slå ihop alla…</value></data>
+  <data name="PdfPages" xml:space="preserve"><value>Sidor</value></data>
+  <data name="PdfTake" xml:space="preserve"><value>Plocka ut…</value></data>
+  <data name="PdfLocked" xml:space="preserve"><value>PDF-filen är lösenordsskyddad.</value></data>
+  <data name="PdfBroken" xml:space="preserve"><value>PDF-filen är skadad eller så finns inte sidorna.</value></data>
+  <data name="DoorUnknown" xml:space="preserve"><value>Jag känner inte till det kommandot</value></data>
+  <data name="DoorMissing" xml:space="preserve"><value>Inte i dockan: {0}</value></data>
+  <data name="DoorQuestion" xml:space="preserve"><value>En länk vill starta något från dockan:\n\n{0}\n\nStarta?</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>Tillåt girancora://-länkar</value></data>
+  <data name="SelfTest" xml:space="preserve"><value>Självtest</value></data>
+  <data name="SelfTestHint" xml:space="preserve"><value>Kontrollerar GirAncora på den här datorn. Inget skickas.</value></data>
+  <data name="TestSystem" xml:space="preserve"><value>{0}, .NET {1}</value></data>
+  <data name="TestScreens" xml:space="preserve"><value>Skärmar: {0}</value></data>
+  <data name="TestFolder" xml:space="preserve"><value>Datamappen är skrivbar: {0}</value></data>
+  <data name="TestConfig" xml:space="preserve"><value>Sparad docka läsbar</value></data>
+  <data name="TestBackups" xml:space="preserve"><value>Säkerhetskopior: {0}</value></data>
+  <data name="TestTargets" xml:space="preserve"><value>Posternas mål: {0}</value></data>
+  <data name="TestAllFound" xml:space="preserve"><value>alla hittade</value></data>
+  <data name="TestKeys" xml:space="preserve"><value>Kortkommandon som används av andra: {0}</value></data>
+  <data name="TestAllFree" xml:space="preserve"><value>inga</value></data>
+  <data name="TestErrors" xml:space="preserve"><value>Fel de senaste 7 dagarna: {0}</value></data>
+  <data name="TestMemory" xml:space="preserve"><value>Minne: {0} MB, en bild på {1} ms</value></data>
+  <data name="TestStart" xml:space="preserve"><value>Startar med Windows: {0}</value></data>
+  <data name="TestYes" xml:space="preserve"><value>ja</value></data>
+  <data name="TestNo" xml:space="preserve"><value>nej</value></data>
+  <data name="TestLinks" xml:space="preserve"><value>girancora://-länkar är registrerade</value></data>
+  <data name="Journal" xml:space="preserve"><value>Skriv en felsökningslogg i 24 timmar</value></data>
+  <data name="JournalHint" xml:space="preserve"><value>Stannar på den här datorn och nämner inga program, filer eller uppgifter. ”Rapportera problem” visar den innan du skickar något.</value></data>
+  <data name="Extensions" xml:space="preserve"><value>Tillägg</value></data>
+  <data name="ExtensionsEmpty" xml:space="preserve"><value>Inga data. Högerklicka &gt; ”Konfigurera…” öppnar mappen med ett exempel.</value></data>
+  <data name="ExtensionBroken" xml:space="preserve"><value>{0}.json kan inte läsas</value></data>
+  <data name="ExtensionQuestion" xml:space="preserve"><value>”{0}” vill öppna:\n\n{1}\n\nÖppna?</value></data>
+  <data name="AdoptMenu" xml:space="preserve"><value>Hämta från aktivitetsfältet, Start-menyn…</value></data>
+  <data name="Adopt" xml:space="preserve"><value>Hämta program</value></data>
+  <data name="AdoptHint" xml:space="preserve"><value>Kopierar genvägarna till dockan; aktivitetsfältet och Start-menyn ändras inte. För ett annat dockprogram väljer du mappen med dess genvägar.</value></data>
+  <data name="AdoptSources" xml:space="preserve"><value>Aktivitetsfältet;Start-menyn;Skrivbordet;Välj mapp…</value></data>
+  <data name="AdoptNone" xml:space="preserve"><value>Här finns inga genvägar.</value></data>
+  <data name="AdoptAdd" xml:space="preserve"><value>Hämta</value></data>
+  <data name="TaskRank" xml:space="preserve"><value>Prioritet</value></data>
+  <data name="TaskRanks" xml:space="preserve"><value>Ingen;Hög;Medel;Låg</value></data>
+  <data name="TaskSteps" xml:space="preserve"><value>Steg</value></data>
+  <data name="TaskStepNew" xml:space="preserve"><value>Nytt steg</value></data>
+  <data name="TaskStepHint" xml:space="preserve"><value>Del tar bort det markerade steget.</value></data>
+  <data name="TaskNotes" xml:space="preserve"><value>Anteckning</value></data>
+  <data name="TaskListColor" xml:space="preserve"><value>Listans färg…</value></data>
+  <data name="TaskListNoColor" xml:space="preserve"><value>Ta bort färg</value></data>
+  <data name="TopicTour" xml:space="preserve"><value>Nyheter efter tema</value></data>
+  <data name="TopicOn" xml:space="preserve"><value>Slå på det här temat</value></data>
+  <data name="TopicAdd" xml:space="preserve"><value>Lägg passande ikoner som grupp i dockan</value></data>
+  <data name="TopicLooks" xml:space="preserve"><value>Över 100 nya designer</value></data>
+  <data name="TopicLooksText" xml:space="preserve"><value>Gamla system, städer på natten, material, årstider. Fönster och menyer följer med om du vill. Finns under Inställningar &gt; Utseende.</value></data>
+  <data name="TopicSearch" xml:space="preserve"><value>Sök med kommandon</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Skriv bara: ”timer 5 te”, ”anteckning mjölk”, ”g väder” för webbsökning eller ”:skratt” för en emoji.</value></data>
+  <data name="TopicSound" xml:space="preserve"><value>Ljud och skärm</value></data>
+  <data name="TopicSoundText" xml:space="preserve"><value>Volym per program, byt utenhet, läs text från skärmen, gör fönster genomskinliga.</value></data>
+  <data name="TopicTools" xml:space="preserve"><value>Små hjälpare</value></data>
+  <data name="TopicToolsText" xml:space="preserve"><value>QR-koder, tidtagarur, lösenord, omvandlare, förstoringsglas, färgpalett, fusklappar med mera, allt utan internet.</value></data>
+  <data name="TopicDay" xml:space="preserve"><value>Din dag</value></data>
+  <data name="TopicDayText" xml:space="preserve"><value>Dagsring, vanor, tid per projekt, glosekort, paket, avtal med frister.</value></data>
+  <data name="TopicRings" xml:space="preserve"><value>Fler ringar och former</value></data>
+  <data name="TopicRingsText" xml:space="preserve"><value>Program som körs, webbläsare med profiler, nyligen stängda. Dockan kan också vara bikaka, rutnät, kvartscirkel eller rad.</value></data>
+  <data name="TopicMedia" xml:space="preserve"><value>Media och lappar</value></data>
+  <data name="TopicMediaText" xml:space="preserve"><value>Radio, spel, OBS, sovtimer. Lappar kan ha bockar, bilder och ett fast program.</value></data>
+  <data name="TopicDesk" xml:space="preserve"><value>Meddelanden och möten</value></data>
+  <data name="TopicDeskText" xml:space="preserve"><value>Meddelandehistorik, förbered möten, lägg fönster på halvor och tredjedelar.</value></data>
+  <data name="TopicPresent" xml:space="preserve"><value>Presentera och gäster</value></data>
+  <data name="TopicPresentText" xml:space="preserve"><value>Rita på skärmen, strålkastare, visa tangenter, stor nedräkning, gästläge och låsta grupper.</value></data>
+  <data name="TopicTech" xml:space="preserve"><value>Teknik</value></data>
+  <data name="TopicTechText" xml:space="preserve"><value>Tjänster, portar, nätverk, GitHub, Docker, WSL och egna data från JSON-filer.</value></data>
+  <data name="TopicSafety" xml:space="preserve"><value>Säkerhet</value></data>
+  <data name="TopicSafetyText" xml:space="preserve"><value>Vem som använder kamera och mikrofon, säkerhetsöversikt, varje anslutning GirAncora gör, panikknapp.</value></data>
+  <data name="TopicPlaces" xml:space="preserve"><value>Hemma, jobbet, på väg</value></data>
+  <data name="TopicPlacesText" xml:space="preserve"><value>FRITZ!Box, självhjälp för kollegor, meddelanden, Wi-Fi-profiler, vägen till jobbet, byt upplösning.</value></data>
+  <data name="TopicLinks" xml:space="preserve"><value>Länkar och kommandon</value></data>
+  <data name="TopicLinksText" xml:space="preserve"><value>Andra program och webbsidor kan visa dockan eller ställa en timer. Innan en länk startar något tillfrågas du.</value></data>
+  <data name="ItemExplorer" xml:space="preserve"><value>Utforskaren</value></data>
+  <data name="ItemNotepad" xml:space="preserve"><value>Anteckningar</value></data>
+  <data name="ItemCalculator" xml:space="preserve"><value>Kalkylatorn</value></data>
+  <data name="ItemTaskManager" xml:space="preserve"><value>Aktivitetshanteraren</value></data>
+  <data name="ItemCmd" xml:space="preserve"><value>Kommandotolken</value></data>
+  <data name="ItemRemoteDesktop" xml:space="preserve"><value>Fjärrskrivbord</value></data>
+  <data name="ItemServerManager" xml:space="preserve"><value>Serverhanteraren</value></data>
+  <data name="ItemAdministration" xml:space="preserve"><value>Administration</value></data>
+  <data name="ItemComputerManagement" xml:space="preserve"><value>Datorhantering</value></data>
+  <data name="ItemServices" xml:space="preserve"><value>Tjänster</value></data>
+  <data name="ItemEventViewer" xml:space="preserve"><value>Loggboken</value></data>
+  <data name="ItemDeviceManager" xml:space="preserve"><value>Enhetshanteraren</value></data>
+  <data name="ItemDiskManagement" xml:space="preserve"><value>Diskhantering</value></data>
+  <data name="ItemRegistry" xml:space="preserve"><value>Registereditorn</value></data>
+  <data name="ItemControlPanel" xml:space="preserve"><value>Kontrollpanelen</value></data>
+  <data name="ItemDesktop" xml:space="preserve"><value>Skrivbord</value></data>
+  <data name="ItemDocuments" xml:space="preserve"><value>Dokument</value></data>
+</root>

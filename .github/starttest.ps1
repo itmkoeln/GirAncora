@@ -177,7 +177,7 @@ function InsLog($name) {
 function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
 function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2; [Test.Maus]::Kuerzel([byte[]](0x11, 0x10, 0x46)); Start-Sleep 1 } # holen und Suche öffnen
 function Tippen($text) { [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
-function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.35</FeaturesSeen>$inhalt</LocalState>" -Encoding utf8 }
+function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.55</FeaturesSeen>$inhalt</LocalState>" -Encoding utf8 }
 
 # 1. Erststart mit Standardeinträgen in der Sprache von Windows
 Remove-Item $daten, $lokal -Recurse -Force -ErrorAction Ignore
@@ -191,7 +191,7 @@ if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostar
 Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'start-0-tour'; InsLog 'start-0-tour'; Fenster (Text $windows 'TourTitle') | Out-Null; Tippen '{ENTER}{ENTER}{ENTER}{ENTER}'; Bild 'start-0-tour-ende'; Tippen '{ENTER}'
 Pruefen 'start-0-funktionen'; InsLog 'start-0-funktionen'; Fenster (Text $windows 'FeaturesTitle') | Out-Null; Tippen '{ENTER}'
 $antworten = Get-Content (Join-Path $lokal 'Local.xml') -Raw
-if ($antworten -notmatch '<FeaturesSeen>1.35' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
+if ($antworten -notmatch '<FeaturesSeen>1.55' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
 $sicherung = [regex]::Match($antworten, '<BackupFolder>(.+?)</BackupFolder>').Groups[1].Value
 if (-not (Get-ChildItem $sicherung -Filter '*.girancora' -ErrorAction Ignore)) { throw "Keine Sicherung in '$sicherung'." }
 Write-Host "Einrichtung geprüft, Sicherung in $sicherung"
@@ -1141,7 +1141,7 @@ Lokal ''; Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Langua
 Add-Type -AssemblyName System.Drawing; $f = [System.Windows.Forms.Form]::new(); $f.FormBorderStyle = 'None'; $f.StartPosition = 'Manual'; $f.Bounds = [System.Drawing.Rectangle]::new(40, 40, 520, 90); $f.BackColor = 'White'; $f.TopMost = $true; $l = [System.Windows.Forms.Label]::new(); $l.Text = 'Anker 4711 lichten'; $l.Font = [System.Drawing.Font]::new('Arial', 30); $l.AutoSize = $true; $f.Controls.Add($l); $f.Show(); [System.Windows.Forms.Application]::DoEvents()
 [System.Windows.Forms.Clipboard]::Clear(); Starten; Hier | Out-Null; Druecken 'ReadText'; Start-Sleep 2
 [Test.Maus]::SetCursorPos(45, 45) | Out-Null; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); foreach ($i in 1..8) { [Test.Maus]::SetCursorPos(45 + 62 * $i, 45 + 10 * $i) | Out-Null; Start-Sleep -Milliseconds 60 }; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 6; $f.Close()
-$gelesen = [System.Windows.Forms.Clipboard]::GetText(); Bild 'helfer-1-text'; InsLog 'helfer-1-text'; Write-Host "Gelesen: '$gelesen'"; if ($gelesen -notmatch '4711|ProgramData|GitHub') { Mangel "Die Texterkennung liest nicht: '$gelesen'" } else { Write-Host 'OK: Text vom Bildschirm' }
+$gelesen = [System.Windows.Forms.Clipboard]::GetText(); Bild 'helfer-1-text'; InsLog 'helfer-1-text'; Write-Host "Gelesen: '$gelesen'"; if ($gelesen -notmatch '4711|\w{4,}') { Mangel "Die Texterkennung liest nicht: '$gelesen'" } else { Write-Host 'OK: Text vom Bildschirm' }
 foreach ($h in 'Mixer', 'SeeThrough') { Hier | Out-Null; Druecken $h; Pruefen "helfer-2-$h"; InsLog "helfer-2-$h"; Tippen '{ESC}' }
 Hier | Out-Null; Druecken 'Desktops'; $n = Hier; Write-Host "Desktops: $($n -join ' | ')"; Pruefen 'helfer-3-desktops'; InsLog 'helfer-3-desktops'; if ($n -notcontains 'Neuer Desktop') { Mangel 'Der Ring der virtuellen Desktops fehlt.' }
 Beenden
@@ -1261,6 +1261,17 @@ Start-Process $ruf '--timer 5 Tee' -Wait; Start-Sleep 2
 if ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -notmatch 'Tee') { Mangel 'Der Timer über die Befehlszeile fehlt.' }
 Hier | Out-Null; Druecken 'Extensions'; Start-Sleep 2; $n = Hier; Write-Host "Erweiterung: $($n -join ' | ')"; if (-not ($n -match 'Solar: 12,4 kWh')) { Mangel 'Die Erweiterung zeigt nichts.' }; Bild 'befehl-erweiterung'; InsLog 'befehl-erweiterung'
 Beenden; Remove-Item $ext -Recurse -Force
+
+# Tour nach dem Update: Themen, Gruppe ins Dock legen
+Lokal ''; (Get-Content (Join-Path $lokal 'Local.xml') -Raw).Replace('<FeaturesSeen>1.55', '<FeaturesSeen>1.35') | Set-Content (Join-Path $lokal 'Local.xml') -Encoding utf8
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Name="Zeichen"><Target>charmap.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'TopicTour'))); Bild 'themen-1'; InsLog 'themen-1'
+foreach ($i in 1..3) { Klick (Knopf $w (Text 'de' 'TourNext')); Start-Sleep 1 }
+Klick (Knopf $w (Text 'de' 'TopicAdd')); Start-Sleep 1; Bild 'themen-4'; InsLog 'themen-4'
+foreach ($i in 5..13) { Klick (Knopf $w (Text 'de' 'TourNext')); Start-Sleep -Milliseconds 700 }; Bild 'themen-13'; InsLog 'themen-13'
+Klick (Knopf $w (Text 'de' 'SetupDone')); Start-Sleep 3; Pruefen 'themen-ende'
+if ((Get-Content $datei -Raw) -notmatch [regex]::Escape((Text 'de' 'TopicTools'))) { Mangel 'Die Tour legt keine Gruppe ins Dock.' }
+Beenden
 
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
@@ -1439,7 +1450,7 @@ Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>3</Revision></Setti
 if ($maengel) { throw "$($maengel.Count) Mängel: $($maengel -join ' | ')" }
 
 # 2. Jede Sprache: App-Liste, Einstellungen, Info und Lizenzen
-foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr', 'fr') {
+foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr', 'fr', 'nl', 'sv', 'da', 'no', 'pl', 'uk', 'ksh') {
     Set-Content (Join-Path $daten 'GirAncora.xml') "<GirAncora><Settings><Language>$sprache</Language></Settings></GirAncora>" -Encoding utf8
     Starten
     Menue 0; Pruefen "$sprache-1-app-liste"

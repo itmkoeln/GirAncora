@@ -1,0 +1,1782 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppRunning" xml:space="preserve"><value>GirAncora kjører</value></data>
+  <data name="AppRunningText" xml:space="preserve"><value>Åpne med {0} eller med dette ikonet.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Uventet feil:</value></data>
+  <data name="ShowDock" xml:space="preserve"><value>Vis dokken</value></data>
+  <data name="SettingsMenu" xml:space="preserve"><value>Innstillinger…</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>GirAncora – Innstillinger</value></data>
+  <data name="OpenDataFolder" xml:space="preserve"><value>Åpne datamappen</value></data>
+  <data name="Exit" xml:space="preserve"><value>Avslutt</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Avslutt GirAncora</value></data>
+  <data name="AboutMenu" xml:space="preserve"><value>Om og lisenser…</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Om og lisenser</value></data>
+  <data name="HotkeyTakenTitle" xml:space="preserve"><value>Snarveien er allerede i bruk</value></data>
+  <data name="HotkeyTaken" xml:space="preserve"><value>{0} brukes allerede av et annet program. Endre det i innstillingene.</value></data>
+  <data name="ConfigFromBackup" xml:space="preserve"><value>Konfigurasjonen kunne ikke leses. Siste sikkerhetskopi ble lastet inn.</value></data>
+  <data name="ConfigReset" xml:space="preserve"><value>Konfigurasjonen kunne ikke leses. Dokken starter med standardelementer; den gamle filen ligger i datamappen som "{0}".</value></data>
+  <data name="ConfigSaveFailed" xml:space="preserve"><value>Konfigurasjonen kunne ikke lagres.</value></data>
+  <data name="Transparency" xml:space="preserve"><value>Gjennomsiktighet</value></data>
+  <data name="ShowAllInExplorer" xml:space="preserve"><value>Vis alle i Filutforsker</value></data>
+  <data name="OneLevelUp" xml:space="preserve"><value>Ett nivå opp</value></data>
+  <data name="DropFilesHere" xml:space="preserve"><value>Dra filer hit</value></data>
+  <data name="AddFailed" xml:space="preserve"><value>"{0}" kunne ikke legges til.</value></data>
+  <data name="Open" xml:space="preserve"><value>Åpne</value></data>
+  <data name="RunAsAdmin" xml:space="preserve"><value>Kjør som administrator</value></data>
+  <data name="ShowInExplorer" xml:space="preserve"><value>Vis i Filutforsker</value></data>
+  <data name="ChangeIcon" xml:space="preserve"><value>Bytt ikon…</value></data>
+  <data name="PropertiesMenu" xml:space="preserve"><value>Egenskaper…</value></data>
+  <data name="Properties" xml:space="preserve"><value>Egenskaper</value></data>
+  <data name="Remove" xml:space="preserve"><value>Fjern</value></data>
+  <data name="AddAppMenu" xml:space="preserve"><value>Installert app…</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Legg til installert app</value></data>
+  <data name="AddFileMenu" xml:space="preserve"><value>Fil eller program…</value></data>
+  <data name="AddFile" xml:space="preserve"><value>Legg til fil eller program</value></data>
+  <data name="AddFolderMenu" xml:space="preserve"><value>Mappe…</value></data>
+  <data name="AddUrlMenu" xml:space="preserve"><value>Nettadresse…</value></data>
+  <data name="AddUrl" xml:space="preserve"><value>Legg til nettadresse</value></data>
+  <data name="NewGroupMenu" xml:space="preserve"><value>Gruppe…</value></data>
+  <data name="NewGroup" xml:space="preserve"><value>Ny gruppe</value></data>
+  <data name="Group" xml:space="preserve"><value>Gruppe</value></data>
+  <data name="Hide" xml:space="preserve"><value>Skjul</value></data>
+  <data name="LiveFolderHint" xml:space="preserve"><value>Innholdet i mappen vises i dokken og er alltid oppdatert.</value></data>
+  <data name="RemoveGroupQuestion" xml:space="preserve"><value>Fjerne gruppen "{0}" ({1} elementer) fra dokken?</value></data>
+  <data name="RemoveQuestion" xml:space="preserve"><value>Fjerne "{0}" fra dokken?</value></data>
+  <data name="RemoveNote" xml:space="preserve"><value>Selve filene og programmene beholdes.</value></data>
+  <data name="NoTarget" xml:space="preserve"><value>Det er ikke angitt noe mål for "{0}".</value></data>
+  <data name="StartFailed" xml:space="preserve"><value>"{0}" kunne ikke startes.</value></data>
+  <data name="PickIconTitle" xml:space="preserve"><value>Velg et ikon for "{0}"</value></data>
+  <data name="FilterIcons" xml:space="preserve"><value>Ikoner, bilder og programmer</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>Alle filer</value></data>
+  <data name="FilterPrograms" xml:space="preserve"><value>Programmer</value></data>
+  <data name="FilterImages" xml:space="preserve"><value>Bilder</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Add" xml:space="preserve"><value>Legg til</value></data>
+  <data name="Name" xml:space="preserve"><value>Navn</value></data>
+  <data name="Folder" xml:space="preserve"><value>Mappe</value></data>
+  <data name="Target" xml:space="preserve"><value>Mål</value></data>
+  <data name="Arguments" xml:space="preserve"><value>Argumenter</value></data>
+  <data name="WorkingFolder" xml:space="preserve"><value>Arbeidsmappe</value></data>
+  <data name="CustomIcon" xml:space="preserve"><value>Eget ikon</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Kjør alltid som administrator</value></data>
+  <data name="IconHint" xml:space="preserve"><value>Uten eget ikon brukes programmets største ikon.</value></data>
+  <data name="EnterTarget" xml:space="preserve"><value>Angi et mål.</value></data>
+  <data name="AppPickerHint" xml:space="preserve"><value>Søk og velg én eller flere apper (Ctrl+klikk):</value></data>
+  <data name="AppPickerEmpty" xml:space="preserve"><value>Windows ga ingen appliste. Bruk "Legg til fil eller program".</value></data>
+  <data name="PageLook" xml:space="preserve"><value>Utseende</value></data>
+  <data name="PageLayout" xml:space="preserve"><value>Oppsett</value></data>
+  <data name="PageControl" xml:space="preserve"><value>Betjening</value></data>
+  <data name="Language" xml:space="preserve"><value>Språk</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>Som Windows</value></data>
+  <data name="Shape" xml:space="preserve"><value>Form</value></data>
+  <data name="ShapeCircle" xml:space="preserve"><value>Sirkel</value></data>
+  <data name="ShapeEllipse" xml:space="preserve"><value>Oval</value></data>
+  <data name="ShapeSpiral" xml:space="preserve"><value>Spiral</value></data>
+  <data name="IconSize" xml:space="preserve"><value>Ikonstørrelse (px)</value></data>
+  <data name="InnerRadius" xml:space="preserve"><value>Indre radius (px)</value></data>
+  <data name="IconSpacing" xml:space="preserve"><value>Avstand mellom ikoner (px)</value></data>
+  <data name="RingSpacing" xml:space="preserve"><value>Avstand mellom ringer (px)</value></data>
+  <data name="OvalWidth" xml:space="preserve"><value>Ovalens bredde (%)</value></data>
+  <data name="CounterRotate" xml:space="preserve"><value>Drei annenhver ring motsatt vei</value></data>
+  <data name="Colors" xml:space="preserve"><value>Farger</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Mørk</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Lys</value></data>
+  <data name="ThemeCustom" xml:space="preserve"><value>Egne farger</value></data>
+  <data name="CustomBackground" xml:space="preserve"><value>Egen bakgrunn</value></data>
+  <data name="CustomAccent" xml:space="preserve"><value>Egen aksentfarge</value></data>
+  <data name="BackgroundImage" xml:space="preserve"><value>Bakgrunnsbilde</value></data>
+  <data name="Labels" xml:space="preserve"><value>Etiketter</value></data>
+  <data name="LabelsHover" xml:space="preserve"><value>Når musen er over</value></data>
+  <data name="Always" xml:space="preserve"><value>Alltid</value></data>
+  <data name="Never" xml:space="preserve"><value>Aldri</value></data>
+  <data name="CheckContrast" xml:space="preserve"><value>Kontroller lesbarheten mot bakgrunnen</value></data>
+  <data name="Animations" xml:space="preserve"><value>Animasjoner (alltid av via Eksternt skrivebord)</value></data>
+  <data name="KeyCtrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="KeyShift" xml:space="preserve"><value>Skift</value></data>
+  <data name="KeySpace" xml:space="preserve"><value>Mellomrom</value></data>
+  <data name="MiddleButton" xml:space="preserve"><value>Midterste museknapp</value></data>
+  <data name="DoNotUse" xml:space="preserve"><value>Ikke bruk</value></data>
+  <data name="OpensDock" xml:space="preserve"><value>Åpner dokken</value></data>
+  <data name="CtrlOpensDock" xml:space="preserve"><value>Åpner dokken med Ctrl</value></data>
+  <data name="ScreenEdge" xml:space="preserve"><value>Skjermkant</value></data>
+  <data name="EdgeLeft" xml:space="preserve"><value>Venstre</value></data>
+  <data name="EdgeRight" xml:space="preserve"><value>Høyre</value></data>
+  <data name="EdgeTop" xml:space="preserve"><value>Øverst</value></data>
+  <data name="EdgeBottom" xml:space="preserve"><value>Nederst</value></data>
+  <data name="EdgeAny" xml:space="preserve"><value>Alle kanter</value></data>
+  <data name="HideAfterLaunch" xml:space="preserve"><value>Skjul etter start av et program</value></data>
+  <data name="HideOnClickOutside" xml:space="preserve"><value>Skjul ved klikk utenfor</value></data>
+  <data name="KeepOnScreen" xml:space="preserve"><value>Hold alltid helt på skjermen</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Start med Windows</value></data>
+  <data name="AutostartFailed" xml:space="preserve"><value>Oppstartsinnstillingen kunne ikke endres:</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Snarveien som åpner dokken, virker overalt i Windows og trenger derfor Ctrl, Alt eller Win. Bare funksjonstaster virker alene.</value></data>
+  <data name="KeepInFront" xml:space="preserve"><value>Hold fremst</value></data>
+  <data name="KeepBehind" xml:space="preserve"><value>Hold i bakgrunnen (bak vinduer)</value></data>
+  <data name="Layer" xml:space="preserve"><value>Lag</value></data>
+  <data name="LayerFront" xml:space="preserve"><value>Over alle vinduer</value></data>
+  <data name="LayerDesktop" xml:space="preserve"><value>På skrivebordet, bak vinduer</value></data>
+  <data name="PageShortcuts" xml:space="preserve"><value>Snarveier</value></data>
+  <data name="OpenAt" xml:space="preserve"><value>Åpne dokken</value></data>
+  <data name="OpenAtLast" xml:space="preserve"><value>På siste plassering</value></data>
+  <data name="OpenAtMouse" xml:space="preserve"><value>Ved musepekeren</value></data>
+  <data name="OpenAtCenter" xml:space="preserve"><value>Midt på skjermen</value></data>
+  <data name="ShowAtStartup" xml:space="preserve"><value>Vis straks når Windows starter</value></data>
+  <data name="ActionToggleDock" xml:space="preserve"><value>Åpne/lukk dokken (overalt)</value></data>
+  <data name="ActionRotateLeft" xml:space="preserve"><value>Drei mot venstre</value></data>
+  <data name="ActionRotateRight" xml:space="preserve"><value>Drei mot høyre</value></data>
+  <data name="ActionNextIcon" xml:space="preserve"><value>Neste ikon</value></data>
+  <data name="ActionPreviousIcon" xml:space="preserve"><value>Forrige ikon</value></data>
+  <data name="ActionStart" xml:space="preserve"><value>Start</value></data>
+  <data name="ActionStartAsAdmin" xml:space="preserve"><value>Start som administrator</value></data>
+  <data name="ActionBack" xml:space="preserve"><value>Tilbake/lukk</value></data>
+  <data name="ActionEdit" xml:space="preserve"><value>Egenskaper</value></data>
+  <data name="ActionRemove" xml:space="preserve"><value>Fjern</value></data>
+  <data name="ActionSettings" xml:space="preserve"><value>Åpne innstillinger</value></data>
+  <data name="PressKeys" xml:space="preserve"><value>Trykk på taster…</value></data>
+  <data name="ShortcutsReset" xml:space="preserve"><value>Gjenopprett standard</value></data>
+  <data name="ShortcutTwice" xml:space="preserve"><value>{0} er tilordnet to ganger: «{1}» og «{2}».</value></data>
+  <data name="ShortcutTypesText" xml:space="preserve"><value>{0} trengs for å søke i dokken. Kombiner med Ctrl eller Alt for «{1}».</value></data>
+  <data name="KeyEnter" xml:space="preserve"><value>Enter</value></data>
+  <data name="KeyDelete" xml:space="preserve"><value>Del</value></data>
+  <data name="KeyPageUp" xml:space="preserve"><value>Page Up</value></data>
+  <data name="KeyPageDown" xml:space="preserve"><value>Page Down</value></data>
+  <data name="AboutHeading" xml:space="preserve"><value>Om GirAncora</value></data>
+  <data name="AboutComponents" xml:space="preserve"><value>{0} tredjepartskomponenter</value></data>
+  <data name="AboutCount" xml:space="preserve"><value>{0} / {1} komponenter</value></data>
+  <data name="AboutIntro" xml:space="preserve"><value>GirAncora er fri programvare under MIT-lisensen. For følgende tredjepartskomponenter gjelder opphavspersonenes åpne lisenser.</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Versjonshistorikk</value></data>
+  <data name="TabLicenses" xml:space="preserve"><value>Tredjepartslisenser</value></data>
+  <data name="FilterAllChip" xml:space="preserve"><value>Alle</value></data>
+  <data name="CategoryMain" xml:space="preserve"><value>Hovedkomponenter</value></data>
+  <data name="CategoryLibrary" xml:space="preserve"><value>Inngår i .NET</value></data>
+  <data name="SearchComponents" xml:space="preserve"><value>Navn, opphavsperson eller lisens</value></data>
+  <data name="NothingFound" xml:space="preserve"><value>Ingenting funnet</value></data>
+  <data name="Changes" xml:space="preserve"><value>{0} endringer</value></data>
+  <data name="DescRuntime" xml:space="preserve"><value>Kjøremiljøet GirAncora kjører på.</value></data>
+  <data name="DescDesktop" xml:space="preserve"><value>Windows Forms: vinduer, dialoger og menyer.</value></data>
+  <data name="DescInno" xml:space="preserve"><value>Installasjons- og avinstallasjonsprogram.</value></data>
+  <data name="DescLibrary" xml:space="preserve"><value>Del av {0}.</value></data>
+  <data name="SwitchToWindow" xml:space="preserve"><value>Bytt til vinduet for programmer som kjører</value></data>
+  <data name="HideInFullscreen" xml:space="preserve"><value>Skjul i fullskjerm (presentasjon, video)</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Åpne ny</value></data>
+  <data name="AddToDock" xml:space="preserve"><value>Legg til i dokken</value></data>
+  <data name="PinOffer" xml:space="preserve"><value>Feste {0}?</value></data>
+  <data name="GroupMenu" xml:space="preserve"><value>Grupper elementer…</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Grupper elementer</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>Disse elementene legges i gruppen:</value></data>
+  <data name="GroupNeedsTwo" xml:space="preserve"><value>Merk av minst to elementer.</value></data>
+  <data name="SortFolders" xml:space="preserve"><value>Mapper</value></data>
+  <data name="SortWeb" xml:space="preserve"><value>Web</value></data>
+  <data name="SortTools" xml:space="preserve"><value>Verktøy</value></data>
+  <data name="SortDocuments" xml:space="preserve"><value>Dokumenter</value></data>
+  <data name="FullTitle" xml:space="preserve"><value>Dokken begynner å bli full</value></data>
+  <data name="FullText" xml:space="preserve"><value>Det er nå {0} elementer her. For å finne dem raskt kan du endre noe:</value></data>
+  <data name="FullGroup" xml:space="preserve"><value>Grupper elementer</value></data>
+  <data name="FullEnlarge" xml:space="preserve"><value>Gjør sirkelen større</value></data>
+  <data name="FullLeave" xml:space="preserve"><value>La det være</value></data>
+  <data name="DataMenu" xml:space="preserve"><value>Data og sikkerhetskopi…</value></data>
+  <data name="DataTitle" xml:space="preserve"><value>Data og sikkerhetskopi</value></data>
+  <data name="DataFolder" xml:space="preserve"><value>Datamappe</value></data>
+  <data name="DataFolderHint" xml:space="preserve"><value>Her lagres elementer og innstillinger. I OneDrive eller på en nettverksstasjon deler flere PC-er samme dokk.</value></data>
+  <data name="DataFolderPortable" xml:space="preserve"><value>Bærbar modus: alt lagres ved siden av programmet.</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Endre…</value></data>
+  <data name="Backup" xml:space="preserve"><value>Automatisk sikkerhetskopi</value></data>
+  <data name="BackupHint" xml:space="preserve"><value>Etter hver endring; de siste 5 versjonene beholdes. Helst en mappe på en annen disk eller i skyen.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Sikkerhetskopi ikke mulig: {0} kan ikke nås. Til da lagres kopiene på denne PC-en.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Gjenopprett sikkerhetskopi…</value></data>
+  <data name="NoBackups" xml:space="preserve"><value>Det finnes ingen sikkerhetskopi ennå.</value></data>
+  <data name="Transfer" xml:space="preserve"><value>Eksport og import</value></data>
+  <data name="TransferHint" xml:space="preserve"><value>Én fil med elementer, ikoner og innstillinger.</value></data>
+  <data name="Export" xml:space="preserve"><value>Eksporter…</value></data>
+  <data name="Import" xml:space="preserve"><value>Importer…</value></data>
+  <data name="ImportQuestion" xml:space="preserve"><value>Erstatte dokken din med denne? Den inneholder {0} elementer ({1}). Nåværende dokk sikkerhetskopieres først. Importer bare filer du stoler på: elementer kan starte ethvert program. Nettverksikoner og administratorrettigheter overtas ikke fra andres filer.</value></data>
+  <data name="ImportYes" xml:space="preserve"><value>Erstatt</value></data>
+  <data name="NotADock" xml:space="preserve"><value>"{0}" er ikke en lesbar GirAncora-fil.</value></data>
+  <data name="FolderNotWritable" xml:space="preserve"><value>Det kan ikke skrives til "{0}".</value></data>
+  <data name="FolderHasDock" xml:space="preserve"><value>Mappen inneholder allerede en dokk, for eksempel fra en annen PC. Hvilken skal brukes?</value></data>
+  <data name="UseThatDock" xml:space="preserve"><value>Bruk dokken i mappen</value></data>
+  <data name="ReplaceWithMine" xml:space="preserve"><value>Erstatt med min nåværende</value></data>
+  <data name="DataOffline" xml:space="preserve"><value>Datamappen {0} kan ikke nås. GirAncora bruker siste kjente tilstand og synkroniserer senere.</value></data>
+  <data name="ConflictTitle" xml:space="preserve"><value>Endret på to PC-er</value></data>
+  <data name="ConflictText" xml:space="preserve"><value>Dokken ble også endret på {0} ({1}). Hvilken versjon skal gjelde? Den andre beholdes som kopi.</value></data>
+  <data name="ConflictMine" xml:space="preserve"><value>Behold denne PC-en ({0})</value></data>
+  <data name="ConflictTheirs" xml:space="preserve"><value>Bruk versjonen fra {0}</value></data>
+  <data name="Close" xml:space="preserve"><value>Lukk</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>Konfigurer GirAncora</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>Velkommen til GirAncora</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Fem korte spørsmål. Alt kan endres senere.</value></data>
+  <data name="SetupLayer" xml:space="preserve"><value>Hvor skal dokken være?</value></data>
+  <data name="SetupFront" xml:space="preserve"><value>Fremst, over alle vinduer</value></data>
+  <data name="SetupDesktop" xml:space="preserve"><value>På skrivebordet, bak vinduene</value></data>
+  <data name="SetupStart" xml:space="preserve"><value>Skal den alltid være der?</value></data>
+  <data name="SetupUpdates" xml:space="preserve"><value>Si fra om nye versjoner?</value></data>
+  <data name="SetupUpdatesHint" xml:space="preserve"><value>Spør GitHub én gang om dagen; GitHub ser IP-adressen din. Ingenting installeres automatisk.</value></data>
+  <data name="SetupBackup" xml:space="preserve"><value>Hvor skal sikkerhetskopiene ligge?</value></data>
+  <data name="SetupBackupYes" xml:space="preserve"><value>Sikkerhetskopier automatisk til denne mappen</value></data>
+  <data name="SetupDone" xml:space="preserve"><value>Sett i gang</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Se etter nye versjoner</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Versjon {0} er klar</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Klikk her for å vise og installere.</value></data>
+  <data name="ReportMenu" xml:space="preserve"><value>Meld et problem…</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Meld et problem</value></data>
+  <data name="ReportHint" xml:space="preserve"><value>Opplysningene hjelper med å finne feilen. Les dem og slett det du ikke vil dele. De kopieres til utklippstavlen; lim dem inn i skjemaet på GitHub. Der er rapporten offentlig.</value></data>
+  <data name="ReportSend" xml:space="preserve"><value>Kopier og åpne GitHub</value></data>
+  <data name="ReportWhere" xml:space="preserve"><value>Bruk «Meld et problem» i menyen for å gi dette videre.</value></data>
+  <data name="InternalBuild" xml:space="preserve"><value>intern utgave</value></data>
+  <data name="ActionNextDock" xml:space="preserve"><value>Neste dokk</value></data>
+  <data name="ActionPreviousDock" xml:space="preserve"><value>Forrige dokk</value></data>
+  <data name="AddMenu" xml:space="preserve"><value>Legg til</value></data>
+  <data name="DocksMenu" xml:space="preserve"><value>Dokker</value></data>
+  <data name="DockMain" xml:space="preserve"><value>Standard</value></data>
+  <data name="DocksEdit" xml:space="preserve"><value>Administrer dokker…</value></data>
+  <data name="DockNewMenu" xml:space="preserve"><value>Ny dokk…</value></data>
+  <data name="DocksTitle" xml:space="preserve"><value>Administrer dokker</value></data>
+  <data name="DockNew" xml:space="preserve"><value>Ny</value></data>
+  <data name="DockNewName" xml:space="preserve"><value>Dock {0}</value></data>
+  <data name="DockKey" xml:space="preserve"><value>Egen snarvei (overalt i Windows)</value></data>
+  <data name="DockWhen" xml:space="preserve"><value>Vis automatisk når</value></data>
+  <data name="DockMainHint" xml:space="preserve"><value>Standarddokken vises når ingen andre dokkers betingelser er oppfylt.</value></data>
+  <data name="DockRulesHint" xml:space="preserve"><value>Uten betingelse bare manuelt. Passer flere dokker, vinner den øverste i listen.</value></data>
+  <data name="DockRemoveQuestion" xml:space="preserve"><value>Fjerne «{0}» med {1} elementer? Selve programmene blir værende.</value></data>
+  <data name="DocksWheel" xml:space="preserve"><value>Musehjulet over midten bytter dokk</value></data>
+  <data name="DocksAuto" xml:space="preserve"><value>Bytt dokk automatisk etter betingelse</value></data>
+  <data name="MoveToDock" xml:space="preserve"><value>Flytt til en annen dokk</value></data>
+  <data name="RulesAny" xml:space="preserve"><value>en betingelse er oppfylt</value></data>
+  <data name="RulesAll" xml:space="preserve"><value>alle betingelser er oppfylt</value></data>
+  <data name="RuleAdd" xml:space="preserve"><value>Betingelse…</value></data>
+  <data name="RuleTitle" xml:space="preserve"><value>Betingelse</value></data>
+  <data name="RuleTime" xml:space="preserve"><value>Tid og ukedag</value></data>
+  <data name="RuleProgram" xml:space="preserve"><value>Aktivt program</value></data>
+  <data name="RuleNetwork" xml:space="preserve"><value>Nettverk</value></data>
+  <data name="RuleMonitors" xml:space="preserve"><value>Antall skjermer</value></data>
+  <data name="RuleRemote" xml:space="preserve"><value>Tilkoblet via Eksternt skrivebord</value></data>
+  <data name="RuleBattery" xml:space="preserve"><value>På batteri</value></data>
+  <data name="RuleFile" xml:space="preserve"><value>Fil eller mappe finnes</value></data>
+  <data name="RuleProgramHint" xml:space="preserve"><value>Navnet på EXE-filen, for eksempel code.exe. Skill flere med semikolon.</value></data>
+  <data name="RuleNetworkHint" xml:space="preserve"><value>Navnet på nettverket eller domenet. Tilkoblet: {0}</value></data>
+  <data name="RuleFileHint" xml:space="preserve"><value>Til alt annet: et eget skript kan opprette og slette filen, eller en stasjon kan være til stede eller mangle.</value></data>
+  <data name="RuleFrom" xml:space="preserve"><value>Fra</value></data>
+  <data name="RuleTo" xml:space="preserve"><value>til</value></data>
+  <data name="RuleMonitorCount" xml:space="preserve"><value>Nøyaktig</value></data>
+  <data name="RuleNot" xml:space="preserve"><value>Snu: gjelder når det ikke er slik</value></data>
+  <data name="RuleNotShort" xml:space="preserve"><value>Ikke: {0}</value></data>
+  <data name="RuleIncomplete" xml:space="preserve"><value>Fyll ut betingelsen.</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Sekvens</value></data>
+  <data name="SequenceMenu" xml:space="preserve"><value>Sekvens (flere programmer)…</value></data>
+  <data name="SequenceTitle" xml:space="preserve"><value>Sekvens</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>Ett klikk starter alt i rekkefølge. Et klikk til avbryter.</value></data>
+  <data name="SeqPauseBefore" xml:space="preserve"><value>Pause før dette trinnet (s)</value></data>
+  <data name="SeqSeconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="SeqSkipRunning" xml:space="preserve"><value>Ikke start det som allerede kjører</value></data>
+  <data name="SeqFromDock" xml:space="preserve"><value>Fra dokken</value></data>
+  <data name="SeqApp" xml:space="preserve"><value>Apper…</value></data>
+  <data name="SeqFile" xml:space="preserve"><value>Fil…</value></data>
+  <data name="SeqEmpty" xml:space="preserve"><value>Sekvensen trenger minst ett trinn.</value></data>
+  <data name="StartAll" xml:space="preserve"><value>Start alle</value></data>
+  <data name="StartAllQuestion" xml:space="preserve"><value>Starte {0} elementer samtidig?</value></data>
+  <data name="SystemMenu" xml:space="preserve"><value>Systemhandlinger…</value></data>
+  <data name="SystemTitle" xml:space="preserve"><value>Systemhandlinger</value></data>
+  <data name="SystemHint" xml:space="preserve"><value>Hva skal i dokken? Det spørres alltid før utlogging, omstart og avslutning.</value></data>
+  <data name="SysQuestion" xml:space="preserve"><value>Ulagret arbeid i åpne programmer kan gå tapt.</value></data>
+  <data name="SysLock" xml:space="preserve"><value>Lås</value></data>
+  <data name="SysSignOut" xml:space="preserve"><value>Logg av</value></data>
+  <data name="SysRestart" xml:space="preserve"><value>Start på nytt</value></data>
+  <data name="SysShutdown" xml:space="preserve"><value>Slå av</value></data>
+  <data name="SysVolumeUp" xml:space="preserve"><value>Høyere volum</value></data>
+  <data name="SysVolumeDown" xml:space="preserve"><value>Lavere volum</value></data>
+  <data name="SysMute" xml:space="preserve"><value>Demp</value></data>
+  <data name="SysPlayPause" xml:space="preserve"><value>Spill/pause</value></data>
+  <data name="SysNextTrack" xml:space="preserve"><value>Neste spor</value></data>
+  <data name="SysPreviousTrack" xml:space="preserve"><value>Forrige spor</value></data>
+  <data name="SysRecycleBin" xml:space="preserve"><value>Papirkurv</value></data>
+  <data name="SysEmptyBin" xml:space="preserve"><value>Tøm papirkurven</value></data>
+  <data name="SysScreenshot" xml:space="preserve"><value>Skjermbilde</value></data>
+  <data name="Design" xml:space="preserve"><value>Design</value></data>
+  <data name="DesignStandard" xml:space="preserve"><value>Standard</value></data>
+  <data name="DesignWindows11" xml:space="preserve"><value>Windows 11 glass</value></data>
+  <data name="DesignAero" xml:space="preserve"><value>Windows 7 Aero</value></data>
+  <data name="DesignFlat" xml:space="preserve"><value>Enkel og flat</value></data>
+  <data name="DesignGlow" xml:space="preserve"><value>Mørk med lysende kant</value></data>
+  <data name="DesignAqua" xml:space="preserve"><value>Som Mac OS X</value></data>
+  <data name="DesignLuna" xml:space="preserve"><value>Windows XP Luna blå</value></data>
+  <data name="DesignLunaOlive" xml:space="preserve"><value>Windows XP Luna olivengrønn</value></data>
+  <data name="DesignLunaSilver" xml:space="preserve"><value>Windows XP Luna sølv</value></data>
+  <data name="DesignRoyale" xml:space="preserve"><value>Windows XP Royale blå</value></data>
+  <data name="DesignRoyaleNoir" xml:space="preserve"><value>Windows XP Royale Noir</value></data>
+  <data name="DesignZune" xml:space="preserve"><value>Windows XP Zune</value></data>
+  <data name="DesignLiquid" xml:space="preserve"><value>Som macOS Golden Gate</value></data>
+  <data name="SystemIconStyle" xml:space="preserve"><value>Ikoner for systemhandlinger</value></data>
+  <data name="SetupDesign" xml:space="preserve"><value>Hvordan skal den se ut?</value></data>
+  <data name="DockLookSame" xml:space="preserve"><value>Som i innstillingene</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Åpne søk</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Skriv for å søke</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>Nye snarveier i dokken</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>Så ingenting skjer ved et uhell: søk med {0} eller et klikk på midten, rediger {1}, fjern {2}. Egne snarveier beholdes.</value></data>
+  <data name="SettingsPages" xml:space="preserve"><value>Skjerm;Lyd;Varsler;Strøm og hvilemodus;Lagring;Multitasking;Om denne PC-en;Bluetooth og enheter;Skrivere og skannere;Mus og styreplate;Wi-Fi;VPN;Bakgrunn;Temaer;Oppgavelinje;Installerte apper;Standardapper;Oppstartsapper;Konto;Dato og klokkeslett;Språk og område;Tilgjengelighet;Personvern;Windows Update</value></data>
+  <data name="RecentShow" xml:space="preserve"><value>Vis nylige filer</value></data>
+  <data name="RecentNone" xml:space="preserve"><value>Ingen nylige filer</value></data>
+  <data name="Copied" xml:space="preserve"><value>Kopiert</value></data>
+  <data name="PutOne" xml:space="preserve"><value>Legge «{0}» i mappen «{1}»?</value></data>
+  <data name="PutMany" xml:space="preserve"><value>Legge {0} filer i mappen «{1}»?</value></data>
+  <data name="PutCopy" xml:space="preserve"><value>Kopier</value></data>
+  <data name="PutMove" xml:space="preserve"><value>Flytt</value></data>
+  <data name="FileActionFailed" xml:space="preserve"><value>Det gikk ikke i «{0}».</value></data>
+  <data name="RatesOffer" xml:space="preserve"><value>Hent valutakurser…</value></data>
+  <data name="RatesTitle" xml:space="preserve"><value>Valutakurser</value></data>
+  <data name="RatesQuestion" xml:space="preserve"><value>Kursene kommer fra Den europeiske sentralbanken, høyst én gang om dagen og bare når du regner om valuta. ESB ser IP-adressen din, ikke noe mer.</value></data>
+  <data name="RatesYes" xml:space="preserve"><value>Tillat og hent</value></data>
+  <data name="RatesFailed" xml:space="preserve"><value>Kurser ikke tilgjengelige</value></data>
+  <data name="RatesCheck" xml:space="preserve"><value>Hent ESB-kurser til omregning</value></data>
+  <data name="Managed" xml:space="preserve"><value>Noe av dette styres av organisasjonen din.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Ekstra</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Elementer</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>Vis i midten</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Betjening</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Prikk under programmer som kjører</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Forhåndsvisning i vindusringen</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Tid</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Dato</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Batteri</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>Wi-Fi og nettverk</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Volum</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Bruk spillkontroller</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>Vis og Meny sammen henter dokken. A starter, B går tilbake, LB og RB bytter dokk. Uten fokus reagerer den ikke, så spill forstyrres ikke.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Hold, dra, slipp</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab velger, Enter starter, menytasten åpner menyen, {0} søker.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>kjører</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Hjelp</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Nyheter…</value></data>
+  <data name="News" xml:space="preserve"><value>Nyheter</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Kort omvisning…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>En kort omvisning i GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora har lært nye ting. Klikk her for fem korte kort.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Hopp over</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Tilbake</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Neste</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Klikk på midten og skriv;Filer hører med;Flere dokker;Gjør den til din;Enda raskere</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Eller {0}. Søket finner alle apper og sidene i Windows-innstillingene. Det regner også: 12*7 eller 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Hold på et program, så vises de siste filene som en ring. Dra en fil til et program for å åpne den der.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>Én for jobb, én for hjemme: høyreklikk på midten, så Dokker. Bytt med musehjulet over midten eller automatisk.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Du finner mange design under Innstillinger &gt; Utseende. Slå på klokke, batteri og volum i midten under Ekstra.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Hold midterste museknapp, dra i en retning, slipp. Dette og skjermkanten finner du under Innstillinger &gt; Betjening.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Tips</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Vis et tips nå og da</value></data>
+  <data name="Tips" xml:space="preserve"><value>Midtklikk på en gruppe starter alt i den;Skift+klikk åpner et nytt vindu i stedet for det eksisterende;Ctrl+musehjul endrer gjennomsiktigheten;En sekvens starter flere programmer etter hverandre: høyreklikk på midten, Legg til;Søket regner om valuta: 20 usd in eur;Hver dokk kan ha eget design: Administrer dokker;Lagre alt i én fil: Data og sikkerhetskopi, Eksporter;Lås, volum eller skjermbilde i dokken: Legg til, Systemhandlinger</value></data>
+  <data name="BadgeWindows" xml:space="preserve"><value>Antall åpne vinduer på ikonet</value></data>
+  <data name="BadgeUnread" xml:space="preserve"><value>Antall uleste på ikonet (fra vindustittelen)</value></data>
+  <data name="BadgeAttention" xml:space="preserve"><value>Varsle når et program blinker i oppgavelinjen</value></data>
+  <data name="AccessUnread" xml:space="preserve"><value>{0} uleste</value></data>
+  <data name="AccessAttention" xml:space="preserve"><value>krever oppmerksomhet</value></data>
+  <data name="WindowPlace" xml:space="preserve"><value>Vindusplassering</value></data>
+  <data name="PlaceNone" xml:space="preserve"><value>Programmet bestemmer</value></data>
+  <data name="PlaceMax" xml:space="preserve"><value>Maksimert</value></data>
+  <data name="PlaceLeft" xml:space="preserve"><value>Venstre halvdel</value></data>
+  <data name="PlaceRight" xml:space="preserve"><value>Høyre halvdel</value></data>
+  <data name="PlaceTop" xml:space="preserve"><value>Øvre halvdel</value></data>
+  <data name="PlaceBottom" xml:space="preserve"><value>Nedre halvdel</value></data>
+  <data name="PlaceTopLeft" xml:space="preserve"><value>Øvre venstre kvarter</value></data>
+  <data name="PlaceTopRight" xml:space="preserve"><value>Øvre høyre kvarter</value></data>
+  <data name="PlaceBottomLeft" xml:space="preserve"><value>Nedre venstre kvarter</value></data>
+  <data name="PlaceBottomRight" xml:space="preserve"><value>Nedre høyre kvarter</value></data>
+  <data name="PlaceThird1" xml:space="preserve"><value>Venstre tredel</value></data>
+  <data name="PlaceThird2" xml:space="preserve"><value>Midtre tredel</value></data>
+  <data name="PlaceThird3" xml:space="preserve"><value>Høyre tredel</value></data>
+  <data name="PlaceCenter" xml:space="preserve"><value>Sentrert</value></data>
+  <data name="PlaceOwn" xml:space="preserve"><value>Egen størrelse…</value></data>
+  <data name="PlaceMonitor" xml:space="preserve"><value>Skjerm {0}</value></data>
+  <data name="PlaceMonitorMouse" xml:space="preserve"><value>Skjermen med musen</value></data>
+  <data name="PlaceX" xml:space="preserve"><value>Venstre</value></data>
+  <data name="PlaceY" xml:space="preserve"><value>Topp</value></data>
+  <data name="PlaceW" xml:space="preserve"><value>Bredde</value></data>
+  <data name="PlaceH" xml:space="preserve"><value>Høyde</value></data>
+  <data name="PlaceRemember" xml:space="preserve"><value>Husk vinduets plassering</value></data>
+  <data name="PlaceForget" xml:space="preserve"><value>Glem vinduets plassering</value></data>
+  <data name="SeqCapture" xml:space="preserve"><value>Legg til åpne vinduer med plasseringer</value></data>
+  <data name="PageAnimation" xml:space="preserve"><value>Animasjoner</value></data>
+  <data name="Opening" xml:space="preserve"><value>Åpne og lukke</value></data>
+  <data name="OpeningGrow" xml:space="preserve"><value>Voks og drei</value></data>
+  <data name="OpeningFan" xml:space="preserve"><value>Ikonene vifter ut</value></data>
+  <data name="OpeningDesign" xml:space="preserve"><value>Passer til designet</value></data>
+  <data name="AnimationLevel" xml:space="preserve"><value>Styrke</value></data>
+  <data name="LevelSubtle" xml:space="preserve"><value>Diskret</value></data>
+  <data name="LevelNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="LevelLively" xml:space="preserve"><value>Livlig</value></data>
+  <data name="AnimateTurn" xml:space="preserve"><value>Dreining med fart og fjær</value></data>
+  <data name="AnimateRoom" xml:space="preserve"><value>Naboer gir plass</value></data>
+  <data name="AnimateGlow" xml:space="preserve"><value>Glød i ikonets farge</value></data>
+  <data name="HubMedia" xml:space="preserve"><value>Medier med knapper mens noe spilles</value></data>
+  <data name="HelpersMenu" xml:space="preserve"><value>Småverktøy…</value></data>
+  <data name="HelpersTitle" xml:space="preserve"><value>Legg til småverktøy</value></data>
+  <data name="HelpersHint" xml:space="preserve"><value>Små verktøy som ligger som ikoner i dokken.</value></data>
+  <data name="HelperTimer" xml:space="preserve"><value>Timer og alarm</value></data>
+  <data name="HelperNotes" xml:space="preserve"><value>Notatlapper</value></data>
+  <data name="HelperPicker" xml:space="preserve"><value>Fargevelger</value></data>
+  <data name="HelperRuler" xml:space="preserve"><value>Skjermlinjal</value></data>
+  <data name="AlarmText" xml:space="preserve"><value>Tekst</value></data>
+  <data name="AlarmMinutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="AlarmTimer" xml:space="preserve"><value>Timer</value></data>
+  <data name="AlarmClock" xml:space="preserve"><value>Alarm</value></data>
+  <data name="AlarmDaily" xml:space="preserve"><value>daglig</value></data>
+  <data name="AlarmStart" xml:space="preserve"><value>Start</value></data>
+  <data name="AlarmDone" xml:space="preserve"><value>Tiden er ute</value></data>
+  <data name="AlarmStop" xml:space="preserve"><value>Slå av</value></data>
+  <data name="AlarmSnooze" xml:space="preserve"><value>5 minutter til</value></data>
+  <data name="NoteNew" xml:space="preserve"><value>Ny lapp</value></data>
+  <data name="NoteColor" xml:space="preserve"><value>Bytt farge</value></data>
+  <data name="NoteDelete" xml:space="preserve"><value>Slett lapp</value></data>
+  <data name="NoteDeleteQuestion" xml:space="preserve"><value>Slette lappen og teksten?</value></data>
+  <data name="ColorCopied" xml:space="preserve"><value>{0} kopiert</value></data>
+  <data name="RulerTurn" xml:space="preserve"><value>Drei (mellomrom)</value></data>
+  <data name="PageAgenda" xml:space="preserve"><value>Vær, kalender</value></data>
+  <data name="PageAgendaMenu" xml:space="preserve"><value>Sett opp vær og kalender…</value></data>
+  <data name="HelperWeather" xml:space="preserve"><value>Vær</value></data>
+  <data name="HelperCalendar" xml:space="preserve"><value>Kalender</value></data>
+  <data name="WeatherNames" xml:space="preserve"><value>Klart;Lettskyet;Delvis skyet;Skyet;Tåke;Regn;Byger;Sludd;Snø;Torden;Lett regn;Kraftig regn</value></data>
+  <data name="WeatherOn" xml:space="preserve"><value>Vis vær</value></data>
+  <data name="WeatherConsent" xml:space="preserve"><value>Når du slår på dette, godtar du at stedet, avrundet til ca. 1 km, sendes til Meteorologisk institutt i Norge. Ingenting annet sendes.</value></data>
+  <data name="WeatherPlace" xml:space="preserve"><value>Sted</value></data>
+  <data name="PlaceChoose" xml:space="preserve"><value>Velg sted…</value></data>
+  <data name="PlaceWindows" xml:space="preserve"><value>Windows-posisjon</value></data>
+  <data name="PlaceTitle" xml:space="preserve"><value>Sted for været</value></data>
+  <data name="PlaceHint" xml:space="preserve"><value>Skriv et sted eller koordinater som 50.94, 6.96. Søket skjer bare på denne PC-en.</value></data>
+  <data name="HubWeather" xml:space="preserve"><value>Temperatur i midten</value></data>
+  <data name="HubEvent" xml:space="preserve"><value>Neste avtale i midten</value></data>
+  <data name="AgendaRing" xml:space="preserve"><value>Klikk på ikonet</value></data>
+  <data name="AgendaAsRing" xml:space="preserve"><value>Vis som ring</value></data>
+  <data name="AgendaAsWindow" xml:space="preserve"><value>Vis som vindu</value></data>
+  <data name="WeatherNoData" xml:space="preserve"><value>Ikke noe varsel ennå. GirAncora prøver igjen når internett er på plass.</value></data>
+  <data name="WeatherRain" xml:space="preserve"><value>Regn</value></data>
+  <data name="RainNone" xml:space="preserve"><value>Ikke regn de neste {0} timene</value></data>
+  <data name="RainSum" xml:space="preserve"><value>{0} de neste {1} timene</value></data>
+  <data name="WeatherFacts" xml:space="preserve"><value>Vind, sol, UV</value></data>
+  <data name="WeatherWind" xml:space="preserve"><value>Vind</value></data>
+  <data name="WeatherHumidity" xml:space="preserve"><value>Luftfuktighet</value></data>
+  <data name="WeatherUv" xml:space="preserve"><value>UV i dag</value></data>
+  <data name="Sunrise" xml:space="preserve"><value>Soloppgang</value></data>
+  <data name="Sunset" xml:space="preserve"><value>Solnedgang</value></data>
+  <data name="WeatherWeek" xml:space="preserve"><value>7 dager</value></data>
+  <data name="WeatherSource" xml:space="preserve"><value>Data: MET Norway, steder: GeoNames (begge CC BY 4.0)</value></data>
+  <data name="Today" xml:space="preserve"><value>I dag</value></data>
+  <data name="Tomorrow" xml:space="preserve"><value>I morgen</value></data>
+  <data name="AllDay" xml:space="preserve"><value>hele dagen</value></data>
+  <data name="AllDayShort" xml:space="preserve"><value>Dag</value></data>
+  <data name="CalendarHint" xml:space="preserve"><value>Avtaler blir på denne PC-en, og kalenderadressen lagres kryptert. Titler vises bare mens musen peker på dem.</value></data>
+  <data name="CalendarAddLink" xml:space="preserve"><value>Kalenderlenke…</value></data>
+  <data name="CalendarAddOutlook" xml:space="preserve"><value>Outlook</value></data>
+  <data name="CalendarLinkTitle" xml:space="preserve"><value>Legg til kalender</value></data>
+  <data name="CalendarLinkHint" xml:space="preserve"><value>Adresse i iCal-format, for eksempel fra Google Kalender («Hemmelig adresse i iCal-format»), Outlook.com («Publiser en kalender», ICS) eller Nextcloud. Behandle den som et passord.</value></data>
+  <data name="CalendarAddress" xml:space="preserve"><value>Adresse</value></data>
+  <data name="CalendarBadAddress" xml:space="preserve"><value>Adressen kan ikke brukes. Den må begynne med https:// eller webcal://, eller være en eksisterende ICS-fil.</value></data>
+  <data name="CalendarOtherPc" xml:space="preserve"><value>Skriv inn adressen på nytt på denne PC-en</value></data>
+  <data name="CalendarUnreachable" xml:space="preserve"><value>kan ikke nås, viser siste kjente</value></data>
+  <data name="OutlookNotRunning" xml:space="preserve"><value>Outlook kjører ikke</value></data>
+  <data name="CalendarRefresh" xml:space="preserve"><value>Oppdater</value></data>
+  <data name="CalendarEmpty" xml:space="preserve"><value>Ingen avtaler i perioden.</value></data>
+  <data name="CalendarJoin" xml:space="preserve"><value>Bli med</value></data>
+  <data name="CalendarDays" xml:space="preserve"><value>Vis avtaler</value></data>
+  <data name="DaysToday" xml:space="preserve"><value>bare i dag</value></data>
+  <data name="DaysTomorrow" xml:space="preserve"><value>i dag og i morgen</value></data>
+  <data name="DaysWeek" xml:space="preserve"><value>de neste 7 dagene</value></data>
+  <data name="ReminderMinutes" xml:space="preserve"><value>Påminn om avtaler</value></data>
+  <data name="MinutesBefore" xml:space="preserve"><value>{0} min før</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Avtale</value></data>
+  <data name="ReminderText" xml:space="preserve"><value>Avtale kl. {0}</value></data>
+  <data name="HelperTasks" xml:space="preserve"><value>Oppgaver</value></data>
+  <data name="ActionNewTask" xml:space="preserve"><value>Legg til oppgave (overalt)</value></data>
+  <data name="TaskNew" xml:space="preserve"><value>Ny oppgave</value></data>
+  <data name="TaskAdd" xml:space="preserve"><value>Legg til</value></data>
+  <data name="TaskHint" xml:space="preserve"><value>Med frist: «Ring tannlegen i morgen 14:00». I dokkens søk begynner en oppgave med +.</value></data>
+  <data name="TaskAll" xml:space="preserve"><value>Alle lister</value></data>
+  <data name="TaskLists" xml:space="preserve"><value>Lister…</value></data>
+  <data name="TaskOnPc" xml:space="preserve"><value>denne PC-en</value></data>
+  <data name="TaskInFolder" xml:space="preserve"><value>datamappen</value></data>
+  <data name="TaskListPc" xml:space="preserve"><value>Ny liste på denne PC-en…</value></data>
+  <data name="TaskListFolder" xml:space="preserve"><value>Ny liste i datamappen (alle PC-er)…</value></data>
+  <data name="TaskListDav" xml:space="preserve"><value>Nextcloud, Synology eller annen server…</value></data>
+  <data name="TaskListName" xml:space="preserve"><value>Listens navn</value></data>
+  <data name="TaskListRename" xml:space="preserve"><value>Gi listen nytt navn…</value></data>
+  <data name="TaskListDelete" xml:space="preserve"><value>Slett listen…</value></data>
+  <data name="TaskListDetach" xml:space="preserve"><value>Koble fra listen…</value></data>
+  <data name="TaskListDeleteQuestion" xml:space="preserve"><value>Slette «{0}» og alle oppgavene?</value></data>
+  <data name="TaskListDetachQuestion" xml:space="preserve"><value>Fjerne «{0}» fra GirAncora? Alt blir på serveren.</value></data>
+  <data name="TaskListGone" xml:space="preserve"><value>Listen finnes ikke lenger.</value></data>
+  <data name="TaskShowDone" xml:space="preserve"><value>Vis fullførte</value></data>
+  <data name="TaskReminders" xml:space="preserve"><value>Påminn om oppgaver</value></data>
+  <data name="TaskNone" xml:space="preserve"><value>Ingenting å gjøre.</value></data>
+  <data name="TaskEdit" xml:space="preserve"><value>Rediger oppgave</value></data>
+  <data name="TaskDue" xml:space="preserve"><value>Frist</value></data>
+  <data name="TaskTime" xml:space="preserve"><value>Klokkeslett</value></data>
+  <data name="TaskRepeat" xml:space="preserve"><value>Gjenta</value></data>
+  <data name="TaskRules" xml:space="preserve"><value>aldri;hver dag;mandag til fredag;hver uke;annenhver uke;hver måned;hvert år</value></data>
+  <data name="TaskRuleOther" xml:space="preserve"><value>annet (fra serveren)</value></data>
+  <data name="TaskDelete" xml:space="preserve"><value>Slett</value></data>
+  <data name="TaskDueTitle" xml:space="preserve"><value>Oppgave forfaller</value></data>
+  <data name="TaskDone" xml:space="preserve"><value>Ferdig</value></data>
+  <data name="TaskLater" xml:space="preserve"><value>Om 1 time</value></data>
+  <data name="TaskNext" xml:space="preserve"><value>Neste gang: {0}</value></data>
+  <data name="TaskWindow" xml:space="preserve"><value>Oppgavevindu</value></data>
+  <data name="TaskAdded" xml:space="preserve"><value>Lagt til i {0}</value></data>
+  <data name="CalendarAddDav" xml:space="preserve"><value>CalDAV-server…</value></data>
+  <data name="DavTitle" xml:space="preserve"><value>Koble til CalDAV-server</value></data>
+  <data name="DavHint" xml:space="preserve"><value>Bruk et eget app-passord i stedet for det vanlige: Nextcloud under Innstillinger &gt; Sikkerhet, iCloud under account.apple.com &gt; App-spesifikke passord. Det lagres kryptert på denne PC-en.</value></data>
+  <data name="DavServer" xml:space="preserve"><value>Server</value></data>
+  <data name="DavUser" xml:space="preserve"><value>Brukernavn</value></data>
+  <data name="DavPassword" xml:space="preserve"><value>App-passord</value></data>
+  <data name="DavSearch" xml:space="preserve"><value>Søk</value></data>
+  <data name="DavSearching" xml:space="preserve"><value>Søker…</value></data>
+  <data name="DavChoose" xml:space="preserve"><value>Hva skal GirAncora bruke? Avtaler leses bare, oppgaver endres også.</value></data>
+  <data name="DavNothing" xml:space="preserve"><value>Ingen kalendere eller oppgavelister ble funnet her.</value></data>
+  <data name="DavBadAddress" xml:space="preserve"><value>Adressen må begynne med https://, ellers kan passordet leses på nettverket.</value></data>
+  <data name="DavLogin" xml:space="preserve"><value>Feil brukernavn eller passord.</value></data>
+  <data name="DavOtherServer" xml:space="preserve"><value>Serveren viderekobler til {0}. GirAncora sender ikke passordet ditt dit.</value></data>
+  <data name="DavCertificate" xml:space="preserve"><value>Windows stoler ikke på serverens sertifikat.</value></data>
+  <data name="DavTrustQuestion" xml:space="preserve"><value>Windows stoler ikke på serverens sertifikat. Det er normalt for en NAS i ditt eget nettverk, men et varseltegn for en server på internett.\n\nFingeravtrykk (SHA-256):\n{0}\n\nStole på akkurat dette sertifikatet?</value></data>
+  <data name="DavChanged" xml:space="preserve"><value>Oppgaven ble endret et annet sted i mellomtiden. Du ser nå den nye tilstanden.</value></data>
+  <data name="DavReadOnly" xml:space="preserve"><value>Listen er skrivebeskyttet.</value></data>
+  <data name="DavApple" xml:space="preserve"><value>Apples Påminnelser kan ikke nås slik.</value></data>
+  <data name="NotePlace" xml:space="preserve"><value>Plassering</value></data>
+  <data name="NoteLocal" xml:space="preserve"><value>Bare på denne PC-en</value></data>
+  <data name="NoteShared" xml:space="preserve"><value>På alle PC-er (datamappe)</value></data>
+  <data name="NoteCloud" xml:space="preserve"><value>I Nextcloud (appen Notater)</value></data>
+  <data name="NoteCloudTitle" xml:space="preserve"><value>Koble til Nextcloud-notater</value></data>
+  <data name="NoteCloudHint" xml:space="preserve"><value>I Nextcloud bruker GirAncora bare kategorien «GirAncora» i appen Notater. Det som ligger der, vises som lapp, også fra telefonen. Lag et app-passord under Innstillinger &gt; Sikkerhet.</value></data>
+  <data name="NoteCloudChange" xml:space="preserve"><value>Endre pålogging…</value></data>
+  <data name="NoteCloudDetach" xml:space="preserve"><value>Koble fra Nextcloud…</value></data>
+  <data name="NoteCloudDetachQuestion" xml:space="preserve"><value>Koble fra Nextcloud? Lappene blir på serveren og forsvinner fra denne PC-en.</value></data>
+  <data name="NoteNoApp" xml:space="preserve"><value>Ingen notatapp svarer her. Er adressen riktig, og er appen «Notater» installert i Nextcloud?</value></data>
+  <data name="NoteReadOnly" xml:space="preserve"><value>Lappen er skrivebeskyttet.</value></data>
+  <data name="NoteNoFolder" xml:space="preserve"><value>Datamappen kan ikke nås akkurat nå. Endringene lagres der senere.</value></data>
+  <data name="NoteConflict" xml:space="preserve"><value>Endret et annet sted samtidig. Dette er din versjon:</value></data>
+  <data name="NoteDeleteEverywhere" xml:space="preserve"><value>Slette lappen overalt, også på de andre enhetene dine?</value></data>
+  <data name="HoverStyle" xml:space="preserve"><value>Ikon under musen</value></data>
+  <data name="HoverGrow" xml:space="preserve"><value>vokser</value></data>
+  <data name="HoverShrink" xml:space="preserve"><value>krymper litt</value></data>
+  <data name="HoverNone" xml:space="preserve"><value>beholder størrelsen</value></data>
+  <data name="PageMonitors" xml:space="preserve"><value>Skjermer</value></data>
+  <data name="MonitorsMode" xml:space="preserve"><value>Vis dokker</value></data>
+  <data name="MonitorsOne" xml:space="preserve"><value>én dokk, fritt flyttbar</value></data>
+  <data name="MonitorsAll" xml:space="preserve"><value>på hver skjerm</value></data>
+  <data name="MonitorsChosen" xml:space="preserve"><value>bare på valgte skjermer</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>GirAncora husker innstillingene for akkurat disse skjermene. Med andre, for eksempel på kontoret eller på reise, stiller du dem inn én gang, og så bytter den selv. Uten egen innstilling flytter en frakoblet skjerms dokk til hovedskjermen.</value></data>
+  <data name="MonitorAuto" xml:space="preserve"><value>automatisk (etter betingelser)</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>hovedskjerm</value></data>
+  <data name="MonitorTaken" xml:space="preserve"><value>Skjerm {0} har allerede en dokk</value></data>
+  <data name="MonitorsMenu" xml:space="preserve"><value>Fordel på skjermer…</value></data>
+  <data name="OpenHere" xml:space="preserve"><value>Åpne programmer på dokkens skjerm</value></data>
+  <data name="RunningHere" xml:space="preserve"><value>Prikker bare for vinduer på denne skjermen</value></data>
+  <data name="MoveWindow" xml:space="preserve"><value>Flytt vindu</value></data>
+  <data name="ActionNextMonitor" xml:space="preserve"><value>Vindu til neste skjerm (overalt)</value></data>
+  <data name="MonitorProfile" xml:space="preserve"><value>Profil</value></data>
+  <data name="MonitorProfileMenu" xml:space="preserve"><value>Skjermprofil</value></data>
+  <data name="MonitorProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="MonitorProfileNew" xml:space="preserve"><value>Ny profil</value></data>
+  <data name="MonitorProfileRename" xml:space="preserve"><value>Gi profilen nytt navn</value></data>
+  <data name="MonitorProfileDelete" xml:space="preserve"><value>Slett profil</value></data>
+  <data name="MonitorMix" xml:space="preserve"><value>Kombinasjon</value></data>
+  <data name="MonitorMixHint" xml:space="preserve"><value>Fra venstre til høyre, for eksempel 1/2/1. 0 = ingen dokk, a = automatisk.</value></data>
+  <data name="MonitorNewDock" xml:space="preserve"><value>(ny dokk)</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Ny versjon</value></data>
+  <data name="UpdateInstalled" xml:space="preserve"><value>Installert: {0}</value></data>
+  <data name="UpdateHow" xml:space="preserve"><value>GirAncora laster ned den nye versjonen fra GitHub, kontrollerer sjekksummen og starter på nytt. Dokkene og innstillingene beholdes.</value></data>
+  <data name="UpdateManual" xml:space="preserve"><value>Programmappen er skrivebeskyttet. Hent den nye versjonen fra nedlastingssiden.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Oppdater nå</value></data>
+  <data name="UpdatePage" xml:space="preserve"><value>Nedlastingsside</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Senere</value></data>
+  <data name="UpdateLoading" xml:space="preserve"><value>Laster ned…</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>Installerer…</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Det gikk ikke, ingenting er endret.</value></data>
+  <data name="UpdateNoFile" xml:space="preserve"><value>Det finnes ingen sjekksum for {0}.</value></data>
+  <data name="UpdateBroken" xml:space="preserve"><value>Filen stemmer ikke med sjekksummen og er forkastet.</value></data>
+  <data name="DockShare" xml:space="preserve"><value>Del denne dokken…</value></data>
+  <data name="DockImportMenu" xml:space="preserve"><value>Legg til dokk fra fil…</value></data>
+  <data name="DockImport" xml:space="preserve"><value>Legg til dokk</value></data>
+  <data name="DockImportHint" xml:space="preserve"><value>Legg bare til dokker fra folk du stoler på: et klikk starter akkurat det som står her. «Kjør som administrator» tas ikke med.</value></data>
+  <data name="LayoutsMenu" xml:space="preserve"><value>Vindusoppsett</value></data>
+  <data name="LayoutsTitle" xml:space="preserve"><value>Vindusoppsett</value></data>
+  <data name="LayoutSaveMenu" xml:space="preserve"><value>Lagre nåværende plassering…</value></data>
+  <data name="LayoutEditMenu" xml:space="preserve"><value>Administrer oppsett…</value></data>
+  <data name="LayoutNew" xml:space="preserve"><value>Ny</value></data>
+  <data name="LayoutNewName" xml:space="preserve"><value>Oppsett {0}</value></data>
+  <data name="LayoutKey" xml:space="preserve"><value>Egen snarvei</value></data>
+  <data name="LayoutAuto" xml:space="preserve"><value>Bruk automatisk</value></data>
+  <data name="LayoutAutoOff" xml:space="preserve"><value>Aldri, bare manuelt</value></data>
+  <data name="LayoutAutoMonitors" xml:space="preserve"><value>Når akkurat disse skjermene er koblet til ({0})</value></data>
+  <data name="LayoutAutoProfile" xml:space="preserve"><value>Med skjermprofilen «{0}»</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>Uten bryteren ordnes bare åpne vinduer automatisk. Med skjermer gjelder det også etter hvilemodus.</value></data>
+  <data name="LayoutDrop" xml:space="preserve"><value>Fjern</value></data>
+  <data name="LayoutRefresh" xml:space="preserve"><value>Ta opp på nytt</value></data>
+  <data name="LayoutToDock" xml:space="preserve"><value>Legg til i dokken</value></data>
+  <data name="LayoutsHint" xml:space="preserve"><value>Oppsett gjelder bare denne PC-en. Minimerte vinduer tas ikke med, og vindustitler lagres ikke.</value></data>
+  <data name="LayoutEmpty" xml:space="preserve"><value>Det er ikke noe åpent vindu å lagre plasseringen til.</value></data>
+  <data name="LayoutMissing" xml:space="preserve"><value>Oppsettet finnes ikke på denne PC-en.</value></data>
+  <data name="LayoutDone" xml:space="preserve"><value>{0} ordnet, {1} startet</value></data>
+  <data name="LayoutFailed" xml:space="preserve"><value>Ikke mulig: {0}</value></data>
+  <data name="SettingsFind" xml:space="preserve"><value>Søk</value></data>
+  <data name="TaskPartOverdue" xml:space="preserve"><value>Forfalt</value></data>
+  <data name="TaskPartWeek" xml:space="preserve"><value>Neste 7 dager</value></data>
+  <data name="TaskPartLater" xml:space="preserve"><value>Senere</value></data>
+  <data name="TaskPartNone" xml:space="preserve"><value>Uten dato</value></data>
+  <data name="TaskPartDone" xml:space="preserve"><value>Ferdig</value></data>
+  <data name="TaskMoveToday" xml:space="preserve"><value>Flytt til i dag</value></data>
+  <data name="TaskMoveTomorrow" xml:space="preserve"><value>Flytt til i morgen</value></data>
+  <data name="TaskMoveWeek" xml:space="preserve"><value>Flytt til mandag</value></data>
+  <data name="DesignPlex" xml:space="preserve"><value>Longhorn Plex (lyseblå)</value></data>
+  <data name="DesignSlate" xml:space="preserve"><value>Longhorn Slate (skifergrå)</value></data>
+  <data name="DesignJade" xml:space="preserve"><value>Longhorn Jade (grønt glass)</value></data>
+  <data name="LayoutTimed" xml:space="preserve"><value>Kl.</value></data>
+  <data name="LayoutSchedule" xml:space="preserve"><value>Tidsplan</value></data>
+  <data name="LayoutDock" xml:space="preserve"><value>Sammen med en dokk</value></data>
+  <data name="LayoutDockNone" xml:space="preserve"><value>Ingen</value></data>
+  <data name="LayoutWithDock" xml:space="preserve"><value>med dokken «{0}»</value></data>
+  <data name="LayoutAutoStart" xml:space="preserve"><value>Start også manglende programmer</value></data>
+  <data name="LayoutProfile" xml:space="preserve"><value>Profil</value></data>
+  <data name="LayoutOpenFolder" xml:space="preserve"><value>Åpner denne mappen</value></data>
+  <data name="LayoutOpenWeb" xml:space="preserve"><value>Åpner disse sidene</value></data>
+  <data name="LayoutOpenFile" xml:space="preserve"><value>Åpner denne filen</value></data>
+  <data name="LayoutOpenFolderHint" xml:space="preserve"><value>La stå tomt hvis mappen ikke spiller noen rolle.</value></data>
+  <data name="LayoutOpenWebHint" xml:space="preserve"><value>Skill flere adresser med mellomrom. De åpnes i et nytt vindu hvis et nettleservindu mangler.</value></data>
+  <data name="LayoutOpenFileHint" xml:space="preserve"><value>La stå tomt for bare å åpne programmet.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Melding</value></data>
+  <data name="Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="No" xml:space="preserve"><value>Nei</value></data>
+  <data name="DesignWin31" xml:space="preserve"><value>Windows 3.1</value></data>
+  <data name="DesignWin95" xml:space="preserve"><value>Windows 95/98</value></data>
+  <data name="DesignWin2000" xml:space="preserve"><value>Windows 2000</value></data>
+  <data name="DesignMediaCenter" xml:space="preserve"><value>Media Center</value></data>
+  <data name="DesignPlatinum" xml:space="preserve"><value>Mac OS 9 (Platinum)</value></data>
+  <data name="DesignBeOS" xml:space="preserve"><value>BeOS</value></data>
+  <data name="DesignNextStep" xml:space="preserve"><value>NeXTSTEP</value></data>
+  <data name="DesignAmiga" xml:space="preserve"><value>Amiga Workbench</value></data>
+  <data name="Servers" xml:space="preserve"><value>Servere</value></data>
+  <data name="ServerMenu" xml:space="preserve"><value>Servere…</value></data>
+  <data name="ServerTitle" xml:space="preserve"><value>Legg til server</value></data>
+  <data name="ServerKind" xml:space="preserve"><value>Tilkobling</value></data>
+  <data name="ServerRdp" xml:space="preserve"><value>Eksternt skrivebord</value></data>
+  <data name="ServerWeb" xml:space="preserve"><value>Nettgrensesnitt</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>Adresse</value></data>
+  <data name="ServerFull" xml:space="preserve"><value>Fullskjerm</value></data>
+  <data name="ServerAdmin" xml:space="preserve"><value>Koble til for å administrere serveren (/admin)</value></data>
+  <data name="ServerCheck" xml:space="preserve"><value>Vis om den kan nås</value></data>
+  <data name="ServerInGroup" xml:space="preserve"><value>Legg i gruppen «Servere»</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>GirAncora lagrer ingen passord. Windows eller nettleseren tar seg av påloggingen.</value></data>
+  <data name="ServerImport" xml:space="preserve"><value>Importer .rdp-filer…</value></data>
+  <data name="ServerBad" xml:space="preserve"><value>Angi en gyldig adresse, for eksempel server01, 10.0.0.5:3389 eller https://nas:5001.</value></data>
+  <data name="ServerUp" xml:space="preserve"><value>kan nås</value></data>
+  <data name="ServerDown" xml:space="preserve"><value>kan ikke nås</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>Velg design</value></data>
+  <data name="GalleryModern" xml:space="preserve"><value>Moderne</value></data>
+  <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="GalleryOthers" xml:space="preserve"><value>Klassikere</value></data>
+  <data name="GalleryChosen" xml:space="preserve"><value>valgt</value></data>
+  <data name="Drives" xml:space="preserve"><value>Stasjoner</value></data>
+  <data name="DrivesMenu" xml:space="preserve"><value>Stasjoner…</value></data>
+  <data name="DrivesRing" xml:space="preserve"><value>Ikonet «Stasjoner» i dokken</value></data>
+  <data name="DrivesUsb" xml:space="preserve"><value>Vis USB-minner når de settes i</value></data>
+  <data name="DrivesUsbDock" xml:space="preserve"><value>I denne dokken</value></data>
+  <data name="DrivesPinHint" xml:space="preserve"><value>Høyreklikk på en stasjon for å feste den.</value></data>
+  <data name="DriveClickText" xml:space="preserve"><value>Klikk på en stasjon</value></data>
+  <data name="DriveClickExplorer" xml:space="preserve"><value>Åpne i Filutforsker</value></data>
+  <data name="DriveWarnText" xml:space="preserve"><value>Varsle når mindre er ledig enn (%)</value></data>
+  <data name="DrivesWhich" xml:space="preserve"><value>Vis disse stasjonene</value></data>
+  <data name="DrivesWhichHint" xml:space="preserve"><value>GirAncora kjenner igjen USB-minner på enheten, også om de får en annen bokstav.</value></data>
+  <data name="DrivesShares" xml:space="preserve"><value>Delte mapper uten bokstav</value></data>
+  <data name="DrivesSharesHint" xml:space="preserve"><value>Én per linje, for eksempel \\nas\data. Nettverksstasjoner med bokstav finner GirAncora selv.</value></data>
+  <data name="DrivesAutoHide" xml:space="preserve"><value>Skjul automatisk</value></data>
+  <data name="HideFixed" xml:space="preserve"><value>Interne disker</value></data>
+  <data name="HideCards" xml:space="preserve"><value>Tomme kortlesere</value></data>
+  <data name="HideDiscs" xml:space="preserve"><value>DVD-stasjoner uten plate</value></data>
+  <data name="HideFloppyText" xml:space="preserve"><value>Diskettstasjoner</value></data>
+  <data name="HideOffline" xml:space="preserve"><value>Frakoblede nettverksstasjoner</value></data>
+  <data name="DrivesHidden" xml:space="preserve"><value>Vis skjulte ({0})</value></data>
+  <data name="DrivesNone" xml:space="preserve"><value>Ingen stasjon å vise</value></data>
+  <data name="DrivesLooking" xml:space="preserve"><value>Ser etter stasjoner…</value></data>
+  <data name="DrivesSettings" xml:space="preserve"><value>Stasjonsinnstillinger…</value></data>
+  <data name="DriveUsb" xml:space="preserve"><value>USB-minne</value></data>
+  <data name="DriveCard" xml:space="preserve"><value>Kortleser</value></data>
+  <data name="DriveOptical" xml:space="preserve"><value>DVD-stasjon</value></data>
+  <data name="DriveFloppy" xml:space="preserve"><value>Diskettstasjon</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Nettverksstasjon</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Lokal disk</value></data>
+  <data name="DriveAway" xml:space="preserve"><value>ikke tilkoblet</value></data>
+  <data name="DriveOffline" xml:space="preserve"><value>kan ikke nås</value></data>
+  <data name="DriveEmpty" xml:space="preserve"><value>ikke noe medium satt inn</value></data>
+  <data name="DriveFree" xml:space="preserve"><value>{0} ledig av {1}</value></data>
+  <data name="DriveEject" xml:space="preserve"><value>Løs ut</value></data>
+  <data name="DriveEjecting" xml:space="preserve"><value>Løser ut…</value></data>
+  <data name="DriveSafe" xml:space="preserve"><value>«{0}» kan fjernes</value></data>
+  <data name="DriveBusy" xml:space="preserve"><value>«{0}» er fortsatt i bruk</value></data>
+  <data name="DriveBlockedBy" xml:space="preserve"><value>Dette programmet har fortsatt noe åpent på den: {0}. Lukk filene der og prøv igjen.</value></data>
+  <data name="DriveBlocked" xml:space="preserve"><value>Windows har ikke frigitt stasjonen ennå og nevner ikke noe program. Ofte er et vindu eller en fil fortsatt åpen.</value></data>
+  <data name="DriveRetry" xml:space="preserve"><value>Prøv igjen</value></data>
+  <data name="DriveReconnect" xml:space="preserve"><value>Koble til igjen</value></data>
+  <data name="DriveConnecting" xml:space="preserve"><value>Kobler til…</value></data>
+  <data name="DriveConnected" xml:space="preserve"><value>{0} er tilkoblet</value></data>
+  <data name="DriveRename" xml:space="preserve"><value>Gi nytt navn i dokken…</value></data>
+  <data name="DrivePin" xml:space="preserve"><value>Fest til dokken</value></data>
+  <data name="DrivePinned" xml:space="preserve"><value>Festet til «{0}»</value></data>
+  <data name="DriveHide" xml:space="preserve"><value>Skjul stasjonen</value></data>
+  <data name="DriveUnhide" xml:space="preserve"><value>Vis alltid stasjonen</value></data>
+  <data name="PageFeatures" xml:space="preserve"><value>Funksjoner</value></data>
+  <data name="FeaturesTitle" xml:space="preserve"><value>Hva vil du bruke?</value></data>
+  <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora kan nå vise stasjoner. Klikk her og velg.</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Nytt</value></data>
+  <data name="FeaturesAll" xml:space="preserve"><value>Funksjoner</value></data>
+  <data name="FeaturesHint" xml:space="preserve"><value>Det du slår av, forsvinner fra dokk, menyer og innstillinger. Ingenting slettes. Du kan alltid endre det under Innstillinger &gt; Funksjoner.</value></data>
+  <data name="FeatureHelpers" xml:space="preserve"><value>Timer, lapper, fargevelger og linjal</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Avansert</value></data>
+  <data name="AdvancedOpen" xml:space="preserve"><value>utvidet</value></data>
+  <data name="ResetPage" xml:space="preserve"><value>Tilbakestill siden</value></data>
+  <data name="ServerView" xml:space="preserve"><value>Serveroversikt</value></data>
+  <data name="ServerWatchAll" xml:space="preserve"><value>Kontroller fortløpende</value></data>
+  <data name="ServerCsv" xml:space="preserve"><value>Lagre historikk som CSV…</value></data>
+  <data name="ServerViewHint" xml:space="preserve"><value>Stolpen viser de siste 24 timene: halv høyde er tilgjengelig, full høyde er nede, bare streken er ikke kontrollert. Uten «Kontroller fortløpende» sjekker GirAncora bare mens en dokk med serveren eller dette vinduet er åpent og noen bruker PC-en. Klikk for å koble til, høyreklikk for gruppe og notat.</value></data>
+  <data name="ServerViewEmpty" xml:space="preserve"><value>Ingen servere ennå. Høyreklikk på dokken og velg Legg til &gt; Servere.</value></data>
+  <data name="ServerNoSite" xml:space="preserve"><value>Ingen gruppe</value></data>
+  <data name="ServerSite" xml:space="preserve"><value>Sted eller kunde</value></data>
+  <data name="ServerNote" xml:space="preserve"><value>Notat</value></data>
+  <data name="ServerNoteHint" xml:space="preserve"><value>Ingen passord: notatet lagres ukryptert.</value></data>
+  <data name="ServerDetails" xml:space="preserve"><value>Gruppe og notat…</value></data>
+  <data name="ServerConnect" xml:space="preserve"><value>Koble til</value></data>
+  <data name="ServerConnectAll" xml:space="preserve"><value>Koble til alle</value></data>
+  <data name="ServerConnectAllAsk" xml:space="preserve"><value>Åpne {0} tilkoblinger til «{1}» samtidig?</value></data>
+  <data name="ServerUnchecked" xml:space="preserve"><value>ikke kontrollert</value></data>
+  <data name="ServerAtLeast" xml:space="preserve"><value>minst {0}</value></data>
+  <data name="ServerDownSince" xml:space="preserve"><value>Nede siden {0} ({1})</value></data>
+  <data name="ServerLastOutage" xml:space="preserve"><value>Siste utfall {0}, varte {1}</value></data>
+  <data name="ServerNoOutage" xml:space="preserve"><value>Ingen kjente utfall</value></data>
+  <data name="ServerDays" xml:space="preserve"><value>{0} d</value></data>
+  <data name="ServerCsvTime" xml:space="preserve"><value>Tid (5 minutter fra)</value></data>
+  <data name="ServerCsvMs" xml:space="preserve"><value>Svartid (ms)</value></data>
+  <data name="FolderLoading" xml:space="preserve"><value>Leser mappe…</value></data>
+  <data name="GalleryOwn" xml:space="preserve"><value>Mine egne</value></data>
+  <data name="OwnDesignNew" xml:space="preserve"><value>Nytt design…</value></data>
+  <data name="OwnDesignEdit" xml:space="preserve"><value>Rediger…</value></data>
+  <data name="OwnDesignSave" xml:space="preserve"><value>Lagre som fil…</value></data>
+  <data name="OwnDesignLoad" xml:space="preserve"><value>Last inn fra fil…</value></data>
+  <data name="OwnDesignTitle" xml:space="preserve"><value>Eget design</value></data>
+  <data name="OwnDesignName" xml:space="preserve"><value>Mitt design</value></data>
+  <data name="OwnDesignPreview" xml:space="preserve"><value>Forhåndsvisning</value></data>
+  <data name="OwnDesignBase" xml:space="preserve"><value>Basert på</value></data>
+  <data name="OwnDesignBack" xml:space="preserve"><value>Bakgrunn</value></data>
+  <data name="OwnDesignHub" xml:space="preserve"><value>Midten</value></data>
+  <data name="OwnDesignBaseEdge" xml:space="preserve"><value>Malens kant og glans</value></data>
+  <data name="OwnDesignBorder" xml:space="preserve"><value>Kantbredde</value></data>
+  <data name="OwnDesignBorderColor" xml:space="preserve"><value>Kantfarge</value></data>
+  <data name="OwnDesignGloss" xml:space="preserve"><value>Glans</value></data>
+  <data name="IconShape" xml:space="preserve"><value>Ikonform</value></data>
+  <data name="IconShapeOriginal" xml:space="preserve"><value>Original</value></data>
+  <data name="IconShapeCircle" xml:space="preserve"><value>Sirkel</value></data>
+  <data name="IconShapeRounded" xml:space="preserve"><value>Avrundet kvadrat</value></data>
+  <data name="IconShapeSquare" xml:space="preserve"><value>Kvadrat</value></data>
+  <data name="OwnDesignHint" xml:space="preserve"><value>Teksten tilpasser seg så den kan leses. Gjennomsiktigheten stilles inn under Utseende som vanlig.</value></data>
+  <data name="OwnDesignDeleteAsk" xml:space="preserve"><value>Slette «{0}»? Dokker som bruker det, viser da malen.</value></data>
+  <data name="OwnDesignBad" xml:space="preserve"><value>Filen inneholder ikke noe GirAncora-design.</value></data>
+  <data name="FeatureDisplays" xml:space="preserve"><value>Systembelastning, batterier og verdensklokke</value></data>
+  <data name="FeatureFocus" xml:space="preserve"><value>Ikke forstyrr, pomodoro og pauser</value></data>
+  <data name="FeatureMonitors" xml:space="preserve"><value>Demping, lysstyrke og bytte av vinduer</value></data>
+  <data name="LoadTitle" xml:space="preserve"><value>Systembelastning</value></data>
+  <data name="LoadCpu" xml:space="preserve"><value>Prosessor</value></data>
+  <data name="LoadRam" xml:space="preserve"><value>Minne</value></data>
+  <data name="LoadNet" xml:space="preserve"><value>Nettverk</value></data>
+  <data name="LoadGpu" xml:space="preserve"><value>Grafikk</value></data>
+  <data name="LoadTopCpu" xml:space="preserve"><value>Mest prosessor</value></data>
+  <data name="LoadTopRam" xml:space="preserve"><value>Mest minne</value></data>
+  <data name="LoadTaskManager" xml:space="preserve"><value>Åpne Oppgavebehandling</value></data>
+  <data name="LoadMeasuring" xml:space="preserve"><value>Måler…</value></data>
+  <data name="Batteries" xml:space="preserve"><value>Batterinivåer</value></data>
+  <data name="BatteryPc" xml:space="preserve"><value>Denne PC-en</value></data>
+  <data name="BatteryController" xml:space="preserve"><value>Kontroller {0}</value></data>
+  <data name="BatteryNone" xml:space="preserve"><value>Fant ikke noe batteri</value></data>
+  <data name="BatteryHint" xml:space="preserve"><value>Her vises det Windows vet: Bluetooth-enheter, Xbox-kontrollere og selve PC-en. Enheter med egen trådløs mottaker melder ofte bare til produsentens programvare.</value></data>
+  <data name="BatteryLow" xml:space="preserve"><value>{0}: lavt batteri</value></data>
+  <data name="BatteryLowText" xml:space="preserve"><value>{0} % igjen.</value></data>
+  <data name="HubDevices" xml:space="preserve"><value>Vis laveste enhetsbatteri</value></data>
+  <data name="DeviceWarn" xml:space="preserve"><value>Si fra når en enhet nesten er tom</value></data>
+  <data name="DeviceWarnAt" xml:space="preserve"><value>   ved … % batteri</value></data>
+  <data name="WorldClock" xml:space="preserve"><value>Verdensklokke</value></data>
+  <data name="ClockTomorrow" xml:space="preserve"><value>i morgen</value></data>
+  <data name="ClockYesterday" xml:space="preserve"><value>i går</value></data>
+  <data name="ClockNone" xml:space="preserve"><value>Verdensklokke: ingen steder ennå</value></data>
+  <data name="ClockFirst" xml:space="preserve"><value>Vis på ikonet</value></data>
+  <data name="ClockCity" xml:space="preserve"><value>By eller tidssone</value></data>
+  <data name="ClockHint" xml:space="preserve"><value>Det første stedet er urskiven på ikonet, lys om dagen og mørk om natten. Ringen rundt viser 24 timer med en prikk for hvert sted. Trykk F2 for å gi nytt navn.</value></data>
+  <data name="ClockUnknown" xml:space="preserve"><value>GirAncora kjenner ikke stedet. Velg en by i samme tidssone; du kan gi den nytt navn med F2 etterpå.</value></data>
+  <data name="Quiet" xml:space="preserve"><value>Ikke forstyrr</value></data>
+  <data name="QuietOff" xml:space="preserve"><value>av</value></data>
+  <data name="QuietUntil" xml:space="preserve"><value>til {0}</value></data>
+  <data name="QuietBySchedule" xml:space="preserve"><value>etter tidsplan</value></data>
+  <data name="QuietByEvent" xml:space="preserve"><value>under en avtale</value></data>
+  <data name="QuietByWindows" xml:space="preserve"><value>som innstilt i Windows</value></data>
+  <data name="QuietMissed" xml:space="preserve"><value>{0} meldinger mens du ikke ville forstyrres</value></data>
+  <data name="QuietMinutes" xml:space="preserve"><value>{0} minutter</value></data>
+  <data name="QuietHour" xml:space="preserve"><value>1 time</value></data>
+  <data name="QuietHours" xml:space="preserve"><value>{0} timer</value></data>
+  <data name="QuietTomorrow" xml:space="preserve"><value>Til klokken 8 i morgen</value></data>
+  <data name="QuietHint" xml:space="preserve"><value>GirAncoras meldinger venter og kommer samlet etterpå; tall og blinking på dokken tar pause. Timere og alarmer vises fortsatt, men lydløst.</value></data>
+  <data name="QuietSchedule" xml:space="preserve"><value>Etter tidsplan</value></data>
+  <data name="QuietTime" xml:space="preserve"><value>Tid</value></data>
+  <data name="QuietFrom" xml:space="preserve"><value>Fra</value></data>
+  <data name="QuietTo" xml:space="preserve"><value>Til</value></data>
+  <data name="QuietInEvents" xml:space="preserve"><value>Under avtaler</value></data>
+  <data name="QuietWithWindows" xml:space="preserve"><value>Sammen med «Ikke forstyrr» i Windows</value></data>
+  <data name="Pomodoro" xml:space="preserve"><value>Pomodoro</value></data>
+  <data name="PomoWork" xml:space="preserve"><value>Arbeid</value></data>
+  <data name="PomoShort" xml:space="preserve"><value>Kort pause</value></data>
+  <data name="PomoLong" xml:space="preserve"><value>Lang pause</value></data>
+  <data name="PomoOff" xml:space="preserve"><value>Klar</value></data>
+  <data name="PomoStart" xml:space="preserve"><value>Start</value></data>
+  <data name="PomoPause" xml:space="preserve"><value>Pause</value></data>
+  <data name="PomoResume" xml:space="preserve"><value>Fortsett</value></data>
+  <data name="PomoSkip" xml:space="preserve"><value>Hopp over</value></data>
+  <data name="PomoStop" xml:space="preserve"><value>Stopp</value></data>
+  <data name="PomoHint" xml:space="preserve"><value>Still inn tider og runder under Innstillinger &gt; Fokus og pauser.</value></data>
+  <data name="PomoBreakTitle" xml:space="preserve"><value>Tid for en pause</value></data>
+  <data name="PomoBreakText" xml:space="preserve"><value>{0} minutter. Reis deg litt og se ut i det fjerne.</value></data>
+  <data name="PomoBackTitle" xml:space="preserve"><value>Tilbake til arbeidet</value></data>
+  <data name="PomoBackText" xml:space="preserve"><value>{0} minutter arbeid, runde {1} av {2}.</value></data>
+  <data name="PomoWorkMinutes" xml:space="preserve"><value>Arbeid (minutter)</value></data>
+  <data name="PomoShortMinutes" xml:space="preserve"><value>Kort pause (minutter)</value></data>
+  <data name="PomoLongMinutes" xml:space="preserve"><value>Lang pause (minutter)</value></data>
+  <data name="PomoRounds" xml:space="preserve"><value>Runder til den lange pausen</value></data>
+  <data name="PomoQuiet" xml:space="preserve"><value>Ikke forstyrr under arbeid</value></data>
+  <data name="PomoDim" xml:space="preserve"><value>Demp andre skjermer under arbeid</value></data>
+  <data name="BreakTitle" xml:space="preserve"><value>Pausepåminnelse</value></data>
+  <data name="BreakText" xml:space="preserve"><value>Du har jobbet {0} minutter i strekk. En kort pause gjør godt.</value></data>
+  <data name="BreakEvery" xml:space="preserve"><value>Etter … minutter arbeid (0 = av)</value></data>
+  <data name="PageFocus" xml:space="preserve"><value>Fokus og pauser</value></data>
+  <data name="SwapWindows" xml:space="preserve"><value>Bytt vinduer mellom skjermer</value></data>
+  <data name="SwapOnlyOne" xml:space="preserve"><value>Dette krever minst to skjermer.</value></data>
+  <data name="DimOthers" xml:space="preserve"><value>Demp andre skjermer</value></data>
+  <data name="DimFullscreen" xml:space="preserve"><value>Automatisk når et program er i fullskjerm</value></data>
+  <data name="DimLevel" xml:space="preserve"><value>Styrke (%)</value></data>
+  <data name="DimHint" xml:space="preserve"><value>Skjermen du arbeider på, forblir lys, og det samme gjør den med musen.</value></data>
+  <data name="Brightness" xml:space="preserve"><value>Skjermenes lysstyrke</value></data>
+  <data name="BrightnessReading" xml:space="preserve"><value>Spør skjermene…</value></data>
+  <data name="BrightnessNone" xml:space="preserve"><value>Kan ikke styres. På mange skjermer hjelper det å slå på DDC/CI i skjermmenyen.</value></data>
+  <data name="BrightnessLinked" xml:space="preserve"><value>Endre alle sammen</value></data>
+  <data name="FeatureMood" xml:space="preserve"><value>Dag og natt, årstider, lyder, bakgrunnsbilde</value></data>
+  <data name="PageMood" xml:space="preserve"><value>Stemning</value></data>
+  <data name="MoodDayNight" xml:space="preserve"><value>Dag og natt</value></data>
+  <data name="NightBy" xml:space="preserve"><value>Natt er</value></data>
+  <data name="NightBySun" xml:space="preserve"><value>etter solnedgang</value></data>
+  <data name="NightByTime" xml:space="preserve"><value>til faste tider</value></data>
+  <data name="NightByWindows" xml:space="preserve"><value>når Windows er mørkt</value></data>
+  <data name="NightTime" xml:space="preserve"><value>Natt fra, til</value></data>
+  <data name="NightSunHint" xml:space="preserve"><value>For solnedgang trenger GirAncora stedet ditt: oppgi det én gang under Vær. Til da gjelder de faste tidene.</value></data>
+  <data name="NightSwitch" xml:space="preserve"><value>Annet design om natten</value></data>
+  <data name="NightDesign" xml:space="preserve"><value>Design for natten</value></data>
+  <data name="Wallpapers" xml:space="preserve"><value>Bakgrunnsbilde</value></data>
+  <data name="WallpaperOn" xml:space="preserve"><value>Bytt per skjerm for dag og natt</value></data>
+  <data name="WallpaperDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="WallpaperNight" xml:space="preserve"><value>Natt</value></data>
+  <data name="Sounds" xml:space="preserve"><value>Lyder</value></data>
+  <data name="SoundsOn" xml:space="preserve"><value>Ved åpning, klikk, dreining og timere</value></data>
+  <data name="SoundVolume" xml:space="preserve"><value>Volum</value></data>
+  <data name="SoundTest" xml:space="preserve"><value>Lytt</value></data>
+  <data name="Seasons" xml:space="preserve"><value>Årstider og anledninger</value></data>
+  <data name="SeasonsOn" xml:space="preserve"><value>Pynt dokken deretter</value></data>
+  <data name="SeasonStrength" xml:space="preserve"><value>Styrke</value></data>
+  <data name="StrengthLow" xml:space="preserve"><value>diskret</value></data>
+  <data name="StrengthNormal" xml:space="preserve"><value>normal</value></data>
+  <data name="StrengthHigh" xml:space="preserve"><value>kraftig</value></data>
+  <data name="SeasonSpring" xml:space="preserve"><value>Vår: blomster</value></data>
+  <data name="SeasonSummer" xml:space="preserve"><value>Sommer: sol</value></data>
+  <data name="SeasonAutumn" xml:space="preserve"><value>Høst: løv</value></data>
+  <data name="SeasonWinter" xml:space="preserve"><value>Vinter: snø</value></data>
+  <data name="SeasonCarnival" xml:space="preserve"><value>Karneval: konfetti</value></data>
+  <data name="SeasonEaster" xml:space="preserve"><value>Påske: fargede egg</value></data>
+  <data name="SeasonPride" xml:space="preserve"><value>Pride-måned: regnbue</value></data>
+  <data name="SeasonHalloween" xml:space="preserve"><value>Halloween: flaggermus</value></data>
+  <data name="SeasonChristmas" xml:space="preserve"><value>Jul: lyslenke</value></data>
+  <data name="SeasonNewYear" xml:space="preserve"><value>Nyttår: fyrverkeri</value></data>
+  <data name="HistoryMenu" xml:space="preserve"><value>Historikk…</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Historikk</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>De siste 20 endringene i dokkene dine på denne PC-en. Velg en tilstand å gå tilbake til; den nåværende blir i listen.</value></data>
+  <data name="HistoryRestore" xml:space="preserve"><value>Gjenopprett</value></data>
+  <data name="HistoryNow" xml:space="preserve"><value>nå</value></data>
+  <data name="HistoryFirst" xml:space="preserve"><value>Historikkens begynnelse</value></data>
+  <data name="HistoryAdded" xml:space="preserve"><value>Lagt til: {0}</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Fjernet: {0}</value></data>
+  <data name="HistoryRenamed" xml:space="preserve"><value>{0} heter nå {1}</value></data>
+  <data name="HistoryDockAdded" xml:space="preserve"><value>Ny dokk: {0}</value></data>
+  <data name="HistoryDockRemoved" xml:space="preserve"><value>Dokk fjernet: {0}</value></data>
+  <data name="HistoryDesign" xml:space="preserve"><value>Design: {0}</value></data>
+  <data name="HistorySettings" xml:space="preserve"><value>Innstillinger endret</value></data>
+  <data name="HistoryOrder" xml:space="preserve"><value>Omorganisert</value></data>
+  <data name="HistoryEdited" xml:space="preserve"><value>Element redigert</value></data>
+  <data name="HistoryChanged" xml:space="preserve"><value>Dokk endret</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Gjenopprettet: tilstand fra {0}</value></data>
+  <data name="HistoryBroken" xml:space="preserve"><value>Denne tilstanden kan ikke leses lenger.</value></data>
+  <data name="Yesterday" xml:space="preserve"><value>I går</value></data>
+  <data name="FeatureFiles" xml:space="preserve"><value>Hylle, nedlastinger, skriver, diskbruk</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Hylle</value></data>
+  <data name="ShelfEmpty" xml:space="preserve"><value>Hyllen er tom. Dra filer eller mapper til ikonet.</value></data>
+  <data name="ShelfTookOne" xml:space="preserve"><value>{0} ligger på hyllen</value></data>
+  <data name="ShelfTook" xml:space="preserve"><value>{0} filer ligger på hyllen</value></data>
+  <data name="ShelfRemove" xml:space="preserve"><value>Ta av hyllen</value></data>
+  <data name="ShelfCopyAll" xml:space="preserve"><value>Kopier alt (for å lime inn)</value></data>
+  <data name="ShelfCopied" xml:space="preserve"><value>{0} kopiert. Lim inn med Ctrl+V.</value></data>
+  <data name="ShelfClear" xml:space="preserve"><value>Tøm hyllen</value></data>
+  <data name="ShelfDays" xml:space="preserve"><value>Fjern etter … dager (0 = aldri)</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Nedlastinger</value></data>
+  <data name="DownloadsEmpty" xml:space="preserve"><value>Det er ingenting i mappen Nedlastinger.</value></data>
+  <data name="DownloadsFolder" xml:space="preserve"><value>Åpne mappe</value></data>
+  <data name="Printer" xml:space="preserve"><value>Skriver</value></data>
+  <data name="PrinterChoose" xml:space="preserve"><value>Velg skriver</value></data>
+  <data name="PrinterDefault" xml:space="preserve"><value>Standardskriver</value></data>
+  <data name="PrinterNone" xml:space="preserve"><value>Ingen skriver er satt opp.</value></data>
+  <data name="Printing" xml:space="preserve"><value>Sender til skriveren…</value></data>
+  <data name="PrintSent" xml:space="preserve"><value>{0} sendt til skriveren</value></data>
+  <data name="PrintFailed" xml:space="preserve"><value>Windows kjenner ikke noe program som kan skrive ut dette: {0}</value></data>
+  <data name="SpaceMenu" xml:space="preserve"><value>Hva tar plassen?</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Diskbruk</value></data>
+  <data name="SpaceUp" xml:space="preserve"><value>Opp</value></data>
+  <data name="SpaceStop" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="SpaceAgain" xml:space="preserve"><value>Les på nytt</value></data>
+  <data name="SpaceBusy" xml:space="preserve"><value>{0} i {1} filer, leser fortsatt…</value></data>
+  <data name="SpaceDone" xml:space="preserve"><value>{0} i {1} filer</value></data>
+  <data name="SpaceHint" xml:space="preserve"><value>Dobbeltklikk åpner en mappe. Her leses det bare, ingenting slettes. Filer som bare er i skyen, teller ikke; beskyttede systemmapper mangler.</value></data>
+  <data name="ItemRulesMenu" xml:space="preserve"><value>Vis bare når…</value></data>
+  <data name="ItemRulesTitle" xml:space="preserve"><value>Vis {0} bare når</value></data>
+  <data name="ItemRulesHint" xml:space="preserve"><value>Uten betingelse er ikonet alltid der. Finn skjulte ikoner igjen ved å høyreklikke på midten.</value></data>
+  <data name="ItemsHidden" xml:space="preserve"><value>Skjult nå ({0})</value></data>
+  <data name="DriveRun" xml:space="preserve"><value>Start ved tilkobling</value></data>
+  <data name="DriveRunNone" xml:space="preserve"><value>Ingenting</value></data>
+  <data name="PageReminders" xml:space="preserve"><value>Påminnelser</value></data>
+  <data name="Storms" xml:space="preserve"><value>Uvær</value></data>
+  <data name="StormsOn" xml:space="preserve"><value>Offisielle varsler fra den tyske værtjenesten</value></data>
+  <data name="StormsHint" xml:space="preserve"><value>GirAncora spør DWD hvert tiende minutt og sender stedet ditt {0}, avrundet til ca. 1 km.</value></data>
+  <data name="StormsNotHere" xml:space="preserve"><value>Bare for steder i Tyskland. Oppgi stedet under Vær.</value></data>
+  <data name="StormLevel" xml:space="preserve"><value>Varsle fra nivå</value></data>
+  <data name="Storm1" xml:space="preserve"><value>Værvarsel</value></data>
+  <data name="Storm2" xml:space="preserve"><value>Markant vær</value></data>
+  <data name="Storm3" xml:space="preserve"><value>Uvær</value></data>
+  <data name="Storm4" xml:space="preserve"><value>Ekstremt uvær</value></data>
+  <data name="StormSource" xml:space="preserve"><value>Kilde: Deutscher Wetterdienst</value></data>
+  <data name="QuietStorm" xml:space="preserve"><value>Meld ekstremt uvær selv under «Ikke forstyrr»</value></data>
+  <data name="Holidays" xml:space="preserve"><value>Helligdager og skoleferier (Tyskland)</value></data>
+  <data name="HolidayState" xml:space="preserve"><value>Delstat</value></data>
+  <data name="HolidayNone" xml:space="preserve"><value>ingen helligdager</value></data>
+  <data name="SchoolBreaks" xml:space="preserve"><value>Ta med skoleferier</value></data>
+  <data name="SchoolBreaksHint" xml:space="preserve"><value>Helligdager beregnes. Skoleferier henter GirAncora annenhver uke fra openholidaysapi.org (ODbL); bare delstaten sendes. Begge vises i kalenderen.</value></data>
+  <data name="Birthdays" xml:space="preserve"><value>Bursdager</value></data>
+  <data name="BirthdaysEdit" xml:space="preserve"><value>Rediger bursdager…</value></data>
+  <data name="BirthdayNotice" xml:space="preserve"><value>Påminn på dagen</value></data>
+  <data name="BirthdayAhead" xml:space="preserve"><value>Også … dager før (0 = nei)</value></data>
+  <data name="BirthdayTurns" xml:space="preserve"><value>{0} fyller {1}</value></data>
+  <data name="BirthdayOf" xml:space="preserve"><value>Bursdag: {0}</value></data>
+  <data name="BirthdayToday" xml:space="preserve"><value>Det er en bursdag i dag</value></data>
+  <data name="BirthdaySoon" xml:space="preserve"><value>Bursdag om {0} dager</value></data>
+  <data name="BirthdayClick" xml:space="preserve"><value>Klikk for å se hvem.</value></data>
+  <data name="BirthdayImport" xml:space="preserve"><value>Importer fra .vcf…</value></data>
+  <data name="BirthdayFound" xml:space="preserve"><value>{0} bursdager importert</value></data>
+  <data name="BirthdayDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="BirthdayMonth" xml:space="preserve"><value>Måned</value></data>
+  <data name="BirthdayYear" xml:space="preserve"><value>År</value></data>
+  <data name="BirthdayBad" xml:space="preserve"><value>Angi navn, dag og måned; året kan utelates.</value></data>
+  <data name="BirthdayHint" xml:space="preserve"><value>Listen er en del av dokkinnstillingene og ligger ukryptert i datamappen. Kontakter fra Outlook, iCloud eller Google kan lagres som .vcf der.</value></data>
+  <data name="Countdown" xml:space="preserve"><value>Nedtelling</value></data>
+  <data name="CountdownDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="CountdownYearly" xml:space="preserve"><value>Hvert år</value></data>
+  <data name="CountdownUnset" xml:space="preserve"><value>Klikk for å velge en dag</value></data>
+  <data name="CountdownDays" xml:space="preserve"><value>om {0} dager</value></data>
+  <data name="CountdownPast" xml:space="preserve"><value>for {0} dager siden</value></data>
+  <data name="CountdownUnit" xml:space="preserve"><value>dager</value></data>
+  <data name="CountdownOne" xml:space="preserve"><value>dag</value></data>
+  <data name="CountdownAgo" xml:space="preserve"><value>dager siden</value></data>
+  <data name="BackupRemind" xml:space="preserve"><value>Påminn meg om sikkerhetskopi</value></data>
+  <data name="BackupAfter" xml:space="preserve"><value>etter {0} dager uten stasjonen</value></data>
+  <data name="BackupDue" xml:space="preserve"><value>Sikkerhetskopi mangler</value></data>
+  <data name="BackupDueText" xml:space="preserve"><value>«{0}» har ikke vært tilkoblet på {1} dager.</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Si fra når Windows vil starte på nytt etter oppdateringer</value></data>
+  <data name="RestartDue" xml:space="preserve"><value>Windows vil starte på nytt</value></data>
+  <data name="RestartDueText" xml:space="preserve"><value>Oppdateringer er først ferdige etter omstart. Klikk for å åpne Windows Update.</value></data>
+  <data name="GalleryApple" xml:space="preserve"><value>Apple</value></data>
+  <data name="DesignWin1" xml:space="preserve"><value>Windows 1.0</value></data>
+  <data name="DesignVistaBasic" xml:space="preserve"><value>Windows Vista Basic</value></data>
+  <data name="DesignWin8" xml:space="preserve"><value>Windows 8/8.1</value></data>
+  <data name="DesignWin10" xml:space="preserve"><value>Windows 10</value></data>
+  <data name="DesignPhone7" xml:space="preserve"><value>Windows Phone 7</value></data>
+  <data name="DesignPhone8" xml:space="preserve"><value>Windows Phone 8</value></data>
+  <data name="DesignSystem7" xml:space="preserve"><value>Mac System 7</value></data>
+  <data name="DesignRhapsody" xml:space="preserve"><value>Rhapsody</value></data>
+  <data name="DesignOS2" xml:space="preserve"><value>OS/2 Warp</value></data>
+  <data name="DesignSynthwave" xml:space="preserve"><value>Synthwave</value></data>
+  <data name="DesignBrushed" xml:space="preserve"><value>Børstet metall</value></data>
+  <data name="DesignLiquidPhone" xml:space="preserve"><value>Som iOS (Liquid Glass)</value></data>
+  <data name="ShapeHalf" xml:space="preserve"><value>Halvsirkel</value></data>
+  <data name="HalfSide" xml:space="preserve"><value>Halvsirkelen peker</value></data>
+  <data name="SideUp" xml:space="preserve"><value>Opp</value></data>
+  <data name="SideDown" xml:space="preserve"><value>Ned</value></data>
+  <data name="SideLeft" xml:space="preserve"><value>Venstre</value></data>
+  <data name="SideRight" xml:space="preserve"><value>Høyre</value></data>
+  <data name="IconPack" xml:space="preserve"><value>Ikonpakke</value></data>
+  <data name="PackNone" xml:space="preserve"><value>Programmenes egne ikoner</value></data>
+  <data name="PackLines" xml:space="preserve"><value>Linjer</value></data>
+  <data name="PackFlat" xml:space="preserve"><value>Fargerikt, flatt</value></data>
+  <data name="PackGlass" xml:space="preserve"><value>Glass</value></data>
+  <data name="PackPixel" xml:space="preserve"><value>Piksler</value></data>
+  <data name="LiveBack" xml:space="preserve"><value>Bevegelig bakgrunn</value></data>
+  <data name="LiveNone" xml:space="preserve"><value>Ingen</value></data>
+  <data name="LiveGradient" xml:space="preserve"><value>Fargeovergang</value></data>
+  <data name="LiveStars" xml:space="preserve"><value>Stjerner</value></data>
+  <data name="LiveWaves" xml:space="preserve"><value>Bølger</value></data>
+  <data name="LiveNeon" xml:space="preserve"><value>Neonrutenett</value></data>
+  <data name="TouchHead" xml:space="preserve"><value>Berøring og penn</value></data>
+  <data name="Grip" xml:space="preserve"><value>Håndtak ved skjermkanten</value></data>
+  <data name="TouchPercent" xml:space="preserve"><value>Dokkens størrelse ved berøring (%)</value></data>
+  <data name="NoteDraw" xml:space="preserve"><value>Tegn</value></data>
+  <data name="NoteDrawHint" xml:space="preserve"><value>Tegn her med penn, finger eller mus. Viskelæret eller høyre museknapp fjerner en strek.</value></data>
+  <data name="NoteInkClear" xml:space="preserve"><value>Slett tegning</value></data>
+  <data name="MostUsed" xml:space="preserve"><value>Mest brukte</value></data>
+  <data name="MostUsedEmpty" xml:space="preserve"><value>Tom ennå. Fra nå av telles det du starter med GirAncora.</value></data>
+  <data name="MostUsedForget" xml:space="preserve"><value>Fjern fra «Mest brukte»</value></data>
+  <data name="MostUsedClear" xml:space="preserve"><value>Nullstill tellingen</value></data>
+  <data name="MostUsedCleared" xml:space="preserve"><value>Tellingen er nullstilt</value></data>
+  <data name="Projects" xml:space="preserve"><value>Prosjekter</value></data>
+  <data name="ProjectsEmpty" xml:space="preserve"><value>De valgte mappene har ingen undermapper.</value></data>
+  <data name="ProjectsChoose" xml:space="preserve"><value>Velg mappen med prosjektene dine</value></data>
+  <data name="ProjectsAdd" xml:space="preserve"><value>Legg til prosjektmappe…</value></data>
+  <data name="ProjectsRemove" xml:space="preserve"><value>Fjern prosjektmappe</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Bokmerker</value></data>
+  <data name="BookmarksOther" xml:space="preserve"><value>Andre bokmerker</value></data>
+  <data name="BookmarksFrom" xml:space="preserve"><value>Bokmerker fra</value></data>
+  <data name="BookmarksEmpty" xml:space="preserve"><value>Fant ingen bokmerker i Edge, Chrome, Vivaldi, Brave eller Firefox.</value></data>
+  <data name="BookmarksFailed" xml:space="preserve"><value>Bokmerkene kan ikke leses akkurat nå.</value></data>
+  <data name="FeatureRings" xml:space="preserve"><value>Ringer: mest brukte, prosjekter, bokmerker</value></data>
+  <data name="FeaturesIcon" xml:space="preserve"><value>Legg ikonet «{0}» til i dokken</value></data>
+  <data name="FeaturesTouch" xml:space="preserve"><value>Håndtak ved høyre kant og større dokk ved berøring</value></data>
+  <data name="FeaturesMore" xml:space="preserve"><value>Verdensklokke, systembelastning, pomodoro, nedtelling, hylle og mer finner du i midtens meny under Legg til.</value></data>
+  <data name="ManualMenu" xml:space="preserve"><value>Håndbok…</value></data>
+  <data name="ManualTitle" xml:space="preserve"><value>GirAncora – Håndbok</value></data>
+  <data name="ManualFind" xml:space="preserve"><value>Søk i håndboken</value></data>
+  <data name="ManualNothing" xml:space="preserve"><value>Ingenting funnet</value></data>
+  <data name="PackSystem" xml:space="preserve"><value>Passer til designet</value></data>
+  <data name="IconExport" xml:space="preserve"><value>Lagre ikoner som bilder…</value></data>
+  <data name="IconExportDone" xml:space="preserve"><value>{0} ikoner lagret:</value></data>
+  <data name="DesignWinMe" xml:space="preserve"><value>Windows Me</value></data>
+  <data name="DesignGnome" xml:space="preserve"><value>GNOME</value></data>
+  <data name="DesignPlasma" xml:space="preserve"><value>KDE Plasma</value></data>
+  <data name="DesignCosmic" xml:space="preserve"><value>COSMIC</value></data>
+  <data name="DesignUnity" xml:space="preserve"><value>Unity</value></data>
+  <data name="DesignCinnamon" xml:space="preserve"><value>Cinnamon</value></data>
+  <data name="DesignMate" xml:space="preserve"><value>MATE</value></data>
+  <data name="DesignLxde" xml:space="preserve"><value>LXDE</value></data>
+  <data name="DesignGnome2" xml:space="preserve"><value>GNOME 2</value></data>
+  <data name="DesignKde3" xml:space="preserve"><value>KDE 3</value></data>
+  <data name="DesignEnlightenment" xml:space="preserve"><value>Enlightenment</value></data>
+  <data name="DesignCde" xml:space="preserve"><value>CDE</value></data>
+  <data name="DesignOpenWindows" xml:space="preserve"><value>OpenWindows</value></data>
+  <data name="DesignIrix" xml:space="preserve"><value>IRIX</value></data>
+  <data name="DesignRiscOs" xml:space="preserve"><value>RISC OS</value></data>
+  <data name="DesignGem" xml:space="preserve"><value>GEM</value></data>
+  <data name="DesignPalm" xml:space="preserve"><value>Palm OS</value></data>
+  <data name="DesignSymbian" xml:space="preserve"><value>Symbian</value></data>
+  <data name="DesignWebOs" xml:space="preserve"><value>webOS</value></data>
+  <data name="DesignSteampunk" xml:space="preserve"><value>Steampunk</value></data>
+  <data name="DesignWinBob" xml:space="preserve"><value>Bob</value></data>
+  <data name="DesignWinPlus" xml:space="preserve"><value>Plus!</value></data>
+  <data name="DesignSkinPlayer" xml:space="preserve"><value>Mediespiller 90-tallet</value></data>
+  <data name="DesignWood" xml:space="preserve"><value>Tre</value></data>
+  <data name="DesignLeather" xml:space="preserve"><value>Lær</value></data>
+  <data name="DesignPaper" xml:space="preserve"><value>Papir</value></data>
+  <data name="DesignBrass" xml:space="preserve"><value>Messing</value></data>
+  <data name="DesignClockwork" xml:space="preserve"><value>Urverk</value></data>
+  <data name="DesignCompass" xml:space="preserve"><value>Kompass</value></data>
+  <data name="DesignVinyl" xml:space="preserve"><value>Vinylplate</value></data>
+  <data name="DesignSciFi" xml:space="preserve"><value>Kontrollpanel</value></data>
+  <data name="DesignNeonSign" xml:space="preserve"><value>Neonskilt</value></data>
+  <data name="DesignArcade" xml:space="preserve"><value>Spillehall</value></data>
+  <data name="DesignTube" xml:space="preserve"><value>Billedrørsskjerm</value></data>
+  <data name="DesignPixelArt" xml:space="preserve"><value>Pikselverden</value></data>
+  <data name="DesignCarnival" xml:space="preserve"><value>Karneval</value></data>
+  <data name="GalleryLinux" xml:space="preserve"><value>Linux og Unix</value></data>
+  <data name="GalleryFantasy" xml:space="preserve"><value>Fantasi og håndverk</value></data>
+  <data name="PlainWindows" xml:space="preserve"><value>Hold vinduer og menyer moderne</value></data>
+  <data name="HoverMotion" xml:space="preserve"><value>Bevegelse når musen er over</value></data>
+  <data name="MotionNone" xml:space="preserve"><value>ingen</value></data>
+  <data name="MotionWiggle" xml:space="preserve"><value>vipper</value></data>
+  <data name="MotionBounce" xml:space="preserve"><value>spretter</value></data>
+  <data name="MotionTurn" xml:space="preserve"><value>snurrer én gang</value></data>
+  <data name="DesignFade" xml:space="preserve"><value>Overtoning mellom design</value></data>
+  <data name="Splash" xml:space="preserve"><value>Vis startbilde</value></data>
+  <data name="StartSound" xml:space="preserve"><value>Melodi når GirAncora starter</value></data>
+  <data name="TimeTravel" xml:space="preserve"><value>Tidsreise</value></data>
+  <data name="TimePlay" xml:space="preserve"><value>Spill</value></data>
+  <data name="TimeStop" xml:space="preserve"><value>Pause</value></data>
+  <data name="PageOverview" xml:space="preserve"><value>Oversikt</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Høyreklikk på en innstilling for å gjøre den til favoritt eller tilbakestille den.</value></data>
+  <data name="Favorites" xml:space="preserve"><value>Favoritter</value></data>
+  <data name="FavoritesNone" xml:space="preserve"><value>Ingen favoritter ennå.</value></data>
+  <data name="FavoriteAdd" xml:space="preserve"><value>Legg til i favoritter</value></data>
+  <data name="FavoriteRemove" xml:space="preserve"><value>Fjern fra favoritter</value></data>
+  <data name="ResetOne" xml:space="preserve"><value>Tilbakestill til standard</value></data>
+  <data name="RecentSettings" xml:space="preserve"><value>Nylig endret</value></data>
+  <data name="RecentSettingsNone" xml:space="preserve"><value>Ingenting endret ennå.</value></data>
+  <data name="ChangedSettings" xml:space="preserve"><value>Avviker fra standard</value></data>
+  <data name="ChangedSettingsNone" xml:space="preserve"><value>Alt står på standard.</value></data>
+  <data name="OpenSetting" xml:space="preserve"><value>Endre</value></data>
+  <data name="ValueOn" xml:space="preserve"><value>på</value></data>
+  <data name="ValueOff" xml:space="preserve"><value>av</value></data>
+  <data name="PreviewStart" xml:space="preserve"><value>Vis på dokken</value></data>
+  <data name="PreviewBefore" xml:space="preserve"><value>Vis før</value></data>
+  <data name="PreviewAfter" xml:space="preserve"><value>Vis etter</value></data>
+  <data name="GroupTime" xml:space="preserve"><value>Tid og avtaler</value></data>
+  <data name="GroupFiles" xml:space="preserve"><value>Lapper, filer, programmer</value></data>
+  <data name="GroupScreen" xml:space="preserve"><value>Skjerm</value></data>
+  <data name="GroupDisplays" xml:space="preserve"><value>Visninger</value></data>
+  <data name="WordsTimer" xml:space="preserve"><value>timer,alarm</value></data>
+  <data name="WordsTask" xml:space="preserve"><value>oppgave,todo</value></data>
+  <data name="WordsNote" xml:space="preserve"><value>notat</value></data>
+  <data name="WordsQuiet" xml:space="preserve"><value>ikke forstyrr,stille</value></data>
+  <data name="WordsOff" xml:space="preserve"><value>av,slutt</value></data>
+  <data name="CommandTimer" xml:space="preserve"><value>Start timer {0}</value></data>
+  <data name="CommandAlarm" xml:space="preserve"><value>Sett alarm på {0}</value></data>
+  <data name="CommandNote" xml:space="preserve"><value>Notatlapp: {0}</value></data>
+  <data name="CommandQuiet" xml:space="preserve"><value>Ikke forstyrr i {0}</value></data>
+  <data name="CommandQuietOff" xml:space="preserve"><value>Avslutt ikke forstyrr</value></data>
+  <data name="CommandDone" xml:space="preserve"><value>Ferdig</value></data>
+  <data name="SearchHead" xml:space="preserve"><value>Søk i dokken</value></data>
+  <data name="SearchCommands" xml:space="preserve"><value>Finn kommandoer og innstillinger</value></data>
+  <data name="SearchCommandsHint" xml:space="preserve"><value>For eksempel: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
+  <data name="SearchWeb" xml:space="preserve"><value>Nettsøk med forkortelser (g Köln)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Finn og kopier emojier (:latter)</value></data>
+  <data name="SearchContacts" xml:space="preserve"><value>Finn kontakter (e-post og telefon)</value></data>
+  <data name="ContactsPath" xml:space="preserve"><value>vCard-fil eller mappe</value></data>
+  <data name="WebShortcuts" xml:space="preserve"><value>Forkortelser for nettsøk</value></data>
+  <data name="DesignRotary" xml:space="preserve"><value>Dreieskive</value></data>
+  <data name="DesignLens" xml:space="preserve"><value>Kameraobjektiv</value></data>
+  <data name="DesignSpeedo" xml:space="preserve"><value>Speedometer</value></data>
+  <data name="DesignVault" xml:space="preserve"><value>Hvelvdør</value></data>
+  <data name="DesignRadar" xml:space="preserve"><value>Radarskjerm</value></data>
+  <data name="DesignCoffee" xml:space="preserve"><value>Kaffekopp</value></data>
+  <data name="DesignRoulette" xml:space="preserve"><value>Rulett</value></data>
+  <data name="DesignRim" xml:space="preserve"><value>Aluminiumsfelg</value></data>
+  <data name="DesignDarts" xml:space="preserve"><value>Dartskive</value></data>
+  <data name="DesignDisco" xml:space="preserve"><value>Discokule</value></data>
+  <data name="DesignFootball" xml:space="preserve"><value>Fotball</value></data>
+  <data name="DesignPizza" xml:space="preserve"><value>Pizza</value></data>
+  <data name="DesignAurora" xml:space="preserve"><value>Nordlys</value></data>
+  <data name="DesignUnderwater" xml:space="preserve"><value>Under vann</value></data>
+  <data name="DesignCologne" xml:space="preserve"><value>Köln om natten</value></data>
+  <data name="DesignHamburg" xml:space="preserve"><value>Hamburg om natten</value></data>
+  <data name="DesignBerlin" xml:space="preserve"><value>Berlin om natten</value></data>
+  <data name="DesignMunich" xml:space="preserve"><value>München om natten</value></data>
+  <data name="DesignFrankfurt" xml:space="preserve"><value>Frankfurt om natten</value></data>
+  <data name="DesignLondon" xml:space="preserve"><value>London om natten</value></data>
+  <data name="DesignParis" xml:space="preserve"><value>Paris om natten</value></data>
+  <data name="DesignNewYork" xml:space="preserve"><value>New York om natten</value></data>
+  <data name="DesignTokyo" xml:space="preserve"><value>Tokyo om natten</value></data>
+  <data name="DesignSydney" xml:space="preserve"><value>Sydney om natten</value></data>
+  <data name="DesignNorthSea" xml:space="preserve"><value>Nordsjøen</value></data>
+  <data name="DesignAlps" xml:space="preserve"><value>Alpene ved daggry</value></data>
+  <data name="DesignSakura" xml:space="preserve"><value>Kirsebærblomst</value></data>
+  <data name="DesignAutumn" xml:space="preserve"><value>Høstskog</value></data>
+  <data name="DesignWinter" xml:space="preserve"><value>Is og snø</value></data>
+  <data name="DesignLavender" xml:space="preserve"><value>Lavendelåker</value></data>
+  <data name="DesignDosText" xml:space="preserve"><value>DOS-tekstmodus</value></data>
+  <data name="DesignWinNT4" xml:space="preserve"><value>Windows NT 4</value></data>
+  <data name="DesignAndroid" xml:space="preserve"><value>Android</value></data>
+  <data name="DesignChromeOs" xml:space="preserve"><value>ChromeOS</value></data>
+  <data name="DesignTeletext" xml:space="preserve"><value>Tekst-TV</value></data>
+  <data name="DesignPocketPc" xml:space="preserve"><value>Pocket PC</value></data>
+  <data name="DesignCalculator" xml:space="preserve"><value>Kalkulator</value></data>
+  <data name="DesignCassette" xml:space="preserve"><value>Kassettspiller</value></data>
+  <data name="DesignTubeRadio" xml:space="preserve"><value>Rørradio</value></data>
+  <data name="DesignNixie" xml:space="preserve"><value>Nixierør</value></data>
+  <data name="DesignCircuit" xml:space="preserve"><value>Kretskort</value></data>
+  <data name="DesignEPaper" xml:space="preserve"><value>E-papir</value></data>
+  <data name="DesignStarChart" xml:space="preserve"><value>Stjernekart</value></data>
+  <data name="DesignMarble" xml:space="preserve"><value>Marmor</value></data>
+  <data name="DesignStainedGlass" xml:space="preserve"><value>Glassmaleri</value></data>
+  <data name="DesignPorcelain" xml:space="preserve"><value>Porselen</value></data>
+  <data name="DesignCarbon" xml:space="preserve"><value>Karbonfiber</value></data>
+  <data name="DesignDenim" xml:space="preserve"><value>Denim</value></data>
+  <data name="DesignCork" xml:space="preserve"><value>Korktavle</value></data>
+  <data name="DesignChalkboard" xml:space="preserve"><value>Skoletavle</value></data>
+  <data name="DesignSeventies" xml:space="preserve"><value>70-tallstapet</value></data>
+  <data name="DesignBlueprint" xml:space="preserve"><value>Blåkopi</value></data>
+  <data name="DesignArtDeco" xml:space="preserve"><value>Art deco</value></data>
+  <data name="DesignComic" xml:space="preserve"><value>Tegneserie</value></data>
+  <data name="DesignMosaic" xml:space="preserve"><value>Mosaikk</value></data>
+  <data name="DesignWatercolor" xml:space="preserve"><value>Akvarell</value></data>
+  <data name="DesignCrossStitch" xml:space="preserve"><value>Korssting</value></data>
+  <data name="DesignGraffiti" xml:space="preserve"><value>Graffiti</value></data>
+  <data name="DesignEasterEgg" xml:space="preserve"><value>Påskeegg</value></data>
+  <data name="DesignPumpkin" xml:space="preserve"><value>Halloweengresskar</value></data>
+  <data name="DesignBauble" xml:space="preserve"><value>Julekule</value></data>
+  <data name="DesignNewYear" xml:space="preserve"><value>Nyttårsaften</value></data>
+  <data name="DesignPride" xml:space="preserve"><value>Pride</value></data>
+  <data name="GalleryPlaces" xml:space="preserve"><value>Steder og natur</value></data>
+  <data name="GalleryThings" xml:space="preserve"><value>Ting og teknikk</value></data>
+  <data name="GalleryArts" xml:space="preserve"><value>Materialer og kunst</value></data>
+  <data name="GalleryFeasts" xml:space="preserve"><value>Høytider</value></data>
+  <data name="Mixer" xml:space="preserve"><value>Volum per program</value></data>
+  <data name="MixerDevice" xml:space="preserve"><value>Utenhet</value></data>
+  <data name="MixerPrograms" xml:space="preserve"><value>Programmer</value></data>
+  <data name="MixerSystem" xml:space="preserve"><value>Systemlyder</value></data>
+  <data name="MixerEmpty" xml:space="preserve"><value>Ingen programmer spiller lyd nå.</value></data>
+  <data name="MixerMute" xml:space="preserve"><value>Demp</value></data>
+  <data name="MixerMuteHint" xml:space="preserve"><value>Hake = dempet</value></data>
+  <data name="FeatureSound" xml:space="preserve"><value>Volum og utenhet</value></data>
+  <data name="RingEmpty" xml:space="preserve"><value>Det er ingenting her nå.</value></data>
+  <data name="ReadText" xml:space="preserve"><value>Les tekst fra skjermen</value></data>
+  <data name="ReadTextHint" xml:space="preserve"><value>Dra en ramme rundt teksten. Esc avbryter.</value></data>
+  <data name="ReadTextDone" xml:space="preserve"><value>Kopiert: {0}</value></data>
+  <data name="ReadTextNone" xml:space="preserve"><value>Ingen tekst gjenkjent.</value></data>
+  <data name="ReadTextFailed" xml:space="preserve"><value>Windows tekstgjenkjenning mangler. Installer den i Windows under språkets alternativer.</value></data>
+  <data name="SeeThrough" xml:space="preserve"><value>Gjør vinduer gjennomsiktige</value></data>
+  <data name="SeeThroughFailed" xml:space="preserve"><value>Vinduet kan ikke endres. Som regel kjører det som administrator.</value></data>
+  <data name="SeeThroughReset" xml:space="preserve"><value>Alt tilbake til normalt</value></data>
+  <data name="Desktops" xml:space="preserve"><value>Virtuelle skrivebord</value></data>
+  <data name="DesktopName" xml:space="preserve"><value>Skrivebord {0}</value></data>
+  <data name="DesktopNew" xml:space="preserve"><value>Nytt skrivebord</value></data>
+  <data name="DesktopClose" xml:space="preserve"><value>Lukk skrivebordet</value></data>
+  <data name="RuleDesktop" xml:space="preserve"><value>Virtuelt skrivebord</value></data>
+  <data name="RuleDesktopHint" xml:space="preserve"><value>Navn eller nummer, skill flere med ; Tilgjengelige: {0}</value></data>
+  <data name="FeatureTech" xml:space="preserve"><value>Teknikk (GitHub, tjenester, porter, WSL, Docker, Git)</value></data>
+  <data name="GadgetSetup" xml:space="preserve"><value>Konfigurer…</value></data>
+  <data name="ToolCancelled" xml:space="preserve"><value>Avbrutt</value></data>
+  <data name="GitHub" xml:space="preserve"><value>GitHub</value></data>
+  <data name="GitHubHint" xml:space="preserve"><value>Ett prosjekt per linje, for eksempel itmkoeln/GirAncora. api.github.com spørres når ringen åpnes.</value></data>
+  <data name="GitHubToken" xml:space="preserve"><value>Eget token (bare for private prosjekter)</value></data>
+  <data name="GitHubTokenHint" xml:space="preserve"><value>Helst et token med bare lesetilgang. Det lagres kryptert på denne PC-en. Tomt = ingen endring, «-» sletter.</value></data>
+  <data name="GitHubEmpty" xml:space="preserve"><value>Ikke noe gyldig prosjekt angitt.</value></data>
+  <data name="GitHubMissing" xml:space="preserve"><value>ikke funnet eller privat</value></data>
+  <data name="GitHubRunning" xml:space="preserve"><value>○ bygg kjører</value></data>
+  <data name="GitHubBuild" xml:space="preserve"><value>bygg</value></data>
+  <data name="GitHubIssues" xml:space="preserve"><value>{0} åpne</value></data>
+  <data name="GitHubLimit" xml:space="preserve"><value>For mange forespørsler, prøv senere</value></data>
+  <data name="GitHubDenied" xml:space="preserve"><value>Token avvist</value></data>
+  <data name="GitHubOffline" xml:space="preserve"><value>ikke noe svar</value></data>
+  <data name="Services" xml:space="preserve"><value>Windows-tjenester</value></data>
+  <data name="ServicesHint" xml:space="preserve"><value>Disse tjenestene vises i ringen. Windows ber om administratorrettigheter når du starter eller stopper dem.</value></data>
+  <data name="ServiceRunning" xml:space="preserve"><value>kjører, klikk stopper</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>stoppet, klikk starter</value></data>
+  <data name="ServiceBusy" xml:space="preserve"><value>endres</value></data>
+  <data name="ServiceStarting" xml:space="preserve"><value>{0} starter</value></data>
+  <data name="ServiceStopping" xml:space="preserve"><value>{0} stopper</value></data>
+  <data name="NetInfo" xml:space="preserve"><value>Nettverksinfo</value></data>
+  <data name="NetComputer" xml:space="preserve"><value>Datamaskinnavn</value></data>
+  <data name="NetGateway" xml:space="preserve"><value>Ruter</value></data>
+  <data name="Ports" xml:space="preserve"><value>Porter i bruk</value></data>
+  <data name="PortsEmpty" xml:space="preserve"><value>Bortsett fra Windows venter ingen programmer på tilkoblinger.</value></data>
+  <data name="WslEmpty" xml:space="preserve"><value>WSL er ikke satt opp.</value></data>
+  <data name="DockerEmpty" xml:space="preserve"><value>Docker kjører ikke eller har ingen containere.</value></data>
+  <data name="GitStatus" xml:space="preserve"><value>Git-status</value></data>
+  <data name="GitEmpty" xml:space="preserve"><value>Ingen Git-prosjekter i prosjektmappene</value></data>
+  <data name="GitChanged" xml:space="preserve"><value>{0} endret</value></data>
+  <data name="GitClean" xml:space="preserve"><value>rent</value></data>
+  <data name="GroupTech" xml:space="preserve"><value>Teknikk</value></data>
+  <data name="GroupTools" xml:space="preserve"><value>Verktøy</value></data>
+  <data name="FeatureTools" xml:space="preserve"><value>Verktøy (passord, QR-kode, stoppeklokke, lupe, omregner og mer)</value></data>
+  <data name="Password" xml:space="preserve"><value>Passordgenerator</value></data>
+  <data name="PasswordLength" xml:space="preserve"><value>Lengde</value></data>
+  <data name="PasswordDigits" xml:space="preserve"><value>Tall</value></data>
+  <data name="PasswordSigns" xml:space="preserve"><value>Spesialtegn</value></data>
+  <data name="PasswordClear" xml:space="preserve"><value>Ingen tegn som ligner hverandre (l, I, 1, O, 0)</value></data>
+  <data name="PasswordCopied" xml:space="preserve"><value>Kopiert, borte igjen om 30 sekunder</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>GirAncora lagrer ikke passordet og holder det utenfor utklippshistorikken.</value></data>
+  <data name="QrCode" xml:space="preserve"><value>QR-kode</value></data>
+  <data name="QrText" xml:space="preserve"><value>Tekst eller lenke</value></data>
+  <data name="QrWifi" xml:space="preserve"><value>Wi-Fi for gjester</value></data>
+  <data name="QrWifiName" xml:space="preserve"><value>Wi-Fi-navn</value></data>
+  <data name="QrWifiKey" xml:space="preserve"><value>Wi-Fi-nøkkel (lagres ikke)</value></data>
+  <data name="QrTooLong" xml:space="preserve"><value>Teksten er for lang for en QR-kode.</value></data>
+  <data name="QrSave" xml:space="preserve"><value>Lagre som PNG…</value></data>
+  <data name="Stopwatch" xml:space="preserve"><value>Stoppeklokke</value></data>
+  <data name="StopwatchRound" xml:space="preserve"><value>Runde</value></data>
+  <data name="StopwatchReset" xml:space="preserve"><value>Nullstill</value></data>
+  <data name="StopwatchPause" xml:space="preserve"><value>Pause</value></data>
+  <data name="TeaTimer" xml:space="preserve"><value>Te og kjøkken</value></data>
+  <data name="TeaPresets" xml:space="preserve"><value>Grønn te 2; Svart te 4; Urtete 8; Bløtkokt egg 5; Hardkokt egg 10; Pasta 9; Pizza 12</value></data>
+  <data name="TeaHint" xml:space="preserve"><value>Én linje per timer: navn og minutter, for eksempel «Ris 12» eller «Espresso 0:25».</value></data>
+  <data name="PowerTimer" xml:space="preserve"><value>Slå av etter en tid</value></data>
+  <data name="PowerSleep" xml:space="preserve"><value>Hvilemodus</value></data>
+  <data name="PowerHibernate" xml:space="preserve"><value>Dvalemodus</value></data>
+  <data name="PowerIn" xml:space="preserve"><value>Om minutter</value></data>
+  <data name="PowerAt" xml:space="preserve"><value>Kl.</value></data>
+  <data name="PowerNone" xml:space="preserve"><value>Ingenting planlagt</value></data>
+  <data name="PowerLater" xml:space="preserve"><value>15 minutter senere</value></data>
+  <data name="PowerHint" xml:space="preserve"><value>Ett minutt før kan du avbryte i en melding. Programmer med ulagret arbeid holder igjen avslutningen.</value></data>
+  <data name="Terminal" xml:space="preserve"><value>Hurtigterminal</value></data>
+  <data name="Magnifier" xml:space="preserve"><value>Skjermlupe</value></data>
+  <data name="Palette" xml:space="preserve"><value>Fargepalett</value></data>
+  <data name="PaletteHint" xml:space="preserve"><value>Klikk kopierer en farge og bruker den som bakgrunn, høyreklikk som tekstfarge.</value></data>
+  <data name="PalettePick" xml:space="preserve"><value>Hent en farge</value></data>
+  <data name="PaletteContrast" xml:space="preserve"><value>Kontrast {0} : 1, {1}</value></data>
+  <data name="PaletteLarge" xml:space="preserve"><value>bare for stor tekst</value></data>
+  <data name="PaletteWeak" xml:space="preserve"><value>for svak til å lese</value></data>
+  <data name="Converter" xml:space="preserve"><value>Omregner</value></data>
+  <data name="ConverterUnits" xml:space="preserve"><value>Enheter</value></data>
+  <data name="ConverterKinds" xml:space="preserve"><value>Lengde, Vekt, Volum, Areal, Hastighet, Temperatur, Data, Tid, Trykk, Energi, Effekt</value></data>
+  <data name="ConverterWeek" xml:space="preserve"><value>Uke {0}, dag {1} i året</value></data>
+  <data name="ConverterDays" xml:space="preserve"><value>Dager mellom: {0}</value></data>
+  <data name="ConverterCountry" xml:space="preserve"><value>Land og landkode</value></data>
+  <data name="ConverterCountryHint" xml:space="preserve"><value>Land eller +49</value></data>
+  <data name="TextCount" xml:space="preserve"><value>Tell ord og tegn</value></data>
+  <data name="TextCountResult" xml:space="preserve"><value>{0} ord, {1} tegn, {2} uten mellomrom, {3} linjer, ca. {4} min å lese</value></data>
+  <data name="TextCountPaste" xml:space="preserve"><value>Lim inn</value></data>
+  <data name="Subnet" xml:space="preserve"><value>Subnettkalkulator</value></data>
+  <data name="SubnetHint" xml:space="preserve"><value>Adresse med lengde eller maske, for eksempel 10.0.0.5/20 eller 10.0.0.5 255.255.240.0</value></data>
+  <data name="SubnetWrong" xml:space="preserve"><value>Ikke en gyldig IPv4-adresse med nett</value></data>
+  <data name="SubnetNet" xml:space="preserve"><value>Nettverk</value></data>
+  <data name="SubnetMask" xml:space="preserve"><value>Maske</value></data>
+  <data name="SubnetWild" xml:space="preserve"><value>Wildcard</value></data>
+  <data name="SubnetFirst" xml:space="preserve"><value>Første</value></data>
+  <data name="SubnetLast" xml:space="preserve"><value>Siste</value></data>
+  <data name="SubnetHosts" xml:space="preserve"><value>Verter</value></data>
+  <data name="CheatSheet" xml:space="preserve"><value>Jukselapp</value></data>
+  <data name="CheatHint" xml:space="preserve"><value>Snarveier og notater per program. Åpnes ved programmet som nettopp var fremst.</value></data>
+  <data name="CheatWindows" xml:space="preserve"><value>Win+E  Filutforsker; Win+D  Vis skrivebordet; Win+L  Lås; Win+I  Innstillinger; Win+V  Utklippshistorikk; Win+Skift+S  Skjermbilde; Win+Pil  Fest vindu; Win+Skift+Pil  Vindu til annen skjerm; Win+Tab  Oppgavevisning; Win+Ctrl+Pil  Bytt skrivebord; Win+P  Skjermer; Win+.  Emojier; Win+X  Hurtigmeny; Ctrl+Skift+Esc  Oppgavebehandling; Alt+F4  Lukk; F2  Gi nytt navn</value></data>
+  <data name="GroupDay" xml:space="preserve"><value>Dag og hverdag</value></data>
+  <data name="FeatureDay" xml:space="preserve"><value>Dag og hverdag (dagsoversikt, vaner, frister, pakker og mer)</value></data>
+  <data name="DayOverview" xml:space="preserve"><value>Dagsoversikt</value></data>
+  <data name="DayEmpty" xml:space="preserve"><value>Ingenting planlagt i dag.</value></data>
+  <data name="DayAuto" xml:space="preserve"><value>Vis ved dagens første pålogging</value></data>
+  <data name="OwnBirthday" xml:space="preserve"><value>Gratulerer med dagen!</value></data>
+  <data name="OwnBirthdayText" xml:space="preserve"><value>GirAncora ønsker deg en strålende dag.</value></data>
+  <data name="OwnBirthdayTell" xml:space="preserve"><value>Gratuler meg på bursdagen</value></data>
+  <data name="WeekReview" xml:space="preserve"><value>Uken som gikk</value></data>
+  <data name="WeekTasks" xml:space="preserve"><value>Fullførte oppgaver: {0}</value></data>
+  <data name="WeekEvents" xml:space="preserve"><value>Avtaler: {0}</value></data>
+  <data name="WeekAuto" xml:space="preserve"><value>Vis av seg selv på fredager</value></data>
+  <data name="DayRing" xml:space="preserve"><value>Dagsring</value></data>
+  <data name="Habits" xml:space="preserve"><value>Vaner</value></data>
+  <data name="HabitsHint" xml:space="preserve"><value>Én vane per linje, høyst 12, for eksempel «Gåtur» eller «Gloser».</value></data>
+  <data name="HabitsLive" xml:space="preserve"><value>{0} av {1} i dag</value></data>
+  <data name="HabitsStreak" xml:space="preserve"><value>{0} dager på rad</value></data>
+  <data name="HabitsWeek" xml:space="preserve"><value>Siste sju dager</value></data>
+  <data name="WorkEnd" xml:space="preserve"><value>Arbeidsslutt</value></data>
+  <data name="WorkEndOn" xml:space="preserve"><value>Påminn meg om arbeidsslutt</value></data>
+  <data name="WorkEndLeft" xml:space="preserve"><value>{0} igjen</value></data>
+  <data name="WorkEndNow" xml:space="preserve"><value>På tide å gå hjem!</value></data>
+  <data name="WorkEndOpen" xml:space="preserve"><value>Fortsatt åpne i dag: {0} oppgaver. I morgen er en ny dag.</value></data>
+  <data name="WorkEndText" xml:space="preserve"><value>Ha en fin kveld.</value></data>
+  <data name="Water" xml:space="preserve"><value>Drikk vann</value></data>
+  <data name="WaterLive" xml:space="preserve"><value>{0} av {1} glass</value></data>
+  <data name="WaterDone" xml:space="preserve"><value>Klart: {0} glass</value></data>
+  <data name="WaterTime" xml:space="preserve"><value>Tid for et glass, {0} av {1} så langt. Klikk teller det.</value></data>
+  <data name="WaterGoal" xml:space="preserve"><value>Glass per dag</value></data>
+  <data name="WaterEvery" xml:space="preserve"><value>Påminn etter minutter (0 = aldri)</value></data>
+  <data name="Deadlines" xml:space="preserve"><value>Frister og kvitteringer</value></data>
+  <data name="DeadlineHint" xml:space="preserve"><value>Kontrakter, abonnementer, garantier: GirAncora påminner i god tid, dagen før og på dagen.</value></data>
+  <data name="DeadlineName" xml:space="preserve"><value>Hva gjelder det?</value></data>
+  <data name="DeadlineEnd" xml:space="preserve"><value>Utløp</value></data>
+  <data name="DeadlineLeft" xml:space="preserve"><value>Igjen</value></data>
+  <data name="DeadlineDays" xml:space="preserve"><value>{0} dager</value></data>
+  <data name="DeadlineBefore" xml:space="preserve"><value>Påminn dager før</value></data>
+  <data name="DeadlineFile" xml:space="preserve"><value>Kvittering…</value></data>
+  <data name="DeadlineOpen" xml:space="preserve"><value>Vis kvittering</value></data>
+  <data name="DeadlineGone" xml:space="preserve"><value>Filen er borte.</value></data>
+  <data name="DeadlineAdd" xml:space="preserve"><value>Legg til</value></data>
+  <data name="Parcels" xml:space="preserve"><value>Pakker</value></data>
+  <data name="ParcelsHint" xml:space="preserve"><value>Per linje tjeneste, nummer og eventuelt et navn, for eksempel «DHL 00340434161094 Sko». Et klikk åpner tjenestens side; GirAncora spør ikke om noe selv. Tjenester: {0}</value></data>
+  <data name="Flashcards" xml:space="preserve"><value>Pugekort</value></data>
+  <data name="FlashcardsHint" xml:space="preserve"><value>Én linje per kort: spørsmål = svar, for eksempel «ankeret = l’ancora».</value></data>
+  <data name="FlashcardTurn" xml:space="preserve"><value>Snu</value></data>
+  <data name="FlashcardYes" xml:space="preserve"><value>Visste det</value></data>
+  <data name="FlashcardNo" xml:space="preserve"><value>Visste det ikke</value></data>
+  <data name="FlashcardsNone" xml:space="preserve"><value>Ingen kort ennå. Skriv dem inn under «Konfigurer».</value></data>
+  <data name="FlashcardsDone" xml:space="preserve"><value>Ferdig for i dag.</value></data>
+  <data name="FlashcardsLeft" xml:space="preserve"><value>{0} igjen i dag, {1} totalt</value></data>
+  <data name="Budget" xml:space="preserve"><value>Husholdningsbudsjett</value></data>
+  <data name="BudgetAmount" xml:space="preserve"><value>Beløp</value></data>
+  <data name="BudgetWhat" xml:space="preserve"><value>Til hva</value></data>
+  <data name="BudgetOut" xml:space="preserve"><value>Utgift</value></data>
+  <data name="BudgetIn" xml:space="preserve"><value>Inntekt</value></data>
+  <data name="BudgetSum" xml:space="preserve"><value>Inntekter {0}, utgifter {1}, igjen {2}</value></data>
+  <data name="StudyTime" xml:space="preserve"><value>Studietid</value></data>
+  <data name="StudyHint" xml:space="preserve"><value>Velg eller skriv et fag, og start.</value></data>
+  <data name="StudyDefault" xml:space="preserve"><value>Studerer</value></data>
+  <data name="StudyStop" xml:space="preserve"><value>Stopp</value></data>
+  <data name="StudySum" xml:space="preserve"><value>i dag {0}, uke {1}</value></data>
+  <data name="Shopping" xml:space="preserve"><value>Handleliste</value></data>
+  <data name="ShoppingHint" xml:space="preserve"><value>Én linje per vare. Listen vises også under oppgaver; opprett den i datamappen eller Nextcloud for å dele den.</value></data>
+  <data name="ShoppingAdd" xml:space="preserve"><value>Legg til…</value></data>
+  <data name="Advent" xml:space="preserve"><value>Julekalender</value></data>
+  <data name="AdventEarly" xml:space="preserve"><value>Ikke ennå!</value></data>
+  <data name="AdventHint" xml:space="preserve"><value>Én luke om dagen; du kan ta igjen dem du har gått glipp av.</value></data>
+  <data name="AdventWait" xml:space="preserve"><value>{0} dager til første luke.</value></data>
+  <data name="BatteryCare" xml:space="preserve"><value>Batteripleie</value></data>
+  <data name="BatteryCareOn" xml:space="preserve"><value>Si fra ved 80 % og ved 20 %</value></data>
+  <data name="BatteryCareHint" xml:space="preserve"><value>Mellom 20 og 80 % eldes et batteri saktest.</value></data>
+  <data name="BatteryCareFull" xml:space="preserve"><value>{0} % ladet, du kan trekke ut støpselet.</value></data>
+  <data name="BatteryCareLow" xml:space="preserve"><value>Bare {0} % igjen, lad gjerne.</value></data>
+  <data name="BatteryCareReport" xml:space="preserve"><value>Åpne Windows-rapporten</value></data>
+  <data name="BatteryCareNone" xml:space="preserve"><value>Denne PC-en har ikke batteri.</value></data>
+  <data name="GroupPresent" xml:space="preserve"><value>Presentasjon og betjening</value></data>
+  <data name="FeaturePresent" xml:space="preserve"><value>Presentasjon og betjening (presentasjonsmodus, tegning, spotlys, brytere og mer)</value></data>
+  <data name="Presenting" xml:space="preserve"><value>Presentasjonsmodus</value></data>
+  <data name="PresentingOn" xml:space="preserve"><value>Avtaler, oppgaver, lapper og meldinger er skjult.</value></data>
+  <data name="PresentingOff" xml:space="preserve"><value>Alt er synlig igjen.</value></data>
+  <data name="ShowKeys" xml:space="preserve"><value>Vis taster</value></data>
+  <data name="ShowKeysOn" xml:space="preserve"><value>Bare tastekombinasjoner vises, aldri skrevet tekst.</value></data>
+  <data name="Sketch" xml:space="preserve"><value>Tegn på skjermen</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>Dra for å tegne, med Skift blir det en pil. 1–5 farge, + og - bredde, Tilbake fjerner siste strek, Ctrl+C kopierer, Esc avslutter</value></data>
+  <data name="Spotlight" xml:space="preserve"><value>Spotlys</value></data>
+  <data name="PointerHalo" xml:space="preserve"><value>Fremhev musepekeren</value></data>
+  <data name="BigCountdown" xml:space="preserve"><value>Stor nedtelling</value></data>
+  <data name="BigCountdownText" xml:space="preserve"><value>Tekst under, f.eks. «Straks tilbake»</value></data>
+  <data name="Signs" xml:space="preserve"><value>Spesialtegn</value></data>
+  <data name="SignsHint" xml:space="preserve"><value>Skilt med mellomrom eller linjer. Et klikk i ringen kopierer.</value></data>
+  <data name="Switches" xml:space="preserve"><value>Brytere</value></data>
+  <data name="SwitchDark" xml:space="preserve"><value>Windows' mørke modus</value></data>
+  <data name="SwitchAwake" xml:space="preserve"><value>Hold PC-en våken</value></data>
+  <data name="SwitchCaps" xml:space="preserve"><value>Meld Caps Lock</value></data>
+  <data name="CapsOn" xml:space="preserve"><value>Caps Lock på</value></data>
+  <data name="CapsOff" xml:space="preserve"><value>Caps Lock av</value></data>
+  <data name="Panic" xml:space="preserve"><value>Panikknapp</value></data>
+  <data name="GuestMode" xml:space="preserve"><value>Gjestemodus</value></data>
+  <data name="GuestNone" xml:space="preserve"><value>Tillat først noen ikoner: høyreklikk på et ikon, «Vis i gjestemodus».</value></data>
+  <data name="GuestAllow" xml:space="preserve"><value>Vis i gjestemodus</value></data>
+  <data name="GuestEnter" xml:space="preserve"><value>Slå på gjestemodus</value></data>
+  <data name="GuestLeave" xml:space="preserve"><value>Avslutt gjestemodus</value></data>
+  <data name="GuestOn" xml:space="preserve"><value>Gjestemodus på</value></data>
+  <data name="GuestOff" xml:space="preserve"><value>Gjestemodus av</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Lås gruppe</value></data>
+  <data name="LockOpen" xml:space="preserve"><value>Åpne gruppen «{0}»</value></data>
+  <data name="DockLocked" xml:space="preserve"><value>Lås dokken: ingenting flyttes ved et uhell</value></data>
+  <data name="FlickLaunch" xml:space="preserve"><value>Dra med høyre knapp fra midten til et ikon for å starte det</value></data>
+  <data name="DwellClick" xml:space="preserve"><value>Klikk ved hvile etter tideler av et sekund (0 = av)</value></data>
+  <data name="Running" xml:space="preserve"><value>Programmer som kjører</value></data>
+  <data name="RunningEmpty" xml:space="preserve"><value>Ingen programmer med vindu kjører.</value></data>
+  <data name="Browsers" xml:space="preserve"><value>Nettlesere og profiler</value></data>
+  <data name="BrowsersEmpty" xml:space="preserve"><value>Fant ingen kjent nettleser.</value></data>
+  <data name="Templates" xml:space="preserve"><value>Filmaler</value></data>
+  <data name="TemplatesHint" xml:space="preserve"><value>Velg mappen med maler</value></data>
+  <data name="TemplatesEmpty" xml:space="preserve"><value>Malmappen er tom.</value></data>
+  <data name="ClosedApps" xml:space="preserve"><value>Nylig lukket</value></data>
+  <data name="ClosedAppsEmpty" xml:space="preserve"><value>Ingenting er lukket ennå.</value></data>
+  <data name="OfficeRecent" xml:space="preserve"><value>Nylige Office-filer</value></data>
+  <data name="OfficeRecentEmpty" xml:space="preserve"><value>Fant ingen Office-filer.</value></data>
+  <data name="MailDraft" xml:space="preserve"><value>E-postutkast</value></data>
+  <data name="MailDraftHint" xml:space="preserve"><value>Per linje: navn; adresse; emne; tekst. Et klikk åpner utkastet i e-postprogrammet.</value></data>
+  <data name="SendKeys" xml:space="preserve"><value>Send snarveier</value></data>
+  <data name="SendKeysHint" xml:space="preserve"><value>Per linje navn = taster, for eksempel «Ny fane = Ctrl+T». Tastene går til programmet som er fremst.</value></data>
+  <data name="ItemMore" xml:space="preserve"><value>Flere egenskaper</value></data>
+  <data name="ItemMoreMenu" xml:space="preserve"><value>Flere egenskaper…</value></data>
+  <data name="ItemMoreHint" xml:space="preserve"><value>Mål er programmer, filer, mapper eller nettadresser. Tomt = som før.</value></data>
+  <data name="CtrlTarget" xml:space="preserve"><value>Ctrl+klikk åpner</value></data>
+  <data name="MiddleTarget" xml:space="preserve"><value>Midtklikk åpner</value></data>
+  <data name="BadgeSign" xml:space="preserve"><value>Merke på ikonet</value></data>
+  <data name="BrowserFor" xml:space="preserve"><value>Åpne med</value></data>
+  <data name="BrowserDefault" xml:space="preserve"><value>Standardnettleser</value></data>
+  <data name="AsUser" xml:space="preserve"><value>Kjør som en annen bruker</value></data>
+  <data name="AsList" xml:space="preserve"><value>Åpne som liste</value></data>
+  <data name="GroupTint" xml:space="preserve"><value>Gruppefarge</value></data>
+  <data name="TintNone" xml:space="preserve"><value>Ingen</value></data>
+  <data name="GapMenu" xml:space="preserve"><value>Skillelinje</value></data>
+  <data name="GapLine" xml:space="preserve"><value>Vis linje</value></data>
+  <data name="TemplateMenu" xml:space="preserve"><value>Ny dokk fra mal</value></data>
+  <data name="TemplateDone" xml:space="preserve"><value>Dokken «{0}» er opprettet</value></data>
+  <data name="TemplateOffice" xml:space="preserve"><value>Kontor</value></data>
+  <data name="TemplateAdmin" xml:space="preserve"><value>Administrasjon</value></data>
+  <data name="TemplateDev" xml:space="preserve"><value>Utvikling</value></data>
+  <data name="TemplateSchool" xml:space="preserve"><value>Skole og studier</value></data>
+  <data name="TemplateShow" xml:space="preserve"><value>Presentasjon</value></data>
+  <data name="TemplateManage" xml:space="preserve"><value>Datamaskinbehandling</value></data>
+  <data name="ShapeHoneycomb" xml:space="preserve"><value>Bikube</value></data>
+  <data name="ShapeSquare" xml:space="preserve"><value>Kvadrat</value></data>
+  <data name="ShapeQuarter" xml:space="preserve"><value>Kvartsirkel</value></data>
+  <data name="ShapeBar" xml:space="preserve"><value>Linje</value></data>
+  <data name="HubTask" xml:space="preserve"><value>Neste oppgave i midten</value></data>
+  <data name="HubClick" xml:space="preserve"><value>Klikk på midten</value></data>
+  <data name="HubClickAuto" xml:space="preserve"><value>Som før (lukker eller søker)</value></data>
+  <data name="HubClickSettings" xml:space="preserve"><value>Åpne innstillinger</value></data>
+  <data name="HubWheel" xml:space="preserve"><value>Musehjulet over midten</value></data>
+  <data name="HubWheelRotate" xml:space="preserve"><value>Drei dokken</value></data>
+  <data name="HubWheelVolume" xml:space="preserve"><value>Volum</value></data>
+  <data name="HubImage" xml:space="preserve"><value>Eget bilde i midten</value></data>
+  <data name="GroupHover" xml:space="preserve"><value>Åpne grupper når musen hviler på dem</value></data>
+  <data name="NetSpeed" xml:space="preserve"><value>Internetthastighet</value></data>
+  <data name="SpeedStart" xml:space="preserve"><value>Mål</value></data>
+  <data name="SpeedHint" xml:space="preserve"><value>Måler nedlasting fra GitHub, høyst 50 MB per gang. Bare resultatet lagres.</value></data>
+  <data name="ScreenTime" xml:space="preserve"><value>Skjermtid</value></data>
+  <data name="ScreenTimeOn" xml:space="preserve"><value>Tell skjermtid</value></data>
+  <data name="ScreenTimeClear" xml:space="preserve"><value>Slett alt</value></data>
+  <data name="ScreenTimeHint" xml:space="preserve"><value>Teller bare hvilket program som er fremst mens du er aktiv. Tallene blir på denne PC-en i 60 dager.</value></data>
+  <data name="SunMoon" xml:space="preserve"><value>Sol og måne</value></data>
+  <data name="MoonPhases" xml:space="preserve"><value>Nymåne, voksende sigd, første kvarter, voksende måne, fullmåne, minkende måne, siste kvarter, minkende sigd</value></data>
+  <data name="MoonLit" xml:space="preserve"><value>{0} % belyst</value></data>
+  <data name="MoonFull" xml:space="preserve"><value>Fullmåne {0}</value></data>
+  <data name="MoonNew" xml:space="preserve"><value>Nymåne {0}</value></data>
+  <data name="SunNoPlace" xml:space="preserve"><value>Solen trenger et sted: Innstillinger &gt; Vær, kalender.</value></data>
+  <data name="SunNever" xml:space="preserve"><value>I dag står ikke solen opp eller går ned her.</value></data>
+  <data name="SunTimes" xml:space="preserve"><value>Soloppgang {0}, solnedgang {1}, daglengde {2}</value></data>
+  <data name="SunLonger" xml:space="preserve"><value>I morgen {0} minutter mer lys</value></data>
+  <data name="SunShorter" xml:space="preserve"><value>I morgen {0} minutter mindre lys</value></data>
+  <data name="Pollen" xml:space="preserve"><value>Pollen (Tyskland)</value></data>
+  <data name="PollenKinds" xml:space="preserve"><value>Hassel, or, ask, bjørk, gress, rug, burot, ambrosia</value></data>
+  <data name="PollenLevels" xml:space="preserve"><value>ingen, svært lav, lav, lav til middels, middels, middels til høy, høy</value></data>
+  <data name="PollenSource" xml:space="preserve"><value>Kilde: Deutscher Wetterdienst (CC BY 4.0). Regionen blir på denne PC-en.</value></data>
+  <data name="Rates" xml:space="preserve"><value>Valutakurser</value></data>
+  <data name="RatesSource" xml:space="preserve"><value>Referansekurser fra Den europeiske sentralbanken, 90 dager, én gang per virkedag</value></data>
+  <data name="RainRadar" xml:space="preserve"><value>Regnradar (Tyskland)</value></data>
+  <data name="RadarAhead" xml:space="preserve"><value>varsel</value></data>
+  <data name="RadarSource" xml:space="preserve"><value>Kilde: Deutscher Wetterdienst (CC BY 4.0). Hele Tyskland lastes, stedet ditt sendes ikke.</value></data>
+  <data name="WeatherPlaces" xml:space="preserve"><value>Været andre steder</value></data>
+  <data name="WeatherPlacesHint" xml:space="preserve"><value>Ett sted per linje, for eksempel Lisboa. Stedene, avrundet til ca. 1 km, sendes til MET Norway når ringen åpnes.</value></data>
+  <data name="WeatherPlacesNone" xml:space="preserve"><value>Ingen av stedene er kjent.</value></data>
+  <data name="FeatureMedia" xml:space="preserve"><value>Medier (spill, radio, søvntimer, talememo, OBS)</value></data>
+  <data name="Games" xml:space="preserve"><value>Spill</value></data>
+  <data name="GamesEmpty" xml:space="preserve"><value>Fant ingen spill fra Steam, Epic eller GOG.</value></data>
+  <data name="Radio" xml:space="preserve"><value>Nettradio</value></data>
+  <data name="RadioHint" xml:space="preserve"><value>Per linje navn = stasjonens adresse (http eller https, for eksempel en MP3-strøm).</value></data>
+  <data name="RadioStop" xml:space="preserve"><value>Slå av</value></data>
+  <data name="RadioFailed" xml:space="preserve"><value>Stasjonen kan ikke spilles.</value></data>
+  <data name="SleepTimer" xml:space="preserve"><value>Søvntimer</value></data>
+  <data name="SleepMinutes" xml:space="preserve"><value>{0} minutter</value></data>
+  <data name="SleepSet" xml:space="preserve"><value>Musikken av om {0} minutter</value></data>
+  <data name="VoiceMemo" xml:space="preserve"><value>Talememo</value></data>
+  <data name="MemoFolder" xml:space="preserve"><value>Talememoer</value></data>
+  <data name="MemoOn" xml:space="preserve"><value>Tar opp, klikk igjen for å lagre.</value></data>
+  <data name="MemoFailed" xml:space="preserve"><value>Ingen mikrofon eller tilgang blokkert</value></data>
+  <data name="ObsHint" xml:space="preserve"><value>Adressen til OBS. Slå det på i OBS under Verktøy &gt; WebSocket-serverinnstillinger.</value></data>
+  <data name="ObsPassword" xml:space="preserve"><value>Serverpassord</value></data>
+  <data name="ObsPasswordHint" xml:space="preserve"><value>Lagres kryptert på denne PC-en. «-» sletter det.</value></data>
+  <data name="ObsEmpty" xml:space="preserve"><value>OBS Studio svarer ikke.</value></data>
+  <data name="ObsRecord" xml:space="preserve"><value>Opptak</value></data>
+  <data name="ObsStream" xml:space="preserve"><value>Strøm</value></data>
+  <data name="LiveMusic" xml:space="preserve"><value>Musikkvisualisering</value></data>
+  <data name="LiveCover" xml:space="preserve"><value>Albumomslag</value></data>
+  <data name="NoteCheck" xml:space="preserve"><value>Sjekkliste</value></data>
+  <data name="NotePicture" xml:space="preserve"><value>Sett inn bilde…</value></data>
+  <data name="NotePictureDrop" xml:space="preserve"><value>Fjern bilde</value></data>
+  <data name="NoteProgram" xml:space="preserve"><value>Vis bare med {0}</value></data>
+  <data name="FeatureSafety" xml:space="preserve"><value>Sikkerhet og oversikt (kamera, sikkerhetssjekk, egne tilkoblinger)</value></data>
+  <data name="CameraMic" xml:space="preserve"><value>Kamera og mikrofon</value></data>
+  <data name="Camera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="Microphone" xml:space="preserve"><value>Mikrofon</value></data>
+  <data name="CameraUsed" xml:space="preserve"><value>{0} bruker kameraet</value></data>
+  <data name="MicUsed" xml:space="preserve"><value>{0} bruker mikrofonen</value></data>
+  <data name="CaptureNone" xml:space="preserve"><value>Ingen lytter eller ser på</value></data>
+  <data name="CaptureNow" xml:space="preserve"><value>akkurat nå</value></data>
+  <data name="MicOn" xml:space="preserve"><value>Mikrofon på</value></data>
+  <data name="MicOff" xml:space="preserve"><value>Mikrofon dempet</value></data>
+  <data name="SecurityCheck" xml:space="preserve"><value>Sikkerhetssjekk</value></data>
+  <data name="CheckBad" xml:space="preserve"><value>sjekk gjerne</value></data>
+  <data name="CheckUnknown" xml:space="preserve"><value>ingen opplysning</value></data>
+  <data name="CheckVirus" xml:space="preserve"><value>Virusbeskyttelse</value></data>
+  <data name="CheckFirewall" xml:space="preserve"><value>Brannmur</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Windows-oppdateringer</value></data>
+  <data name="CheckUac" xml:space="preserve"><value>Brukerkontokontroll</value></data>
+  <data name="CheckDisk" xml:space="preserve"><value>Kryptert stasjon</value></data>
+  <data name="CheckSecureBoot" xml:space="preserve"><value>Secure Boot</value></data>
+  <data name="CheckHint" xml:space="preserve"><value>GirAncora viser bare det Windows selv melder, og endrer ingenting.</value></data>
+  <data name="NetLog" xml:space="preserve"><value>Egne tilkoblinger</value></data>
+  <data name="NetLogHint" xml:space="preserve"><value>Alle nettservere GirAncora har kontaktet siden start. Nettverksstasjoner og den korte sjekken av serverne dine er ikke med.</value></data>
+  <data name="NetLogEmpty" xml:space="preserve"><value>Ingen tilkobling siden start.</value></data>
+  <data name="UsageStats" xml:space="preserve"><value>Bruk</value></data>
+  <data name="UsageNone" xml:space="preserve"><value>Ingenting telt ennå. Ikonet «Mest brukte» må ligge i en dokk.</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Starter fra dokken; eldre teller mindre over tid. Blir på denne PC-en.</value></data>
+  <data name="DockPicture" xml:space="preserve"><value>Kopier dokken som bilde</value></data>
+  <data name="DockPictureDone" xml:space="preserve"><value>Bildet er på utklippstavlen</value></data>
+  <data name="DockPrint" xml:space="preserve"><value>Skriv ut dokken</value></data>
+  <data name="SafeStartQuestion" xml:space="preserve"><value>GirAncora krasjet nylig. Tilbakestille utseendet? Ikonene og dokkene blir værende.</value></data>
+  <data name="IconMaker" xml:space="preserve"><value>Lag ikon</value></data>
+  <data name="IconMakerMenu" xml:space="preserve"><value>Lag ikon…</value></data>
+  <data name="IconSign" xml:space="preserve"><value>Tegn eller emoji</value></data>
+  <data name="IconForm" xml:space="preserve"><value>Form</value></data>
+  <data name="IconColors" xml:space="preserve"><value>Farger</value></data>
+  <data name="IconInk" xml:space="preserve"><value>Tekstfarge</value></data>
+  <data name="IconRound" xml:space="preserve"><value>Avrundet</value></data>
+  <data name="IconBare" xml:space="preserve"><value>Bare tegn</value></data>
+  <data name="Swing" xml:space="preserve"><value>Dokken svinger når den flyttes</value></data>
+  <data name="Orbit" xml:space="preserve"><value>Ikoner kretser rundt midten i hvile</value></data>
+  <data name="HandCursor" xml:space="preserve"><value>Håndpeker over ikoner</value></data>
+  <data name="SoundFolder" xml:space="preserve"><value>Egne lyder</value></data>
+  <data name="SoundFolderPick" xml:space="preserve"><value>Velg mappe…</value></data>
+  <data name="SoundFolderHint" xml:space="preserve"><value>Mappe med open.wav, close.wav, click.wav, turn.wav, timer.wav, start.wav</value></data>
+  <data name="FeaturePlaces" xml:space="preserve"><value>Hjemme, jobb, på farten (FRITZ!Box, selvhjelp, Wi-Fi, oppløsning)</value></data>
+  <data name="FritzOpen" xml:space="preserve"><value>Åpne grensesnitt</value></data>
+  <data name="FritzHint" xml:space="preserve"><value>Bare FRITZ!Box i hjemmenettverket (fritz.box) spørres, uten passord.</value></data>
+  <data name="FritzOnline" xml:space="preserve"><value>koblet til internett</value></data>
+  <data name="FritzOffline" xml:space="preserve"><value>ikke tilkoblet</value></data>
+  <data name="FritzSince" xml:space="preserve"><value>i {0} dager, {1} t, {2} min</value></data>
+  <data name="FritzMissing" xml:space="preserve"><value>Fant ingen FRITZ!Box, eller «statusinformasjon via UPnP» er slått av der.</value></data>
+  <data name="HelpDesk" xml:space="preserve"><value>Selvhjelp</value></data>
+  <data name="HelpProfile" xml:space="preserve"><value>Kopier PC-profil</value></data>
+  <data name="HelpProfileDone" xml:space="preserve"><value>Profilen er på utklippstavlen</value></data>
+  <data name="HelpDrives" xml:space="preserve"><value>Koble til nettverksstasjoner igjen</value></data>
+  <data name="HelpDrivesNone" xml:space="preserve"><value>Ingen nettverksstasjoner satt opp</value></data>
+  <data name="HelpDrivesDone" xml:space="preserve"><value>{0} av {1} stasjoner tilkoblet</value></data>
+  <data name="HelpPolicy" xml:space="preserve"><value>Oppdater policyer</value></data>
+  <data name="HelpPolicyDone" xml:space="preserve"><value>Policyene er oppdatert</value></data>
+  <data name="HelpPolicyFailed" xml:space="preserve"><value>Policyene kunne ikke oppdateres.</value></data>
+  <data name="HelpPassword" xml:space="preserve"><value>Når utløper passordet mitt?</value></data>
+  <data name="HelpPasswordLocal" xml:space="preserve"><value>Kontoen hører ikke til noe domene.</value></data>
+  <data name="HelpPasswordNever" xml:space="preserve"><value>Passordet utløper ikke.</value></data>
+  <data name="HelpPasswordUntil" xml:space="preserve"><value>Gyldig til {0}, {1} dager igjen</value></data>
+  <data name="HelpPrinters" xml:space="preserve"><value>Skrivere</value></data>
+  <data name="HelpNet" xml:space="preserve"><value>Nettverksstatus</value></data>
+  <data name="HelpRemote" xml:space="preserve"><value>Hurtighjelp</value></data>
+  <data name="HelpUser" xml:space="preserve"><value>Bruker</value></data>
+  <data name="HelpModel" xml:space="preserve"><value>Enhet</value></data>
+  <data name="HelpFree" xml:space="preserve"><value>{0} av {1} GB ledig</value></data>
+  <data name="HelpScreen" xml:space="preserve"><value>Skjerm</value></data>
+  <data name="HelpUptime" xml:space="preserve"><value>Oppetid</value></data>
+  <data name="Announcements" xml:space="preserve"><value>Kunngjøringer</value></data>
+  <data name="AnnounceHint" xml:space="preserve"><value>Sti eller https-adresse til en tekstfil, for eksempel med IT-avbrudd og datoer. GirAncora sjekker hvert tiende minutt og melder nytt.</value></data>
+  <data name="AnnounceNone" xml:space="preserve"><value>Ingen kunngjøringer</value></data>
+  <data name="AnnounceNoText" xml:space="preserve"><value>På adressen ligger en nettside i stedet for en tekstfil.</value></data>
+  <data name="WifiProfiles" xml:space="preserve"><value>Kjente Wi-Fi-nettverk</value></data>
+  <data name="WifiEmpty" xml:space="preserve"><value>Ingen Wi-Fi-enhet eller ingen kjente nettverk</value></data>
+  <data name="WifiJoining" xml:space="preserve"><value>Kobler til {0}</value></data>
+  <data name="Commute" xml:space="preserve"><value>Ruter med trafikk</value></data>
+  <data name="CommuteHint" xml:space="preserve"><value>Per linje navn = start &gt; mål, for eksempel «Jobb = Köln &gt; Bonn». Et klikk åpner Google Maps i nettleseren.</value></data>
+  <data name="ScreenMode" xml:space="preserve"><value>Oppløsning og oppdateringsfrekvens</value></data>
+  <data name="ScreenModeKeep" xml:space="preserve"><value>Beholde innstillingen? Tilbake om {0} sekunder.</value></data>
+  <data name="ScreenModeYes" xml:space="preserve"><value>Behold</value></data>
+  <data name="ScreenModeFailed" xml:space="preserve"><value>Det klarer ikke skjermen.</value></data>
+  <data name="StateTravel" xml:space="preserve"><value>Reisemodus (sparer strøm)</value></data>
+  <data name="StateSaveLow" xml:space="preserve"><value>Spar under 20 % batteri</value></data>
+  <data name="StateLiving" xml:space="preserve"><value>Stuevisning (stor)</value></data>
+  <data name="StateOffline" xml:space="preserve"><value>Meld frakoblet</value></data>
+  <data name="OfflineNow" xml:space="preserve"><value>Ikke nettverk</value></data>
+  <data name="OnlineAgain" xml:space="preserve"><value>På nett igjen</value></data>
+  <data name="ServerPause" xml:space="preserve"><value>Vedlikehold: ikke kontroller på 4 timer</value></data>
+  <data name="RdpView" xml:space="preserve"><value>Visning av tilkoblingen</value></data>
+  <data name="RdpDefault" xml:space="preserve"><value>Som innstilt i Windows</value></data>
+  <data name="RdpFull" xml:space="preserve"><value>Fullskjerm</value></data>
+  <data name="RdpAll" xml:space="preserve"><value>Alle skjermer</value></data>
+  <data name="LeftHanded" xml:space="preserve"><value>Venstrehendt: åpne vinduer til venstre for dokken</value></data>
+  <data name="LabelPercent" xml:space="preserve"><value>Etikettenes størrelse (%)</value></data>
+  <data name="FeatureDesk" xml:space="preserve"><value>Meldinger og møter</value></data>
+  <data name="NoticeLog" xml:space="preserve"><value>Meldingshistorikk</value></data>
+  <data name="NoticeNew" xml:space="preserve"><value>{0} nye</value></data>
+  <data name="NoticeLater" xml:space="preserve"><value>Om 15 minutter</value></data>
+  <data name="NoticeAgain" xml:space="preserve"><value>Kommer igjen om 15 minutter</value></data>
+  <data name="NoticeHint" xml:space="preserve"><value>Meldinger fra GirAncora siden start. Bare Windows selv kan lese andre programmers meldinger.</value></data>
+  <data name="OwnNotices" xml:space="preserve"><value>Vis meldinger i dokkens stil</value></data>
+  <data name="Meeting" xml:space="preserve"><value>Møte</value></data>
+  <data name="MeetingIn" xml:space="preserve"><value>om {0} min</value></data>
+  <data name="MeetingNone" xml:space="preserve"><value>Ingen avtale med tidspunkt i sikte.</value></data>
+  <data name="MeetingNote" xml:space="preserve"><value>Lag lapp</value></data>
+  <data name="MeetingAuto" xml:space="preserve"><value>Automatisk</value></data>
+  <data name="MeetingLayout" xml:space="preserve"><value>Ordne 5 minutter før</value></data>
+  <data name="MeetingNoLayout" xml:space="preserve"><value>Ikke noe oppsett</value></data>
+  <data name="MeetingHide" xml:space="preserve"><value>Presentasjonsmodus under nettmøter</value></data>
+  <data name="MeetingGap" xml:space="preserve"><value>Varsle når avtaler følger uten pause</value></data>
+  <data name="MeetingTight" xml:space="preserve"><value>Knapt noen pause etterpå</value></data>
+  <data name="MeetingTightText" xml:space="preserve"><value>Slutter {0}, neste kl. {1}: {2}</value></data>
+  <data name="SnapZones" xml:space="preserve"><value>Ordne vinduer</value></data>
+  <data name="ZoneLeft" xml:space="preserve"><value>Venstre halvdel</value></data>
+  <data name="ZoneRight" xml:space="preserve"><value>Høyre halvdel</value></data>
+  <data name="ZoneThird1" xml:space="preserve"><value>Venstre tredel</value></data>
+  <data name="ZoneThird2" xml:space="preserve"><value>Midtre tredel</value></data>
+  <data name="ZoneThird3" xml:space="preserve"><value>Høyre tredel</value></data>
+  <data name="ZoneMiddle" xml:space="preserve"><value>Midten</value></data>
+  <data name="ZoneTop" xml:space="preserve"><value>Øverst</value></data>
+  <data name="ZoneBottom" xml:space="preserve"><value>Nederst</value></data>
+  <data name="ZoneTile" xml:space="preserve"><value>Alle side om side</value></data>
+  <data name="ZoneStack" xml:space="preserve"><value>Alle overlappende</value></data>
+  <data name="ZoneBack" xml:space="preserve"><value>Forrige plassering</value></data>
+  <data name="CopyPath" xml:space="preserve"><value>Kopier sti</value></data>
+  <data name="Checksum" xml:space="preserve"><value>Sjekksum</value></data>
+  <data name="ChecksumDone" xml:space="preserve"><value>SHA-256 kopiert</value></data>
+  <data name="ChecksumCompare" xml:space="preserve"><value>Sammenlign med…</value></data>
+  <data name="ChecksumSame" xml:space="preserve"><value>stemmer</value></data>
+  <data name="ChecksumDifferent" xml:space="preserve"><value>stemmer ikke</value></data>
+  <data name="MailFiles" xml:space="preserve"><value>Send med e-post</value></data>
+  <data name="MailFilesPaste" xml:space="preserve"><value>Filene er på utklippstavlen: legg dem ved den nye e-posten med Ctrl+V.</value></data>
+  <data name="PdfTool" xml:space="preserve"><value>Slå sammen og del PDF</value></data>
+  <data name="PdfHint" xml:space="preserve"><value>Dra PDF-filer hit eller til ikonet. Alt skjer på denne PC-en, originalene røres ikke.</value></data>
+  <data name="PdfMerge" xml:space="preserve"><value>Slå sammen alle…</value></data>
+  <data name="PdfPages" xml:space="preserve"><value>Sider</value></data>
+  <data name="PdfTake" xml:space="preserve"><value>Hent ut…</value></data>
+  <data name="PdfLocked" xml:space="preserve"><value>PDF-filen er passordbeskyttet.</value></data>
+  <data name="PdfBroken" xml:space="preserve"><value>PDF-filen er skadet, eller sidene finnes ikke.</value></data>
+  <data name="DoorUnknown" xml:space="preserve"><value>Jeg kjenner ikke denne kommandoen</value></data>
+  <data name="DoorMissing" xml:space="preserve"><value>Ikke i dokken: {0}</value></data>
+  <data name="DoorQuestion" xml:space="preserve"><value>En lenke vil starte noe fra dokken:\n\n{0}\n\nStarte det?</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>Godta girancora://-lenker</value></data>
+  <data name="SelfTest" xml:space="preserve"><value>Selvtest</value></data>
+  <data name="SelfTestHint" xml:space="preserve"><value>Kontrollerer GirAncora på denne PC-en. Ingenting sendes.</value></data>
+  <data name="TestSystem" xml:space="preserve"><value>{0}, .NET {1}</value></data>
+  <data name="TestScreens" xml:space="preserve"><value>Skjermer: {0}</value></data>
+  <data name="TestFolder" xml:space="preserve"><value>Datamappen er skrivbar: {0}</value></data>
+  <data name="TestConfig" xml:space="preserve"><value>Lagret dokk lesbar</value></data>
+  <data name="TestBackups" xml:space="preserve"><value>Sikkerhetskopier: {0}</value></data>
+  <data name="TestTargets" xml:space="preserve"><value>Elementenes mål: {0}</value></data>
+  <data name="TestAllFound" xml:space="preserve"><value>alle funnet</value></data>
+  <data name="TestKeys" xml:space="preserve"><value>Snarveier i bruk andre steder: {0}</value></data>
+  <data name="TestAllFree" xml:space="preserve"><value>ingen</value></data>
+  <data name="TestErrors" xml:space="preserve"><value>Feil de siste 7 dagene: {0}</value></data>
+  <data name="TestMemory" xml:space="preserve"><value>Minne: {0} MB, ett bilde på {1} ms</value></data>
+  <data name="TestStart" xml:space="preserve"><value>Starter med Windows: {0}</value></data>
+  <data name="TestYes" xml:space="preserve"><value>ja</value></data>
+  <data name="TestNo" xml:space="preserve"><value>nei</value></data>
+  <data name="TestLinks" xml:space="preserve"><value>girancora://-lenker er registrert</value></data>
+  <data name="Journal" xml:space="preserve"><value>Skriv en feilsøkingslogg i 24 timer</value></data>
+  <data name="JournalHint" xml:space="preserve"><value>Blir på denne PC-en og nevner ingen programmer, filer eller oppgaver. «Meld et problem» viser den før du sender noe.</value></data>
+  <data name="Extensions" xml:space="preserve"><value>Utvidelser</value></data>
+  <data name="ExtensionsEmpty" xml:space="preserve"><value>Ingen data. Høyreklikk &gt; «Konfigurer…» åpner mappen med et eksempel.</value></data>
+  <data name="ExtensionBroken" xml:space="preserve"><value>{0}.json kan ikke leses</value></data>
+  <data name="ExtensionQuestion" xml:space="preserve"><value>«{0}» vil åpne:\n\n{1}\n\nÅpne?</value></data>
+  <data name="AdoptMenu" xml:space="preserve"><value>Hent fra oppgavelinje, Start-meny…</value></data>
+  <data name="Adopt" xml:space="preserve"><value>Hent programmer</value></data>
+  <data name="AdoptHint" xml:space="preserve"><value>Kopierer snarveiene til dokken; oppgavelinje og Start-meny endres ikke. For et annet dokkprogram velger du mappen med snarveiene.</value></data>
+  <data name="AdoptSources" xml:space="preserve"><value>Oppgavelinje;Start-meny;Skrivebord;Velg mappe…</value></data>
+  <data name="AdoptNone" xml:space="preserve"><value>Her er det ingen snarveier.</value></data>
+  <data name="AdoptAdd" xml:space="preserve"><value>Hent</value></data>
+  <data name="TaskRank" xml:space="preserve"><value>Prioritet</value></data>
+  <data name="TaskRanks" xml:space="preserve"><value>Ingen;Høy;Middels;Lav</value></data>
+  <data name="TaskSteps" xml:space="preserve"><value>Trinn</value></data>
+  <data name="TaskStepNew" xml:space="preserve"><value>Nytt trinn</value></data>
+  <data name="TaskStepHint" xml:space="preserve"><value>Del sletter det valgte trinnet.</value></data>
+  <data name="TaskNotes" xml:space="preserve"><value>Notat</value></data>
+  <data name="TaskListColor" xml:space="preserve"><value>Listens farge…</value></data>
+  <data name="TaskListNoColor" xml:space="preserve"><value>Fjern farge</value></data>
+  <data name="TopicTour" xml:space="preserve"><value>Nyheter etter tema</value></data>
+  <data name="TopicOn" xml:space="preserve"><value>Slå på dette temaet</value></data>
+  <data name="TopicAdd" xml:space="preserve"><value>Legg passende ikoner i dokken som en gruppe</value></data>
+  <data name="TopicLooks" xml:space="preserve"><value>Over 100 nye design</value></data>
+  <data name="TopicLooksText" xml:space="preserve"><value>Gamle systemer, byer om natten, materialer, årstider. Vinduer og menyer følger med hvis du vil. Finnes under Innstillinger &gt; Utseende.</value></data>
+  <data name="TopicSearch" xml:space="preserve"><value>Søk med kommandoer</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Bare skriv: «timer 5 te», «notat melk», «g vær» for nettsøk eller «:latter» for en emoji.</value></data>
+  <data name="TopicSound" xml:space="preserve"><value>Lyd og skjerm</value></data>
+  <data name="TopicSoundText" xml:space="preserve"><value>Volum per program, bytt utenhet, les tekst fra skjermen, gjør vinduer gjennomsiktige.</value></data>
+  <data name="TopicTools" xml:space="preserve"><value>Små hjelpere</value></data>
+  <data name="TopicToolsText" xml:space="preserve"><value>QR-koder, stoppeklokke, passord, omregner, lupe, fargepalett, jukselapper og mer, alt uten internett.</value></data>
+  <data name="TopicDay" xml:space="preserve"><value>Din dag</value></data>
+  <data name="TopicDayText" xml:space="preserve"><value>Dagsring, vaner, tid per prosjekt, pugekort, pakker, kontrakter med frister.</value></data>
+  <data name="TopicRings" xml:space="preserve"><value>Flere ringer og former</value></data>
+  <data name="TopicRingsText" xml:space="preserve"><value>Programmer som kjører, nettlesere med profiler, nylig lukket. Dokken kan også være bikube, rutenett, kvartsirkel eller linje.</value></data>
+  <data name="TopicMedia" xml:space="preserve"><value>Medier og lapper</value></data>
+  <data name="TopicMediaText" xml:space="preserve"><value>Radio, spill, OBS, søvntimer. Lapper kan ha haker, bilder og et fast program.</value></data>
+  <data name="TopicDesk" xml:space="preserve"><value>Meldinger og møter</value></data>
+  <data name="TopicDeskText" xml:space="preserve"><value>Meldingshistorikk, forbered møter, legg vinduer på halvdeler og tredeler.</value></data>
+  <data name="TopicPresent" xml:space="preserve"><value>Presentasjon og gjester</value></data>
+  <data name="TopicPresentText" xml:space="preserve"><value>Tegn på skjermen, spotlys, vis taster, stor nedtelling, gjestemodus og låste grupper.</value></data>
+  <data name="TopicTech" xml:space="preserve"><value>Teknikk</value></data>
+  <data name="TopicTechText" xml:space="preserve"><value>Tjenester, porter, nettverk, GitHub, Docker, WSL og egne data fra JSON-filer.</value></data>
+  <data name="TopicSafety" xml:space="preserve"><value>Sikkerhet</value></data>
+  <data name="TopicSafetyText" xml:space="preserve"><value>Hvem bruker kamera og mikrofon, sikkerhetsoversikt, alle GirAncoras tilkoblinger, panikknapp.</value></data>
+  <data name="TopicPlaces" xml:space="preserve"><value>Hjemme, jobb, på farten</value></data>
+  <data name="TopicPlacesText" xml:space="preserve"><value>FRITZ!Box, selvhjelp for kolleger, kunngjøringer, Wi-Fi-profiler, veien til jobb, bytt oppløsning.</value></data>
+  <data name="TopicLinks" xml:space="preserve"><value>Lenker og kommandoer</value></data>
+  <data name="TopicLinksText" xml:space="preserve"><value>Andre programmer og nettsider kan vise dokken eller sette en timer. Før en lenke starter noe, blir du spurt.</value></data>
+  <data name="ItemExplorer" xml:space="preserve"><value>Filutforsker</value></data>
+  <data name="ItemNotepad" xml:space="preserve"><value>Notisblokk</value></data>
+  <data name="ItemCalculator" xml:space="preserve"><value>Kalkulator</value></data>
+  <data name="ItemTaskManager" xml:space="preserve"><value>Oppgavebehandling</value></data>
+  <data name="ItemCmd" xml:space="preserve"><value>Ledetekst</value></data>
+  <data name="ItemRemoteDesktop" xml:space="preserve"><value>Eksternt skrivebord</value></data>
+  <data name="ItemServerManager" xml:space="preserve"><value>Serverbehandling</value></data>
+  <data name="ItemAdministration" xml:space="preserve"><value>Administrasjon</value></data>
+  <data name="ItemComputerManagement" xml:space="preserve"><value>Datamaskinbehandling</value></data>
+  <data name="ItemServices" xml:space="preserve"><value>Tjenester</value></data>
+  <data name="ItemEventViewer" xml:space="preserve"><value>Hendelsesliste</value></data>
+  <data name="ItemDeviceManager" xml:space="preserve"><value>Enhetsbehandling</value></data>
+  <data name="ItemDiskManagement" xml:space="preserve"><value>Diskbehandling</value></data>
+  <data name="ItemRegistry" xml:space="preserve"><value>Registerredigering</value></data>
+  <data name="ItemControlPanel" xml:space="preserve"><value>Kontrollpanel</value></data>
+  <data name="ItemDesktop" xml:space="preserve"><value>Skrivebord</value></data>
+  <data name="ItemDocuments" xml:space="preserve"><value>Dokumenter</value></data>
+</root>

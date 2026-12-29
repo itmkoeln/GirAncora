@@ -238,7 +238,7 @@ Galeride **Yeni tasarım** ile kendi tasarımını oluşturursun: var olan birin
 
 ## Diller
 
-Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce, Türkçe ve Fransızca. GirAncora Windows dilini kullanır; **Ayarlar > Görünüm** bölümünden değiştirebilirsiniz. Diğer tüm dillerde İngilizce gösterilir.
+Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce, Türkçe, Fransızca, Felemenkçe, Lehçe, Ukraynaca, Danca, İsveççe, Norveççe ve Kölsch. Son yedisi yeni ve henüz anadili konuşanlarca denetlenmedi; kılavuz orada İngilizce, Kölsch için Almanca görünür. GirAncora Windows dilini kullanır; **Ayarlar > Görünüm** bölümünden değiştirebilirsiniz. Diğer tüm dillerde İngilizce gösterilir.
 
 ## Veriler
 

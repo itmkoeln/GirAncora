@@ -162,7 +162,7 @@ En el anillo **Interruptores** están **Modo viaje (ahorra energía)**, **Ahorra
 
 **Arrastra archivos al icono:** **Copiar ruta**, **Suma de comprobación** (SHA-256 con comparación), **Enviar por correo** y **Unir y dividir PDF**. Los PDF se quedan en tu PC.
 
-**Comandos y enlaces:** `GirAncora.exe --show`, `--hide`, `--timer 5 Text`, `--search Text`, `--settings`, `--open Name`, `--layout Name` controlan el dock en marcha. Con **Aceptar enlaces girancora://** en Ajustes > Control (Avanzado) también funciona como enlace, por ejemplo `girancora://timer?minutes=5&text=Tee`, `girancora://open?name=Editor`; antes de que un enlace inicie algo, se te pregunta.
+**Comandos y enlaces:** `GirAncora.exe --show`, `--hide`, `--timer 5 Text`, `--search Text`, `--settings`, `--open Name`, `--layout Name` controlan el dock en marcha. Con **Aceptar enlaces girancora://** en Configuración > Control (Avanzado) también funciona como enlace, por ejemplo `girancora://timer?minutes=5&text=Tee`, `girancora://open?name=Editor`; antes de que un enlace inicie algo, se te pregunta.
 
 **Las tareas** tienen pasos, nota y prioridad (también por CalDAV); las listas, un color.
 
@@ -238,7 +238,7 @@ En **Configuración > Apariencia > Ambiente**, el dock cambia de diseño por la 
 
 ## Idiomas
 
-Alemán, inglés, italiano, español, portugués, turco y francés. GirAncora usa el idioma de Windows; puedes cambiarlo en **Configuración > Apariencia**. En los demás idiomas aparece en inglés.
+Alemán, inglés, italiano, español, portugués, turco, francés, neerlandés, polaco, ucraniano, danés, sueco, noruego y kölsch. Los siete últimos son nuevos y aún no los han revisado hablantes nativos; allí el manual aparece en inglés, y en alemán para el kölsch. GirAncora usa el idioma de Windows; puedes cambiarlo en **Configuración > Apariencia**. En los demás idiomas aparece en inglés.
 
 ## Datos
 

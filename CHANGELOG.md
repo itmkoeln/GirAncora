@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.55.0 (2026-12-29, intern)
+
+- Sieben neue Sprachen: Niederländisch, Polnisch, Ukrainisch, Dänisch, Schwedisch, Norwegisch und Kölsch (Handbuch dort zunächst Englisch, bei Kölsch Deutsch) / Seven new languages: Dutch, Polish, Ukrainian, Danish, Swedish, Norwegian and Kölsch (manual in English there for now, German for Kölsch)
+- Nach dem Update führt eine Tour durch die neuen Themen, jedes mit Schalter / After the update a tour leads through the new topics, each with a switch
+- Behoben: Pfade wie C:\neu konnten in Rückfragen umbrochen erscheinen / Fixed: paths such as C:\new could appear broken in questions
+
 ## 1.54.0 (2026-12-29, intern)
 
 - Befehlszeile und girancora://-Links (ab Werk aus; Starten nur mit Rückfrage) / Command line and girancora:// links (off by default; starting only after confirmation)

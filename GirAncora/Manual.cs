@@ -22,7 +22,9 @@ namespace GirAncora
         internal sealed class Chapter { public string Title, Text; }
 
         /// <summary>Kürzel der Sprache, für die es ein Handbuch gibt; sonst Englisch wie bei allen Texten.</summary>
-        private static string Language { get { string l = L.Culture.TwoLetterISOLanguageName; return L.IsSupported(l) ? l : "en"; } }
+        /// <summary>Sprachen, in denen es Handbuch und Anleitung gibt; Kölsch liest Deutsch, die übrigen Englisch.</summary>
+        internal static readonly string[] Written = { "de", "en", "es", "fr", "it", "pt", "tr" };
+        private static string Language { get { string l = L.Culture.TwoLetterISOLanguageName; return Array.IndexOf(Written, l) >= 0 ? l : l == "ksh" ? "de" : "en"; } }
 
         public static List<Chapter> Read(ShortcutMap keys)
         {

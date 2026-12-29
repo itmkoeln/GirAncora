@@ -3654,6 +3654,7 @@ namespace GirAncora
             help.Add(Entry(L.T("NewsMenu"), () => ShowAbout(true)));
             help.Add(Entry(L.T("TourMenu"), ShowTour));
             help.Add(Entry(L.T("SelfTest") + "…", () => MiniForm.Open<SelfTestForm>()));
+            help.Add(Entry(L.T("TopicTour") + "…", () => AskFeatures(true)));
             _menu.Items.Add(new ToolStripSeparator());
             AddEntry(L.T("Hide"), HideDock);
             AddEntry(L.T("ExitApp"), () => ExitRequested?.Invoke());

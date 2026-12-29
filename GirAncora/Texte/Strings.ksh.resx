@@ -1,0 +1,1782 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppRunning" xml:space="preserve"><value>GirAncora läuf</value></data>
+  <data name="AppRunningText" xml:space="preserve"><value>Opmaache met {0} oder övver dat Bildche he.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Unerwaat Fähler:</value></data>
+  <data name="ShowDock" xml:space="preserve"><value>Dock zeije</value></data>
+  <data name="SettingsMenu" xml:space="preserve"><value>Enstellunge…</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>GirAncora – Enstellunge</value></data>
+  <data name="OpenDataFolder" xml:space="preserve"><value>Dateorder opmaache</value></data>
+  <data name="Exit" xml:space="preserve"><value>Schluss maache</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>GirAncora zomaache</value></data>
+  <data name="AboutMenu" xml:space="preserve"><value>Info un Lizenze…</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Info un Lizenze</value></data>
+  <data name="HotkeyTakenTitle" xml:space="preserve"><value>Tastekombination ald belaat</value></data>
+  <data name="HotkeyTaken" xml:space="preserve"><value>{0} weed ald vun enem andere Projramm jebruch. Änder dat en de Enstellunge.</value></data>
+  <data name="ConfigFromBackup" xml:space="preserve"><value>De Enstellunge leeße sich nit lese. De letzte Secherung es jelade.</value></data>
+  <data name="ConfigReset" xml:space="preserve"><value>De Enstellunge leeße sich nit lese. Et Dock fängk met de Standard-Saache aan; de ahl Datei litt als „{0}“ em Dateorder.</value></data>
+  <data name="ConfigSaveFailed" xml:space="preserve"><value>De Enstellunge kunnte nit jespeichert wääde.</value></data>
+  <data name="Transparency" xml:space="preserve"><value>Dorchsichtigkeit</value></data>
+  <data name="ShowAllInExplorer" xml:space="preserve"><value>Alles em Explorer zeije</value></data>
+  <data name="OneLevelUp" xml:space="preserve"><value>En Stuf huh</value></data>
+  <data name="DropFilesHere" xml:space="preserve"><value>Dateie he hin trecke</value></data>
+  <data name="AddFailed" xml:space="preserve"><value>„{0}“ leeß sich nit dobeidun.</value></data>
+  <data name="Open" xml:space="preserve"><value>Opmaache</value></data>
+  <data name="RunAsAdmin" xml:space="preserve"><value>Als Administrator starte</value></data>
+  <data name="ShowInExplorer" xml:space="preserve"><value>Em Explorer zeije</value></data>
+  <data name="ChangeIcon" xml:space="preserve"><value>Bildche ändere…</value></data>
+  <data name="PropertiesMenu" xml:space="preserve"><value>Eijeschafte…</value></data>
+  <data name="Properties" xml:space="preserve"><value>Eijeschafte</value></data>
+  <data name="Remove" xml:space="preserve"><value>Fottdun</value></data>
+  <data name="AddAppMenu" xml:space="preserve"><value>Installeete App…</value></data>
+  <data name="AddApp" xml:space="preserve"><value>Installeete App dobeidun</value></data>
+  <data name="AddFileMenu" xml:space="preserve"><value>Datei oder Projramm…</value></data>
+  <data name="AddFile" xml:space="preserve"><value>Datei oder Projramm dobeidun</value></data>
+  <data name="AddFolderMenu" xml:space="preserve"><value>Order…</value></data>
+  <data name="AddUrlMenu" xml:space="preserve"><value>Webadress…</value></data>
+  <data name="AddUrl" xml:space="preserve"><value>Webadress dobeidun</value></data>
+  <data name="NewGroupMenu" xml:space="preserve"><value>Jrupp…</value></data>
+  <data name="NewGroup" xml:space="preserve"><value>Neu Jrupp</value></data>
+  <data name="Group" xml:space="preserve"><value>Jrupp</value></data>
+  <data name="Hide" xml:space="preserve"><value>Versteche</value></data>
+  <data name="LiveFolderHint" xml:space="preserve"><value>Wat en däm Order litt, kütt en et Dock un bliev immer aktuell.</value></data>
+  <data name="RemoveGroupQuestion" xml:space="preserve"><value>De Jrupp „{0}“ ({1} Endräch) us em Dock fottdun?</value></data>
+  <data name="RemoveQuestion" xml:space="preserve"><value>„{0}“ us em Dock fottdun?</value></data>
+  <data name="RemoveNote" xml:space="preserve"><value>De Dateie un Projramme selver blieve do.</value></data>
+  <data name="NoTarget" xml:space="preserve"><value>För „{0}“ es kei Ziel enjedrare.</value></data>
+  <data name="StartFailed" xml:space="preserve"><value>„{0}“ leeß sich nit starte.</value></data>
+  <data name="PickIconTitle" xml:space="preserve"><value>Bildche för „{0}“ ussöke</value></data>
+  <data name="FilterIcons" xml:space="preserve"><value>Bildcher, Belder un Projramme</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>All Dateie</value></data>
+  <data name="FilterPrograms" xml:space="preserve"><value>Projramme</value></data>
+  <data name="FilterImages" xml:space="preserve"><value>Belder</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Avbreche</value></data>
+  <data name="Ok" xml:space="preserve"><value>Jot</value></data>
+  <data name="Add" xml:space="preserve"><value>Dobeidun</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Folder" xml:space="preserve"><value>Order</value></data>
+  <data name="Target" xml:space="preserve"><value>Ziel</value></data>
+  <data name="Arguments" xml:space="preserve"><value>Parameter</value></data>
+  <data name="WorkingFolder" xml:space="preserve"><value>Arbeidsorder</value></data>
+  <data name="CustomIcon" xml:space="preserve"><value>Eije Bildche</value></data>
+  <data name="AlwaysAdmin" xml:space="preserve"><value>Immer als Administrator starte</value></data>
+  <data name="IconHint" xml:space="preserve"><value>Ohne eije Bildche nemme mer et jrößte vum Projramm.</value></data>
+  <data name="EnterTarget" xml:space="preserve"><value>Jevv e Ziel aan.</value></data>
+  <data name="AppPickerHint" xml:space="preserve"><value>Söke, dann ein oder mieh Apps ussöke (Strg+Klick):</value></data>
+  <data name="AppPickerEmpty" xml:space="preserve"><value>Windows hät kein App-Liss jejovve. Nemm „Datei oder Projramm dobeidun“.</value></data>
+  <data name="PageLook" xml:space="preserve"><value>Ussinn</value></data>
+  <data name="PageLayout" xml:space="preserve"><value>Aanordnung</value></data>
+  <data name="PageControl" xml:space="preserve"><value>Bedeenung</value></data>
+  <data name="Language" xml:space="preserve"><value>Sproch</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>Wie Windows</value></data>
+  <data name="Shape" xml:space="preserve"><value>Form</value></data>
+  <data name="ShapeCircle" xml:space="preserve"><value>Kreis</value></data>
+  <data name="ShapeEllipse" xml:space="preserve"><value>Oval</value></data>
+  <data name="ShapeSpiral" xml:space="preserve"><value>Spiral</value></data>
+  <data name="IconSize" xml:space="preserve"><value>Bildcher-Jröße (px)</value></data>
+  <data name="InnerRadius" xml:space="preserve"><value>Radius enne (px)</value></data>
+  <data name="IconSpacing" xml:space="preserve"><value>Avstand vun de Bildcher (px)</value></data>
+  <data name="RingSpacing" xml:space="preserve"><value>Avstand vun de Ring (px)</value></data>
+  <data name="OvalWidth" xml:space="preserve"><value>Breid vum Oval (%)</value></data>
+  <data name="CounterRotate" xml:space="preserve"><value>Ring avwähßelnd andersröm drihe</value></data>
+  <data name="Colors" xml:space="preserve"><value>Färve</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dunkel</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Hell</value></data>
+  <data name="ThemeCustom" xml:space="preserve"><value>Eije Färve</value></data>
+  <data name="CustomBackground" xml:space="preserve"><value>Eije Hingerjrund</value></data>
+  <data name="CustomAccent" xml:space="preserve"><value>Eije Akzent</value></data>
+  <data name="BackgroundImage" xml:space="preserve"><value>Hingerjrundbeld</value></data>
+  <data name="Labels" xml:space="preserve"><value>Beschreftung</value></data>
+  <data name="LabelsHover" xml:space="preserve"><value>Unger der Muus</value></data>
+  <data name="Always" xml:space="preserve"><value>Immer</value></data>
+  <data name="Never" xml:space="preserve"><value>Nie</value></data>
+  <data name="CheckContrast" xml:space="preserve"><value>Prööfe, ov mer et op däm Hingerjrund lese kann</value></data>
+  <data name="Animations" xml:space="preserve"><value>Bewäjunge (övver Remotedesktop immer us)</value></data>
+  <data name="KeyCtrl" xml:space="preserve"><value>Strg</value></data>
+  <data name="KeyShift" xml:space="preserve"><value>Ömschalt</value></data>
+  <data name="KeySpace" xml:space="preserve"><value>Leertast</value></data>
+  <data name="MiddleButton" xml:space="preserve"><value>Meddelste Muustast</value></data>
+  <data name="DoNotUse" xml:space="preserve"><value>Nit bruche</value></data>
+  <data name="OpensDock" xml:space="preserve"><value>Määt et Dock op</value></data>
+  <data name="CtrlOpensDock" xml:space="preserve"><value>Määt met Strg et Dock op</value></data>
+  <data name="ScreenEdge" xml:space="preserve"><value>Beldschirmrand</value></data>
+  <data name="EdgeLeft" xml:space="preserve"><value>Links</value></data>
+  <data name="EdgeRight" xml:space="preserve"><value>Räächs</value></data>
+  <data name="EdgeTop" xml:space="preserve"><value>Bovve</value></data>
+  <data name="EdgeBottom" xml:space="preserve"><value>Unge</value></data>
+  <data name="EdgeAny" xml:space="preserve"><value>Jede Rand</value></data>
+  <data name="HideAfterLaunch" xml:space="preserve"><value>Nohm Starte versteche</value></data>
+  <data name="HideOnClickOutside" xml:space="preserve"><value>Bei Klick donevve versteche</value></data>
+  <data name="KeepOnScreen" xml:space="preserve"><value>Immer janz om Beldschirm halde</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Met Windows starte</value></data>
+  <data name="AutostartFailed" xml:space="preserve"><value>Der Autostart leeß sich nit ändere:</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>De Tastekombination för et Dock jilt üvverall en Windows un bruch dröm Strg, Alt oder Win. Nor Funktionstaste jonn allein.</value></data>
+  <data name="KeepInFront" xml:space="preserve"><value>Vürre halde</value></data>
+  <data name="KeepBehind" xml:space="preserve"><value>Hinge halde (hinger de Finster)</value></data>
+  <data name="Layer" xml:space="preserve"><value>Ebene</value></data>
+  <data name="LayerFront" xml:space="preserve"><value>Üvver all Finster</value></data>
+  <data name="LayerDesktop" xml:space="preserve"><value>Om Desktop, hinger de Finster</value></data>
+  <data name="PageShortcuts" xml:space="preserve"><value>Tastekombinatione</value></data>
+  <data name="OpenAt" xml:space="preserve"><value>Dock opmaache</value></data>
+  <data name="OpenAtLast" xml:space="preserve"><value>Wo et zoletz wor</value></data>
+  <data name="OpenAtMouse" xml:space="preserve"><value>Bei der Muus</value></data>
+  <data name="OpenAtCenter" xml:space="preserve"><value>En der Medde vum Beldschirm</value></data>
+  <data name="ShowAtStartup" xml:space="preserve"><value>Jlich beim Windows-Start zeije</value></data>
+  <data name="ActionToggleDock" xml:space="preserve"><value>Dock op-/zomaache (üvverall)</value></data>
+  <data name="ActionRotateLeft" xml:space="preserve"><value>Noh links drihe</value></data>
+  <data name="ActionRotateRight" xml:space="preserve"><value>Noh räächs drihe</value></data>
+  <data name="ActionNextIcon" xml:space="preserve"><value>Nächs Bildche</value></data>
+  <data name="ActionPreviousIcon" xml:space="preserve"><value>Vürrich Bildche</value></data>
+  <data name="ActionStart" xml:space="preserve"><value>Starte</value></data>
+  <data name="ActionStartAsAdmin" xml:space="preserve"><value>Als Administrator starte</value></data>
+  <data name="ActionBack" xml:space="preserve"><value>Zeröck/zomaache</value></data>
+  <data name="ActionEdit" xml:space="preserve"><value>Eijeschafte</value></data>
+  <data name="ActionRemove" xml:space="preserve"><value>Fottdun</value></data>
+  <data name="ActionSettings" xml:space="preserve"><value>Enstellunge opmaache</value></data>
+  <data name="PressKeys" xml:space="preserve"><value>Taste dröcke…</value></data>
+  <data name="ShortcutsReset" xml:space="preserve"><value>Standard zeröckholle</value></data>
+  <data name="ShortcutTwice" xml:space="preserve"><value>{0} es zweimol verjovve: „{1}“ un „{2}“.</value></data>
+  <data name="ShortcutTypesText" xml:space="preserve"><value>{0} weed för de Söök em Dock jebruch. Nemm för „{1}“ Strg oder Alt dobei.</value></data>
+  <data name="KeyEnter" xml:space="preserve"><value>Enjab</value></data>
+  <data name="KeyDelete" xml:space="preserve"><value>Entf</value></data>
+  <data name="KeyPageUp" xml:space="preserve"><value>Beld erop</value></data>
+  <data name="KeyPageDown" xml:space="preserve"><value>Beld erav</value></data>
+  <data name="AboutHeading" xml:space="preserve"><value>Üvver GirAncora</value></data>
+  <data name="AboutComponents" xml:space="preserve"><value>{0} Baustein vun andere</value></data>
+  <data name="AboutCount" xml:space="preserve"><value>{0} / {1} Baustein</value></data>
+  <data name="AboutIntro" xml:space="preserve"><value>GirAncora es frei Software unger der MIT-Lizenz. För de Baustein vun andere jelde dänne ihr Open-Source-Lizenze.</value></data>
+  <data name="TabHistory" xml:space="preserve"><value>Versionsverlauf</value></data>
+  <data name="TabLicenses" xml:space="preserve"><value>Lizenze vun andere</value></data>
+  <data name="FilterAllChip" xml:space="preserve"><value>All</value></data>
+  <data name="CategoryMain" xml:space="preserve"><value>Haupbaustein</value></data>
+  <data name="CategoryLibrary" xml:space="preserve"><value>En .NET dren</value></data>
+  <data name="SearchComponents" xml:space="preserve"><value>Name, Schriever oder Lizenz</value></data>
+  <data name="NothingFound" xml:space="preserve"><value>Nix jefunge</value></data>
+  <data name="Changes" xml:space="preserve"><value>{0} Änderunge</value></data>
+  <data name="DescRuntime" xml:space="preserve"><value>Laufzick, op dä GirAncora läuf.</value></data>
+  <data name="DescDesktop" xml:space="preserve"><value>Windows Forms: Finster, Dialoge un Menüs.</value></data>
+  <data name="DescInno" xml:space="preserve"><value>Projramm för Enrichte un Fottdun.</value></data>
+  <data name="DescLibrary" xml:space="preserve"><value>Deil vun {0}.</value></data>
+  <data name="SwitchToWindow" xml:space="preserve"><value>Bei laufende Projramme en et Finster wähßele</value></data>
+  <data name="HideInFullscreen" xml:space="preserve"><value>Bei Vollbeld versteche (Präsentation, Video)</value></data>
+  <data name="NewWindow" xml:space="preserve"><value>Neu opmaache</value></data>
+  <data name="AddToDock" xml:space="preserve"><value>En et Dock dun</value></data>
+  <data name="PinOffer" xml:space="preserve"><value>{0} aanpenne?</value></data>
+  <data name="GroupMenu" xml:space="preserve"><value>Endräch jruppeere…</value></data>
+  <data name="GroupTitle" xml:space="preserve"><value>Endräch jruppeere</value></data>
+  <data name="GroupHint" xml:space="preserve"><value>De Endräch kumme en de Jrupp:</value></data>
+  <data name="GroupNeedsTwo" xml:space="preserve"><value>Hök winnichstens zwei Endräch aan.</value></data>
+  <data name="SortFolders" xml:space="preserve"><value>Order</value></data>
+  <data name="SortWeb" xml:space="preserve"><value>Web</value></data>
+  <data name="SortTools" xml:space="preserve"><value>Werkzüch</value></data>
+  <data name="SortDocuments" xml:space="preserve"><value>Dokumente</value></data>
+  <data name="FullTitle" xml:space="preserve"><value>Ding Dock weed voll</value></data>
+  <data name="FullText" xml:space="preserve"><value>He sin jetz {0} Endräch. Domet do se flöck fings, kanns do jet ändere:</value></data>
+  <data name="FullGroup" xml:space="preserve"><value>Endräch jruppeere</value></data>
+  <data name="FullEnlarge" xml:space="preserve"><value>Kreis jrößer maache</value></data>
+  <data name="FullLeave" xml:space="preserve"><value>Esu looße</value></data>
+  <data name="DataMenu" xml:space="preserve"><value>Date un Secherung…</value></data>
+  <data name="DataTitle" xml:space="preserve"><value>Date un Secherung</value></data>
+  <data name="DataFolder" xml:space="preserve"><value>Dateorder</value></data>
+  <data name="DataFolderHint" xml:space="preserve"><value>He lijje Endräch un Enstellunge. En OneDrive oder op enem Netzlaufwerk deile sich mieh PCs et selve Dock.</value></data>
+  <data name="DataFolderPortable" xml:space="preserve"><value>Tragbar: Alles litt nevven däm Projramm.</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Ändere…</value></data>
+  <data name="Backup" xml:space="preserve"><value>Automatische Secherung</value></data>
+  <data name="BackupHint" xml:space="preserve"><value>Noh jeder Änderung; de letzte 5 Ständ blieve. Am beste ene Order op enem andere Laufwerk oder en der Cloud.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Secherung jeiht nit: {0} es nit zo erreiche. Esu lang lijje de Secherunge op däm PC he.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Secherung zeröckholle…</value></data>
+  <data name="NoBackups" xml:space="preserve"><value>Et jitt noch kein Secherung.</value></data>
+  <data name="Transfer" xml:space="preserve"><value>Rusjevve un erenholle</value></data>
+  <data name="TransferHint" xml:space="preserve"><value>Ein Datei met Endräch, Bildcher un Enstellunge.</value></data>
+  <data name="Export" xml:space="preserve"><value>Rusjevve…</value></data>
+  <data name="Import" xml:space="preserve"><value>Erenholle…</value></data>
+  <data name="ImportQuestion" xml:space="preserve"><value>Ding Dock dorch dat he ersetze? Et hät {0} Endräch ({1}). Ding jetzijes Dock weed vürher jesechert. Holl nor Dateie eren, dänne do traus: Endräch künne jedes Projramm starte. Netz-Bildcher un Administrator-Räächte us främde Dateie kumme nit met.</value></data>
+  <data name="ImportYes" xml:space="preserve"><value>Ersetze</value></data>
+  <data name="NotADock" xml:space="preserve"><value>„{0}“ es kein GirAncora-Datei, die mer lese kann.</value></data>
+  <data name="FolderNotWritable" xml:space="preserve"><value>En „{0}“ kann mer nit schrieve.</value></data>
+  <data name="FolderHasDock" xml:space="preserve"><value>En däm Order litt ald e Dock, för e Beispill vun enem andere PC. Wat för eins solle mer nemme?</value></data>
+  <data name="UseThatDock" xml:space="preserve"><value>Et Dock em Order nemme</value></data>
+  <data name="ReplaceWithMine" xml:space="preserve"><value>Dorch ming jetzijes ersetze</value></data>
+  <data name="DataOffline" xml:space="preserve"><value>Der Dateorder {0} es nit zo erreiche. GirAncora arbeid met däm letzte bekannte Stand un jlich späder av.</value></data>
+  <data name="ConflictTitle" xml:space="preserve"><value>Op zwei PCs jeändert</value></data>
+  <data name="ConflictText" xml:space="preserve"><value>Et Dock es och op {0} jeändert woode ({1}). Wat soll jelde? Dat andere bliev als Secherung.</value></data>
+  <data name="ConflictMine" xml:space="preserve"><value>Dä PC he behalde ({0})</value></data>
+  <data name="ConflictTheirs" xml:space="preserve"><value>Dä Stand vun {0} nemme</value></data>
+  <data name="Close" xml:space="preserve"><value>Zomaache</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>GirAncora enrichte</value></data>
+  <data name="SetupHeading" xml:space="preserve"><value>Wellkumme bei GirAncora</value></data>
+  <data name="SetupIntro" xml:space="preserve"><value>Fünnef koote Froge. Alles kanns do späder noch ändere.</value></data>
+  <data name="SetupLayer" xml:space="preserve"><value>Wo soll dat Dock hin?</value></data>
+  <data name="SetupFront" xml:space="preserve"><value>Vürre, üvver all Finster</value></data>
+  <data name="SetupDesktop" xml:space="preserve"><value>Om Desktop, hinger de Finster</value></data>
+  <data name="SetupStart" xml:space="preserve"><value>Soll et immer do sin?</value></data>
+  <data name="SetupUpdates" xml:space="preserve"><value>Bescheid sage, wann et en neu Version jitt?</value></data>
+  <data name="SetupUpdatesHint" xml:space="preserve"><value>Frög eimol am Dag bei GitHub noh; GitHub süht ding IP-Adress. Nix weed vun allein installeet.</value></data>
+  <data name="SetupBackup" xml:space="preserve"><value>Wohin met de Secherunge?</value></data>
+  <data name="SetupBackupYes" xml:space="preserve"><value>Vun allein en dä Order seechere</value></data>
+  <data name="SetupDone" xml:space="preserve"><value>Loss jeiht et</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Noh neue Versione luure</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Version {0} es do</value></data>
+  <data name="UpdateClick" xml:space="preserve"><value>Klick he zom Aanluure un Installeere.</value></data>
+  <data name="ReportMenu" xml:space="preserve"><value>Fähler melde…</value></data>
+  <data name="ReportTitle" xml:space="preserve"><value>Fähler melde</value></data>
+  <data name="ReportHint" xml:space="preserve"><value>Die Aanjabe helfe, dä Fähler zo finge. Less se un dunn fott, wat keiner sinn soll. Se kumme en de Zwescheavlage; dunn se en dat Formular op GitHub. Do kann et jeder lese.</value></data>
+  <data name="ReportSend" xml:space="preserve"><value>Kopeere un GitHub opmaache</value></data>
+  <data name="ReportWhere" xml:space="preserve"><value>Üvver „Fähler melde“ em Menü kanns do dat wigger jevve.</value></data>
+  <data name="InternalBuild" xml:space="preserve"><value>för intern</value></data>
+  <data name="ActionNextDock" xml:space="preserve"><value>Nächs Dock</value></data>
+  <data name="ActionPreviousDock" xml:space="preserve"><value>Vürrich Dock</value></data>
+  <data name="AddMenu" xml:space="preserve"><value>Dobeidun</value></data>
+  <data name="DocksMenu" xml:space="preserve"><value>Docks</value></data>
+  <data name="DockMain" xml:space="preserve"><value>Standard</value></data>
+  <data name="DocksEdit" xml:space="preserve"><value>Docks verwalte…</value></data>
+  <data name="DockNewMenu" xml:space="preserve"><value>Neu Dock…</value></data>
+  <data name="DocksTitle" xml:space="preserve"><value>Docks verwalte</value></data>
+  <data name="DockNew" xml:space="preserve"><value>Neu</value></data>
+  <data name="DockNewName" xml:space="preserve"><value>Dock {0}</value></data>
+  <data name="DockKey" xml:space="preserve"><value>Eije Tastekombination (üvverall en Windows)</value></data>
+  <data name="DockWhen" xml:space="preserve"><value>Vun allein zeije, wann</value></data>
+  <data name="DockMainHint" xml:space="preserve"><value>Et Standard-Dock kütt, wann kein andere Bedingung pass.</value></data>
+  <data name="DockRulesHint" xml:space="preserve"><value>Ohne Bedingung nor vun Hand. Wann mieh passe, jewennt dat bövverschte en der Liss.</value></data>
+  <data name="DockRemoveQuestion" xml:space="preserve"><value>„{0}“ met {1} Endräch fottdun? De Projramme selver blieve.</value></data>
+  <data name="DocksWheel" xml:space="preserve"><value>Muusradd üvver der Medde wähßelt et Dock</value></data>
+  <data name="DocksAuto" xml:space="preserve"><value>Docks noh Bedingung vun allein wähßele</value></data>
+  <data name="MoveToDock" xml:space="preserve"><value>En e ander Dock schuve</value></data>
+  <data name="RulesAny" xml:space="preserve"><value>ein Bedingung pass</value></data>
+  <data name="RulesAll" xml:space="preserve"><value>all Bedingunge passe</value></data>
+  <data name="RuleAdd" xml:space="preserve"><value>Bedingung…</value></data>
+  <data name="RuleTitle" xml:space="preserve"><value>Bedingung</value></data>
+  <data name="RuleTime" xml:space="preserve"><value>Zick un Wochedag</value></data>
+  <data name="RuleProgram" xml:space="preserve"><value>Aktiv Projramm</value></data>
+  <data name="RuleNetwork" xml:space="preserve"><value>Netzwerk</value></data>
+  <data name="RuleMonitors" xml:space="preserve"><value>Aanzahl Monitore</value></data>
+  <data name="RuleRemote" xml:space="preserve"><value>Üvver Remotedesktop verbunge</value></data>
+  <data name="RuleBattery" xml:space="preserve"><value>Em Akkubetrieb</value></data>
+  <data name="RuleFile" xml:space="preserve"><value>Datei oder Order es do</value></data>
+  <data name="RuleProgramHint" xml:space="preserve"><value>Name vun der EXE, för e Beispill code.exe. Mieh met Semikolon trenne.</value></data>
+  <data name="RuleNetworkHint" xml:space="preserve"><value>Name vum Netzwerk oder vun der Domän. Verbunge: {0}</value></data>
+  <data name="RuleFileHint" xml:space="preserve"><value>För alles andere: E eije Skript kann de Datei aanläje un fottdun, oder e Laufwerk es do oder nit.</value></data>
+  <data name="RuleFrom" xml:space="preserve"><value>Vun</value></data>
+  <data name="RuleTo" xml:space="preserve"><value>bes</value></data>
+  <data name="RuleMonitorCount" xml:space="preserve"><value>Jenau</value></data>
+  <data name="RuleNot" xml:space="preserve"><value>Ömjedriht: jilt, wann et nit esu es</value></data>
+  <data name="RuleNotShort" xml:space="preserve"><value>Nit: {0}</value></data>
+  <data name="RuleIncomplete" xml:space="preserve"><value>Maach de Bedingung fädich.</value></data>
+  <data name="Sequence" xml:space="preserve"><value>Avlauf</value></data>
+  <data name="SequenceMenu" xml:space="preserve"><value>Avlauf (mieh Projramme)…</value></data>
+  <data name="SequenceTitle" xml:space="preserve"><value>Avlauf</value></data>
+  <data name="SequenceHint" xml:space="preserve"><value>Eine Klick start alles hingerenein. Ene zweite bruch av.</value></data>
+  <data name="SeqPauseBefore" xml:space="preserve"><value>Paus vür däm Schrett (s)</value></data>
+  <data name="SeqSeconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="SeqSkipRunning" xml:space="preserve"><value>Nit starte, wat ald läuf</value></data>
+  <data name="SeqFromDock" xml:space="preserve"><value>Us em Dock</value></data>
+  <data name="SeqApp" xml:space="preserve"><value>Apps…</value></data>
+  <data name="SeqFile" xml:space="preserve"><value>Datei…</value></data>
+  <data name="SeqEmpty" xml:space="preserve"><value>Dä Avlauf bruch winnichstens eine Schrett.</value></data>
+  <data name="StartAll" xml:space="preserve"><value>All starte</value></data>
+  <data name="StartAllQuestion" xml:space="preserve"><value>{0} Endräch op eimol starte?</value></data>
+  <data name="SystemMenu" xml:space="preserve"><value>Systemsaache…</value></data>
+  <data name="SystemTitle" xml:space="preserve"><value>Systemsaache</value></data>
+  <data name="SystemHint" xml:space="preserve"><value>Wat soll en et Dock? Vür Avmelde, Neustart un Usmaache weed immer jefrog.</value></data>
+  <data name="SysQuestion" xml:space="preserve"><value>Wat en offe Projramme nit jespeichert es, kann fott sin.</value></data>
+  <data name="SysLock" xml:space="preserve"><value>Avspärre</value></data>
+  <data name="SysSignOut" xml:space="preserve"><value>Avmelde</value></data>
+  <data name="SysRestart" xml:space="preserve"><value>Neu starte</value></data>
+  <data name="SysShutdown" xml:space="preserve"><value>Usmaache</value></data>
+  <data name="SysVolumeUp" xml:space="preserve"><value>Lauter</value></data>
+  <data name="SysVolumeDown" xml:space="preserve"><value>Leiser</value></data>
+  <data name="SysMute" xml:space="preserve"><value>Ton us</value></data>
+  <data name="SysPlayPause" xml:space="preserve"><value>Avspille/Paus</value></data>
+  <data name="SysNextTrack" xml:space="preserve"><value>Nächs Leed</value></data>
+  <data name="SysPreviousTrack" xml:space="preserve"><value>Vürrich Leed</value></data>
+  <data name="SysRecycleBin" xml:space="preserve"><value>Papeerkorv</value></data>
+  <data name="SysEmptyBin" xml:space="preserve"><value>Papeerkorv usleere</value></data>
+  <data name="SysScreenshot" xml:space="preserve"><value>Beldschirmfoto</value></data>
+  <data name="Design" xml:space="preserve"><value>Design</value></data>
+  <data name="DesignStandard" xml:space="preserve"><value>Standard</value></data>
+  <data name="DesignWindows11" xml:space="preserve"><value>Windows 11 Jlas</value></data>
+  <data name="DesignAero" xml:space="preserve"><value>Windows 7 Aero</value></data>
+  <data name="DesignFlat" xml:space="preserve"><value>Schleech un flaach</value></data>
+  <data name="DesignGlow" xml:space="preserve"><value>Dunkel met Leuchtrand</value></data>
+  <data name="DesignAqua" xml:space="preserve"><value>Wie Mac OS X</value></data>
+  <data name="DesignLuna" xml:space="preserve"><value>Windows XP Luna blau</value></data>
+  <data name="DesignLunaOlive" xml:space="preserve"><value>Windows XP Luna olivjrön</value></data>
+  <data name="DesignLunaSilver" xml:space="preserve"><value>Windows XP Luna selver</value></data>
+  <data name="DesignRoyale" xml:space="preserve"><value>Windows XP Royale blau</value></data>
+  <data name="DesignRoyaleNoir" xml:space="preserve"><value>Windows XP Royale Noir</value></data>
+  <data name="DesignZune" xml:space="preserve"><value>Windows XP Zune</value></data>
+  <data name="DesignLiquid" xml:space="preserve"><value>Wie macOS Golden Gate</value></data>
+  <data name="SystemIconStyle" xml:space="preserve"><value>Bildcher för Systemsaache</value></data>
+  <data name="SetupDesign" xml:space="preserve"><value>Wie soll et ussinn?</value></data>
+  <data name="DockLookSame" xml:space="preserve"><value>Wie en de Enstellunge</value></data>
+  <data name="ActionSearch" xml:space="preserve"><value>Söök opmaache</value></data>
+  <data name="TypeToSearch" xml:space="preserve"><value>Tipp zom Söke</value></data>
+  <data name="KeysChangedTitle" xml:space="preserve"><value>Neu Taste em Dock</value></data>
+  <data name="KeysChanged" xml:space="preserve"><value>Domet nix us Versinn passeet: söke met {0} oder Klick op de Medde, ändere {1}, fottdun {2}. Ding eije Taste blieve.</value></data>
+  <data name="SettingsPages" xml:space="preserve"><value>Beldschirm;Ton;Nohreechte;Strom un Schlofe;Speicher;Multitasking;Üvver dä PC;Bluetooth un Jeräte;Drucker un Scanner;Muus un Touchpad;WLAN;VPN;Hingerjrund;Designs;Taskliss;Installeete Apps;Standard-Apps;Autostart;Konto;Datum un Zick;Sproch un Jäjend;Barrierefreiheit;Dateschotz;Windows Update</value></data>
+  <data name="RecentShow" xml:space="preserve"><value>Zoletz jebruchte Dateie zeije</value></data>
+  <data name="RecentNone" xml:space="preserve"><value>Kein zoletz jebruchte Dateie</value></data>
+  <data name="Copied" xml:space="preserve"><value>Kopeet</value></data>
+  <data name="PutOne" xml:space="preserve"><value>„{0}“ en dä Order „{1}“ dun?</value></data>
+  <data name="PutMany" xml:space="preserve"><value>{0} Dateie en dä Order „{1}“ dun?</value></data>
+  <data name="PutCopy" xml:space="preserve"><value>Kopeere</value></data>
+  <data name="PutMove" xml:space="preserve"><value>Verschuve</value></data>
+  <data name="FileActionFailed" xml:space="preserve"><value>Dat hät en „{0}“ nit jeflupp.</value></data>
+  <data name="RatesOffer" xml:space="preserve"><value>Wähßelkurse lade…</value></data>
+  <data name="RatesTitle" xml:space="preserve"><value>Wähßelkurse</value></data>
+  <data name="RatesQuestion" xml:space="preserve"><value>De Kurse kumme vun der Europäische Zentralbank, hühstens eimol am Dag un nor, wann do Jeld ömrechens. De EZB süht ding IP-Adress, söns nix.</value></data>
+  <data name="RatesYes" xml:space="preserve"><value>Erläuve un lade</value></data>
+  <data name="RatesFailed" xml:space="preserve"><value>Kurse nit do</value></data>
+  <data name="RatesCheck" xml:space="preserve"><value>EZB-Kurse zom Ömrechne lade</value></data>
+  <data name="Managed" xml:space="preserve"><value>Jet dovun jitt ding Firma vür.</value></data>
+  <data name="PageExtras" xml:space="preserve"><value>Extras</value></data>
+  <data name="ExtrasItems" xml:space="preserve"><value>Endräch</value></data>
+  <data name="ExtrasHub" xml:space="preserve"><value>En der Medde zeije</value></data>
+  <data name="ExtrasInput" xml:space="preserve"><value>Bedeenung</value></data>
+  <data name="ShowRunning" xml:space="preserve"><value>Punk unger laufende Projramme</value></data>
+  <data name="ShowPreviews" xml:space="preserve"><value>Vürschau em Finster-Ring</value></data>
+  <data name="HubClock" xml:space="preserve"><value>Zick</value></data>
+  <data name="HubDate" xml:space="preserve"><value>Datum</value></data>
+  <data name="HubBattery" xml:space="preserve"><value>Akku</value></data>
+  <data name="HubNetwork" xml:space="preserve"><value>WLAN un Netzwerk</value></data>
+  <data name="HubVolume" xml:space="preserve"><value>Lautstärk</value></data>
+  <data name="Gamepad" xml:space="preserve"><value>Gamepad bruche</value></data>
+  <data name="GamepadHint" xml:space="preserve"><value>View un Menü zosamme hole et Dock. A start, B jeiht zeröck, LB un RB wähßele et Dock. Ohne Fokus määt et nix, dann stürt et och kei Spill.</value></data>
+  <data name="MiddleGesture" xml:space="preserve"><value>Fashalde, trecke, loßlooße</value></data>
+  <data name="AccessHelp" xml:space="preserve"><value>Tab wählt us, Enjab start, de Menütast määt et Menü op, {0} sök.</value></data>
+  <data name="AccessRunning" xml:space="preserve"><value>läuf</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Hölp</value></data>
+  <data name="NewsMenu" xml:space="preserve"><value>Wat neu es…</value></data>
+  <data name="News" xml:space="preserve"><value>Wat neu es</value></data>
+  <data name="TourMenu" xml:space="preserve"><value>Koote Tour…</value></data>
+  <data name="TourTitle" xml:space="preserve"><value>En koote Tour dorch GirAncora</value></data>
+  <data name="TourOffer" xml:space="preserve"><value>GirAncora hät jet dobeijeliert. Klick he för fünnef koote Kaate.</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Üvverspringe</value></data>
+  <data name="TourBack" xml:space="preserve"><value>Zeröck</value></data>
+  <data name="TourNext" xml:space="preserve"><value>Wigger</value></data>
+  <data name="TourTitles" xml:space="preserve"><value>Klick op de Medde un tipp;Dateie jehüre dobei;Mieh Docks;Maach et zo dingem;Noch flöcker</value></data>
+  <data name="Tour1" xml:space="preserve"><value>Oder {0}. De Söök fingk all Apps un de Sigge vun de Windows-Enstellunge. Rechne kann se och: 12*7 oder 5 km in mi.</value></data>
+  <data name="Tour2" xml:space="preserve"><value>Hald e Projramm fass, un sing letzte Dateie kumme als Ring. Treck en Datei op e Projramm, dann jeiht se domet op.</value></data>
+  <data name="Tour3" xml:space="preserve"><value>Eins för de Arbeid, eins för doheim: räächs op de Medde klicke, dann Docks. Wähßele met däm Muusradd üvver der Medde oder vun allein.</value></data>
+  <data name="Tour4" xml:space="preserve"><value>Vill Designs fings do unger Enstellunge &gt; Ussinn. Uhr, Akku un Lautstärk en der Medde määs do unger Extras aan.</value></data>
+  <data name="Tour5" xml:space="preserve"><value>Meddelste Muustast fashalde, en en Richtung trecke, loßlooße. Dat un dä Beldschirmrand fings do unger Enstellunge &gt; Bedeenung.</value></data>
+  <data name="TipTitle" xml:space="preserve"><value>Tipp</value></data>
+  <data name="ShowTips" xml:space="preserve"><value>Av un zo ene Tipp zeije</value></data>
+  <data name="Tips" xml:space="preserve"><value>Meddelklick op en Jrupp start alles dren;Ömschalt+Klick määt e neu Finster op statt däm, wat do es;Strg+Muusradd ändert de Dorchsichtigkeit;Ene Avlauf start mieh Projramme hingerenein: räächs op de Medde, Dobeidun;De Söök rechent Jeld öm: 20 usd in eur;Jedes Dock kann si eije Design han: Docks verwalte;Alles en ein Datei: Date un Secherung, Rusjevve;Avspärre, Lautstärk oder Beldschirmfoto en et Dock: Dobeidun, Systemsaache</value></data>
+  <data name="BadgeWindows" xml:space="preserve"><value>Zahl vun offe Finster am Bildche</value></data>
+  <data name="BadgeUnread" xml:space="preserve"><value>Zahl vum Unjelesene am Bildche (us däm Finstertitel)</value></data>
+  <data name="BadgeAttention" xml:space="preserve"><value>Bescheid jevve, wann e Projramm en der Taskliss blink</value></data>
+  <data name="AccessUnread" xml:space="preserve"><value>{0} unjelese</value></data>
+  <data name="AccessAttention" xml:space="preserve"><value>well jet vun dir</value></data>
+  <data name="WindowPlace" xml:space="preserve"><value>Finsterplatz</value></data>
+  <data name="PlaceNone" xml:space="preserve"><value>Projramm entscheid</value></data>
+  <data name="PlaceMax" xml:space="preserve"><value>Maximeet</value></data>
+  <data name="PlaceLeft" xml:space="preserve"><value>Linke Hälft</value></data>
+  <data name="PlaceRight" xml:space="preserve"><value>Räächte Hälft</value></data>
+  <data name="PlaceTop" xml:space="preserve"><value>Bövverschte Hälft</value></data>
+  <data name="PlaceBottom" xml:space="preserve"><value>Ungerschte Hälft</value></data>
+  <data name="PlaceTopLeft" xml:space="preserve"><value>Veedel bovve links</value></data>
+  <data name="PlaceTopRight" xml:space="preserve"><value>Veedel bovve räächs</value></data>
+  <data name="PlaceBottomLeft" xml:space="preserve"><value>Veedel unge links</value></data>
+  <data name="PlaceBottomRight" xml:space="preserve"><value>Veedel unge räächs</value></data>
+  <data name="PlaceThird1" xml:space="preserve"><value>Linkes Drittel</value></data>
+  <data name="PlaceThird2" xml:space="preserve"><value>Meddelstes Drittel</value></data>
+  <data name="PlaceThird3" xml:space="preserve"><value>Räächtes Drittel</value></data>
+  <data name="PlaceCenter" xml:space="preserve"><value>En der Medde</value></data>
+  <data name="PlaceOwn" xml:space="preserve"><value>Eije Jröße…</value></data>
+  <data name="PlaceMonitor" xml:space="preserve"><value>Monitor {0}</value></data>
+  <data name="PlaceMonitorMouse" xml:space="preserve"><value>Monitor met der Muus</value></data>
+  <data name="PlaceX" xml:space="preserve"><value>Links</value></data>
+  <data name="PlaceY" xml:space="preserve"><value>Bovve</value></data>
+  <data name="PlaceW" xml:space="preserve"><value>Breid</value></data>
+  <data name="PlaceH" xml:space="preserve"><value>Hühde</value></data>
+  <data name="PlaceRemember" xml:space="preserve"><value>Jetzije Finsterplatz merke</value></data>
+  <data name="PlaceForget" xml:space="preserve"><value>Finsterplatz verjesse</value></data>
+  <data name="SeqCapture" xml:space="preserve"><value>Offe Finster met ehrem Platz dobeidun</value></data>
+  <data name="PageAnimation" xml:space="preserve"><value>Bewäjunge</value></data>
+  <data name="Opening" xml:space="preserve"><value>Op- un Zomaache</value></data>
+  <data name="OpeningGrow" xml:space="preserve"><value>Waaße un drihe</value></data>
+  <data name="OpeningFan" xml:space="preserve"><value>Bildcher jonn usenein</value></data>
+  <data name="OpeningDesign" xml:space="preserve"><value>Passend zom Design</value></data>
+  <data name="AnimationLevel" xml:space="preserve"><value>Stärk</value></data>
+  <data name="LevelSubtle" xml:space="preserve"><value>Fing</value></data>
+  <data name="LevelNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="LevelLively" xml:space="preserve"><value>Lebendig</value></data>
+  <data name="AnimateTurn" xml:space="preserve"><value>Drihe met Schwung un Fedder</value></data>
+  <data name="AnimateRoom" xml:space="preserve"><value>Nohberbildcher maache Platz</value></data>
+  <data name="AnimateGlow" xml:space="preserve"><value>Leuchte en der Färv vum Bildche</value></data>
+  <data name="HubMedia" xml:space="preserve"><value>Medie met Knöpp, wann jet läuf</value></data>
+  <data name="HelpersMenu" xml:space="preserve"><value>Klein Helfer…</value></data>
+  <data name="HelpersTitle" xml:space="preserve"><value>Klein Helfer dobeidun</value></data>
+  <data name="HelpersHint" xml:space="preserve"><value>Klein Werkzüch, dat als Bildche em Dock setz.</value></data>
+  <data name="HelperTimer" xml:space="preserve"><value>Timer un Wecker</value></data>
+  <data name="HelperNotes" xml:space="preserve"><value>Zeddele</value></data>
+  <data name="HelperPicker" xml:space="preserve"><value>Färvpipett</value></data>
+  <data name="HelperRuler" xml:space="preserve"><value>Beldschirm-Lineal</value></data>
+  <data name="AlarmText" xml:space="preserve"><value>Tex</value></data>
+  <data name="AlarmMinutes" xml:space="preserve"><value>{0} Min</value></data>
+  <data name="AlarmTimer" xml:space="preserve"><value>Timer</value></data>
+  <data name="AlarmClock" xml:space="preserve"><value>Wecker</value></data>
+  <data name="AlarmDaily" xml:space="preserve"><value>jede Dag</value></data>
+  <data name="AlarmStart" xml:space="preserve"><value>Starte</value></data>
+  <data name="AlarmDone" xml:space="preserve"><value>De Zick es öm</value></data>
+  <data name="AlarmStop" xml:space="preserve"><value>Usmaache</value></data>
+  <data name="AlarmSnooze" xml:space="preserve"><value>Noch 5 Minutte</value></data>
+  <data name="NoteNew" xml:space="preserve"><value>Neue Zeddel</value></data>
+  <data name="NoteColor" xml:space="preserve"><value>Färv ändere</value></data>
+  <data name="NoteDelete" xml:space="preserve"><value>Zeddel fottdun</value></data>
+  <data name="NoteDeleteQuestion" xml:space="preserve"><value>Dä Zeddel met singem Tex fottdun?</value></data>
+  <data name="ColorCopied" xml:space="preserve"><value>{0} kopeet</value></data>
+  <data name="RulerTurn" xml:space="preserve"><value>Drihe (Leertast)</value></data>
+  <data name="PageAgenda" xml:space="preserve"><value>Wedder, Kalender</value></data>
+  <data name="PageAgendaMenu" xml:space="preserve"><value>Wedder un Kalender enrichte…</value></data>
+  <data name="HelperWeather" xml:space="preserve"><value>Wedder</value></data>
+  <data name="HelperCalendar" xml:space="preserve"><value>Kalender</value></data>
+  <data name="WeatherNames" xml:space="preserve"><value>Klor;Hell;Jet Wolke;Wolkisch;Nevvel;Rähn;Schore;Schneirähn;Schnei;Jewitter;Fingen Rähn;Dilledöppche</value></data>
+  <data name="WeatherOn" xml:space="preserve"><value>Wedder zeije</value></data>
+  <data name="WeatherConsent" xml:space="preserve"><value>Wann do dat aanmääs, bes do enverstande, dat dä Oot, op öm 1 km jerundt, aan MET Norway jeiht, dä norwejische Wedderdeens. Söns weed nix jescheck.</value></data>
+  <data name="WeatherPlace" xml:space="preserve"><value>Oot</value></data>
+  <data name="PlaceChoose" xml:space="preserve"><value>Oot ussöke…</value></data>
+  <data name="PlaceWindows" xml:space="preserve"><value>Oot vun Windows</value></data>
+  <data name="PlaceTitle" xml:space="preserve"><value>Oot för et Wedder</value></data>
+  <data name="PlaceHint" xml:space="preserve"><value>Ene Oot oder Koordinate wie 50.94, 6.96 entippe. Jesök weed nor op däm PC he.</value></data>
+  <data name="HubWeather" xml:space="preserve"><value>Temperatur en der Medde</value></data>
+  <data name="HubEvent" xml:space="preserve"><value>Nächste Termin en der Medde</value></data>
+  <data name="AgendaRing" xml:space="preserve"><value>Klick op dat Bildche</value></data>
+  <data name="AgendaAsRing" xml:space="preserve"><value>Als Ring zeije</value></data>
+  <data name="AgendaAsWindow" xml:space="preserve"><value>Als Finster zeije</value></data>
+  <data name="WeatherNoData" xml:space="preserve"><value>Noch kein Vürhersach. GirAncora versök et wigger, wann et Internet do es.</value></data>
+  <data name="WeatherRain" xml:space="preserve"><value>Rähn</value></data>
+  <data name="RainNone" xml:space="preserve"><value>Kei Rähn en de nächste {0} Stund</value></data>
+  <data name="RainSum" xml:space="preserve"><value>{0} en de nächste {1} Stund</value></data>
+  <data name="WeatherFacts" xml:space="preserve"><value>Wind, Sonn, UV</value></data>
+  <data name="WeatherWind" xml:space="preserve"><value>Wind</value></data>
+  <data name="WeatherHumidity" xml:space="preserve"><value>Luffeuchtigkeit</value></data>
+  <data name="WeatherUv" xml:space="preserve"><value>UV hück</value></data>
+  <data name="Sunrise" xml:space="preserve"><value>Sonneopjang</value></data>
+  <data name="Sunset" xml:space="preserve"><value>Sonneungerjang</value></data>
+  <data name="WeatherWeek" xml:space="preserve"><value>7 Däch</value></data>
+  <data name="WeatherSource" xml:space="preserve"><value>Date: MET Norway, Ööt: GeoNames (beids CC BY 4.0)</value></data>
+  <data name="Today" xml:space="preserve"><value>Hück</value></data>
+  <data name="Tomorrow" xml:space="preserve"><value>Morje</value></data>
+  <data name="AllDay" xml:space="preserve"><value>dr janze Dag</value></data>
+  <data name="AllDayShort" xml:space="preserve"><value>Dag</value></data>
+  <data name="CalendarHint" xml:space="preserve"><value>Termine blieve op däm PC, de Kalender-Adress weed verschlößelt. Titele sühs do nor, esu lang de Muus drop zeich.</value></data>
+  <data name="CalendarAddLink" xml:space="preserve"><value>Kalender-Link…</value></data>
+  <data name="CalendarAddOutlook" xml:space="preserve"><value>Outlook</value></data>
+  <data name="CalendarLinkTitle" xml:space="preserve"><value>Kalender dobeidun</value></data>
+  <data name="CalendarLinkHint" xml:space="preserve"><value>Adress em iCal-Format, för e Beispill us däm Google-Kalender („Privatadresse im iCal-Format“), Outlook.com („Kalender veröffentlichen“, ICS) oder Nextcloud. Pass drop op wie op e Passwoot.</value></data>
+  <data name="CalendarAddress" xml:space="preserve"><value>Adress</value></data>
+  <data name="CalendarBadAddress" xml:space="preserve"><value>Die Adress kann mer nit bruche. Se moß met https:// oder webcal:// aanfange oder en ICS-Datei sin.</value></data>
+  <data name="CalendarOtherPc" xml:space="preserve"><value>Jevv de Adress op däm PC noch ens en</value></data>
+  <data name="CalendarUnreachable" xml:space="preserve"><value>nit zo erreiche, letzte bekannte Stand</value></data>
+  <data name="OutlookNotRunning" xml:space="preserve"><value>Outlook läuf nit</value></data>
+  <data name="CalendarRefresh" xml:space="preserve"><value>Neu lade</value></data>
+  <data name="CalendarEmpty" xml:space="preserve"><value>Kein Termine en dä Zick.</value></data>
+  <data name="CalendarJoin" xml:space="preserve"><value>Metmaache</value></data>
+  <data name="CalendarDays" xml:space="preserve"><value>Termine zeije</value></data>
+  <data name="DaysToday" xml:space="preserve"><value>nor hück</value></data>
+  <data name="DaysTomorrow" xml:space="preserve"><value>hück un morje</value></data>
+  <data name="DaysWeek" xml:space="preserve"><value>de nächste 7 Däch</value></data>
+  <data name="ReminderMinutes" xml:space="preserve"><value>Aan Termine erennere</value></data>
+  <data name="MinutesBefore" xml:space="preserve"><value>{0} Min vürher</value></data>
+  <data name="ReminderTitle" xml:space="preserve"><value>Termin</value></data>
+  <data name="ReminderText" xml:space="preserve"><value>Termin öm {0}</value></data>
+  <data name="HelperTasks" xml:space="preserve"><value>Opjave</value></data>
+  <data name="ActionNewTask" xml:space="preserve"><value>Opjav endrage (üvverall)</value></data>
+  <data name="TaskNew" xml:space="preserve"><value>Neu Opjav</value></data>
+  <data name="TaskAdd" xml:space="preserve"><value>Endrage</value></data>
+  <data name="TaskHint" xml:space="preserve"><value>Met Termin: „Zahnarz aanrofe morje 14:00“. En der Dock-Söök fängk en Opjav met + aan.</value></data>
+  <data name="TaskAll" xml:space="preserve"><value>All Lisste</value></data>
+  <data name="TaskLists" xml:space="preserve"><value>Lisste…</value></data>
+  <data name="TaskOnPc" xml:space="preserve"><value>dä PC he</value></data>
+  <data name="TaskInFolder" xml:space="preserve"><value>Dateorder</value></data>
+  <data name="TaskListPc" xml:space="preserve"><value>Neu Liss op däm PC…</value></data>
+  <data name="TaskListFolder" xml:space="preserve"><value>Neu Liss em Dateorder (all PCs)…</value></data>
+  <data name="TaskListDav" xml:space="preserve"><value>Nextcloud, Synology oder ene andere Server…</value></data>
+  <data name="TaskListName" xml:space="preserve"><value>Name vun der Liss</value></data>
+  <data name="TaskListRename" xml:space="preserve"><value>Liss ömbenenne…</value></data>
+  <data name="TaskListDelete" xml:space="preserve"><value>Liss fottdun…</value></data>
+  <data name="TaskListDetach" xml:space="preserve"><value>Liss trenne…</value></data>
+  <data name="TaskListDeleteQuestion" xml:space="preserve"><value>„{0}“ met all Opjave fottdun?</value></data>
+  <data name="TaskListDetachQuestion" xml:space="preserve"><value>„{0}“ us GirAncora fottdun? Om Server bliev alles do.</value></data>
+  <data name="TaskListGone" xml:space="preserve"><value>Die Liss jitt et nit mieh.</value></data>
+  <data name="TaskShowDone" xml:space="preserve"><value>Erledichtes zeije</value></data>
+  <data name="TaskReminders" xml:space="preserve"><value>Aan Opjave erennere</value></data>
+  <data name="TaskNone" xml:space="preserve"><value>Nix zo dun.</value></data>
+  <data name="TaskEdit" xml:space="preserve"><value>Opjav ändere</value></data>
+  <data name="TaskDue" xml:space="preserve"><value>Fällig</value></data>
+  <data name="TaskTime" xml:space="preserve"><value>Zick</value></data>
+  <data name="TaskRepeat" xml:space="preserve"><value>Widderholle</value></data>
+  <data name="TaskRules" xml:space="preserve"><value>nie;jede Dag;Mondag bes Friedag;jede Woch;all zwei Woche;jede Mond;jedes Johr</value></data>
+  <data name="TaskRuleOther" xml:space="preserve"><value>andere (vum Server)</value></data>
+  <data name="TaskDelete" xml:space="preserve"><value>Fottdun</value></data>
+  <data name="TaskDueTitle" xml:space="preserve"><value>Opjav fällig</value></data>
+  <data name="TaskDone" xml:space="preserve"><value>Fädich</value></data>
+  <data name="TaskLater" xml:space="preserve"><value>En einer Stund</value></data>
+  <data name="TaskNext" xml:space="preserve"><value>Nächs Mol: {0}</value></data>
+  <data name="TaskWindow" xml:space="preserve"><value>Opjave-Finster</value></data>
+  <data name="TaskAdded" xml:space="preserve"><value>En {0} enjedrare</value></data>
+  <data name="CalendarAddDav" xml:space="preserve"><value>CalDAV-Server…</value></data>
+  <data name="DavTitle" xml:space="preserve"><value>Met enem CalDAV-Server verbinge</value></data>
+  <data name="DavHint" xml:space="preserve"><value>Nemm e eije App-Passwoot un nit ding normales: Nextcloud unger Einstellungen &gt; Sicherheit, iCloud unger account.apple.com &gt; Anwendungsspezifische Passwörter. Et weed verschlößelt op däm PC jespeichert.</value></data>
+  <data name="DavServer" xml:space="preserve"><value>Server</value></data>
+  <data name="DavUser" xml:space="preserve"><value>Benotzername</value></data>
+  <data name="DavPassword" xml:space="preserve"><value>App-Passwoot</value></data>
+  <data name="DavSearch" xml:space="preserve"><value>Söke</value></data>
+  <data name="DavSearching" xml:space="preserve"><value>Am Söke…</value></data>
+  <data name="DavChoose" xml:space="preserve"><value>Wat soll GirAncora nemme? Termine weede nor jelese, Opjave och jeändert.</value></data>
+  <data name="DavNothing" xml:space="preserve"><value>He wor keine Kalender un kein Opjaveliss zo finge.</value></data>
+  <data name="DavBadAddress" xml:space="preserve"><value>De Adress moß met https:// aanfange, söns künnt em Netz einer et Passwoot metlese.</value></data>
+  <data name="DavLogin" xml:space="preserve"><value>Benotzername oder Passwoot stemmp nit.</value></data>
+  <data name="DavOtherServer" xml:space="preserve"><value>Dä Server scheck eine noh {0}. Do scheck GirAncora ding Passwoot nit hin.</value></data>
+  <data name="DavCertificate" xml:space="preserve"><value>Windows traut däm Zertifikat vun däm Server nit.</value></data>
+  <data name="DavTrustQuestion" xml:space="preserve"><value>Windows traut däm Zertifikat vun däm Server nit. Bei enem NAS em eije Netz es dat normal, bei enem Server em Internet e Warnzeiche.\n\nFingerafdrock (SHA-256):\n{0}\n\nJenau däm Zertifikat traue?</value></data>
+  <data name="DavChanged" xml:space="preserve"><value>De Opjav es en der Zwescherzick woanders jeändert woode. Do sühs jetz dä neue Stand.</value></data>
+  <data name="DavReadOnly" xml:space="preserve"><value>Die Liss kann mer nor lese.</value></data>
+  <data name="DavApple" xml:space="preserve"><value>De Erinnerungen vun Apple sin esu nit zo erreiche.</value></data>
+  <data name="NotePlace" xml:space="preserve"><value>Speicheroot</value></data>
+  <data name="NoteLocal" xml:space="preserve"><value>Nor op däm PC he</value></data>
+  <data name="NoteShared" xml:space="preserve"><value>Op all PCs (Dateorder)</value></data>
+  <data name="NoteCloud" xml:space="preserve"><value>En Nextcloud (App Notizen)</value></data>
+  <data name="NoteCloudTitle" xml:space="preserve"><value>Met Nextcloud-Notizen verbinge</value></data>
+  <data name="NoteCloudHint" xml:space="preserve"><value>En dinger Nextcloud nimmp GirAncora nor de Kategorie „GirAncora“ vun der Notizen-App. Wat do dren es, kütt als Zeddel, och vum Handy. E App-Passwoot määs do unger Einstellungen &gt; Sicherheit.</value></data>
+  <data name="NoteCloudChange" xml:space="preserve"><value>Aanmeldung ändere…</value></data>
+  <data name="NoteCloudDetach" xml:space="preserve"><value>Nextcloud trenne…</value></data>
+  <data name="NoteCloudDetachQuestion" xml:space="preserve"><value>Nextcloud trenne? De Zeddele blieve om Server un verschwinge vun däm PC.</value></data>
+  <data name="NoteNoApp" xml:space="preserve"><value>He antwoot kein Notizen-App. Stemmp de Adress, un es de App „Notizen“ op dinger Nextcloud installeet?</value></data>
+  <data name="NoteReadOnly" xml:space="preserve"><value>Dä Zeddel kann mer nor lese.</value></data>
+  <data name="NoteNoFolder" xml:space="preserve"><value>Dä Dateorder es em Momang nit do. Ding Änderunge kumme späder doren.</value></data>
+  <data name="NoteConflict" xml:space="preserve"><value>Jlichzigdich woanders jeändert. Dat es ding Fassung:</value></data>
+  <data name="NoteDeleteEverywhere" xml:space="preserve"><value>Dä Zeddel üvverall fottdun, och op dinge andere Jeräte?</value></data>
+  <data name="HoverStyle" xml:space="preserve"><value>Bildche unger der Muus</value></data>
+  <data name="HoverGrow" xml:space="preserve"><value>wähß</value></data>
+  <data name="HoverShrink" xml:space="preserve"><value>weed jet kleiner</value></data>
+  <data name="HoverNone" xml:space="preserve"><value>bliev jlich jroß</value></data>
+  <data name="PageMonitors" xml:space="preserve"><value>Monitore</value></data>
+  <data name="MonitorsMode" xml:space="preserve"><value>Docks zeije</value></data>
+  <data name="MonitorsOne" xml:space="preserve"><value>ei Dock, frei zo schuve</value></data>
+  <data name="MonitorsAll" xml:space="preserve"><value>op jedem Monitor</value></data>
+  <data name="MonitorsChosen" xml:space="preserve"><value>nor op usjesökte Monitore</value></data>
+  <data name="MonitorsHint" xml:space="preserve"><value>GirAncora merk sich de Enstellunge för jenau die Monitore. Met andere, em Büro oder ungerwächs, stells do et eimol en, un dann wähßelt et vun allein. Ohne eije Enstellung jeiht et Dock vun enem avjestöpselte Monitor op dä Haupmonitor.</value></data>
+  <data name="MonitorAuto" xml:space="preserve"><value>vun allein (noh Bedingunge)</value></data>
+  <data name="MonitorMain" xml:space="preserve"><value>Haupmonitor</value></data>
+  <data name="MonitorTaken" xml:space="preserve"><value>Monitor {0} hät ald e Dock</value></data>
+  <data name="MonitorsMenu" xml:space="preserve"><value>Op Monitore verdeile…</value></data>
+  <data name="OpenHere" xml:space="preserve"><value>Projramme om Monitor vum Dock opmaache</value></data>
+  <data name="RunningHere" xml:space="preserve"><value>Punkte nor för Finster op däm Monitor</value></data>
+  <data name="MoveWindow" xml:space="preserve"><value>Finster verschuve</value></data>
+  <data name="ActionNextMonitor" xml:space="preserve"><value>Finster op dä nächste Monitor (üvverall)</value></data>
+  <data name="MonitorProfile" xml:space="preserve"><value>Profil</value></data>
+  <data name="MonitorProfileMenu" xml:space="preserve"><value>Monitor-Profil</value></data>
+  <data name="MonitorProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="MonitorProfileNew" xml:space="preserve"><value>Neu Profil</value></data>
+  <data name="MonitorProfileRename" xml:space="preserve"><value>Profil ömbenenne</value></data>
+  <data name="MonitorProfileDelete" xml:space="preserve"><value>Profil fottdun</value></data>
+  <data name="MonitorMix" xml:space="preserve"><value>Kombination</value></data>
+  <data name="MonitorMixHint" xml:space="preserve"><value>Vun links noh räächs, för e Beispill 1/2/1. 0 = kei Dock, a = vun allein.</value></data>
+  <data name="MonitorNewDock" xml:space="preserve"><value>(neu Dock)</value></data>
+  <data name="UpdateTitle" xml:space="preserve"><value>Neu Version</value></data>
+  <data name="UpdateInstalled" xml:space="preserve"><value>Installeet: {0}</value></data>
+  <data name="UpdateHow" xml:space="preserve"><value>GirAncora hölt de neu Version vun GitHub, prööf de Prööfsumm un start neu. Ding Docks un Enstellunge blieve.</value></data>
+  <data name="UpdateManual" xml:space="preserve"><value>En dä Projrammorder kann mer nit schrieve. Holl de neu Version vun der Download-Sigg.</value></data>
+  <data name="UpdateNow" xml:space="preserve"><value>Jetz aktualiseere</value></data>
+  <data name="UpdatePage" xml:space="preserve"><value>Download-Sigg</value></data>
+  <data name="UpdateLater" xml:space="preserve"><value>Späder</value></data>
+  <data name="UpdateLoading" xml:space="preserve"><value>Am Erunderlade…</value></data>
+  <data name="UpdateInstalling" xml:space="preserve"><value>Am Installeere…</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Dat hät nit jeflupp, et es nix jeändert.</value></data>
+  <data name="UpdateNoFile" xml:space="preserve"><value>För {0} jitt et kein Prööfsumm.</value></data>
+  <data name="UpdateBroken" xml:space="preserve"><value>De Datei pass nit zo der Prööfsumm un es fottjeschmesse.</value></data>
+  <data name="DockShare" xml:space="preserve"><value>Dat Dock deile…</value></data>
+  <data name="DockImportMenu" xml:space="preserve"><value>Dock us Datei dobeidun…</value></data>
+  <data name="DockImport" xml:space="preserve"><value>Dock dobeidun</value></data>
+  <data name="DockImportHint" xml:space="preserve"><value>Dunn nor Docks vun Lück dobei, dänne do traus: Ene Klick start jenau, wat he steiht. „Als Administrator starte“ kütt nit met.</value></data>
+  <data name="LayoutsMenu" xml:space="preserve"><value>Finster-Aanordnunge</value></data>
+  <data name="LayoutsTitle" xml:space="preserve"><value>Finster-Aanordnunge</value></data>
+  <data name="LayoutSaveMenu" xml:space="preserve"><value>Jetzije Aanordnung speichere…</value></data>
+  <data name="LayoutEditMenu" xml:space="preserve"><value>Aanordnunge verwalte…</value></data>
+  <data name="LayoutNew" xml:space="preserve"><value>Neu</value></data>
+  <data name="LayoutNewName" xml:space="preserve"><value>Aanordnung {0}</value></data>
+  <data name="LayoutKey" xml:space="preserve"><value>Eije Tastekombination</value></data>
+  <data name="LayoutAuto" xml:space="preserve"><value>Vun allein aanwende</value></data>
+  <data name="LayoutAutoOff" xml:space="preserve"><value>Nie, nor vun Hand</value></data>
+  <data name="LayoutAutoMonitors" xml:space="preserve"><value>Wann jenau die Monitore draan sin ({0})</value></data>
+  <data name="LayoutAutoProfile" xml:space="preserve"><value>Met däm Monitor-Profil „{0}“</value></data>
+  <data name="LayoutAutoHint" xml:space="preserve"><value>Ohne dä Schalter weede vun allein nor offe Finster jeordnet. Met Monitore jilt dat och nohm Schlofmodus.</value></data>
+  <data name="LayoutDrop" xml:space="preserve"><value>Fottdun</value></data>
+  <data name="LayoutRefresh" xml:space="preserve"><value>Neu opnemme</value></data>
+  <data name="LayoutToDock" xml:space="preserve"><value>En et Dock dun</value></data>
+  <data name="LayoutsHint" xml:space="preserve"><value>Aanordnunge jelde nor för dä PC he. Minimeete Finster weede nit opjenomme, Finstertitele nit jespeichert.</value></data>
+  <data name="LayoutEmpty" xml:space="preserve"><value>Et es kei Finster op, vun däm mer der Platz speichere künnt.</value></data>
+  <data name="LayoutMissing" xml:space="preserve"><value>Die Aanordnung jitt et op däm PC nit.</value></data>
+  <data name="LayoutDone" xml:space="preserve"><value>{0} jeordnet, {1} jestart</value></data>
+  <data name="LayoutFailed" xml:space="preserve"><value>Jeiht nit: {0}</value></data>
+  <data name="SettingsFind" xml:space="preserve"><value>Söke</value></data>
+  <data name="TaskPartOverdue" xml:space="preserve"><value>Üvverfällig</value></data>
+  <data name="TaskPartWeek" xml:space="preserve"><value>Nächste 7 Däch</value></data>
+  <data name="TaskPartLater" xml:space="preserve"><value>Späder</value></data>
+  <data name="TaskPartNone" xml:space="preserve"><value>Ohne Datum</value></data>
+  <data name="TaskPartDone" xml:space="preserve"><value>Fädich</value></data>
+  <data name="TaskMoveToday" xml:space="preserve"><value>Op hück schuve</value></data>
+  <data name="TaskMoveTomorrow" xml:space="preserve"><value>Op morje schuve</value></data>
+  <data name="TaskMoveWeek" xml:space="preserve"><value>Op Mondag schuve</value></data>
+  <data name="DesignPlex" xml:space="preserve"><value>Longhorn Plex (hellblau)</value></data>
+  <data name="DesignSlate" xml:space="preserve"><value>Longhorn Slate (schieferjrau)</value></data>
+  <data name="DesignJade" xml:space="preserve"><value>Longhorn Jade (jrön Jlas)</value></data>
+  <data name="LayoutTimed" xml:space="preserve"><value>Öm</value></data>
+  <data name="LayoutSchedule" xml:space="preserve"><value>Zickplan</value></data>
+  <data name="LayoutDock" xml:space="preserve"><value>Zosamme met enem Dock</value></data>
+  <data name="LayoutDockNone" xml:space="preserve"><value>Kein</value></data>
+  <data name="LayoutWithDock" xml:space="preserve"><value>met däm Dock „{0}“</value></data>
+  <data name="LayoutAutoStart" xml:space="preserve"><value>Projramme, die fähle, och starte</value></data>
+  <data name="LayoutProfile" xml:space="preserve"><value>Profil</value></data>
+  <data name="LayoutOpenFolder" xml:space="preserve"><value>Määt dä Order op</value></data>
+  <data name="LayoutOpenWeb" xml:space="preserve"><value>Määt die Sigge op</value></data>
+  <data name="LayoutOpenFile" xml:space="preserve"><value>Määt die Datei op</value></data>
+  <data name="LayoutOpenFolderHint" xml:space="preserve"><value>Leer looße, wann der Order ejal es.</value></data>
+  <data name="LayoutOpenWebHint" xml:space="preserve"><value>Mieh Adresse met Leerzeiche trenne. Se jonn en enem neue Finster op, wann noch e Browserfinster fählt.</value></data>
+  <data name="LayoutOpenFileHint" xml:space="preserve"><value>Leer looße, dann jeiht nor et Projramm op.</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Henwies</value></data>
+  <data name="Yes" xml:space="preserve"><value>Jo</value></data>
+  <data name="No" xml:space="preserve"><value>Nä</value></data>
+  <data name="DesignWin31" xml:space="preserve"><value>Windows 3.1</value></data>
+  <data name="DesignWin95" xml:space="preserve"><value>Windows 95/98</value></data>
+  <data name="DesignWin2000" xml:space="preserve"><value>Windows 2000</value></data>
+  <data name="DesignMediaCenter" xml:space="preserve"><value>Media Center</value></data>
+  <data name="DesignPlatinum" xml:space="preserve"><value>Mac OS 9 (Platinum)</value></data>
+  <data name="DesignBeOS" xml:space="preserve"><value>BeOS</value></data>
+  <data name="DesignNextStep" xml:space="preserve"><value>NeXTSTEP</value></data>
+  <data name="DesignAmiga" xml:space="preserve"><value>Amiga Workbench</value></data>
+  <data name="Servers" xml:space="preserve"><value>Server</value></data>
+  <data name="ServerMenu" xml:space="preserve"><value>Server…</value></data>
+  <data name="ServerTitle" xml:space="preserve"><value>Server dobeidun</value></data>
+  <data name="ServerKind" xml:space="preserve"><value>Verbindung</value></data>
+  <data name="ServerRdp" xml:space="preserve"><value>Remotedesktop</value></data>
+  <data name="ServerWeb" xml:space="preserve"><value>Webbovverfläch</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>Adress</value></data>
+  <data name="ServerFull" xml:space="preserve"><value>Vollbeld</value></data>
+  <data name="ServerAdmin" xml:space="preserve"><value>För et Verwalte vum Server verbinge (/admin)</value></data>
+  <data name="ServerCheck" xml:space="preserve"><value>Zeije, ov hä zo erreiche es</value></data>
+  <data name="ServerInGroup" xml:space="preserve"><value>En de Jrupp „Server“ dun</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>GirAncora speichert kein Passwööter. Öm et Aanmelde kömmert sich Windows oder dä Browser.</value></data>
+  <data name="ServerImport" xml:space="preserve"><value>.rdp-Dateie erenholle…</value></data>
+  <data name="ServerBad" xml:space="preserve"><value>Jevv en joode Adress en, för e Beispill server01, 10.0.0.5:3389 oder https://nas:5001.</value></data>
+  <data name="ServerUp" xml:space="preserve"><value>zo erreiche</value></data>
+  <data name="ServerDown" xml:space="preserve"><value>nit zo erreiche</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>Design ussöke</value></data>
+  <data name="GalleryModern" xml:space="preserve"><value>Modern</value></data>
+  <data name="GalleryWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="GalleryOthers" xml:space="preserve"><value>Klassiker</value></data>
+  <data name="GalleryChosen" xml:space="preserve"><value>usjesök</value></data>
+  <data name="Drives" xml:space="preserve"><value>Laufwerke</value></data>
+  <data name="DrivesMenu" xml:space="preserve"><value>Laufwerke…</value></data>
+  <data name="DrivesRing" xml:space="preserve"><value>Bildche „Laufwerke“ em Dock</value></data>
+  <data name="DrivesUsb" xml:space="preserve"><value>USB-Sticks beim Enstecke zeije</value></data>
+  <data name="DrivesUsbDock" xml:space="preserve"><value>En däm Dock</value></data>
+  <data name="DrivesPinHint" xml:space="preserve"><value>För e einzel Laufwerk aanzopenne, räächs drop klicke.</value></data>
+  <data name="DriveClickText" xml:space="preserve"><value>Klick op e Laufwerk</value></data>
+  <data name="DriveClickExplorer" xml:space="preserve"><value>Em Explorer opmaache</value></data>
+  <data name="DriveWarnText" xml:space="preserve"><value>Warne, wann winnijer frei es wie (%)</value></data>
+  <data name="DrivesWhich" xml:space="preserve"><value>Die Laufwerke zeije</value></data>
+  <data name="DrivesWhichHint" xml:space="preserve"><value>GirAncora erkennt USB-Sticks am Jerät, och wann se ene andere Bochstav krijje.</value></data>
+  <data name="DrivesShares" xml:space="preserve"><value>Freijabe ohne Bochstav</value></data>
+  <data name="DrivesSharesHint" xml:space="preserve"><value>Ein per Reih, för e Beispill \\nas\data. Netzlaufwerke met Bochstav fingk GirAncora selver.</value></data>
+  <data name="DrivesAutoHide" xml:space="preserve"><value>Vun allein versteche</value></data>
+  <data name="HideFixed" xml:space="preserve"><value>Interne Platte</value></data>
+  <data name="HideCards" xml:space="preserve"><value>Leer Kaateleser</value></data>
+  <data name="HideDiscs" xml:space="preserve"><value>DVD-Laufwerke ohne Schiev</value></data>
+  <data name="HideFloppyText" xml:space="preserve"><value>Diskettelaufwerke</value></data>
+  <data name="HideOffline" xml:space="preserve"><value>Jetrennte Netzlaufwerke</value></data>
+  <data name="DrivesHidden" xml:space="preserve"><value>Verstochene zeije ({0})</value></data>
+  <data name="DrivesNone" xml:space="preserve"><value>Kei Laufwerk zom Zeije</value></data>
+  <data name="DrivesLooking" xml:space="preserve"><value>Am Laufwerke söke…</value></data>
+  <data name="DrivesSettings" xml:space="preserve"><value>Enstellunge för Laufwerke…</value></data>
+  <data name="DriveUsb" xml:space="preserve"><value>USB-Stick</value></data>
+  <data name="DriveCard" xml:space="preserve"><value>Kaateleser</value></data>
+  <data name="DriveOptical" xml:space="preserve"><value>DVD-Laufwerk</value></data>
+  <data name="DriveFloppy" xml:space="preserve"><value>Diskettelaufwerk</value></data>
+  <data name="DriveNetwork" xml:space="preserve"><value>Netzlaufwerk</value></data>
+  <data name="DriveFixed" xml:space="preserve"><value>Lokal Platt</value></data>
+  <data name="DriveAway" xml:space="preserve"><value>nit verbunge</value></data>
+  <data name="DriveOffline" xml:space="preserve"><value>nit zo erreiche</value></data>
+  <data name="DriveEmpty" xml:space="preserve"><value>nix enjelaat</value></data>
+  <data name="DriveFree" xml:space="preserve"><value>{0} vun {1} frei</value></data>
+  <data name="DriveEject" xml:space="preserve"><value>Uswerfe</value></data>
+  <data name="DriveEjecting" xml:space="preserve"><value>Am Uswerfe…</value></data>
+  <data name="DriveSafe" xml:space="preserve"><value>„{0}“ kann erus</value></data>
+  <data name="DriveBusy" xml:space="preserve"><value>„{0}“ weed noch jebruch</value></data>
+  <data name="DriveBlockedBy" xml:space="preserve"><value>Dat Projramm hät do noch jet op: {0}. Maach do de Dateie zo un versök et noch ens.</value></data>
+  <data name="DriveBlocked" xml:space="preserve"><value>Windows hät et Laufwerk noch nit freijejovve un nennt kei Projramm. Off es noch e Finster oder en Datei drop op.</value></data>
+  <data name="DriveRetry" xml:space="preserve"><value>Noch ens versöke</value></data>
+  <data name="DriveReconnect" xml:space="preserve"><value>Neu verbinge</value></data>
+  <data name="DriveConnecting" xml:space="preserve"><value>Am Verbinge…</value></data>
+  <data name="DriveConnected" xml:space="preserve"><value>{0} es verbunge</value></data>
+  <data name="DriveRename" xml:space="preserve"><value>Em Dock ömbenenne…</value></data>
+  <data name="DrivePin" xml:space="preserve"><value>Aan et Dock penne</value></data>
+  <data name="DrivePinned" xml:space="preserve"><value>Aan „{0}“ jepennt</value></data>
+  <data name="DriveHide" xml:space="preserve"><value>Dat Laufwerk versteche</value></data>
+  <data name="DriveUnhide" xml:space="preserve"><value>Dat Laufwerk immer zeije</value></data>
+  <data name="PageFeatures" xml:space="preserve"><value>Funktione</value></data>
+  <data name="FeaturesTitle" xml:space="preserve"><value>Wat wells do bruche?</value></data>
+  <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora kann jetz Laufwerke zeije. Klick he un sök us.</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Neu</value></data>
+  <data name="FeaturesAll" xml:space="preserve"><value>Funktione</value></data>
+  <data name="FeaturesHint" xml:space="preserve"><value>Wat do usmääs, verschwingk us Dock, Menüs un Enstellunge. Et weed nix jelösch. Ändere kanns do dat immer unger Enstellunge &gt; Funktione.</value></data>
+  <data name="FeatureHelpers" xml:space="preserve"><value>Timer, Zeddele, Färvpipett un Lineal</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Mieh för Künner</value></data>
+  <data name="AdvancedOpen" xml:space="preserve"><value>opjeklapp</value></data>
+  <data name="ResetPage" xml:space="preserve"><value>Die Sigg zeröcksetze</value></data>
+  <data name="ServerView" xml:space="preserve"><value>Server-Aansich</value></data>
+  <data name="ServerWatchAll" xml:space="preserve"><value>Dorchjängich prööfe</value></data>
+  <data name="ServerCsv" xml:space="preserve"><value>Verlauf als CSV speichere…</value></data>
+  <data name="ServerViewHint" xml:space="preserve"><value>Dä Balke zeich de letzte 24 Stund: halv Hühde heiß erreichbar, voll Hühde usjefalle, nor dä Strech nit jeprööf. Ohne „Dorchjängich prööfe“ luurt GirAncora nor, esu lang e Dock met däm Server oder dat Finster op es un einer am PC setz. Klick verbingk, räächs jitt et Jrupp un Notiz.</value></data>
+  <data name="ServerViewEmpty" xml:space="preserve"><value>Noch kein Server do. Räächs op et Dock, dann Dobeidun &gt; Server.</value></data>
+  <data name="ServerNoSite" xml:space="preserve"><value>Kein Jrupp</value></data>
+  <data name="ServerSite" xml:space="preserve"><value>Standoot oder Kunde</value></data>
+  <data name="ServerNote" xml:space="preserve"><value>Notiz</value></data>
+  <data name="ServerNoteHint" xml:space="preserve"><value>Bess kein Passwööter: De Notiz weed nit verschlößelt.</value></data>
+  <data name="ServerDetails" xml:space="preserve"><value>Jrupp un Notiz…</value></data>
+  <data name="ServerConnect" xml:space="preserve"><value>Verbinge</value></data>
+  <data name="ServerConnectAll" xml:space="preserve"><value>All verbinge</value></data>
+  <data name="ServerConnectAllAsk" xml:space="preserve"><value>{0} Verbindunge met „{1}“ op eimol opmaache?</value></data>
+  <data name="ServerUnchecked" xml:space="preserve"><value>nit jeprööf</value></data>
+  <data name="ServerAtLeast" xml:space="preserve"><value>winnichstens {0}</value></data>
+  <data name="ServerDownSince" xml:space="preserve"><value>Usjefalle zick {0} ({1})</value></data>
+  <data name="ServerLastOutage" xml:space="preserve"><value>Letzte Usfall {0}, hät {1} jedurt</value></data>
+  <data name="ServerNoOutage" xml:space="preserve"><value>Keine Usfall bekannt</value></data>
+  <data name="ServerDays" xml:space="preserve"><value>{0} D</value></data>
+  <data name="ServerCsvTime" xml:space="preserve"><value>Zick (5 Minutte av)</value></data>
+  <data name="ServerCsvMs" xml:space="preserve"><value>Antwootzick (ms)</value></data>
+  <data name="FolderLoading" xml:space="preserve"><value>Am Order lese…</value></data>
+  <data name="GalleryOwn" xml:space="preserve"><value>Ming eije</value></data>
+  <data name="OwnDesignNew" xml:space="preserve"><value>Neu Design…</value></data>
+  <data name="OwnDesignEdit" xml:space="preserve"><value>Ändere…</value></data>
+  <data name="OwnDesignSave" xml:space="preserve"><value>Als Datei speichere…</value></data>
+  <data name="OwnDesignLoad" xml:space="preserve"><value>Us Datei lade…</value></data>
+  <data name="OwnDesignTitle" xml:space="preserve"><value>Eije Design</value></data>
+  <data name="OwnDesignName" xml:space="preserve"><value>Ming Design</value></data>
+  <data name="OwnDesignPreview" xml:space="preserve"><value>Vürschau</value></data>
+  <data name="OwnDesignBase" xml:space="preserve"><value>Vürlag</value></data>
+  <data name="OwnDesignBack" xml:space="preserve"><value>Hingerjrund</value></data>
+  <data name="OwnDesignHub" xml:space="preserve"><value>Medde</value></data>
+  <data name="OwnDesignBaseEdge" xml:space="preserve"><value>Rand un Jlanz vun der Vürlag</value></data>
+  <data name="OwnDesignBorder" xml:space="preserve"><value>Randbreid</value></data>
+  <data name="OwnDesignBorderColor" xml:space="preserve"><value>Randfärv</value></data>
+  <data name="OwnDesignGloss" xml:space="preserve"><value>Jlanz</value></data>
+  <data name="IconShape" xml:space="preserve"><value>Form vun de Bildcher</value></data>
+  <data name="IconShapeOriginal" xml:space="preserve"><value>Orijinal</value></data>
+  <data name="IconShapeCircle" xml:space="preserve"><value>Kreis</value></data>
+  <data name="IconShapeRounded" xml:space="preserve"><value>Rund Quadrat</value></data>
+  <data name="IconShapeSquare" xml:space="preserve"><value>Quadrat</value></data>
+  <data name="OwnDesignHint" xml:space="preserve"><value>De Schreff pass sich aan, domet mer se lese kann. De Dorchsichtigkeit stells do wie immer unger Ussinn en.</value></data>
+  <data name="OwnDesignDeleteAsk" xml:space="preserve"><value>„{0}“ fottdun? Docks domet zeije dann de Vürlag.</value></data>
+  <data name="OwnDesignBad" xml:space="preserve"><value>En dä Datei es kei GirAncora-Design.</value></data>
+  <data name="FeatureDisplays" xml:space="preserve"><value>Systemlass, Akkus un Weltuhr</value></data>
+  <data name="FeatureFocus" xml:space="preserve"><value>Nit stüre, Pomodoro un Pause</value></data>
+  <data name="FeatureMonitors" xml:space="preserve"><value>Dimme, Helligkeit un Finster tuusche</value></data>
+  <data name="LoadTitle" xml:space="preserve"><value>Systemlass</value></data>
+  <data name="LoadCpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="LoadRam" xml:space="preserve"><value>Speicher</value></data>
+  <data name="LoadNet" xml:space="preserve"><value>Netzwerk</value></data>
+  <data name="LoadGpu" xml:space="preserve"><value>Jrafik</value></data>
+  <data name="LoadTopCpu" xml:space="preserve"><value>Miehste CPU</value></data>
+  <data name="LoadTopRam" xml:space="preserve"><value>Miehste Speicher</value></data>
+  <data name="LoadTaskManager" xml:space="preserve"><value>Task-Manager opmaache</value></data>
+  <data name="LoadMeasuring" xml:space="preserve"><value>Am Messe…</value></data>
+  <data name="Batteries" xml:space="preserve"><value>Akkustände</value></data>
+  <data name="BatteryPc" xml:space="preserve"><value>Dä PC he</value></data>
+  <data name="BatteryController" xml:space="preserve"><value>Controller {0}</value></data>
+  <data name="BatteryNone" xml:space="preserve"><value>Keine Akku jefunge</value></data>
+  <data name="BatteryHint" xml:space="preserve"><value>He steiht, wat Windows weiß: Bluetooth-Jeräte, Xbox-Controller un dä PC selver. Jeräte met eijenem Funkempfänger melde sich off nor bei der Software vum Hersteller.</value></data>
+  <data name="BatteryLow" xml:space="preserve"><value>{0}: Akku bal leer</value></data>
+  <data name="BatteryLowText" xml:space="preserve"><value>Noch {0} %.</value></data>
+  <data name="HubDevices" xml:space="preserve"><value>Dä niddrichste Akku vun de Jeräte zeije</value></data>
+  <data name="DeviceWarn" xml:space="preserve"><value>Bescheid sage, wann e Jerät bal leer es</value></data>
+  <data name="DeviceWarnAt" xml:space="preserve"><value>   bei … % Akku</value></data>
+  <data name="WorldClock" xml:space="preserve"><value>Weltuhr</value></data>
+  <data name="ClockTomorrow" xml:space="preserve"><value>morje</value></data>
+  <data name="ClockYesterday" xml:space="preserve"><value>jestere</value></data>
+  <data name="ClockNone" xml:space="preserve"><value>Weltuhr: noch kein Ööt</value></data>
+  <data name="ClockFirst" xml:space="preserve"><value>Om Bildche zeije</value></data>
+  <data name="ClockCity" xml:space="preserve"><value>Stadt oder Zickzon</value></data>
+  <data name="ClockHint" xml:space="preserve"><value>Dä eetste Oot es de Uhr om Bildche, am Dag hell un naachs dunkel. Dä Ring dröm zeich 24 Stund met enem Punk för jede Oot. Met F2 jitt et ene neue Name.</value></data>
+  <data name="ClockUnknown" xml:space="preserve"><value>GirAncora kennt dä Oot nit. Nemm en Stadt en der selve Zickzon; ömbenenne kanns do se met F2.</value></data>
+  <data name="Quiet" xml:space="preserve"><value>Nit stüre</value></data>
+  <data name="QuietOff" xml:space="preserve"><value>us</value></data>
+  <data name="QuietUntil" xml:space="preserve"><value>bes {0}</value></data>
+  <data name="QuietBySchedule" xml:space="preserve"><value>noh Zickplan</value></data>
+  <data name="QuietByEvent" xml:space="preserve"><value>bei enem Termin</value></data>
+  <data name="QuietByWindows" xml:space="preserve"><value>wie en Windows enjestallt</value></data>
+  <data name="QuietMissed" xml:space="preserve"><value>{0} Henwiese, wie do nit jestürt wääde wollts</value></data>
+  <data name="QuietMinutes" xml:space="preserve"><value>{0} Minutte</value></data>
+  <data name="QuietHour" xml:space="preserve"><value>1 Stund</value></data>
+  <data name="QuietHours" xml:space="preserve"><value>{0} Stund</value></data>
+  <data name="QuietTomorrow" xml:space="preserve"><value>Bes morje fröh öm 8</value></data>
+  <data name="QuietHint" xml:space="preserve"><value>De Henwiese vun GirAncora waade un kumme donoh zosamme; Zahle un Blinke om Dock maache Paus. Timer un Wecker kumme doch, ävver ohne Ton.</value></data>
+  <data name="QuietSchedule" xml:space="preserve"><value>Noh Zickplan</value></data>
+  <data name="QuietTime" xml:space="preserve"><value>Zick</value></data>
+  <data name="QuietFrom" xml:space="preserve"><value>Vun</value></data>
+  <data name="QuietTo" xml:space="preserve"><value>Bes</value></data>
+  <data name="QuietInEvents" xml:space="preserve"><value>Bei Termine</value></data>
+  <data name="QuietWithWindows" xml:space="preserve"><value>Zosamme met „Nicht stören“ en Windows</value></data>
+  <data name="Pomodoro" xml:space="preserve"><value>Pomodoro</value></data>
+  <data name="PomoWork" xml:space="preserve"><value>Arbeid</value></data>
+  <data name="PomoShort" xml:space="preserve"><value>Koote Paus</value></data>
+  <data name="PomoLong" xml:space="preserve"><value>Lang Paus</value></data>
+  <data name="PomoOff" xml:space="preserve"><value>Parat</value></data>
+  <data name="PomoStart" xml:space="preserve"><value>Starte</value></data>
+  <data name="PomoPause" xml:space="preserve"><value>Paus</value></data>
+  <data name="PomoResume" xml:space="preserve"><value>Wigger</value></data>
+  <data name="PomoSkip" xml:space="preserve"><value>Üvverspringe</value></data>
+  <data name="PomoStop" xml:space="preserve"><value>Ophühre</value></data>
+  <data name="PomoHint" xml:space="preserve"><value>Zigge un Runde stells do unger Enstellunge &gt; Rauh un Pause en.</value></data>
+  <data name="PomoBreakTitle" xml:space="preserve"><value>Zick för en Paus</value></data>
+  <data name="PomoBreakText" xml:space="preserve"><value>{0} Minutte. Stand ens op un luur en de Fään.</value></data>
+  <data name="PomoBackTitle" xml:space="preserve"><value>Wigger aan de Arbeid</value></data>
+  <data name="PomoBackText" xml:space="preserve"><value>{0} Minutte Arbeid, Rund {1} vun {2}.</value></data>
+  <data name="PomoWorkMinutes" xml:space="preserve"><value>Arbeid (Minutte)</value></data>
+  <data name="PomoShortMinutes" xml:space="preserve"><value>Koote Paus (Minutte)</value></data>
+  <data name="PomoLongMinutes" xml:space="preserve"><value>Lang Paus (Minutte)</value></data>
+  <data name="PomoRounds" xml:space="preserve"><value>Runde bes zor lange Paus</value></data>
+  <data name="PomoQuiet" xml:space="preserve"><value>Bei der Arbeid nit stüre</value></data>
+  <data name="PomoDim" xml:space="preserve"><value>Andere Monitore bei der Arbeid dimme</value></data>
+  <data name="BreakTitle" xml:space="preserve"><value>Aan Pause erennere</value></data>
+  <data name="BreakText" xml:space="preserve"><value>Do bes zick {0} Minutte am Stöck am Arbeide. En koote Paus deit jot.</value></data>
+  <data name="BreakEvery" xml:space="preserve"><value>Noh … Minutte Arbeid (0 = us)</value></data>
+  <data name="PageFocus" xml:space="preserve"><value>Rauh un Pause</value></data>
+  <data name="SwapWindows" xml:space="preserve"><value>Finster zwesche Monitore tuusche</value></data>
+  <data name="SwapOnlyOne" xml:space="preserve"><value>Doför bruch mer winnichstens zwei Monitore.</value></data>
+  <data name="DimOthers" xml:space="preserve"><value>Andere Monitore dimme</value></data>
+  <data name="DimFullscreen" xml:space="preserve"><value>Vun allein, wann e Projramm Vollbeld es</value></data>
+  <data name="DimLevel" xml:space="preserve"><value>Stärk (%)</value></data>
+  <data name="DimHint" xml:space="preserve"><value>Dä Monitor, op däm do arbeids, bliev hell, un dä met der Muus och.</value></data>
+  <data name="Brightness" xml:space="preserve"><value>Monitor-Helligkeit</value></data>
+  <data name="BrightnessReading" xml:space="preserve"><value>Am Monitore froge…</value></data>
+  <data name="BrightnessNone" xml:space="preserve"><value>Lööt sich nit stüre. Bei ville Monitore hilf et, DDC/CI em Monitormenü aanzomaache.</value></data>
+  <data name="BrightnessLinked" xml:space="preserve"><value>All zosamme ändere</value></data>
+  <data name="FeatureMood" xml:space="preserve"><value>Dag un Naach, Johreszigge, Tön, Hingerjrundbeld</value></data>
+  <data name="PageMood" xml:space="preserve"><value>Stemmung</value></data>
+  <data name="MoodDayNight" xml:space="preserve"><value>Dag un Naach</value></data>
+  <data name="NightBy" xml:space="preserve"><value>Naach es</value></data>
+  <data name="NightBySun" xml:space="preserve"><value>nohm Sonneungerjang</value></data>
+  <data name="NightByTime" xml:space="preserve"><value>zo faste Zigge</value></data>
+  <data name="NightByWindows" xml:space="preserve"><value>wann Windows dunkel es</value></data>
+  <data name="NightTime" xml:space="preserve"><value>Naach vun, bes</value></data>
+  <data name="NightSunHint" xml:space="preserve"><value>För dä Sonneungerjang bruch GirAncora dinge Oot: eimol unger Wedder endrage. Bes dohin jelde de faste Zigge.</value></data>
+  <data name="NightSwitch" xml:space="preserve"><value>Naachs e ander Design</value></data>
+  <data name="NightDesign" xml:space="preserve"><value>Design för de Naach</value></data>
+  <data name="Wallpapers" xml:space="preserve"><value>Hingerjrundbeld</value></data>
+  <data name="WallpaperOn" xml:space="preserve"><value>För jede Monitor am Dag un naachs wähßele</value></data>
+  <data name="WallpaperDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="WallpaperNight" xml:space="preserve"><value>Naach</value></data>
+  <data name="Sounds" xml:space="preserve"><value>Tön</value></data>
+  <data name="SoundsOn" xml:space="preserve"><value>Beim Opmaache, Klicke, Drihe un för Timer</value></data>
+  <data name="SoundVolume" xml:space="preserve"><value>Lautstärk</value></data>
+  <data name="SoundTest" xml:space="preserve"><value>Aanhöre</value></data>
+  <data name="Seasons" xml:space="preserve"><value>Johreszigge un Feste</value></data>
+  <data name="SeasonsOn" xml:space="preserve"><value>Et Dock passend schmücke</value></data>
+  <data name="SeasonStrength" xml:space="preserve"><value>Stärk</value></data>
+  <data name="StrengthLow" xml:space="preserve"><value>fing</value></data>
+  <data name="StrengthNormal" xml:space="preserve"><value>normal</value></data>
+  <data name="StrengthHigh" xml:space="preserve"><value>stark</value></data>
+  <data name="SeasonSpring" xml:space="preserve"><value>Fröhjohr: Blöte</value></data>
+  <data name="SeasonSummer" xml:space="preserve"><value>Sommer: Sonn</value></data>
+  <data name="SeasonAutumn" xml:space="preserve"><value>Hervs: Blädder</value></data>
+  <data name="SeasonWinter" xml:space="preserve"><value>Winter: Schnei</value></data>
+  <data name="SeasonCarnival" xml:space="preserve"><value>Fastelovend: Konfetti</value></data>
+  <data name="SeasonEaster" xml:space="preserve"><value>Ostere: bunte Eier</value></data>
+  <data name="SeasonPride" xml:space="preserve"><value>Pride-Mond: Rähnboge</value></data>
+  <data name="SeasonHalloween" xml:space="preserve"><value>Halloween: Flädermüüs</value></data>
+  <data name="SeasonChristmas" xml:space="preserve"><value>Weihnachte: Leechterkett</value></data>
+  <data name="SeasonNewYear" xml:space="preserve"><value>Silvester: Füürwerk</value></data>
+  <data name="HistoryMenu" xml:space="preserve"><value>Verlauf…</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Verlauf</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>De letzte 20 Änderunge aan dinge Docks op däm PC. Sök ene Stand us, för dohin zeröckzojonn; dä jetzije bliev en der Liss.</value></data>
+  <data name="HistoryRestore" xml:space="preserve"><value>Zeröckholle</value></data>
+  <data name="HistoryNow" xml:space="preserve"><value>jetz</value></data>
+  <data name="HistoryFirst" xml:space="preserve"><value>Aanfang vum Verlauf</value></data>
+  <data name="HistoryAdded" xml:space="preserve"><value>Dobeijekumme: {0}</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Fottjedon: {0}</value></data>
+  <data name="HistoryRenamed" xml:space="preserve"><value>{0} heiß jetz {1}</value></data>
+  <data name="HistoryDockAdded" xml:space="preserve"><value>Neu Dock: {0}</value></data>
+  <data name="HistoryDockRemoved" xml:space="preserve"><value>Dock fottjedon: {0}</value></data>
+  <data name="HistoryDesign" xml:space="preserve"><value>Design: {0}</value></data>
+  <data name="HistorySettings" xml:space="preserve"><value>Enstellunge jeändert</value></data>
+  <data name="HistoryOrder" xml:space="preserve"><value>Ömjeordnet</value></data>
+  <data name="HistoryEdited" xml:space="preserve"><value>Endrach jeändert</value></data>
+  <data name="HistoryChanged" xml:space="preserve"><value>Dock jeändert</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Zeröckjehollt: Stand vun {0}</value></data>
+  <data name="HistoryBroken" xml:space="preserve"><value>Dä Stand kann mer nit mieh lese.</value></data>
+  <data name="Yesterday" xml:space="preserve"><value>Jestere</value></data>
+  <data name="FeatureFiles" xml:space="preserve"><value>Avlag, Downloads, Drucker, Platzverbruch</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Avlag</value></data>
+  <data name="ShelfEmpty" xml:space="preserve"><value>De Avlag es leer. Treck Dateie oder Order op dat Bildche.</value></data>
+  <data name="ShelfTookOne" xml:space="preserve"><value>{0} litt en der Avlag</value></data>
+  <data name="ShelfTook" xml:space="preserve"><value>{0} Dateie lijje en der Avlag</value></data>
+  <data name="ShelfRemove" xml:space="preserve"><value>Us der Avlag nemme</value></data>
+  <data name="ShelfCopyAll" xml:space="preserve"><value>Alles kopeere (för en ze föje)</value></data>
+  <data name="ShelfCopied" xml:space="preserve"><value>{0} kopeet. Met Strg+V enföje.</value></data>
+  <data name="ShelfClear" xml:space="preserve"><value>Avlag usleere</value></data>
+  <data name="ShelfDays" xml:space="preserve"><value>Noh … Däch fottdun (0 = nie)</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Downloads</value></data>
+  <data name="DownloadsEmpty" xml:space="preserve"><value>Em Download-Order litt nix.</value></data>
+  <data name="DownloadsFolder" xml:space="preserve"><value>Order opmaache</value></data>
+  <data name="Printer" xml:space="preserve"><value>Drucker</value></data>
+  <data name="PrinterChoose" xml:space="preserve"><value>Drucker ussöke</value></data>
+  <data name="PrinterDefault" xml:space="preserve"><value>Standard-Drucker</value></data>
+  <data name="PrinterNone" xml:space="preserve"><value>Et es keine Drucker enjerich.</value></data>
+  <data name="Printing" xml:space="preserve"><value>Jeiht aan dä Drucker…</value></data>
+  <data name="PrintSent" xml:space="preserve"><value>{0} aan dä Drucker jescheck</value></data>
+  <data name="PrintFailed" xml:space="preserve"><value>Windows kennt kei Projramm, dat dat he drucke kann: {0}</value></data>
+  <data name="SpaceMenu" xml:space="preserve"><value>Wat bruch dä Platz?</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Platzverbruch</value></data>
+  <data name="SpaceUp" xml:space="preserve"><value>Erop</value></data>
+  <data name="SpaceStop" xml:space="preserve"><value>Avbreche</value></data>
+  <data name="SpaceAgain" xml:space="preserve"><value>Neu lese</value></data>
+  <data name="SpaceBusy" xml:space="preserve"><value>{0} en {1} Dateie, lese noch…</value></data>
+  <data name="SpaceDone" xml:space="preserve"><value>{0} en {1} Dateie</value></data>
+  <data name="SpaceHint" xml:space="preserve"><value>Doppelklick määt ene Order op. He weed nor jelese un nix jelösch. Dateie, die nor en der Cloud sin, zälle nit; jeschötzte Systemorder fähle.</value></data>
+  <data name="ItemRulesMenu" xml:space="preserve"><value>Nor zeije, wann…</value></data>
+  <data name="ItemRulesTitle" xml:space="preserve"><value>{0} nor zeije, wann</value></data>
+  <data name="ItemRulesHint" xml:space="preserve"><value>Ohne Bedingung es dat Bildche immer do. Verstochene fings do wigger met Räächsklick op de Medde.</value></data>
+  <data name="ItemsHidden" xml:space="preserve"><value>Jrad verstoche ({0})</value></data>
+  <data name="DriveRun" xml:space="preserve"><value>Beim Enstecke starte</value></data>
+  <data name="DriveRunNone" xml:space="preserve"><value>Nix</value></data>
+  <data name="PageReminders" xml:space="preserve"><value>Erennerunge</value></data>
+  <data name="Storms" xml:space="preserve"><value>Unwedder</value></data>
+  <data name="StormsOn" xml:space="preserve"><value>Amtliche Warnunge vum Deutsche Wedderdeens</value></data>
+  <data name="StormsHint" xml:space="preserve"><value>GirAncora frög dä DWD all zehn Minutte un scheck dinge Oot {0}, op öm 1 km jerundt.</value></data>
+  <data name="StormsNotHere" xml:space="preserve"><value>Nor för Ööt en Deutschland. Dä Oot stells do unger Wedder en.</value></data>
+  <data name="StormLevel" xml:space="preserve"><value>Warne av Stuf</value></data>
+  <data name="Storm1" xml:space="preserve"><value>Wedderwarnung</value></data>
+  <data name="Storm2" xml:space="preserve"><value>Markant Wedder</value></data>
+  <data name="Storm3" xml:space="preserve"><value>Unwedder</value></data>
+  <data name="Storm4" xml:space="preserve"><value>Extrem Unwedder</value></data>
+  <data name="StormSource" xml:space="preserve"><value>Quell: Deutscher Wetterdienst</value></data>
+  <data name="QuietStorm" xml:space="preserve"><value>Extrem Unwedder och bei „Nit stüre“ melde</value></data>
+  <data name="Holidays" xml:space="preserve"><value>Fierdäch un Schullferie (Deutschland)</value></data>
+  <data name="HolidayState" xml:space="preserve"><value>Bundesland</value></data>
+  <data name="HolidayNone" xml:space="preserve"><value>kein Fierdäch</value></data>
+  <data name="SchoolBreaks" xml:space="preserve"><value>Schullferie met</value></data>
+  <data name="SchoolBreaksHint" xml:space="preserve"><value>Fierdäch weede usjerechent. De Schullferie hölt GirAncora all zwei Woche vun openholidaysapi.org (ODbL); jescheck weed nor et Bundesland. Beids steiht em Kalender.</value></data>
+  <data name="Birthdays" xml:space="preserve"><value>Jeboottsdäch</value></data>
+  <data name="BirthdaysEdit" xml:space="preserve"><value>Jeboottsdäch ändere…</value></data>
+  <data name="BirthdayNotice" xml:space="preserve"><value>Am Dag erennere</value></data>
+  <data name="BirthdayAhead" xml:space="preserve"><value>Och … Däch vürher (0 = nä)</value></data>
+  <data name="BirthdayTurns" xml:space="preserve"><value>{0} weed {1}</value></data>
+  <data name="BirthdayOf" xml:space="preserve"><value>Jeboottsdag: {0}</value></data>
+  <data name="BirthdayToday" xml:space="preserve"><value>Hück hät einer Jeboottsdag</value></data>
+  <data name="BirthdaySoon" xml:space="preserve"><value>Jeboottsdag en {0} Däch</value></data>
+  <data name="BirthdayClick" xml:space="preserve"><value>Klick, dann sühs do wä.</value></data>
+  <data name="BirthdayImport" xml:space="preserve"><value>Us .vcf erenholle…</value></data>
+  <data name="BirthdayFound" xml:space="preserve"><value>{0} Jeboottsdäch erenjehollt</value></data>
+  <data name="BirthdayDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="BirthdayMonth" xml:space="preserve"><value>Mond</value></data>
+  <data name="BirthdayYear" xml:space="preserve"><value>Johr</value></data>
+  <data name="BirthdayBad" xml:space="preserve"><value>Jevv Name, Dag un Mond en; et Johr kann fottblieve.</value></data>
+  <data name="BirthdayHint" xml:space="preserve"><value>De Liss jehürt zo de Dock-Enstellunge un litt unverschlößelt em Dateorder. Kontakte us Outlook, iCloud oder Google kann mer do als .vcf speichere.</value></data>
+  <data name="Countdown" xml:space="preserve"><value>Countdown</value></data>
+  <data name="CountdownDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="CountdownYearly" xml:space="preserve"><value>Jedes Johr</value></data>
+  <data name="CountdownUnset" xml:space="preserve"><value>Klick, för ene Dag uszosöke</value></data>
+  <data name="CountdownDays" xml:space="preserve"><value>en {0} Däch</value></data>
+  <data name="CountdownPast" xml:space="preserve"><value>vür {0} Däch</value></data>
+  <data name="CountdownUnit" xml:space="preserve"><value>Däch</value></data>
+  <data name="CountdownOne" xml:space="preserve"><value>Dag</value></data>
+  <data name="CountdownAgo" xml:space="preserve"><value>Däch her</value></data>
+  <data name="BackupRemind" xml:space="preserve"><value>Aan de Secherung erennere</value></data>
+  <data name="BackupAfter" xml:space="preserve"><value>noh {0} Däch ohne dat Laufwerk</value></data>
+  <data name="BackupDue" xml:space="preserve"><value>Secherung üvverfällig</value></data>
+  <data name="BackupDueText" xml:space="preserve"><value>„{0}“ wor zick {1} Däch nit draan.</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Bescheid sage, wann Windows för Updates neu starte well</value></data>
+  <data name="RestartDue" xml:space="preserve"><value>Windows well neu starte</value></data>
+  <data name="RestartDueText" xml:space="preserve"><value>Updates sin eetz nohm Neustart fädich. Klick määt Windows Update op.</value></data>
+  <data name="GalleryApple" xml:space="preserve"><value>Apple</value></data>
+  <data name="DesignWin1" xml:space="preserve"><value>Windows 1.0</value></data>
+  <data name="DesignVistaBasic" xml:space="preserve"><value>Windows Vista Basic</value></data>
+  <data name="DesignWin8" xml:space="preserve"><value>Windows 8/8.1</value></data>
+  <data name="DesignWin10" xml:space="preserve"><value>Windows 10</value></data>
+  <data name="DesignPhone7" xml:space="preserve"><value>Windows Phone 7</value></data>
+  <data name="DesignPhone8" xml:space="preserve"><value>Windows Phone 8</value></data>
+  <data name="DesignSystem7" xml:space="preserve"><value>Mac System 7</value></data>
+  <data name="DesignRhapsody" xml:space="preserve"><value>Rhapsody</value></data>
+  <data name="DesignOS2" xml:space="preserve"><value>OS/2 Warp</value></data>
+  <data name="DesignSynthwave" xml:space="preserve"><value>Synthwave</value></data>
+  <data name="DesignBrushed" xml:space="preserve"><value>Jebüeschtet Metall</value></data>
+  <data name="DesignLiquidPhone" xml:space="preserve"><value>Wie iOS (Liquid Glass)</value></data>
+  <data name="ShapeHalf" xml:space="preserve"><value>Halvkreis</value></data>
+  <data name="HalfSide" xml:space="preserve"><value>Halvkreis zeich</value></data>
+  <data name="SideUp" xml:space="preserve"><value>Erop</value></data>
+  <data name="SideDown" xml:space="preserve"><value>Erav</value></data>
+  <data name="SideLeft" xml:space="preserve"><value>Links</value></data>
+  <data name="SideRight" xml:space="preserve"><value>Räächs</value></data>
+  <data name="IconPack" xml:space="preserve"><value>Bildcher-Paket</value></data>
+  <data name="PackNone" xml:space="preserve"><value>De eije Bildcher vun de Projramme</value></data>
+  <data name="PackLines" xml:space="preserve"><value>Linnije</value></data>
+  <data name="PackFlat" xml:space="preserve"><value>Bunt, flaach</value></data>
+  <data name="PackGlass" xml:space="preserve"><value>Jlas</value></data>
+  <data name="PackPixel" xml:space="preserve"><value>Pixel</value></data>
+  <data name="LiveBack" xml:space="preserve"><value>Bewächte Hingerjrund</value></data>
+  <data name="LiveNone" xml:space="preserve"><value>Keine</value></data>
+  <data name="LiveGradient" xml:space="preserve"><value>Färvverlauf</value></data>
+  <data name="LiveStars" xml:space="preserve"><value>Stääne</value></data>
+  <data name="LiveWaves" xml:space="preserve"><value>Welle</value></data>
+  <data name="LiveNeon" xml:space="preserve"><value>Neon-Jitter</value></data>
+  <data name="TouchHead" xml:space="preserve"><value>Finger un Steff</value></data>
+  <data name="Grip" xml:space="preserve"><value>Jreff am Beldschirmrand</value></data>
+  <data name="TouchPercent" xml:space="preserve"><value>Dockjröße bei Berührung (%)</value></data>
+  <data name="NoteDraw" xml:space="preserve"><value>Mole</value></data>
+  <data name="NoteDrawHint" xml:space="preserve"><value>He met Steff, Finger oder Muus mole. Dä Radiergummi oder de räächte Muustast nimmp ene Strech fott.</value></data>
+  <data name="NoteInkClear" xml:space="preserve"><value>Zeichnung fottdun</value></data>
+  <data name="MostUsed" xml:space="preserve"><value>Et miehste jebruch</value></data>
+  <data name="MostUsedEmpty" xml:space="preserve"><value>Noch leer. Av jetz weed jezallt, wat do met GirAncora starts.</value></data>
+  <data name="MostUsedForget" xml:space="preserve"><value>Us „Et miehste jebruch“ fottdun</value></data>
+  <data name="MostUsedClear" xml:space="preserve"><value>Zällung lösche</value></data>
+  <data name="MostUsedCleared" xml:space="preserve"><value>Zällung jelösch</value></data>
+  <data name="Projects" xml:space="preserve"><value>Projekte</value></data>
+  <data name="ProjectsEmpty" xml:space="preserve"><value>En de usjesökte Order sin kein Ungerorder.</value></data>
+  <data name="ProjectsChoose" xml:space="preserve"><value>Dä Order met dinge Projekte ussöke</value></data>
+  <data name="ProjectsAdd" xml:space="preserve"><value>Projektorder dobeidun…</value></data>
+  <data name="ProjectsRemove" xml:space="preserve"><value>Projektorder fottdun</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Lesezeiche</value></data>
+  <data name="BookmarksOther" xml:space="preserve"><value>Andere Lesezeiche</value></data>
+  <data name="BookmarksFrom" xml:space="preserve"><value>Lesezeiche us</value></data>
+  <data name="BookmarksEmpty" xml:space="preserve"><value>Kein Lesezeiche en Edge, Chrome, Vivaldi, Brave oder Firefox jefunge.</value></data>
+  <data name="BookmarksFailed" xml:space="preserve"><value>De Lesezeiche kann mer em Momang nit lese.</value></data>
+  <data name="FeatureRings" xml:space="preserve"><value>Ring: et miehste jebruch, Projekte, Lesezeiche</value></data>
+  <data name="FeaturesIcon" xml:space="preserve"><value>Bildche „{0}“ en et Dock dun</value></data>
+  <data name="FeaturesTouch" xml:space="preserve"><value>Jreff am räächte Rand un e jrößer Dock för Finger</value></data>
+  <data name="FeaturesMore" xml:space="preserve"><value>Weltuhr, Systemlass, Pomodoro, Countdown, Avlag un mieh fings do em Menü vun der Medde unger Dobeidun.</value></data>
+  <data name="ManualMenu" xml:space="preserve"><value>Handboch…</value></data>
+  <data name="ManualTitle" xml:space="preserve"><value>GirAncora – Handboch</value></data>
+  <data name="ManualFind" xml:space="preserve"><value>Em Handboch söke</value></data>
+  <data name="ManualNothing" xml:space="preserve"><value>Nix jefunge</value></data>
+  <data name="PackSystem" xml:space="preserve"><value>Passend zom Design</value></data>
+  <data name="IconExport" xml:space="preserve"><value>Bildcher als Belder speichere…</value></data>
+  <data name="IconExportDone" xml:space="preserve"><value>{0} Bildcher jespeichert:</value></data>
+  <data name="DesignWinMe" xml:space="preserve"><value>Windows Me</value></data>
+  <data name="DesignGnome" xml:space="preserve"><value>GNOME</value></data>
+  <data name="DesignPlasma" xml:space="preserve"><value>KDE Plasma</value></data>
+  <data name="DesignCosmic" xml:space="preserve"><value>COSMIC</value></data>
+  <data name="DesignUnity" xml:space="preserve"><value>Unity</value></data>
+  <data name="DesignCinnamon" xml:space="preserve"><value>Cinnamon</value></data>
+  <data name="DesignMate" xml:space="preserve"><value>MATE</value></data>
+  <data name="DesignLxde" xml:space="preserve"><value>LXDE</value></data>
+  <data name="DesignGnome2" xml:space="preserve"><value>GNOME 2</value></data>
+  <data name="DesignKde3" xml:space="preserve"><value>KDE 3</value></data>
+  <data name="DesignEnlightenment" xml:space="preserve"><value>Enlightenment</value></data>
+  <data name="DesignCde" xml:space="preserve"><value>CDE</value></data>
+  <data name="DesignOpenWindows" xml:space="preserve"><value>OpenWindows</value></data>
+  <data name="DesignIrix" xml:space="preserve"><value>IRIX</value></data>
+  <data name="DesignRiscOs" xml:space="preserve"><value>RISC OS</value></data>
+  <data name="DesignGem" xml:space="preserve"><value>GEM</value></data>
+  <data name="DesignPalm" xml:space="preserve"><value>Palm OS</value></data>
+  <data name="DesignSymbian" xml:space="preserve"><value>Symbian</value></data>
+  <data name="DesignWebOs" xml:space="preserve"><value>webOS</value></data>
+  <data name="DesignSteampunk" xml:space="preserve"><value>Steampunk</value></data>
+  <data name="DesignWinBob" xml:space="preserve"><value>Bob</value></data>
+  <data name="DesignWinPlus" xml:space="preserve"><value>Plus!</value></data>
+  <data name="DesignSkinPlayer" xml:space="preserve"><value>Medieplayer 90er</value></data>
+  <data name="DesignWood" xml:space="preserve"><value>Holz</value></data>
+  <data name="DesignLeather" xml:space="preserve"><value>Ledder</value></data>
+  <data name="DesignPaper" xml:space="preserve"><value>Papeer</value></data>
+  <data name="DesignBrass" xml:space="preserve"><value>Messing</value></data>
+  <data name="DesignClockwork" xml:space="preserve"><value>Uhrwerk</value></data>
+  <data name="DesignCompass" xml:space="preserve"><value>Kompass</value></data>
+  <data name="DesignVinyl" xml:space="preserve"><value>Schallplaat</value></data>
+  <data name="DesignSciFi" xml:space="preserve"><value>Stüürpult</value></data>
+  <data name="DesignNeonSign" xml:space="preserve"><value>Neonreklame</value></data>
+  <data name="DesignArcade" xml:space="preserve"><value>Spillhall</value></data>
+  <data name="DesignTube" xml:space="preserve"><value>Röhremonitor</value></data>
+  <data name="DesignPixelArt" xml:space="preserve"><value>Pixelwelt</value></data>
+  <data name="DesignCarnival" xml:space="preserve"><value>Fastelovend</value></data>
+  <data name="GalleryLinux" xml:space="preserve"><value>Linux un Unix</value></data>
+  <data name="GalleryFantasy" xml:space="preserve"><value>Fantasie un Handwerk</value></data>
+  <data name="PlainWindows" xml:space="preserve"><value>Finster un Menüs modern looße</value></data>
+  <data name="HoverMotion" xml:space="preserve"><value>Bewäjung unger der Muus</value></data>
+  <data name="MotionNone" xml:space="preserve"><value>kein</value></data>
+  <data name="MotionWiggle" xml:space="preserve"><value>waggelt</value></data>
+  <data name="MotionBounce" xml:space="preserve"><value>höpp</value></data>
+  <data name="MotionTurn" xml:space="preserve"><value>driht sich eimol</value></data>
+  <data name="DesignFade" xml:space="preserve"><value>Designs üvverblende</value></data>
+  <data name="Splash" xml:space="preserve"><value>Startbeld zeije</value></data>
+  <data name="StartSound" xml:space="preserve"><value>Melodie, wann GirAncora start</value></data>
+  <data name="TimeTravel" xml:space="preserve"><value>Zickreis</value></data>
+  <data name="TimePlay" xml:space="preserve"><value>Avspille</value></data>
+  <data name="TimeStop" xml:space="preserve"><value>Paus</value></data>
+  <data name="PageOverview" xml:space="preserve"><value>Üvverbleck</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Räächsklick op en Enstellung määt se zom Favorit oder setz se zeröck.</value></data>
+  <data name="Favorites" xml:space="preserve"><value>Favorite</value></data>
+  <data name="FavoritesNone" xml:space="preserve"><value>Noch kein Favorite.</value></data>
+  <data name="FavoriteAdd" xml:space="preserve"><value>Bei de Favorite dun</value></data>
+  <data name="FavoriteRemove" xml:space="preserve"><value>Us de Favorite nemme</value></data>
+  <data name="ResetOne" xml:space="preserve"><value>Op Standard zeröcksetze</value></data>
+  <data name="RecentSettings" xml:space="preserve"><value>Zoletz jeändert</value></data>
+  <data name="RecentSettingsNone" xml:space="preserve"><value>Noch nix jeändert.</value></data>
+  <data name="ChangedSettings" xml:space="preserve"><value>Anders wie dä Standard</value></data>
+  <data name="ChangedSettingsNone" xml:space="preserve"><value>Alles steiht op Standard.</value></data>
+  <data name="OpenSetting" xml:space="preserve"><value>Ändere</value></data>
+  <data name="ValueOn" xml:space="preserve"><value>aan</value></data>
+  <data name="ValueOff" xml:space="preserve"><value>us</value></data>
+  <data name="PreviewStart" xml:space="preserve"><value>Am Dock aanluure</value></data>
+  <data name="PreviewBefore" xml:space="preserve"><value>Vürher zeije</value></data>
+  <data name="PreviewAfter" xml:space="preserve"><value>Nohher zeije</value></data>
+  <data name="GroupTime" xml:space="preserve"><value>Zick un Termine</value></data>
+  <data name="GroupFiles" xml:space="preserve"><value>Zeddele, Dateie, Projramme</value></data>
+  <data name="GroupScreen" xml:space="preserve"><value>Beldschirm</value></data>
+  <data name="GroupDisplays" xml:space="preserve"><value>Aanzeije</value></data>
+  <data name="WordsTimer" xml:space="preserve"><value>timer,wecker</value></data>
+  <data name="WordsTask" xml:space="preserve"><value>opjav,todo</value></data>
+  <data name="WordsNote" xml:space="preserve"><value>notiz</value></data>
+  <data name="WordsQuiet" xml:space="preserve"><value>nit stüre,rauh</value></data>
+  <data name="WordsOff" xml:space="preserve"><value>us,eng</value></data>
+  <data name="CommandTimer" xml:space="preserve"><value>Timer {0} starte</value></data>
+  <data name="CommandAlarm" xml:space="preserve"><value>Wecker op {0} stelle</value></data>
+  <data name="CommandNote" xml:space="preserve"><value>Zeddel: {0}</value></data>
+  <data name="CommandQuiet" xml:space="preserve"><value>{0} nit stüre</value></data>
+  <data name="CommandQuietOff" xml:space="preserve"><value>Nit stüre beende</value></data>
+  <data name="CommandDone" xml:space="preserve"><value>Fädich</value></data>
+  <data name="SearchHead" xml:space="preserve"><value>Em Dock söke</value></data>
+  <data name="SearchCommands" xml:space="preserve"><value>Befähle un Enstellunge finge</value></data>
+  <data name="SearchCommandsHint" xml:space="preserve"><value>För e Beispill: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
+  <data name="SearchWeb" xml:space="preserve"><value>Websöök met Kürzele (g Kölle)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Emojis finge un kopeere (:laache)</value></data>
+  <data name="SearchContacts" xml:space="preserve"><value>Kontakte finge (Mail un Telefon)</value></data>
+  <data name="ContactsPath" xml:space="preserve"><value>vCard-Datei oder Order</value></data>
+  <data name="WebShortcuts" xml:space="preserve"><value>Kürzele för de Websöök</value></data>
+  <data name="DesignRotary" xml:space="preserve"><value>Wählschiev</value></data>
+  <data name="DesignLens" xml:space="preserve"><value>Kameralins</value></data>
+  <data name="DesignSpeedo" xml:space="preserve"><value>Tacho</value></data>
+  <data name="DesignVault" xml:space="preserve"><value>Tresordöör</value></data>
+  <data name="DesignRadar" xml:space="preserve"><value>Radarschirm</value></data>
+  <data name="DesignCoffee" xml:space="preserve"><value>Kaffeetass</value></data>
+  <data name="DesignRoulette" xml:space="preserve"><value>Roulette</value></data>
+  <data name="DesignRim" xml:space="preserve"><value>Alufelg</value></data>
+  <data name="DesignDarts" xml:space="preserve"><value>Dartschiev</value></data>
+  <data name="DesignDisco" xml:space="preserve"><value>Diskokujel</value></data>
+  <data name="DesignFootball" xml:space="preserve"><value>Foßball</value></data>
+  <data name="DesignPizza" xml:space="preserve"><value>Pizza</value></data>
+  <data name="DesignAurora" xml:space="preserve"><value>Nordleech</value></data>
+  <data name="DesignUnderwater" xml:space="preserve"><value>Unger Wasser</value></data>
+  <data name="DesignCologne" xml:space="preserve"><value>Kölle bei Naach</value></data>
+  <data name="DesignHamburg" xml:space="preserve"><value>Hamburg bei Naach</value></data>
+  <data name="DesignBerlin" xml:space="preserve"><value>Berlin bei Naach</value></data>
+  <data name="DesignMunich" xml:space="preserve"><value>München bei Naach</value></data>
+  <data name="DesignFrankfurt" xml:space="preserve"><value>Frankfurt bei Naach</value></data>
+  <data name="DesignLondon" xml:space="preserve"><value>London bei Naach</value></data>
+  <data name="DesignParis" xml:space="preserve"><value>Paris bei Naach</value></data>
+  <data name="DesignNewYork" xml:space="preserve"><value>New York bei Naach</value></data>
+  <data name="DesignTokyo" xml:space="preserve"><value>Tokio bei Naach</value></data>
+  <data name="DesignSydney" xml:space="preserve"><value>Sydney bei Naach</value></data>
+  <data name="DesignNorthSea" xml:space="preserve"><value>Nordsee</value></data>
+  <data name="DesignAlps" xml:space="preserve"><value>Alpe em Morjerut</value></data>
+  <data name="DesignSakura" xml:space="preserve"><value>Keeschblöte</value></data>
+  <data name="DesignAutumn" xml:space="preserve"><value>Hervswald</value></data>
+  <data name="DesignWinter" xml:space="preserve"><value>Ies un Schnei</value></data>
+  <data name="DesignLavender" xml:space="preserve"><value>Lavendelfeld</value></data>
+  <data name="DesignDosText" xml:space="preserve"><value>DOS-Texmodus</value></data>
+  <data name="DesignWinNT4" xml:space="preserve"><value>Windows NT 4</value></data>
+  <data name="DesignAndroid" xml:space="preserve"><value>Android</value></data>
+  <data name="DesignChromeOs" xml:space="preserve"><value>ChromeOS</value></data>
+  <data name="DesignTeletext" xml:space="preserve"><value>Videotex</value></data>
+  <data name="DesignPocketPc" xml:space="preserve"><value>Pocket PC</value></data>
+  <data name="DesignCalculator" xml:space="preserve"><value>Täscherechner</value></data>
+  <data name="DesignCassette" xml:space="preserve"><value>Kassetterekorder</value></data>
+  <data name="DesignTubeRadio" xml:space="preserve"><value>Röhreradio</value></data>
+  <data name="DesignNixie" xml:space="preserve"><value>Nixie-Röhre</value></data>
+  <data name="DesignCircuit" xml:space="preserve"><value>Leiterplaat</value></data>
+  <data name="DesignEPaper" xml:space="preserve"><value>E-Papeer</value></data>
+  <data name="DesignStarChart" xml:space="preserve"><value>Stäänekaat</value></data>
+  <data name="DesignMarble" xml:space="preserve"><value>Marmor</value></data>
+  <data name="DesignStainedGlass" xml:space="preserve"><value>Kirchefinster</value></data>
+  <data name="DesignPorcelain" xml:space="preserve"><value>Porzelling</value></data>
+  <data name="DesignCarbon" xml:space="preserve"><value>Karbon</value></data>
+  <data name="DesignDenim" xml:space="preserve"><value>Jeansstoff</value></data>
+  <data name="DesignCork" xml:space="preserve"><value>Kork-Pennwand</value></data>
+  <data name="DesignChalkboard" xml:space="preserve"><value>Schulltafel</value></data>
+  <data name="DesignSeventies" xml:space="preserve"><value>70er-Tapet</value></data>
+  <data name="DesignBlueprint" xml:space="preserve"><value>Bauplan</value></data>
+  <data name="DesignArtDeco" xml:space="preserve"><value>Art déco</value></data>
+  <data name="DesignComic" xml:space="preserve"><value>Comic</value></data>
+  <data name="DesignMosaic" xml:space="preserve"><value>Mosaik</value></data>
+  <data name="DesignWatercolor" xml:space="preserve"><value>Aquarell</value></data>
+  <data name="DesignCrossStitch" xml:space="preserve"><value>Krützstech</value></data>
+  <data name="DesignGraffiti" xml:space="preserve"><value>Graffiti</value></data>
+  <data name="DesignEasterEgg" xml:space="preserve"><value>Osterei</value></data>
+  <data name="DesignPumpkin" xml:space="preserve"><value>Halloween-Kürbes</value></data>
+  <data name="DesignBauble" xml:space="preserve"><value>Weihnachskujel</value></data>
+  <data name="DesignNewYear" xml:space="preserve"><value>Silvester</value></data>
+  <data name="DesignPride" xml:space="preserve"><value>Pride</value></data>
+  <data name="GalleryPlaces" xml:space="preserve"><value>Ööt un Natur</value></data>
+  <data name="GalleryThings" xml:space="preserve"><value>Saache un Technik</value></data>
+  <data name="GalleryArts" xml:space="preserve"><value>Stoffe un Kuns</value></data>
+  <data name="GalleryFeasts" xml:space="preserve"><value>Feste</value></data>
+  <data name="Mixer" xml:space="preserve"><value>Lautstärk je Projramm</value></data>
+  <data name="MixerDevice" xml:space="preserve"><value>Usjavjerät</value></data>
+  <data name="MixerPrograms" xml:space="preserve"><value>Projramme</value></data>
+  <data name="MixerSystem" xml:space="preserve"><value>Systemtön</value></data>
+  <data name="MixerEmpty" xml:space="preserve"><value>Em Momang määt kei Projramm Ton.</value></data>
+  <data name="MixerMute" xml:space="preserve"><value>Ton us</value></data>
+  <data name="MixerMuteHint" xml:space="preserve"><value>Höksche = Ton us</value></data>
+  <data name="FeatureSound" xml:space="preserve"><value>Lautstärk un Usjavjerät</value></data>
+  <data name="RingEmpty" xml:space="preserve"><value>He es em Momang nix.</value></data>
+  <data name="ReadText" xml:space="preserve"><value>Tex vum Beldschirm lese</value></data>
+  <data name="ReadTextHint" xml:space="preserve"><value>Treck ene Rahme öm dä Tex. Esc bruch av.</value></data>
+  <data name="ReadTextDone" xml:space="preserve"><value>Kopeet: {0}</value></data>
+  <data name="ReadTextNone" xml:space="preserve"><value>Keine Tex erkannt.</value></data>
+  <data name="ReadTextFailed" xml:space="preserve"><value>De Texerkennung vun Windows fählt. Installeer se en Windows bei de Optione vun dinger Sproch.</value></data>
+  <data name="SeeThrough" xml:space="preserve"><value>Finster dorchsichtig maache</value></data>
+  <data name="SeeThroughFailed" xml:space="preserve"><value>Dat Finster lööt sich nit ändere. Miehstens läuf et als Administrator.</value></data>
+  <data name="SeeThroughReset" xml:space="preserve"><value>Alles wigger normal</value></data>
+  <data name="Desktops" xml:space="preserve"><value>Virtuelle Desktops</value></data>
+  <data name="DesktopName" xml:space="preserve"><value>Desktop {0}</value></data>
+  <data name="DesktopNew" xml:space="preserve"><value>Neue Desktop</value></data>
+  <data name="DesktopClose" xml:space="preserve"><value>Dä Desktop zomaache</value></data>
+  <data name="RuleDesktop" xml:space="preserve"><value>Virtuelle Desktop</value></data>
+  <data name="RuleDesktopHint" xml:space="preserve"><value>Name oder Nummer, mieh met ; trenne. Do sin: {0}</value></data>
+  <data name="FeatureTech" xml:space="preserve"><value>Technik (GitHub, Deenste, Ports, WSL, Docker, Git)</value></data>
+  <data name="GadgetSetup" xml:space="preserve"><value>Enrichte…</value></data>
+  <data name="ToolCancelled" xml:space="preserve"><value>Avjebroche</value></data>
+  <data name="GitHub" xml:space="preserve"><value>GitHub</value></data>
+  <data name="GitHubHint" xml:space="preserve"><value>Ei Projek je Reih, för e Beispill itmkoeln/GirAncora. Wann dä Ring opjeiht, weed api.github.com jefrog.</value></data>
+  <data name="GitHubToken" xml:space="preserve"><value>Eije Token (nor för private Projekte)</value></data>
+  <data name="GitHubTokenHint" xml:space="preserve"><value>Am beste ene Token nor för et Lese. Hä weed verschlößelt op däm PC jespeichert. Leer = kein Änderung, „-“ lösch en.</value></data>
+  <data name="GitHubEmpty" xml:space="preserve"><value>Kei jöltig Projek enjedrare.</value></data>
+  <data name="GitHubMissing" xml:space="preserve"><value>nit jefunge oder privat</value></data>
+  <data name="GitHubRunning" xml:space="preserve"><value>○ Bau läuf</value></data>
+  <data name="GitHubBuild" xml:space="preserve"><value>Bau</value></data>
+  <data name="GitHubIssues" xml:space="preserve"><value>{0} offe</value></data>
+  <data name="GitHubLimit" xml:space="preserve"><value>Ze vill Aanfroge, späder noch ens</value></data>
+  <data name="GitHubDenied" xml:space="preserve"><value>Token avjelehnt</value></data>
+  <data name="GitHubOffline" xml:space="preserve"><value>kein Antwoot</value></data>
+  <data name="Services" xml:space="preserve"><value>Windows-Deenste</value></data>
+  <data name="ServicesHint" xml:space="preserve"><value>Die Deenste kumme en dä Ring. Beim Starte un Stoppe frög Windows noh Administrator-Räächte.</value></data>
+  <data name="ServiceRunning" xml:space="preserve"><value>läuf, Klick stopp</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>steiht, Klick start</value></data>
+  <data name="ServiceBusy" xml:space="preserve"><value>wähßelt</value></data>
+  <data name="ServiceStarting" xml:space="preserve"><value>{0} start</value></data>
+  <data name="ServiceStopping" xml:space="preserve"><value>{0} hält aan</value></data>
+  <data name="NetInfo" xml:space="preserve"><value>Netz-Info</value></data>
+  <data name="NetComputer" xml:space="preserve"><value>Computername</value></data>
+  <data name="NetGateway" xml:space="preserve"><value>Router</value></data>
+  <data name="Ports" xml:space="preserve"><value>Belaate Ports</value></data>
+  <data name="PortsEmpty" xml:space="preserve"><value>Usser Windows waad kei Projramm op Verbindunge.</value></data>
+  <data name="WslEmpty" xml:space="preserve"><value>WSL es nit enjerich.</value></data>
+  <data name="DockerEmpty" xml:space="preserve"><value>Docker läuf nit oder hät kein Container.</value></data>
+  <data name="GitStatus" xml:space="preserve"><value>Git-Stand</value></data>
+  <data name="GitEmpty" xml:space="preserve"><value>Kei Git-Projek en de Projektorder</value></data>
+  <data name="GitChanged" xml:space="preserve"><value>{0} jeändert</value></data>
+  <data name="GitClean" xml:space="preserve"><value>sauber</value></data>
+  <data name="GroupTech" xml:space="preserve"><value>Technik</value></data>
+  <data name="GroupTools" xml:space="preserve"><value>Werkzüch</value></data>
+  <data name="FeatureTools" xml:space="preserve"><value>Werkzüch (Passwoot, QR-Code, Stoppuhr, Lupe, Ömrechner un mieh)</value></data>
+  <data name="Password" xml:space="preserve"><value>Passwoot-Maacher</value></data>
+  <data name="PasswordLength" xml:space="preserve"><value>Läng</value></data>
+  <data name="PasswordDigits" xml:space="preserve"><value>Zeffere</value></data>
+  <data name="PasswordSigns" xml:space="preserve"><value>Sonderzeiche</value></data>
+  <data name="PasswordClear" xml:space="preserve"><value>Kein ähnliche Zeiche (l, I, 1, O, 0)</value></data>
+  <data name="PasswordCopied" xml:space="preserve"><value>Kopeet, en 30 Sekunde widder fott</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>GirAncora speichert dat Passwoot nirjends un hält et us däm Verlauf vun der Zwescheavlage erus.</value></data>
+  <data name="QrCode" xml:space="preserve"><value>QR-Code</value></data>
+  <data name="QrText" xml:space="preserve"><value>Tex oder Link</value></data>
+  <data name="QrWifi" xml:space="preserve"><value>WLAN för Jäss</value></data>
+  <data name="QrWifiName" xml:space="preserve"><value>WLAN-Name</value></data>
+  <data name="QrWifiKey" xml:space="preserve"><value>WLAN-Schlössel (weed nit jespeichert)</value></data>
+  <data name="QrTooLong" xml:space="preserve"><value>Dä Tex es ze lang för ene QR-Code.</value></data>
+  <data name="QrSave" xml:space="preserve"><value>Als PNG speichere…</value></data>
+  <data name="Stopwatch" xml:space="preserve"><value>Stoppuhr</value></data>
+  <data name="StopwatchRound" xml:space="preserve"><value>Rund</value></data>
+  <data name="StopwatchReset" xml:space="preserve"><value>Op Null</value></data>
+  <data name="StopwatchPause" xml:space="preserve"><value>Paus</value></data>
+  <data name="TeaTimer" xml:space="preserve"><value>Tee un Köch</value></data>
+  <data name="TeaPresets" xml:space="preserve"><value>Jröne Tee 2; Schwatze Tee 4; Krüggertee 8; Weich Ei 5; Hatt Ei 10; Nudele 9; Pizza 12</value></data>
+  <data name="TeaHint" xml:space="preserve"><value>Ein Reih je Timer: Name un Minutte, för e Beispill „Ries 12“ oder „Espresso 0:25“.</value></data>
+  <data name="PowerTimer" xml:space="preserve"><value>Noh ener Zick usmaache</value></data>
+  <data name="PowerSleep" xml:space="preserve"><value>Schlofe läje</value></data>
+  <data name="PowerHibernate" xml:space="preserve"><value>Deefschlof</value></data>
+  <data name="PowerIn" xml:space="preserve"><value>En Minutte</value></data>
+  <data name="PowerAt" xml:space="preserve"><value>Öm</value></data>
+  <data name="PowerNone" xml:space="preserve"><value>Nix jeplant</value></data>
+  <data name="PowerLater" xml:space="preserve"><value>15 Minutte späder</value></data>
+  <data name="PowerHint" xml:space="preserve"><value>Ein Minutt vürher kanns do en enem Henwies avbreche. Projramme met unjespeicherter Arbeid halde et Usmaache op.</value></data>
+  <data name="Terminal" xml:space="preserve"><value>Flöck Terminal</value></data>
+  <data name="Magnifier" xml:space="preserve"><value>Beldschirm-Lupe</value></data>
+  <data name="Palette" xml:space="preserve"><value>Färvpalett</value></data>
+  <data name="PaletteHint" xml:space="preserve"><value>Klick kopeet en Färv un nimmp se als Hingerjrund, räächs als Schreffärv.</value></data>
+  <data name="PalettePick" xml:space="preserve"><value>Färv opnemme</value></data>
+  <data name="PaletteContrast" xml:space="preserve"><value>Kontrast {0} : 1, {1}</value></data>
+  <data name="PaletteLarge" xml:space="preserve"><value>nor för jroße Schreff</value></data>
+  <data name="PaletteWeak" xml:space="preserve"><value>ze schwach zom Lese</value></data>
+  <data name="Converter" xml:space="preserve"><value>Ömrechner</value></data>
+  <data name="ConverterUnits" xml:space="preserve"><value>Einheite</value></data>
+  <data name="ConverterKinds" xml:space="preserve"><value>Läng, Jeweech, Volume, Fläch, Tempo, Temperatur, Date, Zick, Drock, Energie, Leistung</value></data>
+  <data name="ConverterWeek" xml:space="preserve"><value>Kalenderwoch {0}, Dag {1} em Johr</value></data>
+  <data name="ConverterDays" xml:space="preserve"><value>Däch dozwesche: {0}</value></data>
+  <data name="ConverterCountry" xml:space="preserve"><value>Land un Vürwahl</value></data>
+  <data name="ConverterCountryHint" xml:space="preserve"><value>Land oder +49</value></data>
+  <data name="TextCount" xml:space="preserve"><value>Wööter un Zeiche zälle</value></data>
+  <data name="TextCountResult" xml:space="preserve"><value>{0} Wööter, {1} Zeiche, {2} ohne Leerzeiche, {3} Reihe, öm {4} Min zom Lese</value></data>
+  <data name="TextCountPaste" xml:space="preserve"><value>Enföje</value></data>
+  <data name="Subnet" xml:space="preserve"><value>Netz-Rechner</value></data>
+  <data name="SubnetHint" xml:space="preserve"><value>Adress met Läng oder Mask, för e Beispill 10.0.0.5/20 oder 10.0.0.5 255.255.240.0</value></data>
+  <data name="SubnetWrong" xml:space="preserve"><value>Kein jöltije IPv4-Adress met Netz</value></data>
+  <data name="SubnetNet" xml:space="preserve"><value>Netz</value></data>
+  <data name="SubnetMask" xml:space="preserve"><value>Mask</value></data>
+  <data name="SubnetWild" xml:space="preserve"><value>Wildcard</value></data>
+  <data name="SubnetFirst" xml:space="preserve"><value>Eetste</value></data>
+  <data name="SubnetLast" xml:space="preserve"><value>Letzte</value></data>
+  <data name="SubnetHosts" xml:space="preserve"><value>Hosts</value></data>
+  <data name="CheatSheet" xml:space="preserve"><value>Speckzeddel</value></data>
+  <data name="CheatHint" xml:space="preserve"><value>Taste un Notize je Projramm. Jeiht bei däm Projramm op, wat jrad vürre wor.</value></data>
+  <data name="CheatWindows" xml:space="preserve"><value>Win+E  Explorer; Win+D  Desktop zeije; Win+L  Avspärre; Win+I  Enstellunge; Win+V  Verlauf vun der Zwescheavlage; Win+Ömschalt+S  Beldschirmfoto; Win+Piel  Finster enraste; Win+Ömschalt+Piel  Finster op andere Monitor; Win+Tab  Taskansich; Win+Strg+Piel  Desktop wähßele; Win+P  Beldschirme; Win+.  Emojis; Win+X  Flöck-Menü; Strg+Ömschalt+Esc  Task-Manager; Alt+F4  Zomaache; F2  Ömbenenne</value></data>
+  <data name="GroupDay" xml:space="preserve"><value>Dag un Alldag</value></data>
+  <data name="FeatureDay" xml:space="preserve"><value>Dag un Alldag (Dagesüvverbleck, Jewohnheite, Friste, Pakete un mieh)</value></data>
+  <data name="DayOverview" xml:space="preserve"><value>Dagesüvverbleck</value></data>
+  <data name="DayEmpty" xml:space="preserve"><value>För hück steiht nix aan.</value></data>
+  <data name="DayAuto" xml:space="preserve"><value>Beim eetste Aanmelde am Dag zeije</value></data>
+  <data name="OwnBirthday" xml:space="preserve"><value>Alles Joode zom Jeboottsdag!</value></data>
+  <data name="OwnBirthdayText" xml:space="preserve"><value>GirAncora wönsch dir ene herrliche Dag.</value></data>
+  <data name="OwnBirthdayTell" xml:space="preserve"><value>Mir zom Jeboottsdag jrateleere</value></data>
+  <data name="WeekReview" xml:space="preserve"><value>Wocherückbleck</value></data>
+  <data name="WeekTasks" xml:space="preserve"><value>Opjave erledich: {0}</value></data>
+  <data name="WeekEvents" xml:space="preserve"><value>Termine: {0}</value></data>
+  <data name="WeekAuto" xml:space="preserve"><value>Friedags vun allein zeije</value></data>
+  <data name="DayRing" xml:space="preserve"><value>Dagesring</value></data>
+  <data name="Habits" xml:space="preserve"><value>Jewohnheite</value></data>
+  <data name="HabitsHint" xml:space="preserve"><value>Ein Jewohnheit je Reih, bes 12, för e Beispill „Spazeeregonn“ oder „Vokabele“.</value></data>
+  <data name="HabitsLive" xml:space="preserve"><value>{0} vun {1} hück</value></data>
+  <data name="HabitsStreak" xml:space="preserve"><value>{0} Däch hingerenein</value></data>
+  <data name="HabitsWeek" xml:space="preserve"><value>Letzte sibbe Däch</value></data>
+  <data name="WorkEnd" xml:space="preserve"><value>Fierovend</value></data>
+  <data name="WorkEndOn" xml:space="preserve"><value>Aan dä Fierovend erennere</value></data>
+  <data name="WorkEndLeft" xml:space="preserve"><value>noch {0}</value></data>
+  <data name="WorkEndNow" xml:space="preserve"><value>Fierovend, av noh Huus!</value></data>
+  <data name="WorkEndOpen" xml:space="preserve"><value>Hück noch offe: {0} Opjave. Morje es och noch ene Dag.</value></data>
+  <data name="WorkEndText" xml:space="preserve"><value>Ene schöne Ovend.</value></data>
+  <data name="Water" xml:space="preserve"><value>Wasser drinke</value></data>
+  <data name="WaterLive" xml:space="preserve"><value>{0} vun {1} Jlässer</value></data>
+  <data name="WaterDone" xml:space="preserve"><value>Jeschaff: {0} Jlässer</value></data>
+  <data name="WaterTime" xml:space="preserve"><value>Zick för e Jlas, bes jetz {0} vun {1}. Klick zällt et.</value></data>
+  <data name="WaterGoal" xml:space="preserve"><value>Jlässer am Dag</value></data>
+  <data name="WaterEvery" xml:space="preserve"><value>Noh Minutte erennere (0 = nie)</value></data>
+  <data name="Deadlines" xml:space="preserve"><value>Friste un Belege</value></data>
+  <data name="DeadlineHint" xml:space="preserve"><value>Verdräch, Abos, Jarantie: GirAncora erennert vürher, ene Dag dovür un am Dag selver.</value></data>
+  <data name="DeadlineName" xml:space="preserve"><value>Woför?</value></data>
+  <data name="DeadlineEnd" xml:space="preserve"><value>Eng</value></data>
+  <data name="DeadlineLeft" xml:space="preserve"><value>Noch</value></data>
+  <data name="DeadlineDays" xml:space="preserve"><value>{0} Däch</value></data>
+  <data name="DeadlineBefore" xml:space="preserve"><value>Däch vürher erennere</value></data>
+  <data name="DeadlineFile" xml:space="preserve"><value>Beleg…</value></data>
+  <data name="DeadlineOpen" xml:space="preserve"><value>Beleg zeije</value></data>
+  <data name="DeadlineGone" xml:space="preserve"><value>De Datei es fott.</value></data>
+  <data name="DeadlineAdd" xml:space="preserve"><value>Dobeidun</value></data>
+  <data name="Parcels" xml:space="preserve"><value>Pakete</value></data>
+  <data name="ParcelsHint" xml:space="preserve"><value>Je Reih Deens, Nummer un wann do wells ene Name, för e Beispill „DHL 00340434161094 Schohn“. Klick määt de Sigg vum Deens op; GirAncora selver frög nix av. Deenste: {0}</value></data>
+  <data name="Flashcards" xml:space="preserve"><value>Lihrkaate</value></data>
+  <data name="FlashcardsHint" xml:space="preserve"><value>Ein Reih je Kaat: Frog = Antwoot, för e Beispill „dä Anker = l’ancora“.</value></data>
+  <data name="FlashcardTurn" xml:space="preserve"><value>Ömdrihe</value></data>
+  <data name="FlashcardYes" xml:space="preserve"><value>Jewoss</value></data>
+  <data name="FlashcardNo" xml:space="preserve"><value>Nit jewoss</value></data>
+  <data name="FlashcardsNone" xml:space="preserve"><value>Noch kein Kaate. Schriev se unger „Enrichte“ eren.</value></data>
+  <data name="FlashcardsDone" xml:space="preserve"><value>Fädich för hück.</value></data>
+  <data name="FlashcardsLeft" xml:space="preserve"><value>hück noch {0}, zosamme {1}</value></data>
+  <data name="Budget" xml:space="preserve"><value>Huushaldsboch</value></data>
+  <data name="BudgetAmount" xml:space="preserve"><value>Betrach</value></data>
+  <data name="BudgetWhat" xml:space="preserve"><value>Woför</value></data>
+  <data name="BudgetOut" xml:space="preserve"><value>Usjav</value></data>
+  <data name="BudgetIn" xml:space="preserve"><value>Ennahm</value></data>
+  <data name="BudgetSum" xml:space="preserve"><value>Ennahme {0}, Usjave {1}, üvverich {2}</value></data>
+  <data name="StudyTime" xml:space="preserve"><value>Lihrzick</value></data>
+  <data name="StudyHint" xml:space="preserve"><value>Fach ussöke oder entippe, dann starte.</value></data>
+  <data name="StudyDefault" xml:space="preserve"><value>Am Liere</value></data>
+  <data name="StudyStop" xml:space="preserve"><value>Ophühre</value></data>
+  <data name="StudySum" xml:space="preserve"><value>hück {0}, Woch {1}</value></data>
+  <data name="Shopping" xml:space="preserve"><value>Enkaufszeddel</value></data>
+  <data name="ShoppingHint" xml:space="preserve"><value>Ein Reih je Stöck. De Liss steiht och bei dinge Opjave; läg se em Dateorder oder en Nextcloud aan, för se zo deile.</value></data>
+  <data name="ShoppingAdd" xml:space="preserve"><value>Dobeidun…</value></data>
+  <data name="Advent" xml:space="preserve"><value>Adventskalender</value></data>
+  <data name="AdventEarly" xml:space="preserve"><value>Noch nit!</value></data>
+  <data name="AdventHint" xml:space="preserve"><value>Ei Döörche am Dag; verpasste darfs do nohholle.</value></data>
+  <data name="AdventWait" xml:space="preserve"><value>Noch {0} Däch bes zom eetste Döörche.</value></data>
+  <data name="BatteryCare" xml:space="preserve"><value>Akku-Fleech</value></data>
+  <data name="BatteryCareOn" xml:space="preserve"><value>Bescheid sage bei 80 % un bei 20 %</value></data>
+  <data name="BatteryCareHint" xml:space="preserve"><value>Zwesche 20 un 80 % weed ene Akku am langksamste alt.</value></data>
+  <data name="BatteryCareFull" xml:space="preserve"><value>{0} % jelade, dä Stecker kann erus.</value></data>
+  <data name="BatteryCareLow" xml:space="preserve"><value>Nor noch {0} %, bess lade.</value></data>
+  <data name="BatteryCareReport" xml:space="preserve"><value>Windows-Bereech opmaache</value></data>
+  <data name="BatteryCareNone" xml:space="preserve"><value>Dä PC hät keine Akku.</value></data>
+  <data name="GroupPresent" xml:space="preserve"><value>Vürföhre un Bedeenung</value></data>
+  <data name="FeaturePresent" xml:space="preserve"><value>Vürföhre un Bedeenung (Vürföhrmodus, Mole, Scheinwerfer, Schaltere un mieh)</value></data>
+  <data name="Presenting" xml:space="preserve"><value>Vürföhrmodus</value></data>
+  <data name="PresentingOn" xml:space="preserve"><value>Termine, Opjave, Zeddele un Henwiese sin verstoche.</value></data>
+  <data name="PresentingOff" xml:space="preserve"><value>Alles es widder zo sinn.</value></data>
+  <data name="ShowKeys" xml:space="preserve"><value>Taste zeije</value></data>
+  <data name="ShowKeysOn" xml:space="preserve"><value>Nor Tastekombinatione weede jezeich, nie jetippte Tex.</value></data>
+  <data name="Sketch" xml:space="preserve"><value>Op dä Beldschirm mole</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>Trecke molt, met Ömschalt weed et ene Piel. 1–5 Färv, + un - Breid, Röcktast nimmp dä letzte Strech fott, Strg+C kopeet, Esc hürt op</value></data>
+  <data name="Spotlight" xml:space="preserve"><value>Scheinwerfer</value></data>
+  <data name="PointerHalo" xml:space="preserve"><value>Muuszeijer erusstelle</value></data>
+  <data name="BigCountdown" xml:space="preserve"><value>Jroße Countdown</value></data>
+  <data name="BigCountdownText" xml:space="preserve"><value>Tex drunger, z. B. „Mer sin jlich widder do“</value></data>
+  <data name="Signs" xml:space="preserve"><value>Sonderzeiche</value></data>
+  <data name="SignsHint" xml:space="preserve"><value>Met Leerzeiche oder Reihe jetrennt. Klick em Ring kopeet.</value></data>
+  <data name="Switches" xml:space="preserve"><value>Schaltere</value></data>
+  <data name="SwitchDark" xml:space="preserve"><value>Dunkelmodus vun Windows</value></data>
+  <data name="SwitchAwake" xml:space="preserve"><value>PC waach halde</value></data>
+  <data name="SwitchCaps" xml:space="preserve"><value>Fasstelltast melde</value></data>
+  <data name="CapsOn" xml:space="preserve"><value>Fasstelltast aan</value></data>
+  <data name="CapsOff" xml:space="preserve"><value>Fasstelltast us</value></data>
+  <data name="Panic" xml:space="preserve"><value>Nutknopp</value></data>
+  <data name="GuestMode" xml:space="preserve"><value>Jassmodus</value></data>
+  <data name="GuestNone" xml:space="preserve"><value>Eets Bildcher erläuve: räächs op e Bildche, „Em Jassmodus zeije“.</value></data>
+  <data name="GuestAllow" xml:space="preserve"><value>Em Jassmodus zeije</value></data>
+  <data name="GuestEnter" xml:space="preserve"><value>Jassmodus aanmaache</value></data>
+  <data name="GuestLeave" xml:space="preserve"><value>Jassmodus verlooße</value></data>
+  <data name="GuestOn" xml:space="preserve"><value>Jassmodus aan</value></data>
+  <data name="GuestOff" xml:space="preserve"><value>Jassmodus us</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Jrupp avspärre</value></data>
+  <data name="LockOpen" xml:space="preserve"><value>Jrupp „{0}“ opmaache</value></data>
+  <data name="DockLocked" xml:space="preserve"><value>Dock fassmaache: Nix verschüb sich us Versinn</value></data>
+  <data name="FlickLaunch" xml:space="preserve"><value>Met der räächte Tast vun der Medde op e Bildche trecke start et</value></data>
+  <data name="DwellClick" xml:space="preserve"><value>Verwiel-Klick noh Zehntelsekunde (0 = us)</value></data>
+  <data name="Running" xml:space="preserve"><value>Laufende Projramme</value></data>
+  <data name="RunningEmpty" xml:space="preserve"><value>Et läuf kei Projramm met Finster.</value></data>
+  <data name="Browsers" xml:space="preserve"><value>Browser un Profile</value></data>
+  <data name="BrowsersEmpty" xml:space="preserve"><value>Keine bekannte Browser jefunge.</value></data>
+  <data name="Templates" xml:space="preserve"><value>Dateivürlage</value></data>
+  <data name="TemplatesHint" xml:space="preserve"><value>Order met de Vürlage ussöke</value></data>
+  <data name="TemplatesEmpty" xml:space="preserve"><value>Dä Vürlageorder es leer.</value></data>
+  <data name="ClosedApps" xml:space="preserve"><value>Zoletz zojemaat</value></data>
+  <data name="ClosedAppsEmpty" xml:space="preserve"><value>Et wood noch nix zojemaat.</value></data>
+  <data name="OfficeRecent" xml:space="preserve"><value>Letzte Office-Dateie</value></data>
+  <data name="OfficeRecentEmpty" xml:space="preserve"><value>Kein Office-Dateie jefunge.</value></data>
+  <data name="MailDraft" xml:space="preserve"><value>Mail-Entworf</value></data>
+  <data name="MailDraftHint" xml:space="preserve"><value>Je Reih: Name; Adress; Betreff; Tex. Klick määt dä Entworf en dingem Mailprojramm op.</value></data>
+  <data name="SendKeys" xml:space="preserve"><value>Tastekombinatione schecke</value></data>
+  <data name="SendKeysHint" xml:space="preserve"><value>Je Reih Name = Taste, för e Beispill „Neue Tab = Strg+T“. De Taste jonn aan dat Projramm, wat vürre es.</value></data>
+  <data name="ItemMore" xml:space="preserve"><value>Mieh Eijeschafte</value></data>
+  <data name="ItemMoreMenu" xml:space="preserve"><value>Mieh Eijeschafte…</value></data>
+  <data name="ItemMoreHint" xml:space="preserve"><value>Ziele sin Projramme, Dateie, Order oder Webadresse. Leer = wie bes jetz.</value></data>
+  <data name="CtrlTarget" xml:space="preserve"><value>Strg+Klick määt op</value></data>
+  <data name="MiddleTarget" xml:space="preserve"><value>Meddelklick määt op</value></data>
+  <data name="BadgeSign" xml:space="preserve"><value>Zeiche om Bildche</value></data>
+  <data name="BrowserFor" xml:space="preserve"><value>Opmaache met</value></data>
+  <data name="BrowserDefault" xml:space="preserve"><value>Standard-Browser</value></data>
+  <data name="AsUser" xml:space="preserve"><value>Als andere Benotzer starte</value></data>
+  <data name="AsList" xml:space="preserve"><value>Als Liss opmaache</value></data>
+  <data name="GroupTint" xml:space="preserve"><value>Färv vun der Jrupp</value></data>
+  <data name="TintNone" xml:space="preserve"><value>Kein</value></data>
+  <data name="GapMenu" xml:space="preserve"><value>Trennstrech</value></data>
+  <data name="GapLine" xml:space="preserve"><value>Strech zeije</value></data>
+  <data name="TemplateMenu" xml:space="preserve"><value>Neu Dock us Vürlag</value></data>
+  <data name="TemplateDone" xml:space="preserve"><value>Dock „{0}“ aanjelaat</value></data>
+  <data name="TemplateOffice" xml:space="preserve"><value>Büro</value></data>
+  <data name="TemplateAdmin" xml:space="preserve"><value>Verwaldung</value></data>
+  <data name="TemplateDev" xml:space="preserve"><value>Entwicklung</value></data>
+  <data name="TemplateSchool" xml:space="preserve"><value>Schull un Studium</value></data>
+  <data name="TemplateShow" xml:space="preserve"><value>Vürföhre</value></data>
+  <data name="TemplateManage" xml:space="preserve"><value>Computerverwaldung</value></data>
+  <data name="ShapeHoneycomb" xml:space="preserve"><value>Honnigwab</value></data>
+  <data name="ShapeSquare" xml:space="preserve"><value>Quadrat</value></data>
+  <data name="ShapeQuarter" xml:space="preserve"><value>Veedelkreis</value></data>
+  <data name="ShapeBar" xml:space="preserve"><value>Liss</value></data>
+  <data name="HubTask" xml:space="preserve"><value>Nächs Opjav en der Medde</value></data>
+  <data name="HubClick" xml:space="preserve"><value>Klick op de Medde</value></data>
+  <data name="HubClickAuto" xml:space="preserve"><value>Wie bes jetz (määt zo oder sök)</value></data>
+  <data name="HubClickSettings" xml:space="preserve"><value>Enstellunge opmaache</value></data>
+  <data name="HubWheel" xml:space="preserve"><value>Muusradd üvver der Medde</value></data>
+  <data name="HubWheelRotate" xml:space="preserve"><value>Dock drihe</value></data>
+  <data name="HubWheelVolume" xml:space="preserve"><value>Lautstärk</value></data>
+  <data name="HubImage" xml:space="preserve"><value>Eije Beld en der Medde</value></data>
+  <data name="GroupHover" xml:space="preserve"><value>Jruppe opmaache, wann de Muus drop stonn bliev</value></data>
+  <data name="NetSpeed" xml:space="preserve"><value>Internet-Tempo</value></data>
+  <data name="SpeedStart" xml:space="preserve"><value>Messe</value></data>
+  <data name="SpeedHint" xml:space="preserve"><value>Miss dä Download vun GitHub, hühstens 50 MB je Mol. Nor et Erjebnis weed jespeichert.</value></data>
+  <data name="ScreenTime" xml:space="preserve"><value>Beldschirmzick</value></data>
+  <data name="ScreenTimeOn" xml:space="preserve"><value>Beldschirmzick zälle</value></data>
+  <data name="ScreenTimeClear" xml:space="preserve"><value>Alles lösche</value></data>
+  <data name="ScreenTimeHint" xml:space="preserve"><value>Zällt nor, wat för e Projramm vürre es, esu lang do jet määs. De Zahle blieve 60 Däch op däm PC.</value></data>
+  <data name="SunMoon" xml:space="preserve"><value>Sonn un Mond</value></data>
+  <data name="MoonPhases" xml:space="preserve"><value>Neumond, zonemmende Sichel, eetste Veedel, zonemmende Mond, Vollmond, avnemmende Mond, letzte Veedel, avnemmende Sichel</value></data>
+  <data name="MoonLit" xml:space="preserve"><value>{0} % em Leech</value></data>
+  <data name="MoonFull" xml:space="preserve"><value>Vollmond am {0}</value></data>
+  <data name="MoonNew" xml:space="preserve"><value>Neumond am {0}</value></data>
+  <data name="SunNoPlace" xml:space="preserve"><value>För de Sonn bruch et ene Oot: Enstellunge &gt; Wedder, Kalender.</value></data>
+  <data name="SunNever" xml:space="preserve"><value>Hück jeiht de Sonn he nit op oder unger.</value></data>
+  <data name="SunTimes" xml:space="preserve"><value>Sonneopjang {0}, Sonneungerjang {1}, Dagesläng {2}</value></data>
+  <data name="SunLonger" xml:space="preserve"><value>Morje {0} Minutte länger hell</value></data>
+  <data name="SunShorter" xml:space="preserve"><value>Morje {0} Minutte kööter hell</value></data>
+  <data name="Pollen" xml:space="preserve"><value>Polle (Deutschland)</value></data>
+  <data name="PollenKinds" xml:space="preserve"><value>Hasel, Erl, Esch, Birk, Jräser, Rogge, Beifoß, Ambrosia</value></data>
+  <data name="PollenLevels" xml:space="preserve"><value>kein, ärch winnich, winnich, winnich bes meddel, meddel, meddel bes huh, huh</value></data>
+  <data name="PollenSource" xml:space="preserve"><value>Quell: Deutscher Wetterdienst (CC BY 4.0). De Jäjend bliev op däm PC.</value></data>
+  <data name="Rates" xml:space="preserve"><value>Wähßelkurse</value></data>
+  <data name="RatesSource" xml:space="preserve"><value>Referenzkurse vun der Europäische Zentralbank, 90 Däch, eimol je Werkdag</value></data>
+  <data name="RainRadar" xml:space="preserve"><value>Rähnradar (Deutschland)</value></data>
+  <data name="RadarAhead" xml:space="preserve"><value>Vürhersach</value></data>
+  <data name="RadarSource" xml:space="preserve"><value>Quell: Deutscher Wetterdienst (CC BY 4.0). Janz Deutschland weed jelade, dinge Oot weed nit jescheck.</value></data>
+  <data name="WeatherPlaces" xml:space="preserve"><value>Wedder woanders</value></data>
+  <data name="WeatherPlacesHint" xml:space="preserve"><value>Eine Oot je Reih, för e Beispill Lissabon. De Ööt, op öm 1 km jerundt, jonn aan MET Norway, wann do dä Ring opmääs.</value></data>
+  <data name="WeatherPlacesNone" xml:space="preserve"><value>Keine vun de Ööt es bekannt.</value></data>
+  <data name="FeatureMedia" xml:space="preserve"><value>Medie (Spille, Radio, Enschlof-Timer, Sprochmemo, OBS)</value></data>
+  <data name="Games" xml:space="preserve"><value>Spille</value></data>
+  <data name="GamesEmpty" xml:space="preserve"><value>Kein Spille vun Steam, Epic oder GOG jefunge.</value></data>
+  <data name="Radio" xml:space="preserve"><value>Internetradio</value></data>
+  <data name="RadioHint" xml:space="preserve"><value>Je Reih Name = Adress vum Sender (http oder https, för e Beispill ene MP3-Stream).</value></data>
+  <data name="RadioStop" xml:space="preserve"><value>Usmaache</value></data>
+  <data name="RadioFailed" xml:space="preserve"><value>Dä Sender lööt sich nit avspille.</value></data>
+  <data name="SleepTimer" xml:space="preserve"><value>Enschlof-Timer</value></data>
+  <data name="SleepMinutes" xml:space="preserve"><value>{0} Minutte</value></data>
+  <data name="SleepSet" xml:space="preserve"><value>Musik us en {0} Minutte</value></data>
+  <data name="VoiceMemo" xml:space="preserve"><value>Sprochmemo</value></data>
+  <data name="MemoFolder" xml:space="preserve"><value>Sprochmemos</value></data>
+  <data name="MemoOn" xml:space="preserve"><value>Opnahm läuf, noch ene Klick speichert.</value></data>
+  <data name="MemoFailed" xml:space="preserve"><value>Kei Mikrofon oder Zojang jespärrt</value></data>
+  <data name="ObsHint" xml:space="preserve"><value>Adress vun OBS. En OBS aanmaache unger Werkzeuge &gt; WebSocket-Servereinstellungen.</value></data>
+  <data name="ObsPassword" xml:space="preserve"><value>Server-Passwoot</value></data>
+  <data name="ObsPasswordHint" xml:space="preserve"><value>Verschlößelt op däm PC jespeichert. „-“ lösch et.</value></data>
+  <data name="ObsEmpty" xml:space="preserve"><value>OBS Studio antwoot nit.</value></data>
+  <data name="ObsRecord" xml:space="preserve"><value>Opnahm</value></data>
+  <data name="ObsStream" xml:space="preserve"><value>Stream</value></data>
+  <data name="LiveMusic" xml:space="preserve"><value>Musik sinn</value></data>
+  <data name="LiveCover" xml:space="preserve"><value>Plaatecover</value></data>
+  <data name="NoteCheck" xml:space="preserve"><value>Hökliss</value></data>
+  <data name="NotePicture" xml:space="preserve"><value>Beld enföje…</value></data>
+  <data name="NotePictureDrop" xml:space="preserve"><value>Beld fottdun</value></data>
+  <data name="NoteProgram" xml:space="preserve"><value>Nor met {0} zeije</value></data>
+  <data name="FeatureSafety" xml:space="preserve"><value>Secherheit un Üvverbleck (Kamera, Secherheits-Check, eije Verbindunge)</value></data>
+  <data name="CameraMic" xml:space="preserve"><value>Kamera un Mikrofon</value></data>
+  <data name="Camera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="Microphone" xml:space="preserve"><value>Mikrofon</value></data>
+  <data name="CameraUsed" xml:space="preserve"><value>{0} bruch de Kamera</value></data>
+  <data name="MicUsed" xml:space="preserve"><value>{0} bruch et Mikrofon</value></data>
+  <data name="CaptureNone" xml:space="preserve"><value>Keiner hürt oder luurt met</value></data>
+  <data name="CaptureNow" xml:space="preserve"><value>jrad</value></data>
+  <data name="MicOn" xml:space="preserve"><value>Mikrofon aan</value></data>
+  <data name="MicOff" xml:space="preserve"><value>Mikrofon stomm</value></data>
+  <data name="SecurityCheck" xml:space="preserve"><value>Secherheits-Check</value></data>
+  <data name="CheckBad" xml:space="preserve"><value>bess prööfe</value></data>
+  <data name="CheckUnknown" xml:space="preserve"><value>kein Aanjav</value></data>
+  <data name="CheckVirus" xml:space="preserve"><value>Virenschotz</value></data>
+  <data name="CheckFirewall" xml:space="preserve"><value>Firewall</value></data>
+  <data name="CheckUpdates" xml:space="preserve"><value>Windows-Updates</value></data>
+  <data name="CheckUac" xml:space="preserve"><value>Benotzerkontenstüürung</value></data>
+  <data name="CheckDisk" xml:space="preserve"><value>Verschlößelt Laufwerk</value></data>
+  <data name="CheckSecureBoot" xml:space="preserve"><value>Secure Boot</value></data>
+  <data name="CheckHint" xml:space="preserve"><value>GirAncora zeich nor, wat Windows selver meldt, un ändert nix.</value></data>
+  <data name="NetLog" xml:space="preserve"><value>Eije Verbindunge</value></data>
+  <data name="NetLogHint" xml:space="preserve"><value>Jede Webserver, met däm GirAncora zick däm Start Kontak hat. Netzlaufwerke un de koote Prööfung vun dinge Server sin nit dobei.</value></data>
+  <data name="NetLogEmpty" xml:space="preserve"><value>Kein Verbindung zick däm Start.</value></data>
+  <data name="UsageStats" xml:space="preserve"><value>Nutzung</value></data>
+  <data name="UsageNone" xml:space="preserve"><value>Noch nix jezallt. Doför moß dat Bildche „Et miehste jebruch“ en enem Dock sin.</value></data>
+  <data name="UsageHint" xml:space="preserve"><value>Starts us em Dock; ählere zälle met der Zick winnijer. Bliev op däm PC.</value></data>
+  <data name="DockPicture" xml:space="preserve"><value>Dock als Beld kopeere</value></data>
+  <data name="DockPictureDone" xml:space="preserve"><value>Beld en der Zwescheavlage</value></data>
+  <data name="DockPrint" xml:space="preserve"><value>Dock drucke</value></data>
+  <data name="SafeStartQuestion" xml:space="preserve"><value>GirAncora es vör koot avjestürz. Et Ussinn op dä Aanfang zeröcksetze? Ding Bildcher un Docks blieve.</value></data>
+  <data name="IconMaker" xml:space="preserve"><value>Bildche entwerfe</value></data>
+  <data name="IconMakerMenu" xml:space="preserve"><value>Bildche entwerfe…</value></data>
+  <data name="IconSign" xml:space="preserve"><value>Zeiche oder Emoji</value></data>
+  <data name="IconForm" xml:space="preserve"><value>Form</value></data>
+  <data name="IconColors" xml:space="preserve"><value>Färve</value></data>
+  <data name="IconInk" xml:space="preserve"><value>Schreffärv</value></data>
+  <data name="IconRound" xml:space="preserve"><value>Rund</value></data>
+  <data name="IconBare" xml:space="preserve"><value>Nor Zeiche</value></data>
+  <data name="Swing" xml:space="preserve"><value>Dock schwingk beim Schuve</value></data>
+  <data name="Orbit" xml:space="preserve"><value>Bildcher kreise en Rauh öm de Medde</value></data>
+  <data name="HandCursor" xml:space="preserve"><value>Handzeijer üvver Bildcher</value></data>
+  <data name="SoundFolder" xml:space="preserve"><value>Eije Tön</value></data>
+  <data name="SoundFolderPick" xml:space="preserve"><value>Order ussöke…</value></data>
+  <data name="SoundFolderHint" xml:space="preserve"><value>Order met open.wav, close.wav, click.wav, turn.wav, timer.wav, start.wav</value></data>
+  <data name="FeaturePlaces" xml:space="preserve"><value>Doheim, Firma, ungerwächs (FRITZ!Box, Selvshölp, WLAN, Oplösung)</value></data>
+  <data name="FritzOpen" xml:space="preserve"><value>Bovverfläch opmaache</value></data>
+  <data name="FritzHint" xml:space="preserve"><value>Nor de FRITZ!Box en dingem Heimnetz (fritz.box) weed jefrog, ohne Passwoot.</value></data>
+  <data name="FritzOnline" xml:space="preserve"><value>met em Internet verbunge</value></data>
+  <data name="FritzOffline" xml:space="preserve"><value>nit verbunge</value></data>
+  <data name="FritzSince" xml:space="preserve"><value>zick {0} Däch, {1} Std, {2} Min</value></data>
+  <data name="FritzMissing" xml:space="preserve"><value>Kein FRITZ!Box jefunge, oder „Statusinformationen über UPnP“ es do us.</value></data>
+  <data name="HelpDesk" xml:space="preserve"><value>Selvshölp</value></data>
+  <data name="HelpProfile" xml:space="preserve"><value>PC-Steckbreef kopeere</value></data>
+  <data name="HelpProfileDone" xml:space="preserve"><value>Steckbreef en der Zwescheavlage</value></data>
+  <data name="HelpDrives" xml:space="preserve"><value>Netzlaufwerke neu verbinge</value></data>
+  <data name="HelpDrivesNone" xml:space="preserve"><value>Kein Netzlaufwerke enjerich</value></data>
+  <data name="HelpDrivesDone" xml:space="preserve"><value>{0} vun {1} Laufwerke verbunge</value></data>
+  <data name="HelpPolicy" xml:space="preserve"><value>Richtlinnije aktualiseere</value></data>
+  <data name="HelpPolicyDone" xml:space="preserve"><value>Richtlinnije sin aktuell</value></data>
+  <data name="HelpPolicyFailed" xml:space="preserve"><value>De Richtlinnije leeße sich nit aktualiseere.</value></data>
+  <data name="HelpPassword" xml:space="preserve"><value>Wann läuf ming Passwoot av?</value></data>
+  <data name="HelpPasswordLocal" xml:space="preserve"><value>Dat Konto jehürt zo kein Domän.</value></data>
+  <data name="HelpPasswordNever" xml:space="preserve"><value>Dat Passwoot läuf nit av.</value></data>
+  <data name="HelpPasswordUntil" xml:space="preserve"><value>Jöltich bes {0}, noch {1} Däch</value></data>
+  <data name="HelpPrinters" xml:space="preserve"><value>Drucker</value></data>
+  <data name="HelpNet" xml:space="preserve"><value>Netz-Stand</value></data>
+  <data name="HelpRemote" xml:space="preserve"><value>Remotehölp</value></data>
+  <data name="HelpUser" xml:space="preserve"><value>Benotzer</value></data>
+  <data name="HelpModel" xml:space="preserve"><value>Jerät</value></data>
+  <data name="HelpFree" xml:space="preserve"><value>{0} vun {1} GB frei</value></data>
+  <data name="HelpScreen" xml:space="preserve"><value>Beldschirm</value></data>
+  <data name="HelpUptime" xml:space="preserve"><value>Aan zick</value></data>
+  <data name="Announcements" xml:space="preserve"><value>Meldunge</value></data>
+  <data name="AnnounceHint" xml:space="preserve"><value>Pad oder https-Adress vun ener Texdatei, för e Beispill met EDV-Stürunge un Termine. GirAncora luurt all zehn Minutte un meldt Neues.</value></data>
+  <data name="AnnounceNone" xml:space="preserve"><value>Kein Meldunge</value></data>
+  <data name="AnnounceNoText" xml:space="preserve"><value>Unger der Adress litt en Webbsigg un kein Texdatei.</value></data>
+  <data name="WifiProfiles" xml:space="preserve"><value>Bekannte WLANs</value></data>
+  <data name="WifiEmpty" xml:space="preserve"><value>Kei WLAN-Jerät oder kein bekannte Netze</value></data>
+  <data name="WifiJoining" xml:space="preserve"><value>Verbing met {0}</value></data>
+  <data name="Commute" xml:space="preserve"><value>Wäch met Verkehr</value></data>
+  <data name="CommuteHint" xml:space="preserve"><value>Je Reih Name = Start &gt; Ziel, för e Beispill „Arbeid = Kölle &gt; Bonn“. Klick määt Google Maps em Browser op.</value></data>
+  <data name="ScreenMode" xml:space="preserve"><value>Oplösung un Beldrate</value></data>
+  <data name="ScreenModeKeep" xml:space="preserve"><value>Die Enstellung behalde? Zeröck en {0} Sekunde.</value></data>
+  <data name="ScreenModeYes" xml:space="preserve"><value>Behalde</value></data>
+  <data name="ScreenModeFailed" xml:space="preserve"><value>Dat kann dä Monitor nit.</value></data>
+  <data name="StateTravel" xml:space="preserve"><value>Reismodus (spart Strom)</value></data>
+  <data name="StateSaveLow" xml:space="preserve"><value>Unger 20 % Akku spare</value></data>
+  <data name="StateLiving" xml:space="preserve"><value>Wonnzemmer-Aansich (jroß)</value></data>
+  <data name="StateOffline" xml:space="preserve"><value>Offline melde</value></data>
+  <data name="OfflineNow" xml:space="preserve"><value>Kei Netz</value></data>
+  <data name="OnlineAgain" xml:space="preserve"><value>Widder online</value></data>
+  <data name="ServerPause" xml:space="preserve"><value>Wartung: 4 Stund nit prööfe</value></data>
+  <data name="RdpView" xml:space="preserve"><value>Aanzeich vun der Verbindung</value></data>
+  <data name="RdpDefault" xml:space="preserve"><value>Wie en Windows</value></data>
+  <data name="RdpFull" xml:space="preserve"><value>Vollbeld</value></data>
+  <data name="RdpAll" xml:space="preserve"><value>All Monitore</value></data>
+  <data name="LeftHanded" xml:space="preserve"><value>Linkshänder: Finster links vum Dock opmaache</value></data>
+  <data name="LabelPercent" xml:space="preserve"><value>Jröße vun der Beschreftung (%)</value></data>
+  <data name="FeatureDesk" xml:space="preserve"><value>Henwiese un Bespreechunge</value></data>
+  <data name="NoticeLog" xml:space="preserve"><value>Henwies-Verlauf</value></data>
+  <data name="NoticeNew" xml:space="preserve"><value>{0} neu</value></data>
+  <data name="NoticeLater" xml:space="preserve"><value>En 15 Minutte</value></data>
+  <data name="NoticeAgain" xml:space="preserve"><value>Kütt en 15 Minutte widder</value></data>
+  <data name="NoticeHint" xml:space="preserve"><value>Henwiese vun GirAncora zick däm Start. Die vun andere Projramme darf nor Windows selver lese.</value></data>
+  <data name="OwnNotices" xml:space="preserve"><value>Henwiese em Stil vum Dock zeije</value></data>
+  <data name="Meeting" xml:space="preserve"><value>Bespreechung</value></data>
+  <data name="MeetingIn" xml:space="preserve"><value>en {0} Min</value></data>
+  <data name="MeetingNone" xml:space="preserve"><value>Kei Termin met Uhrzick en Sich.</value></data>
+  <data name="MeetingNote" xml:space="preserve"><value>Zeddel aanläje</value></data>
+  <data name="MeetingAuto" xml:space="preserve"><value>Vun allein</value></data>
+  <data name="MeetingLayout" xml:space="preserve"><value>5 Minutte vürher ordne</value></data>
+  <data name="MeetingNoLayout" xml:space="preserve"><value>Kein Aanordnung</value></data>
+  <data name="MeetingHide" xml:space="preserve"><value>Vürföhrmodus bei Online-Termine</value></data>
+  <data name="MeetingGap" xml:space="preserve"><value>Warne, wann Termine ohne Paus op enein folje</value></data>
+  <data name="MeetingTight" xml:space="preserve"><value>Donoh kaum Paus</value></data>
+  <data name="MeetingTightText" xml:space="preserve"><value>Eng {0}, nächste öm {1}: {2}</value></data>
+  <data name="SnapZones" xml:space="preserve"><value>Finster aanordne</value></data>
+  <data name="ZoneLeft" xml:space="preserve"><value>Linke Hälft</value></data>
+  <data name="ZoneRight" xml:space="preserve"><value>Räächte Hälft</value></data>
+  <data name="ZoneThird1" xml:space="preserve"><value>Linkes Drittel</value></data>
+  <data name="ZoneThird2" xml:space="preserve"><value>Meddelstes Drittel</value></data>
+  <data name="ZoneThird3" xml:space="preserve"><value>Räächtes Drittel</value></data>
+  <data name="ZoneMiddle" xml:space="preserve"><value>Medde</value></data>
+  <data name="ZoneTop" xml:space="preserve"><value>Bovve</value></data>
+  <data name="ZoneBottom" xml:space="preserve"><value>Unge</value></data>
+  <data name="ZoneTile" xml:space="preserve"><value>All nevvenein</value></data>
+  <data name="ZoneStack" xml:space="preserve"><value>All üvverenein</value></data>
+  <data name="ZoneBack" xml:space="preserve"><value>Vürrije Aanordnung</value></data>
+  <data name="CopyPath" xml:space="preserve"><value>Pad kopeere</value></data>
+  <data name="Checksum" xml:space="preserve"><value>Prööfsumm</value></data>
+  <data name="ChecksumDone" xml:space="preserve"><value>SHA-256 kopeet</value></data>
+  <data name="ChecksumCompare" xml:space="preserve"><value>Verjliche met…</value></data>
+  <data name="ChecksumSame" xml:space="preserve"><value>stemmp</value></data>
+  <data name="ChecksumDifferent" xml:space="preserve"><value>stemmp nit</value></data>
+  <data name="MailFiles" xml:space="preserve"><value>Per Mail schecke</value></data>
+  <data name="MailFilesPaste" xml:space="preserve"><value>De Dateie sin en der Zwescheavlage: En der neue Mail met Strg+V aanhange.</value></data>
+  <data name="PdfTool" xml:space="preserve"><value>PDF zosammeföje un deile</value></data>
+  <data name="PdfHint" xml:space="preserve"><value>PDF-Dateie he hin oder op dat Bildche trecke. Alles passeet op däm PC, de Orijinale blieve, wie se sin.</value></data>
+  <data name="PdfMerge" xml:space="preserve"><value>All zosammeföje…</value></data>
+  <data name="PdfPages" xml:space="preserve"><value>Sigge</value></data>
+  <data name="PdfTake" xml:space="preserve"><value>Erusnemme…</value></data>
+  <data name="PdfLocked" xml:space="preserve"><value>De PDF-Datei es met Passwoot jeschötz.</value></data>
+  <data name="PdfBroken" xml:space="preserve"><value>De PDF-Datei es kapott, oder et jitt die Sigge nit.</value></data>
+  <data name="DoorUnknown" xml:space="preserve"><value>Dä Befähl kenn ich nit</value></data>
+  <data name="DoorMissing" xml:space="preserve"><value>Nit em Dock: {0}</value></data>
+  <data name="DoorQuestion" xml:space="preserve"><value>Ene Link well jet us em Dock starte:\n\n{0}\n\nStarte?</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>girancora://-Links aannemme</value></data>
+  <data name="SelfTest" xml:space="preserve"><value>Selvstes</value></data>
+  <data name="SelfTestHint" xml:space="preserve"><value>Prööf GirAncora op däm PC. Nix dovun weed verscheck.</value></data>
+  <data name="TestSystem" xml:space="preserve"><value>{0}, .NET {1}</value></data>
+  <data name="TestScreens" xml:space="preserve"><value>Beldschirme: {0}</value></data>
+  <data name="TestFolder" xml:space="preserve"><value>Dateorder zom Schrieve: {0}</value></data>
+  <data name="TestConfig" xml:space="preserve"><value>Jespeichert Dock zo lese</value></data>
+  <data name="TestBackups" xml:space="preserve"><value>Secherunge: {0}</value></data>
+  <data name="TestTargets" xml:space="preserve"><value>Ziele vun de Endräch: {0}</value></data>
+  <data name="TestAllFound" xml:space="preserve"><value>all jefunge</value></data>
+  <data name="TestKeys" xml:space="preserve"><value>Belaate Taste: {0}</value></data>
+  <data name="TestAllFree" xml:space="preserve"><value>kein</value></data>
+  <data name="TestErrors" xml:space="preserve"><value>Fähler en de letzte 7 Däch: {0}</value></data>
+  <data name="TestMemory" xml:space="preserve"><value>Speicher: {0} MB, ei Beld en {1} ms</value></data>
+  <data name="TestStart" xml:space="preserve"><value>Start met Windows: {0}</value></data>
+  <data name="TestYes" xml:space="preserve"><value>jo</value></data>
+  <data name="TestNo" xml:space="preserve"><value>nä</value></data>
+  <data name="TestLinks" xml:space="preserve"><value>girancora://-Links sin aanjemeldt</value></data>
+  <data name="Journal" xml:space="preserve"><value>24 Stund lang e Protokoll för de Fählersöök schrieve</value></data>
+  <data name="JournalHint" xml:space="preserve"><value>Bliev op däm PC un nennt kein Projramme, Dateie oder Opjave. „Fähler melde“ zeich et dir, ihr do jet verschecks.</value></data>
+  <data name="Extensions" xml:space="preserve"><value>Erwiederunge</value></data>
+  <data name="ExtensionsEmpty" xml:space="preserve"><value>Kein Date. Räächsklick &gt; „Enrichte…“ määt dä Order met enem Beispill op.</value></data>
+  <data name="ExtensionBroken" xml:space="preserve"><value>{0}.json kann mer nit lese</value></data>
+  <data name="ExtensionQuestion" xml:space="preserve"><value>„{0}“ well opmaache:\n\n{1}\n\nOpmaache?</value></data>
+  <data name="AdoptMenu" xml:space="preserve"><value>Vun Taskliss, Startmenü… üvvernemme…</value></data>
+  <data name="Adopt" xml:space="preserve"><value>Projramme üvvernemme</value></data>
+  <data name="AdoptHint" xml:space="preserve"><value>Kopeet de Verknöppunge en et Dock; Taskliss un Startmenü blieve, wie se sin. För e ander Dock-Projramm dä Order met singe Verknöppunge nemme.</value></data>
+  <data name="AdoptSources" xml:space="preserve"><value>Taskliss;Startmenü;Desktop;Order ussöke…</value></data>
+  <data name="AdoptNone" xml:space="preserve"><value>He lijje kein Verknöppunge.</value></data>
+  <data name="AdoptAdd" xml:space="preserve"><value>Üvvernemme</value></data>
+  <data name="TaskRank" xml:space="preserve"><value>Wichtigkeit</value></data>
+  <data name="TaskRanks" xml:space="preserve"><value>Kein;Huh;Meddel;Niddrich</value></data>
+  <data name="TaskSteps" xml:space="preserve"><value>Schredde</value></data>
+  <data name="TaskStepNew" xml:space="preserve"><value>Neue Schrett</value></data>
+  <data name="TaskStepHint" xml:space="preserve"><value>Entf nimmp dä markeete Schrett fott.</value></data>
+  <data name="TaskNotes" xml:space="preserve"><value>Notiz</value></data>
+  <data name="TaskListColor" xml:space="preserve"><value>Färv vun der Liss…</value></data>
+  <data name="TaskListNoColor" xml:space="preserve"><value>Färv fottdun</value></data>
+  <data name="TopicTour" xml:space="preserve"><value>Neues noh Themen</value></data>
+  <data name="TopicOn" xml:space="preserve"><value>Dat Thema aanmaache</value></data>
+  <data name="TopicAdd" xml:space="preserve"><value>Passende Bildcher als Jrupp en et Dock läje</value></data>
+  <data name="TopicLooks" xml:space="preserve"><value>Üvver 100 neue Designs</value></data>
+  <data name="TopicLooksText" xml:space="preserve"><value>Ahl Systeme, Städt bei Naach, Stoffe, Johreszigge. Finster un Menüs trecke met, wann do wells. Fings do unger Enstellunge &gt; Ussinn.</value></data>
+  <data name="TopicSearch" xml:space="preserve"><value>Söke met Befähle</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Tipp einfach: „timer 5 Tee“, „notiz Milch“, „g Wedder“ för de Websöök oder „:laache“ för en Emoji.</value></data>
+  <data name="TopicSound" xml:space="preserve"><value>Ton un Beldschirm</value></data>
+  <data name="TopicSoundText" xml:space="preserve"><value>Lautstärk je Projramm, Usjavjerät wähßele, Tex vum Beldschirm lese, Finster dorchsichtig maache.</value></data>
+  <data name="TopicTools" xml:space="preserve"><value>Klein Helfer</value></data>
+  <data name="TopicToolsText" xml:space="preserve"><value>QR-Codes, Stoppuhr, Passwööter, Ömrechner, Lupe, Färvpalett, Speckzeddele un mieh, alles ohne Internet.</value></data>
+  <data name="TopicDay" xml:space="preserve"><value>Dinge Dag</value></data>
+  <data name="TopicDayText" xml:space="preserve"><value>Dagesring, Jewohnheite, Zick je Projek, Lihrkaate, Pakete, Verdräch met Friste.</value></data>
+  <data name="TopicRings" xml:space="preserve"><value>Mieh Ring un Forme</value></data>
+  <data name="TopicRingsText" xml:space="preserve"><value>Laufende Projramme, Browser met Profile, zoletz Zojemaates. Et Dock jeiht och als Wab, Jitter, Veedelkreis oder Liss.</value></data>
+  <data name="TopicMedia" xml:space="preserve"><value>Medie un Zeddele</value></data>
+  <data name="TopicMediaText" xml:space="preserve"><value>Radio, Spille, OBS, Enschlof-Timer. Zeddele künne Höksche, Belder un e fass Projramm han.</value></data>
+  <data name="TopicDesk" xml:space="preserve"><value>Henwiese un Bespreechunge</value></data>
+  <data name="TopicDeskText" xml:space="preserve"><value>Verlauf vun de Henwiese, Bespreechunge vürbereite, Finster op Hälfte un Drittel läje.</value></data>
+  <data name="TopicPresent" xml:space="preserve"><value>Vürföhre un Jäss</value></data>
+  <data name="TopicPresentText" xml:space="preserve"><value>Op dä Beldschirm mole, Scheinwerfer, Taste zeije, jroße Countdown, Jassmodus un avjespärrte Jruppe.</value></data>
+  <data name="TopicTech" xml:space="preserve"><value>Technik</value></data>
+  <data name="TopicTechText" xml:space="preserve"><value>Deenste, Ports, Netzwerk, GitHub, Docker, WSL un eije Date us JSON-Dateie.</value></data>
+  <data name="TopicSafety" xml:space="preserve"><value>Secherheit</value></data>
+  <data name="TopicSafetyText" xml:space="preserve"><value>Wä Kamera un Mikrofon bruch, Secherheits-Üvverbleck, jede Verbindung vun GirAncora, Nutknopp.</value></data>
+  <data name="TopicPlaces" xml:space="preserve"><value>Doheim, Firma, ungerwächs</value></data>
+  <data name="TopicPlacesText" xml:space="preserve"><value>FRITZ!Box, Selvshölp för Kolleje, Meldunge, WLAN-Profile, Wäch noh der Arbeid, Oplösung wähßele.</value></data>
+  <data name="TopicLinks" xml:space="preserve"><value>Links un Befähle</value></data>
+  <data name="TopicLinksText" xml:space="preserve"><value>Andere Projramme un Webbsigge künne et Dock zeije oder ene Timer stelle. Ihr ene Link jet start, weesde jefrog.</value></data>
+  <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
+  <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
+  <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>
+  <data name="ItemTaskManager" xml:space="preserve"><value>Task-Manager</value></data>
+  <data name="ItemCmd" xml:space="preserve"><value>Konsol</value></data>
+  <data name="ItemRemoteDesktop" xml:space="preserve"><value>Remotedesktop</value></data>
+  <data name="ItemServerManager" xml:space="preserve"><value>Server-Manager</value></data>
+  <data name="ItemAdministration" xml:space="preserve"><value>Verwaldung</value></data>
+  <data name="ItemComputerManagement" xml:space="preserve"><value>Computerverwaldung</value></data>
+  <data name="ItemServices" xml:space="preserve"><value>Deenste</value></data>
+  <data name="ItemEventViewer" xml:space="preserve"><value>Ereignisaanzeich</value></data>
+  <data name="ItemDeviceManager" xml:space="preserve"><value>Jeräte-Manager</value></data>
+  <data name="ItemDiskManagement" xml:space="preserve"><value>Platteverwaldung</value></data>
+  <data name="ItemRegistry" xml:space="preserve"><value>Rejistreerung</value></data>
+  <data name="ItemControlPanel" xml:space="preserve"><value>Systemstüürung</value></data>
+  <data name="ItemDesktop" xml:space="preserve"><value>Desktop</value></data>
+  <data name="ItemDocuments" xml:space="preserve"><value>Dokumente</value></data>
+</root>

@@ -246,13 +246,14 @@ namespace GirAncora
             return state.Length == 0 ? item.Name : item.Name + "  ·  " + state;
         }
 
-        /// <summary>Einmal nach Einrichtung oder Update.</summary>
-        public void AskFeatures()
+        /// <summary>Einmal nach Einrichtung oder Update: neu die Liste der Funktionen, nach einem Update die Tour durch die neuen Themen.</summary>
+        public void AskFeatures() { AskFeatures(!string.IsNullOrEmpty(Local.FeaturesSeen)); }
+        internal void AskFeatures(bool tour)
         {
             bool ok = false;
             RunDialog(() =>
             {
-                using (var form = new FeaturesForm(_config))
+                using (Form form = tour ? new ThemeTour(_config) : new FeaturesForm(_config))
                 {
                     form.Load += (s, e) => PlaceBeside(form);
                     ok = form.ShowDialog(Visible ? this : null) == DialogResult.OK;

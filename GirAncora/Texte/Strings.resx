@@ -1733,6 +1733,35 @@
   <data name="TaskNotes" xml:space="preserve"><value>Note</value></data>
   <data name="TaskListColor" xml:space="preserve"><value>List color…</value></data>
   <data name="TaskListNoColor" xml:space="preserve"><value>Remove color</value></data>
+  <data name="TopicTour" xml:space="preserve"><value>What’s new by topic</value></data>
+  <data name="TopicOn" xml:space="preserve"><value>Turn this topic on</value></data>
+  <data name="TopicAdd" xml:space="preserve"><value>Put matching icons into the dock as a group</value></data>
+  <data name="TopicLooks" xml:space="preserve"><value>More than 100 new designs</value></data>
+  <data name="TopicLooksText" xml:space="preserve"><value>Old systems, cities at night, materials, seasons. Windows and menus follow along if you like. You find them under Settings &gt; Appearance.</value></data>
+  <data name="TopicSearch" xml:space="preserve"><value>Search with commands</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Just type: “timer 5 tea”, “note milk”, “g weather” for a web search or “:laugh” for an emoji.</value></data>
+  <data name="TopicSound" xml:space="preserve"><value>Sound and screen</value></data>
+  <data name="TopicSoundText" xml:space="preserve"><value>Volume per program, switch the output device, read text from the screen, make windows see-through.</value></data>
+  <data name="TopicTools" xml:space="preserve"><value>Small helpers</value></data>
+  <data name="TopicToolsText" xml:space="preserve"><value>QR codes, stopwatch, passwords, converter, magnifier, color palette, cheat sheets and more, all without internet.</value></data>
+  <data name="TopicDay" xml:space="preserve"><value>Your day</value></data>
+  <data name="TopicDayText" xml:space="preserve"><value>Day ring, habits, time per project, flashcards, parcels, contracts with deadlines.</value></data>
+  <data name="TopicRings" xml:space="preserve"><value>More rings and shapes</value></data>
+  <data name="TopicRingsText" xml:space="preserve"><value>Running programs, browsers with profiles, recently closed. The dock also comes as honeycomb, grid, quarter circle or bar.</value></data>
+  <data name="TopicMedia" xml:space="preserve"><value>Media and notes</value></data>
+  <data name="TopicMediaText" xml:space="preserve"><value>Radio, games, OBS, sleep timer. Notes can have checkmarks, pictures and a fixed program.</value></data>
+  <data name="TopicDesk" xml:space="preserve"><value>Notices and meetings</value></data>
+  <data name="TopicDeskText" xml:space="preserve"><value>History of notices, prepare meetings, put windows on halves and thirds.</value></data>
+  <data name="TopicPresent" xml:space="preserve"><value>Presenting and guests</value></data>
+  <data name="TopicPresentText" xml:space="preserve"><value>Draw on the screen, spotlight, show keys, big countdown, guest mode and locked groups.</value></data>
+  <data name="TopicTech" xml:space="preserve"><value>Technology</value></data>
+  <data name="TopicTechText" xml:space="preserve"><value>Services, ports, network, GitHub, Docker, WSL and your own data from JSON files.</value></data>
+  <data name="TopicSafety" xml:space="preserve"><value>Safety</value></data>
+  <data name="TopicSafetyText" xml:space="preserve"><value>Who is using camera and microphone, security overview, every connection GirAncora makes, panic button.</value></data>
+  <data name="TopicPlaces" xml:space="preserve"><value>Home, work, on the road</value></data>
+  <data name="TopicPlacesText" xml:space="preserve"><value>FRITZ!Box, self-help for colleagues, announcements, Wi-Fi profiles, way to work, change the resolution.</value></data>
+  <data name="TopicLinks" xml:space="preserve"><value>Links and commands</value></data>
+  <data name="TopicLinksText" xml:space="preserve"><value>Other programs and web pages can show the dock or set a timer. Before a link starts anything, you are asked.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

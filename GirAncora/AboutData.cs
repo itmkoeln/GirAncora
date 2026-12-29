@@ -170,7 +170,7 @@ namespace GirAncora
         public static List<Release> ReadAll()
         {
             var result = new List<Release>();
-            bool german = L.Culture.TwoLetterISOLanguageName == "de";
+            bool german = L.Culture.TwoLetterISOLanguageName is "de" or "ksh";
             using (Stream stream = typeof(Release).Assembly.GetManifestResourceStream("CHANGELOG.md"))
                 foreach (string line in Licenses.Read(stream).Split('\n'))
                 {

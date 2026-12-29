@@ -1733,6 +1733,35 @@
   <data name="TaskNotes" xml:space="preserve"><value>Nota</value></data>
   <data name="TaskListColor" xml:space="preserve"><value>Color de la lista…</value></data>
   <data name="TaskListNoColor" xml:space="preserve"><value>Quitar color</value></data>
+  <data name="TopicTour" xml:space="preserve"><value>Novedades por temas</value></data>
+  <data name="TopicOn" xml:space="preserve"><value>Activar este tema</value></data>
+  <data name="TopicAdd" xml:space="preserve"><value>Poner en el dock un grupo con los iconos adecuados</value></data>
+  <data name="TopicLooks" xml:space="preserve"><value>Más de 100 diseños nuevos</value></data>
+  <data name="TopicLooksText" xml:space="preserve"><value>Sistemas antiguos, ciudades de noche, materiales, estaciones. Si quieres, ventanas y menús también cambian. Están en Configuración &gt; Apariencia.</value></data>
+  <data name="TopicSearch" xml:space="preserve"><value>Búsqueda con comandos</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Solo escribe: «timer 5 té», «nota leche», «g tiempo» para buscar en la web o «:risa» para un emoji.</value></data>
+  <data name="TopicSound" xml:space="preserve"><value>Sonido y pantalla</value></data>
+  <data name="TopicSoundText" xml:space="preserve"><value>Volumen por programa, cambiar la salida, leer texto de la pantalla, ventanas transparentes.</value></data>
+  <data name="TopicTools" xml:space="preserve"><value>Pequeños ayudantes</value></data>
+  <data name="TopicToolsText" xml:space="preserve"><value>Códigos QR, cronómetro, contraseñas, conversor, lupa, paleta, chuletas y más, todo sin internet.</value></data>
+  <data name="TopicDay" xml:space="preserve"><value>Tu día</value></data>
+  <data name="TopicDayText" xml:space="preserve"><value>Anillo del día, hábitos, tiempo por proyecto, fichas, paquetes, contratos con plazos.</value></data>
+  <data name="TopicRings" xml:space="preserve"><value>Más anillos y formas</value></data>
+  <data name="TopicRingsText" xml:space="preserve"><value>Programas abiertos, navegadores con perfiles, cerrados recientemente. El dock también puede ser panal, cuadrícula, cuarto de círculo o barra.</value></data>
+  <data name="TopicMedia" xml:space="preserve"><value>Medios y notas</value></data>
+  <data name="TopicMediaText" xml:space="preserve"><value>Radio, juegos, OBS, temporizador para dormir. Las notas pueden tener casillas, imágenes y un programa fijo.</value></data>
+  <data name="TopicDesk" xml:space="preserve"><value>Avisos y reuniones</value></data>
+  <data name="TopicDeskText" xml:space="preserve"><value>Historial de avisos, preparar reuniones, ventanas en mitades y tercios.</value></data>
+  <data name="TopicPresent" xml:space="preserve"><value>Presentar e invitados</value></data>
+  <data name="TopicPresentText" xml:space="preserve"><value>Dibujar en la pantalla, foco, mostrar teclas, gran cuenta atrás, modo invitado y grupos bloqueados.</value></data>
+  <data name="TopicTech" xml:space="preserve"><value>Técnica</value></data>
+  <data name="TopicTechText" xml:space="preserve"><value>Servicios, puertos, red, GitHub, Docker, WSL y tus propios datos desde archivos JSON.</value></data>
+  <data name="TopicSafety" xml:space="preserve"><value>Seguridad</value></data>
+  <data name="TopicSafetyText" xml:space="preserve"><value>Quién usa cámara y micrófono, resumen de seguridad, cada conexión de GirAncora, botón de emergencia.</value></data>
+  <data name="TopicPlaces" xml:space="preserve"><value>Casa, trabajo, de viaje</value></data>
+  <data name="TopicPlacesText" xml:space="preserve"><value>FRITZ!Box, autoayuda para colegas, comunicados, perfiles wifi, camino al trabajo, cambiar la resolución.</value></data>
+  <data name="TopicLinks" xml:space="preserve"><value>Enlaces y comandos</value></data>
+  <data name="TopicLinksText" xml:space="preserve"><value>Otros programas y páginas web pueden mostrar el dock o poner un temporizador. Antes de que un enlace inicie algo, se te pregunta.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

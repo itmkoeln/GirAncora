@@ -27,7 +27,7 @@ namespace GirAncora
 
         private static string ReadNews(string text)
         {
-            bool german = L.Culture.TwoLetterISOLanguageName == "de";
+            bool german = L.Culture.TwoLetterISOLanguageName is "de" or "ksh";
             var lines = new System.Collections.Generic.List<string>();
             foreach (string line in text.Replace("\r", "").Split('\n'))
             {

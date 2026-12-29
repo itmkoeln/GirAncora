@@ -238,7 +238,7 @@ Unter **Einstellungen > Aussehen > Stimmung** wechselt das Dock nachts sein Desi
 
 ## Sprachen
 
-Deutsch, Englisch, Italienisch, Spanisch, Portugiesisch, Türkisch und Französisch. GirAncora folgt der Sprache von Windows; umstellen lässt sie sich unter **Einstellungen > Aussehen**. Für alle anderen Sprachen erscheint Englisch.
+Deutsch, Englisch, Italienisch, Spanisch, Portugiesisch, Türkisch, Französisch, Niederländisch, Polnisch, Ukrainisch, Dänisch, Schwedisch, Norwegisch und Kölsch. Die letzten sieben sind neu und noch nicht von Muttersprachlern geprüft; Handbuch und Anleitung erscheinen dort auf Englisch, bei Kölsch auf Deutsch. GirAncora folgt der Sprache von Windows; umstellen lässt sie sich unter **Einstellungen > Aussehen**. Für alle anderen Sprachen erscheint Englisch.
 
 ## Daten
 
