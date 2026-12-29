@@ -1112,6 +1112,10 @@ foreach ($d in 'Win95', 'Win2000', 'System7', 'Plasma', 'Cde', 'Wood', 'Steampun
 }
 Form '<Design>Win95</Design><PlainWindows>true</PlainWindows>'; Menue 5; Start-Sleep 2; Pruefen 'look-modern'; InsLog 'look-modern'; Beenden
 
+# Startbild, Überblenden und Bewegung unter dem Zeiger
+Form '<Design>Steampunk</Design><Splash>true</Splash><StartSound>true</StartSound><DesignFade>true</DesignFade><HoverMotion>Turn</HoverMotion>'; Start-Sleep 3; Hier | Out-Null; Pruefen 'start-1-nach-bild'; InsLog 'start-1-nach-bild'
+[Test.Maus]::SetCursorPos($mitteX, $mitteY - 100) | Out-Null; Start-Sleep -Milliseconds 250; Pruefen 'start-2-bewegung'; InsLog 'start-2-bewegung'; Beenden
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

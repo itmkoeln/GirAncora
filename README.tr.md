@@ -173,6 +173,8 @@ Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar
 
 Ayrıca Linux ve Unix görünümleri (GNOME, KDE, COSMIC, CDE, IRIX), başka klasikler ve ahşap, deri, kâğıt, pirinç, plak veya tüplü monitör gibi malzemeler var. **Pencereler ve menüler de uyum sağlar:** başlık çubuğu, düğmeler, kutular ve alanlar tasarımın dönemindeki gibi görünür. Alıştığın gibi kalsınlar istiyorsan **Pencereler ve menüler modern kalsın** seçeneğini aç. Her şey baştan çizildi, üreticilerin resim veya logolarını içermez.
 
+Galerideki **Zaman yolculuğu** bir sürgüyle 1985’ten bugüne götürür; dock her tasarımı hemen gösterir. **Ayarlar > Animasyonlar** altında açılış resmi, tasarım değişiminde yumuşak geçiş ve işaretçinin altında sallanan, zıplayan veya dönen simgeler ekleyebilirsin. Açılış melodisi **Ayarlar > Ortam** altındadır. Bunların hepsi başlangıçta kapalıdır.
+
 Galeride **Yeni tasarım** ile kendi tasarımını oluşturursun: var olan birini şablon alıp renkleri, kenarlığı, parlaklığı ve simgelerin şeklini (daire, yuvarlatılmış, kare) değiştir. Dock her değişikliği hemen gösterir. Kendi tasarımların `.girdesign` dosyası olarak paylaşılabilir; içinde yalnızca ad, sayılar ve renkler bulunur.
 
 **Ayarlar > Ortam** altında dock geceleri tasarımını değiştirir (gün batımından sonra, sabit saatlerde veya Windows ile birlikte), istersen her monitörün duvar kâğıdını da. Hafif sesleri ve karnaval, Paskalya, Cadılar Bayramı veya Noel gibi günler için süsleri de orada açarsın. Başlangıçta hepsi kapalıdır.

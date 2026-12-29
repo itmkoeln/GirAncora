@@ -173,6 +173,8 @@ Choose one of 72 designs under **Settings > Appearance**, including Windows 11 g
 
 There are also looks from Linux and Unix (GNOME, KDE, COSMIC, CDE, IRIX), more classics and materials such as wood, leather, paper, brass, vinyl record or tube monitor. **Windows and menus follow along:** title bar, buttons, check boxes and fields then look as they did in the days of the design. To keep them as usual, turn on **Keep windows and menus modern**. Everything is drawn from scratch and contains no images or logos from the manufacturers.
 
+**Time travel** in the gallery takes you from 1985 to today with a slider; the dock shows each design right away. Under **Settings > Animations** you can add a start picture, a soft fade when the design changes and icons that wiggle, bounce or turn under the pointer. A melody at startup is found under **Settings > Mood**. All of this is off by default.
+
 In the gallery, **New design** lets you create your own: take an existing one as a template and change colors, border, gloss and the shape of the icons (circle, rounded, square). The dock shows every change right away. You can share your designs as a `.girdesign` file; it only contains a name, numbers and colors.
 
 Under **Settings > Mood** the dock changes its design at night (after sunset, at fixed times or together with Windows), and if you like the wallpaper of each monitor too. You can also turn on quiet sounds and decorations for seasons and occasions such as carnival, Easter, Halloween or Christmas. All of it is off by default.

@@ -56,6 +56,7 @@ namespace GirAncora
 
             Head(t, L.T("Sounds"));
             Check(t, L.T("SoundsOn"), Result.Sounds, v => Result.Sounds = v);
+            Check(t, L.T("StartSound"), Result.StartSound, v => Result.StartSound = v);
             var volume = new TrackBar { Minimum = 5, Maximum = 100, Value = Math.Clamp(Result.SoundVolume, 5, 100), TickStyle = TickStyle.None, SmallChange = 5, LargeChange = 20, Width = 190, AutoSize = false, Height = 28, AccessibleName = L.T("SoundVolume") };
             if (Allow("SoundVolume", volume)) Row(t, "   " + L.T("SoundVolume"), volume);
             CanReset("Result.SoundVolume", volume, v => volume.Value = (int)v);

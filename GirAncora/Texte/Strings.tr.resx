@@ -1098,6 +1098,17 @@
   <data name="GalleryLinux" xml:space="preserve"><value>Linux ve Unix</value></data>
   <data name="GalleryFantasy" xml:space="preserve"><value>Malzeme ve hayal</value></data>
   <data name="PlainWindows" xml:space="preserve"><value>Pencereler ve menüler modern kalsın</value></data>
+  <data name="HoverMotion" xml:space="preserve"><value>Üzerine gelince hareket</value></data>
+  <data name="MotionNone" xml:space="preserve"><value>yok</value></data>
+  <data name="MotionWiggle" xml:space="preserve"><value>sallanır</value></data>
+  <data name="MotionBounce" xml:space="preserve"><value>zıplar</value></data>
+  <data name="MotionTurn" xml:space="preserve"><value>bir kez döner</value></data>
+  <data name="DesignFade" xml:space="preserve"><value>Tasarım değişiminde yumuşak geçiş</value></data>
+  <data name="Splash" xml:space="preserve"><value>Açılış resmini göster</value></data>
+  <data name="StartSound" xml:space="preserve"><value>GirAncora açılırken melodi</value></data>
+  <data name="TimeTravel" xml:space="preserve"><value>Zaman yolculuğu</value></data>
+  <data name="TimePlay" xml:space="preserve"><value>Oynat</value></data>
+  <data name="TimeStop" xml:space="preserve"><value>Duraklat</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

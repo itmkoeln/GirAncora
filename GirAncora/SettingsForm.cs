@@ -420,6 +420,10 @@ namespace GirAncora
             _resets.Add(() => { if (_hover.Enabled) _hover.SelectedIndex = 0; });
             Check(t, L.T("AnimateRoom"), Result.AnimateRoom, v => Result.AnimateRoom = v);
             Check(t, L.T("AnimateGlow"), Result.AnimateGlow, v => Result.AnimateGlow = v);
+            Combo(t, L.T("HoverMotion"), Result.HoverMotion, v => Result.HoverMotion = (HoverMotion)v,
+                new[] { new Choice { Value = HoverMotion.None, Text = L.T("MotionNone") }, new Choice { Value = HoverMotion.Wiggle, Text = L.T("MotionWiggle") }, new Choice { Value = HoverMotion.Bounce, Text = L.T("MotionBounce") }, new Choice { Value = HoverMotion.Turn, Text = L.T("MotionTurn") } });
+            Check(t, L.T("DesignFade"), Result.DesignFade, v => Result.DesignFade = v);
+            Check(t, L.T("Splash"), Result.Splash, v => Result.Splash = v);
         }
 
         /// <summary>Ort und Kalender gelten nur für diesen PC und werden wie alles andere erst mit OK übernommen.</summary>

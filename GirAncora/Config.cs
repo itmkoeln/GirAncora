@@ -26,6 +26,8 @@ namespace GirAncora
     /// <summary>Wie das Dock auf- und zugeht.</summary>
     public enum OpenStyle { Grow, Fan, Design }
     public enum AnimationLevel { Subtle, Normal, Lively }
+    /// <summary>Kleine Bewegung des Symbols, wenn der Zeiger darauf kommt.</summary>
+    public enum HoverMotion { None, Wiggle, Bounce, Turn }
     public enum LabelMode { Hover, Always, Never }
 
     /// <summary>Ein Eintrag im Dock: Verknüpfung, Gruppe oder live angezeigter Ordner.</summary>
@@ -172,6 +174,13 @@ namespace GirAncora
         /// <summary>Abgewählte Anlässe, durch Semikolon getrennt.</summary>
         public string SeasonsOff { get; set; }
         public bool Sounds { get; set; }
+        /// <summary>Kurze Melodie beim Programmstart, passend zum Design.</summary>
+        public bool StartSound { get; set; }
+        /// <summary>Startbild im gewählten Design.</summary>
+        public bool Splash { get; set; }
+        /// <summary>Altes und neues Design blenden ineinander über.</summary>
+        public bool DesignFade { get; set; }
+        public HoverMotion HoverMotion { get; set; } = HoverMotion.None;
         public int SoundVolume { get; set; } = 40;
 
         /// <summary>Weltuhr.</summary>

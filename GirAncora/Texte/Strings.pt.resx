@@ -1098,6 +1098,17 @@
   <data name="GalleryLinux" xml:space="preserve"><value>Linux e Unix</value></data>
   <data name="GalleryFantasy" xml:space="preserve"><value>Materiais e fantasia</value></data>
   <data name="PlainWindows" xml:space="preserve"><value>Manter janelas e menus modernos</value></data>
+  <data name="HoverMotion" xml:space="preserve"><value>Movimento ao passar</value></data>
+  <data name="MotionNone" xml:space="preserve"><value>nenhum</value></data>
+  <data name="MotionWiggle" xml:space="preserve"><value>abana</value></data>
+  <data name="MotionBounce" xml:space="preserve"><value>salta</value></data>
+  <data name="MotionTurn" xml:space="preserve"><value>dá uma volta</value></data>
+  <data name="DesignFade" xml:space="preserve"><value>Transição suave ao mudar de design</value></data>
+  <data name="Splash" xml:space="preserve"><value>Mostrar imagem de arranque</value></data>
+  <data name="StartSound" xml:space="preserve"><value>Melodia ao iniciar o GirAncora</value></data>
+  <data name="TimeTravel" xml:space="preserve"><value>Viagem no tempo</value></data>
+  <data name="TimePlay" xml:space="preserve"><value>Reproduzir</value></data>
+  <data name="TimeStop" xml:space="preserve"><value>Pausa</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

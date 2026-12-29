@@ -173,6 +173,8 @@ Em **Definições > Aspeto** escolhe um dos 72 designs, entre eles vidro Windows
 
 Há também estilos de Linux e Unix (GNOME, KDE, COSMIC, CDE, IRIX), mais clássicos e materiais como madeira, couro, papel, latão, disco de vinil ou monitor de tubo. **As janelas e os menus acompanham:** barra de título, botões, caixas e campos ficam como na época do design. Para os manter como habitual, ative **Manter janelas e menus modernos**. Tudo é desenhado de raiz, sem imagens nem logótipos dos fabricantes.
 
+**Viagem no tempo**, na galeria, leva-o de 1985 até hoje com um controlo deslizante; o dock mostra logo cada design. Em **Definições > Animações** pode juntar uma imagem de arranque, uma transição suave ao mudar de design e ícones que abanam, saltam ou rodam sob o ponteiro. A melodia de arranque está em **Definições > Ambiente**. De origem está tudo desligado.
+
 Na galeria, com **Novo design** cria o seu: use um existente como modelo e altere cores, contorno, brilho e a forma dos ícones (círculo, arredondado, quadrado). A dock mostra logo cada alteração. Os designs próprios partilham-se como ficheiro `.girdesign`, que só contém nome, números e cores.
 
 Em **Definições > Ambiente**, a dock muda de design à noite (após o pôr do sol, a horas fixas ou com o Windows) e, se quiser, também a imagem de fundo de cada monitor. Aí ativa ainda sons discretos e enfeites para estações e ocasiões como Carnaval, Páscoa, Halloween ou Natal. De origem está tudo desativado.

@@ -1098,6 +1098,17 @@
   <data name="GalleryLinux" xml:space="preserve"><value>Linux et Unix</value></data>
   <data name="GalleryFantasy" xml:space="preserve"><value>Matières et fantaisie</value></data>
   <data name="PlainWindows" xml:space="preserve"><value>Garder les fenêtres et menus modernes</value></data>
+  <data name="HoverMotion" xml:space="preserve"><value>Mouvement au survol</value></data>
+  <data name="MotionNone" xml:space="preserve"><value>aucun</value></data>
+  <data name="MotionWiggle" xml:space="preserve"><value>remue</value></data>
+  <data name="MotionBounce" xml:space="preserve"><value>rebondit</value></data>
+  <data name="MotionTurn" xml:space="preserve"><value>fait un tour</value></data>
+  <data name="DesignFade" xml:space="preserve"><value>Fondu au changement de style</value></data>
+  <data name="Splash" xml:space="preserve"><value>Afficher l’image de démarrage</value></data>
+  <data name="StartSound" xml:space="preserve"><value>Mélodie au démarrage de GirAncora</value></data>
+  <data name="TimeTravel" xml:space="preserve"><value>Voyage dans le temps</value></data>
+  <data name="TimePlay" xml:space="preserve"><value>Lire</value></data>
+  <data name="TimeStop" xml:space="preserve"><value>Pause</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorateur de fichiers</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc-notes</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculatrice</value></data>

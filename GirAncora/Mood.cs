@@ -347,7 +347,7 @@ namespace GirAncora
     /// <summary>Kurze Klänge, im Programm selbst erzeugt: modern weich, bei den Windows-Designs gläsern, bei den Klassikern wie ein alter Rechner.</summary>
     internal static class Sounds
     {
-        public enum Kind { Open, Close, Click, Turn, Timer }
+        public enum Kind { Open, Close, Click, Turn, Timer, Start }
         private const int Rate = 22050;
         private static readonly Dictionary<(int, Kind, int), IntPtr> Ready = new Dictionary<(int, Kind, int), IntPtr>();
         private static long _last;
@@ -364,6 +364,12 @@ namespace GirAncora
             Play(kind, GroupOf(design), s.SoundVolume);
         }
 
+        /// <summary>Beim Programmstart; hat einen eigenen Schalter.</summary>
+        public static void PlayStart(Settings s)
+        {
+            if (s.StartSound && Mood.On && !Quiet.Active && s.SoundVolume > 0) Play(Kind.Start, GroupOf(s.Design), s.SoundVolume);
+        }
+
         internal static void Play(Kind kind, int group, int volume)
         {
             if (!Ready.TryGetValue((group, kind, volume), out IntPtr wave))
@@ -378,7 +384,7 @@ namespace GirAncora
         }
 
         /// <summary>0 = modern, 1 = Windows, 2 = Klassiker.</summary>
-        public static int GroupOf(DockDesign d) { d = OwnDesigns.BaseOf(d); if (d == DockDesign.VistaBasic) return 1; if (d == DockDesign.Win8 || d == DockDesign.Win10 || d == DockDesign.Phone7 || d == DockDesign.Phone8 || d == DockDesign.BrushedMetal) return 0; return Designs.IsRetro(d) && d != DockDesign.MediaCenter ? 2 : d == DockDesign.Aero || Designs.IsXp(d) || d == DockDesign.MediaCenter ? 1 : 0; }
+        public static int GroupOf(DockDesign d) { d = OwnDesigns.BaseOf(d); if (d == DockDesign.VistaBasic) return 1; if (d == DockDesign.Win8 || d == DockDesign.Win10 || d == DockDesign.Phone7 || d == DockDesign.Phone8 || d == DockDesign.BrushedMetal) return 0; if (MoreLooks.Is(d)) return d == DockDesign.WinMe || d == DockDesign.Kde3 || d == DockDesign.Symbian || d == DockDesign.WebOs ? 1 : MoreLooks.IsNew(d) ? 0 : 2; return Designs.IsRetro(d) && d != DockDesign.MediaCenter ? 2 : d == DockDesign.Aero || Designs.IsXp(d) || d == DockDesign.MediaCenter ? 1 : 0; }
 
         internal static byte[] Make(Kind kind, int group, int volume)
         {
@@ -388,6 +394,11 @@ namespace GirAncora
             switch (kind)
             {
                 case Kind.Open: notes = group == 1 ? new[] { (0.0, 0.35, 659.3, 0.7), (0.07, 0.40, 987.8, 0.7), (0.14, 0.50, 1318.5, 0.5) } : new[] { (0.0, 0.16, 523.3, 0.7), (0.08, 0.24, 784.0 * up, 0.7) }; break;
+                case Kind.Start:
+                    notes = group == 2 ? new[] { (0.0, 0.11, 392.0, 0.6), (0.12, 0.11, 523.3, 0.6), (0.24, 0.11, 659.3, 0.6), (0.36, 0.30, 784.0, 0.6) }
+                        : group == 1 ? new[] { (0.0, 0.9, 523.3, 0.45), (0.14, 0.9, 784.0, 0.45), (0.28, 1.0, 1046.5, 0.42), (0.46, 1.5, 1318.5, 0.38), (0.46, 1.5, 659.3, 0.3) }
+                        : new[] { (0.0, 1.1, 293.7, 0.45), (0.05, 1.1, 440.0, 0.4), (0.22, 1.2, 587.3, 0.38), (0.42, 1.5, 880.0, 0.32) };
+                    break;
                 case Kind.Close: notes = group == 1 ? new[] { (0.0, 0.35, 987.8, 0.6), (0.08, 0.45, 659.3, 0.6) } : new[] { (0.0, 0.14, 784.0, 0.55), (0.07, 0.20, 523.3, 0.55) }; break;
                 case Kind.Click: notes = new[] { (0.0, group == 2 ? 0.03 : 0.07, group == 0 ? 1046.5 : group == 1 ? 1568.0 : 880.0, 0.5) }; break;
                 case Kind.Turn: notes = new[] { (0.0, 0.025, group == 0 ? 698.5 : group == 1 ? 1174.7 : 440.0, 0.28) }; break;

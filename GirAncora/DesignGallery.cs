@@ -95,6 +95,7 @@ namespace GirAncora
             _delete = Small(L.T("TaskDelete"), Delete);
             _save = Small(L.T("OwnDesignSave"), Save2);
             Small(L.T("OwnDesignLoad"), Load2);
+            Small(L.T("TimeTravel") + "…", Travel);
             Fill();
             Controls.Add(_page);
             Controls.Add(bar);
@@ -116,7 +117,7 @@ namespace GirAncora
             void Row() { flow = new FlowLayoutPanel { AutoSize = true, MaximumSize = new Size(LogicalToDeviceUnits(7 * (DesignTile.W + 6)), 0), Margin = Padding.Empty }; rows.Controls.Add(flow); }
             void Tile(int index, DockDesign? design, string text)
             {
-                var tile = new DesignTile(design, text) { Chosen = index == _selected, Size = LogicalToDeviceUnits(new Size(DesignTile.W, DesignTile.H)) };
+                var tile = new DesignTile(design, text) { Index = index, Chosen = index == _selected, Size = LogicalToDeviceUnits(new Size(DesignTile.W, DesignTile.H)) };
                 tile.Click += (s, e) => { foreach (DesignTile o in _tiles) o.Chosen = o == tile; _selected = index; Enable(); _pick(index); };
                 tile.DoubleClick += (s, e) => DialogResult = DialogResult.OK;
                 _tiles.Add(tile);
@@ -177,6 +178,17 @@ namespace GirAncora
             Renew((int)own.Base + Shift);
         }
 
+        private void Travel()
+        {
+            int before = _selected;
+            using (var form = new TimeTravelForm(before < Shift ? DockDesign.Standard : (DockDesign)(before - Shift), d => _pick((int)d + Shift)))
+                _selected = form.ShowDialog(this) == DialogResult.OK ? (int)form.Design + Shift : before;
+            for (int i = 0; i < _tiles.Count; i++) _tiles[i].Chosen = _tiles[i].Index == _selected;
+            _pick(int.MinValue); _pick(_selected);
+            Enable();
+            ToChosen();
+        }
+
         private void Save2()
         {
             using (var dialog = new SaveFileDialog { FileName = string.Join("-", Own.Name.Split(System.IO.Path.GetInvalidFileNameChars())) + OwnDesigns.Extension, Filter = "GirAncora Design|*" + OwnDesigns.Extension })
@@ -204,6 +216,8 @@ namespace GirAncora
     internal sealed class DesignTile : Button
     {
         public const int W = 112, H = 114;
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public int Index { get; set; }
         private readonly DockDesign? _design;
         private Bitmap _image;
         private bool _chosen;

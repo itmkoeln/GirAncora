@@ -173,6 +173,8 @@ Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schalte
 
 Dazu kommen Looks von Linux und Unix (GNOME, KDE, COSMIC, CDE, IRIX), weitere Klassiker und Materialien wie Holz, Leder, Papier, Messing, Schallplatte oder Röhrenmonitor. **Fenster und Menüs ziehen mit:** Titelleiste, Knöpfe, Kästchen und Felder sehen dann aus wie zur Zeit des Designs. Willst du sie lieber wie gewohnt, schalte **Fenster und Menüs modern lassen** ein. Alles ist selbst gezeichnet und enthält keine Bilder oder Logos der Hersteller.
 
+**Zeitreise** in der Galerie führt dich mit einem Regler von 1985 bis heute, das Dock zeigt jedes Design sofort. Unter **Einstellungen > Animationen** kommen auf Wunsch ein Startbild, ein weicher Übergang beim Designwechsel und Symbole dazu, die unter dem Mauszeiger wackeln, hüpfen oder sich drehen. Eine Melodie beim Start schaltest du unter **Einstellungen > Stimmung** ein. Ab Werk ist alles davon aus.
+
 In der Galerie gestaltest du mit **Neues Design** ein eigenes: ein vorhandenes als Vorlage nehmen, Farben, Rand, Glanz und die Form der Symbole (Kreis, abgerundet, Quadrat) ändern. Das Dock zeigt jede Änderung sofort. Eigene Designs lassen sich als `.girdesign`-Datei weitergeben; sie enthält nur Name, Zahlen und Farben.
 
 Unter **Einstellungen > Stimmung** wechselt das Dock nachts sein Design (nach Sonnenuntergang, zu festen Zeiten oder mit Windows), auf Wunsch samt Hintergrundbild je Monitor. Dort schaltest du auch leise Klänge und den Schmuck für Jahreszeiten und Anlässe wie Karneval, Ostern, Halloween oder Weihnachten ein. Ab Werk ist alles davon aus.

@@ -16,6 +16,17 @@ namespace GirAncora
         private static Color A(int rgb, int alpha) { return Color.FromArgb(alpha, Palette.Rgb(rgb)); }
         public static bool Is(DockDesign d) { return d >= DockDesign.WinMe && d <= DockDesign.Carnival; }
 
+        /// <summary>Heutige Oberflächen und Materialien klingen weich, der Rest wie ein alter Rechner.</summary>
+        public static bool IsNew(DockDesign d)
+        {
+            switch (d)
+            {
+                case DockDesign.Gnome: case DockDesign.Plasma: case DockDesign.Cosmic: case DockDesign.Unity: case DockDesign.Cinnamon: case DockDesign.Mate: case DockDesign.Lxde: case DockDesign.Wood: case DockDesign.Leather: case DockDesign.Paper:
+                case DockDesign.Brass: case DockDesign.Steampunk: case DockDesign.Clockwork: case DockDesign.Compass: case DockDesign.Vinyl: case DockDesign.SciFi: case DockDesign.NeonSign: case DockDesign.Carnival: return true;
+                default: return false;
+            }
+        }
+
         public static readonly DockDesign[] Linux = { DockDesign.Gnome, DockDesign.Plasma, DockDesign.Cosmic, DockDesign.Unity, DockDesign.Cinnamon, DockDesign.Mate, DockDesign.Lxde, DockDesign.Gnome2, DockDesign.Kde3, DockDesign.Enlightenment, DockDesign.Cde, DockDesign.OpenWindows, DockDesign.Irix };
         public static readonly DockDesign[] Classics = { DockDesign.RiscOs, DockDesign.Gem, DockDesign.Palm, DockDesign.Symbian, DockDesign.WebOs, DockDesign.SkinPlayer };
         public static readonly DockDesign[] Fantasy = { DockDesign.Wood, DockDesign.Leather, DockDesign.Paper, DockDesign.Brass, DockDesign.Steampunk, DockDesign.Clockwork, DockDesign.Compass, DockDesign.Vinyl, DockDesign.SciFi, DockDesign.NeonSign, DockDesign.Arcade, DockDesign.Tube, DockDesign.PixelArt, DockDesign.Carnival };

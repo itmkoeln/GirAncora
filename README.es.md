@@ -173,6 +173,8 @@ En **Configuración > Apariencia** eliges uno de los 72 diseños, entre ellos cr
 
 También hay estilos de Linux y Unix (GNOME, KDE, COSMIC, CDE, IRIX), más clásicos y materiales como madera, cuero, papel, latón, vinilo o monitor de tubo. **Las ventanas y los menús acompañan:** barra de título, botones, casillas y campos se ven como en la época del diseño. Para dejarlos como siempre, activa **Mantener modernas las ventanas y menús**. Todo está dibujado desde cero, sin imágenes ni logotipos de los fabricantes.
 
+**Viaje en el tiempo**, en la galería, te lleva de 1985 a hoy con un control deslizante; el dock muestra cada diseño al momento. En **Configuración > Animaciones** puedes añadir una imagen de inicio, un fundido al cambiar de diseño e iconos que se menean, saltan o giran bajo el puntero. La melodía de inicio está en **Configuración > Ambiente**. De fábrica todo está desactivado.
+
 En la galería, con **Nuevo diseño** creas el tuyo: toma uno existente como plantilla y cambia colores, borde, brillo y la forma de los iconos (círculo, redondeado, cuadrado). El dock muestra cada cambio al instante. Los diseños propios se comparten como archivo `.girdesign`, que solo contiene nombre, números y colores.
 
 En **Configuración > Ambiente**, el dock cambia de diseño por la noche (tras la puesta de sol, a horas fijas o junto con Windows) y, si quieres, también el fondo de cada monitor. Allí activas además sonidos suaves y adornos para estaciones y ocasiones como carnaval, Pascua, Halloween o Navidad. De fábrica todo está desactivado.

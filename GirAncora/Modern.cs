@@ -60,6 +60,7 @@ namespace GirAncora
             Walk(form);
             if (form.IsHandleCreated) { int round = ThemedControls.Corners; Native.DwmSetWindowAttribute(form.Handle, 33, ref round, 4); }
             form.Invalidate(true);
+            form.Update(); // laufende Animationen des Docks sollen das Neuzeichnen nicht aufschieben
         }
 
         /// <summary>Eigene Dialoge ohne Titelleiste von Windows.</summary>

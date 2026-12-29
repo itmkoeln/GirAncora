@@ -25,6 +25,7 @@ namespace GirAncora
             public Spring Zoom;  // Vergrößerung unter dem Mauszeiger; 1 = ganz, federt kurz darüber hinaus
             public Spring Near;  // 0..1, wie sehr es seine Nachbarn verdrängt
             public float Press;  // 0..1, eingedrückt
+            public long Moved = -1;   // seit wann der Zeiger darauf steht, für die kleine Bewegung
             public long Clicked = -1; // Zeitpunkt des Klicks für Federn und Ring
         }
 
@@ -192,9 +193,41 @@ namespace GirAncora
         private void ReadColors()
         {
             Palette p = Palette.Read(S);
+            StartFade();
             _colors = p; // Design fragt den Kontrastmodus ab
             ThemedControls.Current = p.HighContrast || S.PlainWindows ? p : Designs.IsXp(Design) ? Xp.Of(Design).Windows() : WindowSkin.For(Design, p.Dark) ?? p;
             _colors = Designs.Colors(p, Design);
+        }
+
+        private const float FadeMs = 420;
+        private Bitmap _fadeFrom;
+        private long _fadeAt;
+        private DockDesign? _drawn;
+
+        /// <summary>Hält das letzte Bild fest, wenn gleich ein anderes Design kommt; Render blendet es aus.</summary>
+        private void StartFade()
+        {
+            bool changed = _drawn is DockDesign before && before != Design;
+            _drawn = Design;
+            if (!changed || !S.DesignFade || !UseAnimation || !Visible || _open < 1 || _surface == null) return;
+            _fadeFrom?.Dispose();
+            _fadeFrom = _surface.Copy();
+            _fadeAt = _clock.ElapsedMilliseconds;
+            StartAnimation();
+        }
+
+        private void DrawFade(Graphics g)
+        {
+            if (_fadeFrom == null) return;
+            float t = (_clock.ElapsedMilliseconds - _fadeAt) / FadeMs;
+            if (t >= 1) { _fadeFrom.Dispose(); _fadeFrom = null; return; }
+            using (var attr = new ImageAttributes())
+            {
+                attr.SetColorMatrix(new ColorMatrix { Matrix33 = (1 - t) * (1 - t) });
+                int w = _fadeFrom.Width, h = _fadeFrom.Height;
+                g.ResetTransform();
+                g.DrawImage(_fadeFrom, new Rectangle((_surface.Size.Width - w) / 2, (_surface.Size.Height - h) / 2, w, h), 0, 0, w, h, GraphicsUnit.Pixel, attr);
+            }
         }
 
         /// <summary>Glas bleibt nur aktuell, wenn Windows das Dock aus der Aufnahme heraushält; sonst nur für ein Dock, das kurz erscheint.</summary>
@@ -277,7 +310,7 @@ namespace GirAncora
             if (disposing)
             {
                 _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; DisplaysOn(false); Storms.Changed -= AgendaChanged; ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
-                _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose();
+                _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose(); _fadeFrom?.Dispose();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
             base.Dispose(disposing);
@@ -2074,7 +2107,7 @@ namespace GirAncora
             // Gedämpfte Feder: nimmt Schwung mit, schwingt etwa 6 % über und rastet weich ein.
             if (Math.Abs(diff) > 0.0008 || Math.Abs(_turnSpeed) > 0.01) { Spring.Step(ref _rotation, ref _turnSpeed, _targetRotation, 13, Damping(1, 0.66, 0.42), dt); busy = true; }
             else { _rotation = _targetRotation; _turnSpeed = 0; }
-            if (_labelFor != _hot) { _labelFor = _hot; _labelIn = 0; }
+            if (_labelFor != _hot) { _labelFor = _hot; _labelIn = 0; if (_hot != null) _hot.Moved = now; }
             if (_labelIn < 1 && _hot != null) { _labelIn = Math.Min(1, _labelIn + dt / 0.16f); busy = true; }
             foreach (Cell c in _cells)
             {
@@ -2085,11 +2118,12 @@ namespace GirAncora
                 float press = c == _pressed && !_dragging ? 1 : 0;
                 if (Math.Abs(press - c.Press) > 0.01f) { c.Press += (press - c.Press) * (1 - (float)Math.Exp(-dt * 38)); busy = true; }
                 else c.Press = press;
+                if (c.Moved >= 0) { if (S.HoverMotion == HoverMotion.None || now - c.Moved > MotionMs) c.Moved = -1; else busy = true; }
                 if (c.Clicked >= 0) { if (now - c.Clicked > ClickMs) c.Clicked = -1; else busy = true; }
             }
             if (_clock.ElapsedMilliseconds - _attentionSince < PulseMs && _cells.Any(c => c.Item.Kind == ItemKind.Group ? AllItems(c.Item).Any(Flashes) : Flashes(c.Item))) busy = true;
             if (_hideWhenDone && !_cells.Any(c => c.Clicked >= 0 && now - c.Clicked < ClickMs * 0.6f)) { HideDock(); return; }
-            if (Arriving) busy = true;
+            if (Arriving || _fadeFrom != null) busy = true;
             if (_seasonFor > 0) { _seasonFor -= dt; _seasonTime += dt * Math.Min(1, _seasonFor); if (Seasons.Today() != Occasion.None) busy = true; else _seasonFor = 0; }
             if (!busy) _anim.Stop();
             // Unter dem ruhenden Zeiger steht nach dem Blättern ein anderes Cover.
@@ -2187,6 +2221,7 @@ namespace GirAncora
             if (_hot != null && Labels != LabelMode.Never && !_dragging && !IsFlow) DrawLabel(g, _hot, true);
             if (_dragging && _pressed != null) DrawIcon(g, _pressed.Item, _ghost, _layout.Icon * 1.05f, false, 0.85f);
 
+            DrawFade(g);
             _surface.Present(Handle, new Point(_center.X - _surface.Size.Width / 2, _center.Y - _surface.Size.Height / 2), (byte)(255 * ease));
             double ms = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
             FrameTime = FrameTime == 0 ? ms : FrameTime * 0.95 + ms * 0.05;
@@ -2398,8 +2433,27 @@ namespace GirAncora
                 // ... und das Symbol federt nach.
                 size *= 1 + 0.24f * (float)(Math.Exp(-5.2 * t) * Math.Sin(t * 15));
             }
-            DrawIcon(g, c.Item, c.Pos, size, still && c.Zoom <= 0.01f && c.Press <= 0.01f && c.Clicked < 0, opacity);
+            if (c.Moved >= 0 && !_dragging && UseAnimation) DrawMoving(g, c, size, opacity);
+            else DrawIcon(g, c.Item, c.Pos, size, still && c.Zoom <= 0.01f && c.Press <= 0.01f && c.Clicked < 0, opacity);
             if (c.Appear >= 1) { DrawRunning(g, c, size); DrawArrival(g, c, size); }
+        }
+
+        private const float MotionMs = 720;
+
+        /// <summary>Wackeln, hüpfen oder einmal drehen, sobald der Zeiger auf das Symbol kommt.</summary>
+        private void DrawMoving(Graphics g, Cell c, float size, float opacity)
+        {
+            float t = Math.Min(1, (_clock.ElapsedMilliseconds - c.Moved) / MotionMs), fade = 1 - t;
+            GraphicsState state = g.Save();
+            PointF at = c.Pos;
+            if (S.HoverMotion == HoverMotion.Bounce) at.Y -= (float)Math.Abs(Math.Sin(t * Math.PI * 2)) * fade * size * 0.20f * Strength;
+            else
+            {
+                float turn = S.HoverMotion == HoverMotion.Turn ? 360 * Ease(t) : (float)Math.Sin(t * Math.PI * 5) * fade * 11 * Strength;
+                g.TranslateTransform(at.X, at.Y); g.RotateTransform(turn); g.TranslateTransform(-at.X, -at.Y);
+            }
+            DrawIcon(g, c.Item, at, size, false, opacity);
+            g.Restore(state);
         }
 
         /// <summary>Markierungen enden am Rand der Fläche, statt darüber hinauszuragen.</summary>

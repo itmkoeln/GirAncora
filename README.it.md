@@ -173,6 +173,8 @@ In **Impostazioni > Aspetto** scegli uno dei 72 design, tra cui vetro Windows 11
 
 Ci sono anche stili di Linux e Unix (GNOME, KDE, COSMIC, CDE, IRIX), altri classici e materiali come legno, pelle, carta, ottone, disco in vinile o monitor a tubo. **Finestre e menu si adeguano:** barra del titolo, pulsanti, caselle e campi appaiono come ai tempi del design. Per lasciarli come sempre, attiva **Lascia moderne finestre e menu**. Tutto è disegnato da zero, senza immagini o loghi dei produttori.
 
+**Viaggio nel tempo**, nella galleria, ti porta dal 1985 a oggi con un cursore; il dock mostra subito ogni design. In **Impostazioni > Animazioni** puoi aggiungere un’immagine di avvio, una dissolvenza al cambio di design e icone che oscillano, saltellano o girano sotto il puntatore. La melodia di avvio è in **Impostazioni > Atmosfera**. Di fabbrica è tutto disattivato.
+
 Nella galleria, con **Nuovo design** crei il tuo: prendi un design esistente come modello e cambia colori, bordo, riflesso e forma delle icone (cerchio, arrotondata, quadrata). Il dock mostra subito ogni modifica. I design personali si condividono come file `.girdesign`, che contiene solo nome, numeri e colori.
 
 In **Impostazioni > Atmosfera** il dock cambia design di notte (dopo il tramonto, a orari fissi o insieme a Windows) e, se vuoi, anche lo sfondo di ogni monitor. Lì attivi anche suoni discreti e decorazioni per stagioni e ricorrenze come Carnevale, Pasqua, Halloween o Natale. Di norma è tutto disattivato.

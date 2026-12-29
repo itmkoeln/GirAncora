@@ -137,8 +137,15 @@ namespace GirAncora
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
             else if (!firstRun && before < 4 && LocalState.Current.TourSeen == TourForm.Edition) { var keys = new ShortcutMap(_config.Settings.Shortcuts); _tray.ShowBalloonTip(15000, L.T("KeysChangedTitle"), L.T("KeysChanged", keys[DockAction.Search], keys[DockAction.EditItem], keys[DockAction.RemoveItem]), ToolTipIcon.Info); }
             else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", HotkeyText()), ToolTipIcon.Info);
-            if (!startHidden || _config.Settings.ShowAtStartup) _ui.Post(_ =>
+            void Begin(Action rest)
             {
+                Sounds.PlayStart(_config.Settings);
+                if (_config.Settings.Splash) SplashForm.Run(_config.Settings.Design, 100 - _config.Settings.BackOpacity, rest); else rest();
+            }
+            if (startHidden && !_config.Settings.ShowAtStartup) _ui.Post(_ => Begin(() => { }), null);
+            else _ui.Post(_ => Begin(() =>
+            {
+                if (_dock.IsDisposed) return;
                 _docks.ShowAll(startHidden);
                 // Nicht beim Windows-Start stören, sondern erst, wenn der Benutzer das Programm selbst öffnet.
                 if (!startHidden && !LocalState.Current.SetupDone) _dock.RunSetup(firstRun);
@@ -153,7 +160,7 @@ namespace GirAncora
                     else Quiet.Notice(L.T("FeaturesTitle"), L.T("FeaturesOffer"), _dock.AskFeatures);
                 }
                 CheckUpdates();
-            }, null);
+            }), null);
         }
 
         /// <summary>Wechsel zwischen Hell und Dunkel, Akzentfarbe oder Kontrastdesign.</summary>

@@ -1098,6 +1098,17 @@
   <data name="GalleryLinux" xml:space="preserve"><value>Linux and Unix</value></data>
   <data name="GalleryFantasy" xml:space="preserve"><value>Materials and fantasy</value></data>
   <data name="PlainWindows" xml:space="preserve"><value>Keep windows and menus modern</value></data>
+  <data name="HoverMotion" xml:space="preserve"><value>Motion on hover</value></data>
+  <data name="MotionNone" xml:space="preserve"><value>none</value></data>
+  <data name="MotionWiggle" xml:space="preserve"><value>wiggles</value></data>
+  <data name="MotionBounce" xml:space="preserve"><value>bounces</value></data>
+  <data name="MotionTurn" xml:space="preserve"><value>turns once</value></data>
+  <data name="DesignFade" xml:space="preserve"><value>Fade between designs</value></data>
+  <data name="Splash" xml:space="preserve"><value>Show start picture</value></data>
+  <data name="StartSound" xml:space="preserve"><value>Melody when GirAncora starts</value></data>
+  <data name="TimeTravel" xml:space="preserve"><value>Time travel</value></data>
+  <data name="TimePlay" xml:space="preserve"><value>Play</value></data>
+  <data name="TimeStop" xml:space="preserve"><value>Pause</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

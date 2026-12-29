@@ -35,6 +35,13 @@ namespace GirAncora
             Graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
         }
 
+        /// <summary>Kopie in voller Größe.</summary>
+        public Bitmap Copy()
+        {
+            Graphics.Flush(FlushIntention.Sync);
+            return new Bitmap(_bitmap);
+        }
+
         /// <summary>Verkleinerte Kopie des gerade Gezeigten.</summary>
         public Bitmap Copy(int size)
         {
