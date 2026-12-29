@@ -154,6 +154,10 @@ Para ficheiros há o **Tabuleiro** (arraste ficheiros e pastas para ele e depois
 
 **Ícones próprios e movimento:** Clique direito, **Desenhar ícone** transforma sinal, emoji, cores e forma num ícone. Na página de animações faz o dock balançar ao mover ou os ícones girar em repouso. Os seus sons vão como WAV para uma pasta. Se o GirAncora falhar duas vezes, propõe repor só o aspeto; à mão com o parâmetro `--safe`.
 
+**Casa, trabalho, em viagem:** **FRITZ!Box** mostra ligação, endereço e velocidade da sua linha. **Autoajuda** copia uma ficha do PC, religa unidades de rede, atualiza políticas e diz quando expira a sua palavra-passe de domínio. **Avisos** lê um ficheiro de texto da TI e avisa das novidades. **Redes Wi-Fi conhecidas** muda de Wi-Fi, **Percursos com trânsito** abre o percurso com trânsito, **Resolução e frequência** muda o modo e volta atrás após 15 segundos sem confirmação.
+
+No anel **Interruptores** há **Modo de viagem (poupa energia)**, **Poupar abaixo de 20 %**, **Vista de sala (grande)** e **Avisar sem ligação**. Nos servidores, o clique direito oferece uma pausa de manutenção e o **Ecrã da ligação**.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.

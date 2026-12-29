@@ -27,6 +27,12 @@ not part of the program:
 - Builds, releases and issues of projects the user enters: GitHub REST API,
   https://docs.github.com/rest. GitHub is a trademark of GitHub, Inc.
 
+FRITZ!Box is a trademark of FRITZ! GmbH; Steam of Valve Corporation; Epic Games
+of Epic Games, Inc.; GOG of GOG sp. z o.o.; OBS Studio is a project of the OBS
+Project; Docker is a trademark of Docker, Inc.; Google Maps of Google LLC. These
+products are not part of GirAncora; it only opens or queries them when the user
+asks for it.
+
 .NET and Windows Forms
 https://github.com/dotnet/runtime
 https://github.com/dotnet/winforms

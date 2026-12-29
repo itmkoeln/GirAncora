@@ -1593,6 +1593,60 @@
   <data name="SoundFolder" xml:space="preserve"><value>Kendi seslerin</value></data>
   <data name="SoundFolderPick" xml:space="preserve"><value>Klasör seç…</value></data>
   <data name="SoundFolderHint" xml:space="preserve"><value>open.wav, close.wav, click.wav, turn.wav, timer.wav, start.wav içeren klasör</value></data>
+  <data name="FeaturePlaces" xml:space="preserve"><value>Ev, iş, yolda (FRITZ!Box, yardım, Wi-Fi, çözünürlük)</value></data>
+  <data name="FritzOpen" xml:space="preserve"><value>Arayüzü aç</value></data>
+  <data name="FritzHint" xml:space="preserve"><value>Yalnızca ev ağındaki FRITZ!Box (fritz.box) parolasız sorulur.</value></data>
+  <data name="FritzOnline" xml:space="preserve"><value>internete bağlı</value></data>
+  <data name="FritzOffline" xml:space="preserve"><value>bağlı değil</value></data>
+  <data name="FritzSince" xml:space="preserve"><value>{0} gün, {1} sa, {2} dk</value></data>
+  <data name="FritzMissing" xml:space="preserve"><value>FRITZ!Box bulunamadı veya “UPnP üzerinden durum bilgisi” kapalı.</value></data>
+  <data name="HelpDesk" xml:space="preserve"><value>Yardım masası</value></data>
+  <data name="HelpProfile" xml:space="preserve"><value>PC künyesini kopyala</value></data>
+  <data name="HelpProfileDone" xml:space="preserve"><value>Künye panoda</value></data>
+  <data name="HelpDrives" xml:space="preserve"><value>Ağ sürücülerini yeniden bağla</value></data>
+  <data name="HelpDrivesNone" xml:space="preserve"><value>Ağ sürücüsü yok</value></data>
+  <data name="HelpDrivesDone" xml:space="preserve"><value>{0}/{1} sürücü bağlı</value></data>
+  <data name="HelpPolicy" xml:space="preserve"><value>İlkeleri güncelle</value></data>
+  <data name="HelpPolicyDone" xml:space="preserve"><value>İlkeler güncel</value></data>
+  <data name="HelpPolicyFailed" xml:space="preserve"><value>İlkeler güncellenemedi.</value></data>
+  <data name="HelpPassword" xml:space="preserve"><value>Parolam ne zaman doluyor?</value></data>
+  <data name="HelpPasswordLocal" xml:space="preserve"><value>Bu hesap bir etki alanında değil.</value></data>
+  <data name="HelpPasswordNever" xml:space="preserve"><value>Parola dolmuyor.</value></data>
+  <data name="HelpPasswordUntil" xml:space="preserve"><value>{0} tarihine dek, {1} gün</value></data>
+  <data name="HelpPrinters" xml:space="preserve"><value>Yazıcılar</value></data>
+  <data name="HelpNet" xml:space="preserve"><value>Ağ durumu</value></data>
+  <data name="HelpRemote" xml:space="preserve"><value>Hızlı Yardım</value></data>
+  <data name="HelpUser" xml:space="preserve"><value>Kullanıcı</value></data>
+  <data name="HelpModel" xml:space="preserve"><value>Aygıt</value></data>
+  <data name="HelpFree" xml:space="preserve"><value>{0}/{1} GB boş</value></data>
+  <data name="HelpScreen" xml:space="preserve"><value>Ekran</value></data>
+  <data name="HelpUptime" xml:space="preserve"><value>Çalışma süresi</value></data>
+  <data name="Announcements" xml:space="preserve"><value>Duyurular</value></data>
+  <data name="AnnounceHint" xml:space="preserve"><value>Bir metin dosyasının yolu veya https adresi, örneğin BT arızaları ve tarihler. GirAncora on dakikada bir bakar ve yenilikleri bildirir.</value></data>
+  <data name="AnnounceNone" xml:space="preserve"><value>Duyuru yok</value></data>
+  <data name="AnnounceNoText" xml:space="preserve"><value>Adreste metin dosyası yerine web sayfası var.</value></data>
+  <data name="WifiProfiles" xml:space="preserve"><value>Bilinen Wi-Fi ağları</value></data>
+  <data name="WifiEmpty" xml:space="preserve"><value>Wi-Fi aygıtı veya bilinen ağ yok</value></data>
+  <data name="WifiJoining" xml:space="preserve"><value>{0} ağına bağlanılıyor</value></data>
+  <data name="Commute" xml:space="preserve"><value>Trafikli yollar</value></data>
+  <data name="CommuteHint" xml:space="preserve"><value>Her satırda ad = başlangıç &gt; hedef, örneğin “İş = Kadıköy &gt; Levent”. Tık Google Haritalar’ı açar.</value></data>
+  <data name="ScreenMode" xml:space="preserve"><value>Çözünürlük ve yenileme hızı</value></data>
+  <data name="ScreenModeKeep" xml:space="preserve"><value>Bu ayar kalsın mı? {0} saniyede geri döner.</value></data>
+  <data name="ScreenModeYes" xml:space="preserve"><value>Kalsın</value></data>
+  <data name="ScreenModeFailed" xml:space="preserve"><value>Monitör bunu desteklemiyor.</value></data>
+  <data name="StateTravel" xml:space="preserve"><value>Yolculuk modu (enerji tasarrufu)</value></data>
+  <data name="StateSaveLow" xml:space="preserve"><value>Pil %20 altında tasarruf</value></data>
+  <data name="StateLiving" xml:space="preserve"><value>Salon görünümü (büyük)</value></data>
+  <data name="StateOffline" xml:space="preserve"><value>Çevrimdışı bildir</value></data>
+  <data name="OfflineNow" xml:space="preserve"><value>Ağ yok</value></data>
+  <data name="OnlineAgain" xml:space="preserve"><value>Yeniden çevrimiçi</value></data>
+  <data name="ServerPause" xml:space="preserve"><value>Bakım: 4 saat denetleme</value></data>
+  <data name="RdpView" xml:space="preserve"><value>Bağlantı görünümü</value></data>
+  <data name="RdpDefault" xml:space="preserve"><value>Windows’taki gibi</value></data>
+  <data name="RdpFull" xml:space="preserve"><value>Tam ekran</value></data>
+  <data name="RdpAll" xml:space="preserve"><value>Tüm monitörler</value></data>
+  <data name="LeftHanded" xml:space="preserve"><value>Solaklar için: pencereler dock’un solunda</value></data>
+  <data name="LabelPercent" xml:space="preserve"><value>Etiket boyutu (%)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

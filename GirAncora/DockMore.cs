@@ -114,6 +114,15 @@ namespace GirAncora
             return _task;
         }
 
+        /// <summary>Anzeige einer Remotedesktop-Verbindung: Vollbild, alle Monitore oder ein Fenster.</summary>
+        private void AddRdpEntries(DockItem item)
+        {
+            ToolStripMenuItem menu = AddSubmenu(L.T("RdpView"));
+            string bare = System.Text.RegularExpressions.Regex.Replace(item.Arguments, @"\s*/(f|multimon|span|w:\d+|h:\d+)\b", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase).Trim();
+            foreach ((string name, string args) in new[] { (L.T("RdpDefault"), ""), (L.T("RdpFull"), " /f"), (L.T("RdpAll"), " /f /multimon"), ("1280 x 720", " /w:1280 /h:720"), ("1600 x 900", " /w:1600 /h:900"), ("1920 x 1080", " /w:1920 /h:1080") })
+                menu.DropDownItems.Add(Entry(name, () => { item.Arguments = bare + args; SaveConfig(); }, item.Arguments.Trim() == (bare + args).Trim()));
+        }
+
         private double _swing, _swingSpeed;
 
         /// <summary>Langsamer Umlauf der Symbole, solange die Maus nicht auf dem Dock ist; einmal herum dauert rund drei Minuten.</summary>

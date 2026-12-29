@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.52.0 (2026-12-29, intern)
+
+- Neu: FRITZ!Box, Selbsthilfe, Meldungen der Firma, bekannte WLANs, Wege mit Verkehr, Auflösung und Hertz / New: FRITZ!Box, help desk, company announcements, known Wi-Fi networks, routes with traffic, resolution and refresh rate
+- Reisemodus, Sparen bei wenig Akku, Wohnzimmer-Ansicht, Wartungspause für Server, Anzeige je Remotedesktop-Verbindung, größere Beschriftung, Fenster links vom Dock / Travel mode, saving on low battery, living room view, maintenance break for servers, display per remote desktop connection, larger labels, windows left of the dock
+
 ## 1.51.0 (2026-12-29, intern)
 
 - Sicherheit: Kamera und Mikrofon, Sicherheits-Check, eigene Verbindungen, abgesicherter Start / Security: camera and microphone, security check, own connections, safe start

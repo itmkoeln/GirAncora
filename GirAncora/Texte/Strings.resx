@@ -1593,6 +1593,60 @@
   <data name="SoundFolder" xml:space="preserve"><value>Own sounds</value></data>
   <data name="SoundFolderPick" xml:space="preserve"><value>Choose folder…</value></data>
   <data name="SoundFolderHint" xml:space="preserve"><value>Folder with open.wav, close.wav, click.wav, turn.wav, timer.wav, start.wav</value></data>
+  <data name="FeaturePlaces" xml:space="preserve"><value>Home, work, on the road (FRITZ!Box, help desk, Wi-Fi, resolution)</value></data>
+  <data name="FritzOpen" xml:space="preserve"><value>Open interface</value></data>
+  <data name="FritzHint" xml:space="preserve"><value>Only the FRITZ!Box in your home network (fritz.box) is asked, without a password.</value></data>
+  <data name="FritzOnline" xml:space="preserve"><value>connected to the Internet</value></data>
+  <data name="FritzOffline" xml:space="preserve"><value>not connected</value></data>
+  <data name="FritzSince" xml:space="preserve"><value>for {0} days, {1} h, {2} min</value></data>
+  <data name="FritzMissing" xml:space="preserve"><value>No FRITZ!Box found, or “status information over UPnP” is turned off there.</value></data>
+  <data name="HelpDesk" xml:space="preserve"><value>Help desk</value></data>
+  <data name="HelpProfile" xml:space="preserve"><value>Copy PC profile</value></data>
+  <data name="HelpProfileDone" xml:space="preserve"><value>Profile in the clipboard</value></data>
+  <data name="HelpDrives" xml:space="preserve"><value>Reconnect network drives</value></data>
+  <data name="HelpDrivesNone" xml:space="preserve"><value>No network drives set up</value></data>
+  <data name="HelpDrivesDone" xml:space="preserve"><value>{0} of {1} drives connected</value></data>
+  <data name="HelpPolicy" xml:space="preserve"><value>Update policies</value></data>
+  <data name="HelpPolicyDone" xml:space="preserve"><value>Policies are up to date</value></data>
+  <data name="HelpPolicyFailed" xml:space="preserve"><value>The policies could not be updated.</value></data>
+  <data name="HelpPassword" xml:space="preserve"><value>When does my password expire?</value></data>
+  <data name="HelpPasswordLocal" xml:space="preserve"><value>This account belongs to no domain.</value></data>
+  <data name="HelpPasswordNever" xml:space="preserve"><value>The password does not expire.</value></data>
+  <data name="HelpPasswordUntil" xml:space="preserve"><value>Valid until {0}, {1} days left</value></data>
+  <data name="HelpPrinters" xml:space="preserve"><value>Printers</value></data>
+  <data name="HelpNet" xml:space="preserve"><value>Network status</value></data>
+  <data name="HelpRemote" xml:space="preserve"><value>Quick Assist</value></data>
+  <data name="HelpUser" xml:space="preserve"><value>User</value></data>
+  <data name="HelpModel" xml:space="preserve"><value>Device</value></data>
+  <data name="HelpFree" xml:space="preserve"><value>{0} of {1} GB free</value></data>
+  <data name="HelpScreen" xml:space="preserve"><value>Screen</value></data>
+  <data name="HelpUptime" xml:space="preserve"><value>Uptime</value></data>
+  <data name="Announcements" xml:space="preserve"><value>Announcements</value></data>
+  <data name="AnnounceHint" xml:space="preserve"><value>Path or https address of a text file, for example with IT outages and dates. GirAncora checks every ten minutes and reports news.</value></data>
+  <data name="AnnounceNone" xml:space="preserve"><value>No announcements</value></data>
+  <data name="AnnounceNoText" xml:space="preserve"><value>The address holds a web page instead of a text file.</value></data>
+  <data name="WifiProfiles" xml:space="preserve"><value>Known Wi-Fi networks</value></data>
+  <data name="WifiEmpty" xml:space="preserve"><value>No Wi-Fi device or no known networks</value></data>
+  <data name="WifiJoining" xml:space="preserve"><value>Connecting to {0}</value></data>
+  <data name="Commute" xml:space="preserve"><value>Routes with traffic</value></data>
+  <data name="CommuteHint" xml:space="preserve"><value>Per line name = start &gt; destination, for example “Work = Cologne &gt; Bonn”. A click opens Google Maps in the browser.</value></data>
+  <data name="ScreenMode" xml:space="preserve"><value>Resolution and refresh rate</value></data>
+  <data name="ScreenModeKeep" xml:space="preserve"><value>Keep this setting? Back in {0} seconds.</value></data>
+  <data name="ScreenModeYes" xml:space="preserve"><value>Keep</value></data>
+  <data name="ScreenModeFailed" xml:space="preserve"><value>The monitor cannot do that.</value></data>
+  <data name="StateTravel" xml:space="preserve"><value>Travel mode (saves power)</value></data>
+  <data name="StateSaveLow" xml:space="preserve"><value>Save below 20% battery</value></data>
+  <data name="StateLiving" xml:space="preserve"><value>Living room view (large)</value></data>
+  <data name="StateOffline" xml:space="preserve"><value>Report offline</value></data>
+  <data name="OfflineNow" xml:space="preserve"><value>No network</value></data>
+  <data name="OnlineAgain" xml:space="preserve"><value>Back online</value></data>
+  <data name="ServerPause" xml:space="preserve"><value>Maintenance: do not check for 4 hours</value></data>
+  <data name="RdpView" xml:space="preserve"><value>Connection display</value></data>
+  <data name="RdpDefault" xml:space="preserve"><value>As set in Windows</value></data>
+  <data name="RdpFull" xml:space="preserve"><value>Full screen</value></data>
+  <data name="RdpAll" xml:space="preserve"><value>All monitors</value></data>
+  <data name="LeftHanded" xml:space="preserve"><value>Left-handed: open windows left of the dock</value></data>
+  <data name="LabelPercent" xml:space="preserve"><value>Label size (%)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

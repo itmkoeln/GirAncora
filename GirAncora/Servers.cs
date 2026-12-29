@@ -31,7 +31,7 @@ namespace GirAncora
 
         public static Reach Of(string address)
         {
-            if (string.IsNullOrWhiteSpace(address) || !Features.On(Features.Servers)) return Reach.Unknown;
+            if (string.IsNullOrWhiteSpace(address) || !Features.On(Features.Servers) || Paused(address)) return Reach.Unknown;
             lock (Known) return Known.TryGetValue(address, out Entry e) ? e.State : Reach.Unknown;
         }
 
@@ -51,12 +51,17 @@ namespace GirAncora
                 lock (Known)
                 {
                     if (!Known.TryGetValue(a, out e)) Known[a] = e = new Entry();
-                    if (e.Busy || DateTime.UtcNow < e.Next) continue;
+                    if (e.Busy || DateTime.UtcNow < e.Next || Paused(a)) continue;
                     e.Busy = true;
                 }
                 Task.Run(() => Check(a, e));
             }
         }
+
+        // Wartungsfenster: keine Prüfung, kein Eintrag im Verlauf
+        private static readonly Dictionary<string, DateTime> Rest = new Dictionary<string, DateTime>(StringComparer.OrdinalIgnoreCase);
+        public static bool Paused(string address) { lock (Rest) return address != null && Rest.TryGetValue(address, out DateTime until) && DateTime.UtcNow < until; }
+        public static void Pause(string address, DateTime? until) { lock (Rest) if (until is DateTime t) Rest[address] = t; else Rest.Remove(address); Changed?.Invoke(); }
 
         private static async Task Check(string address, Entry e)
         {
@@ -230,7 +235,7 @@ namespace GirAncora
             Launcher.Start(item, item.RunAsAdmin, onError);
         }
 
-        private const string Rdp = @"%windir%\System32\mstsc.exe";
+        internal const string Rdp = @"%windir%\System32\mstsc.exe";
         public const int RdpPort = 3389;
 
         /// <summary>"server", "server:3390", "10.0.0.5" oder "[fe80::1]:3389".</summary>

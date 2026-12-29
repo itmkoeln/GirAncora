@@ -11,8 +11,8 @@ namespace GirAncora
     {
         /// <summary>Erhöhen, wenn etwas dazukommt, nach dem gefragt werden soll.</summary>
         public const string Edition = "1.35";
-        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Rings = "Rings", Sound = "Sound", Desktops = "VirtualDesktops", Tech = "Tech", Tools = "Tools", Day = "Day", Present = "Present", Media = "Media", Safety = "Safety", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood", FileTools = "FileTools";
-        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, FileTools, Rings, Sound, Desktops, Tech, Tools, Day, Present, Media, Safety, Recent };
+        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Rings = "Rings", Sound = "Sound", Desktops = "VirtualDesktops", Tech = "Tech", Tools = "Tools", Day = "Day", Present = "Present", Media = "Media", Safety = "Safety", Places = "Places", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood", FileTools = "FileTools";
+        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, FileTools, Rings, Sound, Desktops, Tech, Tools, Day, Present, Media, Safety, Places, Recent };
 
         private static readonly Settings None = new Settings();
         /// <summary>Gesetzt von TrayApp.</summary>
@@ -47,6 +47,7 @@ namespace GirAncora
                 case FileTools: return L.T("FeatureFiles");
                 case Rings: return L.T("FeatureRings");
                 case Sound: return L.T("FeatureSound");
+                case Places: return L.T("FeaturePlaces");
                 case Safety: return L.T("FeatureSafety");
                 case Media: return L.T("FeatureMedia");
                 case Present: return L.T("FeaturePresent");

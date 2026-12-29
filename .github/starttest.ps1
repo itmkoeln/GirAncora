@@ -1227,6 +1227,14 @@ foreach ($h in 'CameraMic', 'SecurityCheck', 'UsageStats', 'DockPicture') { Star
 Starten; Hier | Out-Null; Druecken 'Rates'; Start-Sleep 6; Tippen '{ESC}'; Hier | Out-Null; Druecken 'NetLog'; Start-Sleep 1; Pruefen 'sicher-NetLog'; InsLog 'sicher-NetLog'
 $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'NetLog'))); [System.Windows.Forms.Clipboard]::Clear(); Klick (Knopf $w (Text 'de' 'PutCopy')); $t = [System.Windows.Forms.Clipboard]::GetText(); Write-Host "Verbindungen: $t"; if ($t -notmatch 'ecb\.europa\.eu') { Mangel 'Die eigene Verbindung steht nicht in der Liste.' } else { Write-Host 'OK: eigene Verbindungen' }; Beenden
 
+# Zuhause, Firma, unterwegs
+$meldung = Join-Path $env:TEMP 'meldung.txt'; Set-Content $meldung 'Mail fällt am Freitag aus' -Encoding utf8
+$werk = 'FritzBox', 'HelpDesk', 'Announcements', 'WifiProfiles', 'Commute', 'ScreenMode', 'Switches'
+$neu = ($werk | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join ''
+Lokal "<GadgetNotes><GadgetNote Key=`"Announcements`">$meldung</GadgetNote><GadgetNote Key=`"Commute`">Arbeit = Köln &gt; Bonn</GadgetNote></GadgetNotes>"
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$neu</Children></Root></GirAncora>" -Encoding utf8
+foreach ($h in $werk) { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 3; $n = Hier; Write-Host "$h`: $($n -join ' | ')"; Pruefen "ort-$h"; InsLog "ort-$h"; if ($h -eq 'HelpDesk') { [System.Windows.Forms.Clipboard]::Clear(); Druecken (Text 'de' 'HelpProfile'); $t = [System.Windows.Forms.Clipboard]::GetText(); Write-Host $t; if ($t -notmatch 'Windows') { Mangel 'Der PC-Steckbrief fehlt.' } }; Beenden }
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

@@ -33,7 +33,7 @@ namespace GirAncora
 
     internal static class Gadgets
     {
-        public static readonly Gadget[] All = SoundTools.Gadgets.Concat(DesktopTools.Gadgets).Concat(TechTools.Gadgets).Concat(SmallTools.Gadgets).Concat(DayTools.Gadgets).Concat(PresentTools.Gadgets).Concat(RingTools.Gadgets).Concat(DisplayTools.Gadgets).Concat(MediaTools.Gadgets).Concat(SafeTools.Gadgets).ToArray();
+        public static readonly Gadget[] All = SoundTools.Gadgets.Concat(DesktopTools.Gadgets).Concat(TechTools.Gadgets).Concat(SmallTools.Gadgets).Concat(DayTools.Gadgets).Concat(PresentTools.Gadgets).Concat(RingTools.Gadgets).Concat(DisplayTools.Gadgets).Concat(MediaTools.Gadgets).Concat(SafeTools.Gadgets).Concat(PlaceTools.Gadgets).ToArray();
         private static readonly Dictionary<string, Gadget> ByAction = All.ToDictionary(g => g.Action);
 
         public static Gadget Of(string action) { return action != null && ByAction.TryGetValue(action, out Gadget g) ? g : null; }

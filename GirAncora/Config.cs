@@ -123,6 +123,10 @@ namespace GirAncora
         public string Language { get; set; } = "";
 
         public DockShape Shape { get; set; } = DockShape.Circle;
+        /// <summary>Schrift der Beschriftungen in Prozent.</summary>
+        public int LabelPercent { get; set; } = 100;
+        /// <summary>Fenster und Menüs links neben dem Dock öffnen, damit die linke Hand sie nicht verdeckt.</summary>
+        public bool LeftHanded { get; set; }
         /// <summary>Symbole wandern langsam um die Mitte, solange niemand das Dock benutzt.</summary>
         public bool Orbit { get; set; }
         /// <summary>Das Dock pendelt beim Verschieben und gibt weich nach.</summary>

@@ -154,6 +154,10 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Kendi simgelerin ve hareket:** Sağ tık, **Simge tasarla** işaret, emoji, renk ve biçimden simge yapar. Animasyon sayfasında dock’u taşırken sallandırır veya simgeleri boştayken döndürürsün. Kendi seslerin WAV olarak bir klasöre girer. GirAncora iki kez çökerse yalnızca görünümü sıfırlamayı önerir; elle `--safe` parametresiyle olur.
 
+**Ev, iş, yolda:** **FRITZ!Box** hattının bağlantısını, adresini ve hızını gösterir. **Yardım masası** PC künyesini kopyalar, ağ sürücülerini yeniden bağlar, ilkeleri günceller ve etki alanı parolanın ne zaman dolacağını söyler. **Duyurular** BT’nin metin dosyasını okur ve yenilikleri bildirir. **Bilinen Wi-Fi ağları** Wi-Fi değiştirir, **Trafikli yollar** yolunu trafikle açar, **Çözünürlük ve yenileme hızı** kipi değiştirir ve onaysız 15 saniyede geri döner.
+
+**Anahtarlar** halkasında **Yolculuk modu (enerji tasarrufu)**, **Pil %20 altında tasarruf**, **Salon görünümü (büyük)** ve **Çevrimdışı bildir** var. Sunucularda sağ tıkla bakım arası verir ve **Bağlantı görünümü** seçersin.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

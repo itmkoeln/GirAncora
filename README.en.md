@@ -154,6 +154,10 @@ For files there are the **Shelf** (drag files and folders onto it and later drag
 
 **Own icons and motion:** Right-click, **Design icon** turns a sign, emoji, colors and shape into an icon. On the animations page you let the dock swing when moved or the icons circle when idle. Own sounds go into a folder as WAV. If GirAncora crashes twice, it offers to reset only the look; by hand this works with the start parameter `--safe`.
 
+**Home, work, on the road:** **FRITZ!Box** shows connection, address and speed of your line. **Help desk** copies a PC profile, reconnects network drives, updates policies and says when your domain password expires. **Announcements** reads a text file from your IT and reports news. **Known Wi-Fi networks** switches the Wi-Fi, **Routes with traffic** opens your route with traffic, **Resolution and refresh rate** changes the mode and goes back after 15 seconds without confirmation.
+
+The **Switches** ring has **Travel mode (saves power)**, **Save below 20% battery**, **Living room view (large)** and **Report offline** for this. For servers, right-click to take a maintenance break and choose the **Connection display**.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

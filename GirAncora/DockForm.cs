@@ -157,7 +157,7 @@ namespace GirAncora
         // Terminlisten nennen Titel nur unter der Maus, auch wenn Beschriftungen sonst immer an sind.
         private LabelMode Labels => Current.Kind == ItemKind.InfoList && !Searching ? LabelMode.Hover : Current.Kind == ItemKind.WindowList && !Searching ? LabelMode.Always : Presenting.On && S.Labels == LabelMode.Always ? LabelMode.Hover : S.Labels;
         // Über Remotedesktop kostet jede Animation Bandbreite, deshalb dort aus.
-        private bool UseAnimation => S.Animations && !SystemInformation.TerminalServerSession;
+        private bool UseAnimation => S.Animations && !States.Saving && !SystemInformation.TerminalServerSession;
 
         protected override CreateParams CreateParams
         {
@@ -1053,7 +1053,7 @@ namespace GirAncora
 
             _center = _anchor;
             Rectangle area = Screen.FromPoint(_center).WorkingArea;
-            _dpi = _scale = Native.ScaleAt(_center) * (_byFinger ? Math.Max(100, Math.Min(250, S.TouchPercent)) / 100f : 1); // für Finger auf Wunsch größer
+            _dpi = _scale = Native.ScaleAt(_center) * (_byFinger ? Math.Max(100, Math.Min(250, S.TouchPercent)) / 100f : 1) * (States.LivingRoom ? 1.7f : 1); // für Finger auf Wunsch größer
             Size size = Size.Empty;
             Settings look = Labels == S.Labels ? S : S.WithLabels();
             if (_cells.Any(c => c.Item.Preview != null)) { look = look.Clone(); look.IconSize = Math.Min(200, look.IconSize * 2); look.InnerRadius = Math.Max(look.InnerRadius, 130 + look.IconSize / 2); }
@@ -2863,7 +2863,7 @@ namespace GirAncora
         {
             if (string.IsNullOrEmpty(c.Item.Name)) return;
             string text = LabelOf(c.Item, hot);
-            float px = Math.Max(9, (hot ? 13 : 11) * _scale), half = _surface.Size.Width / 2f;
+            float px = Math.Max(9, (hot ? 13 : 11) * _scale * Math.Clamp(S.LabelPercent, 80, 200) / 100f), half = _surface.Size.Width / 2f;
             float max = hot ? half * 1.6f : _layout.LabelWidth;
             using (var font = new Font(FontName, px, hot ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel))
             using (var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap })
@@ -3447,7 +3447,8 @@ namespace GirAncora
             Rectangle area = Screen.FromPoint(_center).WorkingArea;
             int gap = (int)(12 * _dpi), reach = (int)_layout.Extent.Width + gap;
             int x;
-            if (_center.X + reach + form.Width <= area.Right) x = _center.X + reach;
+            if (S.LeftHanded && _center.X - reach - form.Width >= area.Left) x = _center.X - reach - form.Width;
+            else if (_center.X + reach + form.Width <= area.Right) x = _center.X + reach;
             else if (_center.X - reach - form.Width >= area.Left) x = _center.X - reach - form.Width;
             else x = Math.Max(area.Left, area.Right - form.Width); // wenig Platz: an den Rand, damit möglichst viel Dock frei bleibt
             form.StartPosition = FormStartPosition.Manual;
@@ -3551,6 +3552,8 @@ namespace GirAncora
             if (isFile && _running.TryGetValue(item, out RunInfo run) && run.Windows.Count > 0) AddEntry(L.T("PlaceRemember"), () => { WindowPlace place = run.Windows.Select(WindowPlacer.Read).FirstOrDefault(w => w != null); if (place == null) return; item.Place = place; SaveConfig(); });
             if (item.Place != null) AddEntry(L.T("PlaceForget"), () => { item.Place = null; SaveConfig(); });
             if (Servers.CanCheck(item)) AddEntry(L.T("ServerCheck"), () => { item.Check = item.Check == null ? Servers.CheckFor(item) : null; SaveConfig(); Render(); }, item.Check != null);
+            if (item.Check != null) AddEntry(L.T("ServerPause"), () => { ServerWatch.Pause(item.Check, ServerWatch.Paused(item.Check) ? (DateTime?)null : DateTime.UtcNow.AddHours(4)); Render(); }, ServerWatch.Paused(item.Check));
+            if (string.Equals(item.Target, Servers.Rdp, StringComparison.OrdinalIgnoreCase) && (item.Arguments ?? "").Contains("/v:")) AddRdpEntries(item);
             AddEntry(L.T("ItemRulesMenu"), () => EditItemRules(item), ItemRules.HasRules(item));
             if (ParentOf(item) is DockItem home && _config.Roots.Contains(home)) AddEntry(L.T("GuestAllow"), () => { item.ForGuests = !item.ForGuests; SaveConfig(); }, item.ForGuests);
             if (item.Kind == ItemKind.Group) AddEntry(L.T("LockGroup"), () => { if (item.Locked) Verify.Ask(this, L.T("LockOpen", item.Name), () => { item.Locked = false; SaveConfig(); Render(); }); else { item.Locked = true; SaveConfig(); Render(); } }, item.Locked);

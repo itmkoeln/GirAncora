@@ -152,6 +152,10 @@ Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, pui
 
 **Icônes personnelles et mouvement :** Clic droit, **Concevoir une icône** transforme signe, emoji, couleurs et forme en icône. À la page des animations, faites balancer le dock au déplacement ou tourner les icônes au repos. Vos sons vont en WAV dans un dossier. Si GirAncora plante deux fois, il propose de rétablir seulement l’apparence ; à la main avec le paramètre `--safe`.
 
+**Maison, travail, en route :** **FRITZ!Box** montre connexion, adresse et débit de votre ligne. **Assistance** copie une fiche du PC, reconnecte les lecteurs réseau, actualise les stratégies et dit quand expire votre mot de passe de domaine. **Annonces** lit un fichier texte de l’informatique et signale les nouveautés. **Réseaux Wi-Fi connus** change de Wi-Fi, **Trajets avec trafic** ouvre votre trajet avec le trafic, **Résolution et fréquence** change le mode et revient après 15 secondes sans confirmation.
+
+L’anneau **Interrupteurs** contient **Mode voyage (économise l’énergie)**, **Économiser sous 20 %**, **Vue salon (grande)** et **Signaler hors ligne**. Pour les serveurs, le clic droit propose une pause de maintenance et l’**Affichage de la connexion**.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

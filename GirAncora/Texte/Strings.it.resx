@@ -1593,6 +1593,60 @@
   <data name="SoundFolder" xml:space="preserve"><value>Suoni propri</value></data>
   <data name="SoundFolderPick" xml:space="preserve"><value>Scegli cartella…</value></data>
   <data name="SoundFolderHint" xml:space="preserve"><value>Cartella con open.wav, close.wav, click.wav, turn.wav, timer.wav, start.wav</value></data>
+  <data name="FeaturePlaces" xml:space="preserve"><value>Casa, lavoro, in viaggio (FRITZ!Box, assistenza, Wi-Fi, risoluzione)</value></data>
+  <data name="FritzOpen" xml:space="preserve"><value>Apri interfaccia</value></data>
+  <data name="FritzHint" xml:space="preserve"><value>Si interroga solo la FRITZ!Box della rete di casa (fritz.box), senza password.</value></data>
+  <data name="FritzOnline" xml:space="preserve"><value>connessa a Internet</value></data>
+  <data name="FritzOffline" xml:space="preserve"><value>non connessa</value></data>
+  <data name="FritzSince" xml:space="preserve"><value>da {0} giorni, {1} h, {2} min</value></data>
+  <data name="FritzMissing" xml:space="preserve"><value>Nessuna FRITZ!Box, o «informazioni di stato via UPnP» è disattivato.</value></data>
+  <data name="HelpDesk" xml:space="preserve"><value>Assistenza</value></data>
+  <data name="HelpProfile" xml:space="preserve"><value>Copia scheda del PC</value></data>
+  <data name="HelpProfileDone" xml:space="preserve"><value>Scheda negli appunti</value></data>
+  <data name="HelpDrives" xml:space="preserve"><value>Riconnetti unità di rete</value></data>
+  <data name="HelpDrivesNone" xml:space="preserve"><value>Nessuna unità di rete</value></data>
+  <data name="HelpDrivesDone" xml:space="preserve"><value>{0} unità su {1} connesse</value></data>
+  <data name="HelpPolicy" xml:space="preserve"><value>Aggiorna criteri</value></data>
+  <data name="HelpPolicyDone" xml:space="preserve"><value>Criteri aggiornati</value></data>
+  <data name="HelpPolicyFailed" xml:space="preserve"><value>Impossibile aggiornare i criteri.</value></data>
+  <data name="HelpPassword" xml:space="preserve"><value>Quando scade la password?</value></data>
+  <data name="HelpPasswordLocal" xml:space="preserve"><value>Questo account non è in un dominio.</value></data>
+  <data name="HelpPasswordNever" xml:space="preserve"><value>La password non scade.</value></data>
+  <data name="HelpPasswordUntil" xml:space="preserve"><value>Valida fino al {0}, ancora {1} giorni</value></data>
+  <data name="HelpPrinters" xml:space="preserve"><value>Stampanti</value></data>
+  <data name="HelpNet" xml:space="preserve"><value>Stato della rete</value></data>
+  <data name="HelpRemote" xml:space="preserve"><value>Assistenza rapida</value></data>
+  <data name="HelpUser" xml:space="preserve"><value>Utente</value></data>
+  <data name="HelpModel" xml:space="preserve"><value>Dispositivo</value></data>
+  <data name="HelpFree" xml:space="preserve"><value>{0} GB liberi su {1}</value></data>
+  <data name="HelpScreen" xml:space="preserve"><value>Schermo</value></data>
+  <data name="HelpUptime" xml:space="preserve"><value>Attivo da</value></data>
+  <data name="Announcements" xml:space="preserve"><value>Avvisi</value></data>
+  <data name="AnnounceHint" xml:space="preserve"><value>Percorso o indirizzo https di un file di testo, per esempio con guasti e date dell’IT. GirAncora controlla ogni dieci minuti e segnala le novità.</value></data>
+  <data name="AnnounceNone" xml:space="preserve"><value>Nessun avviso</value></data>
+  <data name="AnnounceNoText" xml:space="preserve"><value>All’indirizzo c’è una pagina web, non un file di testo.</value></data>
+  <data name="WifiProfiles" xml:space="preserve"><value>Reti Wi-Fi note</value></data>
+  <data name="WifiEmpty" xml:space="preserve"><value>Nessun Wi-Fi o rete nota</value></data>
+  <data name="WifiJoining" xml:space="preserve"><value>Connessione a {0}</value></data>
+  <data name="Commute" xml:space="preserve"><value>Percorsi con traffico</value></data>
+  <data name="CommuteHint" xml:space="preserve"><value>Per riga nome = partenza &gt; arrivo, per esempio «Lavoro = Roma &gt; Tivoli». Un clic apre Google Maps nel browser.</value></data>
+  <data name="ScreenMode" xml:space="preserve"><value>Risoluzione e frequenza</value></data>
+  <data name="ScreenModeKeep" xml:space="preserve"><value>Mantenere? Si torna indietro tra {0} secondi.</value></data>
+  <data name="ScreenModeYes" xml:space="preserve"><value>Mantieni</value></data>
+  <data name="ScreenModeFailed" xml:space="preserve"><value>Il monitor non lo supporta.</value></data>
+  <data name="StateTravel" xml:space="preserve"><value>Modalità viaggio (risparmia energia)</value></data>
+  <data name="StateSaveLow" xml:space="preserve"><value>Risparmia sotto il 20 %</value></data>
+  <data name="StateLiving" xml:space="preserve"><value>Vista salotto (grande)</value></data>
+  <data name="StateOffline" xml:space="preserve"><value>Segnala offline</value></data>
+  <data name="OfflineNow" xml:space="preserve"><value>Nessuna rete</value></data>
+  <data name="OnlineAgain" xml:space="preserve"><value>Di nuovo online</value></data>
+  <data name="ServerPause" xml:space="preserve"><value>Manutenzione: non controllare per 4 ore</value></data>
+  <data name="RdpView" xml:space="preserve"><value>Visualizzazione</value></data>
+  <data name="RdpDefault" xml:space="preserve"><value>Come in Windows</value></data>
+  <data name="RdpFull" xml:space="preserve"><value>Schermo intero</value></data>
+  <data name="RdpAll" xml:space="preserve"><value>Tutti i monitor</value></data>
+  <data name="LeftHanded" xml:space="preserve"><value>Per mancini: finestre a sinistra del dock</value></data>
+  <data name="LabelPercent" xml:space="preserve"><value>Dimensione etichette (%)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

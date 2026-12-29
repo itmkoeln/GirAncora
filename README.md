@@ -154,6 +154,10 @@ Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später
 
 **Eigene Symbole und Bewegung:** Rechtsklick, **Symbol gestalten** macht aus Zeichen, Emoji, Farben und Form ein Symbol. Auf der Seite Animationen lässt du das Dock beim Verschieben pendeln oder die Symbole im Leerlauf wandern. Eigene Klänge legst du als WAV in einen Ordner. Stürzt GirAncora zweimal ab, bietet es an, nur das Aussehen zurückzusetzen; von Hand geht das mit dem Startparameter `--safe`.
 
+**Zuhause, Firma, unterwegs:** **FRITZ!Box** zeigt Verbindung, Adresse und Tempo deines Anschlusses. **Selbsthilfe** kopiert einen PC-Steckbrief, verbindet Netzlaufwerke neu, aktualisiert Richtlinien und sagt, wann dein Domänen-Kennwort abläuft. **Meldungen** liest eine Textdatei der IT und meldet Neues. **Bekannte WLANs** wechselt das WLAN, **Wege mit Verkehr** öffnet deinen Weg mit Verkehrslage, **Auflösung und Hertz** schaltet um und springt ohne Bestätigung nach 15 Sekunden zurück.
+
+Im Ring **Schalter** gibt es dafür **Reisemodus (spart Strom)**, **Unter 20 % Akku sparen**, **Wohnzimmer-Ansicht (groß)** und **Offline melden**. Bei Servern legst du per Rechtsklick eine Wartungspause ein und wählst die **Anzeige der Verbindung**.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

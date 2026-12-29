@@ -355,6 +355,8 @@ namespace GirAncora
                 One(L.T("Spotlight"), PointerForm.IsOn(true), () => PointerForm.Toggle(true)),
                 One(L.T("PointerHalo"), PointerForm.IsOn(false), () => PointerForm.Toggle(false))
             };
+            void State(string text, string key) { list.Add(One(text, ToolBox.Flag(key), () => States.Flip(key))); }
+            State(L.T("StateTravel"), "Travel"); State(L.T("StateSaveLow"), "SaveLow"); State(L.T("StateLiving"), "LivingRoom"); State(L.T("StateOffline"), "Offline.Tell");
             if (Quiet.Offered) list.Add(One(L.T("Quiet"), Quiet.Active, () => { if (Quiet.Active) Quiet.Off(); else Quiet.For(TimeSpan.FromHours(1)); }));
             return list;
         }
