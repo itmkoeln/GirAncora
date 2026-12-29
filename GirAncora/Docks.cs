@@ -133,6 +133,16 @@ namespace GirAncora
         public bool RemoteDesktop, Battery;
         public string Desktop = "";
         public int DesktopNumber;
+        /// <summary>Liest nur, wonach gefragt wird. program: zuletzt benutztes Programm, falls gerade GirAncora selbst vorn ist.</summary>
+        internal static Surroundings Read(List<RuleKind> kinds, ref string program)
+        {
+            var now = new Surroundings { Monitors = Screen.AllScreens.Length, RemoteDesktop = SystemInformation.TerminalServerSession };
+            if (kinds.Contains(RuleKind.Battery)) now.Battery = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Offline;
+            if (kinds.Contains(RuleKind.Desktop) && VirtualDesktops.Now is VirtualDesktops.Desktop here) { now.Desktop = here.Name; now.DesktopNumber = here.Index + 1; }
+            if (kinds.Contains(RuleKind.Network)) now.Networks = GirAncora.Networks.Connected();
+            if (kinds.Contains(RuleKind.Program)) now.Program = program = AppWindows.ForegroundProgram() ?? program;
+            return now;
+        }
         public Func<string, bool> FileExists = path => path.Length > 0 && (File.Exists(path) || Directory.Exists(path));
     }
 
@@ -177,11 +187,7 @@ namespace GirAncora
                 if (auto.Length == 0) AutoRules.Decide(auto, null);
                 if (!docks && items.Count == 0 && auto.Length == 0) return;
                 List<RuleKind> kinds = pages.SelectMany(p => p.Rules).Concat(items.SelectMany(i => i.Rules.ToArray())).Concat(auto.SelectMany(a => a.Rules.ToArray())).Select(r => r.Kind).Distinct().ToList();
-                var now = new Surroundings { Monitors = Screen.AllScreens.Length, RemoteDesktop = SystemInformation.TerminalServerSession };
-                if (kinds.Contains(RuleKind.Battery)) now.Battery = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Offline;
-                if (kinds.Contains(RuleKind.Desktop) && VirtualDesktops.Now is VirtualDesktops.Desktop here) { now.Desktop = here.Name; now.DesktopNumber = here.Index + 1; }
-                if (kinds.Contains(RuleKind.Network)) now.Networks = Networks.Connected();
-                if (kinds.Contains(RuleKind.Program)) now.Program = _program = AppWindows.ForegroundProgram() ?? _program;
+                Surroundings now = Surroundings.Read(kinds, ref _program);
                 if (items.Count > 0) ItemRules.Decide(items, now);
                 if (auto.Length > 0) AutoRules.Decide(auto, now);
                 if (!docks) return;

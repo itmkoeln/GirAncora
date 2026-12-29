@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>Houve pausas entre os programas. Elas devem fazer parte da sequência?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Sem pausas</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>Com pausas</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Perfis</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Gerenciar perfis…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Padrão</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Novo perfil</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Perfil {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>Como o novo perfil deve começar? Depois, “{0}” e o novo perfil ficam totalmente separados.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Começar vazio</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Copiar tudo</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Excluir o perfil “{0}” com todos os docks, configurações, notas e tarefas? Depois do OK não dá para desfazer.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Mudar sozinho quando</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>Se nenhum corresponder, vale o primeiro perfil sem condição. Se você mudar à mão, fica assim até algo mudar.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Abrir este perfil</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Perfil: {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>Voltar para “{0}”: clique aqui.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Cada perfil tem seus próprios docks, configurações, calendários, tarefas, notas, disposições e sequências. Ao mudar, o GirAncora reinicia rapidamente; os temporizadores em andamento vão junto. Lembretes vêm só do perfil aberto.</value></data>
 </root>

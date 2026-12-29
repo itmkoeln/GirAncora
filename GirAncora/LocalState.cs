@@ -126,9 +126,9 @@ namespace GirAncora
         /// <summary>Gestellte Timer und Wecker.</summary>
         public System.Collections.Generic.List<Alarm> Alarms { get; set; } = new System.Collections.Generic.List<Alarm>();
 
-        [XmlIgnore] public static bool Portable { get; } = Directory.Exists(Path.Combine(AppContext.BaseDirectory, "Data"));
-        [XmlIgnore] public static string Folder { get; } = Portable ? Path.Combine(AppContext.BaseDirectory, "Data")
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GirAncora");
+        [XmlIgnore] public static bool Portable => Profiles.Portable;
+        /// <summary>Ordner des offenen Profils.</summary>
+        [XmlIgnore] public static string Folder { get; } = Profiles.LocalFolder;
         private static string FilePath => Path.Combine(Folder, "Local.xml");
         public static LocalState Current { get; } = Load();
 
@@ -155,6 +155,14 @@ namespace GirAncora
             }
             catch (Exception ex) when (ex is IOException || ex is InvalidOperationException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
             return new LocalState();
+        }
+
+        /// <summary>Datei eines anderen Profils lesen (fehlt sie: Vorgaben), ändern, schreiben.</summary>
+        internal static void Rewrite(string file, Action<LocalState> change)
+        {
+            LocalState state = File.Exists(file) ? Read(file) : new LocalState();
+            change(state);
+            using (var writer = new StreamWriter(file, false, new UTF8Encoding(false))) Xml.Save<LocalState>(writer, state);
         }
 
         private static LocalState Read(string file) { using (var reader = new StreamReader(file, Encoding.UTF8)) return Xml.Load<LocalState>(reader); }

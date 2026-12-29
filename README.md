@@ -60,6 +60,8 @@ Ein Symbol muss nicht immer da sein: **Rechtsklick > Nur anzeigen, wenn…** bin
 
 **Regeln:** Unter **Docks** > **Regeln** schaltet eine Regel „Nicht stören“ ein, solange sie zutrifft, oder schlägt einen Ablauf oder ein Fensterlayout vor. Gestartet wird erst, wenn du auf den Hinweis klickst.
 
+**Profile:** Unter **Profile** legst du weitere Profile an, für Arbeit und Privat oder für mehrere Personen. Jedes hat eigene Docks, Einstellungen, Kalender, Aufgaben, Zettel, Layouts und Abläufe. Ein neues fängt leer an oder übernimmt alles. Mit Bedingungen wechselt GirAncora von selbst, etwa im WLAN der Firma oder nach Feierabend; ein Klick auf den Hinweis bringt dich zurück. Beim Wechsel startet GirAncora kurz neu, laufende Timer ziehen mit um.
+
 ## Mehrere Monitore
 
 Unter **Einstellungen > Anordnung > Monitore** legst du fest, ob ein Dock frei beweglich ist, auf jedem Monitor eines liegt oder nur auf ausgewählten. Je Monitor wählst du das Dock: überall dasselbe oder verschiedene. Weitere Docks legst du per Rechtsklick auf die Mitte unter **Docks** an.

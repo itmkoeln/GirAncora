@@ -74,9 +74,11 @@ namespace GirAncora
         private List<DockRule> _rules = new List<DockRule>();
         private Action<bool> _setAll = all => { };
         private bool _loading;
+        private readonly RuleKind[] _kinds;
 
-        public RulesBox(int width)
+        public RulesBox(int width, RuleKind[] kinds = null)
         {
+            _kinds = kinds;
             AutoSize = true; FlowDirection = FlowDirection.TopDown; WrapContents = false; Margin = Padding.Empty;
             _mode = new ComboBox { Width = width, DropDownStyle = ComboBoxStyle.DropDownList, AccessibleName = L.T("DockWhen") };
             _mode.Items.AddRange(new object[] { L.T("RulesAny"), L.T("RulesAll"), L.T("RulesMixed") });
@@ -140,7 +142,7 @@ namespace GirAncora
         private void Edit(DockRule rule)
         {
             DockRule work = rule == null ? new DockRule { Value = "08:00-17:00", Days = 0x3E, Join = Mixed ? RuleJoin.And : RuleJoin.Auto } : rule.Clone();
-            using (var form = new RuleForm(work)) if (form.ShowDialog(FindForm()) != DialogResult.OK) return;
+            using (var form = new RuleForm(work, _kinds)) if (form.ShowDialog(FindForm()) != DialogResult.OK) return;
             int at = rule == null ? _rules.Count : _rules.IndexOf(rule);
             if (rule == null) _rules.Add(work); else _rules[at] = work;
             Fill(at);

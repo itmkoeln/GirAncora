@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>Der var pauser mellem programmerne. Skal de være en del af sekvensen?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Uden pauser</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>Med pauser</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Profiler</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Administrer profiler…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Standard</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Ny profil</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>Hvordan skal den nye profil starte? Derefter er “{0}” og den nye profil helt adskilt.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Start tomt</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Kopiér alt</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Slet profilen “{0}” med alle docks, indstillinger, noter og opgaver? Efter OK kan det ikke fortrydes.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Skift af sig selv, når</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>Passer ingen, gælder den øverste profil uden betingelse. Skifter du selv, bliver det sådan, til noget ændrer sig.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Åbn denne profil</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>Tilbage til “{0}”: klik her.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Hver profil har egne docks, indstillinger, kalendere, opgaver, noter, layouts og sekvenser. Ved skift genstarter GirAncora kort; kørende timere følger med. Påmindelser kommer kun fra den åbne profil.</value></data>
 </root>

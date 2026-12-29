@@ -3635,6 +3635,7 @@ namespace GirAncora
                 ToolStripMenuItem choose = AddSubmenu(L.T("MonitorProfileMenu"));
                 foreach (MonitorProfile p in profiles) choose.DropDownItems.Add(Entry(p.Name, () => Group?.UseProfile(p), p.Active));
             }
+            AddProfileEntries();
             if (Features.On(Features.Layouts)) AddLayoutEntries();
             if (Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems))
             {
@@ -3642,6 +3643,7 @@ namespace GirAncora
                 docks.Add(Entry(L.T("DockNewMenu"), () => EditDocks(true)));
                 docks.Add(Entry(L.T("DocksEdit"), () => EditDocks(false)));
                 docks.Add(Entry(L.T("AutoRules") + "…", EditAutoRules));
+                if (Profiles.Offered) docks.Add(Entry(L.T("ProfilesEdit"), EditProfiles));
                 docks.Add(new ToolStripSeparator());
                 if (!Managed) docks.Add(Entry(L.T("DockShare"), ShareDock));
                 if (!Policy.Current.IsOff(Policy.Import)) docks.Add(Entry(L.T("DockImportMenu"), () => ImportDock(null)));

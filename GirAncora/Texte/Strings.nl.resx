@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>Tussen de programma’s zaten pauzes. Moeten die bij de reeks horen?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Zonder pauzes</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>Met pauzes</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Profielen</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Profielen beheren…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Standaard</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Nieuw profiel</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Profiel {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>Waarmee moet het nieuwe profiel beginnen? Daarna zijn “{0}” en het nieuwe profiel volledig gescheiden.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Leeg beginnen</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Alles overnemen</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Profiel “{0}” met alle docks, instellingen, notities en taken verwijderen? Na OK is dat niet ongedaan te maken.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Vanzelf wisselen als</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>Past er geen, dan geldt het bovenste profiel zonder voorwaarde. Wissel je met de hand, dan blijft dat zo tot er iets verandert.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Dit profiel openen</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Profiel: {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>Terug naar “{0}”: klik hier.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Elk profiel heeft eigen docks, instellingen, agenda’s, taken, notities, indelingen en reeksen. Bij het wisselen start GirAncora kort opnieuw; lopende timers gaan mee. Herinneringen komen alleen uit het open profiel.</value></data>
 </root>

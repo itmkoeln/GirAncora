@@ -34,8 +34,7 @@ namespace GirAncora
         private static string BackupFile => ConfigFile + ".bak";
         private static string CacheFile => Path.Combine(LocalState.Folder, "Cache.xml");
 
-        public static string DefaultDir => LocalState.Portable ? LocalState.Folder
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GirAncora");
+        public static string DefaultDir => Profiles.DataFolder;
 
         static ConfigStore() { SetDataDir(Policy.Current.FixedDataFolder ?? (!LocalState.Portable && !string.IsNullOrEmpty(LocalState.Current.DataFolder) && !Policy.Current.IsOff(Policy.DataFolder) ? LocalState.Current.DataFolder : DefaultDir)); }
 
@@ -46,6 +45,15 @@ namespace GirAncora
         }
 
         // ------------------------------------------------------------------ Laden
+
+        /// <summary>Dock für den ersten Start oder ein leeres Profil: Vorgabe der Firma, sonst schlank; den Rest zeigt die Tour nach Themen.</summary>
+        internal static DockConfig Fresh()
+        {
+            var fresh = new DockConfig();
+            if (Policy.Current.StartDock != null) fresh.Root.Children = Policy.Current.StartDock.Copy().Children;
+            else { DefaultItems.Fill(fresh.Root); foreach (string f in Features.Optional) Features.Set(fresh.Settings, f, false); }
+            return fresh;
+        }
 
         public static DockConfig Load(out bool firstRun, out string warning)
         {
@@ -68,14 +76,11 @@ namespace GirAncora
             }
 
             Directory.CreateDirectory(LinksDir);
-            if (!custom) ImportKreisDock();
+            if (!custom && Profiles.Current.Id.Length == 0) ImportKreisDock();
             firstRun = !File.Exists(ConfigFile) && !File.Exists(BackupFile);
             if (firstRun)
             {
-                var fresh = new DockConfig();
-                if (Policy.Current.StartDock != null) fresh.Root.Children = Policy.Current.StartDock.Copy().Children;
-                else { DefaultItems.Fill(fresh.Root); foreach (string f in Features.Optional) Features.Set(fresh.Settings, f, false); } // schlank anfangen, den Rest zeigt die Tour nach Themen
-                return fresh;
+                return Fresh();
             }
 
             DockConfig config = ReadCurrent();

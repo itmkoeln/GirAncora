@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>Tra i programmi c’erano delle pause. Devono far parte della sequenza?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Senza pause</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>Con pause</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Profili</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Gestisci profili…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Standard</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Nuovo profilo</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Profilo {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>Come deve iniziare il nuovo profilo? Poi “{0}” e il nuovo profilo sono del tutto separati.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Inizia vuoto</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Copia tutto</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Eliminare il profilo “{0}” con tutti i dock, le impostazioni, le note e le attività? Dopo OK non si può annullare.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Cambia da solo quando</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>Se nessuno corrisponde, vale il primo profilo senza condizione. Se cambi a mano, resta finché qualcosa non cambia.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Apri questo profilo</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Profilo: {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>Per tornare a “{0}” fai clic qui.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Ogni profilo ha dock, impostazioni, calendari, attività, note, layout e sequenze propri. Al cambio GirAncora si riavvia brevemente; i timer in corso vengono trasferiti. I promemoria arrivano solo dal profilo aperto.</value></data>
 </root>

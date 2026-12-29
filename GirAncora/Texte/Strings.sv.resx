@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>Det var pauser mellan programmen. Ska de ingå i sekvensen?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Utan pauser</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>Med pauser</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Profiler</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Hantera profiler…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Standard</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Ny profil</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>Hur ska den nya profilen börja? Därefter är ”{0}” och den nya profilen helt åtskilda.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Börja tomt</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Kopiera allt</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Ta bort profilen ”{0}” med alla dockor, inställningar, lappar och uppgifter? Efter OK går det inte att ångra.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Byt av sig själv när</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>Om ingen passar gäller den översta profilen utan villkor. Byter du för hand gäller det tills något ändras.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Öppna den här profilen</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>Tillbaka till ”{0}”: klicka här.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Varje profil har egna dockor, inställningar, kalendrar, uppgifter, lappar, layouter och sekvenser. Vid byte startar GirAncora om en kort stund; pågående timrar följer med. Påminnelser kommer bara från den öppna profilen.</value></data>
 </root>

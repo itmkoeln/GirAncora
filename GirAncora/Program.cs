@@ -33,6 +33,7 @@ namespace GirAncora
                 return;
             }
 
+            Profiles.Begin(args);
             string order = Door.FromArguments(args);
             using (var mutex = new Mutex(true, MutexName, out bool isFirst))
             using (var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName))

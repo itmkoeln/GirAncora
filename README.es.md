@@ -60,6 +60,8 @@ Un icono no tiene que estar siempre: **clic derecho > Mostrar solo cuando…** l
 
 **Reglas:** En **Docks** > **Reglas**, una regla activa «No molestar» mientras se cumple, o propone una secuencia o un diseño de ventanas. Nada empieza hasta que haces clic en el aviso.
 
+**Perfiles:** En **Perfiles** creas más perfiles, para el trabajo y la vida privada o para varias personas. Cada uno tiene sus propios docks, ajustes, calendarios, tareas, notas, diseños y secuencias. Uno nuevo empieza vacío o lo copia todo. Con condiciones, GirAncora cambia solo, por ejemplo en la wifi de la empresa o después del trabajo; un clic en el aviso te devuelve al anterior. Al cambiar, GirAncora se reinicia un momento y los temporizadores en marcha se trasladan.
+
 ## Varios monitores
 
 En **Configuración > Disposición > Monitores** eliges entre un dock de movimiento libre, uno en cada monitor o solo en los monitores elegidos. Para cada monitor eliges el dock: el mismo en todos o distintos. Crea más docks con un clic derecho en el centro, en **Docks**.

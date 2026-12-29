@@ -60,6 +60,8 @@ Bir simgenin hep görünmesi gerekmez: **sağ tıkla > Yalnızca şu durumda gö
 
 **Kurallar:** **Dock'lar** > **Kurallar** altında bir kural, geçerli olduğu sürece “Rahatsız etme”yi açar ya da bir dizi veya pencere düzeni önerir. Bildirime tıklamadan hiçbir şey başlamaz.
 
+**Profiller:** **Profiller** altında iş ve özel hayat ya da birden çok kişi için başka profiller oluşturursun. Her birinin kendi dock'ları, ayarları, takvimleri, görevleri, notları, düzenleri ve dizileri vardır. Yeni profil boş başlar veya her şeyi kopyalar. Koşullarla GirAncora kendiliğinden geçer, örneğin şirketin Wi-Fi ağında ya da iş çıkışında; bildirime tıklamak seni geri götürür. Geçişte GirAncora kısaca yeniden başlar, çalışan zamanlayıcılar birlikte taşınır.
+
 ## Birden çok monitör
 
 **Ayarlar > Yerleşim > Monitörler** altında serbestçe taşınan tek dock, her monitörde bir dock veya yalnızca seçilen monitörlerde dock arasında seçim yaparsınız. Her monitör için dock'u seçersiniz: her yerde aynısı veya farklıları. Ortaya sağ tıklayıp **Dock'lar** altında yeni dock oluşturun.

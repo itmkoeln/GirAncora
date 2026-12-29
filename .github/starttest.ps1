@@ -521,6 +521,27 @@ if ($toast -eq [IntPtr]::Zero) { Mangel 'Die Regel schlägt den Ablauf nicht vor
 if ([Test.Maus]::FindWindow([NullString]::Value, 'Nie') -ne [IntPtr]::Zero) { Mangel 'Eine Regel mit unerfüllter Bedingung meldet sich.' }
 Get-Process charmap, msinfo32 -ErrorAction Ignore | Stop-Process -Force; Beenden; Lokal ''; Start-Sleep 2
 
+# Profile: eigener Ordner, Wechsel von selbst und zurück, Timer zieht mit um
+$pdaten = Join-Path $lokal 'Profiles'; Remove-Item $merker, $pdaten, (Join-Path $lokal 'Profiles.xml*') -Recurse -Force -ErrorAction Ignore
+New-Item -ItemType Directory -Force (Join-Path $pdaten 'privat1\Local'), (Join-Path $pdaten 'privat1\Data') | Out-Null
+$fertig = '<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.55</FeaturesSeen></LocalState>'
+Set-Content (Join-Path $pdaten 'privat1\Local\Local.xml') $fertig -Encoding utf8
+Set-Content (Join-Path $pdaten 'privat1\Data\GirAncora.xml') '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Nur privat"><Target>Notes</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Set-Content (Join-Path $lokal 'Profiles.xml') "<Profiles Active=`"`"><Profile Id=`"`" Name=`"Arbeit`" /><Profile Id=`"privat1`" Name=`"Privat`"><When Kind=`"FileExists`" Value=`"$merker`" /></Profile></Profiles>" -Encoding utf8
+$bald = (Get-Date).ToUniversalTime().AddHours(5).ToString('yyyy-MM-ddTHH:mm:ssZ'); Lokal "<Alarms><Alarm Due=`"$bald`" Text=`"Umzug`" /></Alarms>"
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Nur Arbeit"><Target>Timer</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+function DockNamen { $h = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'); if ($h -eq [IntPtr]::Zero) { return @() }; @([Windows.Automation.AutomationElement]::FromHandle($h).FindAll('Children', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }) }
+function WarteDock($name) { foreach ($i in 1..40) { Start-Sleep 1; if ((DockNamen) -contains $name) { return $true } }; $false }
+Starten; if (-not (WarteDock 'Nur Arbeit')) { Mangel 'Das erste Profil zeigt nicht das bisherige Dock.' }
+Start-Sleep 8; Set-Content $merker 'da'
+if (-not (WarteDock 'Nur privat')) { Mangel "Kein Wechsel in das andere Profil: $((DockNamen) -join ', ')" } else { Write-Host 'OK: Profil wechselt von selbst' }
+Bild 'profil-1-privat'; InsLog 'profil-1-privat'
+if ((Get-Content (Join-Path $pdaten 'privat1\Local\Local.xml') -Raw) -notmatch 'Umzug') { Mangel 'Der laufende Timer ist nicht mit umgezogen.' }
+if ((Get-Content $datei -Raw) -match 'Nur privat') { Mangel 'Das andere Profil hat in das Dock des ersten geschrieben.' }
+Start-Sleep 5; Remove-Item $merker
+if (-not (WarteDock 'Nur Arbeit')) { Mangel 'Kein Wechsel zurück in das erste Profil.' } else { Write-Host 'OK: Profil zurück' }
+Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force -ErrorAction Ignore; Start-Sleep 2; Remove-Item $pdaten, (Join-Path $lokal 'Profiles.xml*') -Recurse -Force -ErrorAction Ignore; Lokal ''
+
 # Netzwerk
 if ($netz) {
     Lokal ''

@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>Det var pauser mellom programmene. Skal de være med i sekvensen?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Uten pauser</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>Med pauser</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Profiler</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Administrer profiler…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Standard</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Ny profil</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>Hvordan skal den nye profilen starte? Deretter er «{0}» og den nye profilen helt atskilt.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Start tomt</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Kopier alt</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Slette profilen «{0}» med alle dokker, innstillinger, lapper og oppgaver? Etter OK kan det ikke angres.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Bytt av seg selv når</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>Passer ingen, gjelder den øverste profilen uten betingelse. Bytter du selv, blir det slik til noe endrer seg.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Åpne denne profilen</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>Tilbake til «{0}»: klikk her.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Hver profil har egne dokker, innstillinger, kalendere, oppgaver, lapper, oppsett og sekvenser. Ved bytte starter GirAncora kort på nytt; løpende tidtakere blir med. Påminnelser kommer bare fra den åpne profilen.</value></data>
 </root>

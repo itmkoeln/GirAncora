@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>Programlar arasında duraklamalar vardı. Diziye dahil edilsin mi?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Duraklamasız</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>Duraklamalı</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Profiller</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Profilleri yönet…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Standart</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Yeni profil</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>Yeni profil nasıl başlasın? Sonrasında “{0}” ve yeni profil tamamen ayrıdır.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Boş başla</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Her şeyi kopyala</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>“{0}” profili tüm dock'ları, ayarları, notları ve görevleriyle silinsin mi? Tamam'dan sonra geri alınamaz.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Kendiliğinden geç, eğer</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>Hiçbiri uymazsa koşulsuz en üstteki profil geçerlidir. Elle geçersen bir şey değişene kadar öyle kalır.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Bu profili aç</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>“{0}” profiline dönmek için tıkla.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Her profilin kendi dock'ları, ayarları, takvimleri, görevleri, notları, düzenleri ve dizileri vardır. Geçişte GirAncora kısaca yeniden başlar, çalışan zamanlayıcılar birlikte taşınır. Hatırlatmalar yalnızca açık profilden gelir.</value></data>
 </root>

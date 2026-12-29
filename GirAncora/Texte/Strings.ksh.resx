@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>Zwesche de Projramme wore Pause. Solle die zom Avlauf jehöre?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Ohne Pause</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>Met Pause</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Profile</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Profile verwalde…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Standard</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Neu Profil</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>Wo soll dat neu Profil met aanfange? Donoh sin „{0}“ un dat neu Profil janz jetrennt.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Leddich aanfange</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Alles metnemme</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Profil „{0}“ met alle Docks, Enstellunge, Zeddele un Aufjabe fottschmieße? Noh OK kritt mer dat nit mieh zoröck.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Vun selver wähßele, wann</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>Pass keins, jilt et bovverschte Profil ohne Bedingung. Wähßels do vun Hand, bliev et dobei, bes sich jet ändert.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Dat Profil opmaache</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>Zoröck noh „{0}“: he klicke.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Jedes Profil hät eije Docks, Enstellunge, Kalender, Aufjabe, Zeddele, Layouts un Avläuf. Beim Wähßele start GirAncora koot neu, laufende Timer trecke met öm. Erennerunge kumme nor us däm offe Profil.</value></data>
 </root>

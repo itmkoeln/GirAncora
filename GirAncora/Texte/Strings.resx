@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>There were pauses between the programs. Should they be part of the sequence?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Without pauses</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>With pauses</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Profiles</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Manage profiles…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Standard</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>New profile</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Profile {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>How should the new profile start? After that, “{0}” and the new profile are completely separate.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Start empty</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Copy everything</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Delete profile “{0}” with all its docks, settings, notes and tasks? This cannot be undone after OK.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Switch by itself when</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>If none matches, the topmost profile without a condition applies. If you switch by hand, it stays until something changes.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Open this profile</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>Back to “{0}”: click here.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Every profile has its own docks, settings, calendars, tasks, notes, layouts and sequences. When you switch, GirAncora restarts briefly; running timers move along. Reminders only come from the open profile.</value></data>
 </root>

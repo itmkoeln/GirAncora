@@ -197,7 +197,7 @@ namespace GirAncora
     /// <summary>Eine Bedingung bearbeiten.</summary>
     internal sealed class RuleForm : Form
     {
-        private static readonly RuleKind[] Kinds = (RuleKind[])Enum.GetValues(typeof(RuleKind));
+        private readonly RuleKind[] Kinds;
         private readonly DockRule _rule;
         private readonly ComboBox _kind = new ComboBox { Width = 340, DropDownStyle = ComboBoxStyle.DropDownList };
         private readonly CheckBox _not = new Toggle { Text = L.T("RuleNot"), AutoSize = true, Margin = new Padding(3, 10, 3, 3) };
@@ -211,8 +211,9 @@ namespace GirAncora
 
         private static FlowLayoutPanel Panel() { return new FlowLayoutPanel { AutoSize = true, MaximumSize = new Size(350, 0), Margin = new Padding(0, 6, 0, 0) }; }
 
-        public RuleForm(DockRule rule)
+        public RuleForm(DockRule rule, RuleKind[] kinds = null)
         {
+            Kinds = kinds ?? (RuleKind[])Enum.GetValues(typeof(RuleKind));
             _rule = rule;
             Dialogs.Setup(this, L.T("RuleTitle"));
             SuspendLayout();

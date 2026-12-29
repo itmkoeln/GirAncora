@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>Між програмами були паузи. Додати їх до послідовності?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Без пауз</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>З паузами</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Профілі</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Керувати профілями…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Стандартний</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Новий профіль</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Профіль {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>З чого має почати новий профіль? Після цього «{0}» і новий профіль повністю розділені.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Почати з порожнього</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Скопіювати все</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Видалити профіль «{0}» з усіма доками, налаштуваннями, нотатками й завданнями? Після OK це не можна скасувати.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Перемикати автоматично, коли</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>Якщо жоден не підходить, діє верхній профіль без умови. Ручний вибір лишається, доки щось не зміниться.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Відкрити цей профіль</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Профіль: {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>Назад до «{0}»: клацни тут.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Кожен профіль має власні доки, налаштування, календарі, завдання, нотатки, розкладки й послідовності. Під час перемикання GirAncora ненадовго перезапускається, запущені таймери переходять разом. Нагадування надходять лише з відкритого профілю.</value></data>
 </root>

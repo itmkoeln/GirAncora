@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>Między programami były przerwy. Czy mają należeć do sekwencji?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Bez przerw</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>Z przerwami</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Profile</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Zarządzaj profilami…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Standardowy</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Nowy profil</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>Od czego ma zacząć nowy profil? Potem „{0}” i nowy profil są całkowicie rozdzielone.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Zacznij od pustego</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Skopiuj wszystko</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Usunąć profil „{0}” ze wszystkimi dokami, ustawieniami, notatkami i zadaniami? Po OK nie można tego cofnąć.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Przełącz samoczynnie, gdy</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>Jeśli żaden nie pasuje, obowiązuje najwyższy profil bez warunku. Ręczna zmiana zostaje, dopóki coś się nie zmieni.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Otwórz ten profil</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>Powrót do „{0}”: kliknij tutaj.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Każdy profil ma własne doki, ustawienia, kalendarze, zadania, notatki, układy i sekwencje. Przy zmianie GirAncora na chwilę uruchamia się ponownie; działające minutniki przechodzą razem. Przypomnienia pochodzą tylko z otwartego profilu.</value></data>
 </root>

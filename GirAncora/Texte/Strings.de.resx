@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>Zwischen den Programmen lagen Pausen. Sollen sie zum Ablauf gehören?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Ohne Pausen</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>Mit Pausen</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Profile</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Profile verwalten…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Standard</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Neues Profil</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>Womit soll das neue Profil anfangen? Danach sind „{0}“ und das neue Profil ganz getrennt.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Leer anfangen</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Alles übernehmen</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Profil „{0}“ mit allen Docks, Einstellungen, Zetteln und Aufgaben löschen? Das lässt sich nach OK nicht rückgängig machen.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Von selbst wechseln, wenn</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>Passt keines, gilt das oberste Profil ohne Bedingung. Wechselst du von Hand, bleibt es dabei, bis sich etwas ändert.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Dieses Profil öffnen</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>Zurück zu „{0}“: hier klicken.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Jedes Profil hat eigene Docks, Einstellungen, Kalender, Aufgaben, Zettel, Layouts und Abläufe. Beim Wechsel startet GirAncora kurz neu, laufende Timer ziehen mit um. Erinnerungen kommen nur aus dem offenen Profil.</value></data>
 </root>

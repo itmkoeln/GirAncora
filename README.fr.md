@@ -60,6 +60,8 @@ Une icône n’a pas besoin d’être toujours là : **clic droit > Afficher seu
 
 **Règles :** Sous **Docks** > **Règles**, une règle active « Ne pas déranger » tant qu’elle s’applique, ou propose une séquence ou une disposition de fenêtres. Rien ne démarre avant que vous cliquiez sur la notification.
 
+**Profils :** Sous **Profils**, créez d’autres profils, pour le travail et la vie privée ou pour plusieurs personnes. Chacun a ses propres docks, réglages, calendriers, tâches, notes, dispositions et séquences. Un nouveau profil commence vide ou reprend tout. Avec des conditions, GirAncora change tout seul, par exemple sur le Wi-Fi de l’entreprise ou après le travail ; un clic sur la notification vous ramène au précédent. Lors du changement, GirAncora redémarre brièvement et les minuteurs en cours suivent.
+
 ## Plusieurs écrans
 
 Sous **Paramètres > Disposition > Écrans**, vous choisissez entre un dock librement déplaçable, un par écran ou des docks seulement sur certains écrans. Pour chaque écran, vous choisissez le dock : partout le même ou des docks différents.

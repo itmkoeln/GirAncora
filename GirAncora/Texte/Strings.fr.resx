@@ -1833,4 +1833,19 @@
   <data name="RecordPauses" xml:space="preserve"><value>Il y a eu des pauses entre les programmes. Doivent-elles faire partie de la séquence ?</value></data>
   <data name="RecordNoPauses" xml:space="preserve"><value>Sans pauses</value></data>
   <data name="RecordWithPauses" xml:space="preserve"><value>Avec pauses</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Profils</value></data>
+  <data name="ProfilesEdit" xml:space="preserve"><value>Gérer les profils…</value></data>
+  <data name="ProfileFirst" xml:space="preserve"><value>Standard</value></data>
+  <data name="ProfileNew" xml:space="preserve"><value>Nouveau profil</value></data>
+  <data name="ProfileName" xml:space="preserve"><value>Profil {0}</value></data>
+  <data name="ProfileNewQuestion" xml:space="preserve"><value>Comment le nouveau profil doit-il commencer ? Ensuite, « {0} » et le nouveau profil sont entièrement séparés.</value></data>
+  <data name="ProfileEmpty" xml:space="preserve"><value>Commencer vide</value></data>
+  <data name="ProfileCopy" xml:space="preserve"><value>Tout reprendre</value></data>
+  <data name="ProfileDelete" xml:space="preserve"><value>Supprimer le profil « {0} » avec tous ses docks, réglages, notes et tâches ? Après OK, c’est irréversible.</value></data>
+  <data name="ProfileWhen" xml:space="preserve"><value>Changer tout seul quand</value></data>
+  <data name="ProfileWhenHint" xml:space="preserve"><value>Si aucun ne correspond, le premier profil sans condition s’applique. Un changement à la main reste valable jusqu’à ce que quelque chose change.</value></data>
+  <data name="ProfileOpen" xml:space="preserve"><value>Ouvrir ce profil</value></data>
+  <data name="ProfileNow" xml:space="preserve"><value>Profil : {0}</value></data>
+  <data name="ProfileBack" xml:space="preserve"><value>Revenir à « {0} » : cliquez ici.</value></data>
+  <data name="ProfilesHint" xml:space="preserve"><value>Chaque profil a ses propres docks, réglages, calendriers, tâches, notes, dispositions et séquences. Lors du changement, GirAncora redémarre brièvement ; les minuteurs en cours suivent. Les rappels viennent seulement du profil ouvert.</value></data>
 </root>

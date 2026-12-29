@@ -123,6 +123,9 @@ namespace GirAncora
             Exit();
         }
 
+        /// <summary>Beenden und mit diesen Angaben neu starten.</summary>
+        public static void Restart(string arguments) { AfterExit = new ProcessStartInfo(Exe, arguments) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(Exe) }; Exit(); }
+
         /// <summary>Nach einem Update: die vorige EXE wegräumen.</summary>
         public static void CleanUp()
         {

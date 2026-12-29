@@ -69,6 +69,12 @@
       <enabledValue><decimal value="1" /></enabledValue>
       <disabledValue><delete /></disabledValue>
     </policy>
+    <policy name="DisableProfiles" class="Both" displayName="$(string.DisableProfiles)" explainText="$(string.DisableProfiles_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableProfiles">
+      <parentCategory ref="Features" />
+      <supportedOn ref="Win10" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><delete /></disabledValue>
+    </policy>
     <policy name="DisableNoteSharing" class="Both" displayName="$(string.DisableNoteSharing)" explainText="$(string.DisableNoteSharing_Hilfe)" key="Software\Policies\itmkoeln\GirAncora" valueName="DisableNoteSharing">
       <parentCategory ref="Features" />
       <supportedOn ref="Win10" />

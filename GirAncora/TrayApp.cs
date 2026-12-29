@@ -37,6 +37,7 @@ namespace GirAncora
         private EdgeWatcher _edge;
         private GripForm _grip;
         private MiniDock _mini;
+        private readonly ProfileWatch _profiles;
 
         public static Icon AppIcon { get; } = LoadIcon();
 
@@ -77,6 +78,7 @@ namespace GirAncora
             Updater.Exit = () => _ui.Post(_ => ExitThread(), null); // erst das Fenster schließen lassen
             Updater.CleanUp();
             Helpers.Ui = _ui;
+            Profiles.TakeTimers();
             Alarms.Start();
             Agenda.Start(() => _config.Settings);
             _ui.Post(async _ => { await Weather.Refresh(); await Agenda.Refresh(true); await TaskStore.Tick(true); }, null);
@@ -149,6 +151,9 @@ namespace GirAncora
             if (warning != null) _tray.ShowBalloonTip(8000, "GirAncora", warning, ToolTipIcon.Warning);
             else if (!firstRun && before < 4 && LocalState.Current.TourSeen == TourForm.Edition) { var keys = new ShortcutMap(_config.Settings.Shortcuts); _tray.ShowBalloonTip(15000, L.T("KeysChangedTitle"), L.T("KeysChanged", keys[DockAction.Search], keys[DockAction.EditItem], keys[DockAction.RemoveItem]), ToolTipIcon.Info); }
             else if (firstRun) _tray.ShowBalloonTip(8000, L.T("AppRunning"), L.T("AppRunningText", HotkeyText()), ToolTipIcon.Info);
+            if (Profiles.Offered) _profiles = new ProfileWatch(_ui, ChangeProfile);
+            else if (Profiles.Current.Id.Length > 0) _ui.Post(_ => Profiles.Switch("", true), null); // inzwischen von der Firma abgeschaltet
+            if (Profiles.CameFrom is Profile before2) _ui.Post(_ => Quiet.Notice(L.T("ProfileNow", Profiles.Current.Title), L.T("ProfileBack", before2.Title), () => Profiles.Switch(before2.Id, true), true), null);
             void Begin(Action rest)
             {
                 Sounds.PlayStart(_config.Settings);
@@ -186,6 +191,15 @@ namespace GirAncora
 
         private static string MonitorSet() { return string.Join("|", Layouts.MonitorsNow().OrderBy(k => k, StringComparer.Ordinal)); }
 
+        /// <summary>Bedingungen sprechen für ein anderes Profil. Nicht mitten in einem Dialog, Vollbild oder Gästemodus.</summary>
+        private bool ChangeProfile(Profile to)
+        {
+            if (_dock.IsDisposed || _dock.DialogOpen || GuestMode.On || Application.OpenForms.OfType<RecorderForm>().Any()) return false;
+            IntPtr front = Native.GetForegroundWindow();
+            if (front != IntPtr.Zero && AppWindows.IsFullscreen(front, Screen.FromHandle(front).Bounds)) return false;
+            return Profiles.Switch(to.Id, _docks.Visible);
+        }
+
         private string HotkeyText() { return new ShortcutMap(_config.Settings.Shortcuts)[DockAction.ToggleDock].ToString(); }
 
         /// <summary>Gleich und noch einmal kurz darauf: Beim An- und Abstecken meldet Windows die Monitore in mehreren Schritten.</summary>
@@ -198,6 +212,17 @@ namespace GirAncora
             ToolStripItem show = menu.Items.Add(L.T("ShowDock"), null, (s, e) => _docks.ShowAll());
             show.Font = new Font(show.Font, FontStyle.Bold);
             menu.Items.Add(L.T("SettingsMenu"), null, (s, e) => OpenSettings());
+            if (Profiles.Offered && Profiles.Many)
+            {
+                var profiles = new ToolStripMenuItem(L.T("Profiles"));
+                menu.Items.Add(profiles);
+                profiles.DropDownItems.Add("");
+                profiles.DropDownOpening += (s, e) =>
+                {
+                    while (profiles.DropDownItems.Count > 0) profiles.DropDownItems[0].Dispose();
+                    foreach (Profile p in Profiles.List.Items) profiles.DropDownItems.Add(new ToolStripMenuItem(p.Title.Replace("&", "&&"), null, (o, a) => { if (!_dock.DialogOpen) Profiles.Switch(p.Id, true); }) { Checked = p == Profiles.Current });
+                };
+            }
             menu.Items.Add(L.T("ManualMenu"), null, (s, e) => ManualForm.Open());
             menu.Items.Add(L.T("AboutMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(); }));
             menu.Items.Add(L.T("DataMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new DataForm(_config, _dock.ReplaceWith)) form.ShowDialog(); }));
@@ -216,7 +241,7 @@ namespace GirAncora
         private void ApplyTriggers()
         {
             Settings s = _config.Settings;
-            string tip = "GirAncora (" + HotkeyText() + ")";
+            string tip = (Profiles.Many ? "GirAncora: " + Profiles.Current.Title : "GirAncora") + " (" + HotkeyText() + ")";
             _tray.Text = tip.Length < 64 ? tip : "GirAncora";
             RegisterHotkeys();
 
@@ -382,6 +407,7 @@ namespace GirAncora
             ServerWatch.Save();
             _policyTimer.Dispose();
             _switcher.Dispose();
+            _profiles?.Dispose();
             _daily.Dispose();
             _minute.Dispose();
             _focus.Dispose();
