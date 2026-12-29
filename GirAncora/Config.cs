@@ -10,7 +10,12 @@ using System.Xml.Serialization;
 namespace GirAncora
 {
     public enum ItemKind { Shortcut, Group, LiveFolder, Sequence, System, /* nur zur Laufzeit: */ Window, WindowList, Answer, Info, InfoList }
-    public enum DockShape { Circle, Ellipse, Spiral }
+    public enum DockShape { Circle, Ellipse, Spiral, Half, CoverFlow }
+    public enum DockSide { Up, Right, Down, Left }
+    /// <summary>Bewegter Hintergrund der Dockfläche.</summary>
+    public enum LiveBack { None, Gradient, Stars, Waves, NeonGrid }
+    /// <summary>Einheitliche Symbole statt der mitgebrachten.</summary>
+    public enum IconPack { None, Lines, Flat, Glass, Pixel }
     /// <summary>Gesture: Taste halten, Richtung ziehen, loslassen; ein kurzer Klick bleibt ein normaler Mittelklick.</summary>
     public enum MiddleMouseMode { Off, Plain, WithCtrl, Gesture }
     public enum EdgeMode { Off, Left, Right, Top, Bottom, Any }
@@ -101,6 +106,12 @@ namespace GirAncora
         public int IconSpacing { get; set; } = 18;
         public int RingSpacing { get; set; } = 22;
         public int EllipsePercent { get; set; } = 160;
+        /// <summary>Halbkreis: wohin er zeigt.</summary>
+        public DockSide HalfSide { get; set; } = DockSide.Up;
+        /// <summary>Größe des Docks, wenn es mit dem Finger bedient wird, in Prozent.</summary>
+        public int TouchPercent { get; set; } = 100;
+        public LiveBack LiveBack { get; set; } = LiveBack.None;
+        public IconPack IconPack { get; set; } = IconPack.None;
         public bool CounterRotate { get; set; }
         /// <summary>Auch eigene Designs (ab 1000). In der Datei stehen Vorlage und Nummer getrennt, damit ältere Versionen die Vorlage zeigen.</summary>
         [XmlIgnore] public DockDesign Design { get => OwnDesign > 0 ? (DockDesign)(OwnDesigns.First + OwnDesign) : DesignBase; set { OwnDesign = OwnDesigns.Is(value) ? (int)value - OwnDesigns.First : 0; DesignBase = OwnDesigns.BaseOf(value); } }

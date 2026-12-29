@@ -67,6 +67,14 @@ Drei Wege, einzeln einschaltbar unter **Einstellungen > Laufwerke**, ab Werk ist
 
 Ein Bogen um das Symbol zeigt den belegten Platz und wird rot, wenn wenig frei ist. Per Rechtsklick wirfst du USB-Laufwerke sicher aus; blockiert ein Programm das, nennt GirAncora es, soweit Windows es verrät. Getrennte Netzlaufwerke verbindest du dort neu. Freigaben ohne Buchstaben wie `\\nas\daten` trägst du selbst ein. Interne Festplatten, leere Kartenleser und DVD-Laufwerke, Disketten und getrennte Netzlaufwerke sind zunächst ausgeblendet, das ist für jedes Laufwerk einzeln änderbar. GirAncora sieht nur nach, solange ein Dock Laufwerke zeigt.
 
+## Ringe, die sich selbst füllen
+
+Die Symbole fügst du über **Hinzufügen > Mini-Helfer** ein.
+
+- **Meistbenutzt** zeigt, was du am häufigsten über GirAncora startest. Gezählt wird nur, solange das Symbol im Dock liegt, und nur auf diesem PC. Ältere Starts zählen nach und nach weniger; per Rechtsklick löschst du einzelne Einträge oder alles.
+- **Projekte** zeigt die Unterordner deiner Projektordner, zuletzt bearbeitete zuerst. Ein Projekt öffnest du im Explorer, im Terminal, in VS Code und verwandten Editoren, als Projektmappe oder auf der Seite seines Repositorys.
+- **Lesezeichen** zeigt die Lesezeichen aus Edge, Chrome, Vivaldi, Brave und Firefox. Sie öffnen sich im Standardbrowser. GirAncora liest sie nur; per Rechtsklick wählst du, welche Browser und Profile erscheinen. In Firefox frisch angelegte Lesezeichen erscheinen manchmal etwas später.
+
 ## Fensterlayouts
 
 Ordne deine Fenster an, dann Rechtsklick auf die Mitte: **Fensterlayouts > Jetzige Anordnung speichern**. Aufrufen kannst du ein Layout im selben Menü, als Symbol im Dock, mit eigener Tastenkombination oder über die Suche. GirAncora startet fehlende Programme und lässt andere Fenster in Ruhe.
@@ -137,15 +145,27 @@ Das Symbol **Aufgaben** fügst du unter **Hinzufügen > Mini-Helfer** hinzu. Es 
 **CalDAV verbinden:** Kalender unter **Einstellungen > Wetter, Kalender**, Aufgabenlisten im Aufgabenfenster unter **Listen**. Verwende ein App-Kennwort, es liegt verschlüsselt auf dem PC. Termine werden nur gelesen. Bei iCloud funktionieren die Kalender; Erinnerungen gibt Apple auf diesem Weg nicht frei.
 
 
+## Finger und Stift
+
+- **Griff am Rand:** Unter **Einstellungen > Bedienung** blendest du einen schmalen Griff am Bildschirmrand ein. Tippen oder Hereinziehen öffnet das Dock an dieser Stelle, entlang des Rands verschiebst du ihn. Er gilt nur für diesen PC und verschwindet bei Vollbildprogrammen.
+- **Größer für Finger:** Auf Wunsch wird das Dock größer, sobald du es mit dem Finger bedienst, und mit der Maus wieder normal. Menüs bekommen dann höhere Zeilen.
+- **Zeichnen:** Der Stift oben auf einem Notizzettel öffnet eine Zeichenfläche. Der Stift eines Tablets zeichnet mit Druck, sein Radierer löscht Striche. Zeichnungen bleiben auf diesem PC, auch wenn der Text abgeglichen wird.
+- **Stifttaste:** Windows kann die Taste am Stiftende ein Programm öffnen lassen (**Windows-Einstellungen > Bluetooth und Geräte > Stift und Windows Ink**). Wähle dort GirAncora, dann öffnet sie das Dock.
+- **Wischen vom Rand und Gesten mit drei Fingern** behält Windows für sich. Auf einem Touchpad kannst du einer Drei-Finger-Geste in den Windows-Einstellungen die Tastenkombination des Docks geben.
+
 ## Extras
 
 Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schaltest du bei Bedarf Uhr, Datum, Akku, Netzwerk, Lautstärke, Fenstervorschau und Gamepad ein, unter **Bedienung** die Geste mit gehaltener mittlerer Maustaste. Zahlen am Symbol zeigen offene Fenster und Ungelesenes, wenn das Programm es in den Fenstertitel schreibt. Touch, Stift und Screenreader funktionieren ohne Einstellung.
 
 **Funktionen abschalten:** Unter **Einstellungen > Funktionen** schaltest du ganze Bereiche ab, zum Beispiel Wetter oder Fensterlayouts. Sie verschwinden dann aus Dock, Menüs und Einstellungen, gelöscht wird nichts.
 
+**Formen:** Unter **Einstellungen > Anordnung** wählst du Kreis, Oval, Spirale, Halbkreis oder Cover Flow. Der Halbkreis passt mit seiner geraden Seite an den Bildschirmrand. Im Cover Flow blätterst du mit Mausrad, Pfeiltasten oder durch Ziehen, ein Klick startet sofort; mit gedrückter Umschalttaste verschiebst du ein Symbol.
+
+**Symbolpakete und bewegter Hintergrund:** Unter **Einstellungen > Aussehen** bekommen alle Programme auf Wunsch einheitliche Symbole: Linien, farbig flach, Glas oder Pixel. Symbole, die du selbst gewählt hast, bleiben, wie sie sind. Der Hintergrund kann sich als Farbverlauf, Sterne, Wellen oder Neon-Gitter bewegen. Er steht still im Akkubetrieb, bei Vollbildprogrammen, wenn das Dock verdeckt ist und nach einer Minute ohne Eingabe.
+
 ## Farben und Erkennbarkeit
 
-24 Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale, Longhorn, Klassiker von Windows 3.1 bis Amiga und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
+36 Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale, Longhorn, Klassiker von Windows 3.1 bis Amiga und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
 
 In der Galerie gestaltest du mit **Neues Design** ein eigenes: ein vorhandenes als Vorlage nehmen, Farben, Rand, Glanz und die Form der Symbole (Kreis, abgerundet, Quadrat) ändern. Das Dock zeigt jede Änderung sofort. Eigene Designs lassen sich als `.girdesign`-Datei weitergeben; sie enthält nur Name, Zahlen und Farben.
 

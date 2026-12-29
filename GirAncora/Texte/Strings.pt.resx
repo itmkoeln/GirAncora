@@ -724,7 +724,7 @@
   <data name="PageFeatures" xml:space="preserve"><value>Funcionalidades</value></data>
   <data name="FeaturesTitle" xml:space="preserve"><value>O que quer usar?</value></data>
   <data name="FeaturesOffer" xml:space="preserve"><value>O GirAncora agora também mostra unidades. Clique aqui e escolha o que quer.</value></data>
-  <data name="FeaturesNew" xml:space="preserve"><value>Novo: unidades</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Novidades</value></data>
   <data name="FeaturesAll" xml:space="preserve"><value>Funcionalidades</value></data>
   <data name="FeaturesHint" xml:space="preserve"><value>O que desativar desaparece do dock, dos menus e das definições. Nada é eliminado. Pode mudar isto a qualquer momento em Definições &gt; Funcionalidades.</value></data>
   <data name="FeatureHelpers" xml:space="preserve"><value>Temporizador, notas, conta-gotas e régua</value></data>
@@ -996,6 +996,62 @@
   <data name="RestartNotice" xml:space="preserve"><value>Avisar quando o Windows quiser reiniciar para atualizações</value></data>
   <data name="RestartDue" xml:space="preserve"><value>O Windows quer reiniciar</value></data>
   <data name="RestartDueText" xml:space="preserve"><value>As atualizações só terminam após reiniciar. Clique para abrir o Windows Update.</value></data>
+  <data name="GalleryApple" xml:space="preserve"><value>Apple</value></data>
+  <data name="DesignWin1" xml:space="preserve"><value>Windows 1.0</value></data>
+  <data name="DesignVistaBasic" xml:space="preserve"><value>Windows Vista Basic</value></data>
+  <data name="DesignWin8" xml:space="preserve"><value>Windows 8/8.1</value></data>
+  <data name="DesignWin10" xml:space="preserve"><value>Windows 10</value></data>
+  <data name="DesignPhone7" xml:space="preserve"><value>Windows Phone 7</value></data>
+  <data name="DesignPhone8" xml:space="preserve"><value>Windows Phone 8</value></data>
+  <data name="DesignSystem7" xml:space="preserve"><value>Mac System 7</value></data>
+  <data name="DesignRhapsody" xml:space="preserve"><value>Rhapsody</value></data>
+  <data name="DesignOS2" xml:space="preserve"><value>OS/2 Warp</value></data>
+  <data name="DesignSynthwave" xml:space="preserve"><value>Synthwave</value></data>
+  <data name="DesignBrushed" xml:space="preserve"><value>Metal escovado</value></data>
+  <data name="DesignLiquidPhone" xml:space="preserve"><value>Como o iOS (Liquid Glass)</value></data>
+  <data name="ShapeHalf" xml:space="preserve"><value>Semicírculo</value></data>
+  <data name="HalfSide" xml:space="preserve"><value>Semicírculo virado</value></data>
+  <data name="SideUp" xml:space="preserve"><value>Para cima</value></data>
+  <data name="SideDown" xml:space="preserve"><value>Para baixo</value></data>
+  <data name="SideLeft" xml:space="preserve"><value>Para a esquerda</value></data>
+  <data name="SideRight" xml:space="preserve"><value>Para a direita</value></data>
+  <data name="IconPack" xml:space="preserve"><value>Pacote de ícones</value></data>
+  <data name="PackNone" xml:space="preserve"><value>Ícones próprios dos programas</value></data>
+  <data name="PackLines" xml:space="preserve"><value>Linhas</value></data>
+  <data name="PackFlat" xml:space="preserve"><value>Coloridos, planos</value></data>
+  <data name="PackGlass" xml:space="preserve"><value>Vidro</value></data>
+  <data name="PackPixel" xml:space="preserve"><value>Píxeis</value></data>
+  <data name="LiveBack" xml:space="preserve"><value>Fundo animado</value></data>
+  <data name="LiveNone" xml:space="preserve"><value>Nenhum</value></data>
+  <data name="LiveGradient" xml:space="preserve"><value>Gradiente</value></data>
+  <data name="LiveStars" xml:space="preserve"><value>Estrelas</value></data>
+  <data name="LiveWaves" xml:space="preserve"><value>Ondas</value></data>
+  <data name="LiveNeon" xml:space="preserve"><value>Grelha néon</value></data>
+  <data name="TouchHead" xml:space="preserve"><value>Toque e caneta</value></data>
+  <data name="Grip" xml:space="preserve"><value>Pega na margem do ecrã</value></data>
+  <data name="TouchPercent" xml:space="preserve"><value>Tamanho do dock ao usar o toque (%)</value></data>
+  <data name="NoteDraw" xml:space="preserve"><value>Desenhar</value></data>
+  <data name="NoteDrawHint" xml:space="preserve"><value>Desenhe aqui com caneta, dedo ou rato. A borracha ou o botão direito apaga um traço.</value></data>
+  <data name="NoteInkClear" xml:space="preserve"><value>Eliminar desenho</value></data>
+  <data name="MostUsed" xml:space="preserve"><value>Mais usados</value></data>
+  <data name="MostUsedEmpty" xml:space="preserve"><value>Ainda vazio. A partir de agora conta o que iniciar com o GirAncora.</value></data>
+  <data name="MostUsedForget" xml:space="preserve"><value>Remover de “Mais usados”</value></data>
+  <data name="MostUsedClear" xml:space="preserve"><value>Limpar a contagem</value></data>
+  <data name="MostUsedCleared" xml:space="preserve"><value>Contagem limpa</value></data>
+  <data name="Projects" xml:space="preserve"><value>Projetos</value></data>
+  <data name="ProjectsEmpty" xml:space="preserve"><value>As pastas escolhidas não contêm subpastas.</value></data>
+  <data name="ProjectsChoose" xml:space="preserve"><value>Escolha a pasta que contém os seus projetos</value></data>
+  <data name="ProjectsAdd" xml:space="preserve"><value>Adicionar pasta de projetos…</value></data>
+  <data name="ProjectsRemove" xml:space="preserve"><value>Remover pasta de projetos</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Marcadores</value></data>
+  <data name="BookmarksOther" xml:space="preserve"><value>Outros marcadores</value></data>
+  <data name="BookmarksFrom" xml:space="preserve"><value>Marcadores de</value></data>
+  <data name="BookmarksEmpty" xml:space="preserve"><value>Nenhum marcador encontrado no Edge, Chrome, Vivaldi, Brave ou Firefox.</value></data>
+  <data name="BookmarksFailed" xml:space="preserve"><value>De momento não é possível ler os marcadores.</value></data>
+  <data name="FeatureRings" xml:space="preserve"><value>Anéis: mais usados, projetos, marcadores</value></data>
+  <data name="FeaturesIcon" xml:space="preserve"><value>Adicionar o ícone “{0}” ao dock</value></data>
+  <data name="FeaturesTouch" xml:space="preserve"><value>Pega na margem direita e dock maior para o toque</value></data>
+  <data name="FeaturesMore" xml:space="preserve"><value>Relógio mundial, carga do sistema, Pomodoro, contagem decrescente, tabuleiro e mais estão no menu do centro em Adicionar.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

@@ -103,7 +103,7 @@ namespace GirAncora
                 foreach (MonitorWallpaper w in all)
                 {
                     string want = on ? (night ? w.Night : w.Day) ?? w.Day ?? w.Night : w.Old;
-                    if (string.IsNullOrEmpty(want)) continue;
+                    if (string.IsNullOrEmpty(want)) { if (!on && w.Old != null) { w.Old = null; learned = true; } continue; } // vorher stand dort nur eine Farbe
                     string now = com.GetWallpaper(w.Key) ?? "";
                     if (on && w.Old == null) { w.Old = now; learned = true; }
                     want = Environment.ExpandEnvironmentVariables(want);
@@ -378,7 +378,7 @@ namespace GirAncora
         }
 
         /// <summary>0 = modern, 1 = Windows, 2 = Klassiker.</summary>
-        public static int GroupOf(DockDesign d) { d = OwnDesigns.BaseOf(d); return Designs.IsRetro(d) && d != DockDesign.MediaCenter ? 2 : d == DockDesign.Aero || Designs.IsXp(d) || d == DockDesign.MediaCenter ? 1 : 0; }
+        public static int GroupOf(DockDesign d) { d = OwnDesigns.BaseOf(d); if (d == DockDesign.VistaBasic) return 1; if (d == DockDesign.Win8 || d == DockDesign.Win10 || d == DockDesign.Phone7 || d == DockDesign.Phone8 || d == DockDesign.BrushedMetal) return 0; return Designs.IsRetro(d) && d != DockDesign.MediaCenter ? 2 : d == DockDesign.Aero || Designs.IsXp(d) || d == DockDesign.MediaCenter ? 1 : 0; }
 
         internal static byte[] Make(Kind kind, int group, int volume)
         {

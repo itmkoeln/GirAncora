@@ -67,6 +67,14 @@ Três formas, cada uma ativada em separado em **Definições > Unidades**; de or
 
 Um arco à volta do ícone mostra o espaço ocupado e fica vermelho quando resta pouco. Com o botão direito ejeta as unidades USB em segurança; se um programa o impedir, o GirAncora indica-o, na medida em que o Windows o revele. Aí também volta a ligar as unidades de rede desligadas. As partilhas sem letra, como `\\nas\dados`, são introduzidas por si. Discos internos, leitores de cartões e DVD vazios, disquetes e unidades de rede desligadas estão inicialmente ocultos; pode mudar isso em cada unidade. O GirAncora só verifica enquanto um dock mostra unidades.
 
+## Anéis que se preenchem sozinhos
+
+Adiciona estes ícones em **Adicionar > Mini ferramentas**.
+
+- **Mais usados** mostra o que inicia com mais frequência através do GirAncora. Só conta enquanto o ícone estiver no dock e só neste PC. Os inícios mais antigos contam cada vez menos; com o botão direito elimina entradas ou tudo.
+- **Projetos** mostra as subpastas das suas pastas de projetos, primeiro as editadas há menos tempo. Abre um projeto no Explorador, no terminal, no VS Code e editores semelhantes, como solução ou na página do seu repositório.
+- **Marcadores** mostra os marcadores do Edge, Chrome, Vivaldi, Brave e Firefox. Abrem no navegador predefinido. O GirAncora apenas os lê; com o botão direito escolhe que navegadores e perfis aparecem. Os marcadores acabados de criar no Firefox por vezes aparecem um pouco mais tarde.
+
 ## Disposições de janelas
 
 Organize as janelas e clique direito no centro: **Disposições de janelas > Guardar a disposição atual**. Abra uma disposição no mesmo menu, como ícone no dock, com um atalho próprio ou pela procura. O GirAncora inicia os programas em falta e não mexe nas outras janelas.
@@ -137,15 +145,27 @@ Adicione o ícone **Tarefas** em **Adicionar > Mini ferramentas**. Mostra quanta
 **Ligar CalDAV:** os calendários em **Definições > Tempo, calendário**; as listas, na janela de tarefas, em **Listas**. Use uma palavra-passe de aplicação: é guardada cifrada no PC. Os eventos são apenas lidos. Com o iCloud funcionam os calendários; a Apple não disponibiliza os Lembretes desta forma.
 
 
+## Toque e caneta
+
+- **Pega na margem:** Em **Definições > Controlos** pode mostrar uma pega estreita na margem do ecrã. Tocar ou puxar para dentro abre o dock nesse ponto; ao longo da margem desloca-a. Aplica-se só a este PC e desaparece com programas em ecrã inteiro.
+- **Maior para os dedos:** Se quiser, o dock aumenta assim que o usa com o dedo e volta ao normal com o rato. Os menus ficam então com linhas mais altas.
+- **Desenhar:** O lápis no topo de uma nota abre uma área de desenho. A caneta de um tablet desenha com pressão e a sua borracha apaga traços. Os desenhos ficam neste PC, mesmo que o texto seja sincronizado.
+- **Botão da caneta:** O Windows pode abrir um programa com o botão na ponta da caneta (**Definições do Windows > Bluetooth e dispositivos > Caneta e Windows Ink**). Escolha aí o GirAncora e ele abre o dock.
+- **Deslizar a partir da margem e gestos com três dedos** são reservados pelo Windows. Num touchpad pode atribuir o atalho do dock a um gesto de três dedos nas definições do Windows.
+
 ## Extras
 
 Os pontos mostram que programas estão em execução. Em **Definições > Extras** pode ativar hora, data, bateria, rede, volume, pré-visualização de janelas e comando de jogo, e em **Controlos** o gesto com o botão do meio premido. Os números no ícone mostram as janelas abertas e as mensagens não lidas, se o programa as indicar no título da janela. Toque, caneta e leitores de ecrã funcionam sem configuração.
 
 **Desativar funcionalidades:** em **Definições > Funcionalidades** desliga áreas inteiras, por exemplo a meteorologia ou as disposições de janelas. Desaparecem do dock, dos menus e das definições; nada é eliminado.
 
+**Formas:** Em **Definições > Disposição** escolhe círculo, oval, espiral, semicírculo ou Cover Flow. O lado reto do semicírculo encaixa na margem do ecrã. No Cover Flow navega com a roda do rato, as setas ou arrastando, e um clique inicia de imediato; com Shift premido move um ícone.
+
+**Pacotes de ícones e fundo animado:** Em **Definições > Aspeto** todos os programas podem ter ícones uniformes: linhas, coloridos e planos, vidro ou píxeis. Os ícones que escolheu ficam como estão. O fundo pode mover-se como gradiente, estrelas, ondas ou grelha néon. Para com a bateria, com programas em ecrã inteiro, quando o dock está tapado e após um minuto sem atividade.
+
 ## Cores e legibilidade
 
-Em **Definições > Aspeto** escolhe um dos 24 designs, entre eles vidro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, clássicos do Windows 3.1 ao Amiga e um como o macOS. O modo claro/escuro, a cor de destaque e os temas de contraste vêm do Windows. Ao abrir, o dock verifica as cores por trás (só na memória, nada é guardado) e coloca uma base atrás de textos e ícones difíceis de ver. A transparência é regulável de 0 a 100 %.
+Em **Definições > Aspeto** escolhe um dos 36 designs, entre eles vidro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, clássicos do Windows 3.1 ao Amiga e um como o macOS. O modo claro/escuro, a cor de destaque e os temas de contraste vêm do Windows. Ao abrir, o dock verifica as cores por trás (só na memória, nada é guardado) e coloca uma base atrás de textos e ícones difíceis de ver. A transparência é regulável de 0 a 100 %.
 
 Na galeria, com **Novo design** cria o seu: use um existente como modelo e altere cores, contorno, brilho e a forma dos ícones (círculo, arredondado, quadrado). A dock mostra logo cada alteração. Os designs próprios partilham-se como ficheiro `.girdesign`, que só contém nome, números e cores.
 

@@ -2,6 +2,34 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.35.1 (2026-12-29)
+
+- Unwetterwarnungen erscheinen je Wetterlage einmal und erst wieder, wenn die Stufe steigt / Severe weather warnings appear once per event and again only when the level rises
+- Fremde Docks: Ordner im Netz werden erst beim Anklicken angesprochen, und beim Einstecken eines Laufwerks startet nichts aus einer importierten Datei / Shared docks: network folders are only contacted when you click them, and nothing from an imported file starts when a drive is plugged in
+
+## 1.35.0 (2026-12-29, intern)
+
+- Meistbenutzt: ein Ring mit dem, was du am häufigsten über GirAncora startest. Gezählt wird nur auf diesem PC / Most used: a ring with what you start most often with GirAncora. Counting stays on this PC
+- Projekte: ein Ring mit deinen Projektordnern, zuletzt bearbeitete zuerst. Öffnen im Explorer, im Terminal, im Editor oder auf der Seite des Repositorys / Projects: a ring with your project folders, most recently edited first. Open them in Explorer, the terminal, an editor or on the repository page
+- Lesezeichen aus Edge, Chrome, Vivaldi, Brave und Firefox als Ring, nur gelesen / Bookmarks from Edge, Chrome, Vivaldi, Brave and Firefox as a ring, read only
+- Nach dem Update fragt GirAncora einmal, welche der neuen Symbole ins Dock sollen / After the update GirAncora asks once which of the new icons should go into the dock
+
+## 1.34.0 (2026-12-29, intern)
+
+- Griff am Bildschirmrand: antippen oder hereinziehen öffnet das Dock an dieser Stelle / Handle at the screen edge: tap it or pull it in to open the dock right there
+- Auf Wunsch größeres Dock und höhere Menüzeilen, sobald du mit dem Finger bedienst / If you like, a bigger dock and taller menu rows as soon as you use a finger
+- Auf Notizzetteln zeichnen, mit dem Stift auch mit Druck und Radierer / Draw on sticky notes, with a pen including pressure and eraser
+
+## 1.33.0 (2026-12-29, intern)
+
+- Zwei neue Formen: Halbkreis, der mit der geraden Seite an den Bildschirmrand passt, und Cover Flow mit gekippten Covern und Spiegelung / Two new shapes: a half circle whose straight side fits the edge of the screen, and Cover Flow with tilted covers and reflection
+- Symbolpakete: Linien, farbig flach, Glas oder Pixel für alle Programme. Selbst gewählte Symbole bleiben / Icon packs: lines, colorful and flat, glass or pixel for all programs. Icons you chose yourself stay
+- Bewegte Hintergründe: Farbverlauf, Sterne, Wellen und Neon-Gitter. Sie pausieren im Akkubetrieb, bei Vollbild, verdecktem Dock und ohne Eingaben / Moving backgrounds: gradient, stars, waves and neon grid. They pause on battery, in full screen, when the dock is covered and without input
+
+## 1.32.0 (2026-12-29, intern)
+
+- Zwölf neue Designs fürs Dock: Windows 1.0, Vista Basic, Windows 8, Windows 10, Windows Phone 7 und 8, Mac System 7, Rhapsody, gebürstetes Metall, iOS Liquid Glass, OS/2 Warp und Synthwave. Die Galerie ist jetzt nach Modern, Windows, Apple und Klassiker geordnet / Twelve new designs for the dock: Windows 1.0, Vista Basic, Windows 8, Windows 10, Windows Phone 7 and 8, Mac System 7, Rhapsody, brushed metal, iOS Liquid Glass, OS/2 Warp and Synthwave. The gallery is now sorted into Modern, Windows, Apple and Classics
+
 ## 1.31.0 (2026-12-29, intern)
 
 - Countdown: ein Symbol zählt die Tage bis zu einem Datum, einmalig oder jedes Jahr / Countdown: an icon counts the days to a date, once or every year

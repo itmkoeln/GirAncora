@@ -67,6 +67,14 @@ Tres formas, cada una se activa por separado en **Configuración > Unidades**; d
 
 Un arco alrededor del icono muestra el espacio ocupado y se vuelve rojo cuando queda poco. Con clic derecho expulsas las unidades USB de forma segura; si un programa lo impide, GirAncora lo nombra, en la medida en que Windows lo revele. Ahí también vuelves a conectar las unidades de red desconectadas. Los recursos compartidos sin letra, como `\\nas\datos`, los introduces tú. Los discos internos, los lectores de tarjetas y DVD vacíos, los disquetes y las unidades de red desconectadas están ocultos al principio; puedes cambiarlo en cada unidad. GirAncora solo comprueba mientras un dock muestra unidades.
 
+## Anillos que se llenan solos
+
+Añades estos iconos con **Añadir > Mini herramientas**.
+
+- **Más usados** muestra lo que más inicias con GirAncora. Solo cuenta mientras el icono está en el dock y solo en este PC. Los inicios antiguos cuentan cada vez menos; con el botón derecho borras entradas sueltas o todo.
+- **Proyectos** muestra las subcarpetas de tus carpetas de proyectos, primero las editadas hace menos. Abres un proyecto en el Explorador, en el terminal, en VS Code y editores similares, como solución o en la página de su repositorio.
+- **Marcadores** muestra los marcadores de Edge, Chrome, Vivaldi, Brave y Firefox. Se abren en el navegador predeterminado. GirAncora solo los lee; con el botón derecho eliges qué navegadores y perfiles aparecen. Los marcadores recién creados en Firefox a veces aparecen un poco más tarde.
+
 ## Diseños de ventanas
 
 Coloca tus ventanas y haz clic derecho en el centro: **Diseños de ventanas > Guardar la disposición actual**. Abre un diseño desde el mismo menú, como icono en el dock, con su propio atajo o desde la búsqueda. GirAncora inicia los programas que faltan y no toca las demás ventanas.
@@ -137,15 +145,27 @@ Añade el icono **Tareas** en **Añadir > Mini herramientas**. Muestra cuántas 
 **Conectar CalDAV:** los calendarios en **Ajustes > Tiempo, calendario**; las listas, en la ventana de tareas, en **Listas**. Usa una contraseña de aplicación: se guarda cifrada en el PC. Las citas solo se leen. Con iCloud funcionan los calendarios; Apple no ofrece los Recordatorios por esta vía.
 
 
+## Dedo y lápiz
+
+- **Tirador en el borde:** En **Configuración > Control** puedes mostrar un tirador estrecho en el borde de la pantalla. Al tocarlo o arrastrarlo hacia dentro, el dock se abre ahí; a lo largo del borde lo mueves. Solo vale para este PC y desaparece con programas a pantalla completa.
+- **Más grande para el dedo:** Si quieres, el dock crece en cuanto lo usas con el dedo y vuelve a la normalidad con el ratón. Los menús tienen entonces filas más altas.
+- **Dibujar:** El lápiz en la parte superior de una nota abre una zona de dibujo. El lápiz de una tableta dibuja con presión y su goma borra trazos. Los dibujos se quedan en este PC, aunque el texto se sincronice.
+- **Botón del lápiz:** Windows puede abrir un programa con el botón del extremo del lápiz (**Configuración de Windows > Bluetooth y dispositivos > Lápiz y Windows Ink**). Elige allí GirAncora y abrirá el dock.
+- **Deslizar desde el borde y los gestos con tres dedos** se los reserva Windows. En un panel táctil puedes asignar el atajo del dock a un gesto de tres dedos en la configuración de Windows.
+
 ## Extras
 
 Los puntos muestran qué programas están abiertos. En **Configuración > Extras** puedes activar hora, fecha, batería, red, volumen, vistas previas de ventanas y mando, y en **Control** el gesto con el botón central pulsado. Los números en el icono muestran las ventanas abiertas y los mensajes no leídos, si el programa los indica en el título de la ventana. El tacto, el lápiz y los lectores de pantalla funcionan sin configurar nada.
 
 **Desactivar funciones:** en **Configuración > Funciones** apagas áreas enteras, por ejemplo el tiempo o los diseños de ventanas. Desaparecen del dock, los menús y la configuración; no se borra nada.
 
+**Formas:** En **Configuración > Disposición** eliges círculo, óvalo, espiral, semicírculo o Cover Flow. El lado recto del semicírculo encaja en el borde de la pantalla. En Cover Flow te mueves con la rueda del ratón, las flechas o arrastrando, y un clic inicia al momento; con Mayús pulsada mueves un icono.
+
+**Paquetes de iconos y fondo animado:** En **Configuración > Apariencia** todos los programas pueden tener iconos uniformes: líneas, de colores y planos, cristal o píxeles. Los iconos que has elegido tú se quedan como están. El fondo puede moverse como degradado, estrellas, olas o cuadrícula de neón. Se detiene con batería, con programas a pantalla completa, cuando el dock está tapado y tras un minuto sin actividad.
+
 ## Colores y legibilidad
 
-En **Configuración > Apariencia** eliges uno de los 24 diseños, entre ellos cristal Windows 11, Windows 7 Aero, Windows XP Luna y Royale, Longhorn, clásicos de Windows 3.1 a Amiga y uno como macOS. El modo claro/oscuro, el color de énfasis y los temas de contraste vienen de Windows. Al abrirse, el dock comprueba los colores del fondo (solo en memoria, no se guarda nada) y pone una base detrás de los textos e iconos difíciles de ver. La transparencia se ajusta de 0 a 100 %.
+En **Configuración > Apariencia** eliges uno de los 36 diseños, entre ellos cristal Windows 11, Windows 7 Aero, Windows XP Luna y Royale, Longhorn, clásicos de Windows 3.1 a Amiga y uno como macOS. El modo claro/oscuro, el color de énfasis y los temas de contraste vienen de Windows. Al abrirse, el dock comprueba los colores del fondo (solo en memoria, no se guarda nada) y pone una base detrás de los textos e iconos difíciles de ver. La transparencia se ajusta de 0 a 100 %.
 
 En la galería, con **Nuevo diseño** creas el tuyo: toma uno existente como plantilla y cambia colores, borde, brillo y la forma de los iconos (círculo, redondeado, cuadrado). El dock muestra cada cambio al instante. Los diseños propios se comparten como archivo `.girdesign`, que solo contiene nombre, números y colores.
 

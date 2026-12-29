@@ -6,19 +6,20 @@ using System.Windows.Forms;
 namespace GirAncora
 {
     public enum DockDesign { Standard, Windows11, Aero, Flat, Glow, Aqua, Liquid, Luna, LunaOlive, LunaSilver, Royale, RoyaleNoir, Zune, Plex, Slate, Jade,
-        Win31, Win95, Win2000, MediaCenter, Platinum, BeOS, NextStep, Amiga }
+        Win31, Win95, Win2000, MediaCenter, Platinum, BeOS, NextStep, Amiga,
+        Win1, VistaBasic, Win8, Win10, Phone7, Phone8, System7, Rhapsody, BrushedMetal, OS2, Synthwave, LiquidPhone }
 
     /// <summary>Fertige Designs: Fläche, Mitte und Verhalten der Symbole. Farben kommen weiter aus der Palette.</summary>
     internal static class Designs
     {
-        public static bool IsGlass(DockDesign d) { d = OwnDesigns.BaseOf(d); return d == DockDesign.Windows11 || d == DockDesign.Aero || d == DockDesign.Liquid || d == DockDesign.Jade; }
+        public static bool IsGlass(DockDesign d) { d = OwnDesigns.BaseOf(d); return d == DockDesign.Windows11 || d == DockDesign.Aero || d == DockDesign.Liquid || d == DockDesign.LiquidPhone || d == DockDesign.Jade; }
         public static bool IsXp(DockDesign d) { return d >= DockDesign.Luna && d <= DockDesign.Jade; }
         /// <summary>Alte Oberflächen: nur das Dock, keine passenden Fenster.</summary>
-        public static bool IsRetro(DockDesign d) { return d >= DockDesign.Win31 && !OwnDesigns.Is(d); }
+        public static bool IsRetro(DockDesign d) { return d >= DockDesign.Win31 && d != DockDesign.LiquidPhone && !OwnDesigns.Is(d); }
         /// <summary>Eigene Farben für die Mitte; null = wie das Dock.</summary>
         public static Palette HubColors(DockDesign d) { return OwnDesigns.Of(d) is OwnDesign o ? OwnDesigns.HubColors(o) : IsXp(d) ? Xp.Of(d).Hub() : IsRetro(d) ? Retro.Hub(d) : null; }
         /// <summary>Symbole wachsen samt Nachbarn und bekommen keine Kachel.</summary>
-        public static bool Magnifies(DockDesign d) { d = OwnDesigns.BaseOf(d); return d == DockDesign.Aqua || d == DockDesign.Liquid; }
+        public static bool Magnifies(DockDesign d) { d = OwnDesigns.BaseOf(d); return d == DockDesign.Aqua || d == DockDesign.Liquid || d == DockDesign.LiquidPhone; }
         public static float Zoom(DockDesign d) { return Magnifies(d) ? 0.46f : 0.24f; }
 
         /// <summary>Empfohlene Transparenz in Prozent, beim Auswählen vorgeschlagen.</summary>
@@ -33,6 +34,8 @@ namespace GirAncora
                 case DockDesign.Glow: return 8;
                 case DockDesign.Aqua: return 22;
                 case DockDesign.Liquid: return 70;
+                case DockDesign.LiquidPhone: return 82;
+                case DockDesign.Synthwave: return 0;
                 case DockDesign.Jade: return 35;
                 case DockDesign.MediaCenter: return 8;
                 default: return IsXp(d) || IsRetro(d) ? 0 : 10;
@@ -67,6 +70,18 @@ namespace GirAncora
                 case DockDesign.BeOS: return L.T("DesignBeOS");
                 case DockDesign.NextStep: return L.T("DesignNextStep");
                 case DockDesign.Amiga: return L.T("DesignAmiga");
+                case DockDesign.Win1: return L.T("DesignWin1");
+                case DockDesign.VistaBasic: return L.T("DesignVistaBasic");
+                case DockDesign.Win8: return L.T("DesignWin8");
+                case DockDesign.Win10: return L.T("DesignWin10");
+                case DockDesign.Phone7: return L.T("DesignPhone7");
+                case DockDesign.Phone8: return L.T("DesignPhone8");
+                case DockDesign.System7: return L.T("DesignSystem7");
+                case DockDesign.Rhapsody: return L.T("DesignRhapsody");
+                case DockDesign.BrushedMetal: return L.T("DesignBrushed");
+                case DockDesign.OS2: return L.T("DesignOS2");
+                case DockDesign.Synthwave: return L.T("DesignSynthwave");
+                case DockDesign.LiquidPhone: return L.T("DesignLiquidPhone");
                 default: return L.T("DesignStandard");
             }
         }
@@ -148,6 +163,14 @@ namespace GirAncora
                     using (Pen light = Line(Color.White, p.Dark ? 30 : 190, line)) g.DrawEllipse(light, Grow(r, -line));
                     break;
                 case DockDesign.Liquid: Rim(g, r, p, s, 1); break;
+                case DockDesign.LiquidPhone: // dünner und klarer, mit zwei Lichtpunkten wie auf einem Tropfen
+                    Rim(g, r, p, s, 0.9f);
+                    InEllipse(g, r, () =>
+                    {
+                        foreach (float at in new[] { 212f, 32f }) for (int i = 3; i >= 1; i--) using (Pen spark = Line(Color.White, 60, line * i * 2.2f)) { spark.StartCap = spark.EndCap = LineCap.Round; g.DrawArc(spark, Grow(r, -line * 4), at, 26); }
+                        using (var low = new LinearGradientBrush(Grow(r, 1), Color.FromArgb(30, Color.White), Color.FromArgb(0, Color.White), 90f)) g.FillEllipse(low, r);
+                    });
+                    break;
                 case DockDesign.Plex: case DockDesign.Slate: case DockDesign.Jade: Longhorn(g, d, r, p, line); break;
                 case DockDesign.Luna:
                 case DockDesign.LunaOlive:
@@ -251,7 +274,7 @@ namespace GirAncora
                     for (int i = 4; i >= 1; i--) using (Pen soft = Line(p.Accent, 18, line * i * 2.4f)) g.DrawEllipse(soft, r);
                     using (Pen core = Line(p.Accent, 230, line * 1.2f)) g.DrawEllipse(core, r);
                     return;
-                case DockDesign.Liquid: Rim(g, r, p, s, 0.8f); return;
+                case DockDesign.Liquid: case DockDesign.LiquidPhone: Rim(g, r, p, s, 0.8f); return;
                 case DockDesign.Luna: case DockDesign.LunaOlive: case DockDesign.LunaSilver:
                 case DockDesign.Royale: case DockDesign.RoyaleNoir: case DockDesign.Zune:
                 case DockDesign.Plex: case DockDesign.Slate: case DockDesign.Jade:

@@ -67,6 +67,14 @@ Bir simgenin hep görünmesi gerekmez: **sağ tıkla > Yalnızca şu durumda gö
 
 Simgenin çevresindeki yay dolu alanı gösterir ve az yer kalınca kırmızı olur. USB sürücülerini sağ tıklayarak güvenle çıkarırsınız; bir program bunu engellerse GirAncora, Windows’un bildirdiği ölçüde adını söyler. Bağlantısı kesilen ağ sürücülerini de oradan yeniden bağlarsınız. `\\nas\veri` gibi harfsiz paylaşımları siz girersiniz. Dahili diskler, boş kart okuyucular ve DVD sürücüleri, disketler ve bağlı olmayan ağ sürücüleri başta gizlidir; bunu her sürücü için değiştirebilirsiniz. GirAncora yalnızca bir dock sürücü gösterirken bakar.
 
+## Kendiliğinden dolan halkalar
+
+Bu simgeleri **Ekle > Mini araçlar** ile eklersiniz.
+
+- **En çok kullanılanlar**, GirAncora ile en sık başlattıklarınızı gösterir. Yalnızca simge dock’tayken ve yalnızca bu bilgisayarda sayılır. Eski başlatmalar giderek daha az sayılır; sağ tıklayarak tek tek veya tümünü silersiniz.
+- **Projeler**, proje klasörlerinizin alt klasörlerini gösterir, en son düzenlenen önce gelir. Bir projeyi Gezgin’de, terminalde, VS Code ve benzeri düzenleyicilerde, çözüm olarak veya deposunun sayfasında açarsınız.
+- **Yer imleri**, Edge, Chrome, Vivaldi, Brave ve Firefox yer imlerini gösterir. Varsayılan tarayıcıda açılırlar. GirAncora bunları yalnızca okur; hangi tarayıcı ve profillerin görüneceğini sağ tıklayarak seçersiniz. Firefox’ta yeni oluşturulan yer imleri bazen biraz geç görünür.
+
 ## Pencere düzenleri
 
 Pencerelerinizi yerleştirin, sonra ortaya sağ tıklayın: **Pencere düzenleri > Şimdiki düzeni kaydet**. Bir düzeni aynı menüden, dock'ta simge olarak, kendi kısayoluyla veya aramadan açabilirsiniz. GirAncora eksik programları başlatır, diğer pencerelere dokunmaz.
@@ -137,15 +145,27 @@ Ağ olmadan yazmaya devam edebilirsiniz. Bir not aynı anda başka yerde değiş
 **CalDAV bağlama:** takvimler **Ayarlar > Hava, takvim** altında, görev listeleri görev penceresindeki **Listeler** altında. Uygulama parolası kullanın; bilgisayarda şifreli saklanır. Etkinlikler yalnızca okunur. iCloud ile takvimler çalışır; Apple Anımsatıcılar'ı bu yolla sunmaz.
 
 
+## Dokunma ve kalem
+
+- **Kenardaki tutamaç:** **Ayarlar > Kullanım** altında ekran kenarında ince bir tutamaç gösterebilirsiniz. Dokunmak veya içeri çekmek dock’u orada açar; kenar boyunca kaydırarak yerini değiştirirsiniz. Yalnızca bu bilgisayar için geçerlidir ve tam ekran programlarda kaybolur.
+- **Parmak için daha büyük:** İsterseniz dock parmakla kullanıldığında büyür, fareyle yeniden normale döner. Menü satırları da yükselir.
+- **Çizim:** Not kâğıdının üstündeki kalem bir çizim alanı açar. Tablet kalemi basınca göre çizer, silgisi çizgileri siler. Metin eşitlense bile çizimler bu bilgisayarda kalır.
+- **Kalem düğmesi:** Windows, kalemin ucundaki düğmeyle bir program açabilir (**Windows Ayarları > Bluetooth ve cihazlar > Kalem ve Windows Ink**). Orada GirAncora’yı seçin, dock açılır.
+- **Kenardan kaydırma ve üç parmak hareketleri** Windows’a ayrılmıştır. Dokunmatik yüzeyde, Windows ayarlarından bir üç parmak hareketine dock’un kısayolunu atayabilirsiniz.
+
 ## Ekstralar
 
 Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar** altında saat, tarih, pil, ağ, ses, pencere önizlemesi ve oyun kumandasını, **Kullanım** altında orta düğme basılıyken yapılan hareketi açabilirsiniz. Simgedeki sayılar açık pencereleri ve program pencere başlığına yazıyorsa okunmamış iletileri gösterir. Dokunma, kalem ve ekran okuyucular ayarsız çalışır.
 
 **Özellikleri kapatma:** **Ayarlar > Özellikler** altında hava durumu veya pencere düzenleri gibi bütün alanları kapatırsınız. Dock’tan, menülerden ve ayarlardan kaybolurlar; hiçbir şey silinmez.
 
+**Biçimler:** **Ayarlar > Yerleşim** altında daire, oval, sarmal, yarım daire veya Cover Flow seçersiniz. Yarım dairenin düz kenarı ekran kenarına oturur. Cover Flow’da fare tekerleği, ok tuşları veya sürükleme ile gezinirsiniz, tek tık hemen başlatır; Shift basılıyken simge taşırsınız.
+
+**Simge paketleri ve hareketli arka plan:** **Ayarlar > Görünüm** altında tüm programlar aynı tarzda simge alabilir: çizgiler, renkli ve düz, cam veya piksel. Kendi seçtiğiniz simgeler olduğu gibi kalır. Arka plan renk geçişi, yıldızlar, dalgalar veya neon ızgara olarak hareket edebilir. Pilde, tam ekran programlarda, dock örtülüyken ve bir dakika işlem yapılmadığında durur.
+
 ## Renkler ve okunabilirlik
 
-**Ayarlar > Görünüm** altında 24 tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero, Windows XP Luna ile Royale, Longhorn, Windows 3.1'den Amiga'ya klasikler ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
+**Ayarlar > Görünüm** altında 36 tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero, Windows XP Luna ile Royale, Longhorn, Windows 3.1'den Amiga'ya klasikler ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
 
 Galeride **Yeni tasarım** ile kendi tasarımını oluşturursun: var olan birini şablon alıp renkleri, kenarlığı, parlaklığı ve simgelerin şeklini (daire, yuvarlatılmış, kare) değiştir. Dock her değişikliği hemen gösterir. Kendi tasarımların `.girdesign` dosyası olarak paylaşılabilir; içinde yalnızca ad, sayılar ve renkler bulunur.
 

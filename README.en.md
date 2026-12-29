@@ -67,6 +67,14 @@ Three ways, each switched on separately under **Settings > Drives**; none is on 
 
 An arc around the icon shows the used space and turns red when little is free. Right-click to eject USB drives safely; if a program prevents this, GirAncora names it as far as Windows reveals it. You also reconnect disconnected network drives there. You enter shares without a letter such as `\\nas\data` yourself. Internal disks, empty card readers and DVD drives, floppies and disconnected network drives are hidden at first; you can change this for each drive. GirAncora only looks while a dock shows drives.
 
+## Rings that fill themselves
+
+You add these icons via **Add > Mini tools**.
+
+- **Most used** shows what you start most often with GirAncora. It only counts while the icon is in the dock, and only on this PC. Older starts gradually count less; right-click to delete single entries or everything.
+- **Projects** shows the subfolders of your project folders, most recently edited first. Open a project in Explorer, in the terminal, in VS Code and related editors, as a solution or on the page of its repository.
+- **Bookmarks** shows the bookmarks from Edge, Chrome, Vivaldi, Brave and Firefox. They open in the default browser. GirAncora only reads them; right-click to choose which browsers and profiles appear. Bookmarks just created in Firefox sometimes appear a little later.
+
 ## Window layouts
 
 Arrange your windows, then right-click the center: **Window layouts > Save current arrangement**. Open a layout from the same menu, as an icon in the dock, with its own hotkey or from the search. GirAncora starts missing programs and leaves other windows alone.
@@ -137,15 +145,27 @@ Add the **Tasks** icon under **Add > Mini tools**. It shows how many tasks are d
 **Connecting CalDAV:** calendars under **Settings > Weather, calendar**, task lists in the task window under **Lists**. Use an app password; it is stored encrypted on the PC. Events are only read. With iCloud, calendars work; Apple does not offer Reminders this way.
 
 
+## Touch and pen
+
+- **Handle at the edge:** Under **Settings > Controls** you can show a slim handle at the edge of the screen. Tapping it or pulling it in opens the dock right there; slide it along the edge to move it. It applies only to this PC and disappears for full-screen programs.
+- **Bigger for fingers:** If you like, the dock grows as soon as you use it with a finger and returns to normal with the mouse. Menus then get taller rows.
+- **Drawing:** The pencil at the top of a sticky note opens a drawing area. A tablet pen draws with pressure, and its eraser removes strokes. Drawings stay on this PC, even if the text is synced.
+- **Pen button:** Windows can open a program with the button at the end of the pen (**Windows Settings > Bluetooth & devices > Pen & Windows Ink**). Choose GirAncora there and it opens the dock.
+- **Swiping from the edge and three-finger gestures** are reserved by Windows. On a touchpad you can assign the dock’s keyboard shortcut to a three-finger gesture in Windows Settings.
+
 ## Extras
 
 Dots show which programs are running. Under **Settings > Extras** you can turn on time, date, battery, network, volume, window previews and gamepad, and under **Controls** the gesture with the middle mouse button held down. Numbers on the icon show open windows and unread messages if the program puts them in the window title. Touch, pen and screen readers work without any setup.
 
 **Turning features off:** under **Settings > Features** you switch off whole areas such as weather or window layouts. They disappear from the dock, menus and settings; nothing is deleted.
 
+**Shapes:** Under **Settings > Layout** you choose circle, oval, spiral, half circle or Cover Flow. The straight side of the half circle fits the edge of the screen. In Cover Flow you browse with the mouse wheel, the arrow keys or by dragging, and one click starts right away; hold Shift to move an icon.
+
+**Icon packs and moving background:** Under **Settings > Appearance** all programs can get matching icons: lines, colorful and flat, glass or pixel. Icons you have chosen yourself stay as they are. The background can move as a gradient, stars, waves or a neon grid. It stands still on battery power, with full-screen programs, when the dock is covered and after a minute without input.
+
 ## Colors and legibility
 
-Choose one of 24 designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero, Windows XP Luna and Royale, Longhorn, classics from Windows 3.1 to Amiga and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
+Choose one of 36 designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero, Windows XP Luna and Royale, Longhorn, classics from Windows 3.1 to Amiga and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
 
 In the gallery, **New design** lets you create your own: take an existing one as a template and change colors, border, gloss and the shape of the icons (circle, rounded, square). The dock shows every change right away. You can share your designs as a `.girdesign` file; it only contains a name, numbers and colors.
 

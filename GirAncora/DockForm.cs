@@ -112,7 +112,8 @@ namespace GirAncora
 
             _anim = new FramePacer(ui);
             _anim.Tick += Animate;
-            _watch.Tick += (s, e) => { WatchOutsideClick(); WatchPointer(); };
+            _watch.Tick += (s, e) => { WatchOutsideClick(); WatchPointer(); TickLive(); };
+            _liveTimer.Tick += (s, e) => { TickLive(); if (_liveOn && !_anim.Enabled) Render(); };
             _longPress.Tick += (s, e) => OnLongPress();
             _attention.Changed += AttentionChanged;
             _media = _media ?? new MediaWatcher(ui);
@@ -217,8 +218,9 @@ namespace GirAncora
             if (_movingDock) area = SystemInformation.VirtualScreen; // beim Verschieben alles, damit nichts nachhängt
             else
             {
-                int margin = (int)(80 * _scale);
-                area = Rectangle.Intersect(new Rectangle(_center.X - (int)_layout.Extent.Width - margin, _center.Y - (int)_layout.Extent.Height - margin, ((int)_layout.Extent.Width + margin) * 2, ((int)_layout.Extent.Height + margin) * 2), SystemInformation.VirtualScreen);
+                Rectangle near = DockBounds;
+                near.Inflate((int)(80 * _scale), (int)(80 * _scale));
+                area = Rectangle.Intersect(near, SystemInformation.VirtualScreen);
             }
             IntPtr self = Handle;
             System.Threading.ThreadPool.QueueUserWorkItem(_ =>
@@ -405,6 +407,9 @@ namespace GirAncora
             ShowAt(InitialCenter(atMouse), quiet);
         }
 
+        public void ShowDockAt(Point center) { if (DialogOpen || Visible) return; _visiting = true; ShowAt(center, false); _visiting = false; }
+        private bool _visiting; // am Griff geöffnet: Der gewohnte Platz bleibt gemerkt
+
         private Point InitialCenter(bool atMouse)
         {
             Point mouse = Cursor.Position;
@@ -506,6 +511,7 @@ namespace GirAncora
             _center = _anchor = center;
             _hideWhenDone = false;
             _searchMode = false;
+            _byFinger = Touch.Finger;
             ReadColors();
             if (!Visible) CaptureBeforeShow(center);
             if (!Visible && S.CheckContrast) _probe.Capture(Screen.FromPoint(center).Bounds);
@@ -519,7 +525,7 @@ namespace GirAncora
             _buttonWasDown = Native.IsKeyDown(Native.VK_LBUTTON);
             if (quiet) { _lastForeground = Native.GetForegroundWindow(); ApplyLayer(_lastForeground); }
             else BringToFront(!_buttonWasDown);
-            RememberPosition();
+            if (!_visiting) RememberPosition();
             _watch.Start();
             StartAnimation();
         }
@@ -640,8 +646,7 @@ namespace GirAncora
             if (!S.CheckContrast || _backdrop != null) return;
             // Liegt ein Fenster über dem Dock, gäbe es dort nichts Sinnvolles zu messen.
             if (Native.WindowFromPoint(new Native.POINT(_center.X, _center.Y)) != Handle) return;
-            Size e = Size.Ceiling(_layout.Extent);
-            _probe.Capture(Screen.FromPoint(_center).Bounds, new Rectangle(_center.X - e.Width, _center.Y - e.Height, e.Width * 2, e.Height * 2));
+            _probe.Capture(Screen.FromPoint(_center).Bounds, DockBounds);
             CheckVisibility();
             Render();
         }
@@ -651,8 +656,7 @@ namespace GirAncora
         public bool IsOverDock(Point screen)
         {
             if (!Visible || _layout == null) return false;
-            float x = (screen.X - _center.X) / _layout.Extent.Width, y = (screen.Y - _center.Y) / _layout.Extent.Height;
-            return x * x + y * y <= 1;
+            return _layout.Contains(PointToDock(screen));
         }
 
         public void RunDialog(Action dialog)
@@ -938,22 +942,21 @@ namespace GirAncora
             _opacity = _colors.HighContrast ? 1 : Opacity100 / 100f;
             _hubOpacity = _opacity;
             _strongBorder = _colors.HighContrast;
-            _labelPlates = HasImage;
+            _labelPlates = HasImage || HasLive;
             _visibleBack = new[] { _colors.Back };
             if (!S.CheckContrast) return;
 
-            Size e = Size.Ceiling(_layout.Extent);
-            Color[] behind = _backdrop != null ? _backdrop.Extremes(DockBounds) : _probe.Extremes(new Rectangle(_center.X - e.Width, _center.Y - e.Height, e.Width * 2, e.Height * 2));
+            Color[] behind = _backdrop != null ? _backdrop.Extremes(DockBounds) : _probe.Extremes(DockBounds);
             Color hub = HubColor(false);
             while (_hubOpacity < 1 && behind.Any(c => Contrast.Ratio(TextColor, Contrast.Over(hub, _hubOpacity, c)) < Contrast.Text))
                 _hubOpacity = Math.Min(1, _hubOpacity + 0.02f);
             if (HasImage) { _hubOpacity = 1; return; }
             _visibleBack = behind.Select(c => Contrast.Over(_colors.Back, _opacity, c)).ToArray();
-            _labelPlates = _visibleBack.Any(c => Contrast.Ratio(TextColor, c) < Contrast.Text);
+            _labelPlates = HasLive || _visibleBack.Any(c => Contrast.Ratio(TextColor, c) < Contrast.Text);
             _strongBorder |= _visibleBack.Zip(behind, Contrast.Ratio).Any(ratio => ratio < Contrast.Graphic);
         }
 
-        private Rectangle DockBounds { get { Size e = Size.Ceiling(_layout.Extent); return new Rectangle(_center.X - e.Width, _center.Y - e.Height, e.Width * 2, e.Height * 2); } }
+        private Rectangle DockBounds { get { RectangleF b = _layout.Body; b.Offset(_center); return Rectangle.Ceiling(b); } }
 
         private Color HubColor(bool hot) { return Contrast.Mix(_colors.Back, TextColor, hot ? 0.14f : 0.07f); }
         private bool NeedsPlate(IconImage icon) { return S.CheckContrast && !HasImage && _visibleBack.Any(icon.NeedsPlate); }
@@ -1008,7 +1011,7 @@ namespace GirAncora
 
             _center = _anchor;
             Rectangle area = Screen.FromPoint(_center).WorkingArea;
-            _dpi = _scale = Native.ScaleAt(_center);
+            _dpi = _scale = Native.ScaleAt(_center) * (_byFinger ? Math.Max(100, Math.Min(250, S.TouchPercent)) / 100f : 1); // für Finger auf Wunsch größer
             Size size = Size.Empty;
             Settings look = Labels == S.Labels ? S : S.WithLabels();
             if (_cells.Any(c => c.Item.Preview != null)) { look = look.Clone(); look.IconSize = Math.Min(200, look.IconSize * 2); look.InnerRadius = Math.Max(look.InnerRadius, 130 + look.IconSize / 2); }
@@ -1016,16 +1019,19 @@ namespace GirAncora
             {
                 _layout = new DockLayout(_cells.Count, look, _scale);
                 int margin = (int)(34 * _scale);
-                size = new Size(((int)_layout.Extent.Width + margin) * 2, ((int)_layout.Extent.Height + margin) * 2);
-                float fit = Math.Min((float)area.Width / size.Width, (float)area.Height / size.Height);
+                size = new Size(((int)_layout.Window.Width + margin) * 2, ((int)_layout.Window.Height + margin) * 2);
+                float fit = Math.Min(area.Width / (_layout.Body.Width + margin * 2), area.Height / (_layout.Body.Height + margin * 2));
                 if (fit >= 1) break;
                 _scale *= fit * 0.98f; // sehr volle Docks auf den Bildschirm verkleinern
             }
 
             if (S.KeepOnScreen)
             {
-                _center.X = Math.Max(area.Left + size.Width / 2, Math.Min(area.Right - size.Width / 2, _center.X));
-                _center.Y = Math.Max(area.Top + size.Height / 2, Math.Min(area.Bottom - size.Height / 2, _center.Y));
+                // Die gerade Seite eines Halbkreises darf bis an den Bildschirmrand
+                RectangleF body = _layout.Body;
+                float Room(float side) => side + (_layout.Cut > 0 && Math.Abs(side - _layout.Cut) < 0.5f ? 1 : 34 * _scale);
+                _center.X = (int)Math.Max(area.Left + Room(-body.Left), Math.Min(area.Right - Room(body.Right), _center.X));
+                _center.Y = (int)Math.Max(area.Top + Room(-body.Top), Math.Min(area.Bottom - Room(body.Bottom), _center.Y));
             }
             if (_surface == null || _surface.Size != size)
             {
@@ -1141,12 +1147,14 @@ namespace GirAncora
                 AfterLaunch(null);
                 return;
             }
-            if (ActivateFileTool(item)) return;
+            if (ActivateFileTool(item) || ActivateRing(item)) return;
             if (item.Kind == ItemKind.System && Countdown.Is(item.Target)) { EditCountdown(item); return; }
             if (item.Kind == ItemKind.System && Layouts.Is(item.Target)) { ApplyLayout(Layouts.Of(item.Target)); return; }
             if (item.Kind == ItemKind.System) { RunSystem(item); return; }
             if (item.Kind == ItemKind.Sequence) { StartAll(item.Children, !item.StartAgain, item.Name); return; }
+            if (item.Kind == ItemKind.LiveFolder && item.Foreign) { item.Foreign = false; if (InDock(item)) SaveConfig(); }
             if (item.Kind != ItemKind.Shortcut) { Navigate(item); return; }
+            MostUsed.Count(item);
             if (item.Foreign) { item.Foreign = false; if (InDock(item)) SaveConfig(); } // bewusst gestartet
             if (S.SwitchToWindow && !asAdmin && !forceNew && !item.ForceNew && (ModifierKeys & Keys.Shift) == 0 && Servers.OpenSession(item) is IntPtr session && session != IntPtr.Zero)
             {
@@ -1804,23 +1812,24 @@ namespace GirAncora
         // ------------------------------------------------------------------ Touch und Stift
 
         private bool _touch, _spinning;
+        private bool _byFinger; // zuletzt mit dem Finger bedient
         private double _spinAngle, _spinSpeed;
         private long _spinTime;
 
         /// <summary>Windows schickt für Finger und Stift Mausnachrichten mit dieser Kennung.</summary>
         private static bool FromTouch => ((long)Native.GetMessageExtraInfo() & 0xFFFFFF00) == 0xFF515700;
 
-        private static double AngleOf(PointF p) { return Math.Atan2(p.Y, p.X); }
+        private double AngleOf(PointF p) { return IsFlow ? FlowAngle(p) : Math.Atan2(p.Y, p.X); }
 
         /// <summary>Wischen auf dem Ring dreht ihn mit dem Finger.</summary>
         private void Spin(PointF p)
         {
             double angle = AngleOf(p), step = angle - _spinAngle;
-            if (step > Math.PI) step -= Math.PI * 2; else if (step < -Math.PI) step += Math.PI * 2;
+            if (IsFlow) { } else if (step > Math.PI) step -= Math.PI * 2; else if (step < -Math.PI) step += Math.PI * 2;
             long now = _clock.ElapsedMilliseconds;
             if (now > _spinTime) _spinSpeed = _spinSpeed * 0.6 + step / (now - _spinTime) * 0.4;
             _spinTime = now; _spinAngle = angle;
-            _rotation = _targetRotation = _rotation + step;
+            _rotation = _targetRotation = _layout.Bounded(_rotation + step);
             _turnSpeed = 0;
             Render();
         }
@@ -1829,7 +1838,7 @@ namespace GirAncora
         private void EndSpin()
         {
             double coast = _clock.ElapsedMilliseconds - _spinTime > 80 ? 0 : _spinSpeed * 220;
-            _targetRotation = Math.Round((_rotation + coast) / _layout.Step) * _layout.Step;
+            _targetRotation = _layout.Bounded(Math.Round((_rotation + coast) / _layout.Step) * _layout.Step);
             _turnSpeed = coast == 0 ? 0 : Math.Max(-12, Math.Min(12, _spinSpeed * 1000));
             StartAnimation();
         }
@@ -1984,7 +1993,7 @@ namespace GirAncora
         private struct Pose { public float Spread, X, Y, Turn, Alpha, Rise; public bool Fan; }
         private OpenStyle Opening => S.Opening;
         private bool Fans => Opening == OpenStyle.Fan || Opening == OpenStyle.Design && Basis == DockDesign.Aqua;
-        private float OpenSeconds => (Fans ? 0.46f : Opening != OpenStyle.Design ? 0.22f : Basis == DockDesign.Liquid ? 0.5f : Basis == DockDesign.Glow || Basis == DockDesign.Aero || Designs.IsXp(Basis) ? 0.34f : 0.22f) * (S.AnimationLevel == AnimationLevel.Subtle ? 0.8f : 1);
+        private float OpenSeconds => (Fans ? 0.46f : Opening != OpenStyle.Design ? 0.22f : Basis == DockDesign.Liquid || Basis == DockDesign.LiquidPhone ? 0.5f : Basis == DockDesign.Glow || Basis == DockDesign.Aero || Designs.IsXp(Basis) ? 0.34f : 0.22f) * (S.AnimationLevel == AnimationLevel.Subtle ? 0.8f : 1);
 
         private static float Ease(float t) { t = 1 - Math.Max(0, Math.Min(1, t)); return 1 - t * t * t; }
         /// <summary>Schießt ein wenig über das Ziel hinaus.</summary>
@@ -2001,10 +2010,12 @@ namespace GirAncora
                     case DockDesign.Windows11: p.Spread = 0.94f + 0.06f * e; p.Turn = 0; p.Rise = (1 - e) * 22 * _scale; break; // steigt auf wie das Startmenü
                     case DockDesign.Luna: case DockDesign.LunaOlive: case DockDesign.LunaSilver: case DockDesign.Royale: case DockDesign.RoyaleNoir: case DockDesign.Zune: case DockDesign.Plex: case DockDesign.Slate: case DockDesign.Jade:
                     case DockDesign.Aero: p.Spread = 0.75f + 0.25f * Back(t, 1.4f * Strength); p.Turn = 0; p.Alpha = Ease(t * 1.8f); break;
-                    case DockDesign.Win31: case DockDesign.Win95: case DockDesign.Win2000: case DockDesign.Platinum: case DockDesign.BeOS: case DockDesign.NextStep: case DockDesign.Amiga:
+                    case DockDesign.Win31: case DockDesign.Win95: case DockDesign.Win2000: case DockDesign.Platinum: case DockDesign.BeOS: case DockDesign.NextStep: case DockDesign.Amiga: case DockDesign.Win1: case DockDesign.System7: case DockDesign.Rhapsody: case DockDesign.OS2:
                     case DockDesign.Flat: p.Spread = 1; p.Turn = 0; break; // blendet nur ein
+                    case DockDesign.Win8: case DockDesign.Win10: case DockDesign.Phone7: case DockDesign.Phone8: p.Spread = 0.9f + 0.1f * e; p.Turn = (1 - e) * 0.35f * Strength; break; // schwenkt herein wie die Kacheln
+                    case DockDesign.Synthwave:
                     case DockDesign.Glow: p.Spread = 0.7f + 0.3f * e; p.Turn = -(1 - e) * 1.8f * Strength; break; // wirbelt herein
-                    case DockDesign.Liquid: // Tropfen, der nachschwingt
+                    case DockDesign.Liquid: case DockDesign.LiquidPhone: // Tropfen, der nachschwingt
                         float wobble = t >= 1 ? 0 : (float)(Math.Exp(-4.5 * t) * Math.Cos(t * 13)) * 0.14f * Strength;
                         p.Spread = 0.5f + 0.5f * Ease(t * 1.7f); p.Turn = 0; p.Alpha = Ease(t * 2.2f);
                         p.X = p.Spread * (1 + wobble); p.Y = p.Spread * (1 - wobble); return p;
@@ -2080,13 +2091,15 @@ namespace GirAncora
             if (Arriving) busy = true;
             if (_seasonFor > 0) { _seasonFor -= dt; _seasonTime += dt * Math.Min(1, _seasonFor); if (Seasons.Today() != Occasion.None) busy = true; else _seasonFor = 0; }
             if (!busy) _anim.Stop();
+            // Unter dem ruhenden Zeiger steht nach dem Blättern ein anderes Cover.
+            if (IsFlow && !_keyboardFocus && !_dragging && !_spinning && !_menuOpen && Bounds.Contains(Cursor.Position)) UpdateHot(PointToDock(Cursor.Position), false);
             Render();
         }
 
         /// <summary>1 für das gewählte Symbol; bei den macOS-Designs wachsen auch die Nachbarn mit.</summary>
         private float ZoomGoal(Cell c)
         {
-            if (!S.AnimateHover && !S.HoverShrinks) return 0;
+            if (!S.AnimateHover && !S.HoverShrinks || IsFlow) return 0;
             if (c == _hot) return 1;
             if (_hot == null || _dragging || S.HoverShrinks) return 0;
             float near = 1 - Distance(c.Home, _hot.Home) / (_layout.Icon * 2.6f);
@@ -2099,7 +2112,7 @@ namespace GirAncora
         private void MakeRoom()
         {
             foreach (Cell c in _cells) c.Pos = c.Home;
-            if (!S.AnimateRoom || S.HoverShrinks) return; // kleiner werden braucht keinen Platz
+            if (!S.AnimateRoom || S.HoverShrinks || IsFlow) return; // kleiner werden braucht keinen Platz
             float reach = _layout.Icon * 2.6f;
             foreach (Cell big in _cells)
             {
@@ -2117,7 +2130,7 @@ namespace GirAncora
         private void Rotate(double steps)
         {
             Sounds.Play(Sounds.Kind.Turn, Design);
-            _targetRotation += steps * _layout.Step;
+            _targetRotation = _layout.Bounded(_targetRotation + steps * _layout.Step);
             StartAnimation();
         }
 
@@ -2131,7 +2144,7 @@ namespace GirAncora
             Graphics g = _surface.Graphics;
             g.ResetTransform();
             g.Clear(Color.Transparent);
-            float cx = _surface.Size.Width / 2, cy = _surface.Size.Height / 2;
+            float cx = _surface.Size.Width / 2, cy = _surface.Size.Height / 2, rx = cx - 2 - Math.Abs(_layout.Shift.X), ry = cy - 2 - Math.Abs(_layout.Shift.Y);
             g.TranslateTransform(cx, cy);
 
             Pose pose = PoseAt(_open);
@@ -2140,12 +2153,16 @@ namespace GirAncora
             float enter = 1 - (1 - _enter) * (1 - _enter) * (1 - _enter);
             // Die Fläche gleitet von der alten zur neuen Größe, höchstens so weit, wie das Fenster reicht.
             float Size0(float from, float to, float room) => from <= 0 || _enter >= 1 ? 1 : Math.Min(room / to, 1 + (from / to - 1) * (1 - enter));
-            DrawBackground(g, Math.Min((cx - 2) / _layout.Extent.Width, pose.X * Size0(_fromExtent.Width, _layout.Extent.Width, cx - 2)), Math.Min((cy - 2) / _layout.Extent.Height, pose.Y * Size0(_fromExtent.Height, _layout.Extent.Height, cy - 2)));
+            float bx, by;
+            (bx, by) = (Math.Min(rx / _layout.Extent.Width, pose.X * Size0(_fromExtent.Width, _layout.Extent.Width, rx)), Math.Min(ry / _layout.Extent.Height, pose.Y * Size0(_fromExtent.Height, _layout.Extent.Height, ry)));
+            DrawBackground(g, bx, by);
+            DrawLive(g, bx, by);
 
             Occasion season = _colors.HighContrast ? Occasion.None : Seasons.Today();
-            if (season != Occasion.None) Seasons.Draw(g, season, _layout.Extent.Width * pose.X - 2, _layout.Extent.Height * pose.Y - 2, S.SeasonStrength, _seasonTime, _scale, _colors.Dark);
+            if (season != Occasion.None) InsideDisc(g, () => { g.TranslateTransform(_layout.Shift.X, _layout.Shift.Y); Seasons.Draw(g, season, _layout.Extent.Width * pose.X - 2, _layout.Extent.Height * pose.Y - 2, S.SeasonStrength, _seasonTime, _scale, _colors.Dark); });
 
-            PointF[] positions = _layout.Positions(_rotation + pose.Turn - (1 - enter) * 0.22, pose.Spread * (0.82f + 0.18f * enter));
+            _shownRotation = _rotation + pose.Turn - (1 - enter) * 0.22;
+            PointF[] positions = _layout.Positions(_shownRotation, pose.Spread * (0.82f + 0.18f * enter));
             _contentOpacity = enter;
             bool still = _rotation == _targetRotation && _open >= 1 && _enter >= 1;
             for (int i = 0; i < _cells.Count; i++)
@@ -2155,13 +2172,18 @@ namespace GirAncora
                 _cells[i].Appear = pose.Fan ? Ease(FanAt(i)) : 1;
             }
             MakeRoom();
+            if (IsFlow) DrawFlow(g);
+            else
+            {
             foreach (Cell c in _cells) if (c.Near.Value > 0.01f && !_dragging) InsideDisc(g, () => DrawGlow(g, c, _layout.Icon * (1 + ZoomMax * c.Zoom)));
             foreach (Cell c in _cells) if (c.Zoom <= 0.01f && c.Clicked < 0) DrawCell(g, c, still);
             foreach (Cell c in _cells.Where(c => c.Zoom > 0.01f || c.Clicked >= 0).OrderBy(c => c.Zoom.Value)) DrawCell(g, c, still);
+            }
 
             DrawHub(g);
-            if (Labels == LabelMode.Always) foreach (Cell c in _cells) if (c != _hot) DrawLabel(g, c, false);
-            if (_hot != null && Labels != LabelMode.Never && !_dragging) DrawLabel(g, _hot, true);
+            if (IsFlow) DrawFlowTitle(g);
+            else if (Labels == LabelMode.Always) foreach (Cell c in _cells) if (c != _hot) DrawLabel(g, c, false);
+            if (_hot != null && Labels != LabelMode.Never && !_dragging && !IsFlow) DrawLabel(g, _hot, true);
             if (_dragging && _pressed != null) DrawIcon(g, _pressed.Item, _ghost, _layout.Icon * 1.05f, false, 0.85f);
 
             _surface.Present(Handle, new Point(_center.X - _surface.Size.Width / 2, _center.Y - _surface.Size.Height / 2), (byte)(255 * ease));
@@ -2184,15 +2206,41 @@ namespace GirAncora
         private void DrawBackground(Graphics g, float sx, float sy)
         {
             if (_background == null) _background = CreateBackground();
-            if (sx == 1 && sy == 1) { g.DrawImage(_background, -_background.Width / 2, -_background.Height / 2, _background.Width, _background.Height); return; }
+            float mx = _layout.Shift.X * sx, my = _layout.Shift.Y * sy;
+            if (sx == 1 && sy == 1) { g.DrawImage(_background, (int)mx - _background.Width / 2, (int)my - _background.Height / 2, _background.Width, _background.Height); return; }
             float w = _background.Width * sx, h = _background.Height * sy;
             InterpolationMode old = g.InterpolationMode;
             g.InterpolationMode = InterpolationMode.Bilinear;
-            g.DrawImage(_background, -w / 2, -h / 2, w, h);
+            g.DrawImage(_background, mx - w / 2, my - h / 2, w, h);
             g.InterpolationMode = old;
         }
 
         private Bitmap CreateBackground()
+        {
+            Bitmap disc = CreateDisc();
+            if (_layout.Cut <= 0) return disc;
+            // Halbkreis: jenseits der geraden Kante wegnehmen und dort eine Linie ziehen
+            RectangleF body = _layout.Body;
+            var half = new Bitmap(disc.Width, disc.Height, PixelFormat.Format32bppPArgb);
+            using (disc) using (Graphics g = Graphics.FromImage(half))
+            {
+                g.TranslateTransform(half.Width / 2, half.Height / 2);
+                float far = disc.Width + disc.Height, c = _layout.Cut;
+                RectangleF keep = S.HalfSide == DockSide.Up ? RectangleF.FromLTRB(-far, -far, far, c) : S.HalfSide == DockSide.Down ? RectangleF.FromLTRB(-far, -c, far, far)
+                    : S.HalfSide == DockSide.Left ? RectangleF.FromLTRB(-far, -far, c, far) : RectangleF.FromLTRB(-c, -far, far, far);
+                g.SetClip(keep);
+                g.DrawImage(disc, -half.Width / 2, -half.Height / 2, disc.Width, disc.Height);
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                float e = _layout.Extent.Width, f = _layout.Extent.Height, line = Math.Max(1, _scale) * (_strongBorder ? 1.5f : 1);
+                bool upright = S.HalfSide == DockSide.Left || S.HalfSide == DockSide.Right;
+                float reach = (upright ? f * (float)Math.Sqrt(Math.Max(0, 1 - c * c / (e * e))) : e * (float)Math.Sqrt(Math.Max(0, 1 - c * c / (f * f)))) - 1, at = (S.HalfSide == DockSide.Up || S.HalfSide == DockSide.Left ? 1 : -1) * (c - line / 2);
+                using (var pen = new Pen(_strongBorder ? Color.FromArgb(230, TextColor) : Color.FromArgb((int)(90 * Math.Min(1, _opacity * 5)), TextColor), line))
+                    if (upright) g.DrawLine(pen, at, -reach, at, reach); else g.DrawLine(pen, -reach, at, reach, at);
+            }
+            return half;
+        }
+
+        private Bitmap CreateDisc()
         {
             float pad = Designs.Margin(Design) * _scale, a = _layout.Extent.Width, b = _layout.Extent.Height;
             var bmp = new Bitmap(((int)(a + pad) + 1) * 2, ((int)(b + pad) + 1) * 2, PixelFormat.Format32bppPArgb);
@@ -2237,7 +2285,7 @@ namespace GirAncora
                     using (Graphics lg = Graphics.FromImage(layer))
                     {
                         float w = rect.Width / zoom, h = rect.Height / zoom;
-                        _backdrop.Draw(lg, new RectangleF(_center.X - w / 2, _center.Y - h / 2, w, h), new RectangleF(0, 0, layer.Width, layer.Height));
+                        _backdrop.Draw(lg, new RectangleF(_center.X + _layout.Shift.X - w / 2, _center.Y + _layout.Shift.Y - h / 2, w, h), new RectangleF(0, 0, layer.Width, layer.Height));
                     }
                     using (var brush = new TextureBrush(layer, WrapMode.TileFlipXY)) // als Textur gefüllt ist der Rand geglättet
                     {
@@ -2246,7 +2294,7 @@ namespace GirAncora
                     }
                 }
             }
-            if (Basis == DockDesign.Liquid)
+            if (Basis == DockDesign.Liquid || Basis == DockDesign.LiquidPhone)
             {
                 Fill(rect, 0.80f);
                 Fill(Designs.Grow(rect, -7 * _scale), 0.92f);
@@ -2358,7 +2406,8 @@ namespace GirAncora
         {
             GraphicsState state = g.Save();
             float a = _layout.Extent.Width - 1.5f * _scale, b = _layout.Extent.Height - 1.5f * _scale;
-            using (var disc = new GraphicsPath()) { disc.AddEllipse(-a, -b, a * 2, b * 2); g.SetClip(disc, CombineMode.Intersect); }
+            using (var disc = new GraphicsPath()) { disc.AddEllipse(_layout.Shift.X - a, _layout.Shift.Y - b, a * 2, b * 2); g.SetClip(disc, CombineMode.Intersect); }
+            if (_layout.Cut > 0) g.SetClip(_layout.Body, CombineMode.Intersect);
             draw();
             g.Restore(state);
         }
@@ -2434,6 +2483,7 @@ namespace GirAncora
             if (!ownIcon && DrawBuiltIn(g, item, box, opacity)) return;
 
             IconImage icon = _icons.Get(item);
+            if (!ownIcon && !Drives.Is(item) && DrawPacked(g, item, icon, box, opacity)) return;
             if (icon.Source == null) { DrawLetterIcon(g, item, box, opacity); return; }
             if (IconShapes.Current != IconShape.Original) { IconShapes.Draw(g, icon, box, (int)Math.Round(_layout.Icon), opacity); return; }
             if (NeedsPlate(icon)) DrawPlate(g, icon, box, opacity);
@@ -2488,6 +2538,7 @@ namespace GirAncora
                     DrawGroupIcon(g, item, box, opacity);
                     DrawPlayBadge(g, box, opacity);
                     return true;
+                case ItemKind.WindowList when item.IconPath == null: SystemIcons.Draw(g, "App:Folder", SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 case ItemKind.Info: DrawInfo(g, item.Data, box, opacity); return true;
                 case ItemKind.System when DrawDisplay(g, item, box, opacity): return true;
                 case ItemKind.System when Drives.Is(item.Target): SystemIcons.Draw(g, Drives.Glyph(item), SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
@@ -2495,6 +2546,7 @@ namespace GirAncora
                 case ItemKind.System when item.Target == Helpers.Calendar: DrawCalendarTile(g, box, opacity); return true;
                 case ItemKind.Answer when item.Data is QuickTask: SystemIcons.Draw(g, Helpers.Tasks, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 case ItemKind.Answer: SystemIcons.Draw(g, SystemIcons.Answer, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
+                case ItemKind.System when (S.IconPack == IconPack.Lines || S.IconPack == IconPack.Flat) && !_colors.HighContrast: IconPacks.Draw(g, S.IconPack, item.Target, item.Name, _colors.Accent, box, TextColor, opacity); return true;
                 case ItemKind.System: SystemIcons.Draw(g, item.Target, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 default: return false;
             }
@@ -2752,6 +2804,7 @@ namespace GirAncora
 
         private Cell HitTest(PointF p, float radiusFactor = 0.6f)
         {
+            if (IsFlow) return HitFlow(p);
             Cell best = null;
             float limit = _layout.Icon * radiusFactor;
             foreach (Cell c in _cells)
@@ -2804,17 +2857,28 @@ namespace GirAncora
             base.OnMouseDown(e);
         }
 
+        /// <summary>Wechsel zwischen Finger und Maus: Das Dock wird auf Wunsch größer oder wieder normal.</summary>
+        private void UsedBy(bool finger)
+        {
+            if (_byFinger == finger) return;
+            _byFinger = finger;
+            if (S.TouchPercent <= 100 || !Visible || DialogOpen) return;
+            Post(() => { if (!Visible || _dragging || _movingDock || _spinning) return; Rebuild(); StartAnimation(); });
+        }
+
         protected override void OnMouseMove(MouseEventArgs e)
         {
             Point screen = Cursor.Position;
+            if (e.Button == MouseButtons.None && _byFinger && !Touch.Finger && Math.Abs(screen.X - _pressPoint.X) + Math.Abs(screen.Y - _pressPoint.Y) > 40) UsedBy(false);
             PointF p = PointToDock(screen);
             if (e.Button == MouseButtons.Left && Capture)
             {
                 bool moved = Math.Abs(screen.X - _pressPoint.X) > SystemInformation.DragSize.Width * 1.5
                           || Math.Abs(screen.Y - _pressPoint.Y) > SystemInformation.DragSize.Height * 1.5;
-                if (_touch && !_pressedHub && (moved || _spinning))
+                // Im Cover Flow blättert Ziehen auch mit der Maus; verschoben wird dort mit gedrückter Umschalttaste.
+                if (!_pressedHub && (moved || _spinning) && !_dragging && (_touch || IsFlow && (_spinning || _pressed != null && (ModifierKeys & Keys.Shift) == 0)))
                 {
-                    if (!_spinning) { _spinning = true; _longPress.Stop(); _pressed = null; _spinAngle = AngleOf(p); _spinTime = _clock.ElapsedMilliseconds; _spinSpeed = 0; }
+                    if (!_spinning) { _spinning = true; _longPress.Stop(); _pressed = null; _spinAngle = AngleOf(IsFlow ? PointToDock(_pressPoint) : p); _spinTime = _clock.ElapsedMilliseconds; _spinSpeed = 0; }
                     Spin(p);
                 }
                 else if (_pressed != null)
@@ -2844,6 +2908,7 @@ namespace GirAncora
         protected override void OnMouseUp(MouseEventArgs e)
         {
             PointF p = PointToDock(Cursor.Position);
+            bool finger = Touch.Finger;
             Cell pressed = _pressed;
             bool hub = _pressedHub, dragged = _dragging, moved = _movingDock;
             if (e.Button == MouseButtons.Left)
@@ -2886,6 +2951,10 @@ namespace GirAncora
                 else if (middle.Item.Kind == ItemKind.Shortcut) Activate(middle.Item, false, true);
             }
             base.OnMouseUp(e);
+            if (!finger) return;
+            // Der Finger ist weg, der Zeiger bleibt aber liegen: Hervorhebung und Name wieder wegnehmen.
+            if (!_menuOpen && !_keyboardFocus && Visible && !IsDisposed) UpdateHot(new PointF(100000, 100000));
+            UsedBy(true);
         }
 
         protected override void OnMouseCaptureChanged(EventArgs e)
@@ -3041,6 +3110,7 @@ namespace GirAncora
             _rotation = _targetRotation = _turnSpeed = 0;
             Rebuild();
             if (Searching) Announce(_cells.Count == 0 ? L.T("NothingFound") : _cells[0].Item.Name);
+            if (Searching) Turn(_cells.FirstOrDefault(), true);
             if (Searching) { _hot = _cells.FirstOrDefault(); _hubHot = false; _keyboardFocus = true; _mouseAtKey = Cursor.Position; }
             Render();
             StartAnimation();
@@ -3053,6 +3123,7 @@ namespace GirAncora
             _keyboardFocus = true;
             _mouseAtKey = Cursor.Position;
             _hot = _cells[(i + step + _cells.Count) % _cells.Count];
+            Turn(_hot);
             AnnounceSelection();
             Render();
             StartAnimation();
@@ -3310,6 +3381,7 @@ namespace GirAncora
             if ((item.Kind == ItemKind.Shortcut || item.Kind == ItemKind.LiveFolder) && Paths.ExistsOrNetwork(target))
                 AddEntry(L.T("ShowInExplorer"), () => { System.Threading.Tasks.Task.Run(() => Launcher.ShowInExplorer(target)); if (S.HideAfterLaunch) HideDock(); });
             AddFileToolEntries(item);
+            AddRingEntries(item);
             if (item.ForceNew || item.OpenWith != null) return;
             if (IsManaged(item)) return;
             if (!InDock(item))

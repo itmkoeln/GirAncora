@@ -67,6 +67,14 @@ Tre modi, attivabili singolarmente in **Impostazioni > Unità**; di fabbrica son
 
 Un arco attorno all’icona mostra lo spazio occupato e diventa rosso quando ne resta poco. Con il clic destro espelli le unità USB in sicurezza; se un programma lo impedisce, GirAncora lo nomina, per quanto Windows lo riveli. Da lì riconnetti anche le unità di rete disconnesse. Le condivisioni senza lettera come `\\nas\dati` le inserisci tu. Dischi interni, lettori di schede e DVD vuoti, floppy e unità di rete disconnesse sono inizialmente nascosti; puoi cambiarlo per ogni unità. GirAncora controlla solo mentre un dock mostra unità.
 
+## Anelli che si riempiono da soli
+
+Aggiungi queste icone con **Aggiungi > Mini strumenti**.
+
+- **Più usati** mostra ciò che avvii più spesso con GirAncora. Si conta solo finché l’icona è nel dock e solo su questo PC. Gli avvii più vecchi contano sempre meno; con il tasto destro elimini singole voci o tutto.
+- **Progetti** mostra le sottocartelle delle tue cartelle dei progetti, prima quelle modificate di recente. Apri un progetto in Esplora file, nel terminale, in VS Code ed editor simili, come soluzione o sulla pagina del suo repository.
+- **Segnalibri** mostra i segnalibri di Edge, Chrome, Vivaldi, Brave e Firefox. Si aprono nel browser predefinito. GirAncora li legge soltanto; con il tasto destro scegli quali browser e profili appaiono. I segnalibri appena creati in Firefox a volte appaiono un po’ più tardi.
+
 ## Layout delle finestre
 
 Disponi le finestre, poi clic destro al centro: **Layout delle finestre > Salva la disposizione attuale**. Apri un layout dallo stesso menu, come icona nel dock, con una scorciatoia propria o dalla ricerca. GirAncora avvia i programmi mancanti e lascia stare le altre finestre.
@@ -137,15 +145,27 @@ Aggiungi il simbolo **Attività** in **Aggiungi > Mini strumenti**. Mostra quant
 **Collegare CalDAV:** i calendari nelle **Impostazioni > Meteo, calendario**, gli elenchi nella finestra delle attività in **Elenchi**. Usa una password per app: viene salvata cifrata sul PC. Gli eventi vengono solo letti. Con iCloud funzionano i calendari; Apple non rende disponibili i Promemoria in questo modo.
 
 
+## Tocco e penna
+
+- **Maniglia al bordo:** In **Impostazioni > Controlli** puoi mostrare una maniglia sottile al bordo dello schermo. Toccandola o tirandola verso l’interno, il dock si apre lì; lungo il bordo la sposti. Vale solo per questo PC e sparisce con i programmi a schermo intero.
+- **Più grande per le dita:** Se vuoi, il dock si ingrandisce appena lo usi con il dito e torna normale con il mouse. I menu hanno allora righe più alte.
+- **Disegnare:** La matita in alto su una nota apre un’area di disegno. La penna di un tablet disegna con la pressione e la sua gomma cancella i tratti. I disegni restano su questo PC, anche se il testo viene sincronizzato.
+- **Pulsante della penna:** Windows può aprire un programma con il pulsante all’estremità della penna (**Impostazioni di Windows > Bluetooth e dispositivi > Penna e Windows Ink**). Scegli lì GirAncora e aprirà il dock.
+- **Lo scorrimento dal bordo e i gesti con tre dita** sono riservati a Windows. Su un touchpad puoi assegnare la scorciatoia del dock a un gesto con tre dita nelle impostazioni di Windows.
+
 ## Extra
 
 I punti mostrano quali programmi sono in esecuzione. In **Impostazioni > Extra** puoi attivare ora, data, batteria, rete, volume, anteprime delle finestre e gamepad, in **Controlli** il gesto con il tasto centrale premuto. I numeri sull'icona mostrano le finestre aperte e i messaggi non letti, se il programma li indica nel titolo della finestra. Tocco, penna e lettori di schermo funzionano senza configurazione.
 
 **Disattivare funzioni:** in **Impostazioni > Funzioni** spegni intere aree, ad esempio il meteo o i layout delle finestre. Scompaiono da dock, menu e impostazioni; non viene eliminato nulla.
 
+**Forme:** In **Impostazioni > Disposizione** scegli cerchio, ovale, spirale, semicerchio o Cover Flow. Il lato dritto del semicerchio si adatta al bordo dello schermo. In Cover Flow sfogli con la rotellina, le frecce o trascinando, e un clic avvia subito; tenendo premuto Maiusc sposti un’icona.
+
+**Pacchetti di icone e sfondo animato:** In **Impostazioni > Aspetto** tutti i programmi possono avere icone uniformi: linee, colorate e piatte, vetro o pixel. Le icone che hai scelto tu restano come sono. Lo sfondo può muoversi come sfumatura, stelle, onde o griglia al neon. Si ferma con la batteria, con i programmi a schermo intero, quando il dock è coperto e dopo un minuto senza attività.
+
 ## Colori e leggibilità
 
-In **Impostazioni > Aspetto** scegli uno dei 24 design, tra cui vetro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, classici da Windows 3.1 ad Amiga e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.
+In **Impostazioni > Aspetto** scegli uno dei 36 design, tra cui vetro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, classici da Windows 3.1 ad Amiga e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.
 
 Nella galleria, con **Nuovo design** crei il tuo: prendi un design esistente come modello e cambia colori, bordo, riflesso e forma delle icone (cerchio, arrotondata, quadrata). Il dock mostra subito ogni modifica. I design personali si condividono come file `.girdesign`, che contiene solo nome, numeri e colori.
 

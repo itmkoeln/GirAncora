@@ -315,7 +315,7 @@ namespace GirAncora
 
         private static void WatchSubmenus(ToolStripItemCollection items)
         {
-            foreach (ToolStripMenuItem item in items.OfType<ToolStripMenuItem>()) item.Padding = new Padding(item.Padding.Left, 4, item.Padding.Right, 4);
+            foreach (ToolStripMenuItem item in items.OfType<ToolStripMenuItem>()) item.Padding = new Padding(item.Padding.Left, Touch.Finger ? 11 : 4, item.Padding.Right, Touch.Finger ? 11 : 4); // mit dem Finger größere Zeilen
             foreach (ToolStripMenuItem item in items.OfType<ToolStripMenuItem>().Where(i => i.HasDropDownItems))
             {
                 if (item.DropDown is ToolStripDropDown drop && drop.Tag == null) { drop.Tag = "rund"; drop.HandleCreated += (s, e) => { int round = 2; Native.DwmSetWindowAttribute(drop.Handle, 33, ref round, 4); }; }

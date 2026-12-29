@@ -35,6 +35,7 @@ namespace GirAncora
         private MiddleMouseHook _mouse;
         private GamepadWatcher _gamepad;
         private EdgeWatcher _edge;
+        private GripForm _grip;
 
         public static Icon AppIcon { get; } = LoadIcon();
 
@@ -49,6 +50,7 @@ namespace GirAncora
             Policy.Current.ApplyToMachine(LocalState.Current, firstRun);
             L.Apply(_config.Settings.Language);
             Features.Settings = () => _config.Settings;
+            MostUsed.Wanted = () => Features.IsIn(_config, MostUsed.Action);
             DesignGallery.Changed = () => { foreach (DockPage p in _config.Pages) if (p.Design is DockDesign d && OwnDesigns.Is(d) && OwnDesigns.Of(d) == null) p.Design = p.DesignBase; if (OwnDesigns.Is(_config.Settings.Design) && OwnDesigns.Of(_config.Settings.Design) == null) _config.Settings.OwnDesign = 0; _dock.SaveConfig(); _docks.Each(d => d.PreviewDesign(null)); };
             ServersForm.Config = () => _config;
             ServersForm.Save = () => _dock.SaveConfig();
@@ -199,6 +201,8 @@ namespace GirAncora
             _gamepad = s.Gamepad ? new GamepadWatcher(_ui, button => _docks.AtMouse.OnGamepad(button)) : null;
             _edge?.Dispose();
             _edge = s.Edge == EdgeMode.Off ? null : new EdgeWatcher(s.Edge, _docks.Toggle);
+            _grip?.Close();
+            _grip = GripForm.Create(_docks.OpenAt);
         }
 
         private void RegisterHotkeys()
@@ -330,6 +334,7 @@ namespace GirAncora
             _mouse?.Dispose();
             _gamepad?.Dispose();
             _edge?.Dispose();
+            _grip?.Close();
             _hotkey.Dispose();
             _icons.Dispose();
             _screens.Dispose();

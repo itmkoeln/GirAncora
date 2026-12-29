@@ -177,7 +177,7 @@ function InsLog($name) {
 function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
 function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2; [Test.Maus]::Kuerzel([byte[]](0x11, 0x10, 0x46)); Start-Sleep 1 } # holen und Suche öffnen
 function Tippen($text) { [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
-function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.24</FeaturesSeen>$inhalt</LocalState>" -Encoding utf8 }
+function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.35</FeaturesSeen>$inhalt</LocalState>" -Encoding utf8 }
 
 # 1. Erststart mit Standardeinträgen in der Sprache von Windows
 Remove-Item $daten, $lokal -Recurse -Force -ErrorAction Ignore
@@ -191,7 +191,7 @@ if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostar
 Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'start-0-tour'; InsLog 'start-0-tour'; Fenster (Text $windows 'TourTitle') | Out-Null; Tippen '{ENTER}{ENTER}{ENTER}{ENTER}'; Bild 'start-0-tour-ende'; Tippen '{ENTER}'
 Pruefen 'start-0-funktionen'; InsLog 'start-0-funktionen'; Fenster (Text $windows 'FeaturesTitle') | Out-Null; Tippen '{ENTER}'
 $antworten = Get-Content (Join-Path $lokal 'Local.xml') -Raw
-if ($antworten -notmatch '<FeaturesSeen>1.24' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
+if ($antworten -notmatch '<FeaturesSeen>1.35' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
 $sicherung = [regex]::Match($antworten, '<BackupFolder>(.+?)</BackupFolder>').Groups[1].Value
 if (-not (Get-ChildItem $sicherung -Filter '*.girancora' -ErrorAction Ignore)) { throw "Keine Sicherung in '$sicherung'." }
 Write-Host "Einrichtung geprüft, Sicherung in $sicherung"
@@ -1086,6 +1086,82 @@ try {
         foreach ($f in 'EVENT', 'SEVERITY', 'ONSET', 'EXPIRES', 'DESCRIPTION') { if ($e.PSObject.Properties.Name -notcontains $f) { Mangel "Der DWD liefert das Feld $f nicht." } } } else { Write-Host '::warning::Der DWD hat gerade keine einzige Warnung, Felder ungeprüft.' }
 } catch { Write-Host "::warning::Der DWD antwortet nicht: $($_.Exception.Message)" }
 
+# Formen: Cover Flow mit Rad und Klick, Halbkreis mit Symbolpaket und bewegtem Hintergrund
+$zeug = (('Rechner|calc.exe', 'Dienste|services.msc', 'Editor|notepad.exe', 'Konsole|cmd.exe', 'Eigenes|mmc.exe') | ForEach-Object { $a = $_ -split '\|'; "<DockItem Kind=`"Shortcut`" Name=`"$($a[0])`"><Target>C:\Windows\System32\$($a[1])</Target></DockItem>" }) -join ''
+function Form($einstellung) { Lokal ''; Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language>$einstellung</Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$zeug</Children></Root></GirAncora>" -Encoding utf8; Starten; Start-Sleep 3; Hier | Out-Null }
+Get-Process notepad -ErrorAction Ignore | Stop-Process -Force
+Form '<Shape>CoverFlow</Shape>'; $r = (Eintrag 'Editor').Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep 1; Pruefen 'form-1-cover'; InsLog 'form-1-cover'
+[Test.Maus]::mouse_event(0x800, 0, 0, -120, 0); Start-Sleep 2; Hier | Out-Null; $n = (Eintrag 'Konsole').Current.BoundingRectangle; if ([math]::Abs($n.X + $n.Width / 2 - $r.X - $r.Width / 2) -gt 12) { Mangel 'Das Rad blättert im Cover Flow nicht.' } else { Write-Host 'OK: Cover Flow blättert' }
+[Test.Maus]::mouse_event(0x800, 0, 0, 120, 0); Start-Sleep 2; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 4
+if (-not (Get-Process notepad -ErrorAction Ignore)) { Bild 'form-2-klick'; InsLog 'form-2-klick'; Mangel 'Ein Klick auf das vordere Cover startet nicht.' } else { Write-Host 'OK: Cover Flow startet'; Get-Process notepad | Stop-Process -Force }
+Beenden
+foreach ($f in @('Up', 'Lines', 'Waves', 'Dark'), @('Right', 'Flat', 'Stars', 'Light'), @('Left', 'Glass', 'NeonGrid', 'Dark'), @('Down', 'Pixel', 'Gradient', 'Light')) {
+    Form "<Shape>Half</Shape><HalfSide>$($f[0])</HalfSide><IconPack>$($f[1])</IconPack><LiveBack>$($f[2])</LiveBack><Theme>$($f[3])</Theme>"
+    [Test.Maus]::mouse_event(1, 1, 1, 0, 0); $p = $script:prozess; $p.Refresh(); $vorher = $p.TotalProcessorTime.TotalSeconds; Start-Sleep 5; $p.Refresh()
+    Write-Host ("Bewegter Hintergrund {0}: {1:0.0} % eines Kerns, {2:0} MB" -f $f[2], (($p.TotalProcessorTime.TotalSeconds - $vorher) * 20), ($p.PrivateMemorySize64 / 1MB)); Pruefen "form-3-$($f[0])"; InsLog "form-3-$($f[0])"; Beenden
+}
+
+# Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
+Add-Type -Namespace Test -Name Finger -MemberDefinition @'
+[StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }
+[StructLayout(LayoutKind.Sequential)] public struct R { public int L, T, Rr, B; }
+[StructLayout(LayoutKind.Sequential)] public struct Info { public int Type; public uint Id, Frame, Flags; public IntPtr Device, Target; public P Pixel, Hi, Raw, HiRaw; public uint Time, History; public int Input; public uint Keys; public ulong Counter; public int Change, Pad; public uint TouchFlags, Mask; public R Contact, ContactRaw; public uint Orientation, Pressure; }
+[DllImport("user32.dll", SetLastError = true)] public static extern bool InitializeTouchInjection(uint max, uint mode);
+[DllImport("user32.dll", SetLastError = true)] public static extern bool InjectTouchInput(uint count, [In] Info[] contacts);
+public static bool Send(int x, int y, uint flags) { var i = new Info { Type = 2, Id = 0, Flags = flags, Mask = 7, Orientation = 90, Pressure = 32000 }; i.Pixel.X = x; i.Pixel.Y = y; i.Contact.L = x - 2; i.Contact.T = y - 2; i.Contact.Rr = x + 2; i.Contact.B = y + 2; return InjectTouchInput(1, new[] { i }); }
+public static bool Tap(int x, int y) { bool ok = Send(x, y, 0x10006); System.Threading.Thread.Sleep(60); Send(x, y, 0x40000); return ok; }
+'@
+$finger = [Test.Finger]::InitializeTouchInjection(1, 1)
+Lokal '<Grip>Right</Grip><GripAt>0.4</GripAt>'; Remove-Item (Join-Path $lokal 'Notes.xml*') -ErrorAction Ignore
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><HideOnFocusLoss>true</HideOnFocusLoss><HideAfterLaunch>true</HideAfterLaunch><TouchPercent>150</TouchPercent></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Zettel"><Target>Notes</Target></DockItem><DockItem Kind="System" Name="Uhr"><Target>Timer</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+function Breite { $h = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'); $r = [Windows.Automation.AutomationElement]::FromHandle($h).Current; if ($r.IsOffscreen -or $r.BoundingRectangle.IsEmpty) { 0 } else { $r.BoundingRectangle.Width } }
+$sicht = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $gx = $sicht.Right - 8; $gy = $sicht.Top + [int]($sicht.Height * 0.4)
+Starten; Hier | Out-Null; $normal = Breite; Pruefen 'finger-1-griff'; InsLog 'finger-1-griff'
+$g = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'Grip')); if ($g -eq [IntPtr]::Zero) { Mangel 'Der Griff am Rand fehlt.' }
+if ($finger) {
+    $ok = [Test.Finger]::Tap($gx, $gy); Start-Sleep 2; $da = Breite; if ($da -eq 0) { [Test.Finger]::Tap($gx, $gy) | Out-Null; Start-Sleep 2 }
+    $gross = Breite; Write-Host "Finger: eingespielt $ok, Dock $normal -> $gross"; Bild 'finger-2-gross'; InsLog 'finger-2-gross'
+    if (-not $ok) { Write-Host '::warning::Berührungen lassen sich hier nicht einspielen.' } elseif ($gross -lt $normal * 1.2) { Mangel "Mit dem Finger wird das Dock nicht größer ($normal, $gross)." } else { Write-Host 'OK: Griff und Fingergröße' }
+}
+Beenden; Lokal ''; Starten; Hier | Out-Null; Druecken 'Zettel'; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HelperNotes'))
+if ($h -eq [IntPtr]::Zero) { Mangel 'Der Zettel geht nicht auf (Zeichnen).' } else {
+    Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'NoteDraw')); Start-Sleep 1; $r = [Windows.Automation.AutomationElement]::FromHandle($h).Current.BoundingRectangle
+    $x = [int]($r.X + $r.Width * 0.3); $y = [int]($r.Y + $r.Height * 0.65); [Test.Maus]::SetCursorPos($x, $y) | Out-Null; [Test.Maus]::mouse_event(2, 0, 0, 0, 0)
+    for ($i = 1; $i -le 20; $i++) { [Test.Maus]::SetCursorPos($x + $i * 5, $y + [int](14 * [math]::Sin($i / 2))) | Out-Null; Start-Sleep -Milliseconds 25 }; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 3
+    Bild 'finger-3-zeichnen'; InsLog 'finger-3-zeichnen'; Beenden
+    if ((Get-Content (Join-Path $lokal 'Notes.xml') -Raw -ErrorAction Ignore) -notmatch '<Ink>\d') { Mangel 'Die Zeichnung wird nicht gespeichert.' } else { Write-Host 'OK: Zeichnen' }
+}
+Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force -ErrorAction Ignore; Remove-Item (Join-Path $lokal 'Notes.xml*') -ErrorAction Ignore
+
+# Ringe: Meistbenutzt, Projekte, Lesezeichen (Vivaldi als JSON, Firefox als echte SQLite-Datei)
+Add-Type -Namespace Test -Name Lite -MemberDefinition @'
+[DllImport("winsqlite3.dll")] static extern int sqlite3_open(byte[] file, out IntPtr db);
+[DllImport("winsqlite3.dll")] static extern int sqlite3_exec(IntPtr db, byte[] sql, IntPtr a, IntPtr b, IntPtr c);
+[DllImport("winsqlite3.dll")] static extern int sqlite3_close(IntPtr db);
+public static int Run(string file, string sql) { IntPtr db; sqlite3_open(System.Text.Encoding.UTF8.GetBytes(file + "\0"), out db); int r = sqlite3_exec(db, System.Text.Encoding.UTF8.GetBytes(sql + "\0"), IntPtr.Zero, IntPtr.Zero, IntPtr.Zero); sqlite3_close(db); return r; }
+'@
+$viv = Join-Path $env:LOCALAPPDATA 'Vivaldi\User Data\Default'; $fuchs = Join-Path $env:APPDATA 'Mozilla\Firefox\Profiles\ab12.Mein Profil'; $projekte = Join-Path $env:TEMP 'projekte'
+New-Item -ItemType Directory -Force $viv, $fuchs, "$projekte\Alt", "$projekte\Neu\.git" | Out-Null
+Set-Content "$viv\Bookmarks" '{"roots":{"bookmark_bar":{"type":"folder","name":"Leiste","children":[{"type":"url","name":"Wetterdienst","url":"https://www.dwd.de/"},{"type":"folder","name":"Ordner A","children":[{"type":"url","name":"Tief","url":"https://example.org/"},{"type":"url","name":"Skript","url":"javascript:alert(1)"}]}]},"other":{"type":"folder","children":[{"type":"url","name":"Anderswo","url":"https://example.com/"}]}}}' -Encoding utf8
+$sql = "CREATE TABLE moz_places(id INTEGER PRIMARY KEY, url TEXT); CREATE TABLE moz_bookmarks(id INTEGER PRIMARY KEY, type INTEGER, fk INTEGER, parent INTEGER, position INTEGER, title TEXT, guid TEXT); INSERT INTO moz_places VALUES(1,'https://www.mozilla.org/'),(2,'https://example.net/'); INSERT INTO moz_bookmarks VALUES(1,2,NULL,0,0,'','root________'),(2,2,NULL,1,0,'menu','menu________'),(3,2,NULL,1,1,'toolbar','toolbar_____'),(4,1,1,3,0,'Füchse','a'),(5,1,2,2,0,'Im Menü','b');"
+Remove-Item "$fuchs\places.sqlite" -ErrorAction Ignore; Write-Host "SQLite: $([Test.Lite]::Run("$fuchs\places.sqlite", $sql))"; $summe = (Get-FileHash "$fuchs\places.sqlite").Hash
+Set-Content "$projekte\Neu\.git\config" "[remote `"origin`"]`n`turl = git@github.com:itmkoeln/GirAncora.git"; Set-Content "$projekte\Neu\App.sln" ''; (Get-Item "$projekte\Alt").LastWriteTime = (Get-Date).AddDays(-9)
+$aus = @(foreach ($b in 'Microsoft\Edge', 'Google\Chrome', 'BraveSoftware\Brave-Browser') { $n = @{ 'Microsoft\Edge' = 'Edge'; 'Google\Chrome' = 'Chrome'; 'BraveSoftware\Brave-Browser' = 'Brave' }[$b]; Get-ChildItem (Join-Path $env:LOCALAPPDATA "$b\User Data") -Directory -ErrorAction Ignore | ForEach-Object { "<string>$n|$($_.Name)</string>" } }) -join ''
+Lokal "<ProjectFolders><string>$projekte</string></ProjectFolders><BookmarksOff>$aus</BookmarksOff>"
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Meist"><Target>MostUsed</Target></DockItem><DockItem Kind="System" Name="Projekte"><Target>Projects</Target></DockItem><DockItem Kind="System" Name="Lesezeichen"><Target>Bookmarks</Target></DockItem><DockItem Kind="Shortcut" Name="Zeichen"><Target>C:\Windows\System32\charmap.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Hier | Out-Null; Druecken 'Lesezeichen'; $n = Hier; Bild 'ring-1-lesezeichen'; InsLog 'ring-1-lesezeichen'; Write-Host "Lesezeichen: $($n -join ' | ')"
+$v = $n | Where-Object { $_ -like 'Vivaldi*' } | Select-Object -First 1; $f = $n | Where-Object { $_ -like 'Firefox*' } | Select-Object -First 1
+if (-not $v -or -not $f) { Mangel 'Vivaldi oder Firefox fehlt bei den Lesezeichen.' } else {
+    Druecken $v; $n = Hier; Write-Host "Vivaldi: $($n -join ' | ')"; if ($n -notcontains 'Wetterdienst' -or $n -notcontains 'Ordner A' -or $n -notcontains 'Weitere Lesezeichen') { Mangel "Die Lesezeichen aus Vivaldi stimmen nicht: $($n -join ' | ')" }
+    Druecken 'Ordner A'; $n = Hier; if ($n -notcontains 'Tief' -or $n -contains 'Skript') { Mangel "Der Lesezeichenordner stimmt nicht: $($n -join ' | ')" } else { Write-Host 'OK: Lesezeichen Vivaldi' }
+    Beenden; Starten; Hier | Out-Null; Druecken 'Lesezeichen'; Hier | Out-Null; Druecken $f; $n = Hier; if ($n -notcontains 'Füchse' -or $n -notcontains 'Weitere Lesezeichen') { Mangel "Die Lesezeichen aus Firefox stimmen nicht: $($n -join ' | ')" } else { Write-Host 'OK: Lesezeichen Firefox' }
+}
+if ((Get-FileHash "$fuchs\places.sqlite").Hash -ne $summe -or (Get-ChildItem $fuchs).Count -ne 1) { Mangel 'Beim Lesen wurde im Firefox-Profil etwas verändert.' }
+Beenden; Starten; Hier | Out-Null; Druecken 'Projekte'; $n = Hier; $i = [array]::IndexOf($n, 'Neu'); if ($i -lt 0 -or $i -gt [array]::IndexOf($n, 'Alt')) { Mangel "Die Projekte stimmen nicht: $($n -join ' | ')" } else {
+    Druecken 'Neu'; $n = Hier; Bild 'ring-2-projekt'; InsLog 'ring-2-projekt'; Write-Host "Projekt: $($n -join ' | ')"; if ($n -notcontains 'App.sln' -or $n -notcontains 'github.com' -or $n -notcontains 'Explorer') { Mangel "Die Wege ins Projekt fehlen: $($n -join ' | ')" } else { Write-Host 'OK: Projekte' } }
+Beenden; Starten; Hier | Out-Null; Druecken 'Zeichen'; Start-Sleep 3; Get-Process charmap -ErrorAction Ignore | Stop-Process -Force; Hier | Out-Null; Druecken 'Meist'; $n = Hier; if ($n -notcontains 'Zeichen') { Bild 'ring-3-meist'; InsLog 'ring-3-meist'; Mangel "Meistbenutzt zählt nicht: $($n -join ' | ')" } else { Write-Host 'OK: Meistbenutzt' }
+Beenden; Remove-Item (Join-Path $env:LOCALAPPDATA 'Vivaldi'), $fuchs, $projekte -Recurse -Force -ErrorAction Ignore
+
 # Laufwerke: eingehängtes Abbild als USB-Ersatz, Netzlaufwerk, Freigabe, Ausgeblendete, Auswerfen mit und ohne Blockade
 $abbild = Join-Path $env:TEMP 'girancora-test.vhdx'; Remove-Item $abbild -Force -ErrorAction Ignore
 function Platte($befehle) { $f = Join-Path $env:TEMP 'platte.txt'; Set-Content $f $befehle; diskpart /s $f | Out-Null }
@@ -1165,7 +1241,7 @@ if ($env:GITHUB_REF_NAME -notlike 'v*') {
     foreach ($i in 1..5) { $f = [Test.Maus]::FindWindow('#32770', [NullString]::Value); if ($f -ne [IntPtr]::Zero -and [Test.Maus]::IsWindowVisible($f)) { [Test.Maus]::SendMessage($f, 0x10, 0, 0) | Out-Null; Start-Sleep 1 } }
     $apps = ('File Explorer', '%windir%\explorer.exe'), ('Terminal', 'shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App'), ('Notepad', '%windir%\System32\notepad.exe'), ('Paint', '%windir%\System32\mspaint.exe'), ('Remote Desktop', '%windir%\System32\mstsc.exe'), ('Task Manager', '%windir%\System32\Taskmgr.exe'), ('Registry', '%windir%\regedit.exe') | ForEach-Object { "<DockItem Kind=`"Shortcut`" Name=`"$($_[0])`"><Target>$($_[1])</Target></DockItem>" }
     $gruppe = "<DockItem Kind=`"Group`" Name=`"Tools`"><Children>$notiz<DockItem Kind=`"Shortcut`" Name=`"i`"><Target>%windir%\System32\msinfo32.exe</Target></DockItem><DockItem Kind=`"System`" Name=`"l`"><Target>Lock</Target></DockItem></Children></DockItem>"
-    foreach ($d in @('Standard', 90, 'Dark'), @('Windows11', 55, 'Light'), @('Aero', 40, 'Dark'), @('Flat', 100, 'Light'), @('Glow', 92, 'Dark'), @('Aqua', 78, 'Light'), @('Liquid', 26, 'Light'), @('Luna', 100, 'Light'), @('LunaOlive', 100, 'Light'), @('LunaSilver', 100, 'Light'), @('Win31', 100, 'Light'), @('Win95', 100, 'Light'), @('Win2000', 100, 'Light'), @('MediaCenter', 92, 'Light'), @('Platinum', 100, 'Light'), @('BeOS', 100, 'Light'), @('NextStep', 100, 'Light'), @('Amiga', 100, 'Light'), @('Plex', 100, 'Light'), @('Slate', 100, 'Light'), @('Jade', 60, 'Light'), @('Royale', 100, 'Light'), @('RoyaleNoir', 100, 'Light'), @('Zune', 100, 'Light'), @('System', 60, 'Dark')) {
+    foreach ($d in @('Standard', 90, 'Dark'), @('Windows11', 55, 'Light'), @('Aero', 40, 'Dark'), @('Flat', 100, 'Light'), @('Glow', 92, 'Dark'), @('Aqua', 78, 'Light'), @('Liquid', 26, 'Light'), @('Luna', 100, 'Light'), @('LunaOlive', 100, 'Light'), @('LunaSilver', 100, 'Light'), @('Win31', 100, 'Light'), @('Win95', 100, 'Light'), @('Win2000', 100, 'Light'), @('MediaCenter', 92, 'Light'), @('Platinum', 100, 'Light'), @('BeOS', 100, 'Light'), @('NextStep', 100, 'Light'), @('Amiga', 100, 'Light'), @('Win1', 100, 'Light'), @('VistaBasic', 100, 'Light'), @('Win8', 100, 'Light'), @('Win10', 100, 'Light'), @('Phone7', 100, 'Light'), @('Phone8', 100, 'Light'), @('System7', 100, 'Light'), @('Rhapsody', 100, 'Light'), @('BrushedMetal', 100, 'Light'), @('OS2', 100, 'Light'), @('Synthwave', 100, 'Light'), @('LiquidPhone', 18, 'Light'), @('Plex', 100, 'Light'), @('Slate', 100, 'Light'), @('Jade', 60, 'Light'), @('Royale', 100, 'Light'), @('RoyaleNoir', 100, 'Light'), @('Zune', 100, 'Light'), @('System', 60, 'Dark')) {
         $name = $d[0]; $design = if ($name -eq 'System') { 'Windows11' } else { $name }
         Lokal $(if ($name -eq 'System') { '<ActiveDock>sys</ActiveDock>' })
         Set-Content $datei "<GirAncora><Settings><Revision>3</Revision><Language>en</Language><Design>$design</Design><Theme>$($d[2])</Theme><BackOpacity>$($d[1])</BackOpacity></Settings><Root Kind=`"Group`" Name=`"Work`"><Children>$apps$gruppe$ablauf</Children></Root><Docks>$(Seite 'sys' 'System' '' '' $system)</Docks></GirAncora>" -Encoding utf8

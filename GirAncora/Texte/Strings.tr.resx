@@ -724,7 +724,7 @@
   <data name="PageFeatures" xml:space="preserve"><value>Özellikler</value></data>
   <data name="FeaturesTitle" xml:space="preserve"><value>Neleri kullanmak istersin?</value></data>
   <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora artık sürücüleri de gösterebiliyor. Buraya tıkla ve ne istediğini seç.</value></data>
-  <data name="FeaturesNew" xml:space="preserve"><value>Yeni: sürücüler</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Yeni</value></data>
   <data name="FeaturesAll" xml:space="preserve"><value>Özellikler</value></data>
   <data name="FeaturesHint" xml:space="preserve"><value>Kapattıkların dock’tan, menülerden ve ayarlardan kaybolur. Hiçbir şey silinmez. Bunu istediğin zaman Ayarlar &gt; Özellikler altında değiştirebilirsin.</value></data>
   <data name="FeatureHelpers" xml:space="preserve"><value>Zamanlayıcı, notlar, renk seçici ve cetvel</value></data>
@@ -996,6 +996,62 @@
   <data name="RestartNotice" xml:space="preserve"><value>Windows güncellemeler için yeniden başlamak istediğinde haber ver</value></data>
   <data name="RestartDue" xml:space="preserve"><value>Windows yeniden başlamak istiyor</value></data>
   <data name="RestartDueText" xml:space="preserve"><value>Güncellemeler ancak yeniden başlatınca tamamlanır. Windows Update'i açmak için tıkla.</value></data>
+  <data name="GalleryApple" xml:space="preserve"><value>Apple</value></data>
+  <data name="DesignWin1" xml:space="preserve"><value>Windows 1.0</value></data>
+  <data name="DesignVistaBasic" xml:space="preserve"><value>Windows Vista Basic</value></data>
+  <data name="DesignWin8" xml:space="preserve"><value>Windows 8/8.1</value></data>
+  <data name="DesignWin10" xml:space="preserve"><value>Windows 10</value></data>
+  <data name="DesignPhone7" xml:space="preserve"><value>Windows Phone 7</value></data>
+  <data name="DesignPhone8" xml:space="preserve"><value>Windows Phone 8</value></data>
+  <data name="DesignSystem7" xml:space="preserve"><value>Mac System 7</value></data>
+  <data name="DesignRhapsody" xml:space="preserve"><value>Rhapsody</value></data>
+  <data name="DesignOS2" xml:space="preserve"><value>OS/2 Warp</value></data>
+  <data name="DesignSynthwave" xml:space="preserve"><value>Synthwave</value></data>
+  <data name="DesignBrushed" xml:space="preserve"><value>Fırçalanmış metal</value></data>
+  <data name="DesignLiquidPhone" xml:space="preserve"><value>iOS gibi (Liquid Glass)</value></data>
+  <data name="ShapeHalf" xml:space="preserve"><value>Yarım daire</value></data>
+  <data name="HalfSide" xml:space="preserve"><value>Yarım dairenin yönü</value></data>
+  <data name="SideUp" xml:space="preserve"><value>Yukarı</value></data>
+  <data name="SideDown" xml:space="preserve"><value>Aşağı</value></data>
+  <data name="SideLeft" xml:space="preserve"><value>Sola</value></data>
+  <data name="SideRight" xml:space="preserve"><value>Sağa</value></data>
+  <data name="IconPack" xml:space="preserve"><value>Simge paketi</value></data>
+  <data name="PackNone" xml:space="preserve"><value>Programların kendi simgeleri</value></data>
+  <data name="PackLines" xml:space="preserve"><value>Çizgiler</value></data>
+  <data name="PackFlat" xml:space="preserve"><value>Renkli, düz</value></data>
+  <data name="PackGlass" xml:space="preserve"><value>Cam</value></data>
+  <data name="PackPixel" xml:space="preserve"><value>Piksel</value></data>
+  <data name="LiveBack" xml:space="preserve"><value>Hareketli arka plan</value></data>
+  <data name="LiveNone" xml:space="preserve"><value>Yok</value></data>
+  <data name="LiveGradient" xml:space="preserve"><value>Renk geçişi</value></data>
+  <data name="LiveStars" xml:space="preserve"><value>Yıldızlar</value></data>
+  <data name="LiveWaves" xml:space="preserve"><value>Dalgalar</value></data>
+  <data name="LiveNeon" xml:space="preserve"><value>Neon ızgara</value></data>
+  <data name="TouchHead" xml:space="preserve"><value>Dokunma ve kalem</value></data>
+  <data name="Grip" xml:space="preserve"><value>Ekran kenarında tutamaç</value></data>
+  <data name="TouchPercent" xml:space="preserve"><value>Dokunmayla kullanımda dock boyutu (%)</value></data>
+  <data name="NoteDraw" xml:space="preserve"><value>Çiz</value></data>
+  <data name="NoteDrawHint" xml:space="preserve"><value>Buraya kalem, parmak veya fareyle çizin. Silgi veya sağ tuş bir çizgiyi siler.</value></data>
+  <data name="NoteInkClear" xml:space="preserve"><value>Çizimi sil</value></data>
+  <data name="MostUsed" xml:space="preserve"><value>En çok kullanılanlar</value></data>
+  <data name="MostUsedEmpty" xml:space="preserve"><value>Henüz boş. Bundan sonra GirAncora ile başlattıklarınız sayılır.</value></data>
+  <data name="MostUsedForget" xml:space="preserve"><value>“En çok kullanılanlar”dan çıkar</value></data>
+  <data name="MostUsedClear" xml:space="preserve"><value>Sayımı sil</value></data>
+  <data name="MostUsedCleared" xml:space="preserve"><value>Sayım silindi</value></data>
+  <data name="Projects" xml:space="preserve"><value>Projeler</value></data>
+  <data name="ProjectsEmpty" xml:space="preserve"><value>Seçilen klasörlerde alt klasör yok.</value></data>
+  <data name="ProjectsChoose" xml:space="preserve"><value>Projelerinizin bulunduğu klasörü seçin</value></data>
+  <data name="ProjectsAdd" xml:space="preserve"><value>Proje klasörü ekle…</value></data>
+  <data name="ProjectsRemove" xml:space="preserve"><value>Proje klasörünü kaldır</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Yer imleri</value></data>
+  <data name="BookmarksOther" xml:space="preserve"><value>Diğer yer imleri</value></data>
+  <data name="BookmarksFrom" xml:space="preserve"><value>Yer imleri kaynağı</value></data>
+  <data name="BookmarksEmpty" xml:space="preserve"><value>Edge, Chrome, Vivaldi, Brave veya Firefox’ta yer imi bulunamadı.</value></data>
+  <data name="BookmarksFailed" xml:space="preserve"><value>Yer imleri şu anda okunamıyor.</value></data>
+  <data name="FeatureRings" xml:space="preserve"><value>Halkalar: en çok kullanılanlar, projeler, yer imleri</value></data>
+  <data name="FeaturesIcon" xml:space="preserve"><value>“{0}” simgesini dock’a ekle</value></data>
+  <data name="FeaturesTouch" xml:space="preserve"><value>Sağ kenarda tutamaç ve dokunma için daha büyük dock</value></data>
+  <data name="FeaturesMore" xml:space="preserve"><value>Dünya saati, sistem yükü, Pomodoro, geri sayım, raf ve daha fazlası ortadaki menüde Ekle altında.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

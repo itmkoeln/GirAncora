@@ -16,6 +16,9 @@ namespace GirAncora
     public class Note
     {
         public string Text { get; set; } = "";
+        /// <summary>Zeichnung; bleibt auf diesem PC.</summary>
+        public string Ink { get; set; }
+        [XmlAttribute, System.ComponentModel.DefaultValue(false)] public bool InkOpen { get; set; }
         [XmlAttribute] public int X { get; set; }
         [XmlAttribute] public int Y { get; set; }
         [XmlAttribute] public int Width { get; set; }

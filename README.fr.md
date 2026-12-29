@@ -67,6 +67,14 @@ Trois possibilités, activables séparément sous **Paramètres > Lecteurs** ; a
 
 Un arc autour de l’icône montre l’espace occupé et devient rouge quand il en reste peu. Par clic droit, vous éjectez les lecteurs USB en toute sécurité ; si un programme l’empêche, GirAncora le nomme, dans la mesure où Windows le révèle. Vous y reconnectez aussi les lecteurs réseau déconnectés. Vous saisissez vous-même les partages sans lettre comme `\\nas\donnees`. Les disques internes, les lecteurs de cartes et de DVD vides, les disquettes et les lecteurs réseau déconnectés sont d’abord masqués ; vous pouvez le changer pour chaque lecteur. GirAncora ne regarde que tant qu’un dock affiche des lecteurs.
 
+## Anneaux qui se remplissent tout seuls
+
+Vous ajoutez ces icônes via **Ajouter > Mini-outils**.
+
+- **Les plus utilisés** montre ce que vous lancez le plus souvent avec GirAncora. Le décompte n’a lieu que tant que l’icône est dans le dock, et uniquement sur ce PC. Les lancements anciens comptent de moins en moins ; un clic droit permet d’effacer une entrée ou tout.
+- **Projets** montre les sous-dossiers de vos dossiers de projets, les plus récemment modifiés d’abord. Vous ouvrez un projet dans l’Explorateur, dans le terminal, dans VS Code et les éditeurs similaires, comme solution ou sur la page de son dépôt.
+- **Favoris** montre les favoris d’Edge, Chrome, Vivaldi, Brave et Firefox. Ils s’ouvrent dans le navigateur par défaut. GirAncora ne fait que les lire ; un clic droit permet de choisir les navigateurs et profils affichés. Les favoris tout juste créés dans Firefox apparaissent parfois un peu plus tard.
+
 ## Dispositions de fenêtres
 
 Disposez vos fenêtres, puis clic droit au centre : **Dispositions de fenêtres > Enregistrer la disposition actuelle**. Rappelez une disposition depuis le même menu, comme icône dans le dock, avec son propre raccourci ou par la recherche. GirAncora lance les programmes manquants et ne touche pas aux autres fenêtres.
@@ -133,15 +141,27 @@ Ajoutez l’icône **Tâches** sous **Ajouter > Mini-outils**. Elle indique comb
 
 **Connecter CalDAV :** les calendriers sous **Paramètres > Météo, calendrier**, les listes de tâches dans la fenêtre des tâches sous **Listes**. Utilisez un mot de passe d’application ; il est enregistré chiffré sur le PC. Les événements sont seulement lus. Avec iCloud, les calendriers fonctionnent ; Apple ne propose pas les Rappels de cette façon.
 
+## Tactile et stylet
+
+- **Poignée au bord :** Sous **Paramètres > Utilisation**, vous pouvez afficher une fine poignée au bord de l’écran. La toucher ou la tirer vers l’intérieur ouvre le dock à cet endroit ; le long du bord, vous la déplacez. Elle ne concerne que ce PC et disparaît avec les programmes en plein écran.
+- **Plus grand au doigt :** Si vous le souhaitez, le dock s’agrandit dès que vous l’utilisez au doigt et redevient normal avec la souris. Les menus ont alors des lignes plus hautes.
+- **Dessiner :** Le crayon en haut d’une note ouvre une zone de dessin. Le stylet d’une tablette dessine avec la pression et sa gomme efface les traits. Les dessins restent sur ce PC, même si le texte est synchronisé.
+- **Bouton du stylet :** Windows peut ouvrir un programme avec le bouton au bout du stylet (**Paramètres Windows > Bluetooth et appareils > Stylet et Windows Ink**). Choisissez-y GirAncora et il ouvrira le dock.
+- **Le balayage depuis le bord et les gestes à trois doigts** sont réservés par Windows. Sur un pavé tactile, vous pouvez attribuer le raccourci du dock à un geste à trois doigts dans les paramètres Windows.
+
 ## Extras
 
 Des points indiquent quels programmes sont ouverts. Sous **Paramètres > Extras**, vous pouvez activer l’heure, la date, la batterie, le réseau, le volume, les aperçus de fenêtres et la manette, et sous **Utilisation** le geste avec le bouton central maintenu. Des nombres sur l’icône indiquent les fenêtres ouvertes et les messages non lus si le programme les écrit dans le titre de sa fenêtre. Le tactile, le stylet et les lecteurs d’écran fonctionnent sans configuration.
 
 **Désactiver des fonctions :** sous **Paramètres > Fonctions**, vous désactivez des domaines entiers, par exemple la météo ou les dispositions de fenêtres. Ils disparaissent du dock, des menus et des paramètres ; rien n’est supprimé.
 
+**Formes :** Sous **Paramètres > Disposition**, vous choisissez cercle, ovale, spirale, demi-cercle ou Cover Flow. Le côté droit du demi-cercle s’aligne sur le bord de l’écran. Dans Cover Flow, vous feuilletez avec la molette, les flèches ou en faisant glisser, et un clic lance aussitôt ; avec Maj enfoncée, vous déplacez une icône.
+
+**Packs d’icônes et arrière-plan animé :** Sous **Paramètres > Apparence**, tous les programmes peuvent recevoir des icônes assorties : lignes, colorées et plates, verre ou pixels. Les icônes que vous avez choisies restent telles quelles. L’arrière-plan peut s’animer en dégradé, étoiles, vagues ou grille néon. Il s’arrête sur batterie, avec les programmes en plein écran, quand le dock est recouvert et après une minute sans activité.
+
 ## Couleurs et lisibilité
 
-Choisissez l’un des 24 styles sous **Paramètres > Apparence**, dont Verre Windows 11, Windows 7 Aero, Windows XP Luna et Royale, Longhorn, des classiques de Windows 3.1 à Amiga et un style façon macOS. Le mode clair ou sombre, la couleur d’accentuation et les thèmes à contraste viennent de Windows. À l’ouverture, le dock vérifie les couleurs derrière lui (en mémoire seulement, rien n’est enregistré) et place un fond derrière les textes et icônes difficiles à voir. La transparence se règle de 0 à 100 %.
+Choisissez l’un des 36 styles sous **Paramètres > Apparence**, dont Verre Windows 11, Windows 7 Aero, Windows XP Luna et Royale, Longhorn, des classiques de Windows 3.1 à Amiga et un style façon macOS. Le mode clair ou sombre, la couleur d’accentuation et les thèmes à contraste viennent de Windows. À l’ouverture, le dock vérifie les couleurs derrière lui (en mémoire seulement, rien n’est enregistré) et place un fond derrière les textes et icônes difficiles à voir. La transparence se règle de 0 à 100 %.
 
 Dans la galerie, **Nouveau style** vous permet de créer le vôtre : prenez un style existant comme modèle et modifiez couleurs, bordure, reflet et forme des icônes (cercle, arrondi, carré). Le dock montre aussitôt chaque changement. Vos styles se partagent sous forme de fichier `.girdesign`, qui ne contient qu’un nom, des nombres et des couleurs.
 
