@@ -1174,7 +1174,7 @@ foreach ($sprache in 'de', 'en', 'es', 'fr', 'it', 'pt', 'tr') {
         $gefunden = $w.FindAll('Descendants', (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::ListItem))).Count
         if ($gefunden -lt 1 -or $gefunden -ge 25) { Mangel "Die Suche im Handbuch filtert nicht ($gefunden)." } else { Write-Host "OK: Suche im Handbuch ($gefunden Kapitel)" }
         Zu; Zu
-        Menue 4; Fenster (Text 'de' 'SettingsTitle') | Out-Null; [System.Windows.Forms.SendKeys]::SendWait('{F1}'); Start-Sleep 3; Fenster (Text 'de' 'ManualTitle') | Out-Null; Bild 'handbuch-3-f1'; InsLog 'handbuch-3-f1'; Write-Host 'OK: F1 in den Einstellungen'
+        Menue 5; Fenster (Text 'de' 'SettingsTitle') | Out-Null; [System.Windows.Forms.SendKeys]::SendWait('{F1}'); Start-Sleep 3; Fenster (Text 'de' 'ManualTitle') | Out-Null; Bild 'handbuch-3-f1'; InsLog 'handbuch-3-f1'; Write-Host 'OK: F1 in den Einstellungen'
     }
     Beenden
 }
