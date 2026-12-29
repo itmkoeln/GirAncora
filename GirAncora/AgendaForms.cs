@@ -76,6 +76,21 @@ namespace GirAncora
             List<WeatherHour> next = Weather.Hours.Where(h => h.Time > DateTime.Now.AddHours(-1) && h.Hours == 1).Take(12).ToList();
             List<WeatherDay> days = Weather.Upcoming().ToList();
             WeatherDay today = days.FirstOrDefault();
+            foreach (StormWarning storm in Storms.Now.Take(4))
+            {
+                StormWarning w = storm;
+                string advice = w.Text + (w.Advice.Length > 0 ? "\n" + w.Advice : "");
+                Size need = TextRenderer.MeasureText(advice.Length == 0 ? " " : advice, Font, new Size(W - 40, 0), TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+                t.Controls.Add(new DrawBox(W, 48 + need.Height + 8, Storms.LevelName(w.Level) + ", " + w.Title + ", " + Storms.Span(w) + ", " + advice, (g, u, s, p) =>
+                {
+                    using (var fill = new SolidBrush(Contrast.Mix(p.Back, Storms.ColorOf(w.Level), 0.14f))) g.FillRectangle(fill, 0, 0, W, s.Height - 4);
+                    using (var bar = new SolidBrush(p.HighContrast ? p.Accent : Storms.ColorOf(w.Level))) g.FillRectangle(bar, 0, 0, 5, s.Height - 4);
+                    DrawBox.Text(g, "⚠ " + w.Title, 14, 6, W - 20, 14, p.Text, true);
+                    DrawBox.Text(g, Storms.LevelName(w.Level) + "  ·  " + Storms.Span(w), 14, 26, W - 20, 12, p.SecondaryText);
+                    using (var font = new Font("Segoe UI", 12, GraphicsUnit.Pixel)) using (var brush = new SolidBrush(p.Text)) g.DrawString(advice, font, brush, new RectangleF(14, 45, W - 26, s.Height - 50));
+                }));
+            }
+            if (Storms.Now.Count > 0) t.Controls.Add(new Label { Text = L.T("StormSource"), AutoSize = true, Tag = "hinweis", Margin = new Padding(3, 0, 3, 8) });
             if (now == null) t.Controls.Add(new Label { Text = L.T("WeatherNoData"), AutoSize = true, MaximumSize = new Size(W, 0), Margin = new Padding(3, 10, 3, 14) });
             else
             {

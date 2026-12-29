@@ -47,7 +47,9 @@ namespace GirAncora
             AddPage(nav, L.T("PageExtras"), FillExtras);
             if (Features.On(Features.Drives)) AddPage(nav, L.T("Drives"), FillDrives);
             if (Weather.Allowed || Agenda.Allowed) AddPage(nav, L.T("PageAgenda"), FillAgenda);
+            AddPage(nav, L.T("PageReminders"), FillReminders);
             if (Features.On(Features.Focus) || Features.On(Features.Monitors)) AddPage(nav, L.T("PageFocus"), FillFocus);
+            if (Features.On(Features.Mood)) AddPage(nav, L.T("PageMood"), FillMood);
             AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
             FlowLayoutPanel foot = Dialogs.OkCancel(this);
             foot.Controls.Add(_managed);
@@ -470,6 +472,7 @@ namespace GirAncora
                 Check(t, L.T("DeviceWarn"), Result.DeviceWarn, v => Result.DeviceWarn = v);
                 Number(t, L.T("DeviceWarnAt"), Result.DeviceWarnAt, 5, 50, v => Result.DeviceWarnAt = v);
             }
+            if (Features.On(Features.FileTools)) { Head(L.T("Shelf")); Number(t, L.T("ShelfDays"), Result.ShelfDays, 0, 365, v => Result.ShelfDays = v); }
             Advanced(t);
             Head(L.T("ExtrasInput"));
             Check(t, L.T("Gamepad"), Result.Gamepad, v => Result.Gamepad = v);

@@ -121,6 +121,8 @@ namespace GirAncora
             DriveWatch.Arrived += DriveArrived;
             ServerWatch.Changed += ReachChanged;
             DisplaysOn(true);
+            Storms.Changed += AgendaChanged;
+            ItemRules.Changed += ItemRulesChanged;
             Alarms.Tick += TimerTick;
             Weather.Changed += AgendaChanged;
             Agenda.Changed += AgendaChanged;
@@ -168,7 +170,7 @@ namespace GirAncora
         // ------------------------------------------------------------------ Design und Glas
 
         private DockDesign? _previewDesign;
-        private DockDesign Design => _colors != null && _colors.HighContrast ? DockDesign.Standard : _previewDesign ?? OwnLook?.Design ?? S.Design;
+        private DockDesign Design => _colors != null && _colors.HighContrast ? DockDesign.Standard : _previewDesign ?? OwnLook?.Design ?? (Mood.NightLook ? S.NightDesign : S.Design);
         /// <summary>Design, auf dem ein selbst gestaltetes beruht; sonst dasselbe wie Design.</summary>
         private DockDesign Basis => OwnDesigns.BaseOf(Design);
         /// <summary>Das gezeigte Dock, falls es ein eigenes Design hat.</summary>
@@ -178,8 +180,8 @@ namespace GirAncora
         private static bool IsManaged(DockItem item) { return Policy.Current.IsOff(Policy.CustomItems) || Policy.Current.Docks.Any(d => AllItems(d.Root).Contains(item)); }
         private int Opacity100
         {
-            get => _previewOpacity ?? OwnLook?.EffectiveOpacity ?? S.BackOpacity;
-            set { if (OwnLook != null) OwnLook.Opacity = value; else S.BackOpacity = value; }
+            get => _previewOpacity ?? OwnLook?.EffectiveOpacity ?? (Mood.NightLook ? S.NightOpacity : S.BackOpacity);
+            set { if (OwnLook != null) OwnLook.Opacity = value; else if (Mood.NightLook) S.NightOpacity = value; else S.BackOpacity = value; }
         }
         private Backdrop _backdrop;   // unscharfer Bildschirm hinter dem Dock; null = ohne Glas
         private DateTime _backdropAt;
@@ -272,7 +274,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; DisplaysOn(false); DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
+                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; DisplaysOn(false); Storms.Changed -= AgendaChanged; ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
@@ -508,6 +510,8 @@ namespace GirAncora
             if (!Visible) CaptureBeforeShow(center);
             if (!Visible && S.CheckContrast) _probe.Capture(Screen.FromPoint(center).Bounds);
             _open = UseAnimation ? 0 : 1;
+            _seasonFor = UseAnimation ? SeasonSeconds : 0;
+            if (!quiet) Sounds.Play(Sounds.Kind.Open, Design);
             Rebuild();
             _suspended = false;
             if (!Visible) Show();
@@ -523,6 +527,7 @@ namespace GirAncora
         public void HideDock()
         {
             _anim.Stop(); _watch.Stop();
+            if (Visible && !_suspended) Sounds.Play(Sounds.Kind.Close, Design);
             PlayClosing();
             _suspended = false;
             CancelDrag();
@@ -795,6 +800,27 @@ namespace GirAncora
             {
                 BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(this, L.T("ConfigSaveFailed") + "\n\n" + ex.Message))));
             }
+        }
+
+        public Bitmap Picture() { return Visible && _surface != null && _path.Count == 1 && !Searching ? _surface.Copy(160) : null; }
+
+        /// <summary>Verlauf der letzten Änderungen; ein gewählter Stand ersetzt den jetzigen und kommt selbst als neuer Eintrag dazu.</summary>
+        public void ShowHistory()
+        {
+            History.Flush();
+            HistoryEntry chosen = null;
+            RunDialog(() => { using (var form = new HistoryForm(e => chosen = e)) form.ShowDialog(Visible ? this : null); });
+            if (chosen == null) return;
+            DockConfig other = Transfer.Read(History.PathOf(chosen));
+            if (other == null) { RunDialog(() => Dialogs.Error(this, L.T("HistoryBroken"))); return; }
+            try
+            {
+                Transfer.ExtractFiles(History.PathOf(chosen));
+                ReplaceWith(other);
+                ConfigStore.Save(_config, true);
+                History.Saved(ConfigStore.Serialize(_config), L.T("HistoryBack", chosen.Time.ToLocalTime().ToString("g", L.Culture)));
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { RunDialog(() => Dialogs.Error(this, ex.Message)); }
         }
 
         /// <summary>Einrichtung beim ersten Start; Abbrechen heißt "später in den Einstellungen".</summary>
@@ -1093,6 +1119,7 @@ namespace GirAncora
         /// <summary>Starten mit Klick-Animation, egal ob per Maus oder Tastatur.</summary>
         private void ClickCell(Cell cell, bool asAdmin = false)
         {
+            Sounds.Play(Sounds.Kind.Click, Design);
             if (UseAnimation) { cell.Clicked = _clock.ElapsedMilliseconds; StartAnimation(); }
             if (Searching) SearchRank.Chosen(cell.Item);
             Activate(cell.Item, asAdmin);
@@ -1114,6 +1141,8 @@ namespace GirAncora
                 AfterLaunch(null);
                 return;
             }
+            if (ActivateFileTool(item)) return;
+            if (item.Kind == ItemKind.System && Countdown.Is(item.Target)) { EditCountdown(item); return; }
             if (item.Kind == ItemKind.System && Layouts.Is(item.Target)) { ApplyLayout(Layouts.Of(item.Target)); return; }
             if (item.Kind == ItemKind.System) { RunSystem(item); return; }
             if (item.Kind == ItemKind.Sequence) { StartAll(item.Children, !item.StartAgain, item.Name); return; }
@@ -1512,10 +1541,14 @@ namespace GirAncora
             int unread = S.BadgeUnread && !Quiet.Active ? inside.Sum(i => _running.TryGetValue(i, out RunInfo r) ? r.Unread : 0) : 0;
             bool flashes = inside.Any(Flashes);
             DrawReach(g, c, size, ReachOf(c.Item));
+            if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Weather && Storms.Now.FirstOrDefault() is StormWarning storm)
+                DrawBadge(g, new PointF(c.Pos.X + size / 2 - 4 * _scale, c.Pos.Y - size / 2 + 4 * _scale), "!", Math.Max(14, 19 * _scale), _colors.HighContrast ? _colors.Accent : Storms.ColorOf(storm.Level), _colors.HighContrast ? _colors.OnAccent : storm.Level < 3 ? Color.Black : Color.White);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Timer && _timerText != null)
                 DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), _timerText, 14 * _scale, _colors.Accent, _colors.OnAccent);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Tasks && !Quiet.Active && TaskStore.Pressing is int due1 && due1 > 0)
                 DrawBadge(g, new PointF(c.Pos.X + size / 2 - 4 * _scale, c.Pos.Y - size / 2 + 4 * _scale), due1 > 99 ? "99+" : due1.ToString(), Math.Max(14, 19 * _scale), _colors.Accent, _colors.OnAccent);
+            if (c.Item.Kind == ItemKind.System && c.Item.Target == Shelf.Action && Shelf.Count > 0)
+                DrawBadge(g, new PointF(c.Pos.X + size / 2 - 4 * _scale, c.Pos.Y - size / 2 + 4 * _scale), Shelf.Count.ToString(), Math.Max(14, 19 * _scale), _colors.Accent, _colors.OnAccent);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Calendar && Agenda.Next() is CalendarEvent due && due.Start.Date == DateTime.Today)
                 DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), due.Start.ToString("t"), 14 * _scale, _colors.Accent, _colors.OnAccent);
             if (_running.TryGetValue(c.Item, out RunInfo run))
@@ -2045,6 +2078,7 @@ namespace GirAncora
             if (_clock.ElapsedMilliseconds - _attentionSince < PulseMs && _cells.Any(c => c.Item.Kind == ItemKind.Group ? AllItems(c.Item).Any(Flashes) : Flashes(c.Item))) busy = true;
             if (_hideWhenDone && !_cells.Any(c => c.Clicked >= 0 && now - c.Clicked < ClickMs * 0.6f)) { HideDock(); return; }
             if (Arriving) busy = true;
+            if (_seasonFor > 0) { _seasonFor -= dt; _seasonTime += dt * Math.Min(1, _seasonFor); if (Seasons.Today() != Occasion.None) busy = true; else _seasonFor = 0; }
             if (!busy) _anim.Stop();
             Render();
         }
@@ -2082,6 +2116,7 @@ namespace GirAncora
 
         private void Rotate(double steps)
         {
+            Sounds.Play(Sounds.Kind.Turn, Design);
             _targetRotation += steps * _layout.Step;
             StartAnimation();
         }
@@ -2107,6 +2142,9 @@ namespace GirAncora
             float Size0(float from, float to, float room) => from <= 0 || _enter >= 1 ? 1 : Math.Min(room / to, 1 + (from / to - 1) * (1 - enter));
             DrawBackground(g, Math.Min((cx - 2) / _layout.Extent.Width, pose.X * Size0(_fromExtent.Width, _layout.Extent.Width, cx - 2)), Math.Min((cy - 2) / _layout.Extent.Height, pose.Y * Size0(_fromExtent.Height, _layout.Extent.Height, cy - 2)));
 
+            Occasion season = _colors.HighContrast ? Occasion.None : Seasons.Today();
+            if (season != Occasion.None) Seasons.Draw(g, season, _layout.Extent.Width * pose.X - 2, _layout.Extent.Height * pose.Y - 2, S.SeasonStrength, _seasonTime, _scale, _colors.Dark);
+
             PointF[] positions = _layout.Positions(_rotation + pose.Turn - (1 - enter) * 0.22, pose.Spread * (0.82f + 0.18f * enter));
             _contentOpacity = enter;
             bool still = _rotation == _targetRotation && _open >= 1 && _enter >= 1;
@@ -2131,6 +2169,10 @@ namespace GirAncora
             FrameTime = FrameTime == 0 ? ms : FrameTime * 0.95 + ms * 0.05;
         }
 
+        /// <summary>Schnee, Blätter und Co. bewegen sich nach dem Öffnen eine Weile und bleiben dann stehen; das spart Strom.</summary>
+        private const float SeasonSeconds = 12;
+        private float _seasonFor;
+        private double _seasonTime;
         private float _contentOpacity = 1;
         /// <summary>Mittlere Zeichenzeit eines Bildes in Millisekunden, für den Fehlerbericht.</summary>
         public static double FrameTime { get; private set; }
@@ -2777,6 +2819,7 @@ namespace GirAncora
                 }
                 else if (_pressed != null)
                 {
+                    if (moved && !_dragging && !_touch && FileOf(_pressed.Item) is string file) { DragOut(file); return; }
                     if (moved && !ReadOnlyView) _dragging = true;
                     if (_dragging)
                     {
@@ -3041,11 +3084,12 @@ namespace GirAncora
         {
             if (!e.Data.GetDataPresent(DataFormats.FileDrop)) return null;
             Cell c = HitTest(PointToDock(new Point(e.X, e.Y)), 0.46f);
-            return c != null && c.Item.OpenWith == null && (FileActions.TakesFiles(c.Item) || Drives.Of(c.Item) is Volume v && v.Ready && v.Kind != VolumeKind.Optical) ? c : null;
+            return c != null && c.Item.OpenWith == null && (TakesFilesHere(c.Item) || FileActions.TakesFiles(c.Item) || Drives.Of(c.Item) is Volume v && v.Ready && v.Kind != VolumeKind.Optical) ? c : null;
         }
 
         private void GiveFiles(DockItem taker, string[] files)
         {
+            if (GiveToFileTool(taker, files)) return;
             if (Drives.Of(taker) is Volume v) taker = new DockItem { Kind = ItemKind.LiveFolder, Name = taker.Name, Target = v.Root };
             if (taker.Kind != ItemKind.LiveFolder) { FileActions.OpenWith(taker, files, ShowError); AfterLaunch(null); return; }
             int answer = -1;
@@ -3265,6 +3309,7 @@ namespace GirAncora
             if (_running.TryGetValue(item, out RunInfo open) && open.Windows.Count > 0) AddMoveEntries(open.Windows[0]); // das zuletzt benutzte
             if ((item.Kind == ItemKind.Shortcut || item.Kind == ItemKind.LiveFolder) && Paths.ExistsOrNetwork(target))
                 AddEntry(L.T("ShowInExplorer"), () => { System.Threading.Tasks.Task.Run(() => Launcher.ShowInExplorer(target)); if (S.HideAfterLaunch) HideDock(); });
+            AddFileToolEntries(item);
             if (item.ForceNew || item.OpenWith != null) return;
             if (IsManaged(item)) return;
             if (!InDock(item))
@@ -3283,6 +3328,7 @@ namespace GirAncora
             if (isFile && _running.TryGetValue(item, out RunInfo run) && run.Windows.Count > 0) AddEntry(L.T("PlaceRemember"), () => { WindowPlace place = run.Windows.Select(WindowPlacer.Read).FirstOrDefault(w => w != null); if (place == null) return; item.Place = place; SaveConfig(); });
             if (item.Place != null) AddEntry(L.T("PlaceForget"), () => { item.Place = null; SaveConfig(); });
             if (Servers.CanCheck(item)) AddEntry(L.T("ServerCheck"), () => { item.Check = item.Check == null ? Servers.CheckFor(item) : null; SaveConfig(); Render(); }, item.Check != null);
+            AddEntry(L.T("ItemRulesMenu"), () => EditItemRules(item), ItemRules.HasRules(item));
             AddEntry(L.T("ChangeIcon"), () => ChangeIcon(item));
             AddEntry(L.T("PropertiesMenu"), () => Edit(item));
             AddEntry(L.T("Remove"), () => Remove(item));
@@ -3363,6 +3409,8 @@ namespace GirAncora
             }
             AddEntry(L.T("SettingsMenu"), () => SettingsRequested?.Invoke());
             AddEntry(L.T("DataMenu"), () => RunDialog(() => { using (var form = new DataForm(_config, ReplaceWith)) form.ShowDialog(this); }));
+            if (!Managed) AddEntry(L.T("HistoryMenu"), ShowHistory);
+            AddHiddenItemEntries();
             ToolStripItemCollection help = AddSubmenu(L.T("HelpMenu")).DropDownItems;
             help.Add(Entry(L.T("AboutMenu"), () => ShowAbout(false)));
             help.Add(Entry(L.T("ReportMenu"), () => RunDialog(() => { using (var form = new ReportForm(S)) form.ShowDialog(this); })));

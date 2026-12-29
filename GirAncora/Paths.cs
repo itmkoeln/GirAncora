@@ -34,6 +34,7 @@ namespace GirAncora
             item.RunAsAdmin = false;
             if (IsUnc(item.IconPath)) item.IconPath = null;
             item.Foreign = item.Kind == ItemKind.Shortcut && !item.IsUrl;
+            item.Rules?.RemoveAll(r => r == null || r.Kind == RuleKind.FileExists && IsUnc(r.Value));
             foreach (DockItem c in item.Children) Clean(c);
         }
 

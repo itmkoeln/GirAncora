@@ -859,6 +859,143 @@
   <data name="BrightnessReading" xml:space="preserve"><value>Monitore werden gefragt…</value></data>
   <data name="BrightnessNone" xml:space="preserve"><value>Lässt sich nicht steuern. Bei vielen Monitoren hilft es, im Menü des Monitors DDC/CI einzuschalten.</value></data>
   <data name="BrightnessLinked" xml:space="preserve"><value>Alle zusammen ändern</value></data>
+  <data name="FeatureMood" xml:space="preserve"><value>Tag und Nacht, Jahreszeiten, Klänge, Hintergrundbild</value></data>
+  <data name="PageMood" xml:space="preserve"><value>Stimmung</value></data>
+  <data name="MoodDayNight" xml:space="preserve"><value>Tag und Nacht</value></data>
+  <data name="NightBy" xml:space="preserve"><value>Nacht ist</value></data>
+  <data name="NightBySun" xml:space="preserve"><value>nach Sonnenuntergang</value></data>
+  <data name="NightByTime" xml:space="preserve"><value>zu festen Zeiten</value></data>
+  <data name="NightByWindows" xml:space="preserve"><value>wenn Windows dunkel ist</value></data>
+  <data name="NightTime" xml:space="preserve"><value>Nacht von, bis</value></data>
+  <data name="NightSunHint" xml:space="preserve"><value>Für den Sonnenuntergang braucht GirAncora deinen Ort: einmal unter Wetter eintragen. Bis dahin gelten die festen Zeiten.</value></data>
+  <data name="NightSwitch" xml:space="preserve"><value>Nachts ein anderes Design</value></data>
+  <data name="NightDesign" xml:space="preserve"><value>Design für die Nacht</value></data>
+  <data name="Wallpapers" xml:space="preserve"><value>Hintergrundbild</value></data>
+  <data name="WallpaperOn" xml:space="preserve"><value>Je Monitor für Tag und Nacht wechseln</value></data>
+  <data name="WallpaperDay" xml:space="preserve"><value>Tag</value></data>
+  <data name="WallpaperNight" xml:space="preserve"><value>Nacht</value></data>
+  <data name="Sounds" xml:space="preserve"><value>Klänge</value></data>
+  <data name="SoundsOn" xml:space="preserve"><value>Beim Öffnen, Klicken, Drehen und für Timer</value></data>
+  <data name="SoundVolume" xml:space="preserve"><value>Lautstärke</value></data>
+  <data name="SoundTest" xml:space="preserve"><value>Anhören</value></data>
+  <data name="Seasons" xml:space="preserve"><value>Jahreszeiten und Anlässe</value></data>
+  <data name="SeasonsOn" xml:space="preserve"><value>Das Dock passend schmücken</value></data>
+  <data name="SeasonStrength" xml:space="preserve"><value>Stärke</value></data>
+  <data name="StrengthLow" xml:space="preserve"><value>dezent</value></data>
+  <data name="StrengthNormal" xml:space="preserve"><value>normal</value></data>
+  <data name="StrengthHigh" xml:space="preserve"><value>kräftig</value></data>
+  <data name="SeasonSpring" xml:space="preserve"><value>Frühling: Blüten</value></data>
+  <data name="SeasonSummer" xml:space="preserve"><value>Sommer: Sonne</value></data>
+  <data name="SeasonAutumn" xml:space="preserve"><value>Herbst: Blätter</value></data>
+  <data name="SeasonWinter" xml:space="preserve"><value>Winter: Schnee</value></data>
+  <data name="SeasonCarnival" xml:space="preserve"><value>Karneval: Konfetti</value></data>
+  <data name="SeasonEaster" xml:space="preserve"><value>Ostern: bunte Eier</value></data>
+  <data name="SeasonPride" xml:space="preserve"><value>Pride Month: Regenbogen</value></data>
+  <data name="SeasonHalloween" xml:space="preserve"><value>Halloween: Fledermäuse</value></data>
+  <data name="SeasonChristmas" xml:space="preserve"><value>Weihnachten: Lichterkette</value></data>
+  <data name="SeasonNewYear" xml:space="preserve"><value>Silvester: Feuerwerk</value></data>
+  <data name="HistoryMenu" xml:space="preserve"><value>Verlauf…</value></data>
+  <data name="HistoryTitle" xml:space="preserve"><value>Verlauf</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>Die letzten 20 Änderungen an deinen Docks auf diesem PC. Wähle einen Stand, um dorthin zurückzukehren; der jetzige bleibt in der Liste.</value></data>
+  <data name="HistoryRestore" xml:space="preserve"><value>Zurückholen</value></data>
+  <data name="HistoryNow" xml:space="preserve"><value>jetzt</value></data>
+  <data name="HistoryFirst" xml:space="preserve"><value>Beginn des Verlaufs</value></data>
+  <data name="HistoryAdded" xml:space="preserve"><value>Hinzugefügt: {0}</value></data>
+  <data name="HistoryRemoved" xml:space="preserve"><value>Entfernt: {0}</value></data>
+  <data name="HistoryRenamed" xml:space="preserve"><value>{0} heißt jetzt {1}</value></data>
+  <data name="HistoryDockAdded" xml:space="preserve"><value>Neues Dock: {0}</value></data>
+  <data name="HistoryDockRemoved" xml:space="preserve"><value>Dock entfernt: {0}</value></data>
+  <data name="HistoryDesign" xml:space="preserve"><value>Design: {0}</value></data>
+  <data name="HistorySettings" xml:space="preserve"><value>Einstellungen geändert</value></data>
+  <data name="HistoryOrder" xml:space="preserve"><value>Neu angeordnet</value></data>
+  <data name="HistoryEdited" xml:space="preserve"><value>Eintrag bearbeitet</value></data>
+  <data name="HistoryChanged" xml:space="preserve"><value>Dock geändert</value></data>
+  <data name="HistoryBack" xml:space="preserve"><value>Zurückgeholt: Stand vom {0}</value></data>
+  <data name="HistoryBroken" xml:space="preserve"><value>Dieser Stand lässt sich nicht mehr lesen.</value></data>
+  <data name="Yesterday" xml:space="preserve"><value>Gestern</value></data>
+  <data name="FeatureFiles" xml:space="preserve"><value>Ablagefach, Downloads, Drucker, Speicherfresser</value></data>
+  <data name="Shelf" xml:space="preserve"><value>Ablagefach</value></data>
+  <data name="ShelfEmpty" xml:space="preserve"><value>Das Ablagefach ist leer. Zieh Dateien oder Ordner auf das Symbol.</value></data>
+  <data name="ShelfTookOne" xml:space="preserve"><value>{0} liegt im Ablagefach</value></data>
+  <data name="ShelfTook" xml:space="preserve"><value>{0} Dateien liegen im Ablagefach</value></data>
+  <data name="ShelfRemove" xml:space="preserve"><value>Aus dem Ablagefach nehmen</value></data>
+  <data name="ShelfCopyAll" xml:space="preserve"><value>Alle kopieren (zum Einfügen)</value></data>
+  <data name="ShelfCopied" xml:space="preserve"><value>{0} kopiert. Mit Strg+V einfügen.</value></data>
+  <data name="ShelfClear" xml:space="preserve"><value>Ablagefach leeren</value></data>
+  <data name="ShelfDays" xml:space="preserve"><value>Nach … Tagen herausnehmen (0 = nie)</value></data>
+  <data name="Downloads" xml:space="preserve"><value>Downloads</value></data>
+  <data name="DownloadsEmpty" xml:space="preserve"><value>Im Ordner „Downloads“ liegt nichts.</value></data>
+  <data name="DownloadsFolder" xml:space="preserve"><value>Ordner öffnen</value></data>
+  <data name="Printer" xml:space="preserve"><value>Drucker</value></data>
+  <data name="PrinterChoose" xml:space="preserve"><value>Drucker wählen</value></data>
+  <data name="PrinterDefault" xml:space="preserve"><value>Standarddrucker</value></data>
+  <data name="PrinterNone" xml:space="preserve"><value>Kein Drucker eingerichtet.</value></data>
+  <data name="Printing" xml:space="preserve"><value>Wird an den Drucker geschickt…</value></data>
+  <data name="PrintSent" xml:space="preserve"><value>{0} an den Drucker geschickt</value></data>
+  <data name="PrintFailed" xml:space="preserve"><value>Hierfür kennt Windows kein Programm, das drucken kann: {0}</value></data>
+  <data name="SpaceMenu" xml:space="preserve"><value>Was belegt den Platz?</value></data>
+  <data name="SpaceTitle" xml:space="preserve"><value>Speicherfresser</value></data>
+  <data name="SpaceUp" xml:space="preserve"><value>Nach oben</value></data>
+  <data name="SpaceStop" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="SpaceAgain" xml:space="preserve"><value>Neu lesen</value></data>
+  <data name="SpaceBusy" xml:space="preserve"><value>{0} in {1} Dateien, wird noch gelesen…</value></data>
+  <data name="SpaceDone" xml:space="preserve"><value>{0} in {1} Dateien</value></data>
+  <data name="SpaceHint" xml:space="preserve"><value>Doppelklick öffnet einen Ordner. Es wird nur gelesen, nichts gelöscht. Was nur in der Cloud liegt, zählt nicht mit; geschützte Systemordner fehlen.</value></data>
+  <data name="ItemRulesMenu" xml:space="preserve"><value>Nur anzeigen, wenn…</value></data>
+  <data name="ItemRulesTitle" xml:space="preserve"><value>{0} nur anzeigen, wenn</value></data>
+  <data name="ItemRulesHint" xml:space="preserve"><value>Ohne Bedingung ist das Symbol immer da. Ausgeblendete Symbole findest du mit einem Rechtsklick auf die Mitte wieder.</value></data>
+  <data name="ItemsHidden" xml:space="preserve"><value>Gerade ausgeblendet ({0})</value></data>
+  <data name="DriveRun" xml:space="preserve"><value>Beim Einstecken starten</value></data>
+  <data name="DriveRunNone" xml:space="preserve"><value>Nichts</value></data>
+  <data name="PageReminders" xml:space="preserve"><value>Erinnerungen</value></data>
+  <data name="Storms" xml:space="preserve"><value>Unwetter</value></data>
+  <data name="StormsOn" xml:space="preserve"><value>Amtliche Warnungen des Deutschen Wetterdienstes</value></data>
+  <data name="StormsHint" xml:space="preserve"><value>GirAncora fragt dafür alle zehn Minuten beim DWD nach und überträgt deinen Ort {0}, auf etwa 1 km gerundet.</value></data>
+  <data name="StormsNotHere" xml:space="preserve"><value>Nur für Orte in Deutschland. Den Ort legst du unter Wetter fest.</value></data>
+  <data name="StormLevel" xml:space="preserve"><value>Warnen ab Stufe</value></data>
+  <data name="Storm1" xml:space="preserve"><value>Wetterwarnung</value></data>
+  <data name="Storm2" xml:space="preserve"><value>Markantes Wetter</value></data>
+  <data name="Storm3" xml:space="preserve"><value>Unwetter</value></data>
+  <data name="Storm4" xml:space="preserve"><value>Extremes Unwetter</value></data>
+  <data name="StormSource" xml:space="preserve"><value>Quelle: Deutscher Wetterdienst</value></data>
+  <data name="QuietStorm" xml:space="preserve"><value>Extreme Unwetter auch bei „Nicht stören“ melden</value></data>
+  <data name="Holidays" xml:space="preserve"><value>Feiertage und Ferien (Deutschland)</value></data>
+  <data name="HolidayState" xml:space="preserve"><value>Bundesland</value></data>
+  <data name="HolidayNone" xml:space="preserve"><value>keine Feiertage</value></data>
+  <data name="SchoolBreaks" xml:space="preserve"><value>Schulferien dazu</value></data>
+  <data name="SchoolBreaksHint" xml:space="preserve"><value>Feiertage werden berechnet. Schulferien lädt GirAncora alle zwei Wochen von openholidaysapi.org (ODbL); übertragen wird nur das Bundesland. Beides steht im Kalender.</value></data>
+  <data name="Birthdays" xml:space="preserve"><value>Geburtstage</value></data>
+  <data name="BirthdaysEdit" xml:space="preserve"><value>Geburtstage bearbeiten…</value></data>
+  <data name="BirthdayNotice" xml:space="preserve"><value>Am Tag selbst erinnern</value></data>
+  <data name="BirthdayAhead" xml:space="preserve"><value>Zusätzlich … Tage vorher (0 = nein)</value></data>
+  <data name="BirthdayTurns" xml:space="preserve"><value>{0} wird {1}</value></data>
+  <data name="BirthdayOf" xml:space="preserve"><value>Geburtstag: {0}</value></data>
+  <data name="BirthdayToday" xml:space="preserve"><value>Heute ist ein Geburtstag</value></data>
+  <data name="BirthdaySoon" xml:space="preserve"><value>Geburtstag in {0} Tagen</value></data>
+  <data name="BirthdayClick" xml:space="preserve"><value>Klicken, um zu sehen, wer es ist.</value></data>
+  <data name="BirthdayImport" xml:space="preserve"><value>Aus .vcf übernehmen…</value></data>
+  <data name="BirthdayFound" xml:space="preserve"><value>{0} Geburtstage übernommen</value></data>
+  <data name="BirthdayDay" xml:space="preserve"><value>Tag</value></data>
+  <data name="BirthdayMonth" xml:space="preserve"><value>Monat</value></data>
+  <data name="BirthdayYear" xml:space="preserve"><value>Jahr</value></data>
+  <data name="BirthdayBad" xml:space="preserve"><value>Bitte Name, Tag und Monat eingeben; das Jahr darf fehlen.</value></data>
+  <data name="BirthdayHint" xml:space="preserve"><value>Die Liste gehört zu deinen Dock-Einstellungen und bleibt unverschlüsselt in deinem Datenordner. Kontakte aus Outlook, iCloud oder Google lassen sich dort als .vcf speichern.</value></data>
+  <data name="Countdown" xml:space="preserve"><value>Countdown</value></data>
+  <data name="CountdownDay" xml:space="preserve"><value>Tag</value></data>
+  <data name="CountdownYearly" xml:space="preserve"><value>Jedes Jahr</value></data>
+  <data name="CountdownUnset" xml:space="preserve"><value>Klicken, um einen Tag zu wählen</value></data>
+  <data name="CountdownDays" xml:space="preserve"><value>in {0} Tagen</value></data>
+  <data name="CountdownPast" xml:space="preserve"><value>vor {0} Tagen</value></data>
+  <data name="CountdownUnit" xml:space="preserve"><value>Tage</value></data>
+  <data name="CountdownOne" xml:space="preserve"><value>Tag</value></data>
+  <data name="CountdownAgo" xml:space="preserve"><value>Tage her</value></data>
+  <data name="BackupRemind" xml:space="preserve"><value>An Datensicherung erinnern</value></data>
+  <data name="BackupAfter" xml:space="preserve"><value>nach {0} Tagen ohne dieses Laufwerk</value></data>
+  <data name="BackupDue" xml:space="preserve"><value>Datensicherung überfällig</value></data>
+  <data name="BackupDueText" xml:space="preserve"><value>„{0}“ war seit {1} Tagen nicht angeschlossen.</value></data>
+  <data name="RestartNotice" xml:space="preserve"><value>Bescheid sagen, wenn Windows für Updates neu starten will</value></data>
+  <data name="RestartDue" xml:space="preserve"><value>Windows möchte neu starten</value></data>
+  <data name="RestartDueText" xml:space="preserve"><value>Updates sind erst nach einem Neustart fertig. Klicken öffnet Windows Update.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

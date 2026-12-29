@@ -43,6 +43,8 @@ La ricerca trova app e pagine delle impostazioni di Windows. Calcola (`12*7`, `2
 
 Clic destro sul centro: in **Dock** ne crei altri, ad esempio per lavoro e casa. Ognuno può avere una scorciatoia propria o apparire da solo: per ora e giorno, programma attivo, rete, numero di monitor, Desktop remoto, batteria o file presente, anche combinati. In **Aggiungi** trovi anche **Sequenza** (più programmi in ordine, con pause) e **Azioni di sistema** come blocco, volume o schermata.
 
+Un'icona non deve esserci sempre: **clic destro > Mostra solo quando…** la lega a orario, rete, programma, monitor e altro. Ritrovi quelle nascoste con un clic destro sul centro. Una sequenza può partire da sola quando colleghi una certa unità USB (clic destro sull'unità).
+
 ## Più monitor
 
 In **Impostazioni > Monitor** scegli tra un dock spostabile liberamente, uno su ogni monitor o solo sui monitor scelti. Per ogni monitor scegli il dock: lo stesso ovunque o diversi. Altri dock si creano con un clic destro al centro, in **Dock**.
@@ -105,9 +107,13 @@ Per lavorare ci sono inoltre:
 
 Tempi e regole si impostano in **Impostazioni > Calma e pause**.
 
+Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali altrove; restano dove sono), **Download** (prima i più recenti) e **Stampante** (trascinaci i file da stampare). Clic destro su un'unità o cartella > **Cosa occupa spazio?** mostra le cartelle e i file più grandi senza eliminare nulla.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.
+
+In **Impostazioni > Promemoria** puoi aggiungere: **avvisi ufficiali di maltempo** del servizio meteo tedesco (solo Germania, livello regolabile), **festività** dei 16 Länder, **vacanze scolastiche** e **compleanni**, anche da un file .vcf. Un **conto alla rovescia** dai mini strumenti conta i giorni fino a una data. GirAncora avvisa anche quando Windows vuole riavviarsi per gli aggiornamenti o l'unità di backup non è collegata da molto (clic destro sull'unità).
 
 ## Note adesive
 
@@ -143,6 +149,8 @@ In **Impostazioni > Aspetto** scegli uno dei 24 design, tra cui vetro Windows 11
 
 Nella galleria, con **Nuovo design** crei il tuo: prendi un design esistente come modello e cambia colori, bordo, riflesso e forma delle icone (cerchio, arrotondata, quadrata). Il dock mostra subito ogni modifica. I design personali si condividono come file `.girdesign`, che contiene solo nome, numeri e colori.
 
+In **Impostazioni > Atmosfera** il dock cambia design di notte (dopo il tramonto, a orari fissi o insieme a Windows) e, se vuoi, anche lo sfondo di ogni monitor. Lì attivi anche suoni discreti e decorazioni per stagioni e ricorrenze come Carnevale, Pasqua, Halloween o Natale. Di norma è tutto disattivato.
+
 ## Lingue
 
 Tedesco, inglese, italiano, spagnolo, portoghese, turco e francese. GirAncora segue la lingua di Windows; puoi cambiarla in **Impostazioni > Aspetto**. Per tutte le altre lingue viene usato l'inglese.
@@ -151,11 +159,15 @@ Tedesco, inglese, italiano, spagnolo, portoghese, turco e francese. GirAncora se
 
 Voci e impostazioni si trovano in `%APPDATA%\GirAncora`. Se accanto all'EXE c'è una cartella `Data`, tutto resta lì (versione portatile). In **Dati e backup** puoi spostare la cartella dei dati, ad esempio in OneDrive per condividere il dock tra più PC, esportare tutto in un file e ripristinare uno degli ultimi 5 backup automatici.
 
+**Cronologia** nel menu contestuale del centro mostra le ultime 20 modifiche con immagine e descrizione. Un clic ripristina uno stato precedente con le sue icone. Più modifiche ravvicinate contano come una. La cronologia resta su questo PC.
+
 ## Internet
 
 Solo con il tuo consenso GirAncora chiede a GitHub una volta al giorno se c'è una nuova versione. Non installa nulla da solo e non invia dati di utilizzo. Sempre solo con il tuo consenso, scarica una volta al giorno i cambi della Banca centrale europea. Per il meteo, solo se lo attivi, la tua località arrotondata a circa 1 km viene inviata a MET Norway. I calendari vengono richiesti solo agli indirizzi che inserisci.
 
 I server CalDAV e Nextcloud ricevono attività, appuntamenti e note solo se li configuri. GirAncora contatta brevemente i server nel dock e le condivisioni di rete per mostrare se sono raggiungibili; si disattiva per ogni voce e in **Impostazioni > Funzioni**.
+
+Se li attivi, gli avvisi di maltempo inviano la tua località arrotondata a circa 1 km al servizio meteo tedesco e le vacanze scolastiche inviano il Land a openholidaysapi.org.
 
 ## Per le aziende
 

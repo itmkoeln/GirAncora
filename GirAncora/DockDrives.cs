@@ -51,7 +51,7 @@ namespace GirAncora
         private bool IsGuestDrive(DockItem item) { return _guests.ContainsValue(item); }
 
         /// <summary>Was die aktuelle Ansicht zeigt: ohne abgeschaltete Funktionen, dazu die eingesteckten Laufwerke.</summary>
-        private IEnumerable<DockItem> VisibleChildren() { return Current.Children.Where(c => !Features.Hides(c)).Concat(Guests()); }
+        private IEnumerable<DockItem> VisibleChildren() { return Current.Children.Where(c => !Features.Hides(c) && !ItemRules.Hides(c)).Concat(Guests()); }
 
         /// <summary>Platz in der gespeicherten Liste zu einem Platz im Ring; beide unterscheiden sich, wenn etwas ausgeblendet oder zu Gast ist.</summary>
         private int ListIndex(int cell)
@@ -175,6 +175,8 @@ namespace GirAncora
             AddEntry(L.T("Open"), () => OpenDrive(item, S.DriveClick));
             if (v != null && v.Ready) AddEntry(S.DriveClick == DriveClick.Ring ? L.T("ShowInExplorer") : L.T("AgendaAsRing"), () => OpenDrive(item, S.DriveClick == DriveClick.Ring ? DriveClick.Explorer : DriveClick.Ring));
             if (v != null && v.CanEject) AddEntry(L.T("DriveEject"), () => EjectDrive(v));
+            if (v != null && v.Ready && Features.On(Features.FileTools)) AddEntry(L.T("SpaceMenu"), () => SpaceForm.Open(v.Root));
+            if (v != null) AddArrivalEntries(v);
             if (v != null && v.Kind == VolumeKind.Network && !v.Ready) AddEntry(L.T("DriveReconnect"), () => ReconnectDrive(v, null));
             _menu.Items.Add(new ToolStripSeparator());
             if (v != null) AddEntry(L.T("DriveRename"), () => RenameDrive(v));

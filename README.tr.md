@@ -43,6 +43,8 @@ Arama, uygulamaları ve Windows Ayarları sayfalarını bulur. Hesaplar (`12*7`,
 
 Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenilerini oluşturun. Her birinin kendi kısayolu olabilir veya kendiliğinden görünebilir: saat ve güne, etkin programa, ağa, monitör sayısına, Uzak Masaüstü'ne, pile veya var olan bir dosyaya göre, birleştirilerek de. **Ekle** altında ayrıca **Dizi** (sırayla, bekleyerek birden çok program) ve kilitleme, ses, ekran görüntüsü gibi **Sistem işlemleri** bulunur.
 
+Bir simgenin hep görünmesi gerekmez: **sağ tıkla > Yalnızca şu durumda göster…** onu saate, ağa, programa, monitörlere ve daha fazlasına bağlar. Gizlenenleri merkeze sağ tıklayarak bulursun. Belirli bir USB sürücüsünü taktığında bir sıra kendiliğinden başlayabilir (sürücüye sağ tıkla).
+
 ## Birden çok monitör
 
 **Ayarlar > Monitörler** altında serbestçe taşınan tek dock, her monitörde bir dock veya yalnızca seçilen monitörlerde dock arasında seçim yaparsınız. Her monitör için dock'u seçersiniz: her yerde aynısı veya farklıları. Ortaya sağ tıklayıp **Dock'lar** altında yeni dock oluşturun.
@@ -105,9 +107,13 @@ Her program sabit bir konumda açılabilir: seçtiğiniz monitörde yarı, çeyr
 
 Süreleri ve kuralları **Ayarlar > Odak ve molalar** altında ayarla.
 
+Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka yere sürükle; yerlerinde kalırlar), **İndirilenler** (en yeni önce) ve **Yazıcı** (yazdırmak için dosyaları üzerine sürükle) vardır. Bir sürücüye veya klasöre sağ tıkla > **Yeri ne kaplıyor?** en büyük klasör ve dosyaları gösterir, hiçbir şey silmez.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.
+
+**Ayarlar > Hatırlatıcılar** altında isteğe bağlı olarak: Alman meteoroloji servisinin resmî **şiddetli hava uyarıları** (yalnızca Almanya, düzey ayarlanabilir), 16 Alman eyaletinin **resmî tatilleri**, **okul tatilleri** ve .vcf dosyasından da alınabilen **doğum günleri**. Mini araçlardaki **geri sayım** bir tarihe kalan günleri sayar. GirAncora, Windows güncellemeler için yeniden başlamak istediğinde veya yedekleme sürücüsü uzun süredir takılmadığında da haber verebilir (sürücüye sağ tıkla).
 
 ## Yapışkan notlar
 
@@ -143,6 +149,8 @@ Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar
 
 Galeride **Yeni tasarım** ile kendi tasarımını oluşturursun: var olan birini şablon alıp renkleri, kenarlığı, parlaklığı ve simgelerin şeklini (daire, yuvarlatılmış, kare) değiştir. Dock her değişikliği hemen gösterir. Kendi tasarımların `.girdesign` dosyası olarak paylaşılabilir; içinde yalnızca ad, sayılar ve renkler bulunur.
 
+**Ayarlar > Ortam** altında dock geceleri tasarımını değiştirir (gün batımından sonra, sabit saatlerde veya Windows ile birlikte), istersen her monitörün duvar kâğıdını da. Hafif sesleri ve karnaval, Paskalya, Cadılar Bayramı veya Noel gibi günler için süsleri de orada açarsın. Başlangıçta hepsi kapalıdır.
+
 ## Diller
 
 Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce, Türkçe ve Fransızca. GirAncora Windows dilini kullanır; **Ayarlar > Görünüm** bölümünden değiştirebilirsiniz. Diğer tüm dillerde İngilizce gösterilir.
@@ -151,11 +159,15 @@ Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce, Türkçe ve Fransızca
 
 Öğeler ve ayarlar `%APPDATA%\GirAncora` klasöründedir. EXE'nin yanında `Data` adlı bir klasör varsa her şey orada tutulur (taşınabilir). **Veriler ve yedekleme** altında veri klasörünü örneğin OneDrive'a taşıyarak dock'u birden çok bilgisayarda paylaşabilir, her şeyi bir dosyaya aktarabilir ve son 5 otomatik yedekten birini geri yükleyebilirsiniz.
 
+Merkezin sağ tıklama menüsündeki **Geçmiş**, son 20 değişikliği resim ve açıklamayla gösterir. Bir tıklama, önceki bir durumu simgeleriyle birlikte geri getirir. Kısa sürede art arda yapılan değişiklikler tek sayılır. Geçmiş bu bilgisayarda kalır.
+
 ## İnternet
 
 GirAncora yalnızca izninizle günde bir kez GitHub'a yeni sürüm olup olmadığını sorar. Kendiliğinden bir şey kurmaz ve kullanım verisi göndermez. Yine yalnızca izninizle, Avrupa Merkez Bankası döviz kurlarını günde bir kez indirir. Hava durumu için, yalnızca açarsanız, yaklaşık 1 km'ye yuvarlanan konumunuz MET Norway'e gönderilir. Takvimler yalnızca girdiğiniz adreslerden istenir.
 
 CalDAV sunucuları ve Nextcloud; görevleri, randevuları ve notları yalnızca sen kurarsan alır. GirAncora, erişilebilirliği göstermek için dock'taki sunuculara ve ağ paylaşımlarına kısaca bağlanır; bu, her öğe için ve **Ayarlar > Özellikler** altında kapatılabilir.
+
+Açarsan, şiddetli hava uyarıları için yaklaşık 1 km'ye yuvarlanmış konumun Alman meteoroloji servisine, okul tatilleri için eyalet openholidaysapi.org'a gönderilir.
 
 ## Kuruluşlar için
 

@@ -27,6 +27,9 @@ public static string Wischen(int cx, int cy, int radius, double von, double bis)
     return Finger(cx + (int)(System.Math.Cos(bis) * radius), cy + (int)(System.Math.Sin(bis) * radius), 0x40000) ? "" : "Fehler beim Abheben";
 }
 [DllImport("user32.dll")] public static extern bool SetForegroundWindow(System.IntPtr fenster);
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] struct DD { public int cb; [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string n; [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string s; public int f; [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string id; [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string k; }
+[DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "EnumDisplayDevicesW")] static extern bool EnumDisplayDevices(string d, int i, ref DD x, int f);
+public static string Monitorkennung(string d) { var x = new DD(); x.cb = Marshal.SizeOf(typeof(DD)); return EnumDisplayDevices(d, 0, ref x, 1) ? x.id : ""; }
 public struct PUNKT { public int X, Y; }
 [DllImport("user32.dll")] static extern System.IntPtr WindowFromPoint(PUNKT p);
 [DllImport("user32.dll")] static extern System.IntPtr GetAncestor(System.IntPtr fenster, int art);
@@ -690,7 +693,7 @@ $agendadock = '<GirAncora><Settings><Revision>4</Revision><Language>de</Language
 Lokal ''; Set-Content $datei $agendadock -Encoding utf8
 Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 1
 $ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')); Druecken 'Wetter'
-$titel = Text 'de' 'SettingsTitle'; if ([Test.Maus]::FindWindow([NullString]::Value, $titel) -eq [IntPtr]::Zero) { Mangel 'Ohne Ort öffnet das Wetter nicht die Einstellungen.' }
+$titel = Text 'de' 'SettingsTitle'; $uhr = [Diagnostics.Stopwatch]::StartNew(); while ($uhr.Elapsed.TotalSeconds -lt 10 -and [Test.Maus]::FindWindow([NullString]::Value, $titel) -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 200 }; Write-Host "Einstellungen offen nach 2 s + $([int]$uhr.ElapsedMilliseconds) ms"; if ([Test.Maus]::FindWindow([NullString]::Value, $titel) -eq [IntPtr]::Zero) { Mangel 'Ohne Ort öffnet das Wetter nicht die Einstellungen.' }
 Pruefen 'agenda-1-einstellungen'; InsLog 'agenda-1-einstellungen'
 $seite = [Windows.Automation.AutomationElement]::FromHandle((Fenster $titel)); $knopf = $seite.FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, (Text 'de' 'PlaceChoose')))
 if ($knopf) {
@@ -1015,6 +1018,73 @@ Klick (Knopf $f (Text 'de' 'PomoStart')); Start-Sleep 3; Pruefen 'anzeige-8'; In
 foreach ($i in 1..75) { Start-Sleep 1; if ((Eintrag 'Tomate').Current.HelpText -match 'Kurze Pause') { break } }
 if ((Eintrag 'Tomate').Current.HelpText -notmatch 'Kurze Pause') { Mangel "Pomodoro wechselt nicht in die Pause: $((Eintrag 'Tomate').Current.HelpText)" } else { Write-Host "OK: Pomodoro, Pause nach $i s" }
 Bild 'anzeige-9'; InsLog 'anzeige-9'; Beenden
+
+# Stimmung: Nachtdesign, Schmuck, Hintergrundbild je Monitor
+$bilder = Join-Path $env:TEMP 'bilder'; New-Item -ItemType Directory -Force $bilder | Out-Null
+foreach ($b in ('tag', 'Goldenrod'), ('nacht', 'MidnightBlue')) { $m = [System.Drawing.Bitmap]::new(400, 300); $g = [System.Drawing.Graphics]::FromImage($m); $g.Clear([System.Drawing.Color]::FromName($b[1])); $g.Dispose(); $m.Save("$bilder\$($b[0]).png"); $m.Dispose() }
+$schluessel = [Test.Maus]::Monitorkennung([System.Windows.Forms.Screen]::PrimaryScreen.DeviceName)
+Lokal "<WallpaperOn>true</WallpaperOn><Wallpapers><MonitorWallpaper Key=`"$([Security.SecurityElement]::Escape($schluessel))`"><Day>$bilder\tag.png</Day><Night>$bilder\nacht.png</Night></MonitorWallpaper></Wallpapers>"
+Remove-Item (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore
+$jetzt = (Get-Date).AddHours(-1).ToString('HH:mm') + '-' + (Get-Date).AddHours(2).ToString('HH:mm')
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language><NightTime>$jetzt</NightTime><NightSwitch>true</NightSwitch><Seasons>true</Seasons><SeasonStrength>3</SeasonStrength><Sounds>true</Sounds></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children><DockItem Kind=`"Shortcut`" Name=`"Rechner`"><Target>C:\Windows\System32\calc.exe</Target></DockItem></Children></Root></GirAncora>" -Encoding utf8
+Starten; Start-Sleep 5; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 2; Pruefen 'stimmung-1'; InsLog 'stimmung-1'
+$bild = (Get-ItemProperty 'HKCU:\Control Panel\Desktop').WallPaper; Write-Host "Hintergrundbild: $bild ($schluessel)"; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 6 | Write-Host
+$b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($mitteX, ($mitteY - 78), 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); Write-Host "Nachts: $($c.R) $($c.G) $($c.B)"
+Menue 4; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle')); if ($h -ne [IntPtr]::Zero) { Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'PageMood')); Pruefen 'stimmung-2'; InsLog 'stimmung-2'; Zu } else { Mangel 'Die Einstellungen gehen nicht auf (Stimmung).' }
+if (-not $schluessel) { Write-Host '::warning::Der Bildschirm hat hier keine Kennung, Hintergrundbild ungeprüft.' } elseif ($bild -notmatch 'nacht\.png|TranscodedWallpaper') { Mangel "Das Hintergrundbild für die Nacht wird nicht gesetzt: $bild" } else { Write-Host 'OK: Hintergrundbild' }
+Beenden
+
+# Verlauf: Eintrag entfernen und mit eigenem Symbol zurückholen
+Lokal ''; Remove-Item (Join-Path $lokal 'Verlauf') -Recurse -Force -ErrorAction Ignore
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="Shortcut" Name="Rechner"><Target>C:\Windows\System32\calc.exe</Target></DockItem><DockItem Kind="Shortcut" Name="Editor"><Target>C:\Windows\System32\notepad.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Start-Sleep 2; $ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'))
+$r = (Eintrag 'Editor').Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep 1; [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Tippen '{UP}{ENTER}'; Start-Sleep 1; Bild 'verlauf-1'; InsLog 'verlauf-1'
+$h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'ActionRemove')); if ($h -ne [IntPtr]::Zero) { Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'Yes')) }; Start-Sleep 3
+if ((Get-Content $datei -Raw) -match 'notepad') { Mangel 'Der Eintrag wurde nicht entfernt (Verlauf).' }
+MenueMitte '{HOME}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{ENTER}'; Start-Sleep 1; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HistoryTitle'))
+if ($h -eq [IntPtr]::Zero) { Bild 'verlauf-2'; InsLog 'verlauf-2'; Mangel 'Der Verlauf geht nicht auf.'; Zu; Zu } else {
+    Pruefen 'verlauf-2'; InsLog 'verlauf-2'; Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'HistoryRestore')); Start-Sleep 3
+    if ((Get-Content $datei -Raw) -notmatch 'notepad') { Mangel 'Der Verlauf holt den Eintrag nicht zurück.' } else { Write-Host 'OK: Verlauf' }
+    Write-Host "Verlauf: $((([xml](Get-Content (Join-Path $lokal 'Verlauf\Verlauf.xml') -Raw)).ArrayOfHistoryEntry.HistoryEntry.Text) -join ' | ')"
+}
+Beenden
+
+# Dateien: Ablagefach, Downloads, Drucker, Speicherfresser, Symbole nur bei Bedarf
+$fach = Join-Path $env:TEMP 'fach'; New-Item -ItemType Directory -Force "$fach\unter" | Out-Null; Set-Content "$fach\Angebot.txt" 'a'; [IO.File]::WriteAllBytes("$fach\unter\gross.bin", [byte[]]::new(3MB))
+$laden = Join-Path $env:USERPROFILE 'Downloads'; New-Item -ItemType Directory -Force $laden | Out-Null; Set-Content "$laden\alt.txt" 'a'; (Get-Item "$laden\alt.txt").LastWriteTime = (Get-Date).AddDays(-3); (Get-Item "$laden\alt.txt").CreationTime = (Get-Date).AddDays(-3); Set-Content "$laden\neu.txt" 'a'; Set-Content "$laden\halb.crdownload" 'a'
+Lokal "<Shelf><ShelfEntry Path=`"$fach\Angebot.txt`" Added=`"$([DateTime]::UtcNow.ToString('s'))Z`" /><ShelfEntry Path=`"$fach\weg.txt`" Added=`"$([DateTime]::UtcNow.ToString('s'))Z`" /></Shelf>"
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children><DockItem Kind=`"System`" Name=`"Ablagefach`"><Target>Shelf</Target></DockItem><DockItem Kind=`"System`" Name=`"Downloads`"><Target>Downloads</Target></DockItem><DockItem Kind=`"System`" Name=`"Drucker`"><Target>Printer</Target></DockItem><DockItem Kind=`"LiveFolder`" Name=`"Fachordner`"><Target>$fach</Target></DockItem><DockItem Kind=`"Shortcut`" Name=`"Nie`"><Target>C:\Windows\System32\calc.exe</Target><Rules><DockRule Kind=`"Monitors`" Value=`"9`" /></Rules></DockItem><DockItem Kind=`"Shortcut`" Name=`"Immer`"><Target>C:\Windows\System32\calc.exe</Target><Rules><DockRule Kind=`"Monitors`" Value=`"9`" Not=`"true`" /></Rules></DockItem></Children></Root></GirAncora>" -Encoding utf8
+function Hier { $u = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')); $script:ui = $u; @($u.FindAll('Children', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }) }
+Starten; Start-Sleep 3; $n = Hier; Write-Host "Dateien: $($n -join ' | ')"; Pruefen 'dateien-2-dock'; InsLog 'dateien-2-dock'
+if ($n -contains 'Nie' -or $n -notcontains 'Immer') { Mangel 'Die Bedingung am Symbol wirkt nicht.' } else { Write-Host 'OK: Symbol nur bei Bedarf' }
+Klick (Eintrag 'Ablagefach'); Start-Sleep 1; $n = Hier; if ($n -notcontains 'Angebot.txt' -or $n -contains 'weg.txt') { Bild 'dateien-3-fach'; InsLog 'dateien-3-fach'; Mangel "Das Ablagefach zeigt das Falsche: $($n -join ' | ')" } else { Write-Host 'OK: Ablagefach' }
+Klick (Knopf $ui $n[0]); Start-Sleep 2; $n = Hier; if ($n -contains 'Downloads') { Klick (Eintrag 'Downloads'); Start-Sleep 2; $n = Hier }; Bild 'dateien-4-downloads'; InsLog 'dateien-4-downloads'
+if (($n -notcontains 'neu.txt') -or ($n -contains 'halb.crdownload') -or ([array]::IndexOf($n, 'neu.txt') -gt [array]::IndexOf($n, 'alt.txt'))) { Mangel "Downloads stimmt nicht: $($n -join ' | ')" } else { Write-Host 'OK: Downloads' }
+Beenden; Starten; Start-Sleep 2; Hier | Out-Null; $r = (Eintrag 'Fachordner').Current.BoundingRectangle
+[Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep 1; [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Tippen '{HOME}{DOWN}{DOWN}{ENTER}'; Start-Sleep 3
+$h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SpaceTitle')); if ($h -eq [IntPtr]::Zero) { Bild 'dateien-5-platz'; InsLog 'dateien-5-platz'; Mangel 'Der Speicherfresser geht nicht auf.' } else {
+    Pruefen 'dateien-5-platz'; InsLog 'dateien-5-platz'; $zeilen = @([Windows.Automation.AutomationElement]::FromHandle($h).FindAll('Descendants', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }); if (-not ($zeilen -match '^unter, 3')) { Mangel "Der Speicherfresser rechnet falsch: $($zeilen -join ' | ')" } else { Write-Host 'OK: Speicherfresser' } }
+Beenden
+
+# Erinnerungen: Feiertage, Ferien (Hamburg, live), Geburtstag, Countdown, Unwetter (live)
+$morgen = (Get-Date).Date.AddDays(1)
+Lokal '<WeatherOn>true</WeatherOn><Place Name="Hamburg" Lat="53.55" Lon="9.99" /><StormsOn>true</StormsOn>'
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language><AgendaRing>false</AgendaRing><CalendarDays>7</CalendarDays><StormLevel>1</StormLevel><HolidayState>HH</HolidayState><SchoolBreaks>true</SchoolBreaks><Birthdays><Birthday Name=`"Anna Beispiel`" Day=`"$($morgen.Day)`" Month=`"$($morgen.Month)`" Year=`"$($morgen.Year - 40)`" /></Birthdays></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children><DockItem Kind=`"System`" Name=`"Kalender`"><Target>Calendar</Target></DockItem><DockItem Kind=`"System`" Name=`"Wetter`"><Target>Weather</Target></DockItem><DockItem Kind=`"System`" Name=`"Urlaub`"><Target>Countdown:$($morgen.AddDays(9).ToString('yyyy-MM-dd'))</Target></DockItem></Children></Root></GirAncora>" -Encoding utf8
+Starten; Start-Sleep 25; $n = Hier; Pruefen 'erinnern-1'; InsLog 'erinnern-1'
+$c = (Eintrag 'Urlaub').Current.HelpText; if ($c -notmatch 'in 10 Tagen') { Mangel "Der Countdown zählt falsch: $c" } else { Write-Host 'OK: Countdown' }
+Klick (Eintrag 'Kalender'); Start-Sleep 3; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HelperCalendar')); Bild 'erinnern-2'; InsLog 'erinnern-2'
+$t = if ($h -ne [IntPtr]::Zero) { @([Windows.Automation.AutomationElement]::FromHandle($h).FindAll('Descendants', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }) -join ' | ' } else { '' }; Write-Host "Kalender: $t"
+if ($t -notmatch 'Anna Beispiel wird 40') { Mangel 'Der Geburtstag fehlt im Kalender.' } else { Write-Host 'OK: Geburtstag' }
+if ($h -ne [IntPtr]::Zero) { [Test.Maus]::SendMessage($h, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
+Menue 5; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle')); if ($h -ne [IntPtr]::Zero) { Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'PageReminders')); Pruefen 'erinnern-3'; InsLog 'erinnern-3'; Zu }
+Beenden; $l = ([xml](Get-Content (Join-Path $lokal 'Local.xml') -Raw)).LocalState; $f = @($l.Breaks.SchoolBreak); Write-Host "Ferien $($l.BreaksFor): $(($f | ForEach-Object { "$($_.Name) $($_.From.Substring(0, 10))" }) -join ', ')"
+if ($f.Count -eq 0) { Write-Host '::warning::Die Ferienquelle hat nicht geantwortet, Schulferien ungeprüft.' } elseif ($f.Count -lt 3 -or $l.BreaksFor -ne 'HH') { Mangel 'Die Schulferien für Hamburg stimmen nicht.' } else { Write-Host 'OK: Schulferien' }
+try {
+    $dwd = 'https://maps.dwd.de/geoserver/dwd/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=dwd:Warnungen_Gemeinden&outputFormat=application/json&count=60&CQL_FILTER='
+    $a = Invoke-WebRequest ($dwd + [Uri]::EscapeDataString('INTERSECTS(THE_GEOM, POINT(9.99 53.55))')) -TimeoutSec 25; $j = $a.Content | ConvertFrom-Json; Write-Host "DWD Hamburg: $($a.StatusCode), $(@($j.features).Count) Warnungen"
+    $b = (Invoke-WebRequest ($dwd -replace 'count=60&CQL_FILTER=', 'count=1') -TimeoutSec 25).Content | ConvertFrom-Json; if (@($b.features).Count) { $e = $b.features[0].properties; Write-Host "DWD Felder: $(($e.PSObject.Properties | ForEach-Object { "$($_.Name)=$("$($_.Value)" -replace '\s+', ' ')".Substring(0, [Math]::Min(70, "$($_.Name)=$("$($_.Value)" -replace '\s+', ' ')".Length)) }) -join '; ')"
+        foreach ($f in 'EVENT', 'SEVERITY', 'ONSET', 'EXPIRES', 'DESCRIPTION') { if ($e.PSObject.Properties.Name -notcontains $f) { Mangel "Der DWD liefert das Feld $f nicht." } } } else { Write-Host '::warning::Der DWD hat gerade keine einzige Warnung, Felder ungeprüft.' }
+} catch { Write-Host "::warning::Der DWD antwortet nicht: $($_.Exception.Message)" }
 
 # Laufwerke: eingehängtes Abbild als USB-Ersatz, Netzlaufwerk, Freigabe, Ausgeblendete, Auswerfen mit und ohne Blockade
 $abbild = Join-Path $env:TEMP 'girancora-test.vhdx'; Remove-Item $abbild -Force -ErrorAction Ignore

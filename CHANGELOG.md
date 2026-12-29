@@ -2,6 +2,32 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.31.0 (2026-12-29, intern)
+
+- Countdown: ein Symbol zählt die Tage bis zu einem Datum, einmalig oder jedes Jahr / Countdown: an icon counts the days to a date, once or every year
+- Unwetterwarnungen des Deutschen Wetterdienstes für deinen Ort, nur mit deiner Zustimmung und ab der Stufe, die du wählst / Severe weather warnings from the German weather service for your place, only with your consent and from the level you choose
+- Feiertage aller 16 Bundesländer, Schulferien und Geburtstage im Kalender. Geburtstage lassen sich aus einer .vcf-Datei übernehmen / Public holidays of all 16 German states, school holidays and birthdays in the calendar. Birthdays can be imported from a .vcf file
+- Hinweise, wenn die Sicherungsplatte lange nicht angeschlossen war oder Windows für Updates neu starten möchte / Notices when the backup drive has not been connected for a long time or Windows wants to restart for updates
+- Erinnerungen an Termine und Aufgaben warten jetzt ebenfalls, solange „Nicht stören“ an ist / Reminders for events and tasks now also wait while “Do not disturb” is on
+
+## 1.30.0 (2026-12-29, intern)
+
+- Ablagefach: Dateien und Ordner kurz ablegen und später in ein anderes Programm ziehen. Aus Ordnern im Dock lassen sich Dateien jetzt auch hinausziehen / Shelf: drop files and folders for a while and drag them into another program later. Files can now also be dragged out of folders in the dock
+- Downloads als Ring, das Neueste zuerst, und Drucker als Ziel für Dateien / Downloads as a ring, newest first, and printers as a target for files
+- Speicherfresser: zeigt die größten Ordner und Dateien eines Laufwerks oder Ordners. Es wird nur gelesen / Disk usage: shows the largest folders and files of a drive or folder. It only reads
+- Symbole nur bei Bedarf: je Symbol lässt sich festlegen, wann es erscheint, etwa nur im Firmennetz oder zu bestimmten Zeiten / Icons only when needed: choose for each icon when it appears, such as only in the company network or at certain times
+- Ein Ablauf kann starten, sobald ein bestimmtes USB-Laufwerk eingesteckt wird / A sequence can start as soon as a particular USB drive is plugged in
+
+## 1.29.0 (2026-12-29, intern)
+
+- Verlauf: die letzten 20 Änderungen am Dock mit Vorschaubild und Beschreibung. Jeder Stand lässt sich mit einem Klick zurückholen / History: the last 20 changes to the dock with a preview image and description. Each state can be restored with one click
+
+## 1.28.0 (2026-12-29, intern)
+
+- Tag und Nacht: Das Dock wechselt nachts sein Design, nach Sonnenuntergang, zu festen Zeiten oder zusammen mit Windows. Auf Wunsch wechselt je Monitor auch das Hintergrundbild / Day and night: the dock changes its design at night, after sunset, at fixed times or together with Windows. If you like, the wallpaper of each monitor changes too
+- Schmuck für Jahreszeiten, Karneval, Ostern, Pride Month, Halloween, Weihnachten und Silvester, in drei Stärken und einzeln abwählbar / Decorations for the seasons, carnival, Easter, Pride Month, Halloween, Christmas and New Year, in three strengths and each can be turned off
+- Leise Klänge beim Öffnen, Klicken und Drehen, passend zum Design und einstellbar in der Lautstärke / Quiet sounds when opening, clicking and turning, matching the design and with adjustable volume
+
 ## 1.27.0 (2026-12-29, intern)
 
 - Auslastung von Prozessor, Speicher, Netzwerk und Grafik als Bögen im Dock; ein Klick zeigt die größten Verbraucher / System load of CPU, memory, network and GPU as arcs in the dock; a click shows the biggest consumers

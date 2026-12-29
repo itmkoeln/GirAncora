@@ -43,6 +43,8 @@ La recherche trouve les applications et les pages des paramètres de Windows. El
 
 Clic droit au centre : sous **Docks**, vous en créez d’autres, par exemple pour le travail et la maison. Chacun peut avoir son propre raccourci ou apparaître de lui-même : selon l’heure et le jour, le programme actif, le réseau, le nombre d’écrans, le Bureau à distance, la batterie ou un fichier existant, aussi combinés. Sous **Ajouter**, vous trouvez aussi **Séquence** (plusieurs programmes dans l’ordre, avec pauses) et **Actions système** comme verrouiller, volume ou capture d’écran.
 
+Une icône n’a pas besoin d’être toujours là : **clic droit > Afficher seulement si…** la lie à l’heure, au réseau, à un programme, aux écrans, etc. Retrouvez les icônes masquées par un clic droit sur le centre. Une séquence peut démarrer d’elle-même quand vous branchez un certain lecteur USB (clic droit sur le lecteur).
+
 ## Plusieurs écrans
 
 Sous **Paramètres > Écrans**, vous choisissez entre un dock librement déplaçable, un par écran ou des docks seulement sur certains écrans. Pour chaque écran, vous choisissez le dock : partout le même ou des docks différents.
@@ -103,9 +105,13 @@ Pour travailler, vous y trouvez aussi :
 
 Réglez les durées et les règles sous **Paramètres > Calme et pauses**.
 
+Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, puis ailleurs plus tard ; ils restent où ils sont), **Téléchargements** (les plus récents d’abord) et **Imprimante** (faites-y glisser les fichiers à imprimer). Clic droit sur un lecteur ou un dossier > **Qu’est-ce qui occupe l’espace ?** montre les plus gros dossiers et fichiers sans rien effacer.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.
+
+Sous **Paramètres > Rappels**, vous pouvez ajouter : les **alertes officielles d’intempéries** du service météo allemand (Allemagne uniquement, niveau réglable), les **jours fériés** des 16 Länder, les **vacances scolaires** et les **anniversaires**, aussi depuis un fichier .vcf. Un **compte à rebours** des mini-outils compte les jours jusqu’à une date. GirAncora peut aussi prévenir quand Windows veut redémarrer pour des mises à jour ou que le lecteur de sauvegarde n’a pas été branché depuis longtemps (clic droit sur le lecteur).
 
 ## Pense-bêtes
 
@@ -139,6 +145,8 @@ Choisissez l’un des 24 styles sous **Paramètres > Apparence**, dont Verre Win
 
 Dans la galerie, **Nouveau style** vous permet de créer le vôtre : prenez un style existant comme modèle et modifiez couleurs, bordure, reflet et forme des icônes (cercle, arrondi, carré). Le dock montre aussitôt chaque changement. Vos styles se partagent sous forme de fichier `.girdesign`, qui ne contient qu’un nom, des nombres et des couleurs.
 
+Sous **Paramètres > Ambiance**, le dock change de style la nuit (après le coucher du soleil, à heures fixes ou avec Windows) et, si vous voulez, le papier peint de chaque écran aussi. Vous y activez également des sons discrets et des décorations pour les saisons et les occasions comme le carnaval, Pâques, Halloween ou Noël. Tout est désactivé par défaut.
+
 ## Langues
 
 L’allemand, l’anglais, l’espagnol, le français, l’italien, le portugais et le turc. GirAncora suit la langue de Windows ; vous pouvez la changer sous **Paramètres > Apparence**. Toutes les autres langues passent à l’anglais.
@@ -147,11 +155,15 @@ L’allemand, l’anglais, l’espagnol, le français, l’italien, le portugais
 
 Les éléments et les paramètres se trouvent dans `%APPDATA%\GirAncora`. S’il existe un dossier `Data` à côté de l’EXE, tout y reste (portable). Sous **Données et sauvegarde**, vous pouvez déplacer le dossier de données, par exemple dans OneDrive pour que plusieurs PC partagent un dock, tout exporter dans un fichier et restaurer l’une des 5 dernières sauvegardes automatiques.
 
+**Historique**, dans le menu contextuel du centre, montre les 20 dernières modifications avec image et description. Un clic restaure un état antérieur avec ses icônes. Plusieurs modifications rapprochées comptent pour une seule. L’historique reste sur ce PC.
+
 ## Internet
 
 Avec votre accord seulement, GirAncora demande une fois par jour à GitHub s’il existe une nouvelle version. Il n’installe rien de lui-même et n’envoie aucune donnée d’utilisation. Également avec votre accord seulement, il charge une fois par jour les taux de change de la Banque centrale européenne. Pour la météo, et seulement si vous l’activez, votre lieu arrondi à environ 1 km est envoyé à MET Norway. Les calendriers ne sont demandés qu’aux adresses que vous saisissez.
 
 Les serveurs CalDAV et Nextcloud ne reçoivent tâches, rendez-vous et notes que si vous les configurez. GirAncora contacte brièvement les serveurs du dock et les partages réseau pour indiquer s’ils sont joignables ; cela se désactive par élément et sous **Paramètres > Fonctions**.
+
+Si vous les activez, les alertes d’intempéries envoient votre lieu arrondi à environ 1 km au service météo allemand, et les vacances scolaires envoient le Land à openholidaysapi.org.
 
 ## Pour les organisations
 

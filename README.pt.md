@@ -43,6 +43,8 @@ A procura encontra aplicações e páginas das definições do Windows. Calcula 
 
 Clique com o botão direito no centro: em **Docks** cria mais, por exemplo para trabalho e casa. Cada um pode ter um atalho próprio ou aparecer sozinho: por hora e dia, programa ativo, rede, número de monitores, Ambiente de Trabalho Remoto, bateria ou ficheiro existente, também combinados. Em **Adicionar** encontra ainda **Sequência** (vários programas por ordem, com pausas) e **Ações do sistema** como bloquear, volume ou captura.
 
+Um ícone não tem de estar sempre lá: **clique direito > Mostrar só quando…** liga-o a hora, rede, programa, monitores e mais. Encontra os ocultos com um clique direito no centro. Uma sequência pode iniciar sozinha ao ligar uma determinada unidade USB (clique direito na unidade).
+
 ## Vários monitores
 
 Em **Definições > Monitores** escolhe entre um dock de movimento livre, um em cada monitor ou só nos monitores escolhidos. Para cada monitor escolhe o dock: o mesmo em todos ou diferentes. Crie mais docks com um clique direito no centro, em **Docks**.
@@ -105,9 +107,13 @@ Para trabalhar há ainda:
 
 Os tempos e regras definem-se em **Definições > Calma e pausas**.
 
+Para ficheiros há o **Tabuleiro** (arraste ficheiros e pastas para ele e depois para outro lado; ficam onde estão), **Transferências** (o mais recente primeiro) e **Impressora** (arraste ficheiros para imprimir). Clique direito numa unidade ou pasta > **O que ocupa o espaço?** mostra as maiores pastas e ficheiros sem apagar nada.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.
+
+Em **Definições > Lembretes** pode acrescentar: **avisos oficiais de mau tempo** do serviço meteorológico alemão (só Alemanha, nível ajustável), **feriados** dos 16 estados alemães, **férias escolares** e **aniversários**, também de um ficheiro .vcf. Uma **contagem decrescente** das mini ferramentas conta os dias até uma data. O GirAncora também avisa quando o Windows quer reiniciar para atualizações ou a unidade de cópia não é ligada há muito (clique direito na unidade).
 
 ## Notas autocolantes
 
@@ -143,6 +149,8 @@ Em **Definições > Aspeto** escolhe um dos 24 designs, entre eles vidro Windows
 
 Na galeria, com **Novo design** cria o seu: use um existente como modelo e altere cores, contorno, brilho e a forma dos ícones (círculo, arredondado, quadrado). A dock mostra logo cada alteração. Os designs próprios partilham-se como ficheiro `.girdesign`, que só contém nome, números e cores.
 
+Em **Definições > Ambiente**, a dock muda de design à noite (após o pôr do sol, a horas fixas ou com o Windows) e, se quiser, também a imagem de fundo de cada monitor. Aí ativa ainda sons discretos e enfeites para estações e ocasiões como Carnaval, Páscoa, Halloween ou Natal. De origem está tudo desativado.
+
 ## Idiomas
 
 Alemão, inglês, italiano, espanhol, português, turco e francês. O GirAncora segue o idioma do Windows; pode alterá-lo em **Definições > Aspeto**. Nos restantes idiomas aparece em inglês.
@@ -151,11 +159,15 @@ Alemão, inglês, italiano, espanhol, português, turco e francês. O GirAncora 
 
 Os itens e as definições ficam em `%APPDATA%\GirAncora`. Se houver uma pasta `Data` junto do EXE, fica tudo aí (portátil). Em **Dados e cópia de segurança** pode mover a pasta de dados, por exemplo para o OneDrive para partilhar o dock entre vários PCs, exportar tudo para um ficheiro e restaurar uma das 5 últimas cópias automáticas.
 
+**Histórico** no menu de contexto do centro mostra as últimas 20 alterações com imagem e descrição. Um clique repõe um estado anterior com os seus ícones. Várias alterações seguidas contam como uma. O histórico fica neste PC.
+
 ## Internet
 
 Só com o seu consentimento, o GirAncora pergunta ao GitHub uma vez por dia se há uma nova versão. Não instala nada sozinho nem envia dados de utilização. Também só com o seu consentimento, descarrega uma vez por dia as taxas de câmbio do Banco Central Europeu. Para o tempo, só se o ativar, a sua localização arredondada a cerca de 1 km é enviada ao MET Norway. Os calendários são pedidos apenas aos endereços que introduzir.
 
 Os servidores CalDAV e o Nextcloud só recebem tarefas, compromissos e notas se os configurar. O GirAncora contacta brevemente os servidores da dock e as partilhas de rede para mostrar se estão acessíveis; pode desativar por item e em **Definições > Funcionalidades**.
+
+Se os ativar, os avisos de mau tempo enviam a sua localização arredondada a cerca de 1 km ao serviço meteorológico alemão e as férias escolares enviam o estado a openholidaysapi.org.
 
 ## Para empresas
 

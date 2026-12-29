@@ -43,6 +43,8 @@ Search finds apps and pages of Windows Settings. It calculates (`12*7`, `200+10%
 
 Right-click the center: under **Docks** you can create more, for example for work and private use. Each can have its own shortcut or appear by itself: by time and weekday, active program, network, number of monitors, Remote Desktop, battery or an existing file, also combined. Under **Add** you will also find **Sequence** (several programs in order, with pauses) and **System actions** such as lock, volume or screenshot.
 
+An icon does not always have to be there: **right-click > Show only when…** ties it to time, network, program, monitors and more. Right-click the center to find hidden icons. A sequence can start by itself when you plug in a particular USB drive (right-click the drive).
+
 ## Multiple monitors
 
 Under **Settings > Monitors** you choose between one freely movable dock, one on every monitor, or docks on selected monitors only. For each monitor you pick the dock: the same everywhere or different ones. Create more docks by right-clicking the center, under **Docks**.
@@ -105,9 +107,13 @@ For work you will also find:
 
 Set times and rules under **Settings > Focus and breaks**.
 
+For files there are the **Shelf** (drag files and folders onto it and later drag them elsewhere; they stay where they are), **Downloads** (newest first) and **Printer** (drag files onto it to print). Right-click a drive or folder > **What takes up the space?** shows the largest folders and files without deleting anything.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.
+
+Under **Settings > Reminders** you can add: official **severe weather warnings** from the German weather service (Germany only, level adjustable), **public holidays** of all 16 German states, **school holidays** and **birthdays**, also from a .vcf file. A **countdown** from the mini tools counts the days to a date. GirAncora can also tell you when Windows wants to restart for updates or the backup drive has not been connected for a long time (right-click the drive).
 
 ## Sticky notes
 
@@ -143,6 +149,8 @@ Choose one of 24 designs under **Settings > Appearance**, including Windows 11 g
 
 In the gallery, **New design** lets you create your own: take an existing one as a template and change colors, border, gloss and the shape of the icons (circle, rounded, square). The dock shows every change right away. You can share your designs as a `.girdesign` file; it only contains a name, numbers and colors.
 
+Under **Settings > Mood** the dock changes its design at night (after sunset, at fixed times or together with Windows), and if you like the wallpaper of each monitor too. You can also turn on quiet sounds and decorations for seasons and occasions such as carnival, Easter, Halloween or Christmas. All of it is off by default.
+
 ## Languages
 
 German, English, Italian, Spanish, Portuguese, Turkish and French. GirAncora follows the Windows language; you can change it under **Settings > Appearance**. All other languages fall back to English.
@@ -151,11 +159,15 @@ German, English, Italian, Spanish, Portuguese, Turkish and French. GirAncora fol
 
 Items and settings are stored in `%APPDATA%\GirAncora`. If there is a folder named `Data` next to the EXE, everything stays there (portable). Under **Data and backup** you can move the data folder, for example to OneDrive so that several PCs share one dock, export everything to a file and restore one of the last 5 automatic backups.
 
+**History** in the center's context menu shows the last 20 changes with a picture and a description. One click restores an earlier state including its icons. Several changes in quick succession count as one. The history stays on this PC.
+
 ## Internet
 
 Only with your consent, GirAncora asks GitHub once a day whether there is a new version. It installs nothing by itself and sends no usage data. Also only with your consent, it loads the exchange rates of the European Central Bank once a day. For the weather, and only if you turn it on, your location rounded to about 1 km is sent to MET Norway. Calendars are only requested from the addresses you enter.
 
 CalDAV servers and Nextcloud only receive tasks, events and notes if you set them up. GirAncora briefly contacts the servers in the dock and network shares to show whether they can be reached; you can turn this off per item and under **Settings > Features**.
+
+If you turn them on, severe weather warnings send your location rounded to about 1 km to the German weather service, and school holidays send the state to openholidaysapi.org.
 
 ## For organizations
 

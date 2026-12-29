@@ -81,6 +81,8 @@ namespace GirAncora
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             Quiet.Tell = (title, text, click) => { _balloonClick = click; _tray.ShowBalloonTip(12000, title.Length > 63 ? title.Substring(0, 62) + "…" : title, text.Length > 255 ? text.Substring(0, 254) + "…" : text, ToolTipIcon.Info); };
             Helpers.SaveConfig = () => _dock.SaveConfig();
+            History.Picture = () => _docks.AtMouse.Picture();
+            if (History.Entries.Count == 0) History.Saved(ConfigStore.Serialize(_config));
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _docks.ShowAll(); };
 
             _hotkey.Pressed += id => { if (id == TaskKey) TaskForm.Open(true); else if (id == MoveKey) WindowPlacer.ToNextMonitor(); else if (id >= LayoutKey) { if (id - LayoutKey < Layouts.Active.Count) _docks.AtMouse.ApplyLayout(Layouts.Active[id - LayoutKey]); } else if (id == 1) _docks.Toggle(); else _docks.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
@@ -115,6 +117,14 @@ namespace GirAncora
                 Batteries.Want();
                 foreach (DeviceBattery b in Batteries.TakeWarnings(_config.Settings.DeviceWarnAt)) Quiet.Notice(L.T("BatteryLow", b.Name), L.T("BatteryLowText", b.Percent));
             };
+            Mood.Changed += () => _docks.Each(d => d.SettingsChanged());
+            _minute.Tick += (s, e) => Mood.Check();
+            _ui.Post(_ => Mood.Check(true), null);
+            ItemRules.Refresh = () => _switcher.Now();
+            DriveWatch.Arrived += id => _ui.Post(_ => { if (!_dock.IsDisposed && Features.On(Features.Drives)) _dock.RunOnArrival(id); }, null);
+            void WatchArrivals() { if (Features.On(Features.Drives) && _config.Settings.DriveRules.Any(r => r.Run != null || r.BackupDays > 0)) DriveWatch.Want(); }
+            WatchArrivals();
+            _minute.Tick += (s, e) => { WatchArrivals(); DailyChecks.Run(); };
             _focus.Tick += (s, e) => { Pomodoro.Tick(); Quiet.Check(); ScreenDimmer.Check(); };
             _focus.Start();
             _minute.Start();
@@ -147,7 +157,7 @@ namespace GirAncora
         {
             if (e.Category == UserPreferenceCategory.General || e.Category == UserPreferenceCategory.Color
                 || e.Category == UserPreferenceCategory.VisualStyle || e.Category == UserPreferenceCategory.Accessibility)
-                _ui.Post(_ => _docks.Each(d => d.ThemeChanged()), null);
+                _ui.Post(_ => { _docks.Each(d => d.ThemeChanged()); Mood.Check(); }, null);
         }
 
         private static string MonitorSet() { return string.Join("|", Layouts.MonitorsNow().OrderBy(k => k, StringComparer.Ordinal)); }
@@ -223,6 +233,7 @@ namespace GirAncora
             oldMenu?.Dispose();
             ApplyTriggers();
             NoteStore.Apply();
+            Mood.Check(true);
             _docks.Each(d => d.SettingsChanged());
             _ui.Post(_ => { if (!_dock.IsDisposed) _docks.Arrange(); }, null); // erst nach dem Dialog, der gerade noch offen sein kann
         }
@@ -305,6 +316,7 @@ namespace GirAncora
             SystemEvents.DisplaySettingsChanged -= OnScreensChanged;
             SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
             NoteStore.Save();
+            History.Flush();
             ServerWatch.Save();
             _policyTimer.Dispose();
             _switcher.Dispose();

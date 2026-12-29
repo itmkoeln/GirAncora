@@ -52,6 +52,7 @@ namespace GirAncora
             KeyPreview = true;
             _timer.Tick += (s, e) => Tick();
             ServerWatch.Changed += Checked;
+            Load += (s, e) => Helpers.Place(this);
             Shown += (s, e) => { Tick(); _timer.Start(); };
         }
 

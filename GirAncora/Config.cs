@@ -39,6 +39,12 @@ namespace GirAncora
         /// <summary>Server-Ansicht: Standort oder Kunde und eine Notiz (unverschlüsselt).</summary>
         [XmlAttribute] public string Site { get; set; }
         [XmlAttribute] public string Note { get; set; }
+        /// <summary>Nur vergeben, wenn etwas auf diesen Eintrag verweist.</summary>
+        [XmlAttribute] public string Uid { get; set; }
+        /// <summary>Nur zeigen, wenn eine dieser Bedingungen (oder alle) zutrifft.</summary>
+        public List<DockRule> Rules { get; set; }
+        public bool ShouldSerializeRules() { return Rules != null && Rules.Count > 0; }
+        [XmlAttribute, DefaultValue(false)] public bool RulesAll { get; set; }
         /// <summary>Aus einer fremden Datei und noch nie gestartet: nichts übers Netz nachladen.</summary>
         [XmlAttribute, DefaultValue(false)] public bool Foreign { get; set; }
         /// <summary>Schritt eines Ablaufs: so viele Sekunden vorher warten.</summary>
@@ -73,6 +79,7 @@ namespace GirAncora
             var copy = (DockItem)MemberwiseClone();
             copy.Children = Children.Select(c => c.Copy()).ToList();
             copy.Place = Place?.Copy();
+            copy.Rules = Rules?.Select(r => r.Clone()).ToList();
             return copy;
         }
 
@@ -121,6 +128,38 @@ namespace GirAncora
 
         /// <summary>Stand der Einstellungen; ältere Dateien werden in Upgrade angepasst.</summary>
         public int Revision { get; set; }
+
+        /// <summary>Ab welcher Stufe des DWD gewarnt wird: 1 Wetterwarnung bis 4 extremes Unwetter.</summary>
+        public int StormLevel { get; set; } = 3;
+        /// <summary>Stufe 4 auch bei "Nicht stören" melden.</summary>
+        public bool QuietStorm { get; set; }
+        /// <summary>Kürzel des Bundeslands; leer = keine Feiertage.</summary>
+        public string HolidayState { get; set; } = "";
+        public bool SchoolBreaks { get; set; }
+        public List<Birthday> Birthdays { get; set; } = new List<Birthday>();
+        public bool ShouldSerializeBirthdays() { return Birthdays.Count > 0; }
+        public bool BirthdayNotice { get; set; } = true;
+        /// <summary>Zusätzlich so viele Tage vorher; 0 = nur am Tag selbst.</summary>
+        public int BirthdayAhead { get; set; }
+        public bool RestartNotice { get; set; }
+
+        /// <summary>Nach so vielen Tagen fällt etwas aus dem Ablagefach; 0 = nie.</summary>
+        public int ShelfDays { get; set; } = 7;
+
+        // Stimmung
+        public NightBy NightBy { get; set; } = NightBy.Time;
+        public string NightTime { get; set; } = "20:00-07:00";
+        public bool NightSwitch { get; set; }
+        /// <summary>Als Zahl, damit auch eigene Designs (ab 1000) hineinpassen.</summary>
+        public int NightDesignId { get; set; } = (int)DockDesign.Glow;
+        [XmlIgnore] public DockDesign NightDesign { get => (DockDesign)NightDesignId; set => NightDesignId = (int)value; }
+        public int NightOpacity { get; set; } = 92;
+        public bool Seasons { get; set; }
+        public int SeasonStrength { get; set; } = 2;
+        /// <summary>Abgewählte Anlässe, durch Semikolon getrennt.</summary>
+        public string SeasonsOff { get; set; }
+        public bool Sounds { get; set; }
+        public int SoundVolume { get; set; } = 40;
 
         /// <summary>Weltuhr.</summary>
         public List<ClockPlace> Clocks { get; set; } = new List<ClockPlace>();
@@ -269,7 +308,7 @@ namespace GirAncora
         }
 
         public Settings WithLabels() { Settings s = Clone(); s.Labels = LabelMode.Always; return s; }
-        public Settings Clone() { var s = (Settings)MemberwiseClone(); s.DriveRules = DriveRules.Select(r => new DriveRule { Id = r.Id, Name = r.Name, Show = r.Show, Seen = r.Seen }).ToList(); return s; }
+        public Settings Clone() { var s = (Settings)MemberwiseClone(); s.DriveRules = DriveRules.Select(r => new DriveRule { Id = r.Id, Name = r.Name, Show = r.Show, Seen = r.Seen, Run = r.Run, BackupDays = r.BackupDays }).ToList(); return s; }
         private static int Clamp(int v, int min, int max) { return Math.Max(min, Math.Min(max, v)); }
     }
 

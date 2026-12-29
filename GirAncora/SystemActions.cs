@@ -29,6 +29,11 @@ namespace GirAncora
                 case Helpers.Tasks: return L.T("HelperTasks");
                 case Helpers.Drives: return L.T("Drives");
                 case Helpers.ServerView: return L.T("ServerView");
+                case Shelf.Action: return L.T("Shelf");
+                case DownloadList.Action: return L.T("Downloads");
+                case Printers.Default: return L.T("Printer");
+                case string printer when Printers.Is(printer): return Printers.NameOf(printer);
+                case string count when Countdown.Is(count): return L.T("Countdown");
                 case SysLoad.Action: return L.T("LoadTitle");
                 case Batteries.Action: return L.T("Batteries");
                 case WorldClock.Action: return L.T("WorldClock");
