@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.43.0 (2026-12-29, intern)
+
+- Neue Mini-Helfer: Lautstärke je Programm samt Ausgabegerät, Text vom Bildschirm lesen, Fenster durchsichtig machen, virtuelle Desktops / New mini tools: volume per program and output device, read text from the screen, see-through windows, virtual desktops
+- Docks lassen sich an einen virtuellen Desktop binden / Docks can be tied to a virtual desktop
+
 ## 1.42.0 (2026-12-29, intern)
 
 - 63 weitere Designs: Städte bei Nacht, Landschaften, Dinge, Materialien, Kunst und Feste; zusammen 135 / 63 more designs: cities at night, landscapes, objects, materials, art and celebrations; 135 in total

@@ -122,6 +122,8 @@ Réglez les durées et les règles sous **Paramètres > Calme et pauses**.
 
 Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, puis ailleurs plus tard ; ils restent où ils sont), **Téléchargements** (les plus récents d’abord) et **Imprimante** (faites-y glisser les fichiers à imprimer). Clic droit sur un lecteur ou un dossier > **Qu’est-ce qui occupe l’espace ?** montre les plus gros dossiers et fichiers sans rien effacer.
 
+**Son, texte et fenêtres :** **Volume par programme** offre un curseur par programme et change le périphérique de sortie. **Lire le texte à l’écran** reconnaît l’écriture dans un rectangle et la copie ; c’est Windows qui s’en charge sur votre PC. **Rendre des fenêtres transparentes** règle toute fenêtre ouverte et la rétablit à la fermeture. **Bureaux virtuels** affiche vos bureaux en anneau ; la condition **Bureau virtuel** donne à chacun son dock.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

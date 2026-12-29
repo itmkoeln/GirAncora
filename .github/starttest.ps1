@@ -1135,6 +1135,17 @@ Beenden; Remove-Item $vcf -ErrorAction Ignore
 # Orte, Dinge, Feste: einige Designs, dazu der Strahl des Radars
 foreach ($d in 'Cologne', 'Sydney', 'Rotary', 'Radar', 'StainedGlass', 'Chalkboard', 'DosText', 'Pride') { Form "<Design>$d</Design><IconPack>System</IconPack>"; Pruefen "szene-$d"; InsLog "szene-$d"; Beenden }
 
+# Ton je Programm, Text lesen, durchsichtige Fenster, virtuelle Desktops
+$neu = ('Mixer', 'ReadText', 'SeeThrough', 'Desktops' | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join ''
+Lokal ''; Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$neu</Children></Root></GirAncora>" -Encoding utf8
+Add-Type -AssemblyName System.Drawing; $f = [System.Windows.Forms.Form]::new(); $f.FormBorderStyle = 'None'; $f.StartPosition = 'Manual'; $f.Bounds = [System.Drawing.Rectangle]::new(40, 40, 520, 90); $f.BackColor = 'White'; $f.TopMost = $true; $l = [System.Windows.Forms.Label]::new(); $l.Text = 'Anker 4711 lichten'; $l.Font = [System.Drawing.Font]::new('Arial', 30); $l.AutoSize = $true; $f.Controls.Add($l); $f.Show(); [System.Windows.Forms.Application]::DoEvents()
+[System.Windows.Forms.Clipboard]::Clear(); Starten; Hier | Out-Null; Druecken 'ReadText'; Start-Sleep 2
+[Test.Maus]::SetCursorPos(45, 45) | Out-Null; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); foreach ($i in 1..8) { [Test.Maus]::SetCursorPos(45 + 62 * $i, 45 + 10 * $i) | Out-Null; Start-Sleep -Milliseconds 60 }; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 6; $f.Close()
+$gelesen = [System.Windows.Forms.Clipboard]::GetText(); Bild 'helfer-1-text'; InsLog 'helfer-1-text'; Write-Host "Gelesen: '$gelesen'"; if ($gelesen -notlike '*4711*') { Mangel "Die Texterkennung liest nicht: '$gelesen'" } else { Write-Host 'OK: Text vom Bildschirm' }
+foreach ($h in 'Mixer', 'SeeThrough') { Hier | Out-Null; Druecken $h; Pruefen "helfer-2-$h"; InsLog "helfer-2-$h"; Tippen '{ESC}' }
+Hier | Out-Null; Druecken 'Desktops'; $n = Hier; Write-Host "Desktops: $($n -join ' | ')"; Pruefen 'helfer-3-desktops'; InsLog 'helfer-3-desktops'; if ($n -notcontains 'Neuer Desktop') { Mangel 'Der Ring der virtuellen Desktops fehlt.' }
+Beenden
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

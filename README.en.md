@@ -124,6 +124,8 @@ Set times and rules under **Settings > Focus and breaks**.
 
 For files there are the **Shelf** (drag files and folders onto it and later drag them elsewhere; they stay where they are), **Downloads** (newest first) and **Printer** (drag files onto it to print). Right-click a drive or folder > **What takes up the space?** shows the largest folders and files without deleting anything.
 
+**Sound, text and windows:** **Volume per program** has a slider for every program and switches the output device. **Read text from the screen** recognizes writing in a rectangle and copies it; Windows does this on your PC. **Make windows see-through** adjusts any open window and restores it when GirAncora quits. **Virtual desktops** shows your desktops as a ring; set up a dock per desktop with the condition **Virtual desktop**.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

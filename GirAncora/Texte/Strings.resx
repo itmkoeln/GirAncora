@@ -1216,6 +1216,29 @@
   <data name="GalleryThings" xml:space="preserve"><value>Objects and technology</value></data>
   <data name="GalleryArts" xml:space="preserve"><value>Materials and art</value></data>
   <data name="GalleryFeasts" xml:space="preserve"><value>Celebrations</value></data>
+  <data name="Mixer" xml:space="preserve"><value>Volume per program</value></data>
+  <data name="MixerDevice" xml:space="preserve"><value>Output device</value></data>
+  <data name="MixerPrograms" xml:space="preserve"><value>Programs</value></data>
+  <data name="MixerSystem" xml:space="preserve"><value>System sounds</value></data>
+  <data name="MixerEmpty" xml:space="preserve"><value>No program is playing sound right now.</value></data>
+  <data name="MixerMute" xml:space="preserve"><value>Mute</value></data>
+  <data name="MixerMuteHint" xml:space="preserve"><value>Check = muted</value></data>
+  <data name="FeatureSound" xml:space="preserve"><value>Volume and output device</value></data>
+  <data name="RingEmpty" xml:space="preserve"><value>There is nothing here right now.</value></data>
+  <data name="ReadText" xml:space="preserve"><value>Read text from the screen</value></data>
+  <data name="ReadTextHint" xml:space="preserve"><value>Drag a rectangle around the text. Esc cancels.</value></data>
+  <data name="ReadTextDone" xml:space="preserve"><value>Copied: {0}</value></data>
+  <data name="ReadTextNone" xml:space="preserve"><value>No text recognized.</value></data>
+  <data name="ReadTextFailed" xml:space="preserve"><value>Windows text recognition is not available. Install it in Windows under the options of your language.</value></data>
+  <data name="SeeThrough" xml:space="preserve"><value>Make windows see-through</value></data>
+  <data name="SeeThroughFailed" xml:space="preserve"><value>This window cannot be changed. It usually runs as administrator.</value></data>
+  <data name="SeeThroughReset" xml:space="preserve"><value>All back to normal</value></data>
+  <data name="Desktops" xml:space="preserve"><value>Virtual desktops</value></data>
+  <data name="DesktopName" xml:space="preserve"><value>Desktop {0}</value></data>
+  <data name="DesktopNew" xml:space="preserve"><value>New desktop</value></data>
+  <data name="DesktopClose" xml:space="preserve"><value>Close this desktop</value></data>
+  <data name="RuleDesktop" xml:space="preserve"><value>Virtual desktop</value></data>
+  <data name="RuleDesktopHint" xml:space="preserve"><value>Name or number, separate several with ; Available: {0}</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

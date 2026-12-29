@@ -53,6 +53,7 @@ namespace GirAncora
 
         internal static Color Base(string action)
         {
+            if (Gadgets.Of(action) is Gadget gadget) return Color.FromArgb(255, Color.FromArgb(gadget.Rgb));
             switch (action ?? "")
             {
                 case SystemActions.Shutdown: return Color.FromArgb(0xC4, 0x31, 0x2B);
@@ -186,8 +187,11 @@ namespace GirAncora
                 void Shape(params PointF[] p) { if (outline) g.DrawPolygon(pen, p); else { g.FillPolygon(brush, p); if (cap == LineCap.Round) using (var soft = new Pen(color, 3) { LineJoin = LineJoin.Round }) g.DrawPolygon(soft, p); } }
                 PointF P(float x, float y) => new PointF(x, y);
                 void Speaker() { Shape(P(-27, -8), P(-17, -8), P(-4, -20), P(-4, 20), P(-17, 8), P(-27, 8)); }
+                if (Gadgets.Of(action) is Gadget gadget) { gadget.Draw(g, pen, brush); return; }
                 switch (action)
                 {
+                    case "Plus": g.DrawLine(pen, -22, 0, 22, 0); g.DrawLine(pen, 0, -22, 0, 22); break;
+                    case "Minus": g.DrawLine(pen, -22, 0, 22, 0); break;
                     case SystemActions.Shutdown:
                         g.DrawArc(pen, -22, -19, 44, 44, -58, 296);
                         g.DrawLine(pen, 0, -28, 0, 0);

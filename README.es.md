@@ -124,6 +124,8 @@ Los tiempos y reglas se ajustan en **Configuración > Calma y pausas**.
 
 Para archivos están la **Bandeja** (arrastra archivos y carpetas a ella y luego a otro sitio; se quedan donde están), **Descargas** (lo más reciente primero) e **Impresora** (arrastra archivos para imprimirlos). Clic derecho en una unidad o carpeta > **¿Qué ocupa el espacio?** muestra las carpetas y archivos más grandes sin borrar nada.
 
+**Sonido, texto y ventanas:** **Volumen por programa** tiene un control para cada programa y cambia el dispositivo de salida. **Leer texto de la pantalla** reconoce el texto de un rectángulo y lo copia; lo hace Windows en tu PC. **Hacer ventanas transparentes** ajusta cualquier ventana abierta y la restablece al salir. **Escritorios virtuales** muestra tus escritorios como anillo; con la condición **Escritorio virtual** cada uno tiene su dock.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.

@@ -11,8 +11,8 @@ namespace GirAncora
     {
         /// <summary>Erhöhen, wenn etwas dazukommt, nach dem gefragt werden soll.</summary>
         public const string Edition = "1.35";
-        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Rings = "Rings", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood", FileTools = "FileTools";
-        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, FileTools, Rings, Recent };
+        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Rings = "Rings", Sound = "Sound", Desktops = "VirtualDesktops", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood", FileTools = "FileTools";
+        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, FileTools, Rings, Sound, Desktops, Recent };
 
         private static readonly Settings None = new Settings();
         /// <summary>Gesetzt von TrayApp.</summary>
@@ -46,6 +46,8 @@ namespace GirAncora
                 case Mood: return L.T("FeatureMood");
                 case FileTools: return L.T("FeatureFiles");
                 case Rings: return L.T("FeatureRings");
+                case Sound: return L.T("FeatureSound");
+                case Desktops: return L.T("Desktops");
                 default: return L.T("RecentShow");
             }
         }
@@ -55,6 +57,7 @@ namespace GirAncora
         {
             if (item.Kind == ItemKind.Shortcut) return GirAncora.Servers.IsServer(item) ? Servers : null;
             if (item.Kind != ItemKind.System) return null;
+            if (Gadgets.Of(item.Target) is Gadget gadget) return gadget.Feature;
             if (item.Target == ServersForm.Action) return Servers;
             if (item.Target == GirAncora.Drives.Ring || GirAncora.Drives.Is(item.Target)) return Drives;
             if (GirAncora.Layouts.Is(item.Target)) return Layouts;

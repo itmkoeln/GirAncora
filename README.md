@@ -124,6 +124,8 @@ Zeiten und Regeln stellst du unter **Einstellungen > Ruhe und Pausen** ein.
 
 Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später anderswohin ziehen; sie bleiben, wo sie sind), **Downloads** (das Neueste zuerst) und **Drucker** (Dateien zum Drucken darauf ziehen). Rechtsklick auf ein Laufwerk oder einen Ordner > **Was belegt den Platz?** zeigt die größten Ordner und Dateien, ohne etwas zu löschen.
 
+**Ton, Text und Fenster:** **Lautstärke je Programm** hat für jedes Programm einen Regler und wechselt das Ausgabegerät. **Text vom Bildschirm lesen** erkennt Schrift in einem Rechteck und kopiert sie; das macht Windows auf deinem PC. **Fenster durchsichtig machen** stellt jedes offene Fenster ein und beim Beenden wieder zurück. **Virtuelle Desktops** zeigt deine Desktops als Ring; ein eigenes Dock je Desktop richtest du mit der Bedingung **Virtueller Desktop** ein.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

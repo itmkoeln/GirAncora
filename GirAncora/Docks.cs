@@ -13,7 +13,7 @@ using System.Xml.Serialization;
 
 namespace GirAncora
 {
-    public enum RuleKind { Time, Program, Network, Monitors, RemoteDesktop, Battery, FileExists }
+    public enum RuleKind { Time, Program, Network, Monitors, RemoteDesktop, Battery, FileExists, Desktop }
 
     /// <summary>Eine Bedingung, unter der ein Dock von selbst erscheint.</summary>
     public class DockRule
@@ -40,6 +40,7 @@ namespace GirAncora
                 case RuleKind.Monitors: return int.TryParse(Value, out int count) && now.Monitors == count;
                 case RuleKind.RemoteDesktop: return now.RemoteDesktop;
                 case RuleKind.Battery: return now.Battery;
+                case RuleKind.Desktop: return Parts().Any(p => p.Equals(now.Desktop, StringComparison.CurrentCultureIgnoreCase) || int.TryParse(p, out int n) && n == now.DesktopNumber);
                 case RuleKind.FileExists: return now.FileExists(Environment.ExpandEnvironmentVariables(Value ?? "").Trim().Trim('"'));
                 default: return false;
             }
@@ -114,6 +115,8 @@ namespace GirAncora
         public IReadOnlyCollection<string> Networks = new string[0];
         public int Monitors = 1;
         public bool RemoteDesktop, Battery;
+        public string Desktop = "";
+        public int DesktopNumber;
         public Func<string, bool> FileExists = path => path.Length > 0 && (File.Exists(path) || Directory.Exists(path));
     }
 
@@ -157,6 +160,7 @@ namespace GirAncora
                 List<RuleKind> kinds = pages.SelectMany(p => p.Rules).Concat(items.SelectMany(i => i.Rules.ToArray())).Select(r => r.Kind).Distinct().ToList();
                 var now = new Surroundings { Monitors = Screen.AllScreens.Length, RemoteDesktop = SystemInformation.TerminalServerSession };
                 if (kinds.Contains(RuleKind.Battery)) now.Battery = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Offline;
+                if (kinds.Contains(RuleKind.Desktop) && VirtualDesktops.Now is VirtualDesktops.Desktop here) { now.Desktop = here.Name; now.DesktopNumber = here.Index + 1; }
                 if (kinds.Contains(RuleKind.Network)) now.Networks = Networks.Connected();
                 if (kinds.Contains(RuleKind.Program)) now.Program = _program = AppWindows.ForegroundProgram() ?? _program;
                 if (items.Count > 0) ItemRules.Decide(items, now);

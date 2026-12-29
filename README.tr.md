@@ -124,6 +124,8 @@ Süreleri ve kuralları **Ayarlar > Odak ve molalar** altında ayarla.
 
 Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka yere sürükle; yerlerinde kalırlar), **İndirilenler** (en yeni önce) ve **Yazıcı** (yazdırmak için dosyaları üzerine sürükle) vardır. Bir sürücüye veya klasöre sağ tıkla > **Yeri ne kaplıyor?** en büyük klasör ve dosyaları gösterir, hiçbir şey silmez.
 
+**Ses, metin ve pencereler:** **Program başına ses** her program için bir sürgü sunar ve çıkış aygıtını değiştirir. **Ekrandan metin oku** bir dikdörtgendeki yazıyı tanır ve kopyalar; bunu bilgisayarındaki Windows yapar. **Pencereleri saydamlaştır** açık her pencereyi ayarlar, çıkışta eski hâline döndürür. **Sanal masaüstleri** masaüstlerini halka olarak gösterir; **Sanal masaüstü** koşuluyla her birine ayrı dock verirsin.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

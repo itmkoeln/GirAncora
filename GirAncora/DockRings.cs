@@ -36,6 +36,11 @@ namespace GirAncora
                 return true;
             }
             if (item.Kind != ItemKind.System) return false;
+            if (Gadgets.Of(item.Target) is Gadget gadget && gadget.Ring != null)
+            {
+                ReadRing(gadget.Ring, found => { if (found.Count == 0) ShowHint(gadget.Empty?.Invoke() ?? L.T("RingEmpty"), 5); else ShowList(item.Name, found, gadget.Action); });
+                return true;
+            }
             switch (item.Target)
             {
                 case MostUsed.Action:
@@ -53,6 +58,14 @@ namespace GirAncora
                     return true;
                 default: return false;
             }
+        }
+
+        /// <summary>Denselben Ring noch einmal füllen, etwa nachdem ein Dienst umgeschaltet wurde.</summary>
+        private void RefreshRing()
+        {
+            if (Current.Kind != ItemKind.WindowList || !(Gadgets.Of(Current.Data as string) is Gadget gadget)) return;
+            DockItem here = Current;
+            ReadRing(gadget.Ring, found => { if (found.Count == 0) { GoBack(); return; } here.Children = found; Rebuild(); StartAnimation(); });
         }
 
         private void AddProjectFolder()

@@ -54,7 +54,7 @@ namespace GirAncora
                 case WorldClock.Action: return WorldClock.Text();
                 case Quiet.Action: return item.Name + "  ·  " + Quiet.Text();
                 case Pomodoro.Action: return Pomodoro.Now == Pomodoro.Phase.Off ? item.Name : Pomodoro.NameOf(Pomodoro.Now) + "  ·  " + Pomodoro.Remaining;
-                default: return null;
+                default: return Gadgets.Of(item.Target)?.Live?.Invoke() is string live ? item.Name + "  ·  " + live : null;
             }
         }
 

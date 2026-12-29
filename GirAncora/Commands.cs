@@ -16,6 +16,8 @@ namespace GirAncora
         public string Glyph, Emoji;
         /// <summary>Liefert den Hinweis für das Dock oder null.</summary>
         public Func<DockForm, string> Run;
+        /// <summary>In einem Ring: danach neu füllen und stehen bleiben.</summary>
+        public bool Again;
         public static DockItem Item(string name, string glyph, Func<DockForm, string> run) { return new DockItem { Kind = ItemKind.Answer, Name = name, Data = new SearchAction { Glyph = glyph, Run = run } }; }
     }
 

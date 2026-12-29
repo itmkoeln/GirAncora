@@ -69,6 +69,7 @@ namespace GirAncora
             });
             _docks.Arrange();
             Helpers.Place = f => { DockForm near = _docks.AtMouse; if (near.Visible) near.PlaceBeside(f); };
+            Helpers.Say = (text, seconds) => { DockForm near = _docks.AtMouse; if (near.Visible) near.ShowHint(text, seconds); else Quiet.Notice("GirAncora", text, null, true); };
             Helpers.Copied += text => _docks.AtMouse.ShowHint(L.T("ColorCopied", text), 2.5);
             Backups.Failed += folder => _ui.Post(_ => Quiet.Notice(L.T("BackupFailed", folder), "GirAncora"), null);
 
@@ -342,6 +343,7 @@ namespace GirAncora
         {
             SystemEvents.DisplaySettingsChanged -= OnScreensChanged;
             SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
+            GlassWindows.RestoreAll();
             NoteStore.Save();
             History.Flush();
             ServerWatch.Save();

@@ -17,6 +17,7 @@ namespace GirAncora
 
         public static string Name(string action)
         {
+            if (Gadgets.Of(action) is Gadget gadget) return gadget.Name();
             if (Layouts.Is(action)) return Layouts.Of(action)?.Name ?? L.T("LayoutsTitle");
             switch (action)
             {
@@ -134,7 +135,7 @@ namespace GirAncora
         {
             var page = new Panel { Width = 400, Height = 400, AutoScroll = true };
             var rows = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Location = System.Drawing.Point.Empty };
-            (string Title, string[] Actions)[] groups = Groups();
+            (string Title, string[] Actions)[] groups = Groups().Select((g, i) => (g.Item1, g.Item2.Concat(Gadgets.All.Where(x => x.Group == i).Select(x => x.Action)).ToArray())).ToArray();
             var placed = new HashSet<string>(groups.SelectMany(g => g.Actions));
             foreach ((string title, string[] actions) in groups)
             {

@@ -280,9 +280,10 @@ namespace GirAncora
         private void ShowKind()
         {
             _time.Visible = Kind == RuleKind.Time;
-            _text.Visible = Kind == RuleKind.Program || Kind == RuleKind.Network || Kind == RuleKind.FileExists;
+            _text.Visible = Kind == RuleKind.Desktop || Kind == RuleKind.Program || Kind == RuleKind.Network || Kind == RuleKind.FileExists;
             _monitors.Visible = Kind == RuleKind.Monitors;
-            _hint.Text = Kind == RuleKind.Program ? L.T("RuleProgramHint") : Kind == RuleKind.Network ? L.T("RuleNetworkHint", Connected()) : Kind == RuleKind.FileExists ? L.T("RuleFileHint") : "";
+            _pick.Visible = Kind != RuleKind.Desktop;
+            _hint.Text = Kind == RuleKind.Desktop ? L.T("RuleDesktopHint", string.Join(", ", VirtualDesktops.All().Select(d => d.Name))) : Kind == RuleKind.Program ? L.T("RuleProgramHint") : Kind == RuleKind.Network ? L.T("RuleNetworkHint", Connected()) : Kind == RuleKind.FileExists ? L.T("RuleFileHint") : "";
             _hint.Visible = _hint.Text.Length > 0;
         }
 
@@ -310,7 +311,7 @@ namespace GirAncora
             {
                 case RuleKind.Time: value = _from.Text + "-" + _to.Text; ok = days != 0 && DockRule.TryPeriod(value, out TimeSpan _, out TimeSpan _); break;
                 case RuleKind.Monitors: value = _count.Value.ToString(CultureInfo.InvariantCulture); break;
-                case RuleKind.Program: case RuleKind.Network: case RuleKind.FileExists: value = _value.Text.Trim(); ok = value.Length > 0; break;
+                case RuleKind.Desktop: case RuleKind.Program: case RuleKind.Network: case RuleKind.FileExists: value = _value.Text.Trim(); ok = value.Length > 0; break;
             }
             if (!ok) { Dialogs.Error(this, L.T("RuleIncomplete")); e.Cancel = true; return; }
             _rule.Kind = Kind; _rule.Value = value; _rule.Not = _not.Checked;
@@ -327,6 +328,7 @@ namespace GirAncora
                 case RuleKind.Monitors: return L.T("RuleMonitors");
                 case RuleKind.RemoteDesktop: return L.T("RuleRemote");
                 case RuleKind.Battery: return L.T("RuleBattery");
+                case RuleKind.Desktop: return L.T("RuleDesktop");
                 default: return L.T("RuleFile");
             }
         }

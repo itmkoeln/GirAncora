@@ -1216,6 +1216,29 @@
   <data name="GalleryThings" xml:space="preserve"><value>Objets et technique</value></data>
   <data name="GalleryArts" xml:space="preserve"><value>Matières et art</value></data>
   <data name="GalleryFeasts" xml:space="preserve"><value>Fêtes</value></data>
+  <data name="Mixer" xml:space="preserve"><value>Volume par programme</value></data>
+  <data name="MixerDevice" xml:space="preserve"><value>Périphérique de sortie</value></data>
+  <data name="MixerPrograms" xml:space="preserve"><value>Programmes</value></data>
+  <data name="MixerSystem" xml:space="preserve"><value>Sons système</value></data>
+  <data name="MixerEmpty" xml:space="preserve"><value>Aucun programme n’émet de son.</value></data>
+  <data name="MixerMute" xml:space="preserve"><value>Muet</value></data>
+  <data name="MixerMuteHint" xml:space="preserve"><value>Coché = muet</value></data>
+  <data name="FeatureSound" xml:space="preserve"><value>Volume et périphérique de sortie</value></data>
+  <data name="RingEmpty" xml:space="preserve"><value>Il n’y a rien ici pour l’instant.</value></data>
+  <data name="ReadText" xml:space="preserve"><value>Lire le texte à l’écran</value></data>
+  <data name="ReadTextHint" xml:space="preserve"><value>Tracez un rectangle autour du texte. Échap annule.</value></data>
+  <data name="ReadTextDone" xml:space="preserve"><value>Copié : {0}</value></data>
+  <data name="ReadTextNone" xml:space="preserve"><value>Aucun texte reconnu.</value></data>
+  <data name="ReadTextFailed" xml:space="preserve"><value>La reconnaissance de texte de Windows n’est pas disponible. Installez-la dans les options de la langue de Windows.</value></data>
+  <data name="SeeThrough" xml:space="preserve"><value>Rendre des fenêtres transparentes</value></data>
+  <data name="SeeThroughFailed" xml:space="preserve"><value>Cette fenêtre ne peut pas être modifiée. Elle est souvent exécutée en tant qu’administrateur.</value></data>
+  <data name="SeeThroughReset" xml:space="preserve"><value>Tout remettre normal</value></data>
+  <data name="Desktops" xml:space="preserve"><value>Bureaux virtuels</value></data>
+  <data name="DesktopName" xml:space="preserve"><value>Bureau {0}</value></data>
+  <data name="DesktopNew" xml:space="preserve"><value>Nouveau bureau</value></data>
+  <data name="DesktopClose" xml:space="preserve"><value>Fermer ce bureau</value></data>
+  <data name="RuleDesktop" xml:space="preserve"><value>Bureau virtuel</value></data>
+  <data name="RuleDesktopHint" xml:space="preserve"><value>Nom ou numéro, séparez-les par ; Disponibles : {0}</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorateur de fichiers</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc-notes</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculatrice</value></data>

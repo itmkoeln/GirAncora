@@ -124,6 +124,8 @@ Os tempos e regras definem-se em **Definições > Calma e pausas**.
 
 Para ficheiros há o **Tabuleiro** (arraste ficheiros e pastas para ele e depois para outro lado; ficam onde estão), **Transferências** (o mais recente primeiro) e **Impressora** (arraste ficheiros para imprimir). Clique direito numa unidade ou pasta > **O que ocupa o espaço?** mostra as maiores pastas e ficheiros sem apagar nada.
 
+**Som, texto e janelas:** **Volume por programa** tem um controlo para cada programa e muda o dispositivo de saída. **Ler texto do ecrã** reconhece o texto num retângulo e copia-o; é o Windows que o faz no seu PC. **Tornar janelas transparentes** ajusta qualquer janela aberta e repõe-na ao sair. **Ambientes de trabalho virtuais** mostra os ambientes como anel; com a condição **Ambiente de trabalho virtual** cada um tem o seu dock.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.

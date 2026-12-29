@@ -124,6 +124,8 @@ Tempi e regole si impostano in **Impostazioni > Calma e pause**.
 
 Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali altrove; restano dove sono), **Download** (prima i più recenti) e **Stampante** (trascinaci i file da stampare). Clic destro su un'unità o cartella > **Cosa occupa spazio?** mostra le cartelle e i file più grandi senza eliminare nulla.
 
+**Audio, testo e finestre:** **Volume per programma** ha un cursore per ogni programma e cambia il dispositivo di uscita. **Leggi testo dallo schermo** riconosce il testo in un rettangolo e lo copia; lo fa Windows sul tuo PC. **Rendi trasparenti le finestre** regola ogni finestra aperta e la ripristina all’uscita. **Desktop virtuali** mostra i desktop come anello; con la condizione **Desktop virtuale** ognuno ha il suo dock.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.
