@@ -118,7 +118,7 @@ namespace GirAncora
             if (!always && screen == _screen) return;
             _screen = screen;
             _scale = Native.ScaleAt(new Point(screen.X + screen.Width / 2, screen.Y + screen.Height / 2));
-            int thick = (int)(30 * _scale), length = (int)(132 * _scale);
+            int thick = (int)(18 * _scale), length = (int)(132 * _scale);
             Size = Upright ? new Size(thick, length) : new Size(length, thick);
             Place(LocalState.Current.GripAt);
             Draw();

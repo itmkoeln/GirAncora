@@ -1152,6 +1152,7 @@ namespace GirAncora
             if (item.Kind == ItemKind.System && Layouts.Is(item.Target)) { ApplyLayout(Layouts.Of(item.Target)); return; }
             if (item.Kind == ItemKind.System) { RunSystem(item); return; }
             if (item.Kind == ItemKind.Sequence) { StartAll(item.Children, !item.StartAgain, item.Name); return; }
+            if (item.Kind == ItemKind.LiveFolder && item.Foreign) { item.Foreign = false; if (InDock(item)) SaveConfig(); }
             if (item.Kind != ItemKind.Shortcut) { Navigate(item); return; }
             MostUsed.Count(item);
             if (item.Foreign) { item.Foreign = false; if (InDock(item)) SaveConfig(); } // bewusst gestartet

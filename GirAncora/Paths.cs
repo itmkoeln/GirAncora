@@ -33,7 +33,7 @@ namespace GirAncora
         {
             item.RunAsAdmin = false;
             if (IsUnc(item.IconPath)) item.IconPath = null;
-            item.Foreign = item.Kind == ItemKind.Shortcut && !item.IsUrl;
+            item.Foreign = (item.Kind == ItemKind.Shortcut || item.Kind == ItemKind.LiveFolder) && !item.IsUrl;
             item.Rules?.RemoveAll(r => r == null || r.Kind == RuleKind.FileExists && IsUnc(r.Value));
             foreach (DockItem c in item.Children) Clean(c);
         }
@@ -44,6 +44,7 @@ namespace GirAncora
             foreach (DockItem root in config.Roots) Clean(root);
             if (IsUnc(config.Settings.BackgroundImage)) config.Settings.BackgroundImage = null;
             config.Settings.NetShares = mine.NetShares;
+            foreach (DriveRule r in config.Settings.DriveRules) r.Run = null; // nichts Fremdes startet beim Einstecken von selbst
             foreach (OwnDesign d in config.Settings.OwnDesignList) d.Tidy();
         }
     }

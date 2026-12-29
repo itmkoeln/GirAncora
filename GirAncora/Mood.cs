@@ -103,7 +103,7 @@ namespace GirAncora
                 foreach (MonitorWallpaper w in all)
                 {
                     string want = on ? (night ? w.Night : w.Day) ?? w.Day ?? w.Night : w.Old;
-                    if (string.IsNullOrEmpty(want)) continue;
+                    if (string.IsNullOrEmpty(want)) { if (!on && w.Old != null) { w.Old = null; learned = true; } continue; } // vorher stand dort nur eine Farbe
                     string now = com.GetWallpaper(w.Key) ?? "";
                     if (on && w.Old == null) { w.Old = now; learned = true; }
                     want = Environment.ExpandEnvironmentVariables(want);

@@ -18,7 +18,15 @@ namespace GirAncora
     internal static class Storms
     {
         private const string Source = "https://maps.dwd.de/geoserver/dwd/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=dwd:Warnungen_Gemeinden&outputFormat=application/json&count=60&CQL_FILTER=";
-        private static readonly HashSet<string> Told = new HashSet<string>();
+        /// <summary>Gemeldete Warnungen und ihr Ende. Der Wetterdienst schickt laufende Warnungen alle paar Minuten unter neuer Nummer; gemeldet wird erst wieder, wenn die Stufe steigt oder die alte vorbei ist.</summary>
+        private static readonly Dictionary<string, StormWarning> Told = new Dictionary<string, StormWarning>();
+        internal static bool IsNews(StormWarning w)
+        {
+            string kind = w.Title.Replace("Amtliche ", "").Replace("Schweres ", "").Replace("Extremes ", "");
+            bool news = !Told.TryGetValue(kind, out StormWarning old) || w.Level > old.Level || w.From > old.To;
+            if (news || w.To > old.To) Told[kind] = news ? w : new StormWarning { Title = old.Title, Level = old.Level, From = old.From, To = w.To };
+            return news;
+        }
         private static List<StormWarning> _all = new List<StormWarning>();
         private static DateTime _next;
         private static bool _busy;
@@ -31,7 +39,7 @@ namespace GirAncora
         /// <summary>Was gilt oder bald gilt, ab der eingestellten Stufe, das Schlimmste zuerst.</summary>
         public static List<StormWarning> Now => !On ? new List<StormWarning>() : _all.Where(w => w.Level >= Features.Settings().StormLevel && w.To > DateTime.Now).OrderByDescending(w => w.Level).ThenBy(w => w.From).ToList();
 
-        public static void Reset() { _next = DateTime.MinValue; _all = new List<StormWarning>(); Changed?.Invoke(); }
+        public static void Reset() { Told.Clear(); _next = DateTime.MinValue; _all = new List<StormWarning>(); Changed?.Invoke(); }
 
         public static async Task Refresh()
         {
@@ -50,7 +58,7 @@ namespace GirAncora
                     _all = all;
                 }
                 Changed?.Invoke();
-                foreach (StormWarning w in Now.Where(w => Told.Add(w.Key)))
+                foreach (StormWarning w in Now.Where(IsNews))
                     Quiet.Notice(LevelName(w.Level) + ": " + w.Title, Span(w) + (w.Text.Length > 0 ? "\n" + w.Text : ""), () => WeatherForm.Open(), w.Level >= 4 && Features.Settings().QuietStorm);
             }
             catch (Exception ex) when (ex is HttpRequestException || ex is TaskCanceledException || ex is JsonException || ex is InvalidOperationException) { System.Diagnostics.Debug.WriteLine(ex.Message); }

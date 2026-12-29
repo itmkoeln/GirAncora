@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.35.1 (2026-12-29)
+
+- Unwetterwarnungen erscheinen je Wetterlage einmal und erst wieder, wenn die Stufe steigt / Severe weather warnings appear once per event and again only when the level rises
+- Fremde Docks: Ordner im Netz werden erst beim Anklicken angesprochen, und beim Einstecken eines Laufwerks startet nichts aus einer importierten Datei / Shared docks: network folders are only contacted when you click them, and nothing from an imported file starts when a drive is plugged in
+
 ## 1.35.0 (2026-12-29, intern)
 
 - Meistbenutzt: ein Ring mit dem, was du am häufigsten über GirAncora startest. Gezählt wird nur auf diesem PC / Most used: a ring with what you start most often with GirAncora. Counting stays on this PC
