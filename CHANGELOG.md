@@ -2,6 +2,10 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.49.0 (2026-12-29, intern)
+
+- Neue Anzeigen: Internet-Tempo, Bildschirmzeit, Sonne und Mond, Pollenflug, Wechselkurse, Regenradar und Wetter anderer Orte / New displays: Internet speed, screen time, sun and moon, pollen, exchange rates, rain radar and weather elsewhere
+
 ## 1.48.0 (2026-12-29, intern)
 
 - Neue Ringe: laufende Programme, Browser und Profile, zuletzt geschlossen, letzte Office-Dateien, Dateivorlagen, Mail-Entwurf, Tastenkürzel senden / New rings: running programs, browsers and profiles, recently closed, recent Office files, file templates, mail draft, send shortcuts

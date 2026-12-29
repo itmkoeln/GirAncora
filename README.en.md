@@ -144,6 +144,8 @@ For files there are the **Shelf** (drag files and folders onto it and later drag
 
 **Ready-made docks and shapes:** Under **Add**, **New dock from template** creates a dock for office, administration, development, school or talks. Besides circle and oval there are **Honeycomb**, **Square**, **Quarter circle** and **Bar**. The center can show your own picture or the next task, and you decide what click and mouse wheel do there.
 
+**More displays:** **Internet speed** measures your connection, **Screen time** counts what you work with once you turn it on, **Sun and moon** shows moon phase and day length. **Pollen (Germany)** and **Rain radar (Germany)** come from the German weather service, **Exchange rates** from the European Central Bank, **Weather elsewhere** from MET Norway. Each display goes online only when you open it.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.
@@ -229,6 +231,8 @@ CalDAV servers and Nextcloud only receive tasks, events and notes if you set the
 If you turn them on, severe weather warnings send your location rounded to about 1 km to the German weather service, and school holidays send the state to openholidaysapi.org.
 
 The **GitHub** ring only queries the projects you enter, and only when you open it.
+
+When opened, **Internet speed** contacts GitHub, **Pollen (Germany)** and **Rain radar (Germany)** the German weather service, **Exchange rates** the European Central Bank and **Weather elsewhere** MET Norway.
 
 ## For organizations
 

@@ -1494,6 +1494,35 @@
   <data name="HubWheelVolume" xml:space="preserve"><value>Ses</value></data>
   <data name="HubImage" xml:space="preserve"><value>Ortada kendi resmin</value></data>
   <data name="GroupHover" xml:space="preserve"><value>Fare üzerinde durunca grupları aç</value></data>
+  <data name="NetSpeed" xml:space="preserve"><value>İnternet hızı</value></data>
+  <data name="SpeedStart" xml:space="preserve"><value>Ölç</value></data>
+  <data name="SpeedHint" xml:space="preserve"><value>GitHub’dan indirmeyi ölçer, ölçüm başına en fazla 50 MB. Yalnızca sonuç saklanır.</value></data>
+  <data name="ScreenTime" xml:space="preserve"><value>Ekran süresi</value></data>
+  <data name="ScreenTimeOn" xml:space="preserve"><value>Ekran süresini say</value></data>
+  <data name="ScreenTimeClear" xml:space="preserve"><value>Hepsini sil</value></data>
+  <data name="ScreenTimeHint" xml:space="preserve"><value>Yalnızca sen etkinken öndeki programı sayar. Veriler 60 gün bu bilgisayarda kalır.</value></data>
+  <data name="SunMoon" xml:space="preserve"><value>Güneş ve ay</value></data>
+  <data name="MoonPhases" xml:space="preserve"><value>Yeni ay, büyüyen hilal, ilk dördün, büyüyen ay, dolunay, küçülen ay, son dördün, küçülen hilal</value></data>
+  <data name="MoonLit" xml:space="preserve"><value>%{0} aydınlık</value></data>
+  <data name="MoonFull" xml:space="preserve"><value>Dolunay: {0}</value></data>
+  <data name="MoonNew" xml:space="preserve"><value>Yeni ay: {0}</value></data>
+  <data name="SunNoPlace" xml:space="preserve"><value>Güneş için yer gerekir: Ayarlar &gt; Hava, takvim.</value></data>
+  <data name="SunNever" xml:space="preserve"><value>Bugün burada güneş doğmuyor veya batmıyor.</value></data>
+  <data name="SunTimes" xml:space="preserve"><value>Doğuş {0}, batış {1}, gün uzunluğu {2}</value></data>
+  <data name="SunLonger" xml:space="preserve"><value>Yarın {0} dakika daha uzun</value></data>
+  <data name="SunShorter" xml:space="preserve"><value>Yarın {0} dakika daha kısa</value></data>
+  <data name="Pollen" xml:space="preserve"><value>Polen (Almanya)</value></data>
+  <data name="PollenKinds" xml:space="preserve"><value>Fındık, kızılağaç, dişbudak, huş, çimenler, çavdar, pelin, ambrosia</value></data>
+  <data name="PollenLevels" xml:space="preserve"><value>yok, çok düşük, düşük, düşük-orta, orta, orta-yüksek, yüksek</value></data>
+  <data name="PollenSource" xml:space="preserve"><value>Kaynak: Deutscher Wetterdienst (CC BY 4.0). Bölge bu bilgisayarda kalır.</value></data>
+  <data name="Rates" xml:space="preserve"><value>Döviz kurları</value></data>
+  <data name="RatesSource" xml:space="preserve"><value>Avrupa Merkez Bankası referans kurları, 90 gün, iş günü başına bir kez</value></data>
+  <data name="RainRadar" xml:space="preserve"><value>Yağmur radarı (Almanya)</value></data>
+  <data name="RadarAhead" xml:space="preserve"><value>tahmin</value></data>
+  <data name="RadarSource" xml:space="preserve"><value>Kaynak: Deutscher Wetterdienst (CC BY 4.0). Her zaman tüm Almanya yüklenir, yerin gönderilmez.</value></data>
+  <data name="WeatherPlaces" xml:space="preserve"><value>Başka yerlerde hava</value></data>
+  <data name="WeatherPlacesHint" xml:space="preserve"><value>Her satıra bir yer, örneğin Lizbon. Yaklaşık 1 km’ye yuvarlanan yerler halkayı açınca MET Norway’e gider.</value></data>
+  <data name="WeatherPlacesNone" xml:space="preserve"><value>Yerlerin hiçbiri bilinmiyor.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

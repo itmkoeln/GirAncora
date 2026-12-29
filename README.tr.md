@@ -144,6 +144,8 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Hazır dock ve biçimler:** **Ekle** altında **Şablondan yeni dock** ofis, yönetim, geliştirme, okul veya sunum için dock oluşturur. Daire ve ovalin yanında **Petek**, **Kare**, **Çeyrek daire** ve **Çubuk** var. Orta, istersen kendi resmini veya sıradaki görevi gösterir; orada tık ve tekerleğin ne yapacağını sen belirlersin.
 
+**Diğer göstergeler:** **İnternet hızı** bağlantını ölçer, **Ekran süresi** açtıktan sonra neyle çalıştığını sayar, **Güneş ve ay** ayın evresini ve gün uzunluğunu gösterir. **Polen (Almanya)** ve **Yağmur radarı (Almanya)** Alman meteoroloji servisinden, **Döviz kurları** Avrupa Merkez Bankası’ndan, **Başka yerlerde hava** MET Norway’den gelir. Her biri yalnızca açtığında internete çıkar.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.
@@ -229,6 +231,8 @@ CalDAV sunucuları ve Nextcloud; görevleri, randevuları ve notları yalnızca 
 Açarsan, şiddetli hava uyarıları için yaklaşık 1 km'ye yuvarlanmış konumun Alman meteoroloji servisine, okul tatilleri için eyalet openholidaysapi.org'a gönderilir.
 
 **GitHub** halkası yalnızca girdiğin projeleri ve yalnızca açtığında sorgular.
+
+Açıldığında **İnternet hızı** GitHub’a, **Polen (Almanya)** ve **Yağmur radarı (Almanya)** Alman meteoroloji servisine, **Döviz kurları** Avrupa Merkez Bankası’na, **Başka yerlerde hava** MET Norway’e bağlanır.
 
 ## Kuruluşlar için
 

@@ -1126,7 +1126,7 @@ $vcf = Join-Path $env:TEMP 'kontakte.vcf'; Set-Content $vcf "BEGIN:VCARD`nFN:Ann
 Form '<SearchCommands>true</SearchCommands><SearchWeb>true</SearchWeb><SearchEmoji>true</SearchEmoji><SearchContacts>true</SearchContacts>'; Beenden
 Lokal "<ContactsPath>$vcf</ContactsPath>"; Starten
 foreach ($q in @('timer 3 Tee', 'befehl', 'Tee'), @(':lachen', 'emoji', 'Gesicht'), @('anna', 'kontakt', 'Anna Köster'), @('g Dom', 'web', 'google.com')) {
-    Hier | Out-Null; Tippen $q[0]; Start-Sleep 2; if ($q[1] -eq 'kontakt') { Tippen '{BACKSPACE}'; Start-Sleep 1; Tippen 'a'; Start-Sleep 1 }
+    DockNachVorn; Hier | Out-Null; Tippen $q[0]; Start-Sleep 2; if ($q[1] -eq 'kontakt') { Tippen '{BACKSPACE}'; Start-Sleep 1; Tippen 'a'; Start-Sleep 1 }
     $n = Hier; Bild "suche-$($q[1])"; InsLog "suche-$($q[1])"; if (-not ($n | Where-Object { $_ -like "*$($q[2])*" })) { Mangel "Suche '$($q[0])' findet nichts Passendes: $($n -join ' | ')" } else { Write-Host "OK: Suche $($q[1])" }
     Tippen '{ESC}'; Start-Sleep 1
 }
@@ -1196,6 +1196,17 @@ $np = Start-Process notepad.exe -PassThru; Start-Sleep 2
 foreach ($h in $werk) { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 2; $n = Hier; Write-Host "$h`: $($n -join ' | ')"; Pruefen "ringe2-$h"; InsLog "ringe2-$h"; if ($h -eq 'MailDraft' -and -not ($n -match 'Chef') -or $h -eq 'SendKeys' -and -not ($n -match 'Alles')) { Mangel "Der Ring $h ist leer." }; Beenden }
 Stop-Process -Name notepad -Force -ErrorAction Ignore
 foreach ($d in 'Honeycomb', 'Square', 'Quarter', 'Bar') { Form "<Shape>$d</Shape>"; Pruefen "form-$d"; InsLog "form-$d"; Beenden }
+
+# Anzeigen, die beim Öffnen ins Netz gehen
+$werk = 'NetSpeed', 'ScreenTime', 'SunMoon', 'Pollen', 'Rates', 'RainRadar', 'WeatherPlaces'
+$neu = ($werk | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join ''
+Lokal "<Place Name=`"Köln`" Lat=`"50.94`" Lon=`"6.96`" /><GadgetNotes><GadgetNote Key=`"WeatherPlaces`">Lissabon</GadgetNote><GadgetNote Key=`"ScreenTime.On`">1</GadgetNote><GadgetNote Key=`"ScreenTime`">$(Get-Date -Format 'yyyy-MM-dd')`t7200`tchrome</GadgetNote></GadgetNotes>"
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$neu</Children></Root></GirAncora>" -Encoding utf8
+foreach ($h in $werk) {
+    Starten; Hier | Out-Null; Druecken $h; Start-Sleep 6
+    if ($h -eq 'NetSpeed') { $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'NetSpeed'))); Klick (Knopf $w (Text 'de' 'SpeedStart')); Start-Sleep 14 }
+    Pruefen "anzeige-$h"; InsLog "anzeige-$h"; if ($h -eq 'WeatherPlaces') { $n = Hier; Write-Host "Orte: $($n -join ' | ')"; if (-not ($n -match '°')) { Mangel 'Das Wetter anderer Orte fehlt.' } }; Beenden
+}
 
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
@@ -1321,7 +1332,7 @@ if ($h -eq [IntPtr]::Zero) { Mangel 'Die Einstellungen gehen nicht auf (Laufwerk
     Klick (Knopf $fenster 'Laufwerke'); Start-Sleep 4; Pruefen 'laufwerk-7-einstellungen'; InsLog 'laufwerk-7-einstellungen'
     Klick (Knopf $fenster (Text 'de' 'PageFeatures')); Pruefen 'laufwerk-8-funktionen'; InsLog 'laufwerk-8-funktionen'
     Klick (Knopf $fenster (Text 'de' 'PageLayout')); Pruefen 'laufwerk-9-zuruecksetzen'; InsLog 'laufwerk-9-zuruecksetzen'
-    Klick (Knopf $fenster (Text 'de' 'ResetPage')); Klick (Knopf $fenster 'OK')
+    (Knopf $fenster (Text 'de' 'ResetPage')).GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 1; Klick (Knopf $fenster 'OK')
 }
 Beenden
 net use N: /delete /y | Out-Null; Remove-SmbShare -Name girtest -Force -ErrorAction Ignore; Remove-Item $abbild -Force -ErrorAction Ignore
@@ -1332,7 +1343,7 @@ if ($jetzt -contains 'Laufwerke' -or $jetzt -contains 'Wetter' -or $jetzt -notco
 Menue 5; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle'))
 if ($h -eq [IntPtr]::Zero) { Mangel 'Die Einstellungen gehen nicht auf (Zurücksetzen).' } else {
     $fenster = [Windows.Automation.AutomationElement]::FromHandle($h)
-    Klick (Knopf $fenster (Text 'de' 'PageLayout')); Klick (Knopf $fenster (Text 'de' 'ResetPage')); Klick (Knopf $fenster 'OK'); Start-Sleep 1
+    Klick (Knopf $fenster (Text 'de' 'PageLayout')); (Knopf $fenster (Text 'de' 'ResetPage')).GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 1; Klick (Knopf $fenster 'OK'); Start-Sleep 1
     if ((Get-Content $datei -Raw) -notmatch '<IconSize>56</IconSize>') { Mangel 'Zurücksetzen je Seite wirkt nicht.' } else { Write-Host 'OK: Zurücksetzen' }
 }
 Beenden

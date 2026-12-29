@@ -1494,6 +1494,35 @@
   <data name="HubWheelVolume" xml:space="preserve"><value>Lautstärke</value></data>
   <data name="HubImage" xml:space="preserve"><value>Eigenes Bild in der Mitte</value></data>
   <data name="GroupHover" xml:space="preserve"><value>Gruppen öffnen, wenn die Maus darauf ruht</value></data>
+  <data name="NetSpeed" xml:space="preserve"><value>Internet-Tempo</value></data>
+  <data name="SpeedStart" xml:space="preserve"><value>Messen</value></data>
+  <data name="SpeedHint" xml:space="preserve"><value>Gemessen wird der Download von GitHub, höchstens 50 MB je Messung. Gespeichert wird nur das Ergebnis.</value></data>
+  <data name="ScreenTime" xml:space="preserve"><value>Bildschirmzeit</value></data>
+  <data name="ScreenTimeOn" xml:space="preserve"><value>Bildschirmzeit mitzählen</value></data>
+  <data name="ScreenTimeClear" xml:space="preserve"><value>Alles löschen</value></data>
+  <data name="ScreenTimeHint" xml:space="preserve"><value>Gezählt wird nur, welches Programm vorn ist, solange du etwas tust. Die Zahlen bleiben 60 Tage auf diesem PC.</value></data>
+  <data name="SunMoon" xml:space="preserve"><value>Sonne und Mond</value></data>
+  <data name="MoonPhases" xml:space="preserve"><value>Neumond, zunehmende Sichel, erstes Viertel, zunehmender Mond, Vollmond, abnehmender Mond, letztes Viertel, abnehmende Sichel</value></data>
+  <data name="MoonLit" xml:space="preserve"><value>{0} % beleuchtet</value></data>
+  <data name="MoonFull" xml:space="preserve"><value>Vollmond am {0}</value></data>
+  <data name="MoonNew" xml:space="preserve"><value>Neumond am {0}</value></data>
+  <data name="SunNoPlace" xml:space="preserve"><value>Für die Sonne braucht es einen Ort: Einstellungen &gt; Wetter, Kalender.</value></data>
+  <data name="SunNever" xml:space="preserve"><value>Heute geht die Sonne hier nicht auf oder nicht unter.</value></data>
+  <data name="SunTimes" xml:space="preserve"><value>Aufgang {0}, Untergang {1}, Tageslänge {2}</value></data>
+  <data name="SunLonger" xml:space="preserve"><value>Morgen {0} Minuten länger hell</value></data>
+  <data name="SunShorter" xml:space="preserve"><value>Morgen {0} Minuten kürzer hell</value></data>
+  <data name="Pollen" xml:space="preserve"><value>Pollenflug (Deutschland)</value></data>
+  <data name="PollenKinds" xml:space="preserve"><value>Hasel, Erle, Esche, Birke, Gräser, Roggen, Beifuß, Ambrosia</value></data>
+  <data name="PollenLevels" xml:space="preserve"><value>keine, sehr gering, gering, gering bis mittel, mittel, mittel bis hoch, hoch</value></data>
+  <data name="PollenSource" xml:space="preserve"><value>Quelle: Deutscher Wetterdienst (CC BY 4.0). Die Region bleibt auf diesem PC.</value></data>
+  <data name="Rates" xml:space="preserve"><value>Wechselkurse</value></data>
+  <data name="RatesSource" xml:space="preserve"><value>Referenzkurse der Europäischen Zentralbank, 90 Tage, einmal je Werktag</value></data>
+  <data name="RainRadar" xml:space="preserve"><value>Regenradar (Deutschland)</value></data>
+  <data name="RadarAhead" xml:space="preserve"><value>Vorhersage</value></data>
+  <data name="RadarSource" xml:space="preserve"><value>Quelle: Deutscher Wetterdienst (CC BY 4.0). Geladen wird immer ganz Deutschland, dein Ort geht nicht hinaus.</value></data>
+  <data name="WeatherPlaces" xml:space="preserve"><value>Wetter anderer Orte</value></data>
+  <data name="WeatherPlacesHint" xml:space="preserve"><value>Ein Ort je Zeile, zum Beispiel Lissabon. Die auf etwa 1 km gerundeten Orte gehen an MET Norway, wenn du den Ring öffnest.</value></data>
+  <data name="WeatherPlacesNone" xml:space="preserve"><value>Keiner der Orte ist bekannt.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

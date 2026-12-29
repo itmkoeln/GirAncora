@@ -144,6 +144,8 @@ Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali alt
 
 **Dock e forme pronti:** In **Aggiungi**, **Nuovo dock da modello** crea un dock per ufficio, amministrazione, sviluppo, scuola o presentazioni. Oltre a cerchio e ovale ci sono **Alveare**, **Quadrato**, **Quarto di cerchio** e **Barra**. Il centro può mostrare la tua immagine o la prossima attività, e decidi tu cosa fanno lì clic e rotellina.
 
+**Altri indicatori:** **Velocità Internet** misura la tua connessione, **Tempo di utilizzo** conta con cosa lavori una volta attivato, **Sole e luna** mostra fase lunare e durata del giorno. **Pollini (Germania)** e **Radar pioggia (Germania)** vengono dal servizio meteo tedesco, **Tassi di cambio** dalla Banca centrale europea, **Meteo di altri luoghi** da MET Norway. Ognuno va in rete solo quando lo apri.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.
@@ -229,6 +231,8 @@ I server CalDAV e Nextcloud ricevono attività, appuntamenti e note solo se li c
 Se li attivi, gli avvisi di maltempo inviano la tua località arrotondata a circa 1 km al servizio meteo tedesco e le vacanze scolastiche inviano il Land a openholidaysapi.org.
 
 L’anello **GitHub** interroga solo i progetti che indichi e solo quando lo apri.
+
+All’apertura **Velocità Internet** contatta GitHub, **Pollini (Germania)** e **Radar pioggia (Germania)** il servizio meteo tedesco, **Tassi di cambio** la Banca centrale europea e **Meteo di altri luoghi** MET Norway.
 
 ## Per le aziende
 

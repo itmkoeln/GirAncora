@@ -144,6 +144,8 @@ Para archivos están la **Bandeja** (arrastra archivos y carpetas a ella y luego
 
 **Docks y formas listos:** En **Añadir**, **Nuevo dock desde plantilla** crea un dock para oficina, administración, desarrollo, escuela o presentaciones. Además de círculo y óvalo hay **Panal**, **Cuadrado**, **Cuarto de círculo** y **Barra**. El centro puede mostrar tu imagen o la próxima tarea, y tú decides qué hacen allí el clic y la rueda.
 
+**Más indicadores:** **Velocidad de Internet** mide tu conexión, **Tiempo de pantalla** cuenta con qué trabajas una vez activado, **Sol y luna** muestra la fase lunar y la duración del día. **Polen (Alemania)** y **Radar de lluvia (Alemania)** vienen del servicio meteorológico alemán, **Tipos de cambio** del Banco Central Europeo, **Tiempo en otros lugares** de MET Norway. Cada uno se conecta solo al abrirlo.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.
@@ -229,6 +231,8 @@ Los servidores CalDAV y Nextcloud solo reciben tareas, citas y notas si los conf
 Si los activas, los avisos de tiempo severo envían tu ubicación redondeada a 1 km aprox. al servicio meteorológico alemán, y las vacaciones escolares envían el estado a openholidaysapi.org.
 
 El anillo **GitHub** solo consulta los proyectos que indiques, y solo al abrirlo.
+
+Al abrirse, **Velocidad de Internet** consulta GitHub, **Polen (Alemania)** y **Radar de lluvia (Alemania)** el servicio meteorológico alemán, **Tipos de cambio** el Banco Central Europeo y **Tiempo en otros lugares** MET Norway.
 
 ## Para empresas
 

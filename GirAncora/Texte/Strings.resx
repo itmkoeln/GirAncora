@@ -1494,6 +1494,35 @@
   <data name="HubWheelVolume" xml:space="preserve"><value>Volume</value></data>
   <data name="HubImage" xml:space="preserve"><value>Own picture in the center</value></data>
   <data name="GroupHover" xml:space="preserve"><value>Open groups when the mouse rests on them</value></data>
+  <data name="NetSpeed" xml:space="preserve"><value>Internet speed</value></data>
+  <data name="SpeedStart" xml:space="preserve"><value>Measure</value></data>
+  <data name="SpeedHint" xml:space="preserve"><value>Measures the download from GitHub, at most 50 MB per run. Only the result is stored.</value></data>
+  <data name="ScreenTime" xml:space="preserve"><value>Screen time</value></data>
+  <data name="ScreenTimeOn" xml:space="preserve"><value>Count screen time</value></data>
+  <data name="ScreenTimeClear" xml:space="preserve"><value>Delete everything</value></data>
+  <data name="ScreenTimeHint" xml:space="preserve"><value>Counts only which program is in front while you are active. The numbers stay on this PC for 60 days.</value></data>
+  <data name="SunMoon" xml:space="preserve"><value>Sun and moon</value></data>
+  <data name="MoonPhases" xml:space="preserve"><value>New moon, waxing crescent, first quarter, waxing gibbous, full moon, waning gibbous, last quarter, waning crescent</value></data>
+  <data name="MoonLit" xml:space="preserve"><value>{0}% lit</value></data>
+  <data name="MoonFull" xml:space="preserve"><value>Full moon on {0}</value></data>
+  <data name="MoonNew" xml:space="preserve"><value>New moon on {0}</value></data>
+  <data name="SunNoPlace" xml:space="preserve"><value>The sun needs a place: Settings &gt; Weather, calendar.</value></data>
+  <data name="SunNever" xml:space="preserve"><value>Today the sun does not rise or set here.</value></data>
+  <data name="SunTimes" xml:space="preserve"><value>Sunrise {0}, sunset {1}, day length {2}</value></data>
+  <data name="SunLonger" xml:space="preserve"><value>Tomorrow {0} minutes more light</value></data>
+  <data name="SunShorter" xml:space="preserve"><value>Tomorrow {0} minutes less light</value></data>
+  <data name="Pollen" xml:space="preserve"><value>Pollen (Germany)</value></data>
+  <data name="PollenKinds" xml:space="preserve"><value>Hazel, alder, ash, birch, grasses, rye, mugwort, ragweed</value></data>
+  <data name="PollenLevels" xml:space="preserve"><value>none, very low, low, low to medium, medium, medium to high, high</value></data>
+  <data name="PollenSource" xml:space="preserve"><value>Source: Deutscher Wetterdienst (CC BY 4.0). The region stays on this PC.</value></data>
+  <data name="Rates" xml:space="preserve"><value>Exchange rates</value></data>
+  <data name="RatesSource" xml:space="preserve"><value>Reference rates of the European Central Bank, 90 days, once per working day</value></data>
+  <data name="RainRadar" xml:space="preserve"><value>Rain radar (Germany)</value></data>
+  <data name="RadarAhead" xml:space="preserve"><value>forecast</value></data>
+  <data name="RadarSource" xml:space="preserve"><value>Source: Deutscher Wetterdienst (CC BY 4.0). All of Germany is loaded, your place is not sent.</value></data>
+  <data name="WeatherPlaces" xml:space="preserve"><value>Weather elsewhere</value></data>
+  <data name="WeatherPlacesHint" xml:space="preserve"><value>One place per line, for example Lisbon. The places, rounded to about 1 km, go to MET Norway when you open the ring.</value></data>
+  <data name="WeatherPlacesNone" xml:space="preserve"><value>None of the places is known.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

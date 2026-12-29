@@ -1494,6 +1494,35 @@
   <data name="HubWheelVolume" xml:space="preserve"><value>Volume</value></data>
   <data name="HubImage" xml:space="preserve"><value>Immagine propria al centro</value></data>
   <data name="GroupHover" xml:space="preserve"><value>Apri i gruppi sostando con il mouse</value></data>
+  <data name="NetSpeed" xml:space="preserve"><value>Velocità Internet</value></data>
+  <data name="SpeedStart" xml:space="preserve"><value>Misura</value></data>
+  <data name="SpeedHint" xml:space="preserve"><value>Misura il download da GitHub, al massimo 50 MB per volta. Si salva solo il risultato.</value></data>
+  <data name="ScreenTime" xml:space="preserve"><value>Tempo di utilizzo</value></data>
+  <data name="ScreenTimeOn" xml:space="preserve"><value>Conta il tempo di utilizzo</value></data>
+  <data name="ScreenTimeClear" xml:space="preserve"><value>Elimina tutto</value></data>
+  <data name="ScreenTimeHint" xml:space="preserve"><value>Conta solo quale programma è in primo piano mentre sei attivo. I dati restano 60 giorni su questo PC.</value></data>
+  <data name="SunMoon" xml:space="preserve"><value>Sole e luna</value></data>
+  <data name="MoonPhases" xml:space="preserve"><value>Luna nuova, falce crescente, primo quarto, gibbosa crescente, luna piena, gibbosa calante, ultimo quarto, falce calante</value></data>
+  <data name="MoonLit" xml:space="preserve"><value>illuminata al {0} %</value></data>
+  <data name="MoonFull" xml:space="preserve"><value>Luna piena il {0}</value></data>
+  <data name="MoonNew" xml:space="preserve"><value>Luna nuova il {0}</value></data>
+  <data name="SunNoPlace" xml:space="preserve"><value>Per il sole serve un luogo: Impostazioni &gt; Meteo, calendario.</value></data>
+  <data name="SunNever" xml:space="preserve"><value>Oggi qui il sole non sorge o non tramonta.</value></data>
+  <data name="SunTimes" xml:space="preserve"><value>Alba {0}, tramonto {1}, durata {2}</value></data>
+  <data name="SunLonger" xml:space="preserve"><value>Domani {0} minuti di luce in più</value></data>
+  <data name="SunShorter" xml:space="preserve"><value>Domani {0} minuti di luce in meno</value></data>
+  <data name="Pollen" xml:space="preserve"><value>Pollini (Germania)</value></data>
+  <data name="PollenKinds" xml:space="preserve"><value>Nocciolo, ontano, frassino, betulla, graminacee, segale, artemisia, ambrosia</value></data>
+  <data name="PollenLevels" xml:space="preserve"><value>nessuna, molto bassa, bassa, bassa-media, media, media-alta, alta</value></data>
+  <data name="PollenSource" xml:space="preserve"><value>Fonte: Deutscher Wetterdienst (CC BY 4.0). La regione resta su questo PC.</value></data>
+  <data name="Rates" xml:space="preserve"><value>Tassi di cambio</value></data>
+  <data name="RatesSource" xml:space="preserve"><value>Tassi di riferimento della Banca centrale europea, 90 giorni, una volta al giorno feriale</value></data>
+  <data name="RainRadar" xml:space="preserve"><value>Radar pioggia (Germania)</value></data>
+  <data name="RadarAhead" xml:space="preserve"><value>previsione</value></data>
+  <data name="RadarSource" xml:space="preserve"><value>Fonte: Deutscher Wetterdienst (CC BY 4.0). Si carica sempre tutta la Germania, il tuo luogo non viene inviato.</value></data>
+  <data name="WeatherPlaces" xml:space="preserve"><value>Meteo di altri luoghi</value></data>
+  <data name="WeatherPlacesHint" xml:space="preserve"><value>Un luogo per riga, per esempio Lisbona. I luoghi, arrotondati a circa 1 km, vanno a MET Norway quando apri l’anello.</value></data>
+  <data name="WeatherPlacesNone" xml:space="preserve"><value>Nessuno dei luoghi è noto.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

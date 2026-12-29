@@ -144,6 +144,8 @@ Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später
 
 **Fertige Docks und Formen:** Unter **Hinzufügen** legt **Neues Dock aus Vorlage** ein Dock für Büro, Administration, Entwicklung, Schule oder Vorträge an. Neben Kreis und Oval gibt es **Wabe**, **Quadrat**, **Viertelkreis** und **Leiste**. Die Mitte zeigt auf Wunsch dein eigenes Bild oder die nächste Aufgabe, und du bestimmst, was Klick und Mausrad dort tun.
 
+**Weitere Anzeigen:** **Internet-Tempo** misst deinen Anschluss, **Bildschirmzeit** zählt nach dem Einschalten, womit du arbeitest, **Sonne und Mond** zeigt Mondphase und Tageslänge. **Pollenflug (Deutschland)** und **Regenradar (Deutschland)** kommen vom Deutschen Wetterdienst, **Wechselkurse** von der Europäischen Zentralbank, **Wetter anderer Orte** von MET Norway. Ins Internet geht jede Anzeige nur, wenn du sie öffnest.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.
@@ -229,6 +231,8 @@ CalDAV-Server und Nextcloud bekommen Aufgaben, Termine und Zettel nur, wenn du s
 Schaltest du sie ein, gehen für Unwetterwarnungen dein auf etwa 1 km gerundeter Ort an den Deutschen Wetterdienst und für Schulferien das Bundesland an openholidaysapi.org.
 
 Der Ring **GitHub** fragt nur die Projekte ab, die du einträgst, und nur, wenn du ihn öffnest.
+
+Beim Öffnen fragen **Internet-Tempo** GitHub, **Pollenflug (Deutschland)** und **Regenradar (Deutschland)** den Deutschen Wetterdienst, **Wechselkurse** die Europäische Zentralbank und **Wetter anderer Orte** MET Norway.
 
 ## Für Firmen
 

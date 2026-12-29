@@ -142,6 +142,8 @@ Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, pui
 
 **Docks et formes prêts à l’emploi :** Sous **Ajouter**, **Nouveau dock depuis un modèle** crée un dock pour le bureau, l’administration, le développement, l’école ou les présentations. Outre le cercle et l’ovale, il y a **Nid d’abeille**, **Carré**, **Quart de cercle** et **Barre**. Le centre peut montrer votre image ou la prochaine tâche, et vous choisissez ce qu’y font clic et molette.
 
+**D’autres affichages :** **Débit Internet** mesure votre connexion, **Temps d’écran** compte ce que vous utilisez une fois activé, **Soleil et lune** montre la phase de la lune et la durée du jour. **Pollens (Allemagne)** et **Radar de pluie (Allemagne)** viennent du service météo allemand, **Taux de change** de la Banque centrale européenne, **Météo ailleurs** de MET Norway. Chacun ne se connecte qu’à l’ouverture.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.
@@ -225,6 +227,8 @@ Les serveurs CalDAV et Nextcloud ne reçoivent tâches, rendez-vous et notes que
 Si vous les activez, les alertes d’intempéries envoient votre lieu arrondi à environ 1 km au service météo allemand, et les vacances scolaires envoient le Land à openholidaysapi.org.
 
 L’anneau **GitHub** n’interroge que les projets indiqués, et seulement à l’ouverture.
+
+À l’ouverture, **Débit Internet** contacte GitHub, **Pollens (Allemagne)** et **Radar de pluie (Allemagne)** le service météo allemand, **Taux de change** la Banque centrale européenne et **Météo ailleurs** MET Norway.
 
 ## Pour les organisations
 

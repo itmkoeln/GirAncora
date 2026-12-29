@@ -15,13 +15,17 @@ seven languages and to emojis without skin tone variants.
 
 The following data are loaded only if the user turns on the function; they are
 not part of the program:
-- Severe weather warnings: Deutscher Wetterdienst, https://www.dwd.de,
-  licensed under CC BY 4.0. Texts are shown shortened.
+- Severe weather warnings, pollen forecast and rain radar: Deutscher
+  Wetterdienst, https://www.dwd.de, licensed under CC BY 4.0. Warning texts are
+  shown shortened; the radar picture is shown with city names and the place of
+  the user drawn on top.
 - School holidays: OpenHolidays API, https://www.openholidaysapi.org, made
   available under the Open Database License (ODbL) 1.0,
   https://opendatacommons.org/licenses/odbl/1-0/.
 - Exchange rates: euro foreign exchange reference rates of the European
   Central Bank, https://www.ecb.europa.eu. Source: ECB statistics.
+- Builds, releases and issues of projects the user enters: GitHub REST API,
+  https://docs.github.com/rest. GitHub is a trademark of GitHub, Inc.
 
 .NET and Windows Forms
 https://github.com/dotnet/runtime
