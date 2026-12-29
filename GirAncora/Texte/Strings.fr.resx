@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Sauvegardé : {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Ouvrir une sauvegarde…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>Ce fichier n’est pas une sauvegarde de GirAncora ou il est endommagé. Rien n’a été modifié.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Mises de côté</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Mettre de côté</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>Tout ramener</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Mise de côté : {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>Aucune fenêtre ici ne s’y prête.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>Cette fenêtre ne peut pas être mise de côté ; elle s’exécute probablement en tant qu’administrateur.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Image dans l’image</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Afficher en image dans l’image</value></data>
+  <data name="PipNone" xml:space="preserve"><value>Aucune fenêtre n’est ouverte.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>Windows ne fournit pas d’image de cette fenêtre.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Mettre la fenêtre au premier plan</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Choisir une zone…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Fenêtre entière</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Opacité</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Tracez une zone dans la fenêtre. Échap annule.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>La zone n’est pas dans la fenêtre.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Mettre la fenêtre de côté (partout)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Fenêtre en image dans l’image (partout)</value></data>
 </root>

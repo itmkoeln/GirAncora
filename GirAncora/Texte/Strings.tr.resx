@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Yedeklendi: {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Yedeği aç…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>Bu dosya bir GirAncora yedeği değil veya bozuk. Hiçbir şey değiştirilmedi.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Kenara konanlar</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Kenara koy</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>Hepsini geri getir</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Kenara kondu: {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>Burada bunun yapılabileceği bir pencere yok.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>Bu pencere kenara konamıyor; büyük olasılıkla yönetici olarak çalışıyor.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Resim içinde resim</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Resim içinde resim olarak göster</value></data>
+  <data name="PipNone" xml:space="preserve"><value>Açık pencere yok.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>Windows bu pencerenin görüntüsünü vermiyor.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Pencereyi öne getir</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Bir bölüm seç…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Tüm pencere</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Opaklık</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Pencerede bir bölüm çiz. Esc iptal eder.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>Bölüm pencerenin içinde değil.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Pencereyi kenara koy (her yerde)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Pencereyi resim içinde resim yap (her yerde)</value></data>
 </root>

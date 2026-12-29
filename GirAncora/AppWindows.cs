@@ -134,6 +134,7 @@ namespace GirAncora
 
         public static void Activate(IntPtr window)
         {
+            Aside.Back(window);
             if (Native.IsIconic(window)) Native.ShowWindowAsync(window, 9); // SW_RESTORE
             Native.ForceForeground(window);
         }

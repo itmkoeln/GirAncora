@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Копію створено: {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Відкрити копію…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>Цей файл не є копією GirAncora або пошкоджений. Нічого не змінено.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Відкладені</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Відкласти</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>Повернути всі</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Відкладено: {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>Тут немає вікна, з яким це працює.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>Це вікно не можна відкласти; імовірно, воно працює від імені адміністратора.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Картинка в картинці</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Показати як картинку в картинці</value></data>
+  <data name="PipNone" xml:space="preserve"><value>Жодне вікно не відкрите.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>Windows не надає зображення цього вікна.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Вивести вікно вперед</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Вибрати фрагмент…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Усе вікно</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Непрозорість</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Виділіть фрагмент у вікні. Esc скасовує.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>Фрагмент не в межах вікна.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Відкласти вікно (будь-де)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Вікно як картинка в картинці (будь-де)</value></data>
 </root>

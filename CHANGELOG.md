@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.63.0 (2026-12-30, intern)
+
+- Neu: Fenster beiseitelegen und aus dem Ring „Beiseitegelegt“ zurückholen / New: put windows aside and bring them back from the ring “Put aside”
+- Neu: Bild im Bild für jedes Fenster, auch mehrere, mit Ausschnitt und Deckkraft / New: picture-in-picture for any window, several at once, with a section and opacity
+
 ## 1.62.0 (2026-12-30, intern)
 
 - Neu: Sperrzeit je Profil einstellbar; ein geschütztes Profil lässt sich verschlüsselt sichern, von Hand oder bei jedem Verschließen, und auf einem anderen PC öffnen / New: lock time per profile; a protected profile can be backed up encrypted, by hand or whenever it is locked, and opened on another PC

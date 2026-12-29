@@ -130,6 +130,10 @@ La **vista de servidores** (clic derecho en el centro > Añadir > Mini herramien
 
 Cada programa puede abrirse en una posición fija: mitad, cuarto, tercio o medidas propias en el monitor que elijas. Se ajusta en las propiedades del elemento (clic derecho), o coloca la ventana y elige **Recordar la posición actual de la ventana**. Una **secuencia** restaura así todo tu espacio de trabajo con un clic.
 
+**Apartar:** `Ctrl+Alt+Mayús+B` quita la ventana activa de la pantalla y de la barra de tareas. En el anillo **Apartadas** (en **Mini herramientas**) la recuperas con un clic, igual que con un clic en el programa del dock. Al cerrar GirAncora, todas las ventanas vuelven solas.
+
+**Imagen en imagen:** `Ctrl+Alt+Mayús+P` muestra la ventana activa como una pequeña imagen en vivo que queda delante; también varias a la vez. Un clic trae la ventana real. Arrastrar la mueve, la esquina inferior derecha o la rueda cambian el tamaño, `Ctrl` y la rueda la opacidad. Con clic derecho eliges un recorte; el botón central la cierra. Una ventana minimizada no da imagen nueva, pero puede estar tapada.
+
 ## Mini herramientas
 
 En **Añadir > Mini herramientas** hay temporizador y alarma, notas adhesivas, un cuentagotas (clic copia `#RRGGBB`, con Mayús `rgb()`) y una regla de pantalla (Espacio la gira). Los temporizadores se quedan en este PC. Mientras suena música o un vídeo, el centro muestra el título y botones.

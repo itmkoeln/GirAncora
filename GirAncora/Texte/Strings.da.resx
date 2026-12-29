@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Sikkerhedskopieret: {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Åbn sikkerhedskopi…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>Filen er ikke en sikkerhedskopi fra GirAncora, eller den er beskadiget. Intet er ændret.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Lagt til side</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Læg til side</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>Hent alle tilbage</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Lagt til side: {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>Der er intet vindue her, det virker med.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>Vinduet kan ikke lægges til side; det kører sandsynligvis som administrator.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Billede i billede</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Vis som billede i billede</value></data>
+  <data name="PipNone" xml:space="preserve"><value>Intet vindue er åbent.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>Windows giver ikke et billede af dette vindue.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Hent vinduet frem</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Vælg udsnit…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Hele vinduet</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Dækning</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Træk et udsnit i vinduet. Esc annullerer.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>Udsnittet ligger ikke i vinduet.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Læg vindue til side (overalt)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Vindue som billede i billede (overalt)</value></data>
 </root>

@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Cópia guardada: {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Abrir cópia…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>Este ficheiro não é uma cópia do GirAncora ou está danificado. Nada foi alterado.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Postas de lado</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Pôr de lado</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>Trazer todas de volta</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Posta de lado: {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>Não há aqui nenhuma janela com que isto funcione.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>Esta janela não pode ser posta de lado; provavelmente é executada como administrador.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Imagem na imagem</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Mostrar como imagem na imagem</value></data>
+  <data name="PipNone" xml:space="preserve"><value>Não há nenhuma janela aberta.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>O Windows não fornece uma imagem desta janela.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Trazer a janela para a frente</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Escolher um recorte…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Janela inteira</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Opacidade</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Marque um recorte na janela. Esc cancela.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>O recorte não está dentro da janela.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Pôr a janela de lado (em qualquer lugar)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Janela como imagem na imagem (em qualquer lugar)</value></data>
 </root>

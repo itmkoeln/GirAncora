@@ -130,6 +130,10 @@ Merkeze sağ tıkla: **Ekle > Sunucular** altında Uzak Masaüstü bağlantılar
 
 Her program sabit bir konumda açılabilir: seçtiğiniz monitörde yarı, çeyrek, üçte bir veya özel ölçüler. Öğenin özelliklerinden (sağ tıklama) ayarlayın ya da pencereyi yerleştirip **Geçerli pencere konumunu anımsa** seçeneğini kullanın. Bir **dizi** böylece tüm çalışma alanınızı tek tıklamayla geri getirir.
 
+**Kenara koyma:** `Ctrl+Alt+Shift+B` etkin pencereyi ekrandan ve görev çubuğundan kaldırır. **Mini araçlar** altındaki **Kenara konanlar** halkasında bir tıklamayla geri getirirsin; dock’taki programa tıklamak da aynı işi görür. GirAncora’dan çıkınca tüm pencereler kendiliğinden geri gelir.
+
+**Resim içinde resim:** `Ctrl+Alt+Shift+P` etkin pencereyi önde kalan küçük, canlı bir görüntü olarak gösterir; aynı anda birkaç tane de olur. Tıklama gerçek pencereyi getirir. Sürüklemek taşır, sağ alt köşe ya da fare tekerleği boyutu, `Ctrl` ile tekerlek opaklığı değiştirir. Sağ tıklayıp bir bölüm seçersin; orta fare düğmesi kapatır. Simge durumundaki pencere yeni görüntü vermez, ama üstü örtülü olabilir.
+
 ## Mini araçlar
 
 **Ekle > Mini araçlar** altında zamanlayıcı ve alarm, yapışkan notlar, renk seçici (tıklama `#RRGGBB`, Shift ile `rgb()` kopyalar) ve ekran cetveli (Boşluk döndürür) bulunur. Zamanlayıcılar bu bilgisayarda kalır. Müzik veya video çalarken ortada başlık ve düğmeler görünür.

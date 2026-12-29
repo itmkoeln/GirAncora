@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Säkerhetskopierat: {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Öppna säkerhetskopia…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>Filen är ingen säkerhetskopia från GirAncora eller är skadad. Inget har ändrats.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Undanlagt</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Lägg undan</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>Ta fram alla</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Undanlagt: {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>Det finns inget fönster här som det går med.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>Fönstret går inte att lägga undan; det körs troligen som administratör.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Bild i bild</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Visa som bild i bild</value></data>
+  <data name="PipNone" xml:space="preserve"><value>Inget fönster är öppet.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>Windows ger ingen bild av det här fönstret.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Ta fram fönstret</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Välj utsnitt…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Hela fönstret</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Täckning</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Dra ett utsnitt i fönstret. Esc avbryter.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>Utsnittet ligger inte i fönstret.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Lägg undan fönster (överallt)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Fönster som bild i bild (överallt)</value></data>
 </root>

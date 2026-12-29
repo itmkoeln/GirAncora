@@ -130,6 +130,10 @@ A **vista de servidores** (clique direito no centro > Adicionar > Mini ferrament
 
 Cada programa pode abrir numa posição fixa: metade, quarto, terço ou medidas próprias no monitor que escolher. Defina-a nas propriedades do item (clique direito), ou coloque a janela e escolha **Memorizar a posição atual da janela**. Uma **sequência** repõe assim todo o seu espaço de trabalho com um clique.
 
+**Pôr de lado:** `Ctrl+Alt+Shift+B` retira a janela ativa do ecrã e da barra de tarefas. No anel **Postas de lado** (em **Mini ferramentas**) recupera-a com um clique, tal como com um clique no programa no dock. Ao sair do GirAncora, todas as janelas voltam sozinhas.
+
+**Imagem na imagem:** `Ctrl+Alt+Shift+P` mostra a janela ativa como uma pequena imagem ao vivo que fica à frente; também várias ao mesmo tempo. Um clique traz a janela verdadeira. Arrastar move-a, o canto inferior direito ou a roda alteram o tamanho, `Ctrl` e a roda a opacidade. Com o botão direito escolhe um recorte; o botão do meio fecha-a. Uma janela minimizada não fornece imagem nova, mas pode estar tapada.
+
 ## Mini ferramentas
 
 Em **Adicionar > Mini ferramentas** encontra temporizador e alarme, notas autocolantes, um conta-gotas (clique copia `#RRGGBB`, com Shift `rgb()`) e uma régua de ecrã (Espaço roda-a). Os temporizadores ficam neste PC. Enquanto toca música ou um vídeo, o centro mostra o título e botões.

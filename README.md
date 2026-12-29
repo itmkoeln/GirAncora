@@ -130,6 +130,10 @@ Die **Server-Ansicht** (Rechtsklick auf die Mitte > Hinzufügen > Mini-Helfer) z
 
 Jedes Programm kann an einem festen Platz öffnen: Hälfte, Viertel, Drittel oder eigene Maße auf einem Monitor deiner Wahl. Einstellen unter **Rechtsklick > Eigenschaften**, oder das Fenster zurechtschieben und **Aktuellen Fensterplatz merken** wählen. Ein **Ablauf** stellt so mit einem Klick den ganzen Arbeitsplatz her.
 
+**Beiseitelegen:** `Strg+Alt+Umschalt+B` nimmt das aktive Fenster von Bildschirm und Taskleiste. Im Ring **Beiseitegelegt** (unter **Mini-Helfer**) holst du es mit einem Klick zurück, ebenso mit einem Klick auf das Programm im Dock. Beendest du GirAncora, kommen alle Fenster von selbst wieder.
+
+**Bild im Bild:** `Strg+Alt+Umschalt+P` zeigt das aktive Fenster als kleines, lebendes Bild, das vorn bleibt; mehrere gleichzeitig gehen auch. Ein Klick holt das echte Fenster. Ziehen verschiebt, an der Ecke unten rechts oder mit dem Mausrad änderst du die Größe, mit `Strg` und Mausrad die Deckkraft. Per Rechtsklick wählst du einen Ausschnitt; die mittlere Maustaste schließt. Ein minimiertes Fenster liefert kein neues Bild, es darf aber verdeckt sein.
+
 ## Mini-Helfer
 
 Unter **Hinzufügen > Mini-Helfer** findest du Timer und Wecker, Notizzettel, eine Farbpipette (Klick kopiert `#RRGGBB`, mit Umschalt `rgb()`) und ein Bildschirmlineal (Leertaste dreht). Timer bleiben auf diesem PC. Spielt Musik oder ein Video, zeigt die Mitte Titel und Tasten.

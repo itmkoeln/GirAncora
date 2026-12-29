@@ -1448,6 +1448,27 @@ $f = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HoverFan')); Bild 
 Hier | Out-Null; Druecken 'Passend'; $n = Hier; Bild 'ring-passend'; if ($n -notcontains 'Zeichen') { InsLog 'ring-passend'; Mangel "Der Ring schlägt das eben Gestartete nicht vor: $($n -join ', ')" } else { Write-Host 'OK: Jetzt passend' }
 Beenden; Get-Process charmap, notepad -ErrorAction Ignore | Stop-Process -Force; Lokal ''
 
+# Beiseitelegen (Kürzel, Beenden, Absturz) und Bild im Bild
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Beiseite"><Target>PutAside</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Start-Process charmap.exe; Start-Sleep 4; $cw = (Get-Process charmap | Where-Object MainWindowHandle -ne 0 | Select-Object -First 1).MainWindowHandle
+if (-not $cw) { Write-Host '::warning::Die Zeichentabelle ist nicht aufgegangen.' } else {
+    [Test.Maus]::SetForegroundWindow($cw) | Out-Null; Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x10, 0x42)); Start-Sleep 3; Bild 'beiseite-1'
+    if ([Test.Maus]::IsWindowVisible($cw)) { Mangel 'Strg+Alt+Umschalt+B legt das Fenster nicht beiseite.' } else { Write-Host 'OK: beiseitegelegt' }
+    Hier | Out-Null; Druecken 'Beiseite'; $n = Hier; Bild 'beiseite-2-ring'; InsLog 'beiseite-2-ring'; Write-Host "Beiseite: $($n -join ' | ')"
+    Start-Process (Resolve-Path $Exe) '--quit' -Wait; Start-Sleep 2; if (-not [Test.Maus]::IsWindowVisible($cw)) { Mangel 'Beim Beenden kommt das beiseitegelegte Fenster nicht zurück.' } else { Write-Host 'OK: zurück beim Beenden' }
+    Starten; [Test.Maus]::SetForegroundWindow($cw) | Out-Null; Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x10, 0x42)); Start-Sleep 3
+    Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force; Start-Sleep 2; Starten; Start-Sleep 2; if (-not [Test.Maus]::IsWindowVisible($cw)) { Mangel 'Nach einem Absturz bleibt das beiseitegelegte Fenster verschwunden.' } else { Write-Host 'OK: zurück nach Absturz' }
+    $titel = [Test.Maus]::TextIn($cw); [Test.Maus]::SetForegroundWindow($cw) | Out-Null; Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x10, 0x50)); Start-Sleep 3
+    $pip = [Windows.Automation.AutomationElement]::RootElement.FindAll('Children', [Windows.Automation.Condition]::TrueCondition) | Where-Object { $_.Current.Name -like "$(Text 'de' 'Pip'): *" } | Select-Object -First 1
+    Bild 'pip-1'; InsLog 'pip-1'; if (-not $pip) { Mangel 'Bild im Bild geht nicht auf.' } else {
+        $r = $pip.Current.BoundingRectangle; Write-Host "OK: Bild im Bild $($r.Width)x$($r.Height)"; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep -Milliseconds 500; [Test.Maus]::mouse_event(0x800, 0, 0, 120, 0); [Test.Maus]::mouse_event(0x800, 0, 0, 120, 0); Start-Sleep 1; Bild 'pip-2-groesser'
+        [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Bild 'pip-3-menue'; InsLog 'pip-3-menue'; $m = Ueberall (Text 'de' 'PipCrop')
+        if (-not $m) { Mangel 'Das Menü von Bild im Bild fehlt.' } else { Drauf $m; Start-Sleep 2; $e = [Test.Maus+RECT]::new(); [Test.Maus]::GetWindowRect($cw, [ref]$e) | Out-Null
+            [Test.Maus]::SetCursorPos($e.Left + 60, $e.Top + 120) | Out-Null; Start-Sleep -Milliseconds 300; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); foreach ($s in 1..10) { [Test.Maus]::SetCursorPos($e.Left + 60 + 18 * $s, $e.Top + 120 + 9 * $s) | Out-Null; Start-Sleep -Milliseconds 40 }; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2; Bild 'pip-4-ausschnitt'; InsLog 'pip-4-ausschnitt' }
+    }
+}
+Beenden; Get-Process charmap -ErrorAction Ignore | Stop-Process -Force; Lokal ''
+
 # Ringe: Meistbenutzt, Projekte, Lesezeichen (Vivaldi als JSON, Firefox als echte SQLite-Datei)
 Add-Type -Namespace Test -Name Lite -MemberDefinition @'
 [DllImport("winsqlite3.dll")] static extern int sqlite3_open(byte[] file, out IntPtr db);

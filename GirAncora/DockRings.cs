@@ -38,6 +38,7 @@ namespace GirAncora
             if (item.Kind != ItemKind.System) return false;
             if (Gadgets.Of(item.Target) is Gadget gadget && gadget.Ring != null)
             {
+                if (gadget.Action == Aside.Action) Aside.Ask(_workWindow);
                 if (gadget.Action == Suited.Action) Suited.Ask(AppWindows.ProgramOf(_workWindow));
                 if (gadget.Ready?.Invoke() == false) { RunDialog(gadget.Setup); if (gadget.Ready() == false) return true; }
                 ReadRing(gadget.Ring, found => { if (found.Count == 0) Helpers.Say(gadget.Empty?.Invoke() ?? L.T("RingEmpty"), 5); else ShowList(item.Name, found, gadget.Action); });
@@ -96,9 +97,9 @@ namespace GirAncora
         {
             if (Current.Kind == ItemKind.WindowList && Current.Data as string == MostUsed.Action)
                 AddEntry(L.T("MostUsedForget"), () => { MostUsed.Forget(item); Current.Children.Remove(item); if (Current.Children.Count == 0) GoBack(); else { Rebuild(); StartAnimation(); } });
+            if (Current.Kind == ItemKind.WindowList && Current.Data as string == Suited.Action) AddEntry(L.T("SuitedForget"), () => { Suited.Forget(item); Current.Children.Remove(item); if (Current.Children.Count == 0) GoBack(); else { Rebuild(); StartAnimation(); } });
             if (item.Kind != ItemKind.System) return;
             if (Gadgets.Of(item.Target)?.Setup is Action setup) AddEntry(L.T("GadgetSetup"), () => RunDialog(setup));
-            if (Current.Kind == ItemKind.WindowList && Current.Data as string == Suited.Action) AddEntry(L.T("SuitedForget"), () => { Suited.Forget(item); Current.Children.Remove(item); if (Current.Children.Count == 0) GoBack(); else { Rebuild(); StartAnimation(); } });
             if (item.Target == Suited.Action && Local.SuitedItems.Count > 0) AddEntry(L.T("MostUsedClear"), () => { Suited.Clear(); ShowHint(L.T("MostUsedCleared"), 2.5); });
             if (item.Target == MostUsed.Action && Local.ItemUses.Count > 0) AddEntry(L.T("MostUsedClear"), () => { MostUsed.Clear(); ShowHint(L.T("MostUsedCleared"), 2.5); });
             if (item.Target == Projects.Action)

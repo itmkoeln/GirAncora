@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Gesichert: {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Sicherung öffnen…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>Diese Datei ist keine Sicherung von GirAncora oder sie ist beschädigt. Es wurde nichts verändert.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Beiseitegelegt</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Beiseitelegen</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>Alle zurückholen</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Beiseitegelegt: {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>Hier ist gerade kein Fenster, mit dem das geht.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>Dieses Fenster lässt sich nicht beiseitelegen, vermutlich läuft es als Administrator.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Bild im Bild</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Als Bild im Bild zeigen</value></data>
+  <data name="PipNone" xml:space="preserve"><value>Es ist kein Fenster offen.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>Windows gibt von diesem Fenster kein Bild her.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Fenster nach vorn holen</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Ausschnitt wählen…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Ganzes Fenster</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Deckkraft</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Ausschnitt im Fenster aufziehen. Esc bricht ab.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>Der Ausschnitt liegt nicht im Fenster.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Fenster beiseitelegen (überall)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Fenster als Bild im Bild (überall)</value></data>
 </root>

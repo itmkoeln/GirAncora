@@ -1241,9 +1241,11 @@ namespace GirAncora
                     if (S.ShowPreviews && windows.Count > 1) foreach (AppWindow w in windows.Take(20)) w.Preview = WindowPreview.Capture(w.Handle, 320);
                 }
                 catch (Exception ex) { Debug.WriteLine(ex.Message); } // dann eben neu starten
+                IntPtr aside = windows.Count == 0 ? Aside.Of(item) : IntPtr.Zero;
                 Post(() =>
                 {
-                    if (windows.Count == 0) Launch(item, false);
+                    if (aside != IntPtr.Zero) { AppWindows.Activate(aside); AfterLaunch(null); }
+                    else if (windows.Count == 0) Launch(item, false);
                     else if (windows.Count == 1) { AppWindows.Activate(windows[0].Handle); AfterLaunch(null); }
                     else ShowWindows(item, windows);
                 });
@@ -2652,6 +2654,7 @@ namespace GirAncora
                 case ItemKind.System when item.Target == Helpers.Weather: DrawWeatherTile(g, box, opacity); return true;
                 case ItemKind.System when item.Target == Helpers.Calendar: DrawCalendarTile(g, box, opacity); return true;
                 case ItemKind.Answer when item.Data is QuickTask: SystemIcons.Draw(g, Helpers.Tasks, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
+                case ItemKind.Answer when item.Data is SearchAction own && own.Glyph == null && own.Emoji == null: return false; // Symbol des Programms
                 case ItemKind.Answer when item.Data is SearchAction found:
                     if (found.Emoji == null) SystemIcons.Draw(g, found.Glyph, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity);
                     else
@@ -3624,7 +3627,12 @@ namespace GirAncora
         /// <summary>Fenster auf einen anderen Monitor schieben.</summary>
         private void AddMoveEntries(IntPtr window)
         {
-            if (Screen.AllScreens.Length < 2) return;
+            if (Native.IsWindowVisible(window))
+            {
+                AddEntry(L.T("AsidePut"), () => { string said = Aside.Put(window); if (said != null) ShowHint(said, 3); RefreshRing(); });
+                AddEntry(L.T("PipMenu"), () => { string said = Pip.Open(window); if (said != null) ShowHint(said, 4); });
+            }
+            if (Screen.AllScreens.Length < 2 || !Native.IsWindowVisible(window)) return;
             string now = Screen.FromHandle(window).DeviceName;
             ToolStripMenuItem move = AddSubmenu(L.T("MoveWindow"));
             foreach (Screen s in WindowPlacer.Screens()) { int to = Monitors.NumberOf(s); move.DropDownItems.Add(Entry(Monitors.Describe(s), () => WindowPlacer.MoveTo(window, to), s.DeviceName == now, s.DeviceName != now)); }

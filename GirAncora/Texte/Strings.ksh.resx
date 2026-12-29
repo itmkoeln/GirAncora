@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Jesichert: {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Sicherung opmaache…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>Die Datei es kein Sicherung vun GirAncora oder se es kapott. Et wood nix verändert.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Op Sick jelaat</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Op Sick läje</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>All widder holle</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Op Sick jelaat: {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>He es jrad kei Finster, met däm dat jeiht.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>Dat Finster löht sich nit op Sick läje, wahrscheinlich läuf et als Administrator.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Beld em Beld</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Als Beld em Beld zeije</value></data>
+  <data name="PipNone" xml:space="preserve"><value>Et es kei Finster op.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>Windows jitt vun däm Finster kei Beld her.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Finster noh vürre holle</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Usschnedd wähle…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Et janze Finster</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Deckkraff</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Usschnedd em Finster optrecke. Esc brich av.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>Dä Usschnedd litt nit em Finster.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Finster op Sick läje (üvverall)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Finster als Beld em Beld (üvverall)</value></data>
 </root>

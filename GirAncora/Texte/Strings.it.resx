@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Backup creato: {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Apri backup…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>Questo file non è un backup di GirAncora o è danneggiato. Non è stato modificato nulla.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Messe da parte</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Metti da parte</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>Riprendi tutte</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Messa da parte: {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>Non c’è una finestra con cui sia possibile.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>Questa finestra non si può mettere da parte; probabilmente è in esecuzione come amministratore.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Immagine nell’immagine</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Mostra come immagine nell’immagine</value></data>
+  <data name="PipNone" xml:space="preserve"><value>Nessuna finestra è aperta.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>Windows non fornisce un’immagine di questa finestra.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Porta in primo piano la finestra</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Scegli un ritaglio…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Finestra intera</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Opacità</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Trascina un ritaglio nella finestra. Esc annulla.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>Il ritaglio non è nella finestra.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Metti da parte la finestra (ovunque)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Finestra come immagine nell’immagine (ovunque)</value></data>
 </root>

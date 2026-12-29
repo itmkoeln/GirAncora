@@ -130,6 +130,10 @@ La **vista server** (clic destro sul centro > Aggiungi > Mini strumenti) mostra 
 
 Ogni programma può aprirsi in una posizione fissa: metà, quarto, terzo o misure personalizzate sul monitor scelto. Si imposta nelle proprietà della voce (clic destro), oppure disponi la finestra e scegli **Ricorda la posizione attuale della finestra**. Una **sequenza** ripristina così tutto il tuo spazio di lavoro con un clic.
 
+**Mettere da parte:** `Ctrl+Alt+Maiusc+B` toglie la finestra attiva dallo schermo e dalla barra delle applicazioni. Nell’anello **Messe da parte** (in **Mini strumenti**) la riprendi con un clic, come anche con un clic sul programma nel dock. Quando chiudi GirAncora, tutte le finestre tornano da sole.
+
+**Immagine nell’immagine:** `Ctrl+Alt+Maiusc+P` mostra la finestra attiva come piccola immagine dal vivo che resta in primo piano; anche più di una insieme. Un clic porta la finestra vera. Trascinando la sposti, con l’angolo in basso a destra o la rotella cambi la dimensione, con `Ctrl` e la rotella l’opacità. Con il clic destro scegli un ritaglio; il tasto centrale la chiude. Una finestra ridotta a icona non dà immagini nuove, ma può essere coperta.
+
 ## Mini strumenti
 
 In **Aggiungi > Mini strumenti** trovi timer e sveglia, note adesive, un contagocce (clic copia `#RRGGBB`, con Maiusc `rgb()`) e un righello per lo schermo (Spazio lo ruota). I timer restano su questo PC. Durante la riproduzione di musica o video, il centro mostra titolo e pulsanti.

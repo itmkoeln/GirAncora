@@ -130,6 +130,10 @@ The **server view** (right-click the center > Add > Mini tools) shows all server
 
 Every program can open in a fixed position: half, quarter, third or a custom size on the monitor you choose. Set it under **Right-click > Properties**, or arrange the window and choose **Remember current window position**. A **sequence** then restores your whole workspace with one click.
 
+**Putting aside:** `Ctrl+Alt+Shift+B` takes the active window off the screen and the taskbar. In the ring **Put aside** (under **Mini tools**) a click brings it back, as does a click on the program in the dock. When you quit GirAncora, all windows return by themselves.
+
+**Picture-in-picture:** `Ctrl+Alt+Shift+P` shows the active window as a small live picture that stays in front; several at once work too. A click brings the real window. Dragging moves it, the bottom right corner or the mouse wheel changes the size, `Ctrl` and the wheel the opacity. Right-click to choose a section; the middle mouse button closes it. A minimized window provides no new picture, but it may be covered.
+
 ## Mini tools
 
 Under **Add > Mini tools** you will find a timer and alarm, sticky notes, a color picker (click copies `#RRGGBB`, with Shift `rgb()`) and a screen ruler (Space turns it). Timers stay on this PC. While music or a video is playing, the center shows the title and buttons.

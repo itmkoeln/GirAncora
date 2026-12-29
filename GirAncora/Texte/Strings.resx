@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Backed up: {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Open backup…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>This file is not a GirAncora backup or it is damaged. Nothing was changed.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Put aside</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Put aside</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>Bring all back</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Put aside: {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>There is no window here that this works with.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>This window cannot be put aside; it probably runs as administrator.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Picture-in-picture</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Show as picture-in-picture</value></data>
+  <data name="PipNone" xml:space="preserve"><value>No window is open.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>Windows does not provide a picture of this window.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Bring window to front</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Choose a section…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Whole window</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Opacity</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Drag a section inside the window. Esc cancels.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>The section is not inside the window.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Put window aside (anywhere)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Window as picture-in-picture (anywhere)</value></data>
 </root>

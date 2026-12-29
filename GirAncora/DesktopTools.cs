@@ -47,6 +47,18 @@ namespace GirAncora
             catch (System.ComponentModel.Win32Exception) { _busy = false; } // gesperrter Bildschirm: nichts aufzunehmen
         }
 
+        /// <summary>Nur das Rechteck in Bildschirmkoordinaten; leer nach Abbruch.</summary>
+        public static void PickArea(string hint, Action<Rectangle> done)
+        {
+            if (_busy) { done(Rectangle.Empty); return; }
+            _busy = true;
+            try { new RegionForm(hint, null) { _area = done }.Show(); }
+            catch (System.ComponentModel.Win32Exception) { _busy = false; done(Rectangle.Empty); }
+        }
+
+        private Action<Rectangle> _area;
+        private Rectangle _chosen;
+
         private RegionForm(string hint, Action<Bitmap> done)
         {
             _hint = hint; _done = done;
@@ -56,7 +68,7 @@ namespace GirAncora
             Text = hint; AccessibleName = hint;
             AutoScaleMode = AutoScaleMode.None; FormBorderStyle = FormBorderStyle.None; ShowInTaskbar = false; TopMost = true; StartPosition = FormStartPosition.Manual;
             Bounds = all; DoubleBuffered = true; KeyPreview = true; Cursor = Cursors.Cross;
-            FormClosed += (s, e) => { _busy = false; _screen.Dispose(); Dispose(); };
+            FormClosed += (s, e) => { _busy = false; _screen.Dispose(); Dispose(); _area?.Invoke(_chosen); };
             Shown += (s, e) => { Bounds = all; Native.ForceForeground(Handle); };
         }
 
@@ -89,6 +101,7 @@ namespace GirAncora
             if (_from == null) return;
             var area = Rectangle.Intersect(_now, new Rectangle(Point.Empty, _screen.Size));
             if (area.Width < 6 || area.Height < 6) { _from = null; _now = Rectangle.Empty; Invalidate(); return; }
+            if (_area != null) { _chosen = area; _chosen.Offset(Location); Close(); return; }
             Bitmap part = _screen.Clone(area, PixelFormat.Format32bppArgb);
             Close();
             _done(part);

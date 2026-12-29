@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Utworzono kopię: {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Otwórz kopię…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>Ten plik nie jest kopią GirAncora lub jest uszkodzony. Nic nie zmieniono.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Odłożone na bok</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Odłóż na bok</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>Przywróć wszystkie</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Odłożono: {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>Nie ma tu okna, z którym to działa.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>Tego okna nie można odłożyć; prawdopodobnie działa jako administrator.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Obraz w obrazie</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Pokaż jako obraz w obrazie</value></data>
+  <data name="PipNone" xml:space="preserve"><value>Żadne okno nie jest otwarte.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>Windows nie udostępnia obrazu tego okna.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Przywołaj okno na wierzch</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Wybierz wycinek…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Całe okno</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Krycie</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Zaznacz wycinek w oknie. Esc anuluje.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>Wycinek nie leży w oknie.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Odłóż okno na bok (wszędzie)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Okno jako obraz w obrazie (wszędzie)</value></data>
 </root>

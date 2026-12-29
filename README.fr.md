@@ -128,6 +128,10 @@ La **vue des serveurs** (clic droit sur le centre > Ajouter > Mini-outils) montr
 
 Chaque programme peut s’ouvrir à un endroit fixe : moitié, quart, tiers ou taille personnalisée sur l’écran de votre choix. Réglez-le sous **Clic droit > Propriétés**, ou placez la fenêtre et choisissez **Mémoriser la position actuelle de la fenêtre**. Une **séquence** rétablit ensuite tout votre espace de travail en un clic.
 
+**Mettre de côté :** `Ctrl+Alt+Maj+B` retire la fenêtre active de l’écran et de la barre des tâches. Dans l’anneau **Mises de côté** (sous **Mini-outils**), un clic la ramène, tout comme un clic sur le programme dans le dock. Quand vous quittez GirAncora, toutes les fenêtres reviennent d’elles-mêmes.
+
+**Image dans l’image :** `Ctrl+Alt+Maj+P` affiche la fenêtre active en petite image vivante qui reste au premier plan ; plusieurs à la fois sont possibles. Un clic ramène la vraie fenêtre. Glisser la déplace, le coin inférieur droit ou la molette change la taille, `Ctrl` et la molette l’opacité. Un clic droit permet de choisir une zone ; le bouton central la ferme. Une fenêtre réduite ne fournit plus d’image, mais elle peut être recouverte.
+
 ## Mini-outils
 
 Sous **Ajouter > Mini-outils**, vous trouvez un minuteur et un réveil, des pense-bêtes, une pipette à couleurs (un clic copie `#RRGGBB`, avec Maj `rgb()`) et une règle d’écran (Espace la tourne). Les minuteurs restent sur ce PC. Pendant la lecture de musique ou d’une vidéo, le centre affiche le titre et des boutons.

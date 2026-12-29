@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Copia guardada: {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Abrir copia…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>Este archivo no es una copia de GirAncora o está dañado. No se ha cambiado nada.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Apartadas</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Apartar</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>Recuperar todas</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Apartada: {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>Aquí no hay ninguna ventana con la que funcione.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>Esta ventana no se puede apartar; probablemente se ejecuta como administrador.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Imagen en imagen</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Mostrar como imagen en imagen</value></data>
+  <data name="PipNone" xml:space="preserve"><value>No hay ninguna ventana abierta.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>Windows no facilita una imagen de esta ventana.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Traer la ventana al frente</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Elegir un recorte…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Ventana completa</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Opacidad</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Marca un recorte en la ventana. Esc cancela.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>El recorte no está dentro de la ventana.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Apartar la ventana (en cualquier lugar)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Ventana como imagen en imagen (en cualquier lugar)</value></data>
 </root>

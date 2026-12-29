@@ -1902,4 +1902,22 @@
   <data name="ProfBackupDone" xml:space="preserve"><value>Back-up gemaakt: {0}</value></data>
   <data name="ProfRestore" xml:space="preserve"><value>Back-up openen…</value></data>
   <data name="ProfBackupBad" xml:space="preserve"><value>Dit bestand is geen back-up van GirAncora of het is beschadigd. Er is niets veranderd.</value></data>
+  <data name="Aside" xml:space="preserve"><value>Opzijgelegd</value></data>
+  <data name="AsidePut" xml:space="preserve"><value>Opzijleggen</value></data>
+  <data name="AsideAll" xml:space="preserve"><value>Alles terughalen</value></data>
+  <data name="AsideDone" xml:space="preserve"><value>Opzijgelegd: {0}</value></data>
+  <data name="AsideNone" xml:space="preserve"><value>Er is hier geen venster waarmee dit kan.</value></data>
+  <data name="AsideFailed" xml:space="preserve"><value>Dit venster kan niet opzij worden gelegd; waarschijnlijk draait het als administrator.</value></data>
+  <data name="Pip" xml:space="preserve"><value>Beeld-in-beeld</value></data>
+  <data name="PipMenu" xml:space="preserve"><value>Als beeld-in-beeld tonen</value></data>
+  <data name="PipNone" xml:space="preserve"><value>Er is geen venster open.</value></data>
+  <data name="PipFailed" xml:space="preserve"><value>Windows geeft geen beeld van dit venster.</value></data>
+  <data name="PipShow" xml:space="preserve"><value>Venster naar voren halen</value></data>
+  <data name="PipCrop" xml:space="preserve"><value>Uitsnede kiezen…</value></data>
+  <data name="PipWhole" xml:space="preserve"><value>Hele venster</value></data>
+  <data name="PipOpacity" xml:space="preserve"><value>Dekking</value></data>
+  <data name="PipCropHint" xml:space="preserve"><value>Sleep een uitsnede in het venster. Esc annuleert.</value></data>
+  <data name="PipCropOutside" xml:space="preserve"><value>De uitsnede ligt niet in het venster.</value></data>
+  <data name="ActionAside" xml:space="preserve"><value>Venster opzijleggen (overal)</value></data>
+  <data name="ActionPip" xml:space="preserve"><value>Venster als beeld-in-beeld (overal)</value></data>
 </root>
