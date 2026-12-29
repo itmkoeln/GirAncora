@@ -18,7 +18,7 @@ Bu kılavuzda **{{SettingsMenu}} > {{PageControl}}** gibi mavi başvurular doğr
 
 ### Dock görünmüyor
 
-Büyük olasılıkla başka bir program aynı kısayolu kullanıyor. Saatin yanındaki bildirim alanında bulunan simgeye tıklayın ve **{{SettingsMenu}} > {{PageShortcuts}}** altında başka bir kısayol seçin.
+Büyük olasılıkla başka bir program aynı kısayolu kullanıyor. Saatin yanındaki bildirim alanında bulunan simgeye tıklayın ve **{{SettingsMenu}} > {{PageControl}} > {{PageShortcuts}}** altında başka bir kısayol seçin.
 
 ### Bir simge kayboldu
 

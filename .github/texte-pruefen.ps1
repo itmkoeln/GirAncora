@@ -36,7 +36,7 @@ foreach ($sprache in 'de', 'en', 'es', 'fr', 'it', 'pt', 'tr') {
     $kopf = $texte['SettingsMenu'].TrimEnd([char]0x2026) + ' > '
     foreach ($m in [regex]::Matches($readme, '\*\*([^*\n]+)\*\*')) {
         $ziel = $m.Groups[1].Value
-        if ($ziel.StartsWith($kopf) -and $ziel.Substring($kopf.Length) -notin ($seiten | ForEach-Object { $texte[$_] })) { $fehler += "README ($sprache): die Seite '$ziel' gibt es nicht" }
+        if ($ziel.StartsWith($kopf) -and ($ziel.Substring($kopf.Length) -split ' > ' | Where-Object { $_ -notin ($seiten | ForEach-Object { $texte[$_] }) })) { $fehler += "README ($sprache): die Seite '$ziel' gibt es nicht" }
     }
 }
 if (@($kapitel.Values | Sort-Object -Unique).Count -ne 1) { $fehler += "Die READMEs haben verschieden viele Kapitel: $(($kapitel.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join ', ')" }

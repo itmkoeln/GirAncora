@@ -831,7 +831,7 @@ $ui = Oberflaeche; $r = $ui.Current.BoundingRectangle; [Test.Maus]::SetCursorPos
 [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Bild 'monitor-3-menue'; [System.Windows.Forms.SendKeys]::SendWait('{HOME}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{ENTER}'); Start-Sleep 3
 $f = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle'))
 if ($f -eq [IntPtr]::Zero) { Bild 'monitor-4-fehlt'; InsLog 'monitor-4-fehlt'; Mangel 'Die Einstellungen gehen bei verteilten Docks nicht auf.' } else {
-    Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($f)) (Text 'de' 'PageMonitors')); Pruefen 'monitor-4-einstellungen'; InsLog 'monitor-4-einstellungen'; Tippen '{ENTER}'; Start-Sleep 2
+    Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($f)) (Text 'de' 'PageLayout')); Pruefen 'monitor-4-einstellungen'; InsLog 'monitor-4-einstellungen'; Tippen '{ENTER}'; Start-Sleep 2
     $stand = Get-Content (Join-Path $lokal 'Local.xml') -Raw; if ($stand -notmatch '<Monitors>Chosen' -or $stand -notmatch 'Dock="m"') { Mangel 'Die Monitor-Einstellungen gehen beim Speichern verloren.' } else { Write-Host 'OK: Monitor-Einstellungen' } }
 Beenden
 
@@ -1030,7 +1030,7 @@ Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Lan
 Starten; Start-Sleep 5; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 2; Pruefen 'stimmung-1'; InsLog 'stimmung-1'
 $bild = (Get-ItemProperty 'HKCU:\Control Panel\Desktop').WallPaper; Write-Host "Hintergrundbild: $bild ($schluessel)"; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 6 | Write-Host
 $b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($mitteX, ($mitteY - 78), 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); Write-Host "Nachts: $($c.R) $($c.G) $($c.B)"
-Menue 4; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle')); if ($h -ne [IntPtr]::Zero) { Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'PageMood')); Pruefen 'stimmung-2'; InsLog 'stimmung-2'; Zu } else { Mangel 'Die Einstellungen gehen nicht auf (Stimmung).' }
+Menue 4; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle')); if ($h -ne [IntPtr]::Zero) { Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'PageLook')); Pruefen 'stimmung-2'; InsLog 'stimmung-2'; Zu } else { Mangel 'Die Einstellungen gehen nicht auf (Stimmung).' }
 if (-not $schluessel) { Write-Host '::warning::Der Bildschirm hat hier keine Kennung, Hintergrundbild ungeprüft.' } elseif ($bild -notmatch 'nacht\.png|TranscodedWallpaper') { Mangel "Das Hintergrundbild für die Nacht wird nicht gesetzt: $bild" } else { Write-Host 'OK: Hintergrundbild' }
 Beenden
 
@@ -1076,7 +1076,7 @@ Klick (Eintrag 'Kalender'); Start-Sleep 3; $h = [Test.Maus]::FindWindow([NullStr
 $t = if ($h -ne [IntPtr]::Zero) { @([Windows.Automation.AutomationElement]::FromHandle($h).FindAll('Descendants', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }) -join ' | ' } else { '' }; Write-Host "Kalender: $t"
 if ($t -notmatch 'Anna Beispiel wird 40') { Mangel 'Der Geburtstag fehlt im Kalender.' } else { Write-Host 'OK: Geburtstag' }
 if ($h -ne [IntPtr]::Zero) { [Test.Maus]::SendMessage($h, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
-Menue 5; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle')); if ($h -ne [IntPtr]::Zero) { Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'PageReminders')); Pruefen 'erinnern-3'; InsLog 'erinnern-3'; Zu }
+Menue 5; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle')); if ($h -ne [IntPtr]::Zero) { Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'PageAgenda')); Pruefen 'erinnern-3'; InsLog 'erinnern-3'; Zu }
 Beenden; $l = ([xml](Get-Content (Join-Path $lokal 'Local.xml') -Raw)).LocalState; $f = @($l.Breaks.SchoolBreak); Write-Host "Ferien $($l.BreaksFor): $(($f | ForEach-Object { "$($_.Name) $($_.From.Substring(0, 10))" }) -join ', ')"
 if ($f.Count -eq 0) { Write-Host '::warning::Die Ferienquelle hat nicht geantwortet, Schulferien ungeprüft.' } elseif ($f.Count -lt 3 -or $l.BreaksFor -ne 'HH') { Mangel 'Die Schulferien für Hamburg stimmen nicht.' } else { Write-Host 'OK: Schulferien' }
 try {
@@ -1115,6 +1115,11 @@ Form '<Design>Win95</Design><PlainWindows>true</PlainWindows>'; Menue 5; Start-S
 # Startbild, Überblenden und Bewegung unter dem Zeiger
 Form '<Design>Steampunk</Design><Splash>true</Splash><StartSound>true</StartSound><DesignFade>true</DesignFade><HoverMotion>Turn</HoverMotion>'; Start-Sleep 3; Hier | Out-Null; Pruefen 'start-1-nach-bild'; InsLog 'start-1-nach-bild'
 [Test.Maus]::SetCursorPos($mitteX, $mitteY - 100) | Out-Null; Start-Sleep -Milliseconds 250; Pruefen 'start-2-bewegung'; InsLog 'start-2-bewegung'; Beenden
+
+# Einstellungen: Übersicht und Vorschau am Dock
+Form '<Design>Flat</Design><IconSize>70</IconSize>'; Menue 5; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'SettingsTitle')))
+Klick (Knopf $w (Text 'de' 'PageOverview')); Start-Sleep 1; Pruefen 'uebersicht-1'; InsLog 'uebersicht-1'
+Klick (Knopf $w (Text 'de' 'PreviewStart')); Start-Sleep 1; Pruefen 'uebersicht-2-vorschau'; Klick (Knopf $w (Text 'de' 'PreviewBefore')); Start-Sleep 1; Tippen '{ESC}'; Start-Sleep 1; Pruefen 'uebersicht-3-zu'; Beenden
 
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'

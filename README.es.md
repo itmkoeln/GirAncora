@@ -33,7 +33,7 @@ El nombre une las palabras italianas *giro* (círculo) y *ancora* (ancla); «gir
 | Clic derecho | Menú con todas las funciones |
 | Ctrl+Mayús+E, Ctrl+Mayús+Supr | Editar, quitar |
 
-Todas las teclas se pueden cambiar en **Configuración > Atajos**. El dock se inicia con Windows, aparece en su última posición y permanece, a elección, en primer plano o al fondo, detrás de las ventanas y delante del escritorio. Se cambia con un clic derecho o en **Control**.
+Todas las teclas se pueden cambiar en **Configuración > Control > Atajos**. El dock se inicia con Windows, aparece en su última posición y permanece, a elección, en primer plano o al fondo, detrás de las ventanas y delante del escritorio. Se cambia con un clic derecho o en **Control**.
 
 ## Buscar, calcular, convertir
 
@@ -47,7 +47,7 @@ Un icono no tiene que estar siempre: **clic derecho > Mostrar solo cuando…** l
 
 ## Varios monitores
 
-En **Configuración > Monitores** eliges entre un dock de movimiento libre, uno en cada monitor o solo en los monitores elegidos. Para cada monitor eliges el dock: el mismo en todos o distintos. Crea más docks con un clic derecho en el centro, en **Docks**.
+En **Configuración > Disposición > Monitores** eliges entre un dock de movimiento libre, uno en cada monitor o solo en los monitores elegidos. Para cada monitor eliges el dock: el mismo en todos o distintos. Crea más docks con un clic derecho en el centro, en **Docks**.
 
 - Si desconectas un monitor, su dock pasa al monitor principal y vuelve al conectarlo.
 - **Combinación:** escríbela o elígela de izquierda a derecha, por ejemplo `1/2` para dos, `1/2/1` para tres o `1/2/3/4` para cuatro monitores. `0` significa sin dock, `a` automático según condiciones. GirAncora crea los docks que falten.
@@ -121,7 +121,7 @@ Para archivos están la **Bandeja** (arrastra archivos y carpetas a ella y luego
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.
 
-En **Configuración > Recordatorios** puedes añadir: **avisos oficiales de tiempo severo** del servicio meteorológico alemán (solo Alemania, nivel ajustable), **festivos** de los 16 estados alemanes, **vacaciones escolares** y **cumpleaños**, también desde un archivo .vcf. Una **cuenta atrás** de las mini herramientas cuenta los días hasta una fecha. GirAncora también avisa cuando Windows quiere reiniciarse por actualizaciones o la unidad de copia lleva mucho sin conectarse (clic derecho en la unidad).
+En **Configuración > Tiempo, calendario > Recordatorios** puedes añadir: **avisos oficiales de tiempo severo** del servicio meteorológico alemán (solo Alemania, nivel ajustable), **festivos** de los 16 estados alemanes, **vacaciones escolares** y **cumpleaños**, también desde un archivo .vcf. Una **cuenta atrás** de las mini herramientas cuenta los días hasta una fecha. GirAncora también avisa cuando Windows quiere reiniciarse por actualizaciones o la unidad de copia lleva mucho sin conectarse (clic derecho en la unidad).
 
 ## Notas adhesivas
 
@@ -155,7 +155,7 @@ Añade el icono **Tareas** en **Añadir > Mini herramientas**. Muestra cuántas 
 
 ## Extras
 
-Los puntos muestran qué programas están abiertos. En **Configuración > Extras** puedes activar hora, fecha, batería, red, volumen, vistas previas de ventanas y mando, y en **Control** el gesto con el botón central pulsado. Los números en el icono muestran las ventanas abiertas y los mensajes no leídos, si el programa los indica en el título de la ventana. El tacto, el lápiz y los lectores de pantalla funcionan sin configurar nada.
+Los puntos muestran qué programas están abiertos. En **Configuración > Funciones > Extras** puedes activar hora, fecha, batería, red, volumen, vistas previas de ventanas y mando, y en **Control** el gesto con el botón central pulsado. Los números en el icono muestran las ventanas abiertas y los mensajes no leídos, si el programa los indica en el título de la ventana. El tacto, el lápiz y los lectores de pantalla funcionan sin configurar nada.
 
 **Desactivar funciones:** en **Configuración > Funciones** apagas áreas enteras, por ejemplo el tiempo o los diseños de ventanas. Desaparecen del dock, los menús y la configuración; no se borra nada.
 
@@ -173,11 +173,13 @@ En **Configuración > Apariencia** eliges uno de los 72 diseños, entre ellos cr
 
 También hay estilos de Linux y Unix (GNOME, KDE, COSMIC, CDE, IRIX), más clásicos y materiales como madera, cuero, papel, latón, vinilo o monitor de tubo. **Las ventanas y los menús acompañan:** barra de título, botones, casillas y campos se ven como en la época del diseño. Para dejarlos como siempre, activa **Mantener modernas las ventanas y menús**. Todo está dibujado desde cero, sin imágenes ni logotipos de los fabricantes.
 
-**Viaje en el tiempo**, en la galería, te lleva de 1985 a hoy con un control deslizante; el dock muestra cada diseño al momento. En **Configuración > Animaciones** puedes añadir una imagen de inicio, un fundido al cambiar de diseño e iconos que se menean, saltan o giran bajo el puntero. La melodía de inicio está en **Configuración > Ambiente**. De fábrica todo está desactivado.
+**Viaje en el tiempo**, en la galería, te lleva de 1985 a hoy con un control deslizante; el dock muestra cada diseño al momento. En **Configuración > Animaciones** puedes añadir una imagen de inicio, un fundido al cambiar de diseño e iconos que se menean, saltan o giran bajo el puntero. La melodía de inicio está en **Configuración > Apariencia > Ambiente**. De fábrica todo está desactivado.
+
+En la **Configuración**, la página **Resumen** está arriba del todo: tus favoritos, los ajustes que cambiaste por última vez y todo lo que se aparta del valor de fábrica. Con el clic derecho guardas un ajuste como favorito o restableces solo ese. Con **Ver en el dock** comparas antes y después, antes de pulsar Aceptar.
 
 En la galería, con **Nuevo diseño** creas el tuyo: toma uno existente como plantilla y cambia colores, borde, brillo y la forma de los iconos (círculo, redondeado, cuadrado). El dock muestra cada cambio al instante. Los diseños propios se comparten como archivo `.girdesign`, que solo contiene nombre, números y colores.
 
-En **Configuración > Ambiente**, el dock cambia de diseño por la noche (tras la puesta de sol, a horas fijas o junto con Windows) y, si quieres, también el fondo de cada monitor. Allí activas además sonidos suaves y adornos para estaciones y ocasiones como carnaval, Pascua, Halloween o Navidad. De fábrica todo está desactivado.
+En **Configuración > Apariencia > Ambiente**, el dock cambia de diseño por la noche (tras la puesta de sol, a horas fijas o junto con Windows) y, si quieres, también el fondo de cada monitor. Allí activas además sonidos suaves y adornos para estaciones y ocasiones como carnaval, Pascua, Halloween o Navidad. De fábrica todo está desactivado.
 
 ## Idiomas
 

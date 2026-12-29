@@ -18,7 +18,7 @@ Dans ce manuel, les renvois bleus comme **{{SettingsMenu}} > {{PageControl}}** m
 
 ### Le dock n’apparaît pas
 
-Un autre programme utilise sans doute le même raccourci. Cliquez sur l’icône de la zone de notification, près de l’horloge, et choisissez-en un autre sous **{{SettingsMenu}} > {{PageShortcuts}}**.
+Un autre programme utilise sans doute le même raccourci. Cliquez sur l’icône de la zone de notification, près de l’horloge, et choisissez-en un autre sous **{{SettingsMenu}} > {{PageControl}} > {{PageShortcuts}}**.
 
 ### Une icône a disparu
 

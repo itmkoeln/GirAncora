@@ -18,7 +18,7 @@ In this manual, blue references such as **{{SettingsMenu}} > {{PageControl}}** t
 
 ### The dock does not appear
 
-Another program is probably using the same shortcut. Click the icon in the notification area next to the clock and choose a different one under **{{SettingsMenu}} > {{PageShortcuts}}**.
+Another program is probably using the same shortcut. Click the icon in the notification area next to the clock and choose a different one under **{{SettingsMenu}} > {{PageControl}} > {{PageShortcuts}}**.
 
 ### An icon has disappeared
 

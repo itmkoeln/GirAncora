@@ -115,17 +115,49 @@ namespace GirAncora
     {
         private readonly CheckedListBox _list = new CheckedListBox { Width = 380, Height = 268, CheckOnClick = true, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle };
         private readonly List<string> _actions;
-        public List<DockItem> Chosen => _list.CheckedIndices.Cast<int>().Select(i => SystemActions.Item(_actions[i])).ToList();
+        private readonly Dictionary<string, CheckBox> _boxes;
+        public List<DockItem> Chosen => _boxes != null ? _actions.Where(a => _boxes.TryGetValue(a, out CheckBox b) && b.Checked).Select(SystemActions.Item).ToList() : _list.CheckedIndices.Cast<int>().Select(i => SystemActions.Item(_actions[i])).ToList();
+
+        /// <summary>Mini-Helfer nach Aufgabe geordnet; was hier fehlt, käme unter die letzte Gruppe.</summary>
+        private static (string Title, string[] Actions)[] Groups()
+        {
+            return new[]
+            {
+                (L.T("GroupTime"), new[] { Helpers.Timer, Helpers.Calendar, Helpers.Tasks, Countdown.Empty, WorldClock.Action, Pomodoro.Action, Quiet.Action }),
+                (L.T("GroupFiles"), new[] { Helpers.Notes, Shelf.Action, DownloadList.Action, Projects.Action, Bookmarks.Action, MostUsed.Action, Printers.Default, Helpers.Drives }),
+                (L.T("GroupScreen"), new[] { Helpers.Picker, Helpers.Ruler, WindowSwap.Action, ScreenDimmer.Action, Brightness.Action }),
+                (L.T("GroupDisplays"), new[] { Helpers.Weather, SysLoad.Action, Batteries.Action, Helpers.ServerView })
+            };
+        }
+
+        private Control GroupedList()
+        {
+            var page = new Panel { Width = 400, Height = 400, AutoScroll = true };
+            var rows = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Location = System.Drawing.Point.Empty };
+            (string Title, string[] Actions)[] groups = Groups();
+            var placed = new HashSet<string>(groups.SelectMany(g => g.Actions));
+            foreach ((string title, string[] actions) in groups)
+            {
+                List<string> here = _actions.Where(a => actions.Contains(a) || title == groups[^1].Title && !placed.Contains(a)).OrderBy(a => { int i = Array.IndexOf(actions, a); return i < 0 ? 99 : i; }).ToList();
+                if (here.Count == 0) continue;
+                rows.Controls.Add(Dialogs.Heading(title));
+                foreach (string a in here) rows.Controls.Add(_boxes[a] = new Toggle { Text = SystemActions.Name(a), AutoSize = true, Margin = new Padding(6, 2, 3, 2) });
+            }
+            page.Controls.Add(rows);
+            return page;
+        }
+
 
         public SystemActionsForm(ICollection<string> existing, bool helpers = false)
         {
             Dialogs.Setup(this, helpers ? L.T("HelpersTitle") : L.T("SystemTitle"));
             SuspendLayout();
             _actions = (helpers ? Helpers.All : SystemActions.All).Where(a => !existing.Contains(a) && !Policy.Current.IsOff(Policy.SystemPrefix + a) && !Features.Hides(new DockItem { Kind = ItemKind.System, Target = a }) && !(a == Helpers.Weather && Policy.Current.IsOff(Policy.Weather)) && !(a == Helpers.Calendar && Policy.Current.IsOff(Policy.Calendar)) && !(a == Helpers.Tasks && Policy.Current.IsOff(Policy.Tasks))).ToList();
-            foreach (string action in _actions) _list.Items.Add(SystemActions.Name(action));
+            if (helpers) _boxes = new Dictionary<string, CheckBox>();
+            else foreach (string action in _actions) _list.Items.Add(SystemActions.Name(action));
             TableLayoutPanel table = Dialogs.Table(1);
             table.Controls.Add(new Label { Text = helpers ? L.T("HelpersHint") : L.T("SystemHint"), AutoSize = true, MaximumSize = new System.Drawing.Size(380, 0), Margin = new Padding(3, 2, 3, 8) });
-            table.Controls.Add(_list);
+            table.Controls.Add(helpers ? GroupedList() : _list);
             Controls.Add(table);
             Controls.Add(Dialogs.OkCancel(this, L.T("Add")));
             AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;

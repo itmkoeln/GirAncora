@@ -18,7 +18,7 @@ En este manual, las referencias azules como **{{SettingsMenu}} > {{PageControl}}
 
 ### El dock no aparece
 
-Probablemente otro programa usa el mismo atajo. Haz clic en el icono del área de notificación, junto al reloj, y elige otro en **{{SettingsMenu}} > {{PageShortcuts}}**.
+Probablemente otro programa usa el mismo atajo. Haz clic en el icono del área de notificación, junto al reloj, y elige otro en **{{SettingsMenu}} > {{PageControl}} > {{PageShortcuts}}**.
 
 ### Ha desaparecido un icono
 

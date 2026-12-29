@@ -39,28 +39,27 @@ namespace GirAncora
             nav.Controls.Add(_find);
             Controls.Add(body);
             Controls.Add(nav);
-            AddPage(nav, L.T("PageLook"), FillLook);
-            AddPage(nav, L.T("PageLayout"), FillShape);
-            AddPage(nav, L.T("PageControl"), FillControl);
-            if (_config != null) AddPage(nav, L.T("PageMonitors"), FillMonitors);
+            PrepareEntryMenu();
+            AddOverview(nav);
+            AddPage(nav, L.T("PageLook"), FillLook, Features.On(Features.Mood) ? (L.T("PageMood"), FillMood) : default);
+            AddPage(nav, L.T("PageLayout"), FillShape, _config != null ? (L.T("PageMonitors"), FillMonitors) : default);
             AddPage(nav, L.T("PageAnimation"), FillAnimation);
-            AddPage(nav, L.T("PageFeatures"), FillFeatures);
-            AddPage(nav, L.T("PageExtras"), FillExtras);
+            AddPage(nav, L.T("PageControl"), FillControl, (L.T("PageShortcuts"), FillShortcuts));
+            AddPage(nav, L.T("PageFeatures"), FillFeatures, (L.T("PageExtras"), FillExtras));
             if (Features.On(Features.Drives)) AddPage(nav, L.T("Drives"), FillDrives);
-            if (Weather.Allowed || Agenda.Allowed) AddPage(nav, L.T("PageAgenda"), FillAgenda);
-            AddPage(nav, L.T("PageReminders"), FillReminders);
+            if (Weather.Allowed || Agenda.Allowed) AddPage(nav, L.T("PageAgenda"), FillAgenda, (L.T("PageReminders"), FillReminders));
+            else AddPage(nav, L.T("PageReminders"), FillReminders);
             if (Features.On(Features.Focus) || Features.On(Features.Monitors)) AddPage(nav, L.T("PageFocus"), FillFocus);
-            if (Features.On(Features.Mood)) AddPage(nav, L.T("PageMood"), FillMood);
-            AddPage(nav, L.T("PageShortcuts"), FillShortcuts);
             FlowLayoutPanel foot = Dialogs.OkCancel(this);
+            foot.Controls.Add(PreviewButton());
             foot.Controls.Add(_managed);
             Controls.Add(foot);
             Rectangle area = Screen.FromPoint(Cursor.Position).WorkingArea;
             ClientSize = new Size(880, Math.Min(620, area.Height * 96 / DeviceDpi - 110));
             ThemedControls.Apply(this);
-            ShowPage(0);
+            ShowPage(1);
             ResumeLayout(true);
-            ActiveControl = _nav[0];
+            ActiveControl = _nav[1];
             _find.TextChanged += (s, e) => Find(false);
         }
 
@@ -80,7 +79,7 @@ namespace GirAncora
             string text = _find.Text.Trim();
             if (text.Length < 2) return;
             var hits = new List<KeyValuePair<int, Control>>();
-            for (int i = 0; i < _pages.Count; i++)
+            for (int i = 1; i < _pages.Count; i++) // die Übersicht wiederholt nur
                 foreach (Control c in Below(_pages[i]).Where(c => c is Label || c is CheckBox || c is Button || c is ComboBox))
                     if (SearchRank.Of(c.Text, null, text) >= 0 || c is ComboBox box && box.Items.Cast<object>().Any(o => SearchRank.Of(o.ToString(), null, text) >= 0)) hits.Add(new KeyValuePair<int, Control>(i, c));
             if (hits.Count == 0) return;
@@ -96,7 +95,7 @@ namespace GirAncora
             if (_find.Focused && keyData == Keys.Return) { Find(true); return true; }
             if (_find.Focused && keyData == Keys.Escape && _find.TextLength > 0) { _find.Clear(); return true; }
             if (keyData == (Keys.Control | Keys.F)) { _find.Focus(); _find.SelectAll(); return true; }
-            if (keyData == Keys.F1) { int page = _pages.FindIndex(p => p.Visible); ManualForm.Open(page < 0 ? null : _nav[page].Text); return true; }
+            if (keyData == Keys.F1) { int page = _pages.FindIndex(p => p.Visible); ManualForm.Open(page < 1 ? null : _nav[page].Text); return true; }
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
@@ -104,29 +103,60 @@ namespace GirAncora
         private readonly List<Panel> _pages = new List<Panel>();
         private readonly List<Button> _nav = new List<Button>();
 
-        private void AddPage(Control nav, string title, Action<TableLayoutPanel> fill)
+        /// <summary>more: ein zweiter Abschnitt mit eigener Überschrift auf derselben Seite.</summary>
+        private void AddPage(Control nav, string title, Action<TableLayoutPanel> fill, (string Title, Action<TableLayoutPanel> Fill) more = default)
         {
             var page = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Visible = false };
-            TableLayoutPanel table = Dialogs.Table(2);
-            table.Dock = DockStyle.Top;
-            fill(table);
-            Modern.Rows(table);
-            FinishPage(page, table);
-            page.Controls.Add(table); // zuletzt, damit es über dem Fuß liegt
-            _body.Controls.Add(page);
             int index = _pages.Count;
+            var parts = new List<Control>();
+            void Part(Action<TableLayoutPanel> put)
+            {
+                TableLayoutPanel table = Dialogs.Table(2);
+                table.Dock = DockStyle.Top;
+                put(table);
+                Modern.Rows(table);
+                FinishTable(page, table);
+                parts.Add(table);
+            }
+            Part(fill);
+            if (more.Fill != null)
+            {
+                Label head = new Label { Text = more.Title, Dock = DockStyle.Top, AutoSize = true, Font = new Font(Font.FontFamily, Font.SizeInPoints * 1.25f, FontStyle.Bold), Padding = new Padding(4, 18, 0, 8) };
+                parts.Add(head);
+                _sections[more.Title] = (index, head);
+                Part(more.Fill);
+            }
+            FinishPage(page);
+            for (int i = parts.Count - 1; i >= 0; i--) page.Controls.Add(parts[i]); // das zuletzt Hinzugefügte liegt oben
+            _body.Controls.Add(page);
             _pages.Add(page);
+            AddNav(nav, title, index);
+        }
+
+        private void AddNav(Control nav, string title, int index)
+        {
             var button = new Button { Text = title, Size = new Size(172, 36), TextAlign = ContentAlignment.MiddleLeft, Margin = new Padding(0, 0, 0, 3), Tag = Modern.Nav };
             button.Click += (s, e) => ShowPage(index);
             _nav.Add(button);
             nav.Controls.Add(button);
         }
 
-        public void Open(string page) { int i = _nav.FindIndex(b => b.Text == page); if (i >= 0) ShowPage(i); }
+        /// <summary>Seite oder Abschnitt, auch als "Aussehen > Stimmung".</summary>
+        public void Open(string page)
+        {
+            page = page.Split('>').Last().Trim();
+            int i = _nav.FindIndex(b => b.Text == page);
+            if (i >= 0) { ShowPage(i); return; }
+            if (!_sections.TryGetValue(page, out (int Page, Control At) section)) return;
+            ShowPage(section.Page);
+            void Scroll() { Panel p = _pages[section.Page]; p.AutoScrollPosition = new Point(0, section.At.Top - p.AutoScrollPosition.Y); }
+            if (Visible) Scroll(); else Shown += (s, e) => Scroll();
+        }
 
         private void ShowPage(int index)
         {
             Palette p = ThemedControls.Current;
+            if (index == 0) FillOverview();
             for (int i = 0; i < _pages.Count; i++)
             {
                 _pages[i].Visible = i == index;
@@ -161,7 +191,7 @@ namespace GirAncora
             languages.AddRange(L.Languages.Select(l => new Choice { Value = l.Key, Text = l.Value }));
             Combo(t, L.T("Language"), Result.Language, v => Result.Language = (string)v, languages.ToArray());
             var design = new DesignBox { Width = 190, SelectedIndex = (int)Result.Design };
-            if (Allow("Design", design)) { Row(t, L.T("Design"), design); if (design.Enabled) _resets.Add(() => design.SelectedIndex = 0); }
+            if (Allow("Design", design)) { Label label = Row(t, L.T("Design"), design); if (design.Enabled) { _resets.Add(() => design.SelectedIndex = 0); Register("Result.Design", L.T("Design"), design, label, () => design.Design); } }
             _apply.Add(() => Result.Design = design.Design);
             Combo(t, L.T("Colors"), Result.Theme, v => Result.Theme = (ThemeMode)v,
                 new[] { new Choice { Value = ThemeMode.System, Text = L.T("LanguageSystem") }, new Choice { Value = ThemeMode.Dark, Text = L.T("ThemeDark") },
@@ -173,8 +203,9 @@ namespace GirAncora
             slider.ValueChanged += (s, e) => { percent.Text = slider.Value + " %"; TransparencyChanged?.Invoke(slider.Value); };
             var transparency = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
             transparency.Controls.Add(slider); transparency.Controls.Add(percent);
-            if (Allow("BackOpacity", slider)) Row(t, L.T("Transparency"), transparency);
+            Label clear = Allow("BackOpacity", slider) ? Row(t, L.T("Transparency"), transparency) : null;
             CanReset("Result.BackOpacity", slider, v => slider.Value = 100 - (int)v);
+            if (clear != null) Register("Result.BackOpacity", L.T("Transparency"), slider, clear, () => 100 - slider.Value);
             _apply.Add(() => Result.BackOpacity = 100 - slider.Value);
             int kept = slider.Value;
             design.Opening += () => kept = slider.Value;
@@ -582,11 +613,13 @@ namespace GirAncora
 
         private readonly Label _managed = new Label { Text = L.T("Managed"), AutoSize = true, Tag = "hinweis", Visible = false, Margin = new Padding(3, 10, 20, 3) };
 
-        private static void Row(TableLayoutPanel t, string caption, Control input)
+        private static Label Row(TableLayoutPanel t, string caption, Control input)
         {
-            t.Controls.Add(Dialogs.Caption(caption), 0, t.RowCount);
+            Label label = Dialogs.Caption(caption);
+            t.Controls.Add(label, 0, t.RowCount);
             t.Controls.Add(input, 1, t.RowCount);
             t.RowCount++;
+            return label;
         }
 
         private static void Wide(TableLayoutPanel t, Control c)
@@ -599,16 +632,19 @@ namespace GirAncora
         private void Number(TableLayoutPanel t, string caption, int value, int min, int max, Action<int> set, [CallerArgumentExpression("value")] string name = "")
         {
             var box = new NumericUpDown { Minimum = min, Maximum = max, Value = Math.Max(min, Math.Min(max, value)), Width = 80 };
-            if (Allow(name, box)) Row(t, caption, box);
+            Label label = Allow(name, box) ? Row(t, caption, box) : null;
             CanReset(name, box, v => box.Value = (int)v);
+            if (label != null) Register(name, caption, box, label, () => (int)box.Value);
             _apply.Add(() => set((int)box.Value));
         }
 
         private void Check(TableLayoutPanel t, string caption, bool value, Action<bool> set, [CallerArgumentExpression("value")] string name = "")
         {
             var box = new Toggle { Text = caption, Checked = value, AutoSize = true };
-            if (Allow(name, box)) Wide(t, box);
+            bool shown = Allow(name, box);
+            if (shown) Wide(t, box);
             CanReset(name, box, v => box.Checked = (bool)v);
+            if (shown) Register(name, caption, box, null, () => box.Checked);
             _apply.Add(() => set(box.Checked));
         }
 
@@ -617,8 +653,9 @@ namespace GirAncora
             var box = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 190 };
             box.Items.AddRange(choices);
             box.SelectedIndex = Math.Max(0, Array.FindIndex(choices, c => c.Value.Equals(value)));
-            if (Allow(name, box)) Row(t, caption, box);
+            Label label = Allow(name, box) ? Row(t, caption, box) : null;
             CanReset(name, box, v => box.SelectedIndex = Math.Max(0, Array.FindIndex(choices, c => c.Value.Equals(v))));
+            if (label != null) Register(name, caption, box, label, () => ((Choice)box.SelectedItem).Value);
             _apply.Add(() => set(((Choice)box.SelectedItem).Value));
             return box;
         }
@@ -631,8 +668,9 @@ namespace GirAncora
                 using (var dialog = new ColorDialog { Color = button.BackColor, FullOpen = true })
                     if (dialog.ShowDialog(this) == DialogResult.OK) button.BackColor = dialog.Color;
             };
-            if (Allow(name, button)) Row(t, caption, button);
+            Label label = Allow(name, button) ? Row(t, caption, button) : null;
             CanReset(name, button, v => button.BackColor = Color.FromArgb(255, Color.FromArgb((int)v)));
+            if (label != null) Register(name, caption, button, label, () => button.BackColor.ToArgb() & 0xFFFFFF);
             _apply.Add(() => set(button.BackColor.ToArgb() & 0xFFFFFF));
         }
 
@@ -640,6 +678,7 @@ namespace GirAncora
         {
             base.OnFormClosing(e);
             if (DialogResult != DialogResult.OK) return;
+            RememberChanges();
             foreach (Action apply in _apply) apply();
             string problem = CheckShortcuts();
             if (problem != null)

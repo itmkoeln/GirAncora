@@ -33,7 +33,7 @@ Le nom associe les mots italiens *giro* (cercle) et *ancora* (ancre) ; « gira a
 | Clic droit | Menu avec toutes les fonctions |
 | Ctrl+Maj+E, Ctrl+Maj+Suppr | Modifier, retirer |
 
-Toutes les touches se modifient sous **Paramètres > Raccourcis**. Le dock démarre avec Windows, apparaît à sa dernière position et reste soit devant toutes les fenêtres, soit à l’arrière-plan, derrière les fenêtres et devant le bureau. Changez par clic droit ou sous **Utilisation**.
+Toutes les touches se modifient sous **Paramètres > Utilisation > Raccourcis**. Le dock démarre avec Windows, apparaît à sa dernière position et reste soit devant toutes les fenêtres, soit à l’arrière-plan, derrière les fenêtres et devant le bureau. Changez par clic droit ou sous **Utilisation**.
 
 ## Rechercher, calculer, convertir
 
@@ -47,7 +47,7 @@ Une icône n’a pas besoin d’être toujours là : **clic droit > Afficher seu
 
 ## Plusieurs écrans
 
-Sous **Paramètres > Écrans**, vous choisissez entre un dock librement déplaçable, un par écran ou des docks seulement sur certains écrans. Pour chaque écran, vous choisissez le dock : partout le même ou des docks différents.
+Sous **Paramètres > Disposition > Écrans**, vous choisissez entre un dock librement déplaçable, un par écran ou des docks seulement sur certains écrans. Pour chaque écran, vous choisissez le dock : partout le même ou des docks différents.
 
 - Si vous débranchez un écran, son dock passe sur l’écran principal et revient quand vous le rebranchez.
 - **Combinaison :** saisissez-la de gauche à droite, par exemple `1/2` pour deux, `1/2/1` pour trois ou `1/2/3/4` pour quatre écrans. `0` signifie pas de dock, `a` automatique selon les conditions. GirAncora crée les docks manquants.
@@ -119,7 +119,7 @@ Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, pui
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.
 
-Sous **Paramètres > Rappels**, vous pouvez ajouter : les **alertes officielles d’intempéries** du service météo allemand (Allemagne uniquement, niveau réglable), les **jours fériés** des 16 Länder, les **vacances scolaires** et les **anniversaires**, aussi depuis un fichier .vcf. Un **compte à rebours** des mini-outils compte les jours jusqu’à une date. GirAncora peut aussi prévenir quand Windows veut redémarrer pour des mises à jour ou que le lecteur de sauvegarde n’a pas été branché depuis longtemps (clic droit sur le lecteur).
+Sous **Paramètres > Météo, calendrier > Rappels**, vous pouvez ajouter : les **alertes officielles d’intempéries** du service météo allemand (Allemagne uniquement, niveau réglable), les **jours fériés** des 16 Länder, les **vacances scolaires** et les **anniversaires**, aussi depuis un fichier .vcf. Un **compte à rebours** des mini-outils compte les jours jusqu’à une date. GirAncora peut aussi prévenir quand Windows veut redémarrer pour des mises à jour ou que le lecteur de sauvegarde n’a pas été branché depuis longtemps (clic droit sur le lecteur).
 
 ## Pense-bêtes
 
@@ -151,7 +151,7 @@ Ajoutez l’icône **Tâches** sous **Ajouter > Mini-outils**. Elle indique comb
 
 ## Extras
 
-Des points indiquent quels programmes sont ouverts. Sous **Paramètres > Extras**, vous pouvez activer l’heure, la date, la batterie, le réseau, le volume, les aperçus de fenêtres et la manette, et sous **Utilisation** le geste avec le bouton central maintenu. Des nombres sur l’icône indiquent les fenêtres ouvertes et les messages non lus si le programme les écrit dans le titre de sa fenêtre. Le tactile, le stylet et les lecteurs d’écran fonctionnent sans configuration.
+Des points indiquent quels programmes sont ouverts. Sous **Paramètres > Fonctions > Extras**, vous pouvez activer l’heure, la date, la batterie, le réseau, le volume, les aperçus de fenêtres et la manette, et sous **Utilisation** le geste avec le bouton central maintenu. Des nombres sur l’icône indiquent les fenêtres ouvertes et les messages non lus si le programme les écrit dans le titre de sa fenêtre. Le tactile, le stylet et les lecteurs d’écran fonctionnent sans configuration.
 
 **Désactiver des fonctions :** sous **Paramètres > Fonctions**, vous désactivez des domaines entiers, par exemple la météo ou les dispositions de fenêtres. Ils disparaissent du dock, des menus et des paramètres ; rien n’est supprimé.
 
@@ -169,11 +169,13 @@ Choisissez l’un des 72 styles sous **Paramètres > Apparence**, dont Verre Win
 
 S’y ajoutent des styles de Linux et d’Unix (GNOME, KDE, COSMIC, CDE, IRIX), d’autres classiques et des matières comme le bois, le cuir, le papier, le laiton, le disque vinyle ou l’écran cathodique. **Les fenêtres et les menus suivent :** barre de titre, boutons, cases et champs ressemblent alors à ceux de l’époque du style. Pour les garder tels quels, activez **Garder les fenêtres et menus modernes**. Tout est dessiné de zéro, sans image ni logo des fabricants.
 
-**Voyage dans le temps**, dans la galerie, vous mène de 1985 à aujourd’hui avec un curseur ; le dock affiche chaque style aussitôt. Sous **Paramètres > Animations**, vous pouvez ajouter une image de démarrage, un fondu au changement de style et des icônes qui remuent, rebondissent ou tournent sous le pointeur. La mélodie de démarrage se trouve sous **Paramètres > Ambiance**. Tout est désactivé d’origine.
+**Voyage dans le temps**, dans la galerie, vous mène de 1985 à aujourd’hui avec un curseur ; le dock affiche chaque style aussitôt. Sous **Paramètres > Animations**, vous pouvez ajouter une image de démarrage, un fondu au changement de style et des icônes qui remuent, rebondissent ou tournent sous le pointeur. La mélodie de démarrage se trouve sous **Paramètres > Apparence > Ambiance**. Tout est désactivé d’origine.
+
+Dans les **Paramètres**, la page **Vue d’ensemble** se trouve tout en haut : vos favoris, les réglages modifiés en dernier et tout ce qui diffère de la valeur d’origine. Un clic droit ajoute un réglage aux favoris ou ne réinitialise que celui-ci. Avec **Voir sur le dock**, vous comparez avant et après, avant de cliquer sur OK.
 
 Dans la galerie, **Nouveau style** vous permet de créer le vôtre : prenez un style existant comme modèle et modifiez couleurs, bordure, reflet et forme des icônes (cercle, arrondi, carré). Le dock montre aussitôt chaque changement. Vos styles se partagent sous forme de fichier `.girdesign`, qui ne contient qu’un nom, des nombres et des couleurs.
 
-Sous **Paramètres > Ambiance**, le dock change de style la nuit (après le coucher du soleil, à heures fixes ou avec Windows) et, si vous voulez, le papier peint de chaque écran aussi. Vous y activez également des sons discrets et des décorations pour les saisons et les occasions comme le carnaval, Pâques, Halloween ou Noël. Tout est désactivé par défaut.
+Sous **Paramètres > Apparence > Ambiance**, le dock change de style la nuit (après le coucher du soleil, à heures fixes ou avec Windows) et, si vous voulez, le papier peint de chaque écran aussi. Vous y activez également des sons discrets et des décorations pour les saisons et les occasions comme le carnaval, Pâques, Halloween ou Noël. Tout est désactivé par défaut.
 
 ## Langues
 

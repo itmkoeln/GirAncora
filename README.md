@@ -33,7 +33,7 @@ Der Name verbindet italienisch *giro* (Kreis) und *ancora* (Anker); „gira anco
 | Rechtsklick | Menü mit allen Funktionen |
 | Strg+Umschalt+E, Strg+Umschalt+Entf | Bearbeiten, entfernen |
 
-Alle Tasten lassen sich unter **Einstellungen > Tastenkürzel** ändern. Das Dock startet mit Windows, erscheint an seiner letzten Position und bleibt wahlweise im Vordergrund oder im Hintergrund, also hinter den Fenstern und vor dem Desktop. Umschalten per Rechtsklick oder unter **Bedienung**.
+Alle Tasten lassen sich unter **Einstellungen > Bedienung > Tastenkürzel** ändern. Das Dock startet mit Windows, erscheint an seiner letzten Position und bleibt wahlweise im Vordergrund oder im Hintergrund, also hinter den Fenstern und vor dem Desktop. Umschalten per Rechtsklick oder unter **Bedienung**.
 
 ## Suchen, rechnen, umrechnen
 
@@ -47,7 +47,7 @@ Ein Symbol muss nicht immer da sein: **Rechtsklick > Nur anzeigen, wenn…** bin
 
 ## Mehrere Monitore
 
-Unter **Einstellungen > Monitore** legst du fest, ob ein Dock frei beweglich ist, auf jedem Monitor eines liegt oder nur auf ausgewählten. Je Monitor wählst du das Dock: überall dasselbe oder verschiedene. Weitere Docks legst du per Rechtsklick auf die Mitte unter **Docks** an.
+Unter **Einstellungen > Anordnung > Monitore** legst du fest, ob ein Dock frei beweglich ist, auf jedem Monitor eines liegt oder nur auf ausgewählten. Je Monitor wählst du das Dock: überall dasselbe oder verschiedene. Weitere Docks legst du per Rechtsklick auf die Mitte unter **Docks** an.
 
 - Steckst du einen Monitor ab, wandert sein Dock auf den Hauptmonitor und kehrt beim Anstecken zurück.
 - **Kombination:** von links nach rechts eintippen oder auswählen, zum Beispiel `1/2` für zwei, `1/2/1` für drei oder `1/2/3/4` für vier Monitore. `0` heißt kein Dock, `a` automatisch nach den Bedingungen. Fehlende Docks legt GirAncora an.
@@ -121,7 +121,7 @@ Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.
 
-Unter **Einstellungen > Erinnerungen** kommen auf Wunsch dazu: amtliche **Unwetterwarnungen** des Deutschen Wetterdienstes (nur Deutschland, Stufe wählbar), **Feiertage** aller 16 Bundesländer, **Schulferien** und **Geburtstage**, auch aus einer .vcf-Datei. Ein **Countdown** aus den Mini-Helfern zählt die Tage bis zu einem Datum. GirAncora kann auch Bescheid sagen, wenn Windows für Updates neu starten möchte oder die Sicherungsplatte lange nicht angeschlossen war (Rechtsklick auf das Laufwerk).
+Unter **Einstellungen > Wetter, Kalender > Erinnerungen** kommen auf Wunsch dazu: amtliche **Unwetterwarnungen** des Deutschen Wetterdienstes (nur Deutschland, Stufe wählbar), **Feiertage** aller 16 Bundesländer, **Schulferien** und **Geburtstage**, auch aus einer .vcf-Datei. Ein **Countdown** aus den Mini-Helfern zählt die Tage bis zu einem Datum. GirAncora kann auch Bescheid sagen, wenn Windows für Updates neu starten möchte oder die Sicherungsplatte lange nicht angeschlossen war (Rechtsklick auf das Laufwerk).
 
 ## Notizzettel
 
@@ -155,7 +155,7 @@ Das Symbol **Aufgaben** fügst du unter **Hinzufügen > Mini-Helfer** hinzu. Es 
 
 ## Extras
 
-Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schaltest du bei Bedarf Uhr, Datum, Akku, Netzwerk, Lautstärke, Fenstervorschau und Gamepad ein, unter **Bedienung** die Geste mit gehaltener mittlerer Maustaste. Zahlen am Symbol zeigen offene Fenster und Ungelesenes, wenn das Programm es in den Fenstertitel schreibt. Touch, Stift und Screenreader funktionieren ohne Einstellung.
+Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Funktionen > Extras** schaltest du bei Bedarf Uhr, Datum, Akku, Netzwerk, Lautstärke, Fenstervorschau und Gamepad ein, unter **Bedienung** die Geste mit gehaltener mittlerer Maustaste. Zahlen am Symbol zeigen offene Fenster und Ungelesenes, wenn das Programm es in den Fenstertitel schreibt. Touch, Stift und Screenreader funktionieren ohne Einstellung.
 
 **Funktionen abschalten:** Unter **Einstellungen > Funktionen** schaltest du ganze Bereiche ab, zum Beispiel Wetter oder Fensterlayouts. Sie verschwinden dann aus Dock, Menüs und Einstellungen, gelöscht wird nichts.
 
@@ -173,11 +173,13 @@ Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schalte
 
 Dazu kommen Looks von Linux und Unix (GNOME, KDE, COSMIC, CDE, IRIX), weitere Klassiker und Materialien wie Holz, Leder, Papier, Messing, Schallplatte oder Röhrenmonitor. **Fenster und Menüs ziehen mit:** Titelleiste, Knöpfe, Kästchen und Felder sehen dann aus wie zur Zeit des Designs. Willst du sie lieber wie gewohnt, schalte **Fenster und Menüs modern lassen** ein. Alles ist selbst gezeichnet und enthält keine Bilder oder Logos der Hersteller.
 
-**Zeitreise** in der Galerie führt dich mit einem Regler von 1985 bis heute, das Dock zeigt jedes Design sofort. Unter **Einstellungen > Animationen** kommen auf Wunsch ein Startbild, ein weicher Übergang beim Designwechsel und Symbole dazu, die unter dem Mauszeiger wackeln, hüpfen oder sich drehen. Eine Melodie beim Start schaltest du unter **Einstellungen > Stimmung** ein. Ab Werk ist alles davon aus.
+**Zeitreise** in der Galerie führt dich mit einem Regler von 1985 bis heute, das Dock zeigt jedes Design sofort. Unter **Einstellungen > Animationen** kommen auf Wunsch ein Startbild, ein weicher Übergang beim Designwechsel und Symbole dazu, die unter dem Mauszeiger wackeln, hüpfen oder sich drehen. Eine Melodie beim Start schaltest du unter **Einstellungen > Aussehen > Stimmung** ein. Ab Werk ist alles davon aus.
+
+In den **Einstellungen** steht die Seite **Übersicht** ganz oben: deine Favoriten, die zuletzt geänderten Einstellungen und alles, was vom Standard abweicht. Ein Rechtsklick auf eine Einstellung merkt sie als Favorit oder setzt sie einzeln zurück. Mit **Am Dock ansehen** vergleichst du vorher und nachher, bevor du auf OK klickst.
 
 In der Galerie gestaltest du mit **Neues Design** ein eigenes: ein vorhandenes als Vorlage nehmen, Farben, Rand, Glanz und die Form der Symbole (Kreis, abgerundet, Quadrat) ändern. Das Dock zeigt jede Änderung sofort. Eigene Designs lassen sich als `.girdesign`-Datei weitergeben; sie enthält nur Name, Zahlen und Farben.
 
-Unter **Einstellungen > Stimmung** wechselt das Dock nachts sein Design (nach Sonnenuntergang, zu festen Zeiten oder mit Windows), auf Wunsch samt Hintergrundbild je Monitor. Dort schaltest du auch leise Klänge und den Schmuck für Jahreszeiten und Anlässe wie Karneval, Ostern, Halloween oder Weihnachten ein. Ab Werk ist alles davon aus.
+Unter **Einstellungen > Aussehen > Stimmung** wechselt das Dock nachts sein Design (nach Sonnenuntergang, zu festen Zeiten oder mit Windows), auf Wunsch samt Hintergrundbild je Monitor. Dort schaltest du auch leise Klänge und den Schmuck für Jahreszeiten und Anlässe wie Karneval, Ostern, Halloween oder Weihnachten ein. Ab Werk ist alles davon aus.
 
 ## Sprachen
 

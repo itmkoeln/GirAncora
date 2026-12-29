@@ -30,7 +30,7 @@ namespace GirAncora
             var table = new StringBuilder("| | |\n|---|---|\n");
             foreach (DockAction a in ShortcutMap.Actions) table.Append("| ").Append(ShortcutMap.Name(a)).Append(" | ").Append(keys[a].IsEmpty ? "–" : keys[a].ToString().Replace("|", "/")).Append(" |\n");
             var all = own.Take(1).ToList();
-            all.Add(new Chapter { Title = L.T("PageShortcuts"), Text = table + "\n**" + Plain("SettingsMenu") + " > " + L.T("PageShortcuts") + "**" });
+            all.Add(new Chapter { Title = L.T("PageShortcuts"), Text = table + "\n**" + Plain("SettingsMenu") + " > " + L.T("PageControl") + " > " + L.T("PageShortcuts") + "**" });
             all.AddRange(readme);
             all.AddRange(own.Skip(1));
             foreach (Chapter c in all) c.Text = Fill(c.Text, keys);

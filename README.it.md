@@ -33,7 +33,7 @@ Il nome unisce *giro* e *ancora*: l'ancora a cui si aggancia un dock, ma anche �
 | Clic destro | Menu con tutte le funzioni |
 | Ctrl+Maiusc+E, Ctrl+Maiusc+Canc | Modifica, rimuove |
 
-Tutti i tasti si possono cambiare in **Impostazioni > Scorciatoie**. Il dock si avvia con Windows, appare nell'ultima posizione e resta a scelta in primo piano oppure sullo sfondo, dietro le finestre e davanti al desktop. Si cambia con un clic destro o in **Controlli**.
+Tutti i tasti si possono cambiare in **Impostazioni > Controlli > Scorciatoie**. Il dock si avvia con Windows, appare nell'ultima posizione e resta a scelta in primo piano oppure sullo sfondo, dietro le finestre e davanti al desktop. Si cambia con un clic destro o in **Controlli**.
 
 ## Cercare, calcolare, convertire
 
@@ -47,7 +47,7 @@ Un'icona non deve esserci sempre: **clic destro > Mostra solo quando…** la leg
 
 ## Più monitor
 
-In **Impostazioni > Monitor** scegli tra un dock spostabile liberamente, uno su ogni monitor o solo sui monitor scelti. Per ogni monitor scegli il dock: lo stesso ovunque o diversi. Altri dock si creano con un clic destro al centro, in **Dock**.
+In **Impostazioni > Disposizione > Monitor** scegli tra un dock spostabile liberamente, uno su ogni monitor o solo sui monitor scelti. Per ogni monitor scegli il dock: lo stesso ovunque o diversi. Altri dock si creano con un clic destro al centro, in **Dock**.
 
 - Se scolleghi un monitor, il suo dock passa sul monitor principale e torna quando lo ricolleghi.
 - **Combinazione:** scrivila o sceglila da sinistra a destra, ad esempio `1/2` per due, `1/2/1` per tre o `1/2/3/4` per quattro monitor. `0` significa nessun dock, `a` automatico secondo le condizioni. GirAncora crea i dock mancanti.
@@ -121,7 +121,7 @@ Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali alt
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.
 
-In **Impostazioni > Promemoria** puoi aggiungere: **avvisi ufficiali di maltempo** del servizio meteo tedesco (solo Germania, livello regolabile), **festività** dei 16 Länder, **vacanze scolastiche** e **compleanni**, anche da un file .vcf. Un **conto alla rovescia** dai mini strumenti conta i giorni fino a una data. GirAncora avvisa anche quando Windows vuole riavviarsi per gli aggiornamenti o l'unità di backup non è collegata da molto (clic destro sull'unità).
+In **Impostazioni > Meteo, calendario > Promemoria** puoi aggiungere: **avvisi ufficiali di maltempo** del servizio meteo tedesco (solo Germania, livello regolabile), **festività** dei 16 Länder, **vacanze scolastiche** e **compleanni**, anche da un file .vcf. Un **conto alla rovescia** dai mini strumenti conta i giorni fino a una data. GirAncora avvisa anche quando Windows vuole riavviarsi per gli aggiornamenti o l'unità di backup non è collegata da molto (clic destro sull'unità).
 
 ## Note adesive
 
@@ -155,7 +155,7 @@ Aggiungi il simbolo **Attività** in **Aggiungi > Mini strumenti**. Mostra quant
 
 ## Extra
 
-I punti mostrano quali programmi sono in esecuzione. In **Impostazioni > Extra** puoi attivare ora, data, batteria, rete, volume, anteprime delle finestre e gamepad, in **Controlli** il gesto con il tasto centrale premuto. I numeri sull'icona mostrano le finestre aperte e i messaggi non letti, se il programma li indica nel titolo della finestra. Tocco, penna e lettori di schermo funzionano senza configurazione.
+I punti mostrano quali programmi sono in esecuzione. In **Impostazioni > Funzioni > Extra** puoi attivare ora, data, batteria, rete, volume, anteprime delle finestre e gamepad, in **Controlli** il gesto con il tasto centrale premuto. I numeri sull'icona mostrano le finestre aperte e i messaggi non letti, se il programma li indica nel titolo della finestra. Tocco, penna e lettori di schermo funzionano senza configurazione.
 
 **Disattivare funzioni:** in **Impostazioni > Funzioni** spegni intere aree, ad esempio il meteo o i layout delle finestre. Scompaiono da dock, menu e impostazioni; non viene eliminato nulla.
 
@@ -173,11 +173,13 @@ In **Impostazioni > Aspetto** scegli uno dei 72 design, tra cui vetro Windows 11
 
 Ci sono anche stili di Linux e Unix (GNOME, KDE, COSMIC, CDE, IRIX), altri classici e materiali come legno, pelle, carta, ottone, disco in vinile o monitor a tubo. **Finestre e menu si adeguano:** barra del titolo, pulsanti, caselle e campi appaiono come ai tempi del design. Per lasciarli come sempre, attiva **Lascia moderne finestre e menu**. Tutto è disegnato da zero, senza immagini o loghi dei produttori.
 
-**Viaggio nel tempo**, nella galleria, ti porta dal 1985 a oggi con un cursore; il dock mostra subito ogni design. In **Impostazioni > Animazioni** puoi aggiungere un’immagine di avvio, una dissolvenza al cambio di design e icone che oscillano, saltellano o girano sotto il puntatore. La melodia di avvio è in **Impostazioni > Atmosfera**. Di fabbrica è tutto disattivato.
+**Viaggio nel tempo**, nella galleria, ti porta dal 1985 a oggi con un cursore; il dock mostra subito ogni design. In **Impostazioni > Animazioni** puoi aggiungere un’immagine di avvio, una dissolvenza al cambio di design e icone che oscillano, saltellano o girano sotto il puntatore. La melodia di avvio è in **Impostazioni > Aspetto > Atmosfera**. Di fabbrica è tutto disattivato.
+
+Nelle **Impostazioni** la pagina **Panoramica** sta in cima: i preferiti, le impostazioni cambiate per ultime e tutto ciò che è diverso dal predefinito. Con il clic destro aggiungi un’impostazione ai preferiti o ripristini solo quella. Con **Anteprima sul dock** confronti prima e dopo, prima di premere OK.
 
 Nella galleria, con **Nuovo design** crei il tuo: prendi un design esistente come modello e cambia colori, bordo, riflesso e forma delle icone (cerchio, arrotondata, quadrata). Il dock mostra subito ogni modifica. I design personali si condividono come file `.girdesign`, che contiene solo nome, numeri e colori.
 
-In **Impostazioni > Atmosfera** il dock cambia design di notte (dopo il tramonto, a orari fissi o insieme a Windows) e, se vuoi, anche lo sfondo di ogni monitor. Lì attivi anche suoni discreti e decorazioni per stagioni e ricorrenze come Carnevale, Pasqua, Halloween o Natale. Di norma è tutto disattivato.
+In **Impostazioni > Aspetto > Atmosfera** il dock cambia design di notte (dopo il tramonto, a orari fissi o insieme a Windows) e, se vuoi, anche lo sfondo di ogni monitor. Lì attivi anche suoni discreti e decorazioni per stagioni e ricorrenze come Carnevale, Pasqua, Halloween o Natale. Di norma è tutto disattivato.
 
 ## Lingue
 

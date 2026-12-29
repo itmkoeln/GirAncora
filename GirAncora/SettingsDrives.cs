@@ -30,7 +30,7 @@ namespace GirAncora
             _resets.Add(() => put(value));
         }
 
-        private void FinishPage(Panel page, TableLayoutPanel t)
+        private void FinishTable(Panel page, TableLayoutPanel t)
         {
             if (_advancedAt >= 0)
             {
@@ -49,8 +49,14 @@ namespace GirAncora
                 }
                 Fold(false);
                 button.Click += (s, e) => Fold(!open);
-                _unfold[page] = () => Fold(true);
+                _unfold.TryGetValue(page, out Action others);
+                _unfold[page] = () => { others?.Invoke(); Fold(true); };
             }
+            _advancedAt = -1;
+        }
+
+        private void FinishPage(Panel page)
+        {
             if (_resets.Count > 0)
             {
                 List<Action> resets = _resets;
@@ -61,7 +67,6 @@ namespace GirAncora
                 page.Controls.Add(foot);
             }
             _resets = new List<Action>();
-            _advancedAt = -1;
         }
 
         // ------------------------------------------------------------------ Funktionen

@@ -33,7 +33,7 @@ The name combines the Italian words *giro* (circle) and *ancora* (anchor); “gi
 | Right-click | Menu with all functions |
 | Ctrl+Shift+E, Ctrl+Shift+Del | Edit, remove |
 
-All keys can be changed under **Settings > Shortcuts**. The dock starts with Windows, appears at its last position and stays either in front of all windows or in the background, behind the windows and in front of the desktop. Switch with a right-click or under **Controls**.
+All keys can be changed under **Settings > Controls > Shortcuts**. The dock starts with Windows, appears at its last position and stays either in front of all windows or in the background, behind the windows and in front of the desktop. Switch with a right-click or under **Controls**.
 
 ## Search, calculate, convert
 
@@ -47,7 +47,7 @@ An icon does not always have to be there: **right-click > Show only when…** ti
 
 ## Multiple monitors
 
-Under **Settings > Monitors** you choose between one freely movable dock, one on every monitor, or docks on selected monitors only. For each monitor you pick the dock: the same everywhere or different ones. Create more docks by right-clicking the center, under **Docks**.
+Under **Settings > Layout > Monitors** you choose between one freely movable dock, one on every monitor, or docks on selected monitors only. For each monitor you pick the dock: the same everywhere or different ones. Create more docks by right-clicking the center, under **Docks**.
 
 - If you unplug a monitor, its dock moves to the main monitor and returns when you plug it back in.
 - **Combination:** type or pick it from left to right, for example `1/2` for two, `1/2/1` for three or `1/2/3/4` for four monitors. `0` means no dock, `a` automatic by conditions. GirAncora creates missing docks.
@@ -121,7 +121,7 @@ For files there are the **Shelf** (drag files and folders onto it and later drag
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.
 
-Under **Settings > Reminders** you can add: official **severe weather warnings** from the German weather service (Germany only, level adjustable), **public holidays** of all 16 German states, **school holidays** and **birthdays**, also from a .vcf file. A **countdown** from the mini tools counts the days to a date. GirAncora can also tell you when Windows wants to restart for updates or the backup drive has not been connected for a long time (right-click the drive).
+Under **Settings > Weather, calendar > Reminders** you can add: official **severe weather warnings** from the German weather service (Germany only, level adjustable), **public holidays** of all 16 German states, **school holidays** and **birthdays**, also from a .vcf file. A **countdown** from the mini tools counts the days to a date. GirAncora can also tell you when Windows wants to restart for updates or the backup drive has not been connected for a long time (right-click the drive).
 
 ## Sticky notes
 
@@ -155,7 +155,7 @@ Add the **Tasks** icon under **Add > Mini tools**. It shows how many tasks are d
 
 ## Extras
 
-Dots show which programs are running. Under **Settings > Extras** you can turn on time, date, battery, network, volume, window previews and gamepad, and under **Controls** the gesture with the middle mouse button held down. Numbers on the icon show open windows and unread messages if the program puts them in the window title. Touch, pen and screen readers work without any setup.
+Dots show which programs are running. Under **Settings > Features > Extras** you can turn on time, date, battery, network, volume, window previews and gamepad, and under **Controls** the gesture with the middle mouse button held down. Numbers on the icon show open windows and unread messages if the program puts them in the window title. Touch, pen and screen readers work without any setup.
 
 **Turning features off:** under **Settings > Features** you switch off whole areas such as weather or window layouts. They disappear from the dock, menus and settings; nothing is deleted.
 
@@ -173,11 +173,13 @@ Choose one of 72 designs under **Settings > Appearance**, including Windows 11 g
 
 There are also looks from Linux and Unix (GNOME, KDE, COSMIC, CDE, IRIX), more classics and materials such as wood, leather, paper, brass, vinyl record or tube monitor. **Windows and menus follow along:** title bar, buttons, check boxes and fields then look as they did in the days of the design. To keep them as usual, turn on **Keep windows and menus modern**. Everything is drawn from scratch and contains no images or logos from the manufacturers.
 
-**Time travel** in the gallery takes you from 1985 to today with a slider; the dock shows each design right away. Under **Settings > Animations** you can add a start picture, a soft fade when the design changes and icons that wiggle, bounce or turn under the pointer. A melody at startup is found under **Settings > Mood**. All of this is off by default.
+**Time travel** in the gallery takes you from 1985 to today with a slider; the dock shows each design right away. Under **Settings > Animations** you can add a start picture, a soft fade when the design changes and icons that wiggle, bounce or turn under the pointer. A melody at startup is found under **Settings > Appearance > Mood**. All of this is off by default.
+
+The page **Overview** sits at the top of the **Settings**: your favorites, the settings you changed last and everything that differs from the default. Right-click a setting to make it a favorite or reset just that one. With **Preview on the dock** you compare before and after, before you click OK.
 
 In the gallery, **New design** lets you create your own: take an existing one as a template and change colors, border, gloss and the shape of the icons (circle, rounded, square). The dock shows every change right away. You can share your designs as a `.girdesign` file; it only contains a name, numbers and colors.
 
-Under **Settings > Mood** the dock changes its design at night (after sunset, at fixed times or together with Windows), and if you like the wallpaper of each monitor too. You can also turn on quiet sounds and decorations for seasons and occasions such as carnival, Easter, Halloween or Christmas. All of it is off by default.
+Under **Settings > Appearance > Mood** the dock changes its design at night (after sunset, at fixed times or together with Windows), and if you like the wallpaper of each monitor too. You can also turn on quiet sounds and decorations for seasons and occasions such as carnival, Easter, Halloween or Christmas. All of it is off by default.
 
 ## Languages
 

@@ -133,7 +133,8 @@ namespace GirAncora
             IntPtr force = Handle; // Fenster sofort anlegen, damit Post/Invoke von Anfang an funktionieren
         }
 
-        private Settings S => _config.Settings;
+        private Settings S => _previewSettings ?? _config.Settings;
+        private Settings _previewSettings;
         private string _dockId;          // gezeigtes Dock, "" = Standard-Dock
         private string _nextDock;        // Wunsch der Automatik, solange das Dock gerade benutzt wird
         private int _wheel;
@@ -274,6 +275,14 @@ namespace GirAncora
                     Render();
                 }));
             });
+        }
+
+        /// <summary>Vorher und nachher: zeigt das Dock mit Werten aus dem offenen Einstellungsfenster; null = gespeicherter Stand.</summary>
+        public void PreviewSettings(Settings settings)
+        {
+            if (_previewSettings == settings) return;
+            _previewSettings = settings;
+            SettingsChanged();
         }
 
         /// <summary>Zeigt ein Design an, ohne es zu übernehmen; null stellt das gespeicherte wieder her.</summary>

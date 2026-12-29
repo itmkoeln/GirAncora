@@ -33,7 +33,7 @@ Adı İtalyanca *giro* (daire) ve *ancora* (çapa) sözcüklerinden gelir; “gi
 | Sağ tıklama | Tüm işlevleri içeren menü |
 | Ctrl+Shift+E, Ctrl+Shift+Del | Düzenler, kaldırır |
 
-Tüm tuşlar **Ayarlar > Kısayollar** bölümünden değiştirilebilir. Dock Windows ile başlar, son konumunda açılır ve isteğe göre önde veya arka planda, pencerelerin arkasında ve masaüstünün önünde kalır. Sağ tıklamayla veya **Kullanım** bölümünden değiştirilir.
+Tüm tuşlar **Ayarlar > Kullanım > Kısayollar** bölümünden değiştirilebilir. Dock Windows ile başlar, son konumunda açılır ve isteğe göre önde veya arka planda, pencerelerin arkasında ve masaüstünün önünde kalır. Sağ tıklamayla veya **Kullanım** bölümünden değiştirilir.
 
 ## Arama, hesaplama, dönüştürme
 
@@ -47,7 +47,7 @@ Bir simgenin hep görünmesi gerekmez: **sağ tıkla > Yalnızca şu durumda gö
 
 ## Birden çok monitör
 
-**Ayarlar > Monitörler** altında serbestçe taşınan tek dock, her monitörde bir dock veya yalnızca seçilen monitörlerde dock arasında seçim yaparsınız. Her monitör için dock'u seçersiniz: her yerde aynısı veya farklıları. Ortaya sağ tıklayıp **Dock'lar** altında yeni dock oluşturun.
+**Ayarlar > Yerleşim > Monitörler** altında serbestçe taşınan tek dock, her monitörde bir dock veya yalnızca seçilen monitörlerde dock arasında seçim yaparsınız. Her monitör için dock'u seçersiniz: her yerde aynısı veya farklıları. Ortaya sağ tıklayıp **Dock'lar** altında yeni dock oluşturun.
 
 - Bir monitörü çıkarırsanız dock'u ana monitöre geçer ve yeniden taktığınızda döner.
 - **Birleşim:** soldan sağa yazın veya seçin; örneğin iki monitör için `1/2`, üç için `1/2/1`, dört için `1/2/3/4`. `0` dock yok, `a` koşullara göre otomatik demektir. Eksik dock'ları GirAncora oluşturur.
@@ -121,7 +121,7 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.
 
-**Ayarlar > Hatırlatıcılar** altında isteğe bağlı olarak: Alman meteoroloji servisinin resmî **şiddetli hava uyarıları** (yalnızca Almanya, düzey ayarlanabilir), 16 Alman eyaletinin **resmî tatilleri**, **okul tatilleri** ve .vcf dosyasından da alınabilen **doğum günleri**. Mini araçlardaki **geri sayım** bir tarihe kalan günleri sayar. GirAncora, Windows güncellemeler için yeniden başlamak istediğinde veya yedekleme sürücüsü uzun süredir takılmadığında da haber verebilir (sürücüye sağ tıkla).
+**Ayarlar > Hava, takvim > Hatırlatıcılar** altında isteğe bağlı olarak: Alman meteoroloji servisinin resmî **şiddetli hava uyarıları** (yalnızca Almanya, düzey ayarlanabilir), 16 Alman eyaletinin **resmî tatilleri**, **okul tatilleri** ve .vcf dosyasından da alınabilen **doğum günleri**. Mini araçlardaki **geri sayım** bir tarihe kalan günleri sayar. GirAncora, Windows güncellemeler için yeniden başlamak istediğinde veya yedekleme sürücüsü uzun süredir takılmadığında da haber verebilir (sürücüye sağ tıkla).
 
 ## Yapışkan notlar
 
@@ -155,7 +155,7 @@ Ağ olmadan yazmaya devam edebilirsiniz. Bir not aynı anda başka yerde değiş
 
 ## Ekstralar
 
-Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar** altında saat, tarih, pil, ağ, ses, pencere önizlemesi ve oyun kumandasını, **Kullanım** altında orta düğme basılıyken yapılan hareketi açabilirsiniz. Simgedeki sayılar açık pencereleri ve program pencere başlığına yazıyorsa okunmamış iletileri gösterir. Dokunma, kalem ve ekran okuyucular ayarsız çalışır.
+Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Özellikler > Ekstralar** altında saat, tarih, pil, ağ, ses, pencere önizlemesi ve oyun kumandasını, **Kullanım** altında orta düğme basılıyken yapılan hareketi açabilirsiniz. Simgedeki sayılar açık pencereleri ve program pencere başlığına yazıyorsa okunmamış iletileri gösterir. Dokunma, kalem ve ekran okuyucular ayarsız çalışır.
 
 **Özellikleri kapatma:** **Ayarlar > Özellikler** altında hava durumu veya pencere düzenleri gibi bütün alanları kapatırsınız. Dock’tan, menülerden ve ayarlardan kaybolurlar; hiçbir şey silinmez.
 
@@ -173,11 +173,13 @@ Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar
 
 Ayrıca Linux ve Unix görünümleri (GNOME, KDE, COSMIC, CDE, IRIX), başka klasikler ve ahşap, deri, kâğıt, pirinç, plak veya tüplü monitör gibi malzemeler var. **Pencereler ve menüler de uyum sağlar:** başlık çubuğu, düğmeler, kutular ve alanlar tasarımın dönemindeki gibi görünür. Alıştığın gibi kalsınlar istiyorsan **Pencereler ve menüler modern kalsın** seçeneğini aç. Her şey baştan çizildi, üreticilerin resim veya logolarını içermez.
 
-Galerideki **Zaman yolculuğu** bir sürgüyle 1985’ten bugüne götürür; dock her tasarımı hemen gösterir. **Ayarlar > Animasyonlar** altında açılış resmi, tasarım değişiminde yumuşak geçiş ve işaretçinin altında sallanan, zıplayan veya dönen simgeler ekleyebilirsin. Açılış melodisi **Ayarlar > Ortam** altındadır. Bunların hepsi başlangıçta kapalıdır.
+Galerideki **Zaman yolculuğu** bir sürgüyle 1985’ten bugüne götürür; dock her tasarımı hemen gösterir. **Ayarlar > Animasyonlar** altında açılış resmi, tasarım değişiminde yumuşak geçiş ve işaretçinin altında sallanan, zıplayan veya dönen simgeler ekleyebilirsin. Açılış melodisi **Ayarlar > Görünüm > Ortam** altındadır. Bunların hepsi başlangıçta kapalıdır.
+
+**Ayarlar** içinde **Genel bakış** sayfası en üsttedir: sık kullandıkların, son değiştirdiğin ayarlar ve varsayılandan farklı olan her şey. Bir ayara sağ tıklayarak onu sık kullanılanlara ekler veya yalnızca onu sıfırlarsın. **Dock üzerinde gör** ile Tamam’a basmadan önce öncesini ve sonrasını karşılaştırırsın.
 
 Galeride **Yeni tasarım** ile kendi tasarımını oluşturursun: var olan birini şablon alıp renkleri, kenarlığı, parlaklığı ve simgelerin şeklini (daire, yuvarlatılmış, kare) değiştir. Dock her değişikliği hemen gösterir. Kendi tasarımların `.girdesign` dosyası olarak paylaşılabilir; içinde yalnızca ad, sayılar ve renkler bulunur.
 
-**Ayarlar > Ortam** altında dock geceleri tasarımını değiştirir (gün batımından sonra, sabit saatlerde veya Windows ile birlikte), istersen her monitörün duvar kâğıdını da. Hafif sesleri ve karnaval, Paskalya, Cadılar Bayramı veya Noel gibi günler için süsleri de orada açarsın. Başlangıçta hepsi kapalıdır.
+**Ayarlar > Görünüm > Ortam** altında dock geceleri tasarımını değiştirir (gün batımından sonra, sabit saatlerde veya Windows ile birlikte), istersen her monitörün duvar kâğıdını da. Hafif sesleri ve karnaval, Paskalya, Cadılar Bayramı veya Noel gibi günler için süsleri de orada açarsın. Başlangıçta hepsi kapalıdır.
 
 ## Diller
 

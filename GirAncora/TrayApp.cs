@@ -304,9 +304,22 @@ namespace GirAncora
                 {
                     form.TransparencyChanged += percent => Preview(own, d => d.PreviewTransparency(percent));
                     form.DesignChanged += design => Preview(own, d => d.PreviewDesign(design));
+                    form.Previewed += settings =>
+                    {
+                        if (settings == null) Preview(own, d => { d.PreviewDesign(null); d.PreviewTransparency(null); });
+                        else
+                        {
+                            DockDesign design = settings.Design; int percent = 100 - settings.BackOpacity;
+                            Preview(own, d => { d.PreviewDesign(design); d.PreviewTransparency(percent); });
+                            if (own != null) { settings.Design = _config.Settings.Design; settings.BackOpacity = _config.Settings.BackOpacity; } // gilt nur für dieses Dock
+                            settings.OwnDesignList = _config.Settings.OwnDesignList;
+                        }
+                        _docks.Each(d => d.PreviewSettings(settings));
+                    };
                     dock.PlaceBeside(form);
                     if (page != null) form.Open(page);
                     bool ok = form.ShowDialog(dock.Visible ? dock : null) == DialogResult.OK;
+                    _docks.Each(d => d.PreviewSettings(null));
                     if (!ok) { Preview(own, d => { d.PreviewDesign(null); d.PreviewTransparency(null); }); RegisterHotkeys(); return; }
                     if (own != null)
                     {

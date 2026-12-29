@@ -1109,6 +1109,27 @@
   <data name="TimeTravel" xml:space="preserve"><value>Voyage dans le temps</value></data>
   <data name="TimePlay" xml:space="preserve"><value>Lire</value></data>
   <data name="TimeStop" xml:space="preserve"><value>Pause</value></data>
+  <data name="PageOverview" xml:space="preserve"><value>Vue d’ensemble</value></data>
+  <data name="OverviewHint" xml:space="preserve"><value>Clic droit sur un réglage : l’ajouter aux favoris ou revenir à la valeur d’origine.</value></data>
+  <data name="Favorites" xml:space="preserve"><value>Favoris</value></data>
+  <data name="FavoritesNone" xml:space="preserve"><value>Aucun favori pour l’instant.</value></data>
+  <data name="FavoriteAdd" xml:space="preserve"><value>Ajouter aux favoris</value></data>
+  <data name="FavoriteRemove" xml:space="preserve"><value>Retirer des favoris</value></data>
+  <data name="ResetOne" xml:space="preserve"><value>Rétablir la valeur d’origine</value></data>
+  <data name="RecentSettings" xml:space="preserve"><value>Modifiés récemment</value></data>
+  <data name="RecentSettingsNone" xml:space="preserve"><value>Rien de modifié pour l’instant.</value></data>
+  <data name="ChangedSettings" xml:space="preserve"><value>Différent de la valeur d’origine</value></data>
+  <data name="ChangedSettingsNone" xml:space="preserve"><value>Tout est aux valeurs d’origine.</value></data>
+  <data name="OpenSetting" xml:space="preserve"><value>Modifier</value></data>
+  <data name="ValueOn" xml:space="preserve"><value>activé</value></data>
+  <data name="ValueOff" xml:space="preserve"><value>désactivé</value></data>
+  <data name="PreviewStart" xml:space="preserve"><value>Voir sur le dock</value></data>
+  <data name="PreviewBefore" xml:space="preserve"><value>Afficher avant</value></data>
+  <data name="PreviewAfter" xml:space="preserve"><value>Afficher après</value></data>
+  <data name="GroupTime" xml:space="preserve"><value>Heure et rendez-vous</value></data>
+  <data name="GroupFiles" xml:space="preserve"><value>Notes, fichiers, programmes</value></data>
+  <data name="GroupScreen" xml:space="preserve"><value>Écran</value></data>
+  <data name="GroupDisplays" xml:space="preserve"><value>Affichages</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorateur de fichiers</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc-notes</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculatrice</value></data>

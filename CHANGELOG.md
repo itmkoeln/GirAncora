@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.40.0 (2026-12-29, intern)
+
+- Einstellungen aufgeräumt: neun statt dreizehn Seiten, mit Übersicht über Favoriten, zuletzt Geändertes und Abweichungen vom Standard / Settings tidied up: nine pages instead of thirteen, with an overview of favorites, recent changes and differences from the default
+- Änderungen vor dem Übernehmen am Dock ansehen, vorher und nachher im Vergleich / Preview changes on the dock before applying them, comparing before and after
+- Mini-Helfer beim Hinzufügen nach Aufgaben geordnet / Mini tools grouped by task when adding
+
 ## 1.39.0 (2026-12-29, intern)
 
 - Zeitreise durch die Designs von 1985 bis heute / Time travel through the designs from 1985 to today

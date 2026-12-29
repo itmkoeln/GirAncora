@@ -18,7 +18,7 @@ In questo manuale i rimandi blu come **{{SettingsMenu}} > {{PageControl}}** port
 
 ### Il dock non appare
 
-Probabilmente un altro programma usa la stessa scorciatoia. Fai clic sull’icona nell’area di notifica, accanto all’orologio, e scegline un’altra in **{{SettingsMenu}} > {{PageShortcuts}}**.
+Probabilmente un altro programma usa la stessa scorciatoia. Fai clic sull’icona nell’area di notifica, accanto all’orologio, e scegline un’altra in **{{SettingsMenu}} > {{PageControl}} > {{PageShortcuts}}**.
 
 ### Un’icona è sparita
 

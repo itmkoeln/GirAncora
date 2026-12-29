@@ -34,6 +34,9 @@ namespace GirAncora
         /// <summary>Ordner, deren Unterordner der Ring "Projekte" zeigt.</summary>
         public System.Collections.Generic.List<string> ProjectFolders { get; set; } = new System.Collections.Generic.List<string>();
         /// <summary>Browser und Profile, deren Lesezeichen nicht gezeigt werden.</summary>
+        /// <summary>Einstellungen, die auf der Übersicht oben stehen, und die zuletzt geänderten.</summary>
+        public System.Collections.Generic.List<string> FavoriteSettings { get; set; } = new System.Collections.Generic.List<string>();
+        public System.Collections.Generic.List<string> RecentSettings { get; set; } = new System.Collections.Generic.List<string>();
         public System.Collections.Generic.List<string> BookmarksOff { get; set; } = new System.Collections.Generic.List<string>();
         /// <summary>Zuletzt gezeigtes Dock; leer = Standard-Dock.</summary>
         public string ActiveDock { get; set; }

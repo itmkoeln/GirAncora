@@ -18,7 +18,7 @@ In diesem Handbuch führen blaue Verweise wie **{{SettingsMenu}} > {{PageControl
 
 ### Das Dock erscheint nicht
 
-Wahrscheinlich benutzt ein anderes Programm dieselbe Tastenkombination. Klicke auf das Symbol im Infobereich neben der Uhr und wähle unter **{{SettingsMenu}} > {{PageShortcuts}}** eine andere.
+Wahrscheinlich benutzt ein anderes Programm dieselbe Tastenkombination. Klicke auf das Symbol im Infobereich neben der Uhr und wähle unter **{{SettingsMenu}} > {{PageControl}} > {{PageShortcuts}}** eine andere.
 
 ### Ein Symbol ist verschwunden
 
