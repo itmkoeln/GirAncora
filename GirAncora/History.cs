@@ -215,7 +215,7 @@ namespace GirAncora
             else using (var pen = new Pen(Contrast.Mix(back, text, 0.3f), 1.5f * u)) { e.Graphics.DrawEllipse(pen, e.Bounds.X + 10 * u, e.Bounds.Y + 9 * u, s - 8 * u, s - 8 * u); e.Graphics.DrawEllipse(pen, e.Bounds.X + 6 * u + s * 0.33f, e.Bounds.Y + 5 * u + s * 0.33f, s * 0.34f, s * 0.34f); }
             int x = (int)(e.Bounds.X + s + 18 * u);
             using (var bold = new Font(Font, FontStyle.Bold)) TextRenderer.DrawText(e.Graphics, When(entry) + (e.Index == 0 ? "  ·  " + L.T("HistoryNow") : ""), bold, new Rectangle(x, e.Bounds.Y + (int)(10 * u), e.Bounds.Right - x - 6, (int)(20 * u)), text, TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
-            TextRenderer.DrawText(e.Graphics, entry.Text, Font, new Rectangle(x, e.Bounds.Y + (int)(32 * u), e.Bounds.Right - x - 6, (int)(38 * u)), text, TextFormatFlags.Left | TextFormatFlags.WordBreak | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+            TextRenderer.DrawText(e.Graphics, entry.Text, Font, new Rectangle(x, e.Bounds.Y + (int)(32 * u), e.Bounds.Right - x - 6, TextRenderer.MeasureText("Ag", Font).Height * 2 + 2), text, TextFormatFlags.Left | TextFormatFlags.WordBreak | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
             if ((e.State & DrawItemState.Focus) != 0) e.DrawFocusRectangle();
         }
     }

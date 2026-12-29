@@ -78,7 +78,7 @@ namespace GirAncora
         private static Rectangle _last;
 
         private readonly List<Manual.Chapter> _chapters;
-        private readonly TextBox _find = new TextBox { Width = 200, PlaceholderText = L.T("ManualFind"), Margin = new Padding(0, 0, 0, 8) };
+        private readonly TextBox _find = new TextBox { Width = 240, PlaceholderText = L.T("ManualFind"), Margin = new Padding(0, 0, 0, 8) };
         private readonly ListBox _list = new ListBox { DrawMode = DrawMode.OwnerDrawFixed, IntegralHeight = false, BorderStyle = BorderStyle.None, Dock = DockStyle.Fill };
         private readonly RichTextBox _text = new RichTextBox { ReadOnly = true, BorderStyle = BorderStyle.None, DetectUrls = false, Dock = DockStyle.Fill, ScrollBars = RichTextBoxScrollBars.Vertical, ShortcutsEnabled = true };
         private readonly Label _none = new Label { Text = L.T("ManualNothing"), AutoSize = true, Tag = "hinweis", Visible = false, Dock = DockStyle.Bottom };
@@ -106,14 +106,14 @@ namespace GirAncora
             ShowInTaskbar = true;
             FormBorderStyle = FormBorderStyle.Sizable;
             SuspendLayout();
-            var side = new Panel { Dock = DockStyle.Left, Width = 252, Padding = new Padding(14, 14, 8, 14) };
+            var side = new Panel { Dock = DockStyle.Left, Width = 292, Padding = new Padding(14, 14, 8, 14) };
             var top = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 44, WrapContents = false };
             top.Controls.Add(_find);
             side.Controls.Add(_list); side.Controls.Add(_none); side.Controls.Add(top);
             var page = new Panel { Dock = DockStyle.Fill, Padding = new Padding(10, 16, 14, 14) };
             page.Controls.Add(_text);
             Controls.Add(page); Controls.Add(side);
-            ClientSize = new Size(880, 620);
+            ClientSize = new Size(930, 640);
             MinimumSize = new Size(560, 380);
             _list.AccessibleName = L.T("ManualTitle");
             _text.AccessibleName = L.T("ManualTitle");
