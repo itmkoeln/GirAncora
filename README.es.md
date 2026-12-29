@@ -137,6 +137,14 @@ Añade el icono **Tareas** en **Añadir > Mini herramientas**. Muestra cuántas 
 **Conectar CalDAV:** los calendarios en **Ajustes > Tiempo, calendario**; las listas, en la ventana de tareas, en **Listas**. Usa una contraseña de aplicación: se guarda cifrada en el PC. Las citas solo se leen. Con iCloud funcionan los calendarios; Apple no ofrece los Recordatorios por esta vía.
 
 
+## Dedo y lápiz
+
+- **Tirador en el borde:** En **Configuración > Control** puedes mostrar un tirador estrecho en el borde de la pantalla. Al tocarlo o arrastrarlo hacia dentro, el dock se abre ahí; a lo largo del borde lo mueves. Solo vale para este PC y desaparece con programas a pantalla completa.
+- **Más grande para el dedo:** Si quieres, el dock crece en cuanto lo usas con el dedo y vuelve a la normalidad con el ratón. Los menús tienen entonces filas más altas.
+- **Dibujar:** El lápiz en la parte superior de una nota abre una zona de dibujo. El lápiz de una tableta dibuja con presión y su goma borra trazos. Los dibujos se quedan en este PC, aunque el texto se sincronice.
+- **Botón del lápiz:** Windows puede abrir un programa con el botón del extremo del lápiz (**Configuración de Windows > Bluetooth y dispositivos > Lápiz y Windows Ink**). Elige allí GirAncora y abrirá el dock.
+- **Deslizar desde el borde y los gestos con tres dedos** se los reserva Windows. En un panel táctil puedes asignar el atajo del dock a un gesto de tres dedos en la configuración de Windows.
+
 ## Extras
 
 Los puntos muestran qué programas están abiertos. En **Configuración > Extras** puedes activar hora, fecha, batería, red, volumen, vistas previas de ventanas y mando, y en **Control** el gesto con el botón central pulsado. Los números en el icono muestran las ventanas abiertas y los mensajes no leídos, si el programa los indica en el título de la ventana. El tacto, el lápiz y los lectores de pantalla funcionan sin configurar nada.

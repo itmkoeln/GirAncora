@@ -281,11 +281,15 @@ namespace GirAncora
             Padding = new Padding(1);
             _text.Text = note.Text.Replace("\n", Environment.NewLine); // gespeichert wird nur mit \n
             _text.ReadOnly = note.ReadOnly;
-            var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(10, 4, 10, 14) };
-            body.Controls.Add(_text);
-            Controls.Add(body); Controls.Add(_head);
+            _body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(10, 4, 10, 14) };
+            _body.Controls.Add(_text); _body.Controls.Add(_ink);
+            _ink.Data = note.Ink; _ink.Visible = note.InkOpen;
+            _ink.Changed += () => { _note.Ink = _ink.Data; NoteStore.SaveSoon(); };
+            _body.Resize += (s, e) => PlaceInk();
+            Controls.Add(_body); Controls.Add(_head);
             _head.Controls.Add(HeadButton("●", L.T("NoteColor"), DockStyle.Left, () => { _note.Color = (_note.Color + 1) % Colors.Length; Paint2(); NoteStore.SaveSoon(); }));
             _head.Controls.Add(HeadButton("+", L.T("NoteNew"), DockStyle.Left, () => NoteStore.Add(_note)));
+            _head.Controls.Add(HeadButton("✎", L.T("NoteDraw"), DockStyle.Left, ToggleInk));
             _head.Controls.Add(_place = HeadButton("", L.T("NotePlace"), DockStyle.Right, () => PlaceMenu().Show(_place, new Point(0, _place.Height))));
             _head.Controls.Add(HeadButton("✕", L.T("NoteDelete"), DockStyle.Right, Delete));
             ShowPlace();
@@ -293,6 +297,21 @@ namespace GirAncora
             ResumeLayout(true);
             _text.TextChanged += (s, e) => { string now = Note.Lines(_text.Text); if (_note.Text == now) return; _note.Text = now; NoteStore.SaveSoon(); };
             _head.MouseDown += (s, e) => { if (e.Button == MouseButtons.Left) { _head.Capture = false; Native.SendMessage(Handle, 0xA1, new IntPtr(2), IntPtr.Zero); } };
+        }
+
+        private readonly Panel _body;
+        private readonly InkPad _ink = new InkPad { Dock = DockStyle.Bottom, Height = 10 };
+
+        /// <summary>Die Zeichenfläche liegt unter dem Text und nimmt gut die Hälfte des Zettels ein.</summary>
+        private void PlaceInk() { if (_ink.Visible || _note.InkOpen) _ink.Height = Math.Max(LogicalToDeviceUnits(40), (int)((_body.ClientSize.Height - _body.Padding.Vertical) * (_text.TextLength == 0 ? 0.75 : 0.58))); }
+
+        private void ToggleInk()
+        {
+            _note.InkOpen = !_note.InkOpen;
+            if (_note.InkOpen && Height < LogicalToDeviceUnits(240)) Height = LogicalToDeviceUnits(240);
+            _ink.Visible = _note.InkOpen;
+            PlaceInk();
+            NoteStore.SaveSoon();
         }
 
         private readonly ToolTip _tips = new ToolTip();
@@ -342,6 +361,7 @@ namespace GirAncora
                 m.Items.Add(L.T("NoteCloudChange"), null, (s, e) => NoteCloudForm.Connect(this));
                 m.Items.Add(L.T("NoteCloudDetach"), null, (s, e) => { if (MessageForm.Ask(this, L.T("HelperNotes"), L.T("NoteCloudDetachQuestion"))) NoteStore.Disconnect(); });
             }
+            if (!_ink.Empty) { m.Items.Add(new ToolStripSeparator()); m.Items.Add(L.T("NoteInkClear"), null, (s, e) => _ink.Clear()); }
             m.Closed += (s, e) => { if (IsHandleCreated) BeginInvoke(new Action(m.Dispose)); };
             return m;
         }
@@ -364,13 +384,13 @@ namespace GirAncora
             _head.BackColor = Contrast.Mix(c, Color.Black, 0.08f);
             foreach (Control x in Controls) if (x != _head) x.BackColor = c;
             foreach (Label b in _head.Controls.OfType<Label>()) b.BackColor = _head.BackColor;
-            _text.BackColor = c;
-            _text.ForeColor = _head.ForeColor = Color.FromArgb(0x20, 0x20, 0x20);
+            _text.BackColor = _ink.BackColor = c;
+            _text.ForeColor = _ink.ForeColor = _head.ForeColor = Color.FromArgb(0x20, 0x20, 0x20);
         }
 
         private void Delete()
         {
-            if (_text.Text.Trim().Length > 0 && !MessageForm.Ask(this, L.T("HelperNotes"), _note.Place == NotePlace.Local ? L.T("NoteDeleteQuestion") : L.T("NoteDeleteEverywhere"))) return;
+            if ((_text.Text.Trim().Length > 0 || !_ink.Empty) && !MessageForm.Ask(this, L.T("HelperNotes"), _note.Place == NotePlace.Local ? L.T("NoteDeleteQuestion") : L.T("NoteDeleteEverywhere"))) return;
             NoteStore.Delete(_note);
             Close();
         }

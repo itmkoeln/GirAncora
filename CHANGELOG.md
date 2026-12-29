@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.34.0 (2026-12-29, intern)
+
+- Griff am Bildschirmrand: antippen oder hereinziehen öffnet das Dock an dieser Stelle / Handle at the screen edge: tap it or pull it in to open the dock right there
+- Auf Wunsch größeres Dock und höhere Menüzeilen, sobald du mit dem Finger bedienst / If you like, a bigger dock and taller menu rows as soon as you use a finger
+- Auf Notizzetteln zeichnen, mit dem Stift auch mit Druck und Radierer / Draw on sticky notes, with a pen including pressure and eraser
+
 ## 1.33.0 (2026-12-29, intern)
 
 - Zwei neue Formen: Halbkreis, der mit der geraden Seite an den Bildschirmrand passt, und Cover Flow mit gekippten Covern und Spiegelung / Two new shapes: a half circle whose straight side fits the edge of the screen, and Cover Flow with tilted covers and reflection

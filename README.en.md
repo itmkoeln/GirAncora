@@ -137,6 +137,14 @@ Add the **Tasks** icon under **Add > Mini tools**. It shows how many tasks are d
 **Connecting CalDAV:** calendars under **Settings > Weather, calendar**, task lists in the task window under **Lists**. Use an app password; it is stored encrypted on the PC. Events are only read. With iCloud, calendars work; Apple does not offer Reminders this way.
 
 
+## Touch and pen
+
+- **Handle at the edge:** Under **Settings > Controls** you can show a slim handle at the edge of the screen. Tapping it or pulling it in opens the dock right there; slide it along the edge to move it. It applies only to this PC and disappears for full-screen programs.
+- **Bigger for fingers:** If you like, the dock grows as soon as you use it with a finger and returns to normal with the mouse. Menus then get taller rows.
+- **Drawing:** The pencil at the top of a sticky note opens a drawing area. A tablet pen draws with pressure, and its eraser removes strokes. Drawings stay on this PC, even if the text is synced.
+- **Pen button:** Windows can open a program with the button at the end of the pen (**Windows Settings > Bluetooth & devices > Pen & Windows Ink**). Choose GirAncora there and it opens the dock.
+- **Swiping from the edge and three-finger gestures** are reserved by Windows. On a touchpad you can assign the dock’s keyboard shortcut to a three-finger gesture in Windows Settings.
+
 ## Extras
 
 Dots show which programs are running. Under **Settings > Extras** you can turn on time, date, battery, network, volume, window previews and gamepad, and under **Controls** the gesture with the middle mouse button held down. Numbers on the icon show open windows and unread messages if the program puts them in the window title. Touch, pen and screen readers work without any setup.

@@ -1027,6 +1027,12 @@
   <data name="LiveStars" xml:space="preserve"><value>Stars</value></data>
   <data name="LiveWaves" xml:space="preserve"><value>Waves</value></data>
   <data name="LiveNeon" xml:space="preserve"><value>Neon grid</value></data>
+  <data name="TouchHead" xml:space="preserve"><value>Touch and pen</value></data>
+  <data name="Grip" xml:space="preserve"><value>Handle at the screen edge</value></data>
+  <data name="TouchPercent" xml:space="preserve"><value>Dock size when using touch (%)</value></data>
+  <data name="NoteDraw" xml:space="preserve"><value>Draw</value></data>
+  <data name="NoteDrawHint" xml:space="preserve"><value>Draw here with pen, finger or mouse. The eraser or the right mouse button removes a stroke.</value></data>
+  <data name="NoteInkClear" xml:space="preserve"><value>Delete drawing</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

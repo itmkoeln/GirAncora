@@ -228,6 +228,7 @@ namespace GirAncora
             if (Allow("Autostart", _autostart)) Wide(t, _autostart);
             Check(t, L.T("ShowAtStartup"), Result.ShowAtStartup, v => Result.ShowAtStartup = v);
             if (!Policy.Current.IsOff(Policy.Updates)) Check(t, L.T("UpdateCheck"), LocalState.Current.CheckUpdates == true, v => { LocalState.Current.CheckUpdates = v; LocalState.Current.Save(); });
+            FillTouch(t);
             Advanced(t);
             Combo(t, L.T("MiddleButton"), Result.MiddleMouse, v => Result.MiddleMouse = (MiddleMouseMode)v,
                 new[] { new Choice { Value = MiddleMouseMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = MiddleMouseMode.Plain, Text = L.T("OpensDock") }, new Choice { Value = MiddleMouseMode.WithCtrl, Text = L.T("CtrlOpensDock") }, new Choice { Value = MiddleMouseMode.Gesture, Text = L.T("MiddleGesture") } });

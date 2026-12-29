@@ -407,6 +407,9 @@ namespace GirAncora
             ShowAt(InitialCenter(atMouse), quiet);
         }
 
+        public void ShowDockAt(Point center) { if (DialogOpen || Visible) return; _visiting = true; ShowAt(center, false); _visiting = false; }
+        private bool _visiting; // am Griff geöffnet: Der gewohnte Platz bleibt gemerkt
+
         private Point InitialCenter(bool atMouse)
         {
             Point mouse = Cursor.Position;
@@ -508,6 +511,7 @@ namespace GirAncora
             _center = _anchor = center;
             _hideWhenDone = false;
             _searchMode = false;
+            _byFinger = Touch.Finger;
             ReadColors();
             if (!Visible) CaptureBeforeShow(center);
             if (!Visible && S.CheckContrast) _probe.Capture(Screen.FromPoint(center).Bounds);
@@ -521,7 +525,7 @@ namespace GirAncora
             _buttonWasDown = Native.IsKeyDown(Native.VK_LBUTTON);
             if (quiet) { _lastForeground = Native.GetForegroundWindow(); ApplyLayer(_lastForeground); }
             else BringToFront(!_buttonWasDown);
-            RememberPosition();
+            if (!_visiting) RememberPosition();
             _watch.Start();
             StartAnimation();
         }
@@ -1007,7 +1011,7 @@ namespace GirAncora
 
             _center = _anchor;
             Rectangle area = Screen.FromPoint(_center).WorkingArea;
-            _dpi = _scale = Native.ScaleAt(_center);
+            _dpi = _scale = Native.ScaleAt(_center) * (_byFinger ? Math.Max(100, Math.Min(250, S.TouchPercent)) / 100f : 1); // für Finger auf Wunsch größer
             Size size = Size.Empty;
             Settings look = Labels == S.Labels ? S : S.WithLabels();
             if (_cells.Any(c => c.Item.Preview != null)) { look = look.Clone(); look.IconSize = Math.Min(200, look.IconSize * 2); look.InnerRadius = Math.Max(look.InnerRadius, 130 + look.IconSize / 2); }
@@ -1806,6 +1810,7 @@ namespace GirAncora
         // ------------------------------------------------------------------ Touch und Stift
 
         private bool _touch, _spinning;
+        private bool _byFinger; // zuletzt mit dem Finger bedient
         private double _spinAngle, _spinSpeed;
         private long _spinTime;
 
@@ -2849,9 +2854,19 @@ namespace GirAncora
             base.OnMouseDown(e);
         }
 
+        /// <summary>Wechsel zwischen Finger und Maus: Das Dock wird auf Wunsch größer oder wieder normal.</summary>
+        private void UsedBy(bool finger)
+        {
+            if (_byFinger == finger) return;
+            _byFinger = finger;
+            if (S.TouchPercent <= 100 || !Visible || DialogOpen) return;
+            Post(() => { if (!Visible || _dragging || _movingDock || _spinning) return; Rebuild(); StartAnimation(); });
+        }
+
         protected override void OnMouseMove(MouseEventArgs e)
         {
             Point screen = Cursor.Position;
+            if (e.Button == MouseButtons.None && _byFinger && !Touch.Finger && Math.Abs(screen.X - _pressPoint.X) + Math.Abs(screen.Y - _pressPoint.Y) > 40) UsedBy(false);
             PointF p = PointToDock(screen);
             if (e.Button == MouseButtons.Left && Capture)
             {
@@ -2890,6 +2905,7 @@ namespace GirAncora
         protected override void OnMouseUp(MouseEventArgs e)
         {
             PointF p = PointToDock(Cursor.Position);
+            bool finger = Touch.Finger;
             Cell pressed = _pressed;
             bool hub = _pressedHub, dragged = _dragging, moved = _movingDock;
             if (e.Button == MouseButtons.Left)
@@ -2932,6 +2948,10 @@ namespace GirAncora
                 else if (middle.Item.Kind == ItemKind.Shortcut) Activate(middle.Item, false, true);
             }
             base.OnMouseUp(e);
+            if (!finger) return;
+            // Der Finger ist weg, der Zeiger bleibt aber liegen: Hervorhebung und Name wieder wegnehmen.
+            if (!_menuOpen && !_keyboardFocus && Visible && !IsDisposed) UpdateHot(new PointF(100000, 100000));
+            UsedBy(true);
         }
 
         protected override void OnMouseCaptureChanged(EventArgs e)

@@ -137,6 +137,14 @@ Adicione o ícone **Tarefas** em **Adicionar > Mini ferramentas**. Mostra quanta
 **Ligar CalDAV:** os calendários em **Definições > Tempo, calendário**; as listas, na janela de tarefas, em **Listas**. Use uma palavra-passe de aplicação: é guardada cifrada no PC. Os eventos são apenas lidos. Com o iCloud funcionam os calendários; a Apple não disponibiliza os Lembretes desta forma.
 
 
+## Toque e caneta
+
+- **Pega na margem:** Em **Definições > Controlos** pode mostrar uma pega estreita na margem do ecrã. Tocar ou puxar para dentro abre o dock nesse ponto; ao longo da margem desloca-a. Aplica-se só a este PC e desaparece com programas em ecrã inteiro.
+- **Maior para os dedos:** Se quiser, o dock aumenta assim que o usa com o dedo e volta ao normal com o rato. Os menus ficam então com linhas mais altas.
+- **Desenhar:** O lápis no topo de uma nota abre uma área de desenho. A caneta de um tablet desenha com pressão e a sua borracha apaga traços. Os desenhos ficam neste PC, mesmo que o texto seja sincronizado.
+- **Botão da caneta:** O Windows pode abrir um programa com o botão na ponta da caneta (**Definições do Windows > Bluetooth e dispositivos > Caneta e Windows Ink**). Escolha aí o GirAncora e ele abre o dock.
+- **Deslizar a partir da margem e gestos com três dedos** são reservados pelo Windows. Num touchpad pode atribuir o atalho do dock a um gesto de três dedos nas definições do Windows.
+
 ## Extras
 
 Os pontos mostram que programas estão em execução. Em **Definições > Extras** pode ativar hora, data, bateria, rede, volume, pré-visualização de janelas e comando de jogo, e em **Controlos** o gesto com o botão do meio premido. Os números no ícone mostram as janelas abertas e as mensagens não lidas, se o programa as indicar no título da janela. Toque, caneta e leitores de ecrã funcionam sem configuração.

@@ -241,6 +241,7 @@ namespace GirAncora
 
         // ---- DPI ----
         [DllImport("user32.dll")] private static extern IntPtr MonitorFromPoint(POINT pt, int flags);
+        public static IntPtr GetMonitor(System.Windows.Forms.Screen s) { return MonitorFromPoint(new POINT(s.Bounds.X + s.Bounds.Width / 2, s.Bounds.Y + s.Bounds.Height / 2), 2); }
         [DllImport("shcore.dll")] private static extern int GetDpiForMonitor(IntPtr monitor, int type, out int x, out int y);
 
         /// <summary>Skalierung des Monitors, auf dem der Punkt liegt (1.0 = 100 %).</summary>

@@ -133,6 +133,14 @@ Ajoutez l’icône **Tâches** sous **Ajouter > Mini-outils**. Elle indique comb
 
 **Connecter CalDAV :** les calendriers sous **Paramètres > Météo, calendrier**, les listes de tâches dans la fenêtre des tâches sous **Listes**. Utilisez un mot de passe d’application ; il est enregistré chiffré sur le PC. Les événements sont seulement lus. Avec iCloud, les calendriers fonctionnent ; Apple ne propose pas les Rappels de cette façon.
 
+## Tactile et stylet
+
+- **Poignée au bord :** Sous **Paramètres > Utilisation**, vous pouvez afficher une fine poignée au bord de l’écran. La toucher ou la tirer vers l’intérieur ouvre le dock à cet endroit ; le long du bord, vous la déplacez. Elle ne concerne que ce PC et disparaît avec les programmes en plein écran.
+- **Plus grand au doigt :** Si vous le souhaitez, le dock s’agrandit dès que vous l’utilisez au doigt et redevient normal avec la souris. Les menus ont alors des lignes plus hautes.
+- **Dessiner :** Le crayon en haut d’une note ouvre une zone de dessin. Le stylet d’une tablette dessine avec la pression et sa gomme efface les traits. Les dessins restent sur ce PC, même si le texte est synchronisé.
+- **Bouton du stylet :** Windows peut ouvrir un programme avec le bouton au bout du stylet (**Paramètres Windows > Bluetooth et appareils > Stylet et Windows Ink**). Choisissez-y GirAncora et il ouvrira le dock.
+- **Le balayage depuis le bord et les gestes à trois doigts** sont réservés par Windows. Sur un pavé tactile, vous pouvez attribuer le raccourci du dock à un geste à trois doigts dans les paramètres Windows.
+
 ## Extras
 
 Des points indiquent quels programmes sont ouverts. Sous **Paramètres > Extras**, vous pouvez activer l’heure, la date, la batterie, le réseau, le volume, les aperçus de fenêtres et la manette, et sous **Utilisation** le geste avec le bouton central maintenu. Des nombres sur l’icône indiquent les fenêtres ouvertes et les messages non lus si le programme les écrit dans le titre de sa fenêtre. Le tactile, le stylet et les lecteurs d’écran fonctionnent sans configuration.

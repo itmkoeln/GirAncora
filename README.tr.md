@@ -137,6 +137,14 @@ Ağ olmadan yazmaya devam edebilirsiniz. Bir not aynı anda başka yerde değiş
 **CalDAV bağlama:** takvimler **Ayarlar > Hava, takvim** altında, görev listeleri görev penceresindeki **Listeler** altında. Uygulama parolası kullanın; bilgisayarda şifreli saklanır. Etkinlikler yalnızca okunur. iCloud ile takvimler çalışır; Apple Anımsatıcılar'ı bu yolla sunmaz.
 
 
+## Dokunma ve kalem
+
+- **Kenardaki tutamaç:** **Ayarlar > Kullanım** altında ekran kenarında ince bir tutamaç gösterebilirsiniz. Dokunmak veya içeri çekmek dock’u orada açar; kenar boyunca kaydırarak yerini değiştirirsiniz. Yalnızca bu bilgisayar için geçerlidir ve tam ekran programlarda kaybolur.
+- **Parmak için daha büyük:** İsterseniz dock parmakla kullanıldığında büyür, fareyle yeniden normale döner. Menü satırları da yükselir.
+- **Çizim:** Not kâğıdının üstündeki kalem bir çizim alanı açar. Tablet kalemi basınca göre çizer, silgisi çizgileri siler. Metin eşitlense bile çizimler bu bilgisayarda kalır.
+- **Kalem düğmesi:** Windows, kalemin ucundaki düğmeyle bir program açabilir (**Windows Ayarları > Bluetooth ve cihazlar > Kalem ve Windows Ink**). Orada GirAncora’yı seçin, dock açılır.
+- **Kenardan kaydırma ve üç parmak hareketleri** Windows’a ayrılmıştır. Dokunmatik yüzeyde, Windows ayarlarından bir üç parmak hareketine dock’un kısayolunu atayabilirsiniz.
+
 ## Ekstralar
 
 Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar** altında saat, tarih, pil, ağ, ses, pencere önizlemesi ve oyun kumandasını, **Kullanım** altında orta düğme basılıyken yapılan hareketi açabilirsiniz. Simgedeki sayılar açık pencereleri ve program pencere başlığına yazıyorsa okunmamış iletileri gösterir. Dokunma, kalem ve ekran okuyucular ayarsız çalışır.

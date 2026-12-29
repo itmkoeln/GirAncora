@@ -1027,6 +1027,12 @@
   <data name="LiveStars" xml:space="preserve"><value>Yıldızlar</value></data>
   <data name="LiveWaves" xml:space="preserve"><value>Dalgalar</value></data>
   <data name="LiveNeon" xml:space="preserve"><value>Neon ızgara</value></data>
+  <data name="TouchHead" xml:space="preserve"><value>Dokunma ve kalem</value></data>
+  <data name="Grip" xml:space="preserve"><value>Ekran kenarında tutamaç</value></data>
+  <data name="TouchPercent" xml:space="preserve"><value>Dokunmayla kullanımda dock boyutu (%)</value></data>
+  <data name="NoteDraw" xml:space="preserve"><value>Çiz</value></data>
+  <data name="NoteDrawHint" xml:space="preserve"><value>Buraya kalem, parmak veya fareyle çizin. Silgi veya sağ tuş bir çizgiyi siler.</value></data>
+  <data name="NoteInkClear" xml:space="preserve"><value>Çizimi sil</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

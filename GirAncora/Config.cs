@@ -108,6 +108,8 @@ namespace GirAncora
         public int EllipsePercent { get; set; } = 160;
         /// <summary>Halbkreis: wohin er zeigt.</summary>
         public DockSide HalfSide { get; set; } = DockSide.Up;
+        /// <summary>Größe des Docks, wenn es mit dem Finger bedient wird, in Prozent.</summary>
+        public int TouchPercent { get; set; } = 100;
         public LiveBack LiveBack { get; set; } = LiveBack.None;
         public IconPack IconPack { get; set; } = IconPack.None;
         public bool CounterRotate { get; set; }

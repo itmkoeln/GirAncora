@@ -1101,6 +1101,38 @@ foreach ($f in @('Up', 'Lines', 'Waves', 'Dark'), @('Right', 'Flat', 'Stars', 'L
     Write-Host ("Bewegter Hintergrund {0}: {1:0.0} % eines Kerns, {2:0} MB" -f $f[2], (($p.TotalProcessorTime.TotalSeconds - $vorher) * 20), ($p.PrivateMemorySize64 / 1MB)); Pruefen "form-3-$($f[0])"; InsLog "form-3-$($f[0])"; Beenden
 }
 
+# Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
+Add-Type -Namespace Test -Name Finger -MemberDefinition @'
+[StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }
+[StructLayout(LayoutKind.Sequential)] public struct R { public int L, T, Rr, B; }
+[StructLayout(LayoutKind.Sequential)] public struct Info { public int Type; public uint Id, Frame, Flags; public IntPtr Device, Target; public P Pixel, Hi, Raw, HiRaw; public uint Time, History; public int Input; public uint Keys; public ulong Counter; public int Change; public uint TouchFlags, Mask; public R Contact, ContactRaw; public uint Orientation, Pressure; }
+[DllImport("user32.dll", SetLastError = true)] public static extern bool InitializeTouchInjection(uint max, uint mode);
+[DllImport("user32.dll", SetLastError = true)] public static extern bool InjectTouchInput(uint count, [In] Info[] contacts);
+public static bool Send(int x, int y, uint flags) { var i = new Info { Type = 2, Id = 0, Flags = flags, Mask = 7, Orientation = 90, Pressure = 32000 }; i.Pixel.X = x; i.Pixel.Y = y; i.Contact.L = x - 2; i.Contact.T = y - 2; i.Contact.Rr = x + 2; i.Contact.B = y + 2; return InjectTouchInput(1, new[] { i }); }
+public static bool Tap(int x, int y) { bool ok = Send(x, y, 0x10006); System.Threading.Thread.Sleep(60); Send(x, y, 0x40000); return ok; }
+'@
+$finger = [Test.Finger]::InitializeTouchInjection(1, 1)
+Lokal '<Grip>Right</Grip><GripAt>0.4</GripAt>'; Remove-Item (Join-Path $lokal 'Notes.xml') -ErrorAction Ignore
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><HideOnFocusLoss>true</HideOnFocusLoss><HideAfterLaunch>true</HideAfterLaunch><TouchPercent>150</TouchPercent></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Zettel"><Target>Notes</Target></DockItem><DockItem Kind="System" Name="Uhr"><Target>Timer</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+function Breite { $h = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'); $r = [Windows.Automation.AutomationElement]::FromHandle($h).Current; if ($r.IsOffscreen -or $r.BoundingRectangle.IsEmpty) { 0 } else { $r.BoundingRectangle.Width } }
+$sicht = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $gx = $sicht.Right - 8; $gy = $sicht.Top + [int]($sicht.Height * 0.4)
+Starten; Hier | Out-Null; $normal = Breite; Pruefen 'finger-1-griff'; InsLog 'finger-1-griff'
+$g = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'Grip')); if ($g -eq [IntPtr]::Zero) { Mangel 'Der Griff am Rand fehlt.' }
+if ($finger) {
+    $ok = [Test.Finger]::Tap($gx, $gy); Start-Sleep 2; $da = Breite; if ($da -eq 0) { [Test.Finger]::Tap($gx, $gy) | Out-Null; Start-Sleep 2 }
+    $gross = Breite; Write-Host "Finger: eingespielt $ok, Dock $normal -> $gross"; Bild 'finger-2-gross'; InsLog 'finger-2-gross'
+    if (-not $ok) { Write-Host '::warning::Berührungen lassen sich hier nicht einspielen.' } elseif ($gross -lt $normal * 1.2) { Mangel "Mit dem Finger wird das Dock nicht größer ($normal, $gross)." } else { Write-Host 'OK: Griff und Fingergröße' }
+}
+Beenden; Lokal ''; Starten; Hier | Out-Null; Druecken 'Zettel'; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HelperNotes'))
+if ($h -eq [IntPtr]::Zero) { Mangel 'Der Zettel geht nicht auf (Zeichnen).' } else {
+    Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'NoteDraw')); Start-Sleep 1; $r = [Windows.Automation.AutomationElement]::FromHandle($h).Current.BoundingRectangle
+    $x = [int]($r.X + $r.Width * 0.3); $y = [int]($r.Y + $r.Height * 0.65); [Test.Maus]::SetCursorPos($x, $y) | Out-Null; [Test.Maus]::mouse_event(2, 0, 0, 0, 0)
+    for ($i = 1; $i -le 20; $i++) { [Test.Maus]::SetCursorPos($x + $i * 5, $y + [int](14 * [math]::Sin($i / 2))) | Out-Null; Start-Sleep -Milliseconds 25 }; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 3
+    Bild 'finger-3-zeichnen'; InsLog 'finger-3-zeichnen'; Beenden
+    if ((Get-Content (Join-Path $lokal 'Notes.xml') -Raw -ErrorAction Ignore) -notmatch '<Ink>\d') { Mangel 'Die Zeichnung wird nicht gespeichert.' } else { Write-Host 'OK: Zeichnen' }
+}
+Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force -ErrorAction Ignore; Remove-Item (Join-Path $lokal 'Notes.xml') -ErrorAction Ignore
+
 # Laufwerke: eingehängtes Abbild als USB-Ersatz, Netzlaufwerk, Freigabe, Ausgeblendete, Auswerfen mit und ohne Blockade
 $abbild = Join-Path $env:TEMP 'girancora-test.vhdx'; Remove-Item $abbild -Force -ErrorAction Ignore
 function Platte($befehle) { $f = Join-Path $env:TEMP 'platte.txt'; Set-Content $f $befehle; diskpart /s $f | Out-Null }

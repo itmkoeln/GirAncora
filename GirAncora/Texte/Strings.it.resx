@@ -1027,6 +1027,12 @@
   <data name="LiveStars" xml:space="preserve"><value>Stelle</value></data>
   <data name="LiveWaves" xml:space="preserve"><value>Onde</value></data>
   <data name="LiveNeon" xml:space="preserve"><value>Griglia al neon</value></data>
+  <data name="TouchHead" xml:space="preserve"><value>Tocco e penna</value></data>
+  <data name="Grip" xml:space="preserve"><value>Maniglia al bordo dello schermo</value></data>
+  <data name="TouchPercent" xml:space="preserve"><value>Dimensione del dock con il tocco (%)</value></data>
+  <data name="NoteDraw" xml:space="preserve"><value>Disegna</value></data>
+  <data name="NoteDrawHint" xml:space="preserve"><value>Disegna qui con penna, dito o mouse. La gomma o il tasto destro cancella un tratto.</value></data>
+  <data name="NoteInkClear" xml:space="preserve"><value>Elimina disegno</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

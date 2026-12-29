@@ -137,6 +137,14 @@ Aggiungi il simbolo **Attività** in **Aggiungi > Mini strumenti**. Mostra quant
 **Collegare CalDAV:** i calendari nelle **Impostazioni > Meteo, calendario**, gli elenchi nella finestra delle attività in **Elenchi**. Usa una password per app: viene salvata cifrata sul PC. Gli eventi vengono solo letti. Con iCloud funzionano i calendari; Apple non rende disponibili i Promemoria in questo modo.
 
 
+## Tocco e penna
+
+- **Maniglia al bordo:** In **Impostazioni > Controlli** puoi mostrare una maniglia sottile al bordo dello schermo. Toccandola o tirandola verso l’interno, il dock si apre lì; lungo il bordo la sposti. Vale solo per questo PC e sparisce con i programmi a schermo intero.
+- **Più grande per le dita:** Se vuoi, il dock si ingrandisce appena lo usi con il dito e torna normale con il mouse. I menu hanno allora righe più alte.
+- **Disegnare:** La matita in alto su una nota apre un’area di disegno. La penna di un tablet disegna con la pressione e la sua gomma cancella i tratti. I disegni restano su questo PC, anche se il testo viene sincronizzato.
+- **Pulsante della penna:** Windows può aprire un programma con il pulsante all’estremità della penna (**Impostazioni di Windows > Bluetooth e dispositivi > Penna e Windows Ink**). Scegli lì GirAncora e aprirà il dock.
+- **Lo scorrimento dal bordo e i gesti con tre dita** sono riservati a Windows. Su un touchpad puoi assegnare la scorciatoia del dock a un gesto con tre dita nelle impostazioni di Windows.
+
 ## Extra
 
 I punti mostrano quali programmi sono in esecuzione. In **Impostazioni > Extra** puoi attivare ora, data, batteria, rete, volume, anteprime delle finestre e gamepad, in **Controlli** il gesto con il tasto centrale premuto. I numeri sull'icona mostrano le finestre aperte e i messaggi non letti, se il programma li indica nel titolo della finestra. Tocco, penna e lettori di schermo funzionano senza configurazione.

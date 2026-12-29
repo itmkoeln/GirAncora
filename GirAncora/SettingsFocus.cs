@@ -13,6 +13,17 @@ namespace GirAncora
         private void Head(TableLayoutPanel t, string text) { Wide(t, new Label { Text = text, AutoSize = true, Font = new Font(SystemFonts.MessageBoxFont, FontStyle.Bold), Margin = new Padding(3, t.RowCount == 0 ? 2 : 14, 3, 4) }); }
         private void Hint(TableLayoutPanel t, string text) { Wide(t, new Label { Text = text, AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(3, 0, 3, 4) }); }
 
+        /// <summary>Finger und Stift; der Griff gilt nur für diesen PC.</summary>
+        private void FillTouch(TableLayoutPanel t)
+        {
+            Head(t, L.T("TouchHead"));
+            LocalState local = LocalState.Current;
+            Combo(t, L.T("Grip"), local.Grip, v => { local.Grip = (EdgeMode)v; local.Save(); },
+                new[] { new Choice { Value = EdgeMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = EdgeMode.Left, Text = L.T("EdgeLeft") }, new Choice { Value = EdgeMode.Right, Text = L.T("EdgeRight") },
+                new Choice { Value = EdgeMode.Top, Text = L.T("EdgeTop") }, new Choice { Value = EdgeMode.Bottom, Text = L.T("EdgeBottom") } });
+            Number(t, L.T("TouchPercent"), Result.TouchPercent, 100, 250, v => Result.TouchPercent = v);
+        }
+
         private void FillFocus(TableLayoutPanel t)
         {
             if (Features.On(Features.Focus))

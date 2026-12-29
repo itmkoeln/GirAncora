@@ -137,6 +137,14 @@ Das Symbol **Aufgaben** fügst du unter **Hinzufügen > Mini-Helfer** hinzu. Es 
 **CalDAV verbinden:** Kalender unter **Einstellungen > Wetter, Kalender**, Aufgabenlisten im Aufgabenfenster unter **Listen**. Verwende ein App-Kennwort, es liegt verschlüsselt auf dem PC. Termine werden nur gelesen. Bei iCloud funktionieren die Kalender; Erinnerungen gibt Apple auf diesem Weg nicht frei.
 
 
+## Finger und Stift
+
+- **Griff am Rand:** Unter **Einstellungen > Bedienung** blendest du einen schmalen Griff am Bildschirmrand ein. Tippen oder Hereinziehen öffnet das Dock an dieser Stelle, entlang des Rands verschiebst du ihn. Er gilt nur für diesen PC und verschwindet bei Vollbildprogrammen.
+- **Größer für Finger:** Auf Wunsch wird das Dock größer, sobald du es mit dem Finger bedienst, und mit der Maus wieder normal. Menüs bekommen dann höhere Zeilen.
+- **Zeichnen:** Der Stift oben auf einem Notizzettel öffnet eine Zeichenfläche. Der Stift eines Tablets zeichnet mit Druck, sein Radierer löscht Striche. Zeichnungen bleiben auf diesem PC, auch wenn der Text abgeglichen wird.
+- **Stifttaste:** Windows kann die Taste am Stiftende ein Programm öffnen lassen (**Windows-Einstellungen > Bluetooth und Geräte > Stift und Windows Ink**). Wähle dort GirAncora, dann öffnet sie das Dock.
+- **Wischen vom Rand und Gesten mit drei Fingern** behält Windows für sich. Auf einem Touchpad kannst du einer Drei-Finger-Geste in den Windows-Einstellungen die Tastenkombination des Docks geben.
+
 ## Extras
 
 Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schaltest du bei Bedarf Uhr, Datum, Akku, Netzwerk, Lautstärke, Fenstervorschau und Gamepad ein, unter **Bedienung** die Geste mit gehaltener mittlerer Maustaste. Zahlen am Symbol zeigen offene Fenster und Ungelesenes, wenn das Programm es in den Fenstertitel schreibt. Touch, Stift und Screenreader funktionieren ohne Einstellung.

@@ -35,6 +35,7 @@ namespace GirAncora
         private MiddleMouseHook _mouse;
         private GamepadWatcher _gamepad;
         private EdgeWatcher _edge;
+        private GripForm _grip;
 
         public static Icon AppIcon { get; } = LoadIcon();
 
@@ -199,6 +200,8 @@ namespace GirAncora
             _gamepad = s.Gamepad ? new GamepadWatcher(_ui, button => _docks.AtMouse.OnGamepad(button)) : null;
             _edge?.Dispose();
             _edge = s.Edge == EdgeMode.Off ? null : new EdgeWatcher(s.Edge, _docks.Toggle);
+            _grip?.Close();
+            _grip = GripForm.Create(_docks.OpenAt);
         }
 
         private void RegisterHotkeys()
@@ -330,6 +333,7 @@ namespace GirAncora
             _mouse?.Dispose();
             _gamepad?.Dispose();
             _edge?.Dispose();
+            _grip?.Close();
             _hotkey.Dispose();
             _icons.Dispose();
             _screens.Dispose();
