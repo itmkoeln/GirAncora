@@ -60,7 +60,9 @@ An icon does not always have to be there: **right-click > Show only when…** ti
 
 **Rules:** Under **Docks** > **Rules** a rule turns on “Do not disturb” while it applies, or suggests a sequence or a window layout. Nothing starts until you click the notice.
 
-**Profiles:** Under **Profiles** you create more profiles, for work and home or for several people. Each has its own docks, settings, calendars, tasks, notes, layouts and sequences. A new one starts empty or copies everything. With conditions GirAncora switches by itself, for example in the office Wi-Fi or after work; a click on the notice takes you back. When switching, GirAncora restarts briefly; running timers move along.
+**Profiles:** Under **Docks > Manage profiles** you create more profiles, for work and home or for several people. Each has its own docks, settings, calendars, tasks, notes, layouts and sequences. A new one starts empty or copies everything. With conditions GirAncora switches by itself, for example in the office Wi-Fi or after work; a click on the notice takes you back. When switching, GirAncora restarts briefly; running timers move along.
+
+**Password:** Every additional profile can have a password. Its data is encrypted as soon as you switch, quit GirAncora, lock Windows or do nothing for 15 minutes; after that GirAncora asks for the password or Windows Hello. While the profile is open, its files are unencrypted on the PC. A forgotten password cannot be reset, the data is then lost. The first profile has no password.
 
 ## Multiple monitors
 

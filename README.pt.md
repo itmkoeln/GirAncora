@@ -60,7 +60,9 @@ Um ícone não tem de estar sempre lá: **clique direito > Mostrar só quando…
 
 **Regras:** Em **Docks** > **Regras**, uma regra ativa “Não incomodar” enquanto valer, ou sugere uma sequência ou uma disposição de janelas. Nada começa antes de você clicar no aviso.
 
-**Perfis:** Em **Perfis** você cria mais perfis, para trabalho e vida pessoal ou para várias pessoas. Cada um tem seus próprios docks, configurações, calendários, tarefas, notas, disposições e sequências. Um novo começa vazio ou copia tudo. Com condições, o GirAncora muda sozinho, por exemplo no Wi-Fi da empresa ou depois do expediente; um clique no aviso leva você de volta. Ao mudar, o GirAncora reinicia rapidamente e os temporizadores em andamento vão junto.
+**Perfis:** Em **Docks > Gerenciar perfis** você cria mais perfis, para trabalho e vida pessoal ou para várias pessoas. Cada um tem seus próprios docks, configurações, calendários, tarefas, notas, disposições e sequências. Um novo começa vazio ou copia tudo. Com condições, o GirAncora muda sozinho, por exemplo no Wi-Fi da empresa ou depois do expediente; um clique no aviso leva você de volta. Ao mudar, o GirAncora reinicia rapidamente e os temporizadores em andamento vão junto.
+
+**Senha:** Cada perfil adicional pode ter uma senha. Os dados são criptografados assim que você muda de perfil, fecha o GirAncora, bloqueia o Windows ou passam 15 minutos sem atividade; depois o GirAncora pede a senha ou o Windows Hello. Enquanto o perfil está aberto, os arquivos ficam sem criptografia no PC. Uma senha esquecida não pode ser redefinida e os dados se perdem. O primeiro perfil fica sem senha.
 
 ## Vários monitores
 

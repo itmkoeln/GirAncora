@@ -1848,4 +1848,31 @@
   <data name="ProfileNow" xml:space="preserve"><value>Профіль: {0}</value></data>
   <data name="ProfileBack" xml:space="preserve"><value>Назад до «{0}»: клацни тут.</value></data>
   <data name="ProfilesHint" xml:space="preserve"><value>Кожен профіль має власні доки, налаштування, календарі, завдання, нотатки, розкладки й послідовності. Під час перемикання GirAncora ненадовго перезапускається, запущені таймери переходять разом. Нагадування надходять лише з відкритого профілю.</value></data>
+  <data name="ProfilePassword" xml:space="preserve"><value>Пароль</value></data>
+  <data name="ProfileLocked" xml:space="preserve"><value>«{0}» заблоковано</value></data>
+  <data name="ProfileUnlock" xml:space="preserve"><value>Розблокувати</value></data>
+  <data name="ProfileGoTo" xml:space="preserve"><value>Перейти до «{0}»</value></data>
+  <data name="ProfileOpening" xml:space="preserve"><value>Відкривається…</value></data>
+  <data name="ProfileWrong" xml:space="preserve"><value>Пароль неправильний.</value></data>
+  <data name="ProfileWait" xml:space="preserve"><value>Забагато спроб. Зачекай ще {0} с.</value></data>
+  <data name="ProfileBroken" xml:space="preserve"><value>Профіль не вдається відкрити.</value></data>
+  <data name="ProfileElsewhere" xml:space="preserve"><value>Він відкритий в іншому сеансі Windows.</value></data>
+  <data name="ProfileHello" xml:space="preserve"><value>Відкривати також через Windows Hello</value></data>
+  <data name="HelloMissing" xml:space="preserve"><value>Windows Hello тут недоступний або скасований. Пароль і далі діє.</value></data>
+  <data name="ProfPassSet" xml:space="preserve"><value>Встановити пароль…</value></data>
+  <data name="ProfPassChange" xml:space="preserve"><value>Змінити пароль…</value></data>
+  <data name="ProfPassRemove" xml:space="preserve"><value>Вилучити…</value></data>
+  <data name="ProfPassHint" xml:space="preserve"><value>З паролем профіль шифрується, щойно ти його залишаєш. GirAncora запитує під час перемикання, після блокування Windows і після 15 хвилин без дій.</value></data>
+  <data name="ProfPassHas" xml:space="preserve"><value>Цей профіль захищено паролем.</value></data>
+  <data name="ProfPassOpenFirst" xml:space="preserve"><value>Відкрий профіль, щоб установити пароль.</value></data>
+  <data name="ProfPassNotFirst" xml:space="preserve"><value>Перший профіль лишається без пароля. Для захищеного створи новий; він може скопіювати все.</value></data>
+  <data name="ProfPassFolders" xml:space="preserve"><value>Цей профіль використовує власну теку для даних або резервних копій. Там дані лежали б незашифрованими. Спершу поверни обидві до стандартних у «Дані та резервна копія».</value></data>
+  <data name="ProfPassOld" xml:space="preserve"><value>Поточний пароль</value></data>
+  <data name="ProfPassNew" xml:space="preserve"><value>Новий пароль (щонайменше 8 символів)</value></data>
+  <data name="ProfPassAgain" xml:space="preserve"><value>Ще раз</value></data>
+  <data name="ProfPassWarning" xml:space="preserve"><value>Забуто означає втрачено: без пароля профіль не відкриє ніхто, навіть GirAncora. Поки профіль відкритий, його файли лежать на ПК незашифрованими.</value></data>
+  <data name="ProfPassSure" xml:space="preserve"><value>Пароль запам’ятовано</value></data>
+  <data name="ProfPassShort" xml:space="preserve"><value>Пароль має містити щонайменше 8 символів.</value></data>
+  <data name="ProfPassDiffers" xml:space="preserve"><value>Два введення різні.</value></data>
+  <data name="ProfPassSureFirst" xml:space="preserve"><value>Підтвердь, що пароль запам’ятовано.</value></data>
 </root>

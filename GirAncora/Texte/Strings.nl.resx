@@ -1848,4 +1848,31 @@
   <data name="ProfileNow" xml:space="preserve"><value>Profiel: {0}</value></data>
   <data name="ProfileBack" xml:space="preserve"><value>Terug naar “{0}”: klik hier.</value></data>
   <data name="ProfilesHint" xml:space="preserve"><value>Elk profiel heeft eigen docks, instellingen, agenda’s, taken, notities, indelingen en reeksen. Bij het wisselen start GirAncora kort opnieuw; lopende timers gaan mee. Herinneringen komen alleen uit het open profiel.</value></data>
+  <data name="ProfilePassword" xml:space="preserve"><value>Wachtwoord</value></data>
+  <data name="ProfileLocked" xml:space="preserve"><value>“{0}” is vergrendeld</value></data>
+  <data name="ProfileUnlock" xml:space="preserve"><value>Ontgrendelen</value></data>
+  <data name="ProfileGoTo" xml:space="preserve"><value>Naar “{0}” wisselen</value></data>
+  <data name="ProfileOpening" xml:space="preserve"><value>Wordt geopend…</value></data>
+  <data name="ProfileWrong" xml:space="preserve"><value>Het wachtwoord klopt niet.</value></data>
+  <data name="ProfileWait" xml:space="preserve"><value>Te veel pogingen. Wacht nog {0} seconden.</value></data>
+  <data name="ProfileBroken" xml:space="preserve"><value>Het profiel kan niet worden geopend.</value></data>
+  <data name="ProfileElsewhere" xml:space="preserve"><value>Het is geopend in een andere Windows-sessie.</value></data>
+  <data name="ProfileHello" xml:space="preserve"><value>Ook met Windows Hello openen</value></data>
+  <data name="HelloMissing" xml:space="preserve"><value>Windows Hello is hier niet beschikbaar of is geannuleerd. Het wachtwoord blijft gelden.</value></data>
+  <data name="ProfPassSet" xml:space="preserve"><value>Wachtwoord instellen…</value></data>
+  <data name="ProfPassChange" xml:space="preserve"><value>Wachtwoord wijzigen…</value></data>
+  <data name="ProfPassRemove" xml:space="preserve"><value>Verwijderen…</value></data>
+  <data name="ProfPassHint" xml:space="preserve"><value>Met een wachtwoord wordt het profiel versleuteld zodra je het verlaat. GirAncora vraagt erom bij het wisselen, na de Windows-vergrendeling en na 15 minuten zonder invoer.</value></data>
+  <data name="ProfPassHas" xml:space="preserve"><value>Dit profiel is met een wachtwoord beveiligd.</value></data>
+  <data name="ProfPassOpenFirst" xml:space="preserve"><value>Open het profiel om het wachtwoord in te stellen.</value></data>
+  <data name="ProfPassNotFirst" xml:space="preserve"><value>Het eerste profiel blijft zonder wachtwoord. Maak voor wat beveiligd moet zijn een nieuw aan; dat kan alles overnemen.</value></data>
+  <data name="ProfPassFolders" xml:space="preserve"><value>Dit profiel gebruikt een eigen map voor gegevens of back-ups. Daar zouden de gegevens onversleuteld staan. Zet beide eerst terug op standaard onder “Gegevens en back-up”.</value></data>
+  <data name="ProfPassOld" xml:space="preserve"><value>Huidig wachtwoord</value></data>
+  <data name="ProfPassNew" xml:space="preserve"><value>Nieuw wachtwoord (minstens 8 tekens)</value></data>
+  <data name="ProfPassAgain" xml:space="preserve"><value>Nog een keer</value></data>
+  <data name="ProfPassWarning" xml:space="preserve"><value>Vergeten is verloren: zonder het wachtwoord kan niemand het profiel openen, ook GirAncora niet. Zolang het profiel open is, staan de bestanden onversleuteld op de pc.</value></data>
+  <data name="ProfPassSure" xml:space="preserve"><value>Ik heb het wachtwoord onthouden</value></data>
+  <data name="ProfPassShort" xml:space="preserve"><value>Het wachtwoord heeft minstens 8 tekens nodig.</value></data>
+  <data name="ProfPassDiffers" xml:space="preserve"><value>De twee invoeren zijn verschillend.</value></data>
+  <data name="ProfPassSureFirst" xml:space="preserve"><value>Bevestig nog dat je het wachtwoord hebt onthouden.</value></data>
 </root>

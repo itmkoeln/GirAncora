@@ -1848,4 +1848,31 @@
   <data name="ProfileNow" xml:space="preserve"><value>Perfil: {0}</value></data>
   <data name="ProfileBack" xml:space="preserve"><value>Voltar para “{0}”: clique aqui.</value></data>
   <data name="ProfilesHint" xml:space="preserve"><value>Cada perfil tem seus próprios docks, configurações, calendários, tarefas, notas, disposições e sequências. Ao mudar, o GirAncora reinicia rapidamente; os temporizadores em andamento vão junto. Lembretes vêm só do perfil aberto.</value></data>
+  <data name="ProfilePassword" xml:space="preserve"><value>Senha</value></data>
+  <data name="ProfileLocked" xml:space="preserve"><value>“{0}” está bloqueado</value></data>
+  <data name="ProfileUnlock" xml:space="preserve"><value>Desbloquear</value></data>
+  <data name="ProfileGoTo" xml:space="preserve"><value>Mudar para “{0}”</value></data>
+  <data name="ProfileOpening" xml:space="preserve"><value>Abrindo…</value></data>
+  <data name="ProfileWrong" xml:space="preserve"><value>A senha não está correta.</value></data>
+  <data name="ProfileWait" xml:space="preserve"><value>Muitas tentativas. Aguarde mais {0} segundos.</value></data>
+  <data name="ProfileBroken" xml:space="preserve"><value>Não é possível abrir o perfil.</value></data>
+  <data name="ProfileElsewhere" xml:space="preserve"><value>Está aberto em outra sessão do Windows.</value></data>
+  <data name="ProfileHello" xml:space="preserve"><value>Abrir também com Windows Hello</value></data>
+  <data name="HelloMissing" xml:space="preserve"><value>O Windows Hello não está disponível aqui ou foi cancelado. A senha continua valendo.</value></data>
+  <data name="ProfPassSet" xml:space="preserve"><value>Definir senha…</value></data>
+  <data name="ProfPassChange" xml:space="preserve"><value>Alterar senha…</value></data>
+  <data name="ProfPassRemove" xml:space="preserve"><value>Remover…</value></data>
+  <data name="ProfPassHint" xml:space="preserve"><value>Com senha, o perfil é criptografado assim que você sai dele. O GirAncora pergunta ao mudar, depois do bloqueio do Windows e após 15 minutos sem atividade.</value></data>
+  <data name="ProfPassHas" xml:space="preserve"><value>Este perfil está protegido por senha.</value></data>
+  <data name="ProfPassOpenFirst" xml:space="preserve"><value>Abra o perfil para ajustar a senha.</value></data>
+  <data name="ProfPassNotFirst" xml:space="preserve"><value>O primeiro perfil fica sem senha. Crie um novo para o que deve ser protegido; ele pode copiar tudo.</value></data>
+  <data name="ProfPassFolders" xml:space="preserve"><value>Este perfil usa uma pasta própria para dados ou backups. Lá os dados ficariam sem criptografia. Primeiro volte ambos ao padrão em “Dados e cópia de segurança”.</value></data>
+  <data name="ProfPassOld" xml:space="preserve"><value>Senha atual</value></data>
+  <data name="ProfPassNew" xml:space="preserve"><value>Nova senha (pelo menos 8 caracteres)</value></data>
+  <data name="ProfPassAgain" xml:space="preserve"><value>Mais uma vez</value></data>
+  <data name="ProfPassWarning" xml:space="preserve"><value>Esquecida significa perdida: sem a senha ninguém consegue abrir o perfil, nem o GirAncora. Enquanto o perfil está aberto, seus arquivos ficam sem criptografia no PC.</value></data>
+  <data name="ProfPassSure" xml:space="preserve"><value>Eu guardei a senha</value></data>
+  <data name="ProfPassShort" xml:space="preserve"><value>A senha precisa de pelo menos 8 caracteres.</value></data>
+  <data name="ProfPassDiffers" xml:space="preserve"><value>As duas entradas são diferentes.</value></data>
+  <data name="ProfPassSureFirst" xml:space="preserve"><value>Confirme que você guardou a senha.</value></data>
 </root>

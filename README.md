@@ -60,7 +60,9 @@ Ein Symbol muss nicht immer da sein: **Rechtsklick > Nur anzeigen, wenn…** bin
 
 **Regeln:** Unter **Docks** > **Regeln** schaltet eine Regel „Nicht stören“ ein, solange sie zutrifft, oder schlägt einen Ablauf oder ein Fensterlayout vor. Gestartet wird erst, wenn du auf den Hinweis klickst.
 
-**Profile:** Unter **Profile** legst du weitere Profile an, für Arbeit und Privat oder für mehrere Personen. Jedes hat eigene Docks, Einstellungen, Kalender, Aufgaben, Zettel, Layouts und Abläufe. Ein neues fängt leer an oder übernimmt alles. Mit Bedingungen wechselt GirAncora von selbst, etwa im WLAN der Firma oder nach Feierabend; ein Klick auf den Hinweis bringt dich zurück. Beim Wechsel startet GirAncora kurz neu, laufende Timer ziehen mit um.
+**Profile:** Unter **Docks > Profile verwalten** legst du weitere Profile an, für Arbeit und Privat oder für mehrere Personen. Jedes hat eigene Docks, Einstellungen, Kalender, Aufgaben, Zettel, Layouts und Abläufe. Ein neues fängt leer an oder übernimmt alles. Mit Bedingungen wechselt GirAncora von selbst, etwa im WLAN der Firma oder nach Feierabend; ein Klick auf den Hinweis bringt dich zurück. Beim Wechsel startet GirAncora kurz neu, laufende Timer ziehen mit um.
+
+**Kennwort:** Jedes weitere Profil kann ein Kennwort bekommen. Seine Daten werden verschlüsselt, sobald du wechselst, GirAncora beendest, Windows sperrst oder 15 Minuten nichts tust; danach fragt GirAncora nach Kennwort oder Windows Hello. Solange das Profil offen ist, liegen die Dateien unverschlüsselt auf dem PC. Ein vergessenes Kennwort lässt sich nicht zurücksetzen, die Daten sind dann verloren. Das erste Profil bleibt ohne Kennwort.
 
 ## Mehrere Monitore
 

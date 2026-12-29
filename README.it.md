@@ -60,7 +60,9 @@ Un'icona non deve esserci sempre: **clic destro > Mostra solo quando…** la leg
 
 **Regole:** In **Dock** > **Regole** una regola attiva “Non disturbare” finché è soddisfatta, oppure propone una sequenza o un layout. Nulla parte finché non fai clic sull’avviso.
 
-**Profili:** In **Profili** crei altri profili, per lavoro e tempo libero o per più persone. Ognuno ha dock, impostazioni, calendari, attività, note, layout e sequenze propri. Uno nuovo parte vuoto o copia tutto. Con le condizioni GirAncora cambia da solo, per esempio nel Wi-Fi dell’ufficio o dopo il lavoro; un clic sull’avviso ti riporta indietro. Al cambio GirAncora si riavvia brevemente e i timer in corso vengono trasferiti.
+**Profili:** In **Dock > Gestisci profili** crei altri profili, per lavoro e tempo libero o per più persone. Ognuno ha dock, impostazioni, calendari, attività, note, layout e sequenze propri. Uno nuovo parte vuoto o copia tutto. Con le condizioni GirAncora cambia da solo, per esempio nel Wi-Fi dell’ufficio o dopo il lavoro; un clic sull’avviso ti riporta indietro. Al cambio GirAncora si riavvia brevemente e i timer in corso vengono trasferiti.
+
+**Password:** Ogni altro profilo può avere una password. I suoi dati vengono cifrati appena cambi profilo, chiudi GirAncora, blocchi Windows o passano 15 minuti senza attività; poi GirAncora chiede la password o Windows Hello. Finché il profilo è aperto, i file sono sul PC non cifrati. Una password dimenticata non si può reimpostare e i dati sono persi. Il primo profilo resta senza password.
 
 ## Più monitor
 

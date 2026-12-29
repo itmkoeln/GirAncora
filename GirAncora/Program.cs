@@ -33,7 +33,6 @@ namespace GirAncora
                 return;
             }
 
-            Profiles.Begin(args);
             string order = Door.FromArguments(args);
             using (var mutex = new Mutex(true, MutexName, out bool isFirst))
             using (var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName))
@@ -46,11 +45,12 @@ namespace GirAncora
                     return;
                 }
 
+                Profiles.Begin(args); // erst jetzt: Eine zweite Instanz darf ein offenes Profil nicht verschließen
                 Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-                AppDomain.CurrentDomain.UnhandledException += (s, e) => { if (e.ExceptionObject is Exception ex) ErrorLog.Write(ex); SafeStart.Crashed(); };
+                AppDomain.CurrentDomain.UnhandledException += (s, e) => { if (e.ExceptionObject is Exception ex) ErrorLog.Write(ex); if (!Profiles.Locked) SafeStart.Crashed(); };
                 bool telling = false;
                 Application.ThreadException += (s, e) =>
                 {
@@ -61,14 +61,22 @@ namespace GirAncora
                     telling = false;
                 };
 
+                if (Profiles.Locked)
+                {
+                    using (var locked = new LockedApp(showEvent, quitEvent, args.Contains("--wait") || args.Contains("--tray"))) Application.Run(locked);
+                    GC.KeepAlive(mutex);
+                }
+                else
+                {
                 NetLog.Start();
                 Journal.Load();
                 Journal.Write("Start " + typeof(Program).Assembly.GetName().Version);
                 bool startHidden = args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
                 using (var app = new TrayApp(showEvent, quitEvent, startHidden, order))
                     Application.Run(app);
-
+                Profiles.End();
                 GC.KeepAlive(mutex);
+                }
             }
             // Erst jetzt ist die Sperre für eine zweite Instanz frei.
             if (Updater.AfterExit != null)

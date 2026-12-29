@@ -1848,4 +1848,31 @@
   <data name="ProfileNow" xml:space="preserve"><value>Profil: {0}</value></data>
   <data name="ProfileBack" xml:space="preserve"><value>Powrót do „{0}”: kliknij tutaj.</value></data>
   <data name="ProfilesHint" xml:space="preserve"><value>Każdy profil ma własne doki, ustawienia, kalendarze, zadania, notatki, układy i sekwencje. Przy zmianie GirAncora na chwilę uruchamia się ponownie; działające minutniki przechodzą razem. Przypomnienia pochodzą tylko z otwartego profilu.</value></data>
+  <data name="ProfilePassword" xml:space="preserve"><value>Hasło</value></data>
+  <data name="ProfileLocked" xml:space="preserve"><value>„{0}” jest zablokowany</value></data>
+  <data name="ProfileUnlock" xml:space="preserve"><value>Odblokuj</value></data>
+  <data name="ProfileGoTo" xml:space="preserve"><value>Przejdź do „{0}”</value></data>
+  <data name="ProfileOpening" xml:space="preserve"><value>Otwieranie…</value></data>
+  <data name="ProfileWrong" xml:space="preserve"><value>Hasło jest nieprawidłowe.</value></data>
+  <data name="ProfileWait" xml:space="preserve"><value>Za dużo prób. Poczekaj jeszcze {0} s.</value></data>
+  <data name="ProfileBroken" xml:space="preserve"><value>Nie można otworzyć profilu.</value></data>
+  <data name="ProfileElsewhere" xml:space="preserve"><value>Jest otwarty w innej sesji Windows.</value></data>
+  <data name="ProfileHello" xml:space="preserve"><value>Otwieraj też przez Windows Hello</value></data>
+  <data name="HelloMissing" xml:space="preserve"><value>Windows Hello jest tu niedostępne lub zostało anulowane. Hasło nadal działa.</value></data>
+  <data name="ProfPassSet" xml:space="preserve"><value>Ustaw hasło…</value></data>
+  <data name="ProfPassChange" xml:space="preserve"><value>Zmień hasło…</value></data>
+  <data name="ProfPassRemove" xml:space="preserve"><value>Usuń…</value></data>
+  <data name="ProfPassHint" xml:space="preserve"><value>Z hasłem profil jest szyfrowany, gdy tylko go opuścisz. GirAncora pyta przy zmianie, po blokadzie Windows i po 15 minutach bez aktywności.</value></data>
+  <data name="ProfPassHas" xml:space="preserve"><value>Ten profil jest chroniony hasłem.</value></data>
+  <data name="ProfPassOpenFirst" xml:space="preserve"><value>Otwórz profil, aby ustawić hasło.</value></data>
+  <data name="ProfPassNotFirst" xml:space="preserve"><value>Pierwszy profil pozostaje bez hasła. Do chronionych rzeczy utwórz nowy; może skopiować wszystko.</value></data>
+  <data name="ProfPassFolders" xml:space="preserve"><value>Ten profil używa własnego folderu na dane lub kopie. Tam dane byłyby niezaszyfrowane. Najpierw przywróć oba do ustawień domyślnych w „Dane i kopia zapasowa”.</value></data>
+  <data name="ProfPassOld" xml:space="preserve"><value>Obecne hasło</value></data>
+  <data name="ProfPassNew" xml:space="preserve"><value>Nowe hasło (co najmniej 8 znaków)</value></data>
+  <data name="ProfPassAgain" xml:space="preserve"><value>Jeszcze raz</value></data>
+  <data name="ProfPassWarning" xml:space="preserve"><value>Zapomniane znaczy stracone: bez hasła nikt nie otworzy profilu, nawet GirAncora. Dopóki profil jest otwarty, jego pliki leżą na komputerze niezaszyfrowane.</value></data>
+  <data name="ProfPassSure" xml:space="preserve"><value>Zapamiętałem hasło</value></data>
+  <data name="ProfPassShort" xml:space="preserve"><value>Hasło musi mieć co najmniej 8 znaków.</value></data>
+  <data name="ProfPassDiffers" xml:space="preserve"><value>Oba wpisy są różne.</value></data>
+  <data name="ProfPassSureFirst" xml:space="preserve"><value>Potwierdź, że pamiętasz hasło.</value></data>
 </root>

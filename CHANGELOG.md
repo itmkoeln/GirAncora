@@ -2,6 +2,10 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.60.0 (2026-12-30, intern)
+
+- Neu: Kennwort je Profil; die Daten werden beim Wechseln, Sperren und Beenden verschlüsselt, auf Wunsch öffnet auch Windows Hello. Ein vergessenes Kennwort lässt sich nicht zurücksetzen / New: password per profile; data is encrypted when switching, locking and quitting, Windows Hello can open it too. A forgotten password cannot be reset
+
 ## 1.59.0 (2026-12-30, intern)
 
 - Neu: mehrere Benutzerprofile mit eigenen Docks, Einstellungen, Kalendern, Aufgaben, Zetteln, Layouts und Abläufen; Wechsel von Hand oder von selbst nach Uhrzeit, Netzwerk oder Monitoren / New: several user profiles with their own docks, settings, calendars, tasks, notes, layouts and sequences; switch by hand or automatically by time, network or monitors

@@ -1848,4 +1848,31 @@
   <data name="ProfileNow" xml:space="preserve"><value>Profil: {0}</value></data>
   <data name="ProfileBack" xml:space="preserve"><value>“{0}” profiline dönmek için tıkla.</value></data>
   <data name="ProfilesHint" xml:space="preserve"><value>Her profilin kendi dock'ları, ayarları, takvimleri, görevleri, notları, düzenleri ve dizileri vardır. Geçişte GirAncora kısaca yeniden başlar, çalışan zamanlayıcılar birlikte taşınır. Hatırlatmalar yalnızca açık profilden gelir.</value></data>
+  <data name="ProfilePassword" xml:space="preserve"><value>Parola</value></data>
+  <data name="ProfileLocked" xml:space="preserve"><value>“{0}” kilitli</value></data>
+  <data name="ProfileUnlock" xml:space="preserve"><value>Kilidi aç</value></data>
+  <data name="ProfileGoTo" xml:space="preserve"><value>“{0}” profiline geç</value></data>
+  <data name="ProfileOpening" xml:space="preserve"><value>Açılıyor…</value></data>
+  <data name="ProfileWrong" xml:space="preserve"><value>Parola doğru değil.</value></data>
+  <data name="ProfileWait" xml:space="preserve"><value>Çok fazla deneme. Lütfen {0} saniye daha bekle.</value></data>
+  <data name="ProfileBroken" xml:space="preserve"><value>Profil açılamıyor.</value></data>
+  <data name="ProfileElsewhere" xml:space="preserve"><value>Başka bir Windows oturumunda açık.</value></data>
+  <data name="ProfileHello" xml:space="preserve"><value>Windows Hello ile de aç</value></data>
+  <data name="HelloMissing" xml:space="preserve"><value>Windows Hello burada kullanılamıyor veya iptal edildi. Parola geçerliliğini korur.</value></data>
+  <data name="ProfPassSet" xml:space="preserve"><value>Parola belirle…</value></data>
+  <data name="ProfPassChange" xml:space="preserve"><value>Parolayı değiştir…</value></data>
+  <data name="ProfPassRemove" xml:space="preserve"><value>Kaldır…</value></data>
+  <data name="ProfPassHint" xml:space="preserve"><value>Parolayla profil, sen ayrılır ayrılmaz şifrelenir. GirAncora geçişte, Windows kilidinden sonra ve 15 dakika işlem yapılmayınca sorar.</value></data>
+  <data name="ProfPassHas" xml:space="preserve"><value>Bu profil parolayla korunuyor.</value></data>
+  <data name="ProfPassOpenFirst" xml:space="preserve"><value>Parolasını ayarlamak için profili aç.</value></data>
+  <data name="ProfPassNotFirst" xml:space="preserve"><value>İlk profil parolasız kalır. Korunacaklar için yeni bir profil oluştur; her şeyi kopyalayabilir.</value></data>
+  <data name="ProfPassFolders" xml:space="preserve"><value>Bu profil veri veya yedekler için özel bir klasör kullanıyor. Veriler orada şifresiz kalırdı. Önce ikisini de “Veriler ve yedekleme” altında standarda döndür.</value></data>
+  <data name="ProfPassOld" xml:space="preserve"><value>Geçerli parola</value></data>
+  <data name="ProfPassNew" xml:space="preserve"><value>Yeni parola (en az 8 karakter)</value></data>
+  <data name="ProfPassAgain" xml:space="preserve"><value>Bir kez daha</value></data>
+  <data name="ProfPassWarning" xml:space="preserve"><value>Unutmak kaybetmektir: Parola olmadan profili kimse açamaz, GirAncora da açamaz. Profil açıkken dosyaları bilgisayarda şifresiz durur.</value></data>
+  <data name="ProfPassSure" xml:space="preserve"><value>Parolayı aklıma yazdım</value></data>
+  <data name="ProfPassShort" xml:space="preserve"><value>Parola en az 8 karakter olmalı.</value></data>
+  <data name="ProfPassDiffers" xml:space="preserve"><value>İki giriş farklı.</value></data>
+  <data name="ProfPassSureFirst" xml:space="preserve"><value>Lütfen parolayı aklında tuttuğunu onayla.</value></data>
 </root>

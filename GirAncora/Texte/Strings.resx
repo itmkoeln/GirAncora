@@ -1848,4 +1848,31 @@
   <data name="ProfileNow" xml:space="preserve"><value>Profile: {0}</value></data>
   <data name="ProfileBack" xml:space="preserve"><value>Back to “{0}”: click here.</value></data>
   <data name="ProfilesHint" xml:space="preserve"><value>Every profile has its own docks, settings, calendars, tasks, notes, layouts and sequences. When you switch, GirAncora restarts briefly; running timers move along. Reminders only come from the open profile.</value></data>
+  <data name="ProfilePassword" xml:space="preserve"><value>Password</value></data>
+  <data name="ProfileLocked" xml:space="preserve"><value>“{0}” is locked</value></data>
+  <data name="ProfileUnlock" xml:space="preserve"><value>Unlock</value></data>
+  <data name="ProfileGoTo" xml:space="preserve"><value>Switch to “{0}”</value></data>
+  <data name="ProfileOpening" xml:space="preserve"><value>Opening…</value></data>
+  <data name="ProfileWrong" xml:space="preserve"><value>The password is not correct.</value></data>
+  <data name="ProfileWait" xml:space="preserve"><value>Too many attempts. Please wait another {0} seconds.</value></data>
+  <data name="ProfileBroken" xml:space="preserve"><value>The profile cannot be opened.</value></data>
+  <data name="ProfileElsewhere" xml:space="preserve"><value>It is open in another Windows session.</value></data>
+  <data name="ProfileHello" xml:space="preserve"><value>Also open with Windows Hello</value></data>
+  <data name="HelloMissing" xml:space="preserve"><value>Windows Hello is not available here or was canceled. The password still works.</value></data>
+  <data name="ProfPassSet" xml:space="preserve"><value>Set password…</value></data>
+  <data name="ProfPassChange" xml:space="preserve"><value>Change password…</value></data>
+  <data name="ProfPassRemove" xml:space="preserve"><value>Remove…</value></data>
+  <data name="ProfPassHint" xml:space="preserve"><value>With a password the profile is encrypted as soon as you leave it. GirAncora asks when you switch, after Windows was locked and after 15 minutes without input.</value></data>
+  <data name="ProfPassHas" xml:space="preserve"><value>This profile is protected by a password.</value></data>
+  <data name="ProfPassOpenFirst" xml:space="preserve"><value>Open the profile to set its password.</value></data>
+  <data name="ProfPassNotFirst" xml:space="preserve"><value>The first profile has no password. Create a new one for protected things; it can copy everything.</value></data>
+  <data name="ProfPassFolders" xml:space="preserve"><value>This profile uses its own folder for data or backups. The data would lie there unencrypted. First set both back to default under “Data and backup”.</value></data>
+  <data name="ProfPassOld" xml:space="preserve"><value>Current password</value></data>
+  <data name="ProfPassNew" xml:space="preserve"><value>New password (at least 8 characters)</value></data>
+  <data name="ProfPassAgain" xml:space="preserve"><value>Once more</value></data>
+  <data name="ProfPassWarning" xml:space="preserve"><value>Forgotten means lost: without the password nobody can open the profile, not even GirAncora. While the profile is open, its files are unencrypted on the PC.</value></data>
+  <data name="ProfPassSure" xml:space="preserve"><value>I have remembered the password</value></data>
+  <data name="ProfPassShort" xml:space="preserve"><value>The password needs at least 8 characters.</value></data>
+  <data name="ProfPassDiffers" xml:space="preserve"><value>The two entries are different.</value></data>
+  <data name="ProfPassSureFirst" xml:space="preserve"><value>Please confirm that you have remembered the password.</value></data>
 </root>

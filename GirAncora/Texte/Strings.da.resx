@@ -1848,4 +1848,31 @@
   <data name="ProfileNow" xml:space="preserve"><value>Profil: {0}</value></data>
   <data name="ProfileBack" xml:space="preserve"><value>Tilbage til “{0}”: klik her.</value></data>
   <data name="ProfilesHint" xml:space="preserve"><value>Hver profil har egne docks, indstillinger, kalendere, opgaver, noter, layouts og sekvenser. Ved skift genstarter GirAncora kort; kørende timere følger med. Påmindelser kommer kun fra den åbne profil.</value></data>
+  <data name="ProfilePassword" xml:space="preserve"><value>Adgangskode</value></data>
+  <data name="ProfileLocked" xml:space="preserve"><value>“{0}” er låst</value></data>
+  <data name="ProfileUnlock" xml:space="preserve"><value>Lås op</value></data>
+  <data name="ProfileGoTo" xml:space="preserve"><value>Skift til “{0}”</value></data>
+  <data name="ProfileOpening" xml:space="preserve"><value>Åbner…</value></data>
+  <data name="ProfileWrong" xml:space="preserve"><value>Adgangskoden er forkert.</value></data>
+  <data name="ProfileWait" xml:space="preserve"><value>For mange forsøg. Vent {0} sekunder endnu.</value></data>
+  <data name="ProfileBroken" xml:space="preserve"><value>Profilen kan ikke åbnes.</value></data>
+  <data name="ProfileElsewhere" xml:space="preserve"><value>Den er åben i en anden Windows-session.</value></data>
+  <data name="ProfileHello" xml:space="preserve"><value>Åbn også med Windows Hello</value></data>
+  <data name="HelloMissing" xml:space="preserve"><value>Windows Hello er ikke tilgængelig her eller blev annulleret. Adgangskoden gælder stadig.</value></data>
+  <data name="ProfPassSet" xml:space="preserve"><value>Angiv adgangskode…</value></data>
+  <data name="ProfPassChange" xml:space="preserve"><value>Skift adgangskode…</value></data>
+  <data name="ProfPassRemove" xml:space="preserve"><value>Fjern…</value></data>
+  <data name="ProfPassHint" xml:space="preserve"><value>Med adgangskode krypteres profilen, så snart du forlader den. GirAncora spørger ved skift, efter Windows-låsen og efter 15 minutter uden input.</value></data>
+  <data name="ProfPassHas" xml:space="preserve"><value>Denne profil er beskyttet med en adgangskode.</value></data>
+  <data name="ProfPassOpenFirst" xml:space="preserve"><value>Åbn profilen for at angive adgangskoden.</value></data>
+  <data name="ProfPassNotFirst" xml:space="preserve"><value>Den første profil har ingen adgangskode. Opret en ny til det beskyttede; den kan kopiere alt.</value></data>
+  <data name="ProfPassFolders" xml:space="preserve"><value>Denne profil bruger en egen mappe til data eller sikkerhedskopier. Der ville dataene ligge ukrypteret. Sæt først begge tilbage til standard under “Data og sikkerhedskopi”.</value></data>
+  <data name="ProfPassOld" xml:space="preserve"><value>Nuværende adgangskode</value></data>
+  <data name="ProfPassNew" xml:space="preserve"><value>Ny adgangskode (mindst 8 tegn)</value></data>
+  <data name="ProfPassAgain" xml:space="preserve"><value>En gang til</value></data>
+  <data name="ProfPassWarning" xml:space="preserve"><value>Glemt er tabt: uden adgangskoden kan ingen åbne profilen, heller ikke GirAncora. Mens profilen er åben, ligger filerne ukrypteret på pc’en.</value></data>
+  <data name="ProfPassSure" xml:space="preserve"><value>Jeg har husket adgangskoden</value></data>
+  <data name="ProfPassShort" xml:space="preserve"><value>Adgangskoden skal have mindst 8 tegn.</value></data>
+  <data name="ProfPassDiffers" xml:space="preserve"><value>De to indtastninger er forskellige.</value></data>
+  <data name="ProfPassSureFirst" xml:space="preserve"><value>Bekræft, at du har husket adgangskoden.</value></data>
 </root>

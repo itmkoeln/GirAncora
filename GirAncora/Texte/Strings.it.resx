@@ -1848,4 +1848,31 @@
   <data name="ProfileNow" xml:space="preserve"><value>Profilo: {0}</value></data>
   <data name="ProfileBack" xml:space="preserve"><value>Per tornare a “{0}” fai clic qui.</value></data>
   <data name="ProfilesHint" xml:space="preserve"><value>Ogni profilo ha dock, impostazioni, calendari, attività, note, layout e sequenze propri. Al cambio GirAncora si riavvia brevemente; i timer in corso vengono trasferiti. I promemoria arrivano solo dal profilo aperto.</value></data>
+  <data name="ProfilePassword" xml:space="preserve"><value>Password</value></data>
+  <data name="ProfileLocked" xml:space="preserve"><value>“{0}” è bloccato</value></data>
+  <data name="ProfileUnlock" xml:space="preserve"><value>Sblocca</value></data>
+  <data name="ProfileGoTo" xml:space="preserve"><value>Passa a “{0}”</value></data>
+  <data name="ProfileOpening" xml:space="preserve"><value>Apertura…</value></data>
+  <data name="ProfileWrong" xml:space="preserve"><value>La password non è corretta.</value></data>
+  <data name="ProfileWait" xml:space="preserve"><value>Troppi tentativi. Attendi ancora {0} secondi.</value></data>
+  <data name="ProfileBroken" xml:space="preserve"><value>Impossibile aprire il profilo.</value></data>
+  <data name="ProfileElsewhere" xml:space="preserve"><value>È aperto in un’altra sessione di Windows.</value></data>
+  <data name="ProfileHello" xml:space="preserve"><value>Apri anche con Windows Hello</value></data>
+  <data name="HelloMissing" xml:space="preserve"><value>Windows Hello non è disponibile qui o è stato annullato. La password resta valida.</value></data>
+  <data name="ProfPassSet" xml:space="preserve"><value>Imposta password…</value></data>
+  <data name="ProfPassChange" xml:space="preserve"><value>Cambia password…</value></data>
+  <data name="ProfPassRemove" xml:space="preserve"><value>Rimuovi…</value></data>
+  <data name="ProfPassHint" xml:space="preserve"><value>Con una password il profilo viene cifrato appena lo lasci. GirAncora la chiede al cambio, dopo il blocco di Windows e dopo 15 minuti senza attività.</value></data>
+  <data name="ProfPassHas" xml:space="preserve"><value>Questo profilo è protetto da password.</value></data>
+  <data name="ProfPassOpenFirst" xml:space="preserve"><value>Apri il profilo per impostarne la password.</value></data>
+  <data name="ProfPassNotFirst" xml:space="preserve"><value>Il primo profilo resta senza password. Per ciò che va protetto creane uno nuovo; può copiare tutto.</value></data>
+  <data name="ProfPassFolders" xml:space="preserve"><value>Questo profilo usa una cartella propria per dati o backup. Lì i dati resterebbero non cifrati. Prima riporta entrambi allo standard in “Dati e backup”.</value></data>
+  <data name="ProfPassOld" xml:space="preserve"><value>Password attuale</value></data>
+  <data name="ProfPassNew" xml:space="preserve"><value>Nuova password (almeno 8 caratteri)</value></data>
+  <data name="ProfPassAgain" xml:space="preserve"><value>Ancora una volta</value></data>
+  <data name="ProfPassWarning" xml:space="preserve"><value>Dimenticata significa persa: senza la password nessuno può aprire il profilo, nemmeno GirAncora. Finché il profilo è aperto, i suoi file sono sul PC non cifrati.</value></data>
+  <data name="ProfPassSure" xml:space="preserve"><value>Ho memorizzato la password</value></data>
+  <data name="ProfPassShort" xml:space="preserve"><value>La password deve avere almeno 8 caratteri.</value></data>
+  <data name="ProfPassDiffers" xml:space="preserve"><value>I due inserimenti sono diversi.</value></data>
+  <data name="ProfPassSureFirst" xml:space="preserve"><value>Conferma di aver memorizzato la password.</value></data>
 </root>

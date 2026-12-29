@@ -542,6 +542,34 @@ Start-Sleep 5; Remove-Item $merker
 if (-not (WarteDock 'Nur Arbeit')) { Mangel 'Kein Wechsel zurück in das erste Profil.' } else { Write-Host 'OK: Profil zurück' }
 Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force -ErrorAction Ignore; Start-Sleep 2; Remove-Item $pdaten, (Join-Path $lokal 'Profiles.xml*') -Recurse -Force -ErrorAction Ignore; Lokal ''
 
+# Profil mit Kennwort: festlegen, beim Beenden verschlossen, falsch und richtig entsperren, Absturz
+Remove-Item $pdaten, (Join-Path $lokal 'Profiles.xml*') -Recurse -Force -ErrorAction Ignore; New-Item -ItemType Directory -Force (Join-Path $pdaten 'privat1\Local'), (Join-Path $pdaten 'privat1\Data') | Out-Null
+Set-Content (Join-Path $pdaten 'privat1\Local\Local.xml') $fertig -Encoding utf8
+Set-Content (Join-Path $pdaten 'privat1\Data\GirAncora.xml') '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Streng geheim"><Target>Notes</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Set-Content (Join-Path $lokal 'Profiles.xml') '<Profiles Active="privat1"><Profile Id="" Name="Arbeit" /><Profile Id="privat1" Name="Privat" /></Profiles>' -Encoding utf8
+function Ueberall($name) { [Windows.Automation.AutomationElement]::RootElement.FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, $name)) }
+function Drauf($k) { $r = $k.Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep -Milliseconds 300; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2 }
+$box = Join-Path $pdaten 'privat1.dock'; $offen = Join-Path $pdaten 'privat1'; $zu = (Text 'de' 'ProfileLocked') -f 'Privat'
+Starten; WarteDock 'Streng geheim' | Out-Null; Menue; $m = Ueberall (Text 'de' 'Profiles'); if ($m) { Drauf $m; $m = Ueberall (Text 'de' 'ProfilesEdit'); if ($m) { Drauf $m } }
+Bild 'profil-2-verwalten'; InsLog 'profil-2-verwalten'; $k = Ueberall (Text 'de' 'ProfPassSet')
+if (-not $k) { Mangel 'Das Kennwort lässt sich nicht festlegen: Fenster fehlt.' } else {
+    Drauf $k; Tippen 'geheim-geheim{TAB}geheim-geheim'; Drauf (Ueberall (Text 'de' 'ProfPassSure')); Bild 'profil-3-kennwort'; InsLog 'profil-3-kennwort'; Tippen '{ENTER}'; Start-Sleep 3; Bild 'profil-4-gesetzt'
+    if ((Get-Content (Join-Path $lokal 'Profiles.xml') -Raw) -notmatch '<Secret') { Mangel 'Das Kennwort wurde nicht gespeichert.' }
+    Tippen '{ESC}'; Start-Process (Resolve-Path $Exe) '--quit' -Wait; Start-Sleep 3
+    if ((Test-Path $offen) -or -not (Test-Path $box)) { Mangel "Das Profil wird beim Beenden nicht verschlossen: $((Get-ChildItem $pdaten).Name -join ', ')"; Get-Content (Join-Path $lokal 'Profile.log') -ErrorAction Ignore } else { Write-Host 'OK: Profil verschlossen' }
+    Start-Process (Resolve-Path $Exe); Start-Sleep 7; $f = [Test.Maus]::FindWindow([NullString]::Value, $zu); Bild 'profil-5-gesperrt'; InsLog 'profil-5-gesperrt'
+    if ($f -eq [IntPtr]::Zero) { Mangel 'Das Fenster zum Entsperren fehlt.' } else {
+        [Test.Maus]::SetForegroundWindow($f) | Out-Null; Tippen 'falsch-falsch{ENTER}'; Start-Sleep 4; if (Test-Path $offen) { Mangel 'Ein falsches Kennwort öffnet das Profil.' }
+        Tippen 'geheim-geheim{ENTER}'; if (-not (WarteDock 'Streng geheim')) { Bild 'profil-6-offen'; Mangel 'Das richtige Kennwort öffnet das Profil nicht.' } else { Write-Host 'OK: Profil entsperrt' }
+        # Absturz: Der offene Ordner wird beim nächsten Start ohne Kennwort verschlossen, nichts geht verloren
+        Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force; Start-Sleep 2; Set-Content (Join-Path $offen 'Data\Probe.txt') 'neuester Stand'
+        Start-Process (Resolve-Path $Exe); Start-Sleep 8; if (Test-Path $offen) { Mangel 'Nach einem Absturz bleibt das Profil offen liegen.' }
+        $f = [Test.Maus]::FindWindow([NullString]::Value, $zu); if ($f -ne [IntPtr]::Zero) { [Test.Maus]::SetForegroundWindow($f) | Out-Null; Tippen 'geheim-geheim{ENTER}' }
+        if (-not (WarteDock 'Streng geheim') -or (Get-Content (Join-Path $offen 'Data\Probe.txt') -ErrorAction Ignore) -ne 'neuester Stand') { Mangel 'Nach einem Absturz fehlt der neueste Stand des Profils.' } else { Write-Host 'OK: Profil nach Absturz' }
+    }
+}
+Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force -ErrorAction Ignore; Start-Sleep 2; Remove-Item $pdaten, (Join-Path $lokal 'Profiles.xml*') -Recurse -Force -ErrorAction Ignore; Lokal ''
+
 # Netzwerk
 if ($netz) {
     Lokal ''

@@ -94,6 +94,7 @@ namespace GirAncora
             GuestMode.Changed += () => { _docks.Each(d => d.SettingsChanged()); _mini?.Renew(); };
             Presenting.Changed += () => _docks.Each(d => d.SettingsChanged());
             SystemEvents.SessionSwitch += Unlocked;
+            SystemEvents.SessionEnded += Ending;
             ManualForm.OpenSettings = page => OpenSettings(page);
             ManualForm.Shortcuts = () => new ShortcutMap(_config.Settings.Shortcuts);
             History.Picture = () => _docks.AtMouse.Picture();
@@ -143,7 +144,7 @@ namespace GirAncora
             void WatchArrivals() { if (Features.On(Features.Drives) && _config.Settings.DriveRules.Any(r => r.Run != null || r.BackupDays > 0)) DriveWatch.Want(); }
             WatchArrivals();
             _minute.Tick += (s, e) => { WatchArrivals(); DailyChecks.Run(); SafeStart.Well(); DayTools.Tick(); Announce.Check(); Meetings.Check(l => _docks.AtMouse.ApplyLayout(l, true, true)); ScreenTime.Tick(); ClosedApps.Tick(Features.On(Features.Rings) && _config.Roots.Any(r => r.Children.Any(c => c.Target == RingTools.Closed || c.Children.Any(x => x.Target == RingTools.Closed)))); };
-            _focus.Tick += (s, e) => { SwitchList.Tick(); States.Tick(); NoteStore.Follow(); Pomodoro.Tick(); Quiet.Check(); ScreenDimmer.Check(); };
+            _focus.Tick += (s, e) => { if (Profiles.Current.Secret != null && Native.IdleSeconds() >= 15 * 60) { Profiles.Lock(); return; } SwitchList.Tick(); States.Tick(); NoteStore.Follow(); Pomodoro.Tick(); Quiet.Check(); ScreenDimmer.Check(); };
             _focus.Start();
             _minute.Start();
             _screens.Tick += (s, e) => { if (_dock.DialogOpen) return; _screens.Stop(); if (_dock.IsDisposed) return; _docks.Arrange(); string now = MonitorSet(); if (now == _monitorsBefore) return; _monitorsBefore = now; _docks.AutoLayout(); };
@@ -236,7 +237,10 @@ namespace GirAncora
             return menu;
         }
 
-        private void Unlocked(object sender, SessionSwitchEventArgs e) { if (e.Reason == SessionSwitchReason.SessionUnlock) _ui.Post(_ => PanicButton.Back(), null); else if (e.Reason == SessionSwitchReason.SessionLock) _ui.Post(_ => Locks.Forget(), null); }
+        private void Unlocked(object sender, SessionSwitchEventArgs e) { if (e.Reason == SessionSwitchReason.SessionUnlock) _ui.Post(_ => PanicButton.Back(), null); else if (e.Reason == SessionSwitchReason.SessionLock) _ui.Post(_ => { Locks.Forget(); Profiles.Lock(); }, null); }
+
+        /// <summary>Abmelden oder Herunterfahren: noch schnell verschließen. Reicht die Zeit nicht, holt es der nächste Start nach.</summary>
+        private void Ending(object sender, SessionEndedEventArgs e) { if (Profiles.Current.Secret != null) _ui.Post(_ => ExitThread(), null); }
 
         private void ApplyTriggers()
         {

@@ -1848,4 +1848,31 @@
   <data name="ProfileNow" xml:space="preserve"><value>Profil: {0}</value></data>
   <data name="ProfileBack" xml:space="preserve"><value>Zurück zu „{0}“: hier klicken.</value></data>
   <data name="ProfilesHint" xml:space="preserve"><value>Jedes Profil hat eigene Docks, Einstellungen, Kalender, Aufgaben, Zettel, Layouts und Abläufe. Beim Wechsel startet GirAncora kurz neu, laufende Timer ziehen mit um. Erinnerungen kommen nur aus dem offenen Profil.</value></data>
+  <data name="ProfilePassword" xml:space="preserve"><value>Kennwort</value></data>
+  <data name="ProfileLocked" xml:space="preserve"><value>„{0}“ ist gesperrt</value></data>
+  <data name="ProfileUnlock" xml:space="preserve"><value>Entsperren</value></data>
+  <data name="ProfileGoTo" xml:space="preserve"><value>Zu „{0}“ wechseln</value></data>
+  <data name="ProfileOpening" xml:space="preserve"><value>Wird geöffnet…</value></data>
+  <data name="ProfileWrong" xml:space="preserve"><value>Das Kennwort stimmt nicht.</value></data>
+  <data name="ProfileWait" xml:space="preserve"><value>Zu viele Versuche. Bitte warte noch {0} Sekunden.</value></data>
+  <data name="ProfileBroken" xml:space="preserve"><value>Das Profil lässt sich nicht öffnen.</value></data>
+  <data name="ProfileElsewhere" xml:space="preserve"><value>Es ist in einer anderen Windows-Sitzung offen.</value></data>
+  <data name="ProfileHello" xml:space="preserve"><value>Auch mit Windows Hello öffnen</value></data>
+  <data name="HelloMissing" xml:space="preserve"><value>Windows Hello steht hier nicht zur Verfügung oder wurde abgebrochen. Das Kennwort gilt weiter.</value></data>
+  <data name="ProfPassSet" xml:space="preserve"><value>Kennwort festlegen…</value></data>
+  <data name="ProfPassChange" xml:space="preserve"><value>Kennwort ändern…</value></data>
+  <data name="ProfPassRemove" xml:space="preserve"><value>Entfernen…</value></data>
+  <data name="ProfPassHint" xml:space="preserve"><value>Mit Kennwort wird das Profil verschlüsselt, sobald du es verlässt. GirAncora fragt beim Wechseln, nach der Windows-Sperre und nach 15 Minuten ohne Eingabe.</value></data>
+  <data name="ProfPassHas" xml:space="preserve"><value>Dieses Profil ist durch ein Kennwort geschützt.</value></data>
+  <data name="ProfPassOpenFirst" xml:space="preserve"><value>Öffne das Profil, um sein Kennwort einzustellen.</value></data>
+  <data name="ProfPassNotFirst" xml:space="preserve"><value>Das erste Profil bleibt ohne Kennwort. Lege für Geschütztes ein neues an; es kann alles übernehmen.</value></data>
+  <data name="ProfPassFolders" xml:space="preserve"><value>Dieses Profil benutzt einen eigenen Ordner für Daten oder Sicherungen. Dort lägen die Daten unverschlüsselt. Stelle beide unter „Daten und Sicherung“ erst auf Standard.</value></data>
+  <data name="ProfPassOld" xml:space="preserve"><value>Bisheriges Kennwort</value></data>
+  <data name="ProfPassNew" xml:space="preserve"><value>Neues Kennwort (mindestens 8 Zeichen)</value></data>
+  <data name="ProfPassAgain" xml:space="preserve"><value>Noch einmal</value></data>
+  <data name="ProfPassWarning" xml:space="preserve"><value>Vergessen heißt verloren: Ohne das Kennwort kann niemand das Profil öffnen, auch GirAncora nicht. Solange das Profil offen ist, liegen seine Dateien unverschlüsselt auf dem PC.</value></data>
+  <data name="ProfPassSure" xml:space="preserve"><value>Ich habe mir das Kennwort gemerkt</value></data>
+  <data name="ProfPassShort" xml:space="preserve"><value>Das Kennwort braucht mindestens 8 Zeichen.</value></data>
+  <data name="ProfPassDiffers" xml:space="preserve"><value>Die beiden Eingaben sind verschieden.</value></data>
+  <data name="ProfPassSureFirst" xml:space="preserve"><value>Bitte bestätige noch, dass du dir das Kennwort gemerkt hast.</value></data>
 </root>

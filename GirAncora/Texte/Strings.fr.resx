@@ -1848,4 +1848,31 @@
   <data name="ProfileNow" xml:space="preserve"><value>Profil : {0}</value></data>
   <data name="ProfileBack" xml:space="preserve"><value>Revenir à « {0} » : cliquez ici.</value></data>
   <data name="ProfilesHint" xml:space="preserve"><value>Chaque profil a ses propres docks, réglages, calendriers, tâches, notes, dispositions et séquences. Lors du changement, GirAncora redémarre brièvement ; les minuteurs en cours suivent. Les rappels viennent seulement du profil ouvert.</value></data>
+  <data name="ProfilePassword" xml:space="preserve"><value>Mot de passe</value></data>
+  <data name="ProfileLocked" xml:space="preserve"><value>« {0} » est verrouillé</value></data>
+  <data name="ProfileUnlock" xml:space="preserve"><value>Déverrouiller</value></data>
+  <data name="ProfileGoTo" xml:space="preserve"><value>Passer à « {0} »</value></data>
+  <data name="ProfileOpening" xml:space="preserve"><value>Ouverture…</value></data>
+  <data name="ProfileWrong" xml:space="preserve"><value>Le mot de passe est incorrect.</value></data>
+  <data name="ProfileWait" xml:space="preserve"><value>Trop de tentatives. Veuillez patienter encore {0} secondes.</value></data>
+  <data name="ProfileBroken" xml:space="preserve"><value>Impossible d’ouvrir le profil.</value></data>
+  <data name="ProfileElsewhere" xml:space="preserve"><value>Il est ouvert dans une autre session Windows.</value></data>
+  <data name="ProfileHello" xml:space="preserve"><value>Ouvrir aussi avec Windows Hello</value></data>
+  <data name="HelloMissing" xml:space="preserve"><value>Windows Hello n’est pas disponible ici ou a été annulé. Le mot de passe reste valable.</value></data>
+  <data name="ProfPassSet" xml:space="preserve"><value>Définir un mot de passe…</value></data>
+  <data name="ProfPassChange" xml:space="preserve"><value>Changer le mot de passe…</value></data>
+  <data name="ProfPassRemove" xml:space="preserve"><value>Supprimer…</value></data>
+  <data name="ProfPassHint" xml:space="preserve"><value>Avec un mot de passe, le profil est chiffré dès que vous le quittez. GirAncora le demande lors du changement, après le verrouillage de Windows et après 15 minutes sans activité.</value></data>
+  <data name="ProfPassHas" xml:space="preserve"><value>Ce profil est protégé par un mot de passe.</value></data>
+  <data name="ProfPassOpenFirst" xml:space="preserve"><value>Ouvrez le profil pour régler son mot de passe.</value></data>
+  <data name="ProfPassNotFirst" xml:space="preserve"><value>Le premier profil reste sans mot de passe. Créez-en un nouveau pour ce qui doit être protégé ; il peut tout reprendre.</value></data>
+  <data name="ProfPassFolders" xml:space="preserve"><value>Ce profil utilise un dossier particulier pour les données ou les sauvegardes. Elles y resteraient non chiffrées. Remettez d’abord les deux par défaut sous « Données et sauvegarde ».</value></data>
+  <data name="ProfPassOld" xml:space="preserve"><value>Mot de passe actuel</value></data>
+  <data name="ProfPassNew" xml:space="preserve"><value>Nouveau mot de passe (au moins 8 caractères)</value></data>
+  <data name="ProfPassAgain" xml:space="preserve"><value>Encore une fois</value></data>
+  <data name="ProfPassWarning" xml:space="preserve"><value>Oublié signifie perdu : sans le mot de passe, personne ne peut ouvrir le profil, pas même GirAncora. Tant que le profil est ouvert, ses fichiers sont non chiffrés sur le PC.</value></data>
+  <data name="ProfPassSure" xml:space="preserve"><value>J’ai bien noté le mot de passe</value></data>
+  <data name="ProfPassShort" xml:space="preserve"><value>Le mot de passe doit comporter au moins 8 caractères.</value></data>
+  <data name="ProfPassDiffers" xml:space="preserve"><value>Les deux saisies sont différentes.</value></data>
+  <data name="ProfPassSureFirst" xml:space="preserve"><value>Veuillez confirmer que vous avez noté le mot de passe.</value></data>
 </root>

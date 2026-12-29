@@ -1848,4 +1848,31 @@
   <data name="ProfileNow" xml:space="preserve"><value>Profil: {0}</value></data>
   <data name="ProfileBack" xml:space="preserve"><value>Zoröck noh „{0}“: he klicke.</value></data>
   <data name="ProfilesHint" xml:space="preserve"><value>Jedes Profil hät eije Docks, Enstellunge, Kalender, Aufjabe, Zeddele, Layouts un Avläuf. Beim Wähßele start GirAncora koot neu, laufende Timer trecke met öm. Erennerunge kumme nor us däm offe Profil.</value></data>
+  <data name="ProfilePassword" xml:space="preserve"><value>Kennwoot</value></data>
+  <data name="ProfileLocked" xml:space="preserve"><value>„{0}“ es zojeschlosse</value></data>
+  <data name="ProfileUnlock" xml:space="preserve"><value>Opschleeße</value></data>
+  <data name="ProfileGoTo" xml:space="preserve"><value>Noh „{0}“ wähßele</value></data>
+  <data name="ProfileOpening" xml:space="preserve"><value>Weed opjemaht…</value></data>
+  <data name="ProfileWrong" xml:space="preserve"><value>Dat Kennwoot stemmp nit.</value></data>
+  <data name="ProfileWait" xml:space="preserve"><value>Zovill Versöök. Waad noch {0} Sekunde.</value></data>
+  <data name="ProfileBroken" xml:space="preserve"><value>Dat Profil lööt sich nit opmaache.</value></data>
+  <data name="ProfileElsewhere" xml:space="preserve"><value>Et es en ener andere Windows-Setzung op.</value></data>
+  <data name="ProfileHello" xml:space="preserve"><value>Och met Windows Hello opmaache</value></data>
+  <data name="HelloMissing" xml:space="preserve"><value>Windows Hello jitt et he nit odder et wood avjebroche. Dat Kennwoot jilt wigger.</value></data>
+  <data name="ProfPassSet" xml:space="preserve"><value>Kennwoot faßläje…</value></data>
+  <data name="ProfPassChange" xml:space="preserve"><value>Kennwoot ändere…</value></data>
+  <data name="ProfPassRemove" xml:space="preserve"><value>Fottnemme…</value></data>
+  <data name="ProfPassHint" xml:space="preserve"><value>Met Kennwoot weed dat Profil verschlösselt, sobald do et verlööß. GirAncora frog beim Wähßele, noh der Windows-Sperr un noh 15 Minutte ohne Enjab.</value></data>
+  <data name="ProfPassHas" xml:space="preserve"><value>Dat Profil es met enem Kennwoot jeschötz.</value></data>
+  <data name="ProfPassOpenFirst" xml:space="preserve"><value>Maach dat Profil op, öm et Kennwoot enzostelle.</value></data>
+  <data name="ProfPassNotFirst" xml:space="preserve"><value>Et eeschte Profil bliev ohne Kennwoot. Läch för Jeschötztes e neues aan; et kann alles metnemme.</value></data>
+  <data name="ProfPassFolders" xml:space="preserve"><value>Dat Profil nötz ene eije Ordner för Date odder Secherunge. Do löche de Date unverschlösselt. Stell et eesch unger „Date un Secherung“ op Standard.</value></data>
+  <data name="ProfPassOld" xml:space="preserve"><value>Kennwoot bes jetz</value></data>
+  <data name="ProfPassNew" xml:space="preserve"><value>Neu Kennwoot (winnichstens 8 Zeiche)</value></data>
+  <data name="ProfPassAgain" xml:space="preserve"><value>Noch eimol</value></data>
+  <data name="ProfPassWarning" xml:space="preserve"><value>Verjesse heiß verlore: Ohne dat Kennwoot kann keiner dat Profil opmaache, och GirAncora nit. Esu lang dat Profil op es, lijje de Dateie unverschlösselt om PC.</value></data>
+  <data name="ProfPassSure" xml:space="preserve"><value>Ich han mer dat Kennwoot jemerk</value></data>
+  <data name="ProfPassShort" xml:space="preserve"><value>Dat Kennwoot bruch winnichstens 8 Zeiche.</value></data>
+  <data name="ProfPassDiffers" xml:space="preserve"><value>De zwei Enjabe sin verschieden.</value></data>
+  <data name="ProfPassSureFirst" xml:space="preserve"><value>Bes esu jot un bestätich, dat do dir dat Kennwoot jemerk häs.</value></data>
 </root>

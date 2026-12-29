@@ -60,7 +60,9 @@ Une icône n’a pas besoin d’être toujours là : **clic droit > Afficher seu
 
 **Règles :** Sous **Docks** > **Règles**, une règle active « Ne pas déranger » tant qu’elle s’applique, ou propose une séquence ou une disposition de fenêtres. Rien ne démarre avant que vous cliquiez sur la notification.
 
-**Profils :** Sous **Profils**, créez d’autres profils, pour le travail et la vie privée ou pour plusieurs personnes. Chacun a ses propres docks, réglages, calendriers, tâches, notes, dispositions et séquences. Un nouveau profil commence vide ou reprend tout. Avec des conditions, GirAncora change tout seul, par exemple sur le Wi-Fi de l’entreprise ou après le travail ; un clic sur la notification vous ramène au précédent. Lors du changement, GirAncora redémarre brièvement et les minuteurs en cours suivent.
+**Profils :** Sous **Docks > Gérer les profils**, créez d’autres profils, pour le travail et la vie privée ou pour plusieurs personnes. Chacun a ses propres docks, réglages, calendriers, tâches, notes, dispositions et séquences. Un nouveau profil commence vide ou reprend tout. Avec des conditions, GirAncora change tout seul, par exemple sur le Wi-Fi de l’entreprise ou après le travail ; un clic sur la notification vous ramène au précédent. Lors du changement, GirAncora redémarre brièvement et les minuteurs en cours suivent.
+
+**Mot de passe :** Chaque profil supplémentaire peut recevoir un mot de passe. Ses données sont chiffrées dès que vous changez de profil, quittez GirAncora, verrouillez Windows ou restez 15 minutes sans activité ; GirAncora demande ensuite le mot de passe ou Windows Hello. Tant que le profil est ouvert, ses fichiers sont non chiffrés sur le PC. Un mot de passe oublié ne peut pas être réinitialisé, les données sont alors perdues. Le premier profil reste sans mot de passe.
 
 ## Plusieurs écrans
 

@@ -18,6 +18,8 @@ namespace GirAncora
         [XmlAttribute] public string Name { get; set; } = "";
         [XmlAttribute, System.ComponentModel.DefaultValue(false)] public bool All { get; set; }
         [XmlElement("When")] public List<DockRule> Rules { get; set; } = new List<DockRule>();
+        /// <summary>null = ohne Kennwort.</summary>
+        public ProfileSecret Secret { get; set; }
 
         [XmlIgnore] public string Title => Name.Trim().Length > 0 ? Name.Trim() : L.T("ProfileFirst");
         internal Profile Copy() { var c = (Profile)MemberwiseClone(); c.Rules = Rules.Select(r => r.Clone()).ToList(); return c; }
@@ -29,6 +31,8 @@ namespace GirAncora
         [XmlAttribute] public string Active { get; set; } = "";
         /// <summary>Was die Bedingungen zuletzt ergaben. Eine Wahl von Hand bleibt, bis sich das Ergebnis ändert.</summary>
         [XmlAttribute] public string Decided { get; set; }
+        /// <summary>Für das Fenster zum Entsperren; die Einstellungen sind dann noch verschlossen.</summary>
+        [XmlAttribute] public string Language { get; set; }
         [XmlElement("Profile")] public List<Profile> Items { get; set; } = new List<Profile>();
         /// <summary>Laufende Timer ziehen beim Wechsel mit um.</summary>
         [XmlElement("Timer")] public List<Alarm> Timers { get; set; } = new List<Alarm>();
@@ -51,10 +55,12 @@ namespace GirAncora
         public static Profile CameFrom { get; private set; }
 
         public static string FolderOf(string id) { return Path.Combine(Base, "Profiles", id); }
-        public static string LocalFolder => Current.Id.Length == 0 ? Base : Path.Combine(FolderOf(Current.Id), "Local");
-        public static string DataFolder => Current.Id.Length > 0 ? Path.Combine(FolderOf(Current.Id), "Data") : Portable ? Base
+        /// <summary>Verschlossen und noch nicht geöffnet; es läuft LockedApp.</summary>
+        public static bool Locked { get; private set; }
+        public static string LocalFolder => Locked ? FolderOf("_gesperrt") : Current.Id.Length == 0 ? Base : Path.Combine(FolderOf(Current.Id), "Local");
+        public static string DataFolder => Locked ? FolderOf("_gesperrt") : Current.Id.Length > 0 ? Path.Combine(FolderOf(Current.Id), "Data") : Portable ? Base
             : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GirAncora");
-        private static bool Exists(Profile p) { return p.Id.Length == 0 || Directory.Exists(FolderOf(p.Id)); }
+        private static bool Exists(Profile p) { return p.Id.Length == 0 || Directory.Exists(FolderOf(p.Id)) || File.Exists(Vault.FileOf(p.Id)); }
 
         /// <summary>Hat die Firma den Datenordner festgelegt, gibt es nur ein Profil: Sonst teilten sich alle denselben.</summary>
         public static bool Offered => !Policy.Current.IsOff(Policy.Profiles) && Policy.Current.FixedDataFolder == null;
@@ -84,12 +90,20 @@ namespace GirAncora
                     foreach (string folder in Directory.GetDirectories(all))
                     {
                         string id = Path.GetFileName(folder);
-                        if (id.All(char.IsLetterOrDigit) && !list.Items.Any(p => p.Id == id)) list.Items.Add(new Profile { Id = id, Name = id });
+                        if (id.All(char.IsLetterOrDigit) && !list.Items.Any(p => p.Id == id) && !File.Exists(Path.Combine(all, id + ".key"))) list.Items.Add(new Profile { Id = id, Name = id });
                     }
+                // Ohne die Schlüsselangaben wäre ein verschlossenes Profil verloren, deshalb gibt es sie doppelt.
+                if (Directory.Exists(all))
+                    foreach (string key in Directory.GetFiles(all, "*.key"))
+                        if (!list.Items.Any(p => p.Id == Path.GetFileNameWithoutExtension(key)))
+                            try { using (var reader = new StreamReader(key, Encoding.UTF8)) if (Xml.Load<Profile>(reader) is Profile p && p.Id == Path.GetFileNameWithoutExtension(key)) list.Items.Add(p); }
+                            catch (InvalidOperationException) { }
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
             return list;
         }
+
+        internal static string KeyFile(string id) { return FolderOf(id) + ".key"; }
 
         public static void Save()
         {
@@ -99,6 +113,13 @@ namespace GirAncora
                 string temp = FilePath + ".tmp";
                 using (FileStream stream = File.Create(temp))
                 using (var writer = new StreamWriter(stream, new UTF8Encoding(false))) { Xml.Save(writer, List); writer.Flush(); stream.Flush(true); }
+                foreach (Profile p in List.Items.Where(p => p.Id.Length > 0))
+                {
+                    string key = KeyFile(p.Id);
+                    if (p.Secret == null) { if (File.Exists(key)) File.Delete(key); continue; }
+                    using (var writer = new StreamWriter(key + ".tmp", false, new UTF8Encoding(false))) Xml.Save(writer, p);
+                    File.Move(key + ".tmp", key, true);
+                }
                 if (File.Exists(FilePath)) File.Replace(temp, FilePath, FilePath + ".bak", true); else File.Move(temp, FilePath);
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
@@ -109,6 +130,10 @@ namespace GirAncora
         /// <summary>Allererster Schritt im Programm.</summary>
         public static void Begin(string[] args)
         {
+            bool open = Current.Secret != null && args.Contains("--open") && Vault.IsOpen(Current.Id);
+            Locked = Current.Secret != null && !open;
+            if (open && !Vault.Hold(Current.Id)) { open = false; Locked = true; } // in einer anderen Sitzung offen
+            Vault.CleanUp(open ? Current : null);
             int at = Array.IndexOf(args, "--from");
             if (at >= 0 && at + 1 < args.Length) CameFrom = List.Items.Find(p => p.Id == (args[at + 1] == "-" ? "" : args[at + 1]) && p != Current);
         }
@@ -118,15 +143,48 @@ namespace GirAncora
         {
             Profile to = List.Items.Find(p => p.Id == id);
             if (to == null || to == Current || !Exists(to) || Updater.AfterExit != null) return false;
-            List<Alarm> running = LocalState.Current.Alarms.Where(a => !a.Daily).ToList();
-            List.Timers.AddRange(running);
-            LocalState.Current.Alarms.RemoveAll(running.Contains);
-            if (running.Count > 0) LocalState.Current.Save();
+            CarryTimers();
             List.Active = id;
             Save();
             Updater.Restart((shown ? "" : "--tray ") + "--from " + (Current.Id.Length == 0 ? "-" : Current.Id));
             return true;
         }
+
+        private static void CarryTimers()
+        {
+            List.Language = Features.Settings().Language;
+            List<Alarm> running = LocalState.Current.Alarms.Where(a => !a.Daily).ToList();
+            if (running.Count == 0) return;
+            LocalState.Current.Alarms.RemoveAll(running.Contains);
+            LocalState.Current.Save();
+            if (Current.Secret != null) foreach (Alarm a in running) a.Text = ""; // aus einem geschützten Profil geht kein Text nach draußen
+            List.Timers.AddRange(running);
+        }
+
+        /// <summary>Verschließen und auf das Kennwort warten.</summary>
+        public static void Lock()
+        {
+            if (Current.Secret == null || Locked || Updater.AfterExit != null) return;
+            CarryTimers();
+            Save();
+            Updater.Restart("--wait");
+        }
+
+        /// <summary>Aus dem verschlossenen Zustand in ein anderes Profil.</summary>
+        public static bool Leave(Profile to)
+        {
+            if (to == Current || !Exists(to) || Updater.AfterExit != null) return false;
+            List.Active = to.Id;
+            Save();
+            Updater.Restart("");
+            return true;
+        }
+
+        /// <summary>Entsperrt: mit dem geöffneten Ordner neu starten.</summary>
+        public static void Opened() { Updater.Restart("--open" + (CameFrom == null ? "" : " --from " + (CameFrom.Id.Length == 0 ? "-" : CameFrom.Id))); }
+
+        /// <summary>Allerletzter Schritt im Programm.</summary>
+        public static void End() { if (Current.Secret != null && !Locked && Vault.Hold(Current.Id)) Vault.TrySeal(Current); }
 
         /// <summary>Umgezogene Timer übernehmen.</summary>
         public static void TakeTimers()
@@ -187,6 +245,7 @@ namespace GirAncora
         {
             if (p.Id.Length == 0 || p == Current) return;
             if (Directory.Exists(FolderOf(p.Id))) Directory.Delete(FolderOf(p.Id), true);
+            foreach (string f in new[] { KeyFile(p.Id), Vault.FileOf(p.Id), Vault.FileOf(p.Id) + ".alt" }) File.Delete(f);
         }
 
         // ------------------------------------------------------------------ Von selbst wechseln
@@ -253,7 +312,9 @@ namespace GirAncora
         private readonly ListBox _list = new ListBox { Width = 170, Height = 250, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle, AccessibleName = L.T("Profiles") };
         private readonly TextBox _name = new TextBox { Width = 330 };
         private readonly RulesBox _when = new RulesBox(330, Profiles.Kinds);
-        private readonly Button _remove, _open;
+        private readonly Button _remove, _open, _password, _noPassword;
+        private readonly CheckBox _hello = new Toggle { Text = L.T("ProfileHello"), AutoSize = true };
+        private readonly Label _passwordHint = new Label { AutoSize = true, Tag = "hinweis", MaximumSize = new Size(330, 0), Margin = new Padding(3, 2, 3, 4) };
         private bool _loading;
 
         /// <summary>Nach dem Schließen dorthin wechseln; null = bleiben.</summary>
@@ -282,6 +343,14 @@ namespace GirAncora
             right.Controls.Add(Head(L.T("ProfileWhen")));
             right.Controls.Add(new Label { Text = L.T("ProfileWhenHint"), AutoSize = true, Tag = "hinweis", MaximumSize = new Size(330, 0), Margin = new Padding(3, 2, 3, 4) });
             right.Controls.Add(_when);
+            right.Controls.Add(Head(L.T("ProfilePassword")));
+            right.Controls.Add(_passwordHint);
+            row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+            row.Controls.Add(_password = Small(L.T("ProfPassSet"), 160, SetPassword));
+            row.Controls.Add(_noPassword = Small(L.T("ProfPassRemove"), 100, RemovePassword));
+            right.Controls.Add(row);
+            right.Controls.Add(_hello);
+            _hello.Click += (s, e) => SetHello();
             right.Controls.Add(_open = Small(L.T("ProfileOpen"), 160, () => { Wanted = Shown.Id; DialogResult = DialogResult.OK; }));
             t.Controls.Add(right, 1, 1);
             Controls.Add(t);
@@ -314,7 +383,12 @@ namespace GirAncora
             _name.Text = p.Title;
             _when.Bind(p.Rules, p.All, all => p.All = all);
             _remove.Enabled = p.Id.Length > 0 && p.Id != Profiles.Current.Id;
-            _open.Enabled = p.Id != Profiles.Current.Id;
+            bool here = p.Id == Profiles.Current.Id, has = Profiles.List.Items.Find(x => x.Id == p.Id)?.Secret != null;
+            _open.Enabled = !here;
+            _passwordHint.Text = p.Id.Length == 0 ? L.T("ProfPassNotFirst") : !here ? L.T("ProfPassOpenFirst") + (has ? " " + L.T("ProfPassHas") : "") : has ? L.T("ProfPassHas") : L.T("ProfPassHint");
+            _password.Visible = here && p.Id.Length > 0; _noPassword.Visible = _hello.Visible = here && has;
+            _password.Text = has ? L.T("ProfPassChange") : L.T("ProfPassSet");
+            _hello.Checked = has && Profiles.Current.Secret.HelloSeal != null;
             _loading = false;
         }
 
@@ -328,6 +402,70 @@ namespace GirAncora
             Store(); // der Ordner ist schon da, also auch gleich in die Liste
             Fill(_all.Count - 1);
             _name.Focus(); _name.SelectAll();
+        }
+
+        /// <summary>Kennwörter gelten sofort, nicht erst mit OK.</summary>
+        private void SetPassword()
+        {
+            ProfileSecret now = Profiles.Current.Secret;
+            if (now == null && (!string.IsNullOrEmpty(LocalState.Current.DataFolder) || !string.IsNullOrEmpty(LocalState.Current.BackupFolder))) { Dialogs.Error(this, L.T("ProfPassFolders")); return; }
+            using (var form = new ProfilePasswordForm(now != null, true))
+            {
+                if (form.ShowDialog(this) != DialogResult.OK) return;
+                UseWaitCursor = true;
+                try
+                {
+                    if (now != null) { if (!now.Change(form.Old, form.New)) { Dialogs.Error(this, L.T("ProfileWrong")); return; } }
+                    else { Vault.Mark(Profiles.Current.Id); Profiles.Current.Secret = ProfileSecret.Create(form.New); }
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.Cryptography.CryptographicException) { Dialogs.Error(this, ex.Message); return; }
+                finally { UseWaitCursor = false; }
+            }
+            Profiles.Save();
+            ShowOne();
+        }
+
+        private void RemovePassword()
+        {
+            using (var form = new ProfilePasswordForm(true, false))
+            {
+                if (form.ShowDialog(this) != DialogResult.OK) return;
+                byte[] key = Profiles.Current.Secret.Open(form.Old);
+                if (key == null) { Dialogs.Error(this, L.T("ProfileWrong")); return; }
+                System.Security.Cryptography.CryptographicOperations.ZeroMemory(key);
+            }
+            Profiles.Current.Secret = null;
+            Profiles.Save();
+            foreach (string f in new[] { Vault.FileOf(Profiles.Current.Id), Vault.FileOf(Profiles.Current.Id) + ".alt" })
+                try { File.Delete(f); } catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
+            ShowOne();
+        }
+
+        /// <summary>Hello braucht einmal das Kennwort und zeigt gleich, ob es geht.</summary>
+        private async void SetHello()
+        {
+            ProfileSecret now = Profiles.Current.Secret;
+            if (now == null) return;
+            if (now.HelloSeal != null) { now.HelloSeal = now.HelloKey = null; Profiles.Save(); ShowOne(); return; }
+            if (!HelloKey.Available) { Dialogs.Error(this, L.T("HelloMissing")); ShowOne(); return; }
+            byte[] secret;
+            using (var form = new ProfilePasswordForm(true, false)) secret = form.ShowDialog(this) == DialogResult.OK ? now.Open(form.Old) ?? new byte[0] : null;
+            if (secret == null) { ShowOne(); return; }
+            if (secret.Length == 0) { Dialogs.Error(this, L.T("ProfileWrong")); ShowOne(); return; }
+            IntPtr window = Handle;
+            bool works = false;
+            try
+            {
+                now.UseHello(secret, HelloKey.Seal);
+                works = await System.Threading.Tasks.Task.Run(() => now.OpenHello(d => HelloKey.Open(d, window)) is byte[] back && back.AsSpan().SequenceEqual(secret));
+            }
+            catch (System.Security.Cryptography.CryptographicException ex) { ErrorLog.Write(ex); }
+            System.Security.Cryptography.CryptographicOperations.ZeroMemory(secret);
+            if (!works) now.HelloSeal = now.HelloKey = null;
+            Profiles.Save();
+            if (IsDisposed) return;
+            if (!works) Dialogs.Error(this, L.T("HelloMissing"));
+            ShowOne();
         }
 
         private void Remove()
