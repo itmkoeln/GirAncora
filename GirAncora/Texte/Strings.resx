@@ -1056,6 +1056,9 @@
   <data name="ManualTitle" xml:space="preserve"><value>GirAncora – Manual</value></data>
   <data name="ManualFind" xml:space="preserve"><value>Search the manual</value></data>
   <data name="ManualNothing" xml:space="preserve"><value>Nothing found</value></data>
+  <data name="PackSystem" xml:space="preserve"><value>Matching the design</value></data>
+  <data name="IconExport" xml:space="preserve"><value>Save icons as images…</value></data>
+  <data name="IconExportDone" xml:space="preserve"><value>{0} icons saved:</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

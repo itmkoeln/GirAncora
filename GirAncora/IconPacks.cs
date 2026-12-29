@@ -22,6 +22,20 @@ namespace GirAncora
             ("App:Game", "steam epicgameslauncher battle.net goggalaxy playnite.desktopapp minecraftlauncher xboxpcapp ubisoftconnect eadesktop"), ("App:Settings", "control systemsettings mmc regedit taskmgr msconfig services devmgmt gpedit perfmon resmon"),
             ("App:Folder", "explorer totalcmd64 doublecmd files dopus freecommander"), ("App:Key", "keepass keepassxc bitwarden 1password"), ("App:Remote", "mstsc anydesk teamviewer rustdesk mremoteng vncviewer msrdcw"), ("App:Cloud", "onedrive dropbox nextcloud googledrivefs"));
 
+        private static readonly Dictionary<string, string> Files = Build(("App:Text", "pdf doc docx docm odt rtf txt md log xps epub"), ("App:Table", "xls xlsx xlsm xlsb ods csv tsv"), ("App:Slides", "ppt pptx ppsx odp"),
+            ("App:Image", "png jpg jpeg gif bmp webp tif tiff svg heic ico psd xcf"), ("App:Music", "mp3 wav flac ogg m4a wma aac opus"), ("App:Video", "mp4 mkv avi mov wmv webm m4v mpg"), ("App:Mail", "eml msg"), ("App:Key", "kdbx pfx cer"),
+            ("App:Terminal", "ps1 bat cmd sh"), ("App:Code", "cs js ts py json xml html css sln csproj java cpp h php sql yml"), ("File:Archive", "zip 7z rar tar gz iso cab"), ("File:Setup", "msi msix appx"), ("App:Browser", "url htm website"));
+
+        /// <summary>Bekannte Ordner bekommen ein Zeichen; nur der Pfad wird verglichen, nichts gelesen.</summary>
+        public static string FolderOf(string path)
+        {
+            if (string.IsNullOrEmpty(path)) return "App:Folder";
+            string p = path.TrimEnd('\\', '/');
+            foreach ((Environment.SpecialFolder at, string name) in new[] { (Environment.SpecialFolder.MyDocuments, "Documents"), (Environment.SpecialFolder.MyPictures, "Pictures"), (Environment.SpecialFolder.MyMusic, "Music"), (Environment.SpecialFolder.MyVideos, "Videos"), (Environment.SpecialFolder.DesktopDirectory, "Desktop") })
+                if (p.Equals(Environment.GetFolderPath(at), StringComparison.OrdinalIgnoreCase)) return "Folder:" + name;
+            return p.EndsWith("\\Downloads", StringComparison.OrdinalIgnoreCase) ? "Folder:Downloads" : "App:Folder";
+        }
+
         private static Dictionary<string, string> Build(params (string Kind, string Names)[] all)
         {
             var d = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -32,11 +46,15 @@ namespace GirAncora
         /// <summary>Zeichen für diesen Eintrag; null = Anfangsbuchstabe.</summary>
         public static string GlyphOf(DockItem item)
         {
-            if (item.Kind == ItemKind.LiveFolder) return "App:Folder";
+            if (item.Kind == ItemKind.LiveFolder || item.Kind == ItemKind.WindowList) return FolderOf(item.ExpandedTarget);
             if (item.IsUrl) return "App:Browser";
-            string target = item.ExpandedTarget, name = Path.GetFileNameWithoutExtension(target);
+            string target = item.ExpandedTarget ?? "", name = Path.GetFileNameWithoutExtension(target);
             if (target.EndsWith(".rdp", StringComparison.OrdinalIgnoreCase)) return "App:Remote";
             if (Kinds.TryGetValue(name, out string kind)) return kind;
+            string end = Path.GetExtension(target);
+            if (end.Length > 1 && Files.TryGetValue(end.Substring(1), out string file)) return file;
+            string known = FolderOf(target);
+            if (known != "App:Folder") return known;
             // Verknüpfungen und Store-Apps verraten sich oft nur über ihren Namen
             string words = (item.Name + " " + target).ToLowerInvariant();
             foreach ((string part, string k) in new[] { ("calculator", "App:Calc"), ("rechner", "App:Calc"), ("edge", "App:Browser"), ("chrome", "App:Browser"), ("firefox", "App:Browser"), ("outlook", "App:Mail"), ("mail", "App:Mail"), ("excel", "App:Table"), ("word", "App:Text"), ("powerpoint", "App:Slides"), ("terminal", "App:Terminal"), ("powershell", "App:Terminal"), ("visual studio", "App:Code"), ("spotify", "App:Music"), ("teams", "App:Chat"), ("photos", "App:Image"), ("fotos", "App:Image"), ("paint", "App:Image"), ("explorer", "App:Folder"), ("onedrive", "App:Cloud"), ("store", "App:Store"), ("settings", "App:Settings"), ("einstellungen", "App:Settings") })

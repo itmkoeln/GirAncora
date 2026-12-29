@@ -1056,6 +1056,9 @@
   <data name="ManualTitle" xml:space="preserve"><value>GirAncora – Kılavuz</value></data>
   <data name="ManualFind" xml:space="preserve"><value>Kılavuzda ara</value></data>
   <data name="ManualNothing" xml:space="preserve"><value>Sonuç yok</value></data>
+  <data name="PackSystem" xml:space="preserve"><value>Tasarıma uygun</value></data>
+  <data name="IconExport" xml:space="preserve"><value>Simgeleri resim olarak kaydet…</value></data>
+  <data name="IconExportDone" xml:space="preserve"><value>{0} simge kaydedildi:</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

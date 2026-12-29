@@ -99,7 +99,7 @@ namespace GirAncora
                     return true;
                 }
                 case WorldClock.Action:
-                    WorldClock.Draw(g, box, opacity, _colors.Accent);
+                    StyleIcons.Hard(g, SystemIcons.StyleFor(S, Design), box, opacity, (f, r, o) => WorldClock.Draw(f, r, o, _colors.Accent));
                     return true;
                 case Quiet.Action:
                     if (!Quiet.Active) { Icon(item.Target, 1); return true; }

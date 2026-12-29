@@ -2,7 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
-## 1.36.0 (2026-12-29)
+## 1.37.0 (2026-12-29, intern)
+
+- Gezeichnete Symbole passen zum Design: 15 neue Stile von Windows 1.0 über Mac OS, NeXTSTEP, BeOS, OS/2 und Amiga bis Neon / Drawn icons match the design: 15 new styles from Windows 1.0, Mac OS, NeXTSTEP, BeOS, OS/2 and Amiga to neon
+- Auf Wunsch bekommen auch Programme, Ordner und Dateien Symbole im Stil des Designs / Programs, folders and files can also get icons in the style of the design
+- Gezeichnete Symbole lassen sich als PNG und ICO speichern / Drawn icons can be saved as PNG and ICO
+
+## 1.36.0 (2026-12-29, intern)
 
 - Handbuch in allen sieben Sprachen, mit Suche und ohne Internet. F1 öffnet es, in den Einstellungen gleich an der passenden Stelle / Manual in all seven languages, searchable and offline. F1 opens it, in the settings right at the matching place
 - Schalter schneiden ihren Text auf Monitoren mit anderer Skalierung nicht mehr ab / Switches no longer cut off their text on monitors with different scaling

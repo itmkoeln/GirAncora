@@ -163,6 +163,8 @@ Los puntos muestran qué programas están abiertos. En **Configuración > Extras
 
 **Paquetes de iconos y fondo animado:** En **Configuración > Apariencia** todos los programas pueden tener iconos uniformes: líneas, de colores y planos, cristal o píxeles. Los iconos que has elegido tú se quedan como están. El fondo puede moverse como degradado, estrellas, olas o cuadrícula de neón. Se detiene con batería, con programas a pantalla completa, cuando el dock está tapado y tras un minuto sin actividad.
 
+**Iconos al estilo del sistema:** La papelera, las notas y los demás iconos dibujados siguen el diseño, desde Windows 1.0 y Mac OS hasta BeOS y neón. Si quieres lo mismo para tus programas, elige **A juego con el diseño** en los iconos. Navegadores, correo, hojas de cálculo, carpetas y archivos muestran entonces un signo de su tipo; lo demás, su inicial. En **Avanzado** puedes fijar un estilo y guardar los iconos como PNG e ICO. Están dibujados desde cero y no contienen imágenes de los fabricantes.
+
 **Manual:** Clic derecho en el centro, **Ayuda > Manual…**, o `F1` con el dock abierto. Funciona sin internet y se puede buscar en él. En la configuración, `F1` abre el capítulo correspondiente.
 
 ## Colores y legibilidad

@@ -163,6 +163,8 @@ Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schalte
 
 **Symbolpakete und bewegter Hintergrund:** Unter **Einstellungen > Aussehen** bekommen alle Programme auf Wunsch einheitliche Symbole: Linien, farbig flach, Glas oder Pixel. Symbole, die du selbst gewählt hast, bleiben, wie sie sind. Der Hintergrund kann sich als Farbverlauf, Sterne, Wellen oder Neon-Gitter bewegen. Er steht still im Akkubetrieb, bei Vollbildprogrammen, wenn das Dock verdeckt ist und nach einer Minute ohne Eingabe.
 
+**Symbole im Stil des Systems:** Papierkorb, Notizzettel und alle anderen gezeichneten Symbole passen sich dem Design an, von Windows 1.0 über Mac OS und BeOS bis Neon. Willst du auch die Programme so haben, wähle bei den Symbolen **Passend zum Design**. Dann zeigen Browser, Mail, Tabellen, Ordner und Dateien ein Zeichen für ihre Art, alles andere den Anfangsbuchstaben. Unter **Erweitert** stellst du einen festen Stil ein und speicherst die Symbole als PNG und ICO. Sie sind selbst gezeichnet und enthalten keine Bilder der Hersteller.
+
 **Handbuch:** Rechtsklick auf die Mitte, **Hilfe > Handbuch…**, oder `F1` bei offenem Dock. Es funktioniert ohne Internet und lässt sich durchsuchen. In den Einstellungen öffnet `F1` das passende Kapitel.
 
 ## Farben und Erkennbarkeit

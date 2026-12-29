@@ -15,7 +15,7 @@ namespace GirAncora
     /// <summary>Bewegter Hintergrund der Dockfläche.</summary>
     public enum LiveBack { None, Gradient, Stars, Waves, NeonGrid }
     /// <summary>Einheitliche Symbole statt der mitgebrachten.</summary>
-    public enum IconPack { None, Lines, Flat, Glass, Pixel }
+    public enum IconPack { None, Lines, Flat, Glass, Pixel, /* wie das Design */ System }
     /// <summary>Gesture: Taste halten, Richtung ziehen, loslassen; ein kurzer Klick bleibt ein normaler Mittelklick.</summary>
     public enum MiddleMouseMode { Off, Plain, WithCtrl, Gesture }
     public enum EdgeMode { Off, Left, Right, Top, Bottom, Any }

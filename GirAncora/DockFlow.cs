@@ -200,6 +200,12 @@ namespace GirAncora
         {
             if (S.IconPack == IconPack.None || _colors.HighContrast) return false;
             if (S.IconPack == IconPack.Lines || S.IconPack == IconPack.Flat) { IconPacks.Draw(g, S.IconPack, IconPacks.GlyphOf(item), item.Name, IconPacks.ColorOf(item, icon), box, TextColor, opacity); return true; }
+            if (S.IconPack == IconPack.System)
+            {
+                string glyph = IconPacks.GlyphOf(item);
+                SystemIcons.Draw(g, glyph, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity, glyph == null ? IconPacks.ColorOf(item, icon) : (Color?)null, item.Name);
+                return true;
+            }
             if (icon.Source == null) return false;
             if (S.IconPack == IconPack.Glass) IconPacks.Glass(g, icon, IconPacks.ColorOf(item, icon), box, (int)Math.Round(_layout.Icon), opacity);
             else IconPacks.DrawPixels(g, icon.Pixels, box, opacity);

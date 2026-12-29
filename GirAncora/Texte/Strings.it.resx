@@ -1056,6 +1056,9 @@
   <data name="ManualTitle" xml:space="preserve"><value>GirAncora – Manuale</value></data>
   <data name="ManualFind" xml:space="preserve"><value>Cerca nel manuale</value></data>
   <data name="ManualNothing" xml:space="preserve"><value>Nessun risultato</value></data>
+  <data name="PackSystem" xml:space="preserve"><value>Come il design</value></data>
+  <data name="IconExport" xml:space="preserve"><value>Salva icone come immagini…</value></data>
+  <data name="IconExportDone" xml:space="preserve"><value>{0} icone salvate:</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>

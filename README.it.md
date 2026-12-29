@@ -163,6 +163,8 @@ I punti mostrano quali programmi sono in esecuzione. In **Impostazioni > Extra**
 
 **Pacchetti di icone e sfondo animato:** In **Impostazioni > Aspetto** tutti i programmi possono avere icone uniformi: linee, colorate e piatte, vetro o pixel. Le icone che hai scelto tu restano come sono. Lo sfondo può muoversi come sfumatura, stelle, onde o griglia al neon. Si ferma con la batteria, con i programmi a schermo intero, quando il dock è coperto e dopo un minuto senza attività.
 
+**Icone nello stile del sistema:** Il cestino, le note e tutte le altre icone disegnate seguono il design, da Windows 1.0 e Mac OS fino a BeOS e neon. Se vuoi lo stesso per i programmi, scegli **Come il design** per le icone. Browser, posta, fogli di calcolo, cartelle e file mostrano allora un segno del loro tipo, tutto il resto l’iniziale. In **Avanzate** puoi fissare uno stile e salvare le icone come PNG e ICO. Sono disegnate da zero e non contengono immagini dei produttori.
+
 **Manuale:** Clic destro sul centro, **Aiuto > Manuale…**, oppure `F1` con il dock aperto. Funziona senza internet e si può cercare al suo interno. Nelle impostazioni, `F1` apre il capitolo giusto.
 
 ## Colori e leggibilità

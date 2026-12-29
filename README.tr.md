@@ -163,6 +163,8 @@ Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar
 
 **Simge paketleri ve hareketli arka plan:** **Ayarlar > Görünüm** altında tüm programlar aynı tarzda simge alabilir: çizgiler, renkli ve düz, cam veya piksel. Kendi seçtiğiniz simgeler olduğu gibi kalır. Arka plan renk geçişi, yıldızlar, dalgalar veya neon ızgara olarak hareket edebilir. Pilde, tam ekran programlarda, dock örtülüyken ve bir dakika işlem yapılmadığında durur.
 
+**Sistemin tarzında simgeler:** Geri dönüşüm kutusu, notlar ve çizilmiş diğer tüm simgeler tasarıma uyar: Windows 1.0 ve Mac OS’tan BeOS ve neona kadar. Programların da böyle görünsün istiyorsan simgeler için **Tasarıma uygun** seç. Tarayıcı, posta, tablo, klasör ve dosyalar türlerinin işaretini, diğerleri baş harfini gösterir. **Gelişmiş** altında sabit bir tarz seçebilir ve simgeleri PNG ve ICO olarak kaydedebilirsin. Hepsi baştan çizildi, üreticilerin resimlerini içermez.
+
 **Kılavuz:** Ortaya sağ tıklayın, **Yardım > Kılavuz…**, veya dock açıkken `F1`. İnternet olmadan çalışır ve içinde arama yapılabilir. Ayarlarda `F1` ilgili bölümü açar.
 
 ## Renkler ve okunabilirlik

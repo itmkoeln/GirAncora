@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
@@ -187,7 +188,7 @@ namespace GirAncora
             Combo(t, L.T("Labels"), Result.Labels, v => Result.Labels = (LabelMode)v,
                 new[] { new Choice { Value = LabelMode.Hover, Text = L.T("LabelsHover") }, new Choice { Value = LabelMode.Always, Text = L.T("Always") }, new Choice { Value = LabelMode.Never, Text = L.T("Never") } });
             Combo(t, L.T("IconPack"), Result.IconPack, v => Result.IconPack = (IconPack)v,
-                new[] { new Choice { Value = IconPack.None, Text = L.T("PackNone") }, new Choice { Value = IconPack.Lines, Text = L.T("PackLines") }, new Choice { Value = IconPack.Flat, Text = L.T("PackFlat") },
+                new[] { new Choice { Value = IconPack.None, Text = L.T("PackNone") }, new Choice { Value = IconPack.Lines, Text = L.T("PackLines") }, new Choice { Value = IconPack.Flat, Text = L.T("PackFlat") }, new Choice { Value = IconPack.System, Text = L.T("PackSystem") },
                 new Choice { Value = IconPack.Glass, Text = L.T("PackGlass") }, new Choice { Value = IconPack.Pixel, Text = L.T("PackPixel") } });
             Combo(t, L.T("LiveBack"), Result.LiveBack, v => Result.LiveBack = (LiveBack)v,
                 new[] { new Choice { Value = LiveBack.None, Text = L.T("LiveNone") }, new Choice { Value = LiveBack.Gradient, Text = L.T("LiveGradient") }, new Choice { Value = LiveBack.Stars, Text = L.T("LiveStars") },
@@ -208,8 +209,34 @@ namespace GirAncora
 
             Combo(t, L.T("SystemIconStyle"), Result.SystemIcons, v => Result.SystemIcons = (SystemIconStyle)v,
                 new[] { new Choice { Value = SystemIconStyle.Auto, Text = L.T("LanguageSystem") }, new Choice { Value = SystemIconStyle.Windows11, Text = "Windows 11" }, new Choice { Value = SystemIconStyle.Windows10, Text = "Windows 10" },
-                new Choice { Value = SystemIconStyle.Windows8, Text = "Windows 8" }, new Choice { Value = SystemIconStyle.Windows7, Text = "Windows 7" } });
+                new Choice { Value = SystemIconStyle.Windows8, Text = "Windows 8" }, new Choice { Value = SystemIconStyle.Windows7, Text = "Windows 7" }, new Choice { Value = SystemIconStyle.WindowsXp, Text = "Windows XP" },
+                new Choice { Value = SystemIconStyle.Windows2000, Text = "Windows 2000" }, new Choice { Value = SystemIconStyle.Windows95, Text = "Windows 95" }, new Choice { Value = SystemIconStyle.Windows3, Text = "Windows 3.1" }, new Choice { Value = SystemIconStyle.Windows1, Text = "Windows 1.0" },
+                new Choice { Value = SystemIconStyle.Phone, Text = "Windows Phone" }, new Choice { Value = SystemIconStyle.LiquidGlass, Text = L.T("DesignLiquid") }, new Choice { Value = SystemIconStyle.Aqua, Text = L.T("DesignAqua") }, new Choice { Value = SystemIconStyle.Platinum, Text = L.T("DesignPlatinum") },
+                new Choice { Value = SystemIconStyle.System7, Text = L.T("DesignSystem7") }, new Choice { Value = SystemIconStyle.NextStep, Text = L.T("DesignNextStep") }, new Choice { Value = SystemIconStyle.BeOS, Text = L.T("DesignBeOS") }, new Choice { Value = SystemIconStyle.Os2, Text = L.T("DesignOS2") },
+                new Choice { Value = SystemIconStyle.Amiga, Text = L.T("DesignAmiga") }, new Choice { Value = SystemIconStyle.Neon, Text = L.T("DesignSynthwave") } });
+            var export = new Button { Text = L.T("IconExport"), AutoSize = true, MinimumSize = new Size(190, 26) };
+            export.Click += (s, e) => ExportIcons(design.Design);
+            Row(t, "", export);
             Check(t, L.T("CheckContrast"), Result.CheckContrast, v => Result.CheckContrast = v);
+        }
+
+        /// <summary>Gezeichnete Symbole im Stil des angezeigten Designs als PNG und ICO, in einen eigenen Unterordner.</summary>
+        private void ExportIcons(DockDesign shown)
+        {
+            using (var dialog = new FolderBrowserDialog { Description = L.T("IconExport"), UseDescriptionForTitle = true })
+            {
+                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                try
+                {
+                    SystemIconStyle style = SystemIcons.StyleFor(Result, shown);
+                    string folder = Path.Combine(dialog.SelectedPath, "GirAncora " + style);
+                    Cursor = Cursors.WaitCursor;
+                    int count = StyleIcons.Export(folder, style, ThemedControls.Current.Accent);
+                    Cursor = Cursors.Default;
+                    MessageForm.Tell(this, L.T("IconExportDone", count) + "\n" + folder);
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Runtime.InteropServices.ExternalException) { Cursor = Cursors.Default; MessageForm.Tell(this, ex.Message); }
+            }
         }
 
         private void FillControl(TableLayoutPanel t)

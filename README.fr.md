@@ -159,6 +159,8 @@ Des points indiquent quels programmes sont ouverts. Sous **Paramètres > Extras*
 
 **Packs d’icônes et arrière-plan animé :** Sous **Paramètres > Apparence**, tous les programmes peuvent recevoir des icônes assorties : lignes, colorées et plates, verre ou pixels. Les icônes que vous avez choisies restent telles quelles. L’arrière-plan peut s’animer en dégradé, étoiles, vagues ou grille néon. Il s’arrête sur batterie, avec les programmes en plein écran, quand le dock est recouvert et après une minute sans activité.
 
+**Icônes dans le style du système :** La corbeille, les notes et toutes les autres icônes dessinées suivent le design, de Windows 1.0 et Mac OS à BeOS et au néon. Pour obtenir la même chose avec vos programmes, choisissez **Assorties au design** pour les icônes. Navigateurs, messagerie, tableurs, dossiers et fichiers affichent alors un signe de leur type, le reste son initiale. Sous **Avancé**, vous pouvez fixer un style et enregistrer les icônes en PNG et ICO. Elles sont dessinées de zéro et ne contiennent aucune image des fabricants.
+
 **Manuel :** Clic droit au centre, **Aide > Manuel…**, ou `F1` avec le dock ouvert. Il fonctionne sans internet et permet la recherche. Dans les paramètres, `F1` ouvre le chapitre correspondant.
 
 ## Couleurs et lisibilité

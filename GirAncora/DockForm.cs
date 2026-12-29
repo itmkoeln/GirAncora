@@ -1681,6 +1681,7 @@ namespace GirAncora
 
         private void DrawTile(Graphics g, RectangleF box, float opacity)
         {
+            if (!_colors.HighContrast && StyleIcons.Tile(g, SystemIcons.StyleFor(S, Design), box, _colors.Back, TextColor, opacity)) return;
             using (GraphicsPath path = IconShapes.Path(RectangleF.Inflate(box, -box.Width * 0.02f, -box.Width * 0.02f), box.Width * 0.2f))
             using (var b = new SolidBrush(Color.FromArgb((int)(255 * opacity), Contrast.Mix(_colors.Back, TextColor, 0.12f)))) g.FillPath(b, path);
         }

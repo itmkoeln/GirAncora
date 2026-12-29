@@ -163,6 +163,8 @@ Dots show which programs are running. Under **Settings > Extras** you can turn o
 
 **Icon packs and moving background:** Under **Settings > Appearance** all programs can get matching icons: lines, colorful and flat, glass or pixel. Icons you have chosen yourself stay as they are. The background can move as a gradient, stars, waves or a neon grid. It stands still on battery power, with full-screen programs, when the dock is covered and after a minute without input.
 
+**Icons in the style of the system:** The recycle bin, sticky notes and all other drawn icons follow the design, from Windows 1.0 and Mac OS to BeOS and neon. To get the same for your programs, choose **Matching the design** for the icons. Browsers, mail, spreadsheets, folders and files then show a sign for their kind, everything else its initial. Under **Advanced** you can pick a fixed style and save the icons as PNG and ICO. They are drawn from scratch and contain no images from the manufacturers.
+
 **Manual:** Right-click the center, **Help > Manual…**, or press `F1` with the dock open. It works offline and can be searched. In the settings, `F1` opens the matching chapter.
 
 ## Colors and legibility

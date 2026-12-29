@@ -1101,6 +1101,11 @@ foreach ($f in @('Up', 'Lines', 'Waves', 'Dark'), @('Right', 'Flat', 'Stars', 'L
     Write-Host ("Bewegter Hintergrund {0}: {1:0.0} % eines Kerns, {2:0} MB" -f $f[2], (($p.TotalProcessorTime.TotalSeconds - $vorher) * 20), ($p.PrivateMemorySize64 / 1MB)); Pruefen "form-3-$($f[0])"; InsLog "form-3-$($f[0])"; Beenden
 }
 
+# Symbole im Stil des Systems: je Stil ein Bild, Programme, Ordner und Dateien ersetzt
+foreach ($d in 'Win1', 'Win31', 'Win95', 'Win2000', 'Luna', 'Phone8', 'System7', 'Platinum', 'Aqua', 'NextStep', 'BeOS', 'OS2', 'Amiga', 'Synthwave', 'Liquid') {
+    Form "<Design>$d</Design><IconPack>System</IconPack><SystemIcons>Auto</SystemIcons>"; Pruefen "stil-$d"; InsLog "stil-$d"; Beenden
+}
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }
