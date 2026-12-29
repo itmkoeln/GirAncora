@@ -70,7 +70,7 @@ namespace GirAncora
     {
         public static List<Bookmarks.Source> All()
         {
-            try { return Bookmarks.Sources().Where(s => s.Exe != null).ToList(); }
+            try { return Bookmarks.Sources(true).Where(s => s.Exe != null).ToList(); }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Text.Json.JsonException) { return new List<Bookmarks.Source>(); }
         }
         public static List<DockItem> Ring() { return All().Select(s => new DockItem { Kind = ItemKind.Answer, Name = s.Name, IconPath = s.Exe + ",0", Data = new SearchAction { Glyph = RingTools.Browser, Run = _ => Open(s, null) } }).ToList(); }
@@ -78,7 +78,7 @@ namespace GirAncora
         /// <summary>url: nur http und https, bereits geprüft und maskiert; Fehlertext oder null.</summary>
         public static string Open(Bookmarks.Source s, string url)
         {
-            string profile = s.Firefox ? "-P \"" + (s.Profile.Contains('.') ? s.Profile.Substring(s.Profile.IndexOf('.') + 1) : s.Profile) + "\"" : "--profile-directory=\"" + s.Profile + "\"";
+            string profile = s.Profile.Length == 0 ? "" : s.Firefox ? "-P \"" + (s.Profile.Contains('.') ? s.Profile.Substring(s.Profile.IndexOf('.') + 1) : s.Profile) + "\"" : "--profile-directory=\"" + s.Profile + "\"";
             return ToolBox.Start(s.Exe, profile + (url == null ? "" : " \"" + url + "\""));
         }
 
@@ -214,6 +214,7 @@ namespace GirAncora
             int row = 0;
             void Add(string name, Control c, Control beside = null) { t.Controls.Add(Dialogs.Caption(name), 0, row); t.Controls.Add(c, 1, row); if (beside != null) t.Controls.Add(beside, 2, row); row++; }
             Button Browse(TextBox box) { var b = new Button { Text = "…", Width = 36, Height = 28 }; b.Click += (s, e) => { using (var d = new OpenFileDialog { Filter = L.T("FilterAll") + "|*.*" }) if (d.ShowDialog(this) == DialogResult.OK) box.Text = d.FileName; }; return b; }
+            if (_tint != null && !System.Text.RegularExpressions.Regex.IsMatch(_tint, "^#[0-9A-Fa-f]{6}$")) _tint = null; // kann aus einer fremden Datei stammen
             _ctrl.Text = item.CtrlTarget; _middle.Text = item.MiddleTarget; _badge.Text = item.Badge; _user.Checked = item.AsUser; _list.Checked = item.AsList;
             Add(L.T("CtrlTarget"), _ctrl, Browse(_ctrl)); Add(L.T("MiddleTarget"), _middle, Browse(_middle));
             Add(L.T("BadgeSign"), _badge);

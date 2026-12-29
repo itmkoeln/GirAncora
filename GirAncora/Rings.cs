@@ -146,16 +146,16 @@ namespace GirAncora
         /// <summary>Ein Profil eines Browsers.</summary>
         internal sealed class Source { public string Browser, Profile, File, Exe; public bool Firefox; public string Key => Browser + "|" + Profile; public string Name; }
 
-        public static List<Source> Sources()
+        /// <summary>all: auch Profile ohne Lesezeichen und Browser, die noch nie liefen.</summary>
+        public static List<Source> Sources(bool every = false)
         {
             var all = new List<Source>();
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), roaming = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             foreach ((string name, string data, string exe) in new[] { ("Edge", @"Microsoft\Edge", "msedge.exe"), ("Chrome", @"Google\Chrome", "chrome.exe"), ("Vivaldi", "Vivaldi", "vivaldi.exe"), ("Brave", @"BraveSoftware\Brave-Browser", "brave.exe") })
             {
                 string root = Path.Combine(local, data, "User Data");
-                if (!Directory.Exists(root)) continue;
                 Dictionary<string, string> names = ProfileNames(Path.Combine(root, "Local State"));
-                foreach (string dir in Safe(() => Directory.GetDirectories(root)).Where(d => File.Exists(Path.Combine(d, "Bookmarks"))))
+                foreach (string dir in Safe(() => Directory.GetDirectories(root)).Where(d => File.Exists(Path.Combine(d, "Bookmarks")) || every && File.Exists(Path.Combine(d, "Preferences")) && Path.GetFileName(d) is string p && (p == "Default" || p.StartsWith("Profile ", StringComparison.Ordinal))))
                 {
                     string profile = Path.GetFileName(dir);
                     all.Add(new Source { Browser = name, Profile = profile, File = Path.Combine(dir, "Bookmarks"), Exe = Program(exe), Name = names.TryGetValue(profile, out string shown) ? shown : profile });
@@ -166,6 +166,9 @@ namespace GirAncora
                 string profile = Path.GetFileName(dir);
                 all.Add(new Source { Browser = "Firefox", Profile = profile, File = Path.Combine(dir, "places.sqlite"), Exe = Program("firefox.exe"), Firefox = true, Name = profile.Contains('.') ? profile.Substring(profile.IndexOf('.') + 1) : profile });
             }
+            if (every)
+                foreach ((string name, string exe) in new[] { ("Edge", "msedge.exe"), ("Chrome", "chrome.exe"), ("Vivaldi", "vivaldi.exe"), ("Brave", "brave.exe"), ("Firefox", "firefox.exe") })
+                    if (!all.Any(s => s.Browser == name) && Program(exe) is string path) all.Add(new Source { Browser = name, Profile = "", Exe = path, Firefox = name == "Firefox", Name = name });
             foreach (IGrouping<string, Source> g in all.GroupBy(s => s.Browser)) foreach (Source s in g) s.Name = g.Count() == 1 ? s.Browser : s.Browser + " · " + s.Name;
             return all;
         }

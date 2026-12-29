@@ -258,6 +258,8 @@ The **GitHub** ring only queries the projects you enter, and only when you open 
 
 When opened, **Internet speed** contacts GitHub, **Pollen (Germany)** and **Rain radar (Germany)** the German weather service, **Exchange rates** the European Central Bank and **Weather elsewhere** MET Norway.
 
+**Internet radio** loads the chosen station directly from its server; the **FRITZ!Box**, **OBS Studio** and **Announcements** are only contacted at the address entered there. Parcels, routes and web searches only open a page in the browser. **Own connections** shows every address GirAncora has contacted since it started.
+
 ## For organizations
 
 Administrators can provide docks, settings and restrictions through Group Policy or a file: [guide for administrators](https://github.com/itmkoeln/GirAncora/blob/master/ADMIN.en.md).

@@ -254,6 +254,8 @@ L’anneau **GitHub** n’interroge que les projets indiqués, et seulement à l
 
 À l’ouverture, **Débit Internet** contacte GitHub, **Pollens (Allemagne)** et **Radar de pluie (Allemagne)** le service météo allemand, **Taux de change** la Banque centrale européenne et **Météo ailleurs** MET Norway.
 
+La **radio Internet** charge la station choisie directement depuis son serveur ; la **FRITZ!Box**, **OBS Studio** et les **annonces** ne sont contactés qu’à l’adresse indiquée. Colis, trajets et recherches web ouvrent seulement une page dans le navigateur. La liste des connexions propres montre chaque adresse contactée par GirAncora depuis son démarrage.
+
 ## Pour les organisations
 
 Les administrateurs peuvent définir docks, paramètres et restrictions par stratégie de groupe ou par fichier : [guide pour administrateurs (en anglais)](https://github.com/itmkoeln/GirAncora/blob/master/ADMIN.en.md).

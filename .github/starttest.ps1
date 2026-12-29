@@ -1194,6 +1194,7 @@ Lokal '<GadgetNotes><GadgetNote Key="MailDraft">Chef; chef@example.com; Urlaub</
 Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$neu</Children></Root></GirAncora>" -Encoding utf8
 $np = Start-Process notepad.exe -PassThru; Start-Sleep 2
 foreach ($h in $werk) { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 2; $n = Hier; Write-Host "$h`: $($n -join ' | ')"; Pruefen "ringe2-$h"; InsLog "ringe2-$h"; if ($h -eq 'MailDraft' -and -not ($n -match 'Chef') -or $h -eq 'SendKeys' -and -not ($n -match 'Alles')) { Mangel "Der Ring $h ist leer." }; Beenden }
+    if ($h -eq 'Browsers') { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 2; $n = Hier; Write-Host "Browser: $($n -join ' | ')"; if (-not ($n -match 'Edge|Chrome|Firefox')) { Mangel 'Der Browser-Ring findet keinen Browser.' }; Beenden }
 Stop-Process -Name notepad -Force -ErrorAction Ignore
 foreach ($d in 'Honeycomb', 'Square', 'Quarter', 'Bar') { Form "<Shape>$d</Shape>"; Pruefen "form-$d"; InsLog "form-$d"; Beenden }
 
@@ -1205,6 +1206,11 @@ Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Lan
 foreach ($h in $werk) {
     Starten; Hier | Out-Null; Druecken $h; Start-Sleep 6
     if ($h -eq 'NetSpeed') { $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'NetSpeed'))); Klick (Knopf $w (Text 'de' 'SpeedStart')); Start-Sleep 14 }
+    if ($h -eq 'RainRadar') {
+        $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'RainRadar'))); $uhr = [Diagnostics.Stopwatch]::StartNew()
+        do { Start-Sleep 2; $texte = @($w.FindAll('Descendants', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }) } while ($texte -contains '…' -and $uhr.Elapsed.TotalSeconds -lt 70)
+        Write-Host "Regenradar nach $([int]$uhr.Elapsed.TotalSeconds) s: $($texte -join ' | ')"; if ($texte -contains '…' -or $texte -contains (Text 'de' 'GitHubOffline')) { Mangel 'Das Regenradar lädt kein Bild.' }
+    }
     Pruefen "anzeige-$h"; InsLog "anzeige-$h"; if ($h -eq 'WeatherPlaces') { $n = Hier; Write-Host "Orte: $($n -join ' | ')"; if (-not ($n -match '°')) { Mangel 'Das Wetter anderer Orte fehlt.' } }; Beenden
 }
 

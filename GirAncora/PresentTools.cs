@@ -40,6 +40,7 @@ namespace GirAncora
     internal static class Presenting
     {
         private static DateTime _until;
+        private static bool _hushed;
         public static event Action Changed;
         public static bool On => DateTime.UtcNow < _until;
 
@@ -47,7 +48,8 @@ namespace GirAncora
         {
             _until = On ? DateTime.MinValue : DateTime.UtcNow.AddHours(8);
             NoteStore.Cover(On);
-            if (On) Quiet.For(TimeSpan.FromHours(8)); else Quiet.Off();
+            // Wer ohnehin nicht gestört werden wollte, behält seine eigene Einstellung.
+            if (On) { _hushed = !Quiet.Active; if (_hushed) Quiet.For(TimeSpan.FromHours(8)); } else if (_hushed) Quiet.Off();
             Changed?.Invoke(); Agenda.Refreshed();
             Helpers.Say(On ? L.T("PresentingOn") : L.T("PresentingOff"), 3);
         }

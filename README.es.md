@@ -258,6 +258,8 @@ El anillo **GitHub** solo consulta los proyectos que indiques, y solo al abrirlo
 
 Al abrirse, **Velocidad de Internet** consulta GitHub, **Polen (Alemania)** y **Radar de lluvia (Alemania)** el servicio meteorológico alemán, **Tipos de cambio** el Banco Central Europeo y **Tiempo en otros lugares** MET Norway.
 
+La **radio por Internet** carga la emisora elegida directamente de su servidor; **FRITZ!Box**, **OBS Studio** y los **comunicados** solo se consultan en la dirección indicada allí. Paquetes, rutas y búsquedas web solo abren una página en el navegador. Las conexiones propias muestran cada dirección que GirAncora ha contactado desde el inicio.
+
 ## Para empresas
 
 Los administradores pueden definir docks, configuración y bloqueos mediante directivas de grupo o un archivo: [guía para administradores, en inglés](https://github.com/itmkoeln/GirAncora/blob/master/ADMIN.en.md).

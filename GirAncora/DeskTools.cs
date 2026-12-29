@@ -246,6 +246,7 @@ namespace GirAncora
     {
         public static void Show(string[] files)
         {
+            if (!files.Any(File.Exists)) return; // nur Ordner
             Helpers.Say("…", 30);
             Task.Run(() =>
             {

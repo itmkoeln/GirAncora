@@ -258,6 +258,8 @@ O anel **GitHub** só consulta os projetos que indicar, e só quando o abre.
 
 Ao abrir, **Velocidade da Internet** contacta o GitHub, **Pólen (Alemanha)** e **Radar de chuva (Alemanha)** o serviço meteorológico alemão, **Taxas de câmbio** o Banco Central Europeu e **Tempo noutros locais** o MET Norway.
 
+A **rádio pela Internet** carrega a estação escolhida diretamente do servidor dela; **FRITZ!Box**, **OBS Studio** e os **comunicados** só são contactados no endereço indicado. Encomendas, percursos e pesquisas web apenas abrem uma página no navegador. As ligações próprias mostram cada endereço que o GirAncora contactou desde o início.
+
 ## Para empresas
 
 Os administradores podem definir docks, definições e bloqueios através da Política de Grupo ou de um ficheiro: [guia para administradores, em inglês](https://github.com/itmkoeln/GirAncora/blob/master/ADMIN.en.md).

@@ -33,6 +33,21 @@ Project; Docker is a trademark of Docker, Inc.; Google Maps of Google LLC. These
 products are not part of GirAncora; it only opens or queries them when the user
 asks for it.
 
+The radio list suggests stream addresses of Deutschlandfunk (Deutschlandradio)
+as a start; the programs belong to the broadcaster and are played directly from
+its servers. Web search shortcuts, parcel tracking and routes open pages of
+Google, DuckDuckGo, OpenStreetMap, DHL, Deutsche Post, Hermes, DPD, GLS, UPS and
+FedEx in the browser; GirAncora itself does not contact these services.
+
+Designs and icons in the style of other systems (Windows, macOS, iOS, OS/2, BeOS,
+NeXTSTEP, Amiga, Android, ChromeOS, GNOME, KDE Plasma and others) are original
+drawings of this project; no icon, picture, font or sound of these systems is
+included. Their names are trademarks of their respective owners and only
+describe the style. Microsoft, Windows and Office are trademarks of Microsoft
+Corporation; Apple, macOS and iOS of Apple Inc.; Android, Chrome and ChromeOS of
+Google LLC; Linux of Linus Torvalds; Nextcloud of Nextcloud GmbH; QR Code of
+DENSO WAVE INCORPORATED. GirAncora is not affiliated with any of them.
+
 .NET and Windows Forms
 https://github.com/dotnet/runtime
 https://github.com/dotnet/winforms

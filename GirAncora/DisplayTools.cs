@@ -6,6 +6,7 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Net;
 using System.Net.Http;
 using System.Text.Json;
@@ -377,7 +378,7 @@ namespace GirAncora
                         string url = "https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetMap&layers=dwd:Niederschlagsradar&styles=&crs=EPSG:3857&bbox=" + string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3}", West, South, East, North) + "&width=" + W + "&height=" + H + "&format=image/png&transparent=true&time=" + _first.AddMinutes(i * 15).ToString("yyyy-MM-dd'T'HH:mm:ss'.000Z'", CultureInfo.InvariantCulture);
                         byte[] data = await http.GetByteArrayAsync(url, _stop.Token);
                         if (IsDisposed) return;
-                        if (data.Length < 8 || data[0] != 0x89) continue; // Fehlermeldung als XML statt eines Bildes
+                        if (data.Length < 8 || data[0] != 0x89) { Journal.Write("Regenradar ohne Bild: " + Encoding.UTF8.GetString(data, 0, Math.Min(200, data.Length))); continue; } // Fehlermeldung als XML statt eines Bildes
                         using (Image picture = Image.FromStream(new MemoryStream(data))) _frames[i] = new Bitmap(picture);
                         if (i == 2) { _bar.Enabled = true; Tell(); }
                         _map.Invalidate();

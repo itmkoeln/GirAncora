@@ -258,6 +258,8 @@ L’anello **GitHub** interroga solo i progetti che indichi e solo quando lo apr
 
 All’apertura **Velocità Internet** contatta GitHub, **Pollini (Germania)** e **Radar pioggia (Germania)** il servizio meteo tedesco, **Tassi di cambio** la Banca centrale europea e **Meteo di altri luoghi** MET Norway.
 
+La **radio Internet** carica la stazione scelta direttamente dal suo server; **FRITZ!Box**, **OBS Studio** e le **comunicazioni** vengono contattati solo all’indirizzo indicato. Pacchi, percorsi e ricerche web aprono solo una pagina nel browser. Le connessioni proprie mostrano ogni indirizzo contattato da GirAncora dall’avvio.
+
 ## Per le aziende
 
 Gli amministratori possono definire dock, impostazioni e blocchi tramite Criteri di gruppo o un file: [guida per amministratori, in inglese](https://github.com/itmkoeln/GirAncora/blob/master/ADMIN.en.md).

@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.55.1 (2026-12-29, intern)
+
+- Audit vor der Veröffentlichung: Browser-Ring zeigt auch Browser ohne Lesezeichen, „Nicht stören“ bleibt nach dem Vorführen erhalten, Drittanbieter-Hinweise vervollständigt / Audit before release: the browser ring also shows browsers without bookmarks, “Do not disturb” survives presenting, third-party notices completed
+- Wichtig bei gemeinsamem Datenordner: bitte alle PCs aktualisieren, ältere Versionen kennen die neuen Designs nicht / Important with a shared data folder: please update all PCs, older versions do not know the new designs
+
 ## 1.55.0 (2026-12-29, intern)
 
 - Sieben neue Sprachen: Niederländisch, Polnisch, Ukrainisch, Dänisch, Schwedisch, Norwegisch und Kölsch (Handbuch dort zunächst Englisch, bei Kölsch Deutsch) / Seven new languages: Dutch, Polish, Ukrainian, Danish, Swedish, Norwegian and Kölsch (manual in English there for now, German for Kölsch)

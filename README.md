@@ -258,6 +258,8 @@ Der Ring **GitHub** fragt nur die Projekte ab, die du einträgst, und nur, wenn 
 
 Beim Öffnen fragen **Internet-Tempo** GitHub, **Pollenflug (Deutschland)** und **Regenradar (Deutschland)** den Deutschen Wetterdienst, **Wechselkurse** die Europäische Zentralbank und **Wetter anderer Orte** MET Norway.
 
+Das **Internetradio** lädt den gewählten Sender direkt von dessen Server, die **FRITZ!Box**, **OBS Studio** und die **Meldungen** werden nur unter der Adresse angesprochen, die dort eingetragen ist. Pakete, Wege und Websuchen öffnen nur eine Seite im Browser. Unter **Eigene Verbindungen** siehst du jede Adresse, die GirAncora seit dem Start angesprochen hat.
+
 ## Für Firmen
 
 Administratoren können Docks, Einstellungen und Sperren per Gruppenrichtlinie oder Datei vorgeben: [Anleitung für Administratoren](https://github.com/itmkoeln/GirAncora/blob/master/ADMIN.md).

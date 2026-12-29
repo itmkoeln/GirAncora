@@ -258,6 +258,8 @@ Açarsan, şiddetli hava uyarıları için yaklaşık 1 km'ye yuvarlanmış konu
 
 Açıldığında **İnternet hızı** GitHub’a, **Polen (Almanya)** ve **Yağmur radarı (Almanya)** Alman meteoroloji servisine, **Döviz kurları** Avrupa Merkez Bankası’na, **Başka yerlerde hava** MET Norway’e bağlanır.
 
+**İnternet radyosu** seçilen istasyonu doğrudan sunucusundan yükler; **FRITZ!Box**, **OBS Studio** ve **duyurular** yalnızca orada girilen adreste sorgulanır. Kargolar, yollar ve web aramaları yalnızca tarayıcıda bir sayfa açar. Kendi bağlantılar listesi, GirAncora’nın başlangıçtan beri bağlandığı her adresi gösterir.
+
 ## Kuruluşlar için
 
 Yöneticiler dock'ları, ayarları ve kısıtlamaları Grup İlkesi veya bir dosyayla belirleyebilir: [yöneticiler için kılavuz, İngilizce](https://github.com/itmkoeln/GirAncora/blob/master/ADMIN.en.md).
