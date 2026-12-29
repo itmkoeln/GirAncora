@@ -49,7 +49,7 @@ namespace GirAncora
                     foreach (DockItem c in i.Children) Walk(c);
                 }
                 Walk(copy.Root);
-                using (var w = new StreamWriter(zip.CreateEntry("Dock.xml").Open(), new UTF8Encoding(false))) new XmlSerializer(typeof(DockPage)).Serialize(w, copy);
+                using (var w = new StreamWriter(zip.CreateEntry("Dock.xml").Open(), new UTF8Encoding(false))) Xml.Save<DockPage>(w, copy);
             }
             File.Move(temp, file, true);
         }
@@ -83,7 +83,7 @@ namespace GirAncora
                     ZipArchiveEntry xml = zip.GetEntry("Dock.xml");
                     if (xml == null || xml.Length > 5 << 20 || zip.Entries.Count > 1000 || zip.Entries.Sum(e => e.Length) > MaxBytes) return null;
                     DockPage page;
-                    using (Stream s = xml.Open()) page = (DockPage)new XmlSerializer(typeof(DockPage)).Deserialize(s);
+                    using (Stream s = xml.Open()) page = Xml.Load<DockPage>(s);
                     if (page.Root == null) return null;
                     page.Id = Guid.NewGuid().ToString("N").Substring(0, 8);
                     page.Keys = 0; page.Win = false; page.Rules = new List<DockRule>();

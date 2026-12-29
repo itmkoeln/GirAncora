@@ -72,7 +72,7 @@ namespace GirAncora
         internal static SharedNotes Read(string path)
         {
             foreach (string file in new[] { path, path + ".bak" })
-                try { if (File.Exists(file)) using (var r = new StreamReader(file, Encoding.UTF8)) return (SharedNotes)new XmlSerializer(typeof(SharedNotes)).Deserialize(r); }
+                try { if (File.Exists(file)) using (var r = new StreamReader(file, Encoding.UTF8)) return Xml.Load<SharedNotes>(r); }
                 catch (InvalidOperationException) { } // beschädigt: Sicherung nehmen
             return new SharedNotes();
         }
@@ -80,7 +80,7 @@ namespace GirAncora
         internal void Write(string path)
         {
             string temp = path + "." + Environment.MachineName + ".tmp";
-            using (var w = new StreamWriter(temp, false, new UTF8Encoding(false))) new XmlSerializer(typeof(SharedNotes)).Serialize(w, this);
+            using (var w = new StreamWriter(temp, false, new UTF8Encoding(false))) Xml.Save<SharedNotes>(w, this);
             if (File.Exists(path)) File.Copy(path, path + ".bak", true);
             File.Copy(temp, path, true); // Kopieren erhält Rechte und OneDrive-Zuordnung
             File.Delete(temp);

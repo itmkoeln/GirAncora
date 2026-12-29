@@ -80,7 +80,7 @@ namespace GirAncora
         internal static TaskFile Read(string path)
         {
             foreach (string file in new[] { path, path + ".bak" })
-                try { if (File.Exists(file)) using (var r = new StreamReader(file, Encoding.UTF8)) return (TaskFile)new XmlSerializer(typeof(TaskFile)).Deserialize(r); }
+                try { if (File.Exists(file)) using (var r = new StreamReader(file, Encoding.UTF8)) return Xml.Load<TaskFile>(r); }
                 catch (InvalidOperationException) { } // beschädigt: Sicherung nehmen
             return new TaskFile();
         }
@@ -89,7 +89,7 @@ namespace GirAncora
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             string temp = path + ".tmp";
-            using (var w = new StreamWriter(temp, false, new UTF8Encoding(false))) new XmlSerializer(typeof(TaskFile)).Serialize(w, this);
+            using (var w = new StreamWriter(temp, false, new UTF8Encoding(false))) Xml.Save<TaskFile>(w, this);
             if (File.Exists(path)) File.Copy(path, path + ".bak", true);
             File.Copy(temp, path, true); // Kopieren erhält Rechte und OneDrive-Zuordnung
             File.Delete(temp);

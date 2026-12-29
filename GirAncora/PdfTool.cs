@@ -20,6 +20,7 @@ namespace GirAncora
         /// <summary>Nummer des Objekts, dazu Kopf (alles vor "stream") und Datenstrom.</summary>
         private readonly Dictionary<int, (string Head, byte[] Stream)> _objects = new Dictionary<int, (string, byte[])>();
         private int _root;
+        private readonly Dictionary<int, int> _at = new Dictionary<int, int>(); // Stelle in der Datei: die spätere Fassung gilt
 
         public static byte[] Merge(IEnumerable<byte[]> files) { return Build(files.Select(f => { var p = new PdfTool(f); return (p, p.Pages()); }).ToList()); }
         /// <summary>pages: Nummern ab 1.</summary>
@@ -74,7 +75,7 @@ namespace GirAncora
                     body = _data.AsSpan(from, Math.Min(length, _data.Length - from)).ToArray();
                     end = from + length;
                 }
-                _objects[number] = (head, body);
+                _objects[number] = (head, body); _at[number] = obj;
                 string type = Value(head, "Type");
                 if (type == "/ObjStm") packed.Add(number);
                 if (type == "/XRef") Trailer(head);
@@ -145,7 +146,7 @@ namespace GirAncora
             for (int i = 0; i < count && i * 2 + 1 < index.Length; i++)
             {
                 int id = int.Parse(index[i * 2], CultureInfo.InvariantCulture), from = first + int.Parse(index[i * 2 + 1], CultureInfo.InvariantCulture), to = i * 2 + 3 < index.Length ? first + int.Parse(index[i * 2 + 3], CultureInfo.InvariantCulture) : text.Length;
-                if (from <= to && to <= text.Length) _objects[id] = (" " + text.Substring(from, to - from) + " ", null);
+                if (from <= to && to <= text.Length && (!_at.TryGetValue(id, out int newer) || newer <= _at[number])) { _at[id] = _at[number]; _objects[id] = (" " + text.Substring(from, to - from) + " ", null); }
             }
         }
 

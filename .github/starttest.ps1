@@ -1279,6 +1279,14 @@ Klick (Knopf $w (Text 'de' 'SetupDone')); Start-Sleep 3; Pruefen 'themen-ende'
 if ((Get-Content $datei -Raw) -notmatch [regex]::Escape((Text 'de' 'TopicTools'))) { Mangel 'Die Tour legt keine Gruppe ins Dock.' }
 Beenden
 
+# Steuerzeichen aus der Zwischenablage dürfen die Datei nicht unlesbar machen
+Remove-Item (Join-Path $lokal 'Local.xml*') -Force -ErrorAction Ignore
+Lokal '<GadgetNotes><GadgetNote Key="MailDraft">Che&#x1;fin; chef@example.com; Urlaub</GadgetNote></GadgetNotes>'
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Do&#xB;ck`"><Children><DockItem Kind=`"System`" Name=`"MailDraft`"><Target>MailDraft</Target></DockItem></Children></Root></GirAncora>" -Encoding utf8
+Starten; Hier | Out-Null; Druecken 'MailDraft'; Start-Sleep 2; $n = Hier; Write-Host "Steuerzeichen: $($n -join ' | ')"
+if (-not ($n -match 'fin') -or (Test-Path (Join-Path $lokal 'Local.xml.defekt'))) { Mangel 'Ein Steuerzeichen macht die gespeicherten Angaben unlesbar.' }
+Beenden
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

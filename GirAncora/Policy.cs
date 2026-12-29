@@ -156,7 +156,7 @@ namespace GirAncora
 
         private static PolicyFile Parse(byte[] xml, string name)
         {
-            try { using (var stream = new MemoryStream(xml)) return (PolicyFile)new XmlSerializer(typeof(PolicyFile)).Deserialize(stream); }
+            try { using (var stream = new MemoryStream(xml)) return Xml.Load<PolicyFile>(stream); }
             catch (InvalidOperationException ex) { ErrorLog.Write(new InvalidDataException("Vorgabedatei nicht lesbar: " + name + ": " + (ex.InnerException ?? ex).Message)); return null; }
         }
 

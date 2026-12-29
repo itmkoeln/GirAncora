@@ -279,7 +279,7 @@ namespace GirAncora
                 foreach (string day in new[] { "today", "tomorrow" })
                 {
                     int level = Level(k.GetProperty(day).GetString());
-                    _rows.Controls.Add(new Label { AutoSize = true, Margin = new Padding(3, 6, 24, 3), Text = level < 0 ? "–" : levels[level].Trim(), Font = new Font(Font, level >= 3 ? FontStyle.Bold : FontStyle.Regular) });
+                    _rows.Controls.Add(new Label { AutoSize = true, Margin = new Padding(3, 6, 24, 3), Text = level < 0 || level >= levels.Length ? "–" : levels[level].Trim(), Font = new Font(Font, level >= 3 ? FontStyle.Bold : FontStyle.Regular) });
                 }
             }
             ThemedControls.Apply(this);

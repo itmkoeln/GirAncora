@@ -352,7 +352,7 @@ namespace GirAncora
                     try { File.WriteAllBytes(to, make(files.Select(File.ReadAllBytes).ToList())); }
                     catch (NotSupportedException) { failed = L.T("PdfLocked"); }
                     catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { failed = ex.Message; }
-                    catch (Exception ex) when (ex is FormatException || ex is InvalidDataException || ex is ArgumentException || ex is OverflowException || ex is NullReferenceException || ex is InvalidOperationException || ex is KeyNotFoundException) { failed = L.T("PdfBroken"); } // beschädigte Datei
+                    catch (Exception ex) when (ex is FormatException || ex is InvalidDataException || ex is ArgumentException || ex is OverflowException || ex is NullReferenceException || ex is InvalidOperationException || ex is KeyNotFoundException || ex is OutOfMemoryException) { failed = L.T("PdfBroken"); } // beschädigte Datei
                 });
                 if (IsDisposed) return;
                 Enabled = true;

@@ -34,7 +34,7 @@ namespace GirAncora
                 if (_file != null) return _file;
                 _file = new NoteFile();
                 foreach (string path in new[] { FilePath, FilePath + ".bak" })
-                    try { if (File.Exists(path)) using (var r = new StreamReader(path, Encoding.UTF8)) { _file = (NoteFile)new XmlSerializer(typeof(NoteFile)).Deserialize(r); break; } }
+                    try { if (File.Exists(path)) using (var r = new StreamReader(path, Encoding.UTF8)) { _file = Xml.Load<NoteFile>(r); break; } }
                     catch (Exception ex) when (ex is IOException || ex is InvalidOperationException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
                 foreach (Note n in _file.Notes) { n.Text = Note.Lines(n.Text); if (n.Base != null) n.Base = Note.Lines(n.Base); if (n.Id == null) n.Id = Guid.NewGuid().ToString("N"); }
                 return _file;
@@ -185,7 +185,7 @@ namespace GirAncora
             {
                 Directory.CreateDirectory(LocalState.Folder);
                 string temp = FilePath + ".tmp";
-                using (var w = new StreamWriter(temp, false, new UTF8Encoding(false))) new XmlSerializer(typeof(NoteFile)).Serialize(w, _file);
+                using (var w = new StreamWriter(temp, false, new UTF8Encoding(false))) Xml.Save<NoteFile>(w, _file);
                 if (File.Exists(FilePath)) File.Copy(FilePath, FilePath + ".bak", true);
                 File.Move(temp, FilePath, true);
             }

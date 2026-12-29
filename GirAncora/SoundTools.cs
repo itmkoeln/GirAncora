@@ -337,6 +337,7 @@ namespace GirAncora
             string now = string.Join("|", all.Select(s => s.Name + ":" + s.Volume + s.Muted + string.Join(",", s.Processes)));
             if (now == _shown) return;
             _shown = now;
+            (string, Type) had = ActiveControl is Control on && _page.Contains(on) ? (on.AccessibleName, on.GetType()) : default;
             _page.SuspendLayout();
             foreach (Control old in _page.Controls.Cast<Control>().ToList()) old.Dispose();
             var rows = new TableLayoutPanel { AutoSize = true, ColumnCount = 4, Location = Point.Empty };
@@ -355,6 +356,7 @@ namespace GirAncora
             _page.Controls.Add(rows);
             ThemedControls.Apply(this);
             _page.ResumeLayout(true);
+            if (had.Item2 != null) rows.Controls.Cast<Control>().FirstOrDefault(c => (c.AccessibleName, c.GetType()) == had)?.Select(); // wer mit der Tastatur regelt, bleibt auf seinem Regler
         }
     }
 }

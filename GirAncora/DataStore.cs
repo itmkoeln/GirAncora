@@ -134,7 +134,7 @@ namespace GirAncora
             {
                 using (var stream = new MemoryStream(xml))
                 {
-                    var config = (DockConfig)new XmlSerializer(typeof(DockConfig)).Deserialize(stream);
+                    var config = Xml.Load<DockConfig>(stream);
                     if (config.Settings == null) config.Settings = new Settings();
                     if (config.Root == null) config.Root = new DockItem { Kind = ItemKind.Group, Name = "Dock" };
                     config.Docks.RemoveAll(d => d.Root == null);
@@ -225,7 +225,7 @@ namespace GirAncora
             config.SavedAt = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");
             using (var stream = new MemoryStream())
             {
-                using (var writer = new StreamWriter(stream, new UTF8Encoding(false), 4096, true)) new XmlSerializer(typeof(DockConfig)).Serialize(writer, config);
+                using (var writer = new StreamWriter(stream, new UTF8Encoding(false), 4096, true)) Xml.Save<DockConfig>(writer, config);
                 return stream.ToArray();
             }
         }

@@ -43,7 +43,8 @@ namespace GirAncora
         {
             if (_busy) return;
             _busy = true;
-            new RegionForm(hint, done).Show();
+            try { new RegionForm(hint, done).Show(); }
+            catch (System.ComponentModel.Win32Exception) { _busy = false; } // gesperrter Bildschirm: nichts aufzunehmen
         }
 
         private RegionForm(string hint, Action<Bitmap> done)

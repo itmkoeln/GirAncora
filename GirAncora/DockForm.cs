@@ -1459,7 +1459,7 @@ namespace GirAncora
         private bool _scanning;
         private DateTime _wantAt;
         private int _minute = -1;
-        private bool HubInfo => Pomodoro.Now != Pomodoro.Phase.Off || HubDevice || S.HubClock || S.HubDate || S.HubTask && !Presenting.On && NextTask() != null || S.HubBattery || S.HubNetwork || S.HubVolume || S.HubWeather && Weather.Now != null || S.HubEvent && Agenda.Next() != null;
+        private bool HubInfo => Pomodoro.Now != Pomodoro.Phase.Off || HubDevice || S.HubClock || S.HubDate || S.HubTask && !Presenting.On && !GuestMode.On && NextTask() != null || S.HubBattery || S.HubNetwork || S.HubVolume || S.HubWeather && Weather.Now != null || S.HubEvent && !GuestMode.On && Agenda.Next() != null;
 
         /// <summary>Alle paar Sekunden im Hintergrund nachsehen; gezeichnet wird nur bei Änderungen.</summary>
         private void RefreshInfo()
@@ -1692,13 +1692,13 @@ namespace GirAncora
             bool status = S.HubNetwork || S.HubVolume && _status.Volume >= 0 || S.HubBattery && _status.Battery >= 0;
             DateTime now = DateTime.Now;
             WeatherHour weather = S.HubWeather ? Weather.Now : null;
-            CalendarEvent next = S.HubEvent ? Agenda.Next() : null;
+            CalendarEvent next = S.HubEvent && !GuestMode.On ? Agenda.Next() : null;
             var rows = new List<KeyValuePair<float, Action<float, float>>>(); // Höhe und Zeichnen(Mitte, Höhe)
             void Row(float h, Action<float, float> draw) => rows.Add(new KeyValuePair<float, Action<float, float>>(h, draw));
             if (S.HubClock) Row(0.50f, (y, h) => DrawLine(g, now.ToString("t"), new RectangleF(-r, y - h * 0.62f, r * 2, h * 1.24f), h * 0.88f, color, false, Chord(r, Math.Abs(y) + h * 0.34f) * 0.88f)); // mit "AM" sonst breiter als die Mitte
             if (S.HubDate) Row(S.HubClock ? 0.25f : 0.34f, (y, h) => DrawLine(g, now.ToString("ddd d. MMM", L.Culture), new RectangleF(-r * 0.95f, y - h * 0.7f, r * 1.9f, h * 1.4f), h * 0.78f, Color.FromArgb(200, color), false));
             AddHubRows(g, r, color, Row);
-            if (S.HubTask && !Presenting.On && NextTask() is TaskItem task) Row(0.28f, (y, h) => DrawLine(g, "☐ " + task.Title, new RectangleF(-r * 0.95f, y - h * 0.7f, r * 1.9f, h * 1.4f), h * 0.66f, Color.FromArgb(210, color), true, Chord(r, Math.Abs(y) + h * 0.34f) * 0.9f));
+            if (S.HubTask && !Presenting.On && !GuestMode.On && NextTask() is TaskItem task) Row(0.28f, (y, h) => DrawLine(g, "☐ " + task.Title, new RectangleF(-r * 0.95f, y - h * 0.7f, r * 1.9f, h * 1.4f), h * 0.66f, Color.FromArgb(210, color), true, Chord(r, Math.Abs(y) + h * 0.34f) * 0.9f));
             if (weather != null || next != null) Row(rows.Count > 0 ? 0.30f : 0.44f, (y, h) => DrawAgendaRow(g, r, y, h, weather, next, color));
             if (status) Row(0.27f, (y, h) => _status.Draw(g, y, h * 0.74f, color, S));
             const float gap = 0.05f;
@@ -2750,7 +2750,7 @@ namespace GirAncora
             else if (!_hubHot && HubPicture() is Bitmap logo) { DrawHubPicture(g, logo, r); if (ManyDocks) DrawDockDots(g, r, text2); return; }
             else if (MediaShown is MediaInfo media) { DrawMedia(g, r, media, text2); if (ManyDocks) DrawDockDots(g, r, text2); return; }
             else if (HubInfo && !_hubHot) { DrawHubInfo(g, r, text2); if (ManyDocks) DrawDockDots(g, r, text2); return; }
-            else if (_hubHot && S.HubEvent && Agenda.Next() is CalendarEvent soon) text = soon.Start.ToString("t") + "\n" + soon.Title; // Titel nur unter der Maus
+            else if (_hubHot && S.HubEvent && !GuestMode.On && Agenda.Next() is CalendarEvent soon) text = soon.Start.ToString("t") + "\n" + soon.Title; // Titel nur unter der Maus
             else if (named) text = _config.NameOf(_dockId);
             else text = null;
 

@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.55.3 (2026-12-29, intern)
+
+- Behoben: Ein unsichtbares Steuerzeichen in einem eingefügten Text konnte Zettel, Aufgaben oder Einstellungen beim nächsten Start unlesbar machen; betroffene Dateien werden jetzt wieder gelesen / Fixed: an invisible control character in pasted text could make notes, tasks or settings unreadable at the next start; affected files can be read again
+- Behoben: Im Gästemodus öffneten Tastenkombinationen noch Aufgaben und Layouts, die Mitte zeigte Termin und Aufgabe / Fixed: in guest mode, shortcuts still opened tasks and layouts, and the center showed the next event and task
+- Behoben: PDF-Dateien mit nachträglichen Änderungen wurden teils in der alten Fassung übernommen; laufende Lernzeit ging beim Beenden verloren / Fixed: PDF files with later changes were partly taken over in their old version; running study time was lost on exit
+
 ## 1.55.2 (2026-12-29, intern)
 
 - „timer 5 minutter“, „2 uur“ und andere Zeitangaben der neuen Sprachen werden verstanden / “timer 5 minutter”, “2 uur” and other times in the new languages are understood

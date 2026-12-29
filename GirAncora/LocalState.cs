@@ -151,7 +151,7 @@ namespace GirAncora
             return new LocalState();
         }
 
-        private static LocalState Read(string file) { using (var reader = new StreamReader(file, Encoding.UTF8)) return (LocalState)new XmlSerializer(typeof(LocalState)).Deserialize(reader); }
+        private static LocalState Read(string file) { using (var reader = new StreamReader(file, Encoding.UTF8)) return Xml.Load<LocalState>(reader); }
 
         private static void Keep(Exception problem)
         {
@@ -169,7 +169,7 @@ namespace GirAncora
                 using (FileStream stream = File.Create(temp))
                 using (var writer = new StreamWriter(stream, new UTF8Encoding(false)))
                 {
-                    new XmlSerializer(typeof(LocalState)).Serialize(writer, this);
+                    Xml.Save<LocalState>(writer, this);
                     writer.Flush();
                     stream.Flush(true); // erst auf der Platte, dann umbenennen: übersteht auch einen Stromausfall
                 }

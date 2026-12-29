@@ -46,7 +46,7 @@ namespace GirAncora
         private static List<HistoryEntry> Load()
         {
             if (_list != null) return _list;
-            try { if (File.Exists(ListFile)) using (var r = new StreamReader(ListFile, Encoding.UTF8)) return _list = ((HistoryEntry[])new XmlSerializer(typeof(HistoryEntry[])).Deserialize(r)).Where(e => File.Exists(Path.Combine(Folder, e.File + ".zip"))).ToList(); }
+            try { if (File.Exists(ListFile)) using (var r = new StreamReader(ListFile, Encoding.UTF8)) return _list = (Xml.Load<HistoryEntry[]>(r)).Where(e => File.Exists(Path.Combine(Folder, e.File + ".zip"))).ToList(); }
             catch (Exception ex) when (ex is IOException || ex is InvalidOperationException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
             return _list = new List<HistoryEntry>();
         }
@@ -104,7 +104,7 @@ namespace GirAncora
 
         private static void SaveList()
         {
-            using (var w = new StreamWriter(ListFile + ".tmp", false, new UTF8Encoding(false))) new XmlSerializer(typeof(HistoryEntry[])).Serialize(w, _list.ToArray());
+            using (var w = new StreamWriter(ListFile + ".tmp", false, new UTF8Encoding(false))) Xml.Save<HistoryEntry[]>(w, _list.ToArray());
             File.Move(ListFile + ".tmp", ListFile, true);
         }
 
