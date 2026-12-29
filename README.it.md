@@ -143,6 +143,10 @@ I punti mostrano quali programmi sono in esecuzione. In **Impostazioni > Extra**
 
 **Disattivare funzioni:** in **Impostazioni > Funzioni** spegni intere aree, ad esempio il meteo o i layout delle finestre. Scompaiono da dock, menu e impostazioni; non viene eliminato nulla.
 
+**Forme:** In **Impostazioni > Disposizione** scegli cerchio, ovale, spirale, semicerchio o Cover Flow. Il lato dritto del semicerchio si adatta al bordo dello schermo. In Cover Flow sfogli con la rotellina, le frecce o trascinando, e un clic avvia subito; tenendo premuto Maiusc sposti un’icona.
+
+**Pacchetti di icone e sfondo animato:** In **Impostazioni > Aspetto** tutti i programmi possono avere icone uniformi: linee, colorate e piatte, vetro o pixel. Le icone che hai scelto tu restano come sono. Lo sfondo può muoversi come sfumatura, stelle, onde o griglia al neon. Si ferma con la batteria, con i programmi a schermo intero, quando il dock è coperto e dopo un minuto senza attività.
+
 ## Colori e leggibilità
 
 In **Impostazioni > Aspetto** scegli uno dei 36 design, tra cui vetro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, classici da Windows 3.1 ad Amiga e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.

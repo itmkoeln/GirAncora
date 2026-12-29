@@ -143,6 +143,10 @@ Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar
 
 **Özellikleri kapatma:** **Ayarlar > Özellikler** altında hava durumu veya pencere düzenleri gibi bütün alanları kapatırsınız. Dock’tan, menülerden ve ayarlardan kaybolurlar; hiçbir şey silinmez.
 
+**Biçimler:** **Ayarlar > Yerleşim** altında daire, oval, sarmal, yarım daire veya Cover Flow seçersiniz. Yarım dairenin düz kenarı ekran kenarına oturur. Cover Flow’da fare tekerleği, ok tuşları veya sürükleme ile gezinirsiniz, tek tık hemen başlatır; Shift basılıyken simge taşırsınız.
+
+**Simge paketleri ve hareketli arka plan:** **Ayarlar > Görünüm** altında tüm programlar aynı tarzda simge alabilir: çizgiler, renkli ve düz, cam veya piksel. Kendi seçtiğiniz simgeler olduğu gibi kalır. Arka plan renk geçişi, yıldızlar, dalgalar veya neon ızgara olarak hareket edebilir. Pilde, tam ekran programlarda, dock örtülüyken ve bir dakika işlem yapılmadığında durur.
+
 ## Renkler ve okunabilirlik
 
 **Ayarlar > Görünüm** altında 36 tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero, Windows XP Luna ile Royale, Longhorn, Windows 3.1'den Amiga'ya klasikler ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.

@@ -143,6 +143,10 @@ Los puntos muestran qué programas están abiertos. En **Configuración > Extras
 
 **Desactivar funciones:** en **Configuración > Funciones** apagas áreas enteras, por ejemplo el tiempo o los diseños de ventanas. Desaparecen del dock, los menús y la configuración; no se borra nada.
 
+**Formas:** En **Configuración > Disposición** eliges círculo, óvalo, espiral, semicírculo o Cover Flow. El lado recto del semicírculo encaja en el borde de la pantalla. En Cover Flow te mueves con la rueda del ratón, las flechas o arrastrando, y un clic inicia al momento; con Mayús pulsada mueves un icono.
+
+**Paquetes de iconos y fondo animado:** En **Configuración > Apariencia** todos los programas pueden tener iconos uniformes: líneas, de colores y planos, cristal o píxeles. Los iconos que has elegido tú se quedan como están. El fondo puede moverse como degradado, estrellas, olas o cuadrícula de neón. Se detiene con batería, con programas a pantalla completa, cuando el dock está tapado y tras un minuto sin actividad.
+
 ## Colores y legibilidad
 
 En **Configuración > Apariencia** eliges uno de los 36 diseños, entre ellos cristal Windows 11, Windows 7 Aero, Windows XP Luna y Royale, Longhorn, clásicos de Windows 3.1 a Amiga y uno como macOS. El modo claro/oscuro, el color de énfasis y los temas de contraste vienen de Windows. Al abrirse, el dock comprueba los colores del fondo (solo en memoria, no se guarda nada) y pone una base detrás de los textos e iconos difíciles de ver. La transparencia se ajusta de 0 a 100 %.

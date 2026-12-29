@@ -1009,6 +1009,24 @@
   <data name="DesignSynthwave" xml:space="preserve"><value>Synthwave</value></data>
   <data name="DesignBrushed" xml:space="preserve"><value>Gebürstetes Metall</value></data>
   <data name="DesignLiquidPhone" xml:space="preserve"><value>Wie iOS (Liquid Glass)</value></data>
+  <data name="ShapeHalf" xml:space="preserve"><value>Halbkreis</value></data>
+  <data name="HalfSide" xml:space="preserve"><value>Halbkreis zeigt nach</value></data>
+  <data name="SideUp" xml:space="preserve"><value>Oben</value></data>
+  <data name="SideDown" xml:space="preserve"><value>Unten</value></data>
+  <data name="SideLeft" xml:space="preserve"><value>Links</value></data>
+  <data name="SideRight" xml:space="preserve"><value>Rechts</value></data>
+  <data name="IconPack" xml:space="preserve"><value>Symbolpaket</value></data>
+  <data name="PackNone" xml:space="preserve"><value>Eigene Symbole der Programme</value></data>
+  <data name="PackLines" xml:space="preserve"><value>Linien</value></data>
+  <data name="PackFlat" xml:space="preserve"><value>Farbig, flach</value></data>
+  <data name="PackGlass" xml:space="preserve"><value>Glas</value></data>
+  <data name="PackPixel" xml:space="preserve"><value>Pixel</value></data>
+  <data name="LiveBack" xml:space="preserve"><value>Bewegter Hintergrund</value></data>
+  <data name="LiveNone" xml:space="preserve"><value>Keiner</value></data>
+  <data name="LiveGradient" xml:space="preserve"><value>Farbverlauf</value></data>
+  <data name="LiveStars" xml:space="preserve"><value>Sterne</value></data>
+  <data name="LiveWaves" xml:space="preserve"><value>Wellen</value></data>
+  <data name="LiveNeon" xml:space="preserve"><value>Neon-Gitter</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

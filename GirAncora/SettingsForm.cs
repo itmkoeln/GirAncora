@@ -140,13 +140,16 @@ namespace GirAncora
         private void FillShape(TableLayoutPanel t)
         {
             Combo(t, L.T("Shape"), Result.Shape, v => Result.Shape = (DockShape)v,
-                new[] { new Choice { Value = DockShape.Circle, Text = L.T("ShapeCircle") }, new Choice { Value = DockShape.Ellipse, Text = L.T("ShapeEllipse") }, new Choice { Value = DockShape.Spiral, Text = L.T("ShapeSpiral") } });
+                new[] { new Choice { Value = DockShape.Circle, Text = L.T("ShapeCircle") }, new Choice { Value = DockShape.Ellipse, Text = L.T("ShapeEllipse") }, new Choice { Value = DockShape.Spiral, Text = L.T("ShapeSpiral") },
+                new Choice { Value = DockShape.Half, Text = L.T("ShapeHalf") }, new Choice { Value = DockShape.CoverFlow, Text = "Cover Flow" } });
             Number(t, L.T("IconSize"), Result.IconSize, 24, 160, v => Result.IconSize = v);
             Number(t, L.T("IconSpacing"), Result.IconSpacing, 0, 100, v => Result.IconSpacing = v);
             Advanced(t);
             Number(t, L.T("InnerRadius"), Result.InnerRadius, 60, 500, v => Result.InnerRadius = v);
             Number(t, L.T("RingSpacing"), Result.RingSpacing, 0, 100, v => Result.RingSpacing = v);
             Number(t, L.T("OvalWidth"), Result.EllipsePercent, 105, 300, v => Result.EllipsePercent = v);
+            Combo(t, L.T("HalfSide"), Result.HalfSide, v => Result.HalfSide = (DockSide)v,
+                new[] { new Choice { Value = DockSide.Up, Text = L.T("SideUp") }, new Choice { Value = DockSide.Down, Text = L.T("SideDown") }, new Choice { Value = DockSide.Left, Text = L.T("SideLeft") }, new Choice { Value = DockSide.Right, Text = L.T("SideRight") } });
             Check(t, L.T("CounterRotate"), Result.CounterRotate, v => Result.CounterRotate = v);
         }
 
@@ -182,6 +185,12 @@ namespace GirAncora
 
             Combo(t, L.T("Labels"), Result.Labels, v => Result.Labels = (LabelMode)v,
                 new[] { new Choice { Value = LabelMode.Hover, Text = L.T("LabelsHover") }, new Choice { Value = LabelMode.Always, Text = L.T("Always") }, new Choice { Value = LabelMode.Never, Text = L.T("Never") } });
+            Combo(t, L.T("IconPack"), Result.IconPack, v => Result.IconPack = (IconPack)v,
+                new[] { new Choice { Value = IconPack.None, Text = L.T("PackNone") }, new Choice { Value = IconPack.Lines, Text = L.T("PackLines") }, new Choice { Value = IconPack.Flat, Text = L.T("PackFlat") },
+                new Choice { Value = IconPack.Glass, Text = L.T("PackGlass") }, new Choice { Value = IconPack.Pixel, Text = L.T("PackPixel") } });
+            Combo(t, L.T("LiveBack"), Result.LiveBack, v => Result.LiveBack = (LiveBack)v,
+                new[] { new Choice { Value = LiveBack.None, Text = L.T("LiveNone") }, new Choice { Value = LiveBack.Gradient, Text = L.T("LiveGradient") }, new Choice { Value = LiveBack.Stars, Text = L.T("LiveStars") },
+                new Choice { Value = LiveBack.Waves, Text = L.T("LiveWaves") }, new Choice { Value = LiveBack.NeonGrid, Text = L.T("LiveNeon") } });
             Advanced(t);
             var image = new TextBox { Text = Result.BackgroundImage, Width = 170 };
             var browse = new Button { Text = "…", Width = 34, Height = image.PreferredSize.Height + 2 };

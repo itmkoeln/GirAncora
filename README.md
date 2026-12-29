@@ -143,6 +143,10 @@ Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schalte
 
 **Funktionen abschalten:** Unter **Einstellungen > Funktionen** schaltest du ganze Bereiche ab, zum Beispiel Wetter oder Fensterlayouts. Sie verschwinden dann aus Dock, Menüs und Einstellungen, gelöscht wird nichts.
 
+**Formen:** Unter **Einstellungen > Anordnung** wählst du Kreis, Oval, Spirale, Halbkreis oder Cover Flow. Der Halbkreis passt mit seiner geraden Seite an den Bildschirmrand. Im Cover Flow blätterst du mit Mausrad, Pfeiltasten oder durch Ziehen, ein Klick startet sofort; mit gedrückter Umschalttaste verschiebst du ein Symbol.
+
+**Symbolpakete und bewegter Hintergrund:** Unter **Einstellungen > Aussehen** bekommen alle Programme auf Wunsch einheitliche Symbole: Linien, farbig flach, Glas oder Pixel. Symbole, die du selbst gewählt hast, bleiben, wie sie sind. Der Hintergrund kann sich als Farbverlauf, Sterne, Wellen oder Neon-Gitter bewegen. Er steht still im Akkubetrieb, bei Vollbildprogrammen, wenn das Dock verdeckt ist und nach einer Minute ohne Eingabe.
+
 ## Farben und Erkennbarkeit
 
 36 Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale, Longhorn, Klassiker von Windows 3.1 bis Amiga und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.

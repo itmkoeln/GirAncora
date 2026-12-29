@@ -134,7 +134,7 @@ namespace GirAncora
         }
 
         /// <summary>Zeichen um den Nullpunkt, etwa -27 bis 27. outline: Flächen nur als Umriss.</summary>
-        private static void Glyph(Graphics g, string action, Color color, float line, LineCap cap, bool outline)
+        internal static void Glyph(Graphics g, string action, Color color, float line, LineCap cap, bool outline)
         {
             using (var pen = new Pen(color, line) { StartCap = cap, EndCap = cap, LineJoin = cap == LineCap.Round ? LineJoin.Round : LineJoin.Miter })
             using (var brush = new SolidBrush(color))
@@ -239,6 +239,44 @@ namespace GirAncora
                         g.DrawRectangle(pen, -26, -25, 52, 26); g.FillEllipse(brush, 12, -16, 8, 8); g.DrawLine(pen, 0, 2, 0, 20); g.DrawLine(pen, -26, 22, 26, 22); break;
                     case string layout when Layouts.Is(layout):
                         g.DrawRectangle(pen, -27, -22, 54, 44); g.DrawLine(pen, -3, -22, -3, 22); g.DrawLine(pen, -3, 0, 27, 0); break;
+                    case "App:Browser":
+                        g.DrawEllipse(pen, -25, -25, 50, 50); g.DrawLines(pen, new[] { P(-14, 14), P(-5, -5), P(14, -14), P(5, 5), P(-14, 14) }); break;
+                    case "App:Mail":
+                        g.DrawRectangle(pen, -27, -19, 54, 38); g.DrawLines(pen, new[] { P(-26, -17), P(0, 5), P(26, -17) }); break;
+                    case "App:Text":
+                        g.DrawPolygon(pen, new[] { P(-20, -27), P(9, -27), P(20, -16), P(20, 27), P(-20, 27) }); foreach (int y in new[] { -8, 4, 15 }) g.DrawLine(pen, -9, y, 9, y); break;
+                    case "App:Table":
+                        g.DrawRectangle(pen, -26, -22, 52, 44); g.DrawLine(pen, -26, -8, 26, -8); g.DrawLine(pen, -26, 7, 26, 7); g.DrawLine(pen, -8, -22, -8, 22); break;
+                    case "App:Slides":
+                        g.DrawRectangle(pen, -27, -23, 54, 34); g.DrawLines(pen, new[] { P(-13, 26), P(0, 12), P(13, 26) }); g.DrawLines(pen, new[] { P(-13, 1), P(-3, -8), P(4, -3), P(14, -13) }); break;
+                    case "App:Terminal":
+                        g.DrawLines(pen, new[] { P(-23, -17), P(-5, 0), P(-23, 17) }); g.DrawLine(pen, 2, 18, 24, 18); break;
+                    case "App:Code":
+                        g.DrawLines(pen, new[] { P(-13, -16), P(-28, 0), P(-13, 16) }); g.DrawLines(pen, new[] { P(13, -16), P(28, 0), P(13, 16) }); g.DrawLine(pen, 5, -22, -5, 22); break;
+                    case "App:Calc":
+                        g.DrawRectangle(pen, -20, -27, 40, 54); g.DrawLine(pen, -9, -15, 9, -15); foreach (int x in new[] { -9, 9 }) foreach (int y in new[] { 1, 15 }) g.FillEllipse(brush, x - 4, y - 4, 8, 8); break;
+                    case "App:Music":
+                        g.DrawLines(pen, new[] { P(-10, 17), P(-10, -20), P(20, -26), P(20, 11) }); g.FillEllipse(brush, -26, 9, 18, 16); g.FillEllipse(brush, 4, 3, 18, 16); break;
+                    case "App:Video":
+                        g.DrawRectangle(pen, -27, -21, 54, 42); Shape(P(-8, -11), P(12, 0), P(-8, 11)); break;
+                    case "App:Image":
+                        g.DrawRectangle(pen, -27, -22, 54, 44); g.DrawLines(pen, new[] { P(-26, 13), P(-8, -5), P(4, 7), P(12, -1), P(26, 12) }); g.FillEllipse(brush, 6, -15, 9, 9); break;
+                    case "App:Chat":
+                        g.DrawPolygon(pen, new[] { P(-26, -21), P(26, -21), P(26, 13), P(-4, 13), P(-15, 25), P(-15, 13), P(-26, 13) }); g.DrawLine(pen, -13, -8, 13, -8); g.DrawLine(pen, -13, 2, 4, 2); break;
+                    case "App:Game":
+                        g.DrawLines(pen, new[] { P(-14, -15), P(14, -15), P(24, -7), P(28, 14), P(21, 20), P(11, 9), P(-11, 9), P(-21, 20), P(-28, 14), P(-24, -7), P(-14, -15) }); g.DrawLine(pen, -15, -3, -5, -3); g.DrawLine(pen, -10, -8, -10, 2); g.FillEllipse(brush, 7, -7, 8, 8); break;
+                    case "App:Settings":
+                        for (int i = 0; i < 3; i++) { int y = -17 + i * 17, x = new[] { 9, -11, 5 }[i]; g.DrawLine(pen, -26, y, 26, y); g.FillEllipse(brush, x - 7, y - 7, 14, 14); } break;
+                    case "App:Folder":
+                        g.DrawPolygon(pen, new[] { P(-27, -20), P(-9, -20), P(-3, -12), P(27, -12), P(27, 21), P(-27, 21) }); break;
+                    case "App:Key":
+                        g.DrawEllipse(pen, -27, -11, 24, 24); g.DrawLines(pen, new[] { P(-3, 1), P(27, 1), P(27, 13) }); g.DrawLine(pen, 14, 1, 14, 11); break;
+                    case "App:Remote":
+                        g.DrawRectangle(pen, -27, -23, 54, 36); g.DrawLine(pen, -12, 25, 12, 25); g.DrawLines(pen, new[] { P(-12, -13), P(-3, -5), P(-12, 3) }); g.DrawLines(pen, new[] { P(12, -13), P(3, -5), P(12, 3) }); break;
+                    case "App:Cloud":
+                        g.DrawBezier(pen, -17, 17, -34, 15, -30, -8, -14, -6); g.DrawBezier(pen, -14, -6, -10, -26, 14, -24, 15, -5); g.DrawBezier(pen, 15, -5, 32, -5, 32, 17, 16, 17); g.DrawLine(pen, -17, 17, 16, 17); break;
+                    case "App:Store":
+                        g.DrawPolygon(pen, new[] { P(-24, -10), P(24, -10), P(20, 25), P(-20, 25) }); g.DrawArc(pen, -11, -27, 22, 30, 180, 180); break;
                     case Answer:
                         g.DrawLine(pen, -20, -9, 20, -9); g.DrawLine(pen, -20, 9, 20, 9); break;
                     case string page when page.StartsWith(WindowsSettings.Prefix, StringComparison.Ordinal):

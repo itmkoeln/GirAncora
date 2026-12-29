@@ -139,6 +139,10 @@ Des points indiquent quels programmes sont ouverts. Sous **Paramètres > Extras*
 
 **Désactiver des fonctions :** sous **Paramètres > Fonctions**, vous désactivez des domaines entiers, par exemple la météo ou les dispositions de fenêtres. Ils disparaissent du dock, des menus et des paramètres ; rien n’est supprimé.
 
+**Formes :** Sous **Paramètres > Disposition**, vous choisissez cercle, ovale, spirale, demi-cercle ou Cover Flow. Le côté droit du demi-cercle s’aligne sur le bord de l’écran. Dans Cover Flow, vous feuilletez avec la molette, les flèches ou en faisant glisser, et un clic lance aussitôt ; avec Maj enfoncée, vous déplacez une icône.
+
+**Packs d’icônes et arrière-plan animé :** Sous **Paramètres > Apparence**, tous les programmes peuvent recevoir des icônes assorties : lignes, colorées et plates, verre ou pixels. Les icônes que vous avez choisies restent telles quelles. L’arrière-plan peut s’animer en dégradé, étoiles, vagues ou grille néon. Il s’arrête sur batterie, avec les programmes en plein écran, quand le dock est recouvert et après une minute sans activité.
+
 ## Couleurs et lisibilité
 
 Choisissez l’un des 36 styles sous **Paramètres > Apparence**, dont Verre Windows 11, Windows 7 Aero, Windows XP Luna et Royale, Longhorn, des classiques de Windows 3.1 à Amiga et un style façon macOS. Le mode clair ou sombre, la couleur d’accentuation et les thèmes à contraste viennent de Windows. À l’ouverture, le dock vérifie les couleurs derrière lui (en mémoire seulement, rien n’est enregistré) et place un fond derrière les textes et icônes difficiles à voir. La transparence se règle de 0 à 100 %.

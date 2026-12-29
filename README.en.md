@@ -143,6 +143,10 @@ Dots show which programs are running. Under **Settings > Extras** you can turn o
 
 **Turning features off:** under **Settings > Features** you switch off whole areas such as weather or window layouts. They disappear from the dock, menus and settings; nothing is deleted.
 
+**Shapes:** Under **Settings > Layout** you choose circle, oval, spiral, half circle or Cover Flow. The straight side of the half circle fits the edge of the screen. In Cover Flow you browse with the mouse wheel, the arrow keys or by dragging, and one click starts right away; hold Shift to move an icon.
+
+**Icon packs and moving background:** Under **Settings > Appearance** all programs can get matching icons: lines, colorful and flat, glass or pixel. Icons you have chosen yourself stay as they are. The background can move as a gradient, stars, waves or a neon grid. It stands still on battery power, with full-screen programs, when the dock is covered and after a minute without input.
+
 ## Colors and legibility
 
 Choose one of 36 designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero, Windows XP Luna and Royale, Longhorn, classics from Windows 3.1 to Amiga and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.

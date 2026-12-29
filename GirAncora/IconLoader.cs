@@ -25,6 +25,7 @@ namespace GirAncora
         {
             Source = bmp;
             _scaled?.Dispose(); _scaled = null;
+            _pixels?.Dispose(); _pixels = null;
             _zoomed?.Dispose(); _zoomed = null;
             _plateNeeded.Clear();
             _sample.Clear();
@@ -94,6 +95,10 @@ namespace GirAncora
                 Draw(g, Source, new RectangleF(0, 0, size, size));
             return _scaled;
         }
+
+        private Bitmap _pixels;
+        /// <summary>Grob gerastert für das Symbolpaket „Pixel“.</summary>
+        public Bitmap Pixels => _pixels ??= IconPacks.Pixelate(Source);
 
         private Bitmap _zoomed;
         /// <summary>Wie Scaled, für die vergrößerte Fassung unter dem Mauszeiger.</summary>

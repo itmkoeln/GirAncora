@@ -1085,6 +1085,21 @@ try {
         foreach ($f in 'EVENT', 'SEVERITY', 'ONSET', 'EXPIRES', 'DESCRIPTION') { if ($e.PSObject.Properties.Name -notcontains $f) { Mangel "Der DWD liefert das Feld $f nicht." } } } else { Write-Host '::warning::Der DWD hat gerade keine einzige Warnung, Felder ungeprüft.' }
 } catch { Write-Host "::warning::Der DWD antwortet nicht: $($_.Exception.Message)" }
 
+# Formen: Cover Flow mit Rad und Klick, Halbkreis mit Symbolpaket und bewegtem Hintergrund
+$zeug = (('Rechner|calc.exe', 'Dienste|services.msc', 'Editor|notepad.exe', 'Konsole|cmd.exe', 'Eigenes|mmc.exe') | ForEach-Object { $a = $_ -split '\|'; "<DockItem Kind=`"Shortcut`" Name=`"$($a[0])`"><Target>C:\Windows\System32\$($a[1])</Target></DockItem>" }) -join ''
+function Form($einstellung) { Lokal ''; Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language>$einstellung</Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$zeug</Children></Root></GirAncora>" -Encoding utf8; Starten; Start-Sleep 3; Hier | Out-Null }
+Get-Process notepad -ErrorAction Ignore | Stop-Process -Force
+Form '<Shape>CoverFlow</Shape>'; $r = (Eintrag 'Editor').Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep 1; Pruefen 'form-1-cover'; InsLog 'form-1-cover'
+[Test.Maus]::mouse_event(0x800, 0, 0, -120, 0); Start-Sleep 2; Hier | Out-Null; $n = (Eintrag 'Konsole').Current.BoundingRectangle; if ([math]::Abs($n.X + $n.Width / 2 - $r.X - $r.Width / 2) -gt 12) { Mangel 'Das Rad blättert im Cover Flow nicht.' } else { Write-Host 'OK: Cover Flow blättert' }
+[Test.Maus]::mouse_event(0x800, 0, 0, 120, 0); Start-Sleep 2; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 4
+if (-not (Get-Process notepad -ErrorAction Ignore)) { Bild 'form-2-klick'; InsLog 'form-2-klick'; Mangel 'Ein Klick auf das vordere Cover startet nicht.' } else { Write-Host 'OK: Cover Flow startet'; Get-Process notepad | Stop-Process -Force }
+Beenden
+foreach ($f in @('Up', 'Lines', 'Waves', 'Dark'), @('Right', 'Flat', 'Stars', 'Light'), @('Left', 'Glass', 'NeonGrid', 'Dark'), @('Down', 'Pixel', 'Gradient', 'Light')) {
+    Form "<Shape>Half</Shape><HalfSide>$($f[0])</HalfSide><IconPack>$($f[1])</IconPack><LiveBack>$($f[2])</LiveBack><Theme>$($f[3])</Theme>"
+    [Test.Maus]::mouse_event(1, 1, 1, 0, 0); $p = Get-Process GirAncora | Select-Object -First 1; $vorher = $p.TotalProcessorTime.TotalSeconds; Start-Sleep 5; $p.Refresh()
+    Write-Host ("Bewegter Hintergrund {0}: {1:0.0} % eines Kerns, {2:0} MB" -f $f[2], (($p.TotalProcessorTime.TotalSeconds - $vorher) * 20), ($p.PrivateMemorySize64 / 1MB)); Pruefen "form-3-$($f[0])"; InsLog "form-3-$($f[0])"; Beenden
+}
+
 # Laufwerke: eingehängtes Abbild als USB-Ersatz, Netzlaufwerk, Freigabe, Ausgeblendete, Auswerfen mit und ohne Blockade
 $abbild = Join-Path $env:TEMP 'girancora-test.vhdx'; Remove-Item $abbild -Force -ErrorAction Ignore
 function Platte($befehle) { $f = Join-Path $env:TEMP 'platte.txt'; Set-Content $f $befehle; diskpart /s $f | Out-Null }

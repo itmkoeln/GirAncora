@@ -1009,6 +1009,24 @@
   <data name="DesignSynthwave" xml:space="preserve"><value>Synthwave</value></data>
   <data name="DesignBrushed" xml:space="preserve"><value>Métal brossé</value></data>
   <data name="DesignLiquidPhone" xml:space="preserve"><value>Comme iOS (Liquid Glass)</value></data>
+  <data name="ShapeHalf" xml:space="preserve"><value>Demi-cercle</value></data>
+  <data name="HalfSide" xml:space="preserve"><value>Demi-cercle orienté</value></data>
+  <data name="SideUp" xml:space="preserve"><value>Vers le haut</value></data>
+  <data name="SideDown" xml:space="preserve"><value>Vers le bas</value></data>
+  <data name="SideLeft" xml:space="preserve"><value>À gauche</value></data>
+  <data name="SideRight" xml:space="preserve"><value>À droite</value></data>
+  <data name="IconPack" xml:space="preserve"><value>Pack d’icônes</value></data>
+  <data name="PackNone" xml:space="preserve"><value>Icônes d’origine</value></data>
+  <data name="PackLines" xml:space="preserve"><value>Lignes</value></data>
+  <data name="PackFlat" xml:space="preserve"><value>Colorées, plates</value></data>
+  <data name="PackGlass" xml:space="preserve"><value>Verre</value></data>
+  <data name="PackPixel" xml:space="preserve"><value>Pixels</value></data>
+  <data name="LiveBack" xml:space="preserve"><value>Arrière-plan animé</value></data>
+  <data name="LiveNone" xml:space="preserve"><value>Aucun</value></data>
+  <data name="LiveGradient" xml:space="preserve"><value>Dégradé</value></data>
+  <data name="LiveStars" xml:space="preserve"><value>Étoiles</value></data>
+  <data name="LiveWaves" xml:space="preserve"><value>Vagues</value></data>
+  <data name="LiveNeon" xml:space="preserve"><value>Grille néon</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorateur de fichiers</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc-notes</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculatrice</value></data>
