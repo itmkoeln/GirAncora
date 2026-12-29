@@ -162,6 +162,14 @@ No anel **Interruptores** há **Modo de viagem (poupa energia)**, **Poupar abaix
 
 **Arraste ficheiros para o ícone:** **Copiar caminho**, **Soma de verificação** (SHA-256 com comparação), **Enviar por correio** e **Juntar e dividir PDF**. Os PDF ficam no seu PC.
 
+**Comandos e ligações:** `GirAncora.exe --show`, `--hide`, `--timer 5 Text`, `--search Text`, `--settings`, `--open Name`, `--layout Name` controlam o dock em execução. Com **Aceitar ligações girancora://** em Definições > Controlos (Avançado) também funciona como ligação, por exemplo `girancora://timer?minutes=5&text=Tee`, `girancora://open?name=Editor`; antes de uma ligação iniciar algo, é pedida confirmação.
+
+**As tarefas** têm passos, nota e prioridade (também por CalDAV); as listas têm uma cor.
+
+**Extensões**: outros programas colocam pequenos ficheiros JSON na pasta `Extensions` da pasta de dados e o anel mostra-os: `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. Não corre código alheio; programas e ficheiros só abrem após confirmação.
+
+**Autodiagnóstico** (Ajuda) verifica pasta de dados, cópias, destinos e atalhos e, se quiser, escreve um registo durante 24 horas. **Importar programas** (Adicionar) copia atalhos da barra de tarefas, do menu Iniciar, do ambiente de trabalho ou de uma pasta.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.

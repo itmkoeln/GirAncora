@@ -136,13 +136,16 @@ namespace GirAncora
         private Control Row(TaskItem t)
         {
             string due = TaskStore.When(t) + (string.IsNullOrEmpty(t.Rule) ? "" : " ↻");
+            string steps = t.Steps;
+            int color = TaskStore.ListOf(t)?.Color ?? 0;
             var check = new Toggle { Checked = t.Done, AutoSize = false, Size = new Size(22, 30), Margin = new Padding(3, 0, 0, 0), AccessibleName = t.Title };
-            var title = new Button { Text = t.Title, TextAlign = ContentAlignment.MiddleLeft, Size = new Size(due.Length > 0 ? 236 : 362, 30), Margin = Padding.Empty, UseMnemonic = false, AutoEllipsis = true, AccessibleName = L.T("TaskEdit") + ": " + t.Title + (due.Length > 0 ? ", " + due : "") };
+            var title = new Button { Text = (t.Priority > 0 && t.Priority < 5 ? "‼ " : t.Priority == 5 ? "! " : "") + t.Title + (steps.Length > 0 ? "  (" + steps + ")" : ""), TextAlign = ContentAlignment.MiddleLeft, Size = new Size(due.Length > 0 ? 236 : 362, 30), Margin = Padding.Empty, UseMnemonic = false, AutoEllipsis = true, AccessibleName = L.T("TaskEdit") + ": " + t.Title + (due.Length > 0 ? ", " + due : "") };
             if (t.Done) title.Font = new Font(Font, FontStyle.Strikeout);
+            var stripe = new Panel { Size = new Size(4, 22), Margin = new Padding(0, 4, 2, 0), BackColor = color == 0 ? System.Drawing.Color.Transparent : Palette.Rgb(color), Tag = "farbe" };
             check.Click += async (s, e) => { check.Enabled = false; Report(await TaskStore.Toggle(t)); };
             title.Click += (s, e) => Edit(t);
             if (!t.Done && string.IsNullOrEmpty(t.Rule)) title.MouseUp += (s, e) => { if (e.Button != MouseButtons.Right) return; ContextMenuStrip m = MoveMenu(t); m.Closed += (a, b) => BeginInvoke(new Action(m.Dispose)); m.Show(title, e.Location); };
-            FlowLayoutPanel row = Line(check, title);
+            FlowLayoutPanel row = Line(stripe, check, title);
             if (due.Length > 0) row.Controls.Add(new Label { Text = due, AutoSize = false, Size = new Size(126, 30), TextAlign = ContentAlignment.MiddleLeft, Margin = new Padding(4, 0, 0, 0), Font = t.Overdue ? new Font(Font, FontStyle.Bold) : Font });
             return row;
         }
@@ -192,6 +195,8 @@ namespace GirAncora
             if (list != null)
             {
                 m.Items.Add(new ToolStripSeparator());
+                Item(L.T("TaskListColor"), () => { using (var d = new ColorDialog { FullOpen = true, Color = list.Color == 0 ? System.Drawing.Color.SteelBlue : Palette.Rgb(list.Color) }) if (d.ShowDialog(this) == DialogResult.OK) TaskStore.Paint(list, Math.Max(1, d.Color.ToArgb() & 0xFFFFFF)); });
+                if (list.Color != 0) Item(L.T("TaskListNoColor"), () => TaskStore.Paint(list, 0));
                 Item(L.T("TaskListRename"), () => { string name = NameForm.Ask(this, L.T("TaskListName"), list.Name); if (name != null) TaskStore.Rename(list, name); });
                 Item(list.Place == TaskPlace.Dav ? L.T("TaskListDetach") : L.T("TaskListDelete"), () => { if (MessageForm.Ask(this, L.T("HelperTasks"), list.Place == TaskPlace.Dav ? L.T("TaskListDetachQuestion", list.Name) : L.T("TaskListDeleteQuestion", list.Name))) TaskStore.RemoveList(list); });
             }
@@ -232,6 +237,11 @@ namespace GirAncora
         private readonly DateTimePicker _date = new DateTimePicker { Format = DateTimePickerFormat.Short, Width = 120 };
         private readonly NumericUpDown _hour = new NumericUpDown { Maximum = 23, Width = 46 }, _minute = new NumericUpDown { Maximum = 59, Increment = 5, Width = 46 };
         private readonly ComboBox _repeat = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 200 };
+        private IButtonControl _ok;
+        private readonly ComboBox _rank = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 200 };
+        private readonly CheckedListBox _steps = new CheckedListBox { Width = 320, Height = 96, CheckOnClick = true, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle, AccessibleName = L.T("TaskSteps") };
+        private readonly TextBox _step = new TextBox { Width = 230, PlaceholderText = L.T("TaskStepNew") };
+        private readonly TextBox _notes = new TextBox { Width = 320, Height = 60, Multiline = true, ScrollBars = ScrollBars.Vertical, AcceptsReturn = true, AccessibleName = L.T("TaskNotes") };
         public TaskItem Item { get; }
 
         public TaskEditForm(TaskItem item)
@@ -253,10 +263,30 @@ namespace GirAncora
             if (at < 0) { _repeat.Items.Add(L.T("TaskRuleOther")); at = _repeat.Items.Count - 1; } // vom Server, wird unverändert behalten
             _repeat.SelectedIndex = at;
             t.Controls.Add(Line(Dialogs.Caption(L.T("TaskRepeat")), _repeat));
+            _rank.Items.AddRange(L.T("TaskRanks").Split(';'));
+            _rank.SelectedIndex = item.Priority == 0 ? 0 : item.Priority < 5 ? 1 : item.Priority == 5 ? 2 : 3;
+            t.Controls.Add(Line(Dialogs.Caption(L.T("TaskRank")), _rank));
+            t.Controls.Add(Dialogs.Caption(L.T("TaskSteps")));
+            var rest = new List<string>();
+            foreach (string l in (item.Notes ?? "").Split('\n')) if (TaskItem.IsStep(l.Trim())) _steps.Items.Add(l.Trim().Substring(5).Trim(), l.Trim()[3] != ' '); else rest.Add(l.TrimEnd());
+            _notes.Text = string.Join("\r\n", rest).Trim();
+            var more = new Button { Text = L.T("TaskAdd"), AutoSize = true, MinimumSize = new Size(80, 28) };
+            void AddStep() { if (_step.Text.Trim().Length == 0) return; _steps.Items.Add(_step.Text.Trim(), false); _step.Clear(); _step.Focus(); }
+            more.Click += (s, e) => AddStep();
+            _step.KeyDown += (s, e) => { if (e.KeyCode != Keys.Return) return; e.SuppressKeyPress = true; AddStep(); };
+            _step.Enter += (s, e) => AcceptButton = null;
+            _step.Leave += (s, e) => AcceptButton = _ok;
+            _steps.KeyDown += (s, e) => { if (e.KeyCode == Keys.Delete && _steps.SelectedIndex >= 0) _steps.Items.RemoveAt(_steps.SelectedIndex); };
+            t.Controls.Add(_steps);
+            t.Controls.Add(Line(_step, more));
+            t.Controls.Add(new Label { Text = L.T("TaskStepHint"), AutoSize = true, Tag = "hinweis", MaximumSize = new Size(320, 0), Margin = new Padding(3, 0, 3, 4) });
+            t.Controls.Add(Dialogs.Caption(L.T("TaskNotes")));
+            t.Controls.Add(_notes);
             var delete = new Button { Text = L.T("TaskDelete"), AutoSize = true, MinimumSize = new Size(110, 28), DialogResult = DialogResult.Abort, Margin = new Padding(3, 8, 3, 3) };
             t.Controls.Add(delete);
             Controls.Add(t);
             Controls.Add(Dialogs.OkCancel(this));
+            _ok = AcceptButton;
             AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
             ThemedControls.Apply(this);
             ResumeLayout(true);
@@ -273,6 +303,13 @@ namespace GirAncora
             if (DialogResult != DialogResult.OK) return;
             if (_title.Text.Trim().Length == 0) { e.Cancel = true; _title.Focus(); return; }
             Item.Title = _title.Text.Trim();
+            int rank = _rank.SelectedIndex;
+            if (rank != (Item.Priority == 0 ? 0 : Item.Priority < 5 ? 1 : Item.Priority == 5 ? 2 : 3)) Item.Priority = rank == 0 ? 0 : rank == 1 ? 1 : rank == 2 ? 5 : 9;
+            if (_step.Text.Trim().Length > 0) _steps.Items.Add(_step.Text.Trim(), false); // noch nicht mit "Hinzufügen" bestätigt
+            string notes = (string.Join("\n", Enumerable.Range(0, _steps.Items.Count).Select(i => "- [" + (_steps.GetItemChecked(i) ? "x" : " ") + "] " + _steps.Items[i])) + "\n" + _notes.Text.Replace("\r", "").Trim()).Trim();
+            // Stimmt nur die Reihenfolge nicht mit der vom Server überein, bleibt der Text, wie er war.
+            string Same(string x) => string.Join("\n", (x ?? "").Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0).OrderBy(l => l, StringComparer.Ordinal));
+            if (Same(notes) != Same(Item.Notes)) Item.Notes = notes.Length == 0 ? null : notes;
             Item.HasTime = _due.Checked && _time.Checked;
             Item.Due = _due.Checked ? _date.Value.Date + (Item.HasTime ? new TimeSpan((int)_hour.Value, (int)_minute.Value, 0) : TimeSpan.Zero) : (DateTime?)null;
             if (Item.Due == null) Item.Rule = null;
@@ -369,7 +406,7 @@ namespace GirAncora
                 if (IsDisposed) return;
                 _state.Text = ex.Message;
                 if (ex.Login) { _password.Focus(); _password.SelectAll(); }
-                if (ex.Certificate != null && MessageForm.Ask(this, L.T("DavTitle"), L.T("DavTrustQuestion", Fingerprint(ex.Certificate)).Replace("\\n", "\n"))) { _trusted = ex.Certificate; _search.Enabled = true; Search(); return; }
+                if (ex.Certificate != null && MessageForm.Ask(this, L.T("DavTitle"), L.T("DavTrustQuestion", Fingerprint(ex.Certificate)))) { _trusted = ex.Certificate; _search.Enabled = true; Search(); return; }
             }
             catch (Exception ex) when (ex is UriFormatException || ex is InvalidOperationException) { _state.Text = L.T("DavBadAddress"); }
             _search.Enabled = true;

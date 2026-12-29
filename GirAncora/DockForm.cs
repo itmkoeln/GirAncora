@@ -1173,7 +1173,7 @@ namespace GirAncora
             Activate(cell.Item, asAdmin);
         }
 
-        private void Activate(DockItem item, bool asAdmin = false, bool forceNew = false)
+        internal void Activate(DockItem item, bool asAdmin = false, bool forceNew = false)
         {
             if (Locks.Closed(item)) { Locks.Ask(this, item, () => Activate(item, asAdmin, forceNew)); return; }
             if (item.Kind == ItemKind.Window) { AppWindows.Activate(item.Window); GoBackTo(item); AfterLaunch(null); return; }
@@ -3608,6 +3608,7 @@ namespace GirAncora
                 foreach ((string name, DockItem[] items) in DockTemplates.All()) ready.DropDownItems.Add(Entry(name, () => AddTemplate(name, items)));
                 add.Add(Entry(L.T("GapMenu"), () => AddItems(new List<DockItem> { new DockItem { Kind = ItemKind.Gap, Name = "|" } })));
                 add.Add(ready);
+                add.Add(Entry(L.T("AdoptMenu"), Adopt));
                 if (Current.Children.Count > 2) AddEntry(L.T("GroupMenu"), MakeGroup);
                 if (Current.Kind == ItemKind.Group && _path.Count > 1 && Current.Children.Count > 0) { DockItem group = Current; AddEntry(L.T("StartAll"), () => StartAll(group.Children, S.SwitchToWindow, group.Name)); }
                 _menu.Items.Add(new ToolStripSeparator());
@@ -3652,6 +3653,7 @@ namespace GirAncora
             help.Add(Entry(L.T("ReportMenu"), () => RunDialog(() => { using (var form = new ReportForm(S)) form.ShowDialog(this); })));
             help.Add(Entry(L.T("NewsMenu"), () => ShowAbout(true)));
             help.Add(Entry(L.T("TourMenu"), ShowTour));
+            help.Add(Entry(L.T("SelfTest") + "…", () => MiniForm.Open<SelfTestForm>()));
             _menu.Items.Add(new ToolStripSeparator());
             AddEntry(L.T("Hide"), HideDock);
             AddEntry(L.T("ExitApp"), () => ExitRequested?.Invoke());
@@ -3709,6 +3711,22 @@ namespace GirAncora
             AddFiles(items.Select(i => i.Target), added);
             AddItems(added);
         }
+
+        private void Adopt()
+        {
+            var items = new List<DockItem>();
+            RunDialog(() => { using (var form = new AdoptForm()) if (form.ShowDialog(this) == DialogResult.OK) items = form.Picked; });
+            AddItems(items.Where(i => !Current.Children.Any(c => string.Equals(c.Name, i.Name, StringComparison.CurrentCultureIgnoreCase))).ToList());
+        }
+
+        /// <summary>Eintrag aller Docks nach seinem Namen, für Befehle von außen; nichts aus gesperrten Gruppen.</summary>
+        internal DockItem FindByName(string name)
+        {
+            IEnumerable<DockItem> Open(DockItem root) => root.Kind == ItemKind.Sequence || Locks.Closed(root) ? Enumerable.Empty<DockItem>() : root.Children.SelectMany(c => new[] { c }.Concat(Open(c)));
+            return name.Length == 0 ? null : _config.VisibleRoots.SelectMany(Open).FirstOrDefault(i => !Locks.Closed(i) && (i.Kind == ItemKind.Shortcut || i.Kind == ItemKind.System || i.Kind == ItemKind.Sequence) && string.Equals(i.Name, name, StringComparison.CurrentCultureIgnoreCase) && !Features.Hides(i));
+        }
+
+        internal void SearchFor(string text) { if (GuestMode.On || !Visible) return; OpenSearch(); if (text.Length > 0) SetSearch(text); }
 
         private void AddFolderDialog()
         {

@@ -1692,6 +1692,47 @@
   <data name="PdfTake" xml:space="preserve"><value>Extract…</value></data>
   <data name="PdfLocked" xml:space="preserve"><value>The PDF file is password protected.</value></data>
   <data name="PdfBroken" xml:space="preserve"><value>The PDF file is damaged, or the pages do not exist.</value></data>
+  <data name="DoorUnknown" xml:space="preserve"><value>I don’t know this command</value></data>
+  <data name="DoorMissing" xml:space="preserve"><value>Not in the dock: {0}</value></data>
+  <data name="DoorQuestion" xml:space="preserve"><value>A link wants to start something from the dock:\n\n{0}\n\nStart it?</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>Accept girancora:// links</value></data>
+  <data name="SelfTest" xml:space="preserve"><value>Self-test</value></data>
+  <data name="SelfTestHint" xml:space="preserve"><value>Checks GirAncora on this PC. None of this is sent anywhere.</value></data>
+  <data name="TestSystem" xml:space="preserve"><value>{0}, .NET {1}</value></data>
+  <data name="TestScreens" xml:space="preserve"><value>Screens: {0}</value></data>
+  <data name="TestFolder" xml:space="preserve"><value>Data folder writable: {0}</value></data>
+  <data name="TestConfig" xml:space="preserve"><value>Saved dock readable</value></data>
+  <data name="TestBackups" xml:space="preserve"><value>Backups: {0}</value></data>
+  <data name="TestTargets" xml:space="preserve"><value>Targets of the items: {0}</value></data>
+  <data name="TestAllFound" xml:space="preserve"><value>all found</value></data>
+  <data name="TestKeys" xml:space="preserve"><value>Shortcuts in use elsewhere: {0}</value></data>
+  <data name="TestAllFree" xml:space="preserve"><value>none</value></data>
+  <data name="TestErrors" xml:space="preserve"><value>Errors in the last 7 days: {0}</value></data>
+  <data name="TestMemory" xml:space="preserve"><value>Memory: {0} MB, one frame in {1} ms</value></data>
+  <data name="TestStart" xml:space="preserve"><value>Starts with Windows: {0}</value></data>
+  <data name="TestYes" xml:space="preserve"><value>yes</value></data>
+  <data name="TestNo" xml:space="preserve"><value>no</value></data>
+  <data name="TestLinks" xml:space="preserve"><value>girancora:// links are registered</value></data>
+  <data name="Journal" xml:space="preserve"><value>Write a troubleshooting log for 24 hours</value></data>
+  <data name="JournalHint" xml:space="preserve"><value>Stays on this PC and names no programs, files or tasks. “Report a problem” shows it to you before you send anything.</value></data>
+  <data name="Extensions" xml:space="preserve"><value>Extensions</value></data>
+  <data name="ExtensionsEmpty" xml:space="preserve"><value>No data. Right-click &gt; “Set up…” opens the folder with an example.</value></data>
+  <data name="ExtensionBroken" xml:space="preserve"><value>{0}.json can’t be read</value></data>
+  <data name="ExtensionQuestion" xml:space="preserve"><value>“{0}” wants to open:\n\n{1}\n\nOpen it?</value></data>
+  <data name="AdoptMenu" xml:space="preserve"><value>Take over from taskbar, Start menu…</value></data>
+  <data name="Adopt" xml:space="preserve"><value>Take over programs</value></data>
+  <data name="AdoptHint" xml:space="preserve"><value>Copies the shortcuts into the dock; taskbar and Start menu stay as they are. For another dock program, choose the folder with its shortcuts.</value></data>
+  <data name="AdoptSources" xml:space="preserve"><value>Taskbar;Start menu;Desktop;Choose folder…</value></data>
+  <data name="AdoptNone" xml:space="preserve"><value>There are no shortcuts here.</value></data>
+  <data name="AdoptAdd" xml:space="preserve"><value>Take over</value></data>
+  <data name="TaskRank" xml:space="preserve"><value>Priority</value></data>
+  <data name="TaskRanks" xml:space="preserve"><value>None;High;Medium;Low</value></data>
+  <data name="TaskSteps" xml:space="preserve"><value>Steps</value></data>
+  <data name="TaskStepNew" xml:space="preserve"><value>New step</value></data>
+  <data name="TaskStepHint" xml:space="preserve"><value>Del deletes the selected step.</value></data>
+  <data name="TaskNotes" xml:space="preserve"><value>Note</value></data>
+  <data name="TaskListColor" xml:space="preserve"><value>List color…</value></data>
+  <data name="TaskListNoColor" xml:space="preserve"><value>Remove color</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

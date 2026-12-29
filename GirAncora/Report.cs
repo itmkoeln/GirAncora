@@ -40,6 +40,17 @@ namespace GirAncora
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { return ""; }
         }
 
+        /// <summary>Wie viele Fehler in den letzten Tagen aufgeschrieben wurden.</summary>
+        public static int Days(int days)
+        {
+            try
+            {
+                string from = DateTime.Now.AddDays(-days).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+                return !File.Exists(FilePath) ? 0 : File.ReadLines(FilePath).Count(l => l.Length > 20 && l[4] == '-' && l[13] == ':' && l[16] == ':' && string.CompareOrdinal(l, 0, from, 0, 19) >= 0);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { return 0; }
+        }
+
         public static string Anonymous(string text)
         {
             text = text.Replace(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "%USERPROFILE%", StringComparison.OrdinalIgnoreCase);
@@ -90,6 +101,8 @@ namespace GirAncora
             if (SystemInformation.TerminalServerSession) t.Append("Remote Desktop\n");
             string log = ErrorLog.Recent();
             if (log.Length > 0) t.Append('\n').Append(log.Replace("\r\n", "\n")).Append('\n');
+            string flow = Journal.Recent();
+            if (flow.Length > 0) t.Append('\n').Append(flow.Replace("\r\n", "\n")).Append('\n');
             return t.ToString();
         }
 

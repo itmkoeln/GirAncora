@@ -33,6 +33,7 @@ namespace GirAncora
                 return;
             }
 
+            string order = Door.FromArguments(args);
             using (var mutex = new Mutex(true, MutexName, out bool isFirst))
             using (var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName))
             using (var quitEvent = new EventWaitHandle(false, EventResetMode.AutoReset, QuitEventName))
@@ -40,7 +41,7 @@ namespace GirAncora
                 if (!isFirst)
                 {
                     // Läuft bereits in dieser Sitzung: die vorhandene Instanz soll das Dock zeigen.
-                    showEvent.Set();
+                    if (order == null || !Door.Send(order)) showEvent.Set();
                     return;
                 }
 
@@ -56,8 +57,10 @@ namespace GirAncora
                 };
 
                 NetLog.Start();
+                Journal.Load();
+                Journal.Write("Start " + typeof(Program).Assembly.GetName().Version);
                 bool startHidden = args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
-                using (var app = new TrayApp(showEvent, quitEvent, startHidden))
+                using (var app = new TrayApp(showEvent, quitEvent, startHidden, order))
                     Application.Run(app);
 
                 GC.KeepAlive(mutex);

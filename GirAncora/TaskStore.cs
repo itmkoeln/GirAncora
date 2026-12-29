@@ -41,7 +41,7 @@ namespace GirAncora
 
         /// <summary>Offene Aufgaben aller Listen: erst Überfälliges und nach Termin, dann ohne Termin.</summary>
         public static List<TaskItem> Open() { return Sort(Lists.SelectMany(Items).Where(t => !t.Done)); }
-        public static List<TaskItem> Sort(IEnumerable<TaskItem> items) { return items.OrderBy(t => t.Done).ThenBy(t => t.Due ?? DateTime.MaxValue).ThenBy(t => t.Title, StringComparer.CurrentCultureIgnoreCase).ToList(); }
+        public static List<TaskItem> Sort(IEnumerable<TaskItem> items) { return items.OrderBy(t => t.Done).ThenBy(t => t.Due ?? DateTime.MaxValue).ThenBy(t => t.Priority == 0 ? 6 : t.Priority).ThenBy(t => t.Title, StringComparer.CurrentCultureIgnoreCase).ToList(); }
         public static int Pressing => Allowed && !Presenting.On ? Lists.SelectMany(Items).Count(t => t.Pressing) : 0;
 
         /// <summary>Zuletzt benutzte Liste; gibt es noch keine, entsteht eine auf diesem PC.</summary>
@@ -61,6 +61,13 @@ namespace GirAncora
         }
 
         public static void Use(TaskList list) { if (LocalState.Current.TaskList == list.Id) return; LocalState.Current.TaskList = list.Id; LocalState.Current.Save(); }
+
+        public static void Paint(TaskList list, int color)
+        {
+            list.Color = color; list.Changed = DateTime.UtcNow;
+            if (list.Place == TaskPlace.Dav) LocalState.Current.Save();
+            Save(list.Place);
+        }
 
         public static void Rename(TaskList list, string name)
         {
@@ -98,7 +105,7 @@ namespace GirAncora
                 string rule = t.Rule;
                 DateTime after = t.HasTime ? DateTime.Now : DateTime.Today;
                 DateTime? next = IcsParser.Next(ref rule, due, t.HasTime, after > due ? after : due);
-                if (next != null) { t.Due = next; t.Rule = rule; return Store(ListOf(t), t); }
+                if (next != null) { t.Due = next; t.Rule = rule; t.Notes = t.Notes == null ? null : string.Join("\n", t.Notes.Split('\n').Select(l => TaskItem.IsStep(l.Trim()) ? l.Replace("[x]", "[ ]").Replace("[X]", "[ ]") : l)); return Store(ListOf(t), t); }
             }
             t.Done = !t.Done;
             t.DoneAt = t.Done ? DateTime.UtcNow : (DateTime?)null;

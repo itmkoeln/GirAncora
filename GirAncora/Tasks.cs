@@ -24,6 +24,10 @@ namespace GirAncora
         public DateTime? DoneAt { get; set; }
         /// <summary>Wiederholung in iCalendar-Schreibweise, z. B. FREQ=WEEKLY.</summary>
         public string Rule { get; set; }
+        /// <summary>Notiz; Zeilen "- [ ] …" sind Unterpunkte.</summary>
+        public string Notes { get; set; }
+        /// <summary>Wie in iCalendar: 0 = keine, 1 hoch, 5 mittel, 9 niedrig.</summary>
+        [XmlAttribute, System.ComponentModel.DefaultValue(0)] public int Priority { get; set; }
         /// <summary>Letzte Änderung (UTC): Beim Zusammenführen zweier PCs gilt die jüngere.</summary>
         [XmlAttribute] public DateTime Changed { get; set; }
         [XmlAttribute, System.ComponentModel.DefaultValue(false)] public bool Deleted { get; set; }
@@ -31,6 +35,9 @@ namespace GirAncora
         [XmlIgnore] internal string Raw, ETag;
         [XmlIgnore] internal Uri Address;
         internal TaskItem Copy() { return (TaskItem)MemberwiseClone(); }
+        internal static bool IsStep(string line) { return line.Length > 5 && line.StartsWith("- [", StringComparison.Ordinal) && line[4] == ']'; }
+        /// <summary>Unterpunkte als "2/5"; leer, wenn es keine gibt.</summary>
+        internal string Steps { get { List<string> all = (Notes ?? "").Split('\n').Select(l => l.Trim()).Where(IsStep).ToList(); return all.Count == 0 ? "" : all.Count(l => l[3] != ' ') + "/" + all.Count; } }
         internal bool Overdue => !Done && Due is DateTime d && (HasTime ? d < DateTime.Now : d.Date < DateTime.Today);
         internal bool Pressing => !Done && Due is DateTime d && d.Date <= DateTime.Today;
     }
@@ -40,6 +47,8 @@ namespace GirAncora
         [XmlAttribute] public string Id { get; set; } = "";
         [XmlAttribute] public string Name { get; set; } = "";
         [XmlAttribute] public TaskPlace Place { get; set; }
+        /// <summary>Farbe der Liste als RGB; 0 = keine.</summary>
+        [XmlAttribute, System.ComponentModel.DefaultValue(0)] public int Color { get; set; }
         [XmlAttribute] public DateTime Changed { get; set; }
         [XmlAttribute, System.ComponentModel.DefaultValue(false)] public bool Deleted { get; set; }
         // nur für CalDAV

@@ -148,7 +148,7 @@ namespace GirAncora
             if (e.EventName != "RequestStart" || e.Payload == null || e.Payload.Count < 3) return;
             Add(e.Payload[0] + "://" + e.Payload[1] + (e.Payload[2] is int port && port != 443 && port != 80 ? ":" + port : ""));
         }
-        public static void Add(string host) { lock (All) { All.AddFirst((DateTime.Now, host)); while (All.Count > 400) All.RemoveLast(); } }
+        public static void Add(string host) { Journal.Write("Netz " + host); lock (All) { All.AddFirst((DateTime.Now, host)); while (All.Count > 400) All.RemoveLast(); } }
     }
 
     internal sealed class NetLogForm : MiniForm

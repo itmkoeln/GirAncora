@@ -294,6 +294,7 @@ namespace GirAncora
             Advanced(t);
             FillWebShortcuts(t);
             Check(t, L.T("GroupHover"), Result.GroupHover, v => Result.GroupHover = v);
+            Check(t, L.T("OpenLinks"), Result.OpenLinks, v => Result.OpenLinks = v);
             Check(t, L.T("LeftHanded"), Result.LeftHanded, v => Result.LeftHanded = v);
             Number(t, L.T("LabelPercent"), Result.LabelPercent, 80, 200, v => Result.LabelPercent = v);
             Check(t, L.T("DockLocked"), Result.DockLocked, v => Result.DockLocked = v);

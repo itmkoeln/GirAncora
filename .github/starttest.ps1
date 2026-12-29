@@ -1243,6 +1243,25 @@ $np = Start-Process charmap.exe -PassThru; Start-Sleep 2
 foreach ($h in $werk) { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 2; $n = Hier; Write-Host "$h`: $($n -join ' | ')"; Pruefen "tisch-$h"; InsLog "tisch-$h"; if ($h -eq 'SnapZones') { Druecken (Text 'de' 'ZoneTile'); Start-Sleep 2; Bild 'tisch-kacheln'; InsLog 'tisch-kacheln' }; Beenden }
 Stop-Process -Id $np.Id -Force -ErrorAction Ignore
 
+# Befehlszeile, Links, Erweiterungen
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><OpenLinks>true</OpenLinks></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Name="Zeichen"><Target>charmap.exe</Target></DockItem><DockItem Kind="System" Name="Extensions"><Target>Extensions</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+$ext = Join-Path (Split-Path $datei) 'Extensions'; New-Item -ItemType Directory -Force $ext | Out-Null; Set-Content (Join-Path $ext 'a.json') '{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀"}]}' -Encoding utf8
+Starten; Hier | Out-Null
+$ruf = (Get-Process GirAncora* | Select-Object -First 1).Path
+$art = (Get-ItemProperty 'HKCU:\Software\Classes\girancora\shell\open\command' -ErrorAction Ignore).'(default)'
+if ($art -notmatch 'GirAncora') { Mangel "girancora:// ist nicht angemeldet: $art" }
+Start-Process $ruf 'girancora://open?name=Zeichen' -Wait; Start-Sleep 2; Bild 'befehl-frage'; InsLog 'befehl-frage'
+if (Get-Process charmap -ErrorAction Ignore) { Mangel 'Ein Link startet ohne Rückfrage.' }
+Tippen '{ESC}'; Start-Sleep 1
+if (Get-Process charmap -ErrorAction Ignore) { Mangel 'Der Link startet trotz Nein.' }
+Start-Process $ruf '--open Zeichen' -Wait; Start-Sleep 4
+if (-not (Get-Process charmap -ErrorAction Ignore)) { Mangel 'Die Befehlszeile startet nichts.' }
+Stop-Process -Name charmap -Force -ErrorAction Ignore
+Start-Process $ruf '--timer 5 Tee' -Wait; Start-Sleep 2
+if ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -notmatch 'Tee') { Mangel 'Der Timer über die Befehlszeile fehlt.' }
+Hier | Out-Null; Druecken 'Extensions'; Start-Sleep 2; $n = Hier; Write-Host "Erweiterung: $($n -join ' | ')"; if (-not ($n -match 'Solar: 12,4 kWh')) { Mangel 'Die Erweiterung zeigt nichts.' }; Bild 'befehl-erweiterung'; InsLog 'befehl-erweiterung'
+Beenden; Remove-Item $ext -Recurse -Force
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

@@ -27,6 +27,8 @@ namespace GirAncora
             if (e == null) return null;
             string status = e.Text("STATUS").ToUpperInvariant();
             var t = new TaskItem { Id = e.Text("UID"), Title = e.Text("SUMMARY").Replace('\n', ' ').Trim(), Done = status == "COMPLETED" || status == "CANCELLED" || e.Get("COMPLETED") != null, Rule = e.Get("RRULE")?.Value, Raw = text };
+            t.Notes = e.Get("DESCRIPTION") == null ? null : e.Text("DESCRIPTION").Replace("\r", "");
+            t.Priority = int.TryParse(e.Text("PRIORITY"), out int rank) && rank > 0 && rank < 10 ? rank : 0;
             if (Parse(e.Get("DUE"), out Moment due)) { t.Due = due.Local(due.Wall); t.HasTime = !due.DateOnly; }
             if (Parse(e.Get("COMPLETED"), out Moment done)) t.DoneAt = ToUtc(done);
             return t;
@@ -42,11 +44,16 @@ namespace GirAncora
             TaskItem old = t.Raw == null ? new TaskItem() : ReadTask(t.Raw);
             bool moved = old.Due != t.Due || old.HasTime != t.HasTime;
             var drop = new HashSet<string> { "SUMMARY", "STATUS", "COMPLETED", "PERCENT-COMPLETE", "RRULE", "LAST-MODIFIED", "DTSTAMP" };
+            bool noted = (old.Notes ?? "") != (t.Notes ?? ""), ranked = old.Priority != t.Priority;
+            if (noted) drop.Add("DESCRIPTION");
+            if (ranked) drop.Add("PRIORITY");
             if (moved) { drop.Add("DUE"); drop.Add("DTSTART"); drop.Add("DURATION"); }
             var fresh = new List<string> { "DTSTAMP:" + now, "LAST-MODIFIED:" + now, "SUMMARY:" + Escape(t.Title) };
             if (t.Done) { fresh.Add("STATUS:COMPLETED"); fresh.Add("PERCENT-COMPLETE:100"); fresh.Add("COMPLETED:" + (t.DoneAt ?? DateTime.UtcNow).ToString("yyyyMMdd'T'HHmmss'Z'")); }
             else fresh.Add("STATUS:NEEDS-ACTION");
             if (!string.IsNullOrEmpty(t.Rule) && t.Due != null) fresh.Add("RRULE:" + t.Rule);
+            if (noted && !string.IsNullOrEmpty(t.Notes)) fresh.Add("DESCRIPTION:" + Escape(t.Notes));
+            if (ranked && t.Priority > 0) fresh.Add("PRIORITY:" + t.Priority);
             if (moved && t.Due is DateTime due)
             {
                 string value = t.HasTime ? ":" + ToUtc(new Moment { Wall = due }).ToString("yyyyMMdd'T'HHmmss'Z'") : ";VALUE=DATE:" + due.ToString("yyyyMMdd");

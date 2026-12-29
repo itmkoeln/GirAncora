@@ -1692,6 +1692,47 @@
   <data name="PdfTake" xml:space="preserve"><value>Herausnehmen…</value></data>
   <data name="PdfLocked" xml:space="preserve"><value>Die PDF-Datei ist mit einem Kennwort geschützt.</value></data>
   <data name="PdfBroken" xml:space="preserve"><value>Die PDF-Datei ist beschädigt, oder die Seiten gibt es nicht.</value></data>
+  <data name="DoorUnknown" xml:space="preserve"><value>Diesen Befehl kenne ich nicht</value></data>
+  <data name="DoorMissing" xml:space="preserve"><value>Nicht im Dock: {0}</value></data>
+  <data name="DoorQuestion" xml:space="preserve"><value>Ein Link möchte etwas aus dem Dock starten:\n\n{0}\n\nStarten?</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>girancora://-Links annehmen</value></data>
+  <data name="SelfTest" xml:space="preserve"><value>Selbsttest</value></data>
+  <data name="SelfTestHint" xml:space="preserve"><value>Prüft GirAncora auf diesem PC. Nichts davon wird verschickt.</value></data>
+  <data name="TestSystem" xml:space="preserve"><value>{0}, .NET {1}</value></data>
+  <data name="TestScreens" xml:space="preserve"><value>Bildschirme: {0}</value></data>
+  <data name="TestFolder" xml:space="preserve"><value>Datenordner beschreibbar: {0}</value></data>
+  <data name="TestConfig" xml:space="preserve"><value>Gespeichertes Dock lesbar</value></data>
+  <data name="TestBackups" xml:space="preserve"><value>Sicherungen: {0}</value></data>
+  <data name="TestTargets" xml:space="preserve"><value>Ziele der Einträge: {0}</value></data>
+  <data name="TestAllFound" xml:space="preserve"><value>alle gefunden</value></data>
+  <data name="TestKeys" xml:space="preserve"><value>Belegte Tastenkombinationen: {0}</value></data>
+  <data name="TestAllFree" xml:space="preserve"><value>keine</value></data>
+  <data name="TestErrors" xml:space="preserve"><value>Fehler in den letzten 7 Tagen: {0}</value></data>
+  <data name="TestMemory" xml:space="preserve"><value>Speicher: {0} MB, ein Bild in {1} ms</value></data>
+  <data name="TestStart" xml:space="preserve"><value>Startet mit Windows: {0}</value></data>
+  <data name="TestYes" xml:space="preserve"><value>ja</value></data>
+  <data name="TestNo" xml:space="preserve"><value>nein</value></data>
+  <data name="TestLinks" xml:space="preserve"><value>girancora://-Links sind angemeldet</value></data>
+  <data name="Journal" xml:space="preserve"><value>24 Stunden lang ein Protokoll zur Fehlersuche schreiben</value></data>
+  <data name="JournalHint" xml:space="preserve"><value>Bleibt auf diesem PC und nennt keine Programme, Dateien oder Aufgaben. „Fehler melden“ zeigt es dir, bevor du etwas sendest.</value></data>
+  <data name="Extensions" xml:space="preserve"><value>Erweiterungen</value></data>
+  <data name="ExtensionsEmpty" xml:space="preserve"><value>Keine Daten. Rechtsklick &gt; „Einrichten…“ öffnet den Ordner mit einem Beispiel.</value></data>
+  <data name="ExtensionBroken" xml:space="preserve"><value>{0}.json lässt sich nicht lesen</value></data>
+  <data name="ExtensionQuestion" xml:space="preserve"><value>„{0}“ möchte öffnen:\n\n{1}\n\nÖffnen?</value></data>
+  <data name="AdoptMenu" xml:space="preserve"><value>Aus Taskleiste, Startmenü… übernehmen</value></data>
+  <data name="Adopt" xml:space="preserve"><value>Programme übernehmen</value></data>
+  <data name="AdoptHint" xml:space="preserve"><value>Kopiert die Verknüpfungen ins Dock; an der Taskleiste und am Startmenü ändert sich nichts. Für ein anderes Dock-Programm den Ordner mit seinen Verknüpfungen wählen.</value></data>
+  <data name="AdoptSources" xml:space="preserve"><value>Taskleiste;Startmenü;Desktop;Ordner wählen…</value></data>
+  <data name="AdoptNone" xml:space="preserve"><value>Hier liegen keine Verknüpfungen.</value></data>
+  <data name="AdoptAdd" xml:space="preserve"><value>Übernehmen</value></data>
+  <data name="TaskRank" xml:space="preserve"><value>Priorität</value></data>
+  <data name="TaskRanks" xml:space="preserve"><value>Keine;Hoch;Mittel;Niedrig</value></data>
+  <data name="TaskSteps" xml:space="preserve"><value>Unterpunkte</value></data>
+  <data name="TaskStepNew" xml:space="preserve"><value>Neuer Unterpunkt</value></data>
+  <data name="TaskStepHint" xml:space="preserve"><value>Entf löscht den markierten Unterpunkt.</value></data>
+  <data name="TaskNotes" xml:space="preserve"><value>Notiz</value></data>
+  <data name="TaskListColor" xml:space="preserve"><value>Farbe der Liste…</value></data>
+  <data name="TaskListNoColor" xml:space="preserve"><value>Farbe entfernen</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

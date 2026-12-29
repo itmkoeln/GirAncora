@@ -162,6 +162,14 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Dosyaları simgeye sürükle:** **Yolu kopyala**, **Sağlama toplamı** (karşılaştırmalı SHA-256), **E-postayla gönder** ve **PDF birleştir ve böl**. PDF dosyaları bilgisayarında kalır.
 
+**Komutlar ve bağlantılar:** `GirAncora.exe --show`, `--hide`, `--timer 5 Text`, `--search Text`, `--settings`, `--open Name`, `--layout Name` çalışan dock’u yönetir. Ayarlar > Kullanım (Gelişmiş) altındaki **girancora:// bağlantılarını kabul et** ile bağlantı olarak da çalışır, örneğin `girancora://timer?minutes=5&text=Tee`, `girancora://open?name=Editor`; bir bağlantı bir şey başlatmadan önce sana sorulur.
+
+**Görevlerin** adımları, notu ve önceliği (CalDAV ile de), listelerin rengi vardır.
+
+**Uzantılar**: Diğer programlar veri klasöründeki `Extensions` klasörüne küçük JSON dosyaları koyar, halka bunları gösterir: `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. Yabancı kod çalışmaz; programlar ve dosyalar ancak onaydan sonra açılır.
+
+**Kendi kendine test** (Yardım) veri klasörünü, yedekleri, hedefleri ve kısayolları denetler, istersen 24 saat günlük yazar. **Programları al** (Ekle) görev çubuğundan, Başlat menüsünden, masaüstünden veya bir klasörden kısayolları kopyalar.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

@@ -44,7 +44,13 @@ namespace GirAncora
             CultureInfo.DefaultThreadCurrentUICulture = culture;
         }
 
-        public static string T(string key) { return Resources.GetString(key, Culture) ?? key; }
+        /// <summary>"\n" im Text ist ein Zeilenumbruch (nicht in \\nas). Er wird ersetzt, bevor etwas eingesetzt wird, sonst träfe es auch Pfade wie C:\neu.</summary>
+        public static string T(string key)
+        {
+            string text = Resources.GetString(key, Culture) ?? key;
+            for (int at = 0; (at = text.IndexOf("\\n", at, StringComparison.Ordinal)) >= 0; at++) if (at == 0 || text[at - 1] != '\\') text = text.Substring(0, at) + "\n" + text.Substring(at + 2);
+            return text;
+        }
         public static string T(string key, params object[] args) { return string.Format(T(key), args); }
     }
 }

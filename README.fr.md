@@ -160,6 +160,14 @@ L’anneau **Interrupteurs** contient **Mode voyage (économise l’énergie)**,
 
 **Glissez des fichiers sur l’icône :** **Copier le chemin**, **Somme de contrôle** (SHA-256 avec comparaison), **Envoyer par mail** et **Fusionner et diviser des PDF**. Les PDF restent sur votre PC.
 
+**Commandes et liens :** `GirAncora.exe --show`, `--hide`, `--timer 5 Text`, `--search Text`, `--settings`, `--open Name`, `--layout Name` pilotent le dock en cours. Avec **Accepter les liens girancora://** sous Paramètres > Utilisation (Avancé), cela marche aussi comme lien, par exemple `girancora://timer?minutes=5&text=Tee`, `girancora://open?name=Editor` ; avant qu’un lien ne lance quoi que ce soit, la question vous est posée.
+
+**Les tâches** ont des étapes, une note et une priorité (aussi par CalDAV), les listes une couleur.
+
+**Extensions** : d’autres programmes déposent de petits fichiers JSON dans le dossier `Extensions` de votre dossier de données et l’anneau les affiche : `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. Aucun code étranger ne s’exécute ; programmes et fichiers ne s’ouvrent qu’après confirmation.
+
+**Autotest** (Aide) vérifie dossier de données, sauvegardes, cibles et raccourcis et écrit, si vous le voulez, un journal pendant 24 heures. **Reprendre des programmes** (Ajouter) copie les raccourcis de la barre des tâches, du menu Démarrer, du bureau ou d’un dossier.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

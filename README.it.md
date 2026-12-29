@@ -162,6 +162,14 @@ Nell’anello **Interruttori** ci sono **Modalità viaggio (risparmia energia)**
 
 **Trascina file sull’icona:** **Copia percorso**, **Checksum** (SHA-256 con confronto), **Invia per e-mail** e **Unisci e dividi PDF**. I PDF restano sul tuo PC.
 
+**Comandi e collegamenti:** `GirAncora.exe --show`, `--hide`, `--timer 5 Text`, `--search Text`, `--settings`, `--open Name`, `--layout Name` controllano il dock in esecuzione. Con **Accetta collegamenti girancora://** in Impostazioni > Controlli (Avanzate) funziona anche come collegamento, ad esempio `girancora://timer?minutes=5&text=Tee`, `girancora://open?name=Editor`; prima che un collegamento avvii qualcosa ti viene chiesto.
+
+**Le attività** hanno passaggi, nota e priorità (anche via CalDAV), le liste un colore.
+
+**Estensioni**: altri programmi mettono piccoli file JSON nella cartella `Extensions` della cartella dati e l’anello li mostra: `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. Non viene eseguito codice estraneo; programmi e file si aprono solo dopo conferma.
+
+**Autotest** (Aiuto) controlla cartella dati, backup, destinazioni e scorciatoie e, se vuoi, scrive un registro per 24 ore. **Importa programmi** (Aggiungi) copia i collegamenti da barra applicazioni, menu Start, desktop o cartella.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

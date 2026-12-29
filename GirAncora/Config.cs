@@ -123,6 +123,8 @@ namespace GirAncora
         public string Language { get; set; } = "";
 
         public DockShape Shape { get; set; } = DockShape.Circle;
+        /// <summary>girancora://-Links annehmen.</summary>
+        public bool OpenLinks { get; set; }
         /// <summary>Hinweise als eigenes Fenster im Stil des Docks statt als Meldung von Windows.</summary>
         public bool OwnNotices { get; set; }
         /// <summary>Schrift der Beschriftungen in Prozent.</summary>

@@ -39,7 +39,7 @@ namespace GirAncora
 
         public static Icon AppIcon { get; } = LoadIcon();
 
-        public TrayApp(EventWaitHandle showEvent, EventWaitHandle quitEvent, bool startHidden)
+        public TrayApp(EventWaitHandle showEvent, EventWaitHandle quitEvent, bool startHidden, string order = null)
         {
             if (!(SynchronizationContext.Current is WindowsFormsSynchronizationContext))
                 SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
@@ -105,6 +105,8 @@ namespace GirAncora
                 _docks.Each(d => d.SwitchWhenIdle(id));
             });
             ApplyTriggers();
+            Door.ShowAll = () => _docks.ShowAll();
+            Door.Listen(_ui);
             _showWait = ThreadPool.RegisterWaitForSingleObject(showEvent,
                 (s, t) => _ui.Post(_ => _docks.ShowAll(), null), null, Timeout.Infinite, false);
             _quitWait = ThreadPool.RegisterWaitForSingleObject(quitEvent, (s, t) => _ui.Post(_ => ExitThread(), null), null, Timeout.Infinite, true);
@@ -168,6 +170,7 @@ namespace GirAncora
                     else Quiet.Notice(L.T("FeaturesTitle"), L.T("FeaturesOffer"), _dock.AskFeatures);
                 }
                 CheckUpdates();
+                if (order != null) Door.Run(order);
             }), null);
         }
 
@@ -197,6 +200,7 @@ namespace GirAncora
             menu.Items.Add(L.T("AboutMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(); }));
             menu.Items.Add(L.T("DataMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new DataForm(_config, _dock.ReplaceWith)) form.ShowDialog(); }));
             menu.Items.Add(L.T("ReportMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new ReportForm(_config.Settings)) form.ShowDialog(); }));
+            menu.Items.Add(L.T("SelfTest") + "…", null, (s, e) => MiniForm.Open<SelfTestForm>());
             menu.Items.Add(L.T("OpenDataFolder"), null, (s, e) => Launcher.ShowInExplorer(ConfigStore.DataDir));
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(L.T("Exit"), null, (s, e) => ExitThread());
@@ -227,26 +231,33 @@ namespace GirAncora
             _grip = GripForm.Create(_docks.OpenAt);
         }
 
+        /// <summary>Tasten, die ein anderes Programm belegt; für den Selbsttest.</summary>
+        internal static readonly List<string> KeysTaken = new List<string>();
+
         private void RegisterHotkeys()
         {
             _hotkey.Unregister();
+            KeysTaken.Clear();
+            Door.Register(_config.Settings.OpenLinks);
             var keys = new List<Shortcut> { new ShortcutMap(_config.Settings.Shortcuts)[DockAction.ToggleDock], _config.MainShortcut };
             keys.AddRange(_config.Pages.Select(d => d.Shortcut));
             for (int i = 0; i < keys.Count; i++)
-                if (!_hotkey.Register(i + 1, keys[i])) // 1 = öffnen, ab 2 = die Docks der Reihe nach
+                if (!Register(i + 1, keys[i])) // 1 = öffnen, ab 2 = die Docks der Reihe nach
                     _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", keys[i].ToString()), ToolTipIcon.Warning);
             if (TaskStore.Allowed) RegisterExtra(TaskKey, DockAction.NewTask);
             if (Screen.AllScreens.Length > 1) RegisterExtra(MoveKey, DockAction.NextMonitor);
             for (int i = 0; i < Layouts.Active.Count; i++)
-                if (!_hotkey.Register(LayoutKey + i, Layouts.Active[i].Shortcut))
+                if (!Register(LayoutKey + i, Layouts.Active[i].Shortcut))
                     _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", Layouts.Active[i].Shortcut.ToString()), ToolTipIcon.Warning);
         }
+
+        private bool Register(int id, Shortcut keys) { bool ok = _hotkey.Register(id, keys); if (!ok) KeysTaken.Add(keys.ToString()); return ok; }
 
         /// <summary>Ist nur die Voreinstellung belegt, stört eine Warnung mehr, als sie nützt.</summary>
         private void RegisterExtra(int id, DockAction action)
         {
             Shortcut keys = new ShortcutMap(_config.Settings.Shortcuts)[action];
-            if (!_hotkey.Register(id, keys) && !keys.Equals(ShortcutMap.Default(action)))
+            if (!Register(id, keys) && !keys.Equals(ShortcutMap.Default(action)))
                 _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", keys.ToString()), ToolTipIcon.Warning);
         }
 

@@ -1692,6 +1692,47 @@
   <data name="PdfTake" xml:space="preserve"><value>Extrair…</value></data>
   <data name="PdfLocked" xml:space="preserve"><value>O PDF está protegido por palavra-passe.</value></data>
   <data name="PdfBroken" xml:space="preserve"><value>O PDF está danificado ou as páginas não existem.</value></data>
+  <data name="DoorUnknown" xml:space="preserve"><value>Não conheço este comando</value></data>
+  <data name="DoorMissing" xml:space="preserve"><value>Não está no dock: {0}</value></data>
+  <data name="DoorQuestion" xml:space="preserve"><value>Uma ligação quer iniciar algo do dock:\n\n{0}\n\nIniciar?</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>Aceitar ligações girancora://</value></data>
+  <data name="SelfTest" xml:space="preserve"><value>Autodiagnóstico</value></data>
+  <data name="SelfTestHint" xml:space="preserve"><value>Verifica o GirAncora neste PC. Nada é enviado.</value></data>
+  <data name="TestSystem" xml:space="preserve"><value>{0}, .NET {1}</value></data>
+  <data name="TestScreens" xml:space="preserve"><value>Ecrãs: {0}</value></data>
+  <data name="TestFolder" xml:space="preserve"><value>Pasta de dados com escrita: {0}</value></data>
+  <data name="TestConfig" xml:space="preserve"><value>Dock guardado legível</value></data>
+  <data name="TestBackups" xml:space="preserve"><value>Cópias de segurança: {0}</value></data>
+  <data name="TestTargets" xml:space="preserve"><value>Destinos das entradas: {0}</value></data>
+  <data name="TestAllFound" xml:space="preserve"><value>todos encontrados</value></data>
+  <data name="TestKeys" xml:space="preserve"><value>Atalhos ocupados: {0}</value></data>
+  <data name="TestAllFree" xml:space="preserve"><value>nenhum</value></data>
+  <data name="TestErrors" xml:space="preserve"><value>Erros nos últimos 7 dias: {0}</value></data>
+  <data name="TestMemory" xml:space="preserve"><value>Memória: {0} MB, um fotograma em {1} ms</value></data>
+  <data name="TestStart" xml:space="preserve"><value>Inicia com o Windows: {0}</value></data>
+  <data name="TestYes" xml:space="preserve"><value>sim</value></data>
+  <data name="TestNo" xml:space="preserve"><value>não</value></data>
+  <data name="TestLinks" xml:space="preserve"><value>Ligações girancora:// registadas</value></data>
+  <data name="Journal" xml:space="preserve"><value>Escrever durante 24 horas um registo de diagnóstico</value></data>
+  <data name="JournalHint" xml:space="preserve"><value>Fica neste PC e não nomeia programas, ficheiros nem tarefas. “Comunicar erro” mostra-o antes de enviar algo.</value></data>
+  <data name="Extensions" xml:space="preserve"><value>Extensões</value></data>
+  <data name="ExtensionsEmpty" xml:space="preserve"><value>Sem dados. Clique direito &gt; “Configurar…” abre a pasta com um exemplo.</value></data>
+  <data name="ExtensionBroken" xml:space="preserve"><value>{0}.json não pode ser lido</value></data>
+  <data name="ExtensionQuestion" xml:space="preserve"><value>“{0}” quer abrir:\n\n{1}\n\nAbrir?</value></data>
+  <data name="AdoptMenu" xml:space="preserve"><value>Importar da barra de tarefas, menu Iniciar…</value></data>
+  <data name="Adopt" xml:space="preserve"><value>Importar programas</value></data>
+  <data name="AdoptHint" xml:space="preserve"><value>Copia os atalhos para o dock; a barra de tarefas e o menu Iniciar não mudam. Para outro programa de dock, escolha a pasta com os seus atalhos.</value></data>
+  <data name="AdoptSources" xml:space="preserve"><value>Barra de tarefas;Menu Iniciar;Ambiente de trabalho;Escolher pasta…</value></data>
+  <data name="AdoptNone" xml:space="preserve"><value>Aqui não há atalhos.</value></data>
+  <data name="AdoptAdd" xml:space="preserve"><value>Importar</value></data>
+  <data name="TaskRank" xml:space="preserve"><value>Prioridade</value></data>
+  <data name="TaskRanks" xml:space="preserve"><value>Nenhuma;Alta;Média;Baixa</value></data>
+  <data name="TaskSteps" xml:space="preserve"><value>Passos</value></data>
+  <data name="TaskStepNew" xml:space="preserve"><value>Novo passo</value></data>
+  <data name="TaskStepHint" xml:space="preserve"><value>Del elimina o passo selecionado.</value></data>
+  <data name="TaskNotes" xml:space="preserve"><value>Nota</value></data>
+  <data name="TaskListColor" xml:space="preserve"><value>Cor da lista…</value></data>
+  <data name="TaskListNoColor" xml:space="preserve"><value>Remover cor</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.54.0 (2026-12-29, intern)
+
+- Befehlszeile und girancora://-Links (ab Werk aus; Starten nur mit Rückfrage) / Command line and girancora:// links (off by default; starting only after confirmation)
+- Aufgaben mit Unterpunkten, Notiz und Priorität, Listen mit Farbe / Tasks with steps, note and priority, lists with a color
+- Erweiterungen, die nur Daten liefern (JSON-Dateien) / Extensions that only deliver data (JSON files)
+- Selbsttest und Protokoll zur Fehlersuche; Programme aus Taskleiste, Startmenü, Desktop oder Ordner übernehmen / Self-test and troubleshooting log; take over programs from taskbar, Start menu, desktop or folder
+
 ## 1.53.0 (2026-12-29, intern)
 
 - Hinweis-Verlauf, Hinweise im Stil des Docks, Besprechungen vorbereiten / Notice history, notices in the style of the dock, meeting preparation

@@ -1692,6 +1692,47 @@
   <data name="PdfTake" xml:space="preserve"><value>Ayıkla…</value></data>
   <data name="PdfLocked" xml:space="preserve"><value>PDF parola korumalı.</value></data>
   <data name="PdfBroken" xml:space="preserve"><value>PDF bozuk veya sayfalar yok.</value></data>
+  <data name="DoorUnknown" xml:space="preserve"><value>Bu komutu tanımıyorum</value></data>
+  <data name="DoorMissing" xml:space="preserve"><value>Dock’ta yok: {0}</value></data>
+  <data name="DoorQuestion" xml:space="preserve"><value>Bir bağlantı dock’tan bir şey başlatmak istiyor:\n\n{0}\n\nBaşlatılsın mı?</value></data>
+  <data name="OpenLinks" xml:space="preserve"><value>girancora:// bağlantılarını kabul et</value></data>
+  <data name="SelfTest" xml:space="preserve"><value>Kendi kendine test</value></data>
+  <data name="SelfTestHint" xml:space="preserve"><value>Bu bilgisayarda GirAncora’yı denetler. Hiçbir şey gönderilmez.</value></data>
+  <data name="TestSystem" xml:space="preserve"><value>{0}, .NET {1}</value></data>
+  <data name="TestScreens" xml:space="preserve"><value>Ekranlar: {0}</value></data>
+  <data name="TestFolder" xml:space="preserve"><value>Veri klasörüne yazılabiliyor: {0}</value></data>
+  <data name="TestConfig" xml:space="preserve"><value>Kaydedilmiş dock okunabiliyor</value></data>
+  <data name="TestBackups" xml:space="preserve"><value>Yedekler: {0}</value></data>
+  <data name="TestTargets" xml:space="preserve"><value>Ögelerin hedefleri: {0}</value></data>
+  <data name="TestAllFound" xml:space="preserve"><value>hepsi bulundu</value></data>
+  <data name="TestKeys" xml:space="preserve"><value>Dolu kısayollar: {0}</value></data>
+  <data name="TestAllFree" xml:space="preserve"><value>yok</value></data>
+  <data name="TestErrors" xml:space="preserve"><value>Son 7 gündeki hatalar: {0}</value></data>
+  <data name="TestMemory" xml:space="preserve"><value>Bellek: {0} MB, bir kare {1} ms</value></data>
+  <data name="TestStart" xml:space="preserve"><value>Windows ile başlar: {0}</value></data>
+  <data name="TestYes" xml:space="preserve"><value>evet</value></data>
+  <data name="TestNo" xml:space="preserve"><value>hayır</value></data>
+  <data name="TestLinks" xml:space="preserve"><value>girancora:// bağlantıları kayıtlı</value></data>
+  <data name="Journal" xml:space="preserve"><value>24 saat boyunca sorun giderme günlüğü yaz</value></data>
+  <data name="JournalHint" xml:space="preserve"><value>Bu bilgisayarda kalır; program, dosya veya görev adı içermez. “Hata bildir” göndermeden önce sana gösterir.</value></data>
+  <data name="Extensions" xml:space="preserve"><value>Uzantılar</value></data>
+  <data name="ExtensionsEmpty" xml:space="preserve"><value>Veri yok. Sağ tık &gt; “Ayarla…” örnekli klasörü açar.</value></data>
+  <data name="ExtensionBroken" xml:space="preserve"><value>{0}.json okunamıyor</value></data>
+  <data name="ExtensionQuestion" xml:space="preserve"><value>“{0}” şunu açmak istiyor:\n\n{1}\n\nAçılsın mı?</value></data>
+  <data name="AdoptMenu" xml:space="preserve"><value>Görev çubuğundan, Başlat menüsünden al…</value></data>
+  <data name="Adopt" xml:space="preserve"><value>Programları al</value></data>
+  <data name="AdoptHint" xml:space="preserve"><value>Kısayolları dock’a kopyalar; görev çubuğu ve Başlat menüsü değişmez. Başka bir dock programı için kısayollarının klasörünü seç.</value></data>
+  <data name="AdoptSources" xml:space="preserve"><value>Görev çubuğu;Başlat menüsü;Masaüstü;Klasör seç…</value></data>
+  <data name="AdoptNone" xml:space="preserve"><value>Burada kısayol yok.</value></data>
+  <data name="AdoptAdd" xml:space="preserve"><value>Al</value></data>
+  <data name="TaskRank" xml:space="preserve"><value>Öncelik</value></data>
+  <data name="TaskRanks" xml:space="preserve"><value>Yok;Yüksek;Orta;Düşük</value></data>
+  <data name="TaskSteps" xml:space="preserve"><value>Adımlar</value></data>
+  <data name="TaskStepNew" xml:space="preserve"><value>Yeni adım</value></data>
+  <data name="TaskStepHint" xml:space="preserve"><value>Del seçili adımı siler.</value></data>
+  <data name="TaskNotes" xml:space="preserve"><value>Not</value></data>
+  <data name="TaskListColor" xml:space="preserve"><value>Liste rengi…</value></data>
+  <data name="TaskListNoColor" xml:space="preserve"><value>Rengi kaldır</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

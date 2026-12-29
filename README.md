@@ -162,6 +162,14 @@ Im Ring **Schalter** gibt es dafür **Reisemodus (spart Strom)**, **Unter 20 % A
 
 **Dateien aufs Symbol ziehen:** **Pfad kopieren**, **Prüfsumme** (SHA-256 mit Vergleich), **Per Mail senden** und **PDF zusammenfügen und teilen**. PDF-Dateien bleiben dabei auf deinem PC.
 
+**Befehle und Links:** `GirAncora.exe --show`, `--hide`, `--timer 5 Text`, `--search Text`, `--settings`, `--open Name`, `--layout Name` steuern das laufende Dock. Mit **girancora://-Links annehmen** unter Einstellungen > Bedienung (Erweitert) geht das auch als Link, etwa `girancora://timer?minutes=5&text=Tee`, `girancora://open?name=Editor`; bevor ein Link etwas startet, wirst du gefragt.
+
+**Aufgaben** haben Unterpunkte, Notiz und Priorität (auch über CalDAV), Listen eine Farbe.
+
+**Erweiterungen**: Andere Programme legen kleine JSON-Dateien in den Ordner `Extensions` deines Datenordners, der Ring zeigt sie an: `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. Es läuft kein fremder Code; Programme und Dateien öffnen sich erst nach Rückfrage.
+
+**Selbsttest** (Hilfe) prüft Datenordner, Sicherungen, Ziele und Tasten und schreibt auf Wunsch 24 Stunden lang ein Protokoll. **Programme übernehmen** (Hinzufügen) kopiert Verknüpfungen aus Taskleiste, Startmenü, Desktop oder einem Ordner.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

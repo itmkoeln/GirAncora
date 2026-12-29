@@ -162,6 +162,14 @@ The **Switches** ring has **Travel mode (saves power)**, **Save below 20% batter
 
 **Drag files onto the icon:** **Copy path**, **Checksum** (SHA-256 with comparison), **Send by mail** and **Merge and split PDF**. PDF files stay on your PC.
 
+**Commands and links:** `GirAncora.exe --show`, `--hide`, `--timer 5 Text`, `--search Text`, `--settings`, `--open Name`, `--layout Name` control the running dock. With **Accept girancora:// links** under Settings > Controls (Advanced) this also works as a link, such as `girancora://timer?minutes=5&text=Tee`, `girancora://open?name=Editor`; before a link starts anything, you are asked.
+
+**Tasks** have steps, a note and a priority (over CalDAV too), lists have a color.
+
+**Extensions**: Other programs put small JSON files into the `Extensions` folder of your data folder and the ring shows them: `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. No foreign code runs; programs and files only open after you confirm.
+
+**Self-test** (Help) checks data folder, backups, targets and shortcuts and, if you like, writes a log for 24 hours. **Take over programs** (Add) copies shortcuts from the taskbar, Start menu, desktop or a folder.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

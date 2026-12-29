@@ -20,6 +20,7 @@ namespace GirAncora
         /// <summary>Startet im aufrufenden Thread (STA).</summary>
         public static void Run(DockItem item, bool asAdmin, Action<string> onError, int monitor = 0)
         {
+            Journal.Write("Starten " + item.Kind + " " + Path.GetExtension(item.ExpandedTarget.Split('?')[0]).ToLowerInvariant());
             string target = item.ExpandedTarget;
             if (!asAdmin && Browsers.Open(item)) return;
             if (target.Length == 0) { onError(L.T("NoTarget", item.Name)); return; }
@@ -37,7 +38,7 @@ namespace GirAncora
                 if (before != null) WindowPlacer.PlaceNew(item, before, monitor);
             }
             catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) { /* UAC-Abfrage abgebrochen */ }
-            catch (Exception ex) { onError(L.T("StartFailed", item.Name) + "\n\n" + ex.Message); }
+            catch (Exception ex) { Journal.Write("Starten gescheitert: " + ex.GetType().Name + " " + ex.HResult.ToString("X8")); onError(L.T("StartFailed", item.Name) + "\n\n" + ex.Message); }
         }
 
         public static void ShowInExplorer(string path)
