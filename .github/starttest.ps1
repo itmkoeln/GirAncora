@@ -1097,7 +1097,7 @@ if (-not (Get-Process notepad -ErrorAction Ignore)) { Bild 'form-2-klick'; InsLo
 Beenden
 foreach ($f in @('Up', 'Lines', 'Waves', 'Dark'), @('Right', 'Flat', 'Stars', 'Light'), @('Left', 'Glass', 'NeonGrid', 'Dark'), @('Down', 'Pixel', 'Gradient', 'Light')) {
     Form "<Shape>Half</Shape><HalfSide>$($f[0])</HalfSide><IconPack>$($f[1])</IconPack><LiveBack>$($f[2])</LiveBack><Theme>$($f[3])</Theme>"
-    [Test.Maus]::mouse_event(1, 1, 1, 0, 0); $p = Get-Process GirAncora | Select-Object -First 1; $vorher = $p.TotalProcessorTime.TotalSeconds; Start-Sleep 5; $p.Refresh()
+    [Test.Maus]::mouse_event(1, 1, 1, 0, 0); $p = $script:prozess; $p.Refresh(); $vorher = $p.TotalProcessorTime.TotalSeconds; Start-Sleep 5; $p.Refresh()
     Write-Host ("Bewegter Hintergrund {0}: {1:0.0} % eines Kerns, {2:0} MB" -f $f[2], (($p.TotalProcessorTime.TotalSeconds - $vorher) * 20), ($p.PrivateMemorySize64 / 1MB)); Pruefen "form-3-$($f[0])"; InsLog "form-3-$($f[0])"; Beenden
 }
 
