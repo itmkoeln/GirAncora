@@ -42,16 +42,16 @@ namespace GirAncora
             t.Controls.Add(layer);
 
             t.Controls.Add(Question(L.T("SetupStart")));
-            _autostart = new CheckBox { Text = L.T("StartWithWindows"), AutoSize = true, Checked = Autostart.Enabled || newUser && !Autostart.AskedByInstaller };
+            _autostart = new Toggle { Text = L.T("StartWithWindows"), AutoSize = true, Checked = Autostart.Enabled || newUser && !Autostart.AskedByInstaller };
             t.Controls.Add(_autostart);
 
             t.Controls.Add(Question(L.T("SetupUpdates")));
-            _updates = new CheckBox { Text = L.T("UpdateCheck"), AutoSize = true, Checked = LocalState.Current.CheckUpdates == true };
+            _updates = new Toggle { Text = L.T("UpdateCheck"), AutoSize = true, Checked = LocalState.Current.CheckUpdates == true };
             t.Controls.Add(_updates);
             t.Controls.Add(Hint(L.T("SetupUpdatesHint")));
 
             t.Controls.Add(Question(L.T("SetupBackup")));
-            _backup = new CheckBox { Text = L.T("SetupBackupYes"), AutoSize = true, Checked = true };
+            _backup = new Toggle { Text = L.T("SetupBackupYes"), AutoSize = true, Checked = true };
             t.Controls.Add(_backup);
             string documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             _folder.Text = !string.IsNullOrEmpty(LocalState.Current.BackupFolder) ? LocalState.Current.BackupFolder : documents.Length > 0 ? Path.Combine(documents, "GirAncora") : Backups.Folder;

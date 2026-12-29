@@ -163,6 +163,8 @@ Os pontos mostram que programas estão em execução. Em **Definições > Extras
 
 **Pacotes de ícones e fundo animado:** Em **Definições > Aspeto** todos os programas podem ter ícones uniformes: linhas, coloridos e planos, vidro ou píxeis. Os ícones que escolheu ficam como estão. O fundo pode mover-se como gradiente, estrelas, ondas ou grelha néon. Para com a bateria, com programas em ecrã inteiro, quando o dock está tapado e após um minuto sem atividade.
 
+**Manual:** Clique direito no centro, **Ajuda > Manual…**, ou `F1` com o dock aberto. Funciona sem internet e permite procurar. Nas definições, `F1` abre o capítulo certo.
+
 ## Cores e legibilidade
 
 Em **Definições > Aspeto** escolhe um dos 36 designs, entre eles vidro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, clássicos do Windows 3.1 ao Amiga e um como o macOS. O modo claro/escuro, a cor de destaque e os temas de contraste vêm do Windows. Ao abrir, o dock verifica as cores por trás (só na memória, nada é guardado) e coloca uma base atrás de textos e ícones difíceis de ver. A transparência é regulável de 0 a 100 %.

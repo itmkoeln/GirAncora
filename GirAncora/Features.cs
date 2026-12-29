@@ -107,12 +107,12 @@ namespace GirAncora
             t.Controls.Add(Head(L.T("FeaturesNew")));
             if (mayAdd && Features.Offered(Features.Rings))
                 foreach (string a in new[] { MostUsed.Action, Projects.Action, Bookmarks.Action })
-                    if (!Policy.Current.IsOff(Policy.SystemPrefix + a)) t.Controls.Add(icons[a] = new CheckBox { Text = L.T("FeaturesIcon", SystemActions.Name(a)), AutoSize = true, Checked = Features.IsIn(config, a), Margin = new Padding(3, 2, 3, 2) });
-            if (Touch.HasScreen) t.Controls.Add(grip = new CheckBox { Text = L.T("FeaturesTouch"), AutoSize = true, Checked = LocalState.Current.Grip != EdgeMode.Off, Margin = new Padding(3, 2, 3, 2) });
+                    if (!Policy.Current.IsOff(Policy.SystemPrefix + a)) t.Controls.Add(icons[a] = new Toggle { Text = L.T("FeaturesIcon", SystemActions.Name(a)), AutoSize = true, Checked = Features.IsIn(config, a), Margin = new Padding(3, 2, 3, 2) });
+            if (Touch.HasScreen) t.Controls.Add(grip = new Toggle { Text = L.T("FeaturesTouch"), AutoSize = true, Checked = LocalState.Current.Grip != EdgeMode.Off, Margin = new Padding(3, 2, 3, 2) });
             if (Features.Offered(Features.Drives))
             {
-                ring = new CheckBox { Text = L.T("DrivesRing"), AutoSize = true, Checked = Features.IsIn(config, GirAncora.Drives.Ring) };
-                usb = new CheckBox { Text = L.T("DrivesUsb"), AutoSize = true, Checked = s.UsbAppears, Enabled = !Policy.Current.IsLocked("UsbAppears") };
+                ring = new Toggle { Text = L.T("DrivesRing"), AutoSize = true, Checked = Features.IsIn(config, GirAncora.Drives.Ring) };
+                usb = new Toggle { Text = L.T("DrivesUsb"), AutoSize = true, Checked = s.UsbAppears, Enabled = !Policy.Current.IsLocked("UsbAppears") };
                 if (mayAdd) t.Controls.Add(ring);
                 t.Controls.Add(usb);
                 t.Controls.Add(Hint(L.T("DrivesPinHint")));
@@ -122,7 +122,7 @@ namespace GirAncora
             t.Controls.Add(Hint(L.T("FeaturesHint")));
             var boxes = new Dictionary<string, CheckBox>();
             foreach (string f in Features.All.Where(Features.Offered))
-                t.Controls.Add(boxes[f] = new CheckBox { Text = Features.Name(f), AutoSize = true, Checked = !Features.IsOff(s, f), Enabled = !Policy.Current.IsLocked("FeaturesOff"), Margin = new Padding(3, 2, 3, 2) });
+                t.Controls.Add(boxes[f] = new Toggle { Text = Features.Name(f), AutoSize = true, Checked = !Features.IsOff(s, f), Enabled = !Policy.Current.IsLocked("FeaturesOff"), Margin = new Padding(3, 2, 3, 2) });
             if (ring != null)
             {
                 void Follow() { ring.Enabled = boxes[Features.Drives].Checked; usb.Enabled = ring.Enabled && !Policy.Current.IsLocked("UsbAppears"); }

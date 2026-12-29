@@ -325,8 +325,8 @@ namespace GirAncora
     {
         private readonly RadioButton _rdp = new RadioButton { Text = L.T("ServerRdp"), AutoSize = true, Checked = true }, _web = new RadioButton { Text = L.T("ServerWeb"), AutoSize = true, Margin = new Padding(16, 3, 3, 3) };
         private readonly TextBox _address = new TextBox { Width = 320 }, _name = new TextBox { Width = 320 };
-        private readonly CheckBox _full = new CheckBox { Text = L.T("ServerFull"), AutoSize = true, Checked = true }, _admin = new CheckBox { Text = L.T("ServerAdmin"), AutoSize = true };
-        private readonly CheckBox _check = new CheckBox { Text = L.T("ServerCheck"), AutoSize = true, Checked = true }, _group = new CheckBox { Text = L.T("ServerInGroup"), AutoSize = true, Checked = true };
+        private readonly CheckBox _full = new Toggle { Text = L.T("ServerFull"), AutoSize = true, Checked = true }, _admin = new Toggle { Text = L.T("ServerAdmin"), AutoSize = true };
+        private readonly CheckBox _check = new Toggle { Text = L.T("ServerCheck"), AutoSize = true, Checked = true }, _group = new Toggle { Text = L.T("ServerInGroup"), AutoSize = true, Checked = true };
 
         public List<DockItem> Items { get; } = new List<DockItem>();
         public bool InGroup => _group.Checked;

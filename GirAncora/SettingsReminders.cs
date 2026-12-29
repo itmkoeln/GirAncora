@@ -15,7 +15,7 @@ namespace GirAncora
             if (Weather.Allowed)
             {
                 Head(t, L.T("Storms"));
-                var on = new CheckBox { Text = L.T("StormsOn"), AutoSize = true, Checked = local.StormsOn, Enabled = Storms.Possible };
+                var on = new Toggle { Text = L.T("StormsOn"), AutoSize = true, Checked = local.StormsOn, Enabled = Storms.Possible };
                 Wide(t, on);
                 Hint(t, Storms.Possible ? L.T("StormsHint", local.Place.Name) : L.T("StormsNotHere"));
                 _apply.Add(() => { if (local.StormsOn == on.Checked) return; local.StormsOn = on.Checked; local.Save(); Storms.Reset(); });

@@ -68,7 +68,7 @@ namespace GirAncora
             for (int i = 0; i < 7; i++)
             {
                 int day = ((int)L.Culture.DateTimeFormat.FirstDayOfWeek + i) % 7;
-                var box = new CheckBox { Text = L.Culture.DateTimeFormat.GetAbbreviatedDayName((DayOfWeek)day), AccessibleName = L.Culture.DateTimeFormat.GetDayName((DayOfWeek)day), Checked = (Result.QuietDays & 1 << day) != 0, AutoSize = true, Margin = new Padding(3, 4, 8, 0) };
+                var box = new Toggle { Text = L.Culture.DateTimeFormat.GetAbbreviatedDayName((DayOfWeek)day), AccessibleName = L.Culture.DateTimeFormat.GetDayName((DayOfWeek)day), Checked = (Result.QuietDays & 1 << day) != 0, AutoSize = true, Margin = new Padding(3, 4, 8, 0) };
                 boxes[day] = box; days.Controls.Add(box);
             }
             if (Allow("QuietDays", boxes.Values.ToArray())) Wide(t, days);

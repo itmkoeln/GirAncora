@@ -1052,6 +1052,10 @@
   <data name="FeaturesIcon" xml:space="preserve"><value>Adicionar o ícone “{0}” ao dock</value></data>
   <data name="FeaturesTouch" xml:space="preserve"><value>Pega na margem direita e dock maior para o toque</value></data>
   <data name="FeaturesMore" xml:space="preserve"><value>Relógio mundial, carga do sistema, Pomodoro, contagem decrescente, tabuleiro e mais estão no menu do centro em Adicionar.</value></data>
+  <data name="ManualMenu" xml:space="preserve"><value>Manual…</value></data>
+  <data name="ManualTitle" xml:space="preserve"><value>GirAncora – Manual</value></data>
+  <data name="ManualFind" xml:space="preserve"><value>Procurar no manual</value></data>
+  <data name="ManualNothing" xml:space="preserve"><value>Nada encontrado</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

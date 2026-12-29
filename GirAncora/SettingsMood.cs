@@ -30,7 +30,7 @@ namespace GirAncora
             _resets.Add(() => design.SelectedIndex = (int)Defaults.NightDesign);
 
             Head(t, L.T("Wallpapers"));
-            var paper = new CheckBox { Text = L.T("WallpaperOn"), AutoSize = true, Checked = local.WallpaperOn };
+            var paper = new Toggle { Text = L.T("WallpaperOn"), AutoSize = true, Checked = local.WallpaperOn };
             Wide(t, paper);
             var rows = new List<(string Key, TextBox Day, TextBox Night)>();
             foreach (Screen s in WindowPlacer.Screens())
@@ -72,7 +72,7 @@ namespace GirAncora
             var boxes = new Dictionary<Occasion, CheckBox>();
             foreach (Occasion o in GirAncora.Seasons.All)
             {
-                boxes[o] = new CheckBox { Text = GirAncora.Seasons.Name(o), AutoSize = true, Checked = !off.Contains(o.ToString()) };
+                boxes[o] = new Toggle { Text = GirAncora.Seasons.Name(o), AutoSize = true, Checked = !off.Contains(o.ToString()) };
                 Wide(t, boxes[o]);
                 _resets.Add(() => boxes[o].Checked = true);
             }

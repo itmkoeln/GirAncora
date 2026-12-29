@@ -73,7 +73,7 @@ namespace GirAncora
             Wide(t, new Label { Text = L.T("FeaturesHint"), AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(3, 2, 3, 6) });
             foreach (string f in Features.All.Where(Features.Offered))
             {
-                var box = new CheckBox { Text = Features.Name(f), AutoSize = true, Checked = !Features.IsOff(Result, f) };
+                var box = new Toggle { Text = Features.Name(f), AutoSize = true, Checked = !Features.IsOff(Result, f) };
                 _features[f] = box;
                 if (Allow("FeaturesOff", box)) Wide(t, box);
                 _apply.Add(() => Features.Set(Result, f, box.Checked));
@@ -94,7 +94,7 @@ namespace GirAncora
             void Hint(string text) => Wide(t, new Label { Text = text, AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(3, 0, 3, 4) });
             if (_config != null && Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems))
             {
-                var ring = new CheckBox { Text = L.T("DrivesRing"), AutoSize = true, Checked = Features.IsIn(_config, Drives.Ring) };
+                var ring = new Toggle { Text = L.T("DrivesRing"), AutoSize = true, Checked = Features.IsIn(_config, Drives.Ring) };
                 bool before = ring.Checked;
                 Wide(t, ring);
                 _apply.Add(() => { if (ring.Checked != before) Features.Put(_config, Drives.Ring, ring.Checked); });

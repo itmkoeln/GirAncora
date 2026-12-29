@@ -83,6 +83,8 @@ namespace GirAncora
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             Quiet.Tell = (title, text, click) => { _balloonClick = click; _tray.ShowBalloonTip(12000, title.Length > 63 ? title.Substring(0, 62) + "…" : title, text.Length > 255 ? text.Substring(0, 254) + "…" : text, ToolTipIcon.Info); };
             Helpers.SaveConfig = () => _dock.SaveConfig();
+            ManualForm.OpenSettings = page => OpenSettings(page);
+            ManualForm.Shortcuts = () => new ShortcutMap(_config.Settings.Shortcuts);
             History.Picture = () => _docks.AtMouse.Picture();
             if (History.Entries.Count == 0) History.Saved(ConfigStore.Serialize(_config));
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _docks.ShowAll(); };
@@ -176,6 +178,7 @@ namespace GirAncora
             ToolStripItem show = menu.Items.Add(L.T("ShowDock"), null, (s, e) => _docks.ShowAll());
             show.Font = new Font(show.Font, FontStyle.Bold);
             menu.Items.Add(L.T("SettingsMenu"), null, (s, e) => OpenSettings());
+            menu.Items.Add(L.T("ManualMenu"), null, (s, e) => ManualForm.Open());
             menu.Items.Add(L.T("AboutMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new AboutForm()) form.ShowDialog(); }));
             menu.Items.Add(L.T("DataMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new DataForm(_config, _dock.ReplaceWith)) form.ShowDialog(); }));
             menu.Items.Add(L.T("ReportMenu"), null, (s, e) => _dock.RunDialog(() => { using (var form = new ReportForm(_config.Settings)) form.ShowDialog(); }));

@@ -234,7 +234,7 @@ namespace GirAncora
             }
             if (sliders.Count > 1)
             {
-                var link = new CheckBox { Text = L.T("BrightnessLinked"), AutoSize = true, Margin = new Padding(3, 8, 3, 6) };
+                var link = new Toggle { Text = L.T("BrightnessLinked"), AutoSize = true, Margin = new Padding(3, 8, 3, 6) };
                 link.CheckedChanged += (s, e) => _linked = link.Checked;
                 _t.Controls.Add(link, 0, all.Count); _t.SetColumnSpan(link, 3);
             }

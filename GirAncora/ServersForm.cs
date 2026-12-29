@@ -37,7 +37,7 @@ namespace GirAncora
             SuspendLayout();
             var t = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(12, 10, 4, 10) };
             var bar = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0, 0, 0, 6) };
-            var watch = new CheckBox { Text = L.T("ServerWatchAll"), AutoSize = true, Checked = LocalState.Current.WatchServers, Margin = new Padding(3, 7, 16, 3) };
+            var watch = new Toggle { Text = L.T("ServerWatchAll"), AutoSize = true, Checked = LocalState.Current.WatchServers, Margin = new Padding(3, 7, 16, 3) };
             watch.CheckedChanged += (s, e) => { LocalState.Current.WatchServers = watch.Checked; LocalState.Current.Save(); };
             var csv = new Button { Text = L.T("ServerCsv"), AutoSize = true, MinimumSize = new Size(110, 28) };
             csv.Click += (s, e) => Export();

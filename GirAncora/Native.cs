@@ -51,6 +51,7 @@ namespace GirAncora
         [DllImport("user32.dll")] public static extern bool AttachThreadInput(int from, int to, bool attach);
         [DllImport("user32.dll")] public static extern bool AllowSetForegroundWindow(int pid);
         [DllImport("user32.dll")] public static extern bool ReleaseCapture();
+        [DllImport("user32.dll")] public static extern bool IsWindowEnabled(IntPtr hwnd);
         [DllImport("user32.dll", EntryPoint = "SendMessageW")] public static extern IntPtr SendMessage(IntPtr hwnd, int msg, IntPtr w, IntPtr l);
         [DllImport("kernel32.dll")] public static extern int GetCurrentThreadId();
         [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int key);

@@ -163,6 +163,8 @@ Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Extras** schalte
 
 **Symbolpakete und bewegter Hintergrund:** Unter **Einstellungen > Aussehen** bekommen alle Programme auf Wunsch einheitliche Symbole: Linien, farbig flach, Glas oder Pixel. Symbole, die du selbst gewählt hast, bleiben, wie sie sind. Der Hintergrund kann sich als Farbverlauf, Sterne, Wellen oder Neon-Gitter bewegen. Er steht still im Akkubetrieb, bei Vollbildprogrammen, wenn das Dock verdeckt ist und nach einer Minute ohne Eingabe.
 
+**Handbuch:** Rechtsklick auf die Mitte, **Hilfe > Handbuch…**, oder `F1` bei offenem Dock. Es funktioniert ohne Internet und lässt sich durchsuchen. In den Einstellungen öffnet `F1` das passende Kapitel.
+
 ## Farben und Erkennbarkeit
 
 36 Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale, Longhorn, Klassiker von Windows 3.1 bis Amiga und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.

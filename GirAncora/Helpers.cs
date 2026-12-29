@@ -129,7 +129,7 @@ namespace GirAncora
         private readonly TextBox _text = new TextBox { Width = 330 };
         private readonly NumericUpDown _hours = Number(23), _minutes = Number(59), _seconds = Number(59);
         private readonly NumericUpDown _atHour = Number(23), _atMinute = Number(59);
-        private readonly CheckBox _daily = new CheckBox { Text = L.T("AlarmDaily"), AutoSize = true, Margin = new Padding(10, 5, 3, 3) };
+        private readonly CheckBox _daily = new Toggle { Text = L.T("AlarmDaily"), AutoSize = true, Margin = new Padding(10, 5, 3, 3) };
         private readonly ListView _list = new ListView { Width = 430, Height = 130, View = View.Details, FullRowSelect = true, MultiSelect = false, HeaderStyle = ColumnHeaderStyle.None, HideSelection = false };
 
         public static void Open()

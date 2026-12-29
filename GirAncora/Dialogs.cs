@@ -88,10 +88,10 @@ namespace GirAncora
         private readonly DockItem _item;
         private readonly TextBox _name = new TextBox { Width = 340 }, _target = new TextBox { Width = 340 },
             _args = new TextBox { Width = 340 }, _dir = new TextBox { Width = 340 }, _icon = new TextBox { Width = 340 };
-        private readonly CheckBox _admin = new CheckBox { Text = L.T("AlwaysAdmin"), AutoSize = true };
+        private readonly CheckBox _admin = new Toggle { Text = L.T("AlwaysAdmin"), AutoSize = true };
 
         private readonly PlaceBox _place = new PlaceBox();
-        private readonly CheckBox _check = new CheckBox { Text = L.T("ServerCheck"), AutoSize = true };
+        private readonly CheckBox _check = new Toggle { Text = L.T("ServerCheck"), AutoSize = true };
 
         public ItemForm(DockItem item, string title, IconLoader icons)
         {

@@ -152,10 +152,23 @@ namespace GirAncora
                 | (b.Height > b.Font.Height * 2 + 8 ? TextFormatFlags.WordBreak : TextFormatFlags.SingleLine) | (b.UseMnemonic ? TextFormatFlags.HidePrefix : TextFormatFlags.NoPrefix));
         }
 
+        /// <summary>
+        /// Platzbedarf eines Schalters mit Text. Jedes Mal aus der jetzigen Skalierung gerechnet: Ein fester Rand stimmte nicht mehr,
+        /// wenn das Fenster auf einem Monitor mit anderer Skalierung erschien, und schnitt den Text ab.
+        /// </summary>
+        internal static Size SwitchSize(CheckBox c, Size room)
+        {
+            int before = U(c, 1) + U(c, 36) + U(c, 8), after = U(c, 4), low = U(c, 19) + U(c, 6);
+            TextFormatFlags flags = TextFormatFlags.Left | TextFormatFlags.NoPadding | TextFormatFlags.WordBreak | (c.UseMnemonic ? 0 : TextFormatFlags.NoPrefix);
+            int most = Math.Min(c.MaximumSize.Width > 0 ? c.MaximumSize.Width : int.MaxValue, room.Width > 1 ? room.Width : int.MaxValue);
+            Size text = TextRenderer.MeasureText(c.Text, c.Font, new Size(int.MaxValue, int.MaxValue), flags & ~TextFormatFlags.WordBreak);
+            if (most < int.MaxValue && before + text.Width + after > most) text = TextRenderer.MeasureText(c.Text, c.Font, new Size(Math.Max(U(c, 60), most - before - after), int.MaxValue), flags);
+            return new Size(before + text.Width + after, Math.Max(low, text.Height + U(c, 6)));
+        }
+
         private static void DressCheck(CheckBox c)
         {
             if (!First(c)) return;
-            if (c.AutoSize && c.Text.Length > 0) c.Padding = new Padding(25, 3, 0, 3); // Platz für den breiteren Schalter
             c.Paint += (s, e) => PaintCheck((CheckBox)s, e.Graphics);
             c.MouseEnter += (s, e) => c.Invalidate();
             c.MouseLeave += (s, e) => c.Invalidate();
@@ -348,5 +361,12 @@ namespace GirAncora
                 if (e.Button == MouseButtons.Left && CloseBox.Contains(e.Location)) FindForm()?.Close();
             }
         }
+    }
+
+    /// <summary>Kontrollkästchen, das im neuen Stil als Schalter erscheint und seinen Platz selbst berechnet.</summary>
+    internal sealed class Toggle : CheckBox
+    {
+        public override Size GetPreferredSize(Size proposedSize) { return Modern.On && Text.Length > 0 ? Modern.SwitchSize(this, proposedSize) : base.GetPreferredSize(proposedSize); }
+        protected override void OnDpiChangedAfterParent(EventArgs e) { base.OnDpiChangedAfterParent(e); if (AutoSize) Parent?.PerformLayout(this, nameof(Font)); }
     }
 }

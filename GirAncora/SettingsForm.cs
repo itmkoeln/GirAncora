@@ -15,7 +15,7 @@ namespace GirAncora
         /// <summary>Meldet das gewählte Design für die Vorschau.</summary>
         public event Action<DockDesign> DesignChanged;
         private readonly List<Action> _apply = new List<Action>();
-        private readonly CheckBox _autostart = new CheckBox { Text = L.T("StartWithWindows"), AutoSize = true };
+        private readonly CheckBox _autostart = new Toggle { Text = L.T("StartWithWindows"), AutoSize = true };
 
         private sealed class Choice
         {
@@ -95,6 +95,7 @@ namespace GirAncora
             if (_find.Focused && keyData == Keys.Return) { Find(true); return true; }
             if (_find.Focused && keyData == Keys.Escape && _find.TextLength > 0) { _find.Clear(); return true; }
             if (keyData == (Keys.Control | Keys.F)) { _find.Focus(); _find.SelectAll(); return true; }
+            if (keyData == Keys.F1) { int page = _pages.FindIndex(p => p.Visible); ManualForm.Open(page < 0 ? null : _nav[page].Text); return true; }
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
@@ -280,7 +281,7 @@ namespace GirAncora
             var rows = new List<(CheckBox On, ComboBox Dock)>();
             foreach (Screen screen in screens)
             {
-                var on = new CheckBox { Text = Monitors.Describe(screen), AutoSize = true, Margin = new Padding(3, 5, 6, 3) };
+                var on = new Toggle { Text = Monitors.Describe(screen), AutoSize = true, Margin = new Padding(3, 5, 6, 3) };
                 var dock = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 170, AccessibleName = Monitors.Describe(screen) };
                 dock.Items.AddRange(docks.ToArray());
                 t.Controls.Add(on, 0, t.RowCount); t.Controls.Add(dock, 1, t.RowCount); t.RowCount++;
@@ -402,7 +403,7 @@ namespace GirAncora
             {
                 Head(L.T("HelperWeather"));
                 WeatherPlace place = local.Place; bool auto = local.WeatherAuto;
-                var on = new CheckBox { Text = L.T("WeatherOn"), AutoSize = true, Checked = local.WeatherOn == true, Margin = new Padding(3, 3, 3, 1) };
+                var on = new Toggle { Text = L.T("WeatherOn"), AutoSize = true, Checked = local.WeatherOn == true, Margin = new Padding(3, 3, 3, 1) };
                 var choose = new Button { AutoSize = true, MinimumSize = new Size(190, 28), UseMnemonic = false };
                 void Label2() => choose.Text = auto ? L.T("PlaceWindows") : place?.Name ?? L.T("PlaceChoose");
                 Label2();
@@ -572,7 +573,7 @@ namespace GirAncora
 
         private void Check(TableLayoutPanel t, string caption, bool value, Action<bool> set, [CallerArgumentExpression("value")] string name = "")
         {
-            var box = new CheckBox { Text = caption, Checked = value, AutoSize = true };
+            var box = new Toggle { Text = caption, Checked = value, AutoSize = true };
             if (Allow(name, box)) Wide(t, box);
             CanReset(name, box, v => box.Checked = (bool)v);
             _apply.Add(() => set(box.Checked));

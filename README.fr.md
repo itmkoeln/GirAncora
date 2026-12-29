@@ -159,6 +159,8 @@ Des points indiquent quels programmes sont ouverts. Sous **Paramètres > Extras*
 
 **Packs d’icônes et arrière-plan animé :** Sous **Paramètres > Apparence**, tous les programmes peuvent recevoir des icônes assorties : lignes, colorées et plates, verre ou pixels. Les icônes que vous avez choisies restent telles quelles. L’arrière-plan peut s’animer en dégradé, étoiles, vagues ou grille néon. Il s’arrête sur batterie, avec les programmes en plein écran, quand le dock est recouvert et après une minute sans activité.
 
+**Manuel :** Clic droit au centre, **Aide > Manuel…**, ou `F1` avec le dock ouvert. Il fonctionne sans internet et permet la recherche. Dans les paramètres, `F1` ouvre le chapitre correspondant.
+
 ## Couleurs et lisibilité
 
 Choisissez l’un des 36 styles sous **Paramètres > Apparence**, dont Verre Windows 11, Windows 7 Aero, Windows XP Luna et Royale, Longhorn, des classiques de Windows 3.1 à Amiga et un style façon macOS. Le mode clair ou sombre, la couleur d’accentuation et les thèmes à contraste viennent de Windows. À l’ouverture, le dock vérifie les couleurs derrière lui (en mémoire seulement, rien n’est enregistré) et place un fond derrière les textes et icônes difficiles à voir. La transparence se règle de 0 à 100 %.

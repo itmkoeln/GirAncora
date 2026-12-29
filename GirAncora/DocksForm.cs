@@ -17,7 +17,7 @@ namespace GirAncora
         private readonly ShortcutBox _key = new ShortcutBox(true) { Width = 200 };
         private readonly ComboBox _mode = new ComboBox { Width = 330, DropDownStyle = ComboBoxStyle.DropDownList };
         private readonly ListBox _rules = new ListBox { Width = 330, Height = 116, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle };
-        private readonly CheckBox _auto = new CheckBox { Text = L.T("DocksAuto"), AutoSize = true }, _wheel = new CheckBox { Text = L.T("DocksWheel"), AutoSize = true };
+        private readonly CheckBox _auto = new Toggle { Text = L.T("DocksAuto"), AutoSize = true }, _wheel = new Toggle { Text = L.T("DocksWheel"), AutoSize = true };
         private readonly Label _ruleHint = new Label { AutoSize = true, Tag = "hinweis", MaximumSize = new Size(330, 0), Margin = new Padding(3, 4, 3, 4) };
         private readonly Button _remove, _up, _down, _editRule, _removeRule;
         private readonly FlowLayoutPanel _rulePanel, _lookPanel;
@@ -226,7 +226,7 @@ namespace GirAncora
         private static readonly RuleKind[] Kinds = (RuleKind[])Enum.GetValues(typeof(RuleKind));
         private readonly DockRule _rule;
         private readonly ComboBox _kind = new ComboBox { Width = 340, DropDownStyle = ComboBoxStyle.DropDownList };
-        private readonly CheckBox _not = new CheckBox { Text = L.T("RuleNot"), AutoSize = true, Margin = new Padding(3, 10, 3, 3) };
+        private readonly CheckBox _not = new Toggle { Text = L.T("RuleNot"), AutoSize = true, Margin = new Padding(3, 10, 3, 3) };
         private readonly FlowLayoutPanel _time = Panel(), _text = Panel(), _monitors = Panel();
         private readonly MaskedTextBox _from = new MaskedTextBox("00:00") { Width = 56 }, _to = new MaskedTextBox("00:00") { Width = 56 };
         private readonly CheckBox[] _days = new CheckBox[7];
@@ -252,7 +252,7 @@ namespace GirAncora
             for (int i = 0; i < 7; i++)
             {
                 int day = (i + 1) % 7; // Woche beginnt mit Montag
-                _days[day] = new CheckBox { Text = L.Culture.DateTimeFormat.GetAbbreviatedDayName((DayOfWeek)day), AutoSize = true, Checked = (rule.Days & (1 << day)) != 0, Margin = new Padding(3, 4, 6, 0) };
+                _days[day] = new Toggle { Text = L.Culture.DateTimeFormat.GetAbbreviatedDayName((DayOfWeek)day), AutoSize = true, Checked = (rule.Days & (1 << day)) != 0, Margin = new Padding(3, 4, 6, 0) };
                 _time.Controls.Add(_days[day]);
             }
             _text.Controls.Add(_value); _text.Controls.Add(_pick);
@@ -353,7 +353,7 @@ namespace GirAncora
         private readonly TextBox _name = new TextBox { Width = 330 };
         private readonly ListView _list = new ListView { Width = 430, Height = 210, View = View.Details, FullRowSelect = true, MultiSelect = false, HideSelection = false, HeaderStyle = ColumnHeaderStyle.None };
         private readonly NumericUpDown _delay = new NumericUpDown { Minimum = 0, Maximum = 600, Width = 64, Enabled = false };
-        private readonly CheckBox _skip = new CheckBox { Text = L.T("SeqSkipRunning"), AutoSize = true };
+        private readonly CheckBox _skip = new Toggle { Text = L.T("SeqSkipRunning"), AutoSize = true };
         private readonly TextBox _icon = new TextBox { Width = 330 };
         private readonly IconLoader _icons;
         private readonly PlaceBox _place = new PlaceBox { Enabled = false };

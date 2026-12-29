@@ -1052,6 +1052,10 @@
   <data name="FeaturesIcon" xml:space="preserve"><value>Add the “{0}” icon to the dock</value></data>
   <data name="FeaturesTouch" xml:space="preserve"><value>Handle at the right edge and a bigger dock for touch</value></data>
   <data name="FeaturesMore" xml:space="preserve"><value>You will find world clock, system load, Pomodoro, countdown, shelf and more in the centre’s menu under Add.</value></data>
+  <data name="ManualMenu" xml:space="preserve"><value>Manual…</value></data>
+  <data name="ManualTitle" xml:space="preserve"><value>GirAncora – Manual</value></data>
+  <data name="ManualFind" xml:space="preserve"><value>Search the manual</value></data>
+  <data name="ManualNothing" xml:space="preserve"><value>Nothing found</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

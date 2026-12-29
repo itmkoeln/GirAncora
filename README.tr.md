@@ -163,6 +163,8 @@ Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar
 
 **Simge paketleri ve hareketli arka plan:** **Ayarlar > Görünüm** altında tüm programlar aynı tarzda simge alabilir: çizgiler, renkli ve düz, cam veya piksel. Kendi seçtiğiniz simgeler olduğu gibi kalır. Arka plan renk geçişi, yıldızlar, dalgalar veya neon ızgara olarak hareket edebilir. Pilde, tam ekran programlarda, dock örtülüyken ve bir dakika işlem yapılmadığında durur.
 
+**Kılavuz:** Ortaya sağ tıklayın, **Yardım > Kılavuz…**, veya dock açıkken `F1`. İnternet olmadan çalışır ve içinde arama yapılabilir. Ayarlarda `F1` ilgili bölümü açar.
+
 ## Renkler ve okunabilirlik
 
 **Ayarlar > Görünüm** altında 36 tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero, Windows XP Luna ile Royale, Longhorn, Windows 3.1'den Amiga'ya klasikler ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.

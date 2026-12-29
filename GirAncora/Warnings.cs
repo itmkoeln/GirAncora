@@ -171,7 +171,7 @@ namespace GirAncora
     {
         private readonly TextBox _name = new TextBox { Width = 260, MaxLength = 80 };
         private readonly DateTimePicker _day = new DateTimePicker { Width = 260, Format = DateTimePickerFormat.Long };
-        private readonly CheckBox _yearly = new CheckBox { Text = L.T("CountdownYearly"), AutoSize = true };
+        private readonly CheckBox _yearly = new Toggle { Text = L.T("CountdownYearly"), AutoSize = true };
 
         public string ItemName => _name.Text.Trim().Length > 0 ? _name.Text.Trim() : L.T("Countdown");
         public string Target => Countdown.Prefix + (_yearly.Checked ? "*-" + _day.Value.ToString("MM-dd", CultureInfo.InvariantCulture) : _day.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));

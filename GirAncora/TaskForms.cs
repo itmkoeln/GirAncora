@@ -13,7 +13,7 @@ namespace GirAncora
         private readonly ComboBox _lists = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 270, Margin = new Padding(3, 3, 6, 3) };
         private readonly TextBox _new = new TextBox { Width = 270, Margin = new Padding(3, 4, 6, 3), PlaceholderText = L.T("TaskNew") };
         private readonly FlowLayoutPanel _rows = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, Size = new Size(W, 330), Margin = new Padding(3, 6, 3, 3) };
-        private readonly CheckBox _done = new CheckBox { Text = L.T("TaskShowDone"), AutoSize = true, Margin = new Padding(3, 6, 12, 3) };
+        private readonly CheckBox _done = new Toggle { Text = L.T("TaskShowDone"), AutoSize = true, Margin = new Padding(3, 6, 12, 3) };
         private readonly Label _note = new Label { AutoSize = true, Tag = "hinweis", MaximumSize = new Size(W, 0), Margin = new Padding(3, 2, 3, 2) };
         private List<TaskList> _shown = new List<TaskList>();
         private bool _filling;
@@ -41,7 +41,7 @@ namespace GirAncora
             t.Controls.Add(new Label { Text = L.T("TaskHint"), AutoSize = true, Tag = "hinweis", MaximumSize = new Size(W, 0), Margin = new Padding(3, 0, 3, 2) });
             t.Controls.Add(_rows);
             t.Controls.Add(_note);
-            var remind = new CheckBox { Text = L.T("TaskReminders"), AutoSize = true, Checked = LocalState.Current.TaskReminders, Margin = new Padding(3, 6, 3, 3) };
+            var remind = new Toggle { Text = L.T("TaskReminders"), AutoSize = true, Checked = LocalState.Current.TaskReminders, Margin = new Padding(3, 6, 3, 3) };
             t.Controls.Add(Line(_done, remind));
             var fresh = Small(L.T("CalendarRefresh"), 110); var close = Small(L.T("Close"), 100);
             t.Controls.Add(Line(fresh, close));
@@ -136,7 +136,7 @@ namespace GirAncora
         private Control Row(TaskItem t)
         {
             string due = TaskStore.When(t) + (string.IsNullOrEmpty(t.Rule) ? "" : " ↻");
-            var check = new CheckBox { Checked = t.Done, AutoSize = false, Size = new Size(22, 30), Margin = new Padding(3, 0, 0, 0), AccessibleName = t.Title };
+            var check = new Toggle { Checked = t.Done, AutoSize = false, Size = new Size(22, 30), Margin = new Padding(3, 0, 0, 0), AccessibleName = t.Title };
             var title = new Button { Text = t.Title, TextAlign = ContentAlignment.MiddleLeft, Size = new Size(due.Length > 0 ? 236 : 362, 30), Margin = Padding.Empty, UseMnemonic = false, AutoEllipsis = true, AccessibleName = L.T("TaskEdit") + ": " + t.Title + (due.Length > 0 ? ", " + due : "") };
             if (t.Done) title.Font = new Font(Font, FontStyle.Strikeout);
             check.Click += async (s, e) => { check.Enabled = false; Report(await TaskStore.Toggle(t)); };
@@ -228,7 +228,7 @@ namespace GirAncora
     {
         private static readonly string[] Rules = { null, "FREQ=DAILY", "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", "FREQ=WEEKLY", "FREQ=WEEKLY;INTERVAL=2", "FREQ=MONTHLY", "FREQ=YEARLY" };
         private readonly TextBox _title = new TextBox { Width = 320 };
-        private readonly CheckBox _due = new CheckBox { Text = L.T("TaskDue"), AutoSize = true }, _time = new CheckBox { Text = L.T("TaskTime"), AutoSize = true, Margin = new Padding(12, 3, 3, 3) };
+        private readonly CheckBox _due = new Toggle { Text = L.T("TaskDue"), AutoSize = true }, _time = new Toggle { Text = L.T("TaskTime"), AutoSize = true, Margin = new Padding(12, 3, 3, 3) };
         private readonly DateTimePicker _date = new DateTimePicker { Format = DateTimePickerFormat.Short, Width = 120 };
         private readonly NumericUpDown _hour = new NumericUpDown { Maximum = 23, Width = 46 }, _minute = new NumericUpDown { Maximum = 59, Increment = 5, Width = 46 };
         private readonly ComboBox _repeat = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 200 };

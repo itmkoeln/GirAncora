@@ -163,6 +163,8 @@ I punti mostrano quali programmi sono in esecuzione. In **Impostazioni > Extra**
 
 **Pacchetti di icone e sfondo animato:** In **Impostazioni > Aspetto** tutti i programmi possono avere icone uniformi: linee, colorate e piatte, vetro o pixel. Le icone che hai scelto tu restano come sono. Lo sfondo può muoversi come sfumatura, stelle, onde o griglia al neon. Si ferma con la batteria, con i programmi a schermo intero, quando il dock è coperto e dopo un minuto senza attività.
 
+**Manuale:** Clic destro sul centro, **Aiuto > Manuale…**, oppure `F1` con il dock aperto. Funziona senza internet e si può cercare al suo interno. Nelle impostazioni, `F1` apre il capitolo giusto.
+
 ## Colori e leggibilità
 
 In **Impostazioni > Aspetto** scegli uno dei 36 design, tra cui vetro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, classici da Windows 3.1 ad Amiga e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.

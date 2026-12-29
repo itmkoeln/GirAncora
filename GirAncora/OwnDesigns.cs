@@ -238,7 +238,7 @@ namespace GirAncora
                 Show2();
             };
 
-            var keep = new CheckBox { Text = L.T("OwnDesignBaseEdge"), AutoSize = true, Checked = design.BaseEdge, Margin = new Padding(3, 10, 3, 3) };
+            var keep = new Toggle { Text = L.T("OwnDesignBaseEdge"), AutoSize = true, Checked = design.BaseEdge, Margin = new Padding(3, 10, 3, 3) };
             Add(null, keep);
             var border = new NumericUpDown { Minimum = 0, Maximum = 12, Value = design.Border, Width = 70 };
             border.ValueChanged += (s, e) => { design.Border = (int)border.Value; Show2(); };

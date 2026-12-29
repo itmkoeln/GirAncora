@@ -10,7 +10,7 @@
     <ApplicationIcon>GirAncora.ico</ApplicationIcon>
     <AssemblyName>GirAncora</AssemblyName>
     <RootNamespace>GirAncora</RootNamespace>
-    <Version>1.35.1</Version>
+    <Version>1.36.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>GirAncora</Product>
@@ -28,6 +28,20 @@
     <EmbeddedResource Include="GirAncora.ico" LogicalName="GirAncora.ico" />
     <EmbeddedResource Include="..\Grafik\GirAncora.png" LogicalName="GirAncora.png" />
     <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
+    <EmbeddedResource Include="..\Handbuch\de.md" LogicalName="Handbuch/de" WithCulture="false" />
+    <EmbeddedResource Include="..\README.md" LogicalName="Readme/de" WithCulture="false" />
+    <EmbeddedResource Include="..\Handbuch\en.md" LogicalName="Handbuch/en" WithCulture="false" />
+    <EmbeddedResource Include="..\README.en.md" LogicalName="Readme/en" WithCulture="false" />
+    <EmbeddedResource Include="..\Handbuch\es.md" LogicalName="Handbuch/es" WithCulture="false" />
+    <EmbeddedResource Include="..\README.es.md" LogicalName="Readme/es" WithCulture="false" />
+    <EmbeddedResource Include="..\Handbuch\fr.md" LogicalName="Handbuch/fr" WithCulture="false" />
+    <EmbeddedResource Include="..\README.fr.md" LogicalName="Readme/fr" WithCulture="false" />
+    <EmbeddedResource Include="..\Handbuch\it.md" LogicalName="Handbuch/it" WithCulture="false" />
+    <EmbeddedResource Include="..\README.it.md" LogicalName="Readme/it" WithCulture="false" />
+    <EmbeddedResource Include="..\Handbuch\pt.md" LogicalName="Handbuch/pt" WithCulture="false" />
+    <EmbeddedResource Include="..\README.pt.md" LogicalName="Readme/pt" WithCulture="false" />
+    <EmbeddedResource Include="..\Handbuch\tr.md" LogicalName="Handbuch/tr" WithCulture="false" />
+    <EmbeddedResource Include="..\README.tr.md" LogicalName="Readme/tr" WithCulture="false" />
     <EmbeddedResource Include="Orte.txt.gz" LogicalName="Orte.txt.gz" />
     <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::UtcNow.ToString(`yyyy.MM.dd`))" />
     <EmbeddedResource Update="Texte\Strings*.resx" LogicalName="GirAncora.%(Filename).resources" />

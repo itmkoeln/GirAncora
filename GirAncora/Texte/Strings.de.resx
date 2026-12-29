@@ -1052,6 +1052,10 @@
   <data name="FeaturesIcon" xml:space="preserve"><value>Symbol „{0}“ ins Dock legen</value></data>
   <data name="FeaturesTouch" xml:space="preserve"><value>Griff am rechten Rand und größeres Dock für die Fingerbedienung</value></data>
   <data name="FeaturesMore" xml:space="preserve"><value>Weltuhr, Auslastung, Pomodoro, Countdown, Ablagefach und mehr findest du im Menü der Mitte unter Hinzufügen.</value></data>
+  <data name="ManualMenu" xml:space="preserve"><value>Handbuch…</value></data>
+  <data name="ManualTitle" xml:space="preserve"><value>GirAncora – Handbuch</value></data>
+  <data name="ManualFind" xml:space="preserve"><value>Im Handbuch suchen</value></data>
+  <data name="ManualNothing" xml:space="preserve"><value>Nichts gefunden</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

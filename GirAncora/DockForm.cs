@@ -3051,6 +3051,7 @@ namespace GirAncora
             if (action == null)
             {
                 // Zweitbelegung, solange der Benutzer diese Tasten nicht selbst vergeben hat
+                if (keyData == Keys.F1) { ManualForm.Open(); return true; }
                 if (keyData == Keys.Up) action = DockAction.RotateLeft;
                 else if (keyData == Keys.Down) action = DockAction.RotateRight;
                 else if (keyData == Keys.Back && _path.Count > 1) action = DockAction.Back;
@@ -3484,6 +3485,7 @@ namespace GirAncora
             if (!Managed) AddEntry(L.T("HistoryMenu"), ShowHistory);
             AddHiddenItemEntries();
             ToolStripItemCollection help = AddSubmenu(L.T("HelpMenu")).DropDownItems;
+            help.Add(Entry(L.T("ManualMenu"), () => ManualForm.Open()));
             help.Add(Entry(L.T("AboutMenu"), () => ShowAbout(false)));
             help.Add(Entry(L.T("ReportMenu"), () => RunDialog(() => { using (var form = new ReportForm(S)) form.ShowDialog(this); })));
             help.Add(Entry(L.T("NewsMenu"), () => ShowAbout(true)));

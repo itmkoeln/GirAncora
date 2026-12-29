@@ -163,6 +163,8 @@ Los puntos muestran qué programas están abiertos. En **Configuración > Extras
 
 **Paquetes de iconos y fondo animado:** En **Configuración > Apariencia** todos los programas pueden tener iconos uniformes: líneas, de colores y planos, cristal o píxeles. Los iconos que has elegido tú se quedan como están. El fondo puede moverse como degradado, estrellas, olas o cuadrícula de neón. Se detiene con batería, con programas a pantalla completa, cuando el dock está tapado y tras un minuto sin actividad.
 
+**Manual:** Clic derecho en el centro, **Ayuda > Manual…**, o `F1` con el dock abierto. Funciona sin internet y se puede buscar en él. En la configuración, `F1` abre el capítulo correspondiente.
+
 ## Colores y legibilidad
 
 En **Configuración > Apariencia** eliges uno de los 36 diseños, entre ellos cristal Windows 11, Windows 7 Aero, Windows XP Luna y Royale, Longhorn, clásicos de Windows 3.1 a Amiga y uno como macOS. El modo claro/oscuro, el color de énfasis y los temas de contraste vienen de Windows. Al abrirse, el dock comprueba los colores del fondo (solo en memoria, no se guarda nada) y pone una base detrás de los textos e iconos difíciles de ver. La transparencia se ajusta de 0 a 100 %.

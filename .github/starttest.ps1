@@ -139,13 +139,13 @@ function Fenster($titel) {
     $f
 }
 # Menü über der Dockmitte öffnen; $eintrag zählt ab 0, Trennlinien nicht mitgezählt
-# 60 bis 69: Untermenü Hilfe
+# 59 bis 69: Untermenü Hilfe, 59 = Handbuch
 function Menue([int]$eintrag = -1) {
-    if ($eintrag -ge 3 -and $eintrag -lt 60) { $eintrag++ } # Fensterlayouts
+    if ($eintrag -ge 3 -and $eintrag -lt 59) { $eintrag++ } # Fensterlayouts
     [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep -Milliseconds 400
     [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1
     if ($eintrag -ge 0) {
-        [System.Windows.Forms.SendKeys]::SendWait($(if ($eintrag -ge 60) { '{END}{UP}{UP}{RIGHT}' + '{DOWN}' * ($eintrag - 60) } elseif ($eintrag) { '{HOME}' + '{DOWN}' * $eintrag } else { '{HOME}{RIGHT}' })); Start-Sleep -Milliseconds 300 # 0 = Hinzufügen > Installierte App
+        [System.Windows.Forms.SendKeys]::SendWait($(if ($eintrag -ge 59) { '{END}{UP}{UP}{RIGHT}' + '{DOWN}' * ($eintrag - 59) } elseif ($eintrag) { '{HOME}' + '{DOWN}' * $eintrag } else { '{HOME}{RIGHT}' })); Start-Sleep -Milliseconds 300 # 0 = Hinzufügen > Installierte App
         [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 3
     }
 }
@@ -1161,6 +1161,23 @@ Beenden; Starten; Hier | Out-Null; Druecken 'Projekte'; $n = Hier; $i = [array]:
     Druecken 'Neu'; $n = Hier; Bild 'ring-2-projekt'; InsLog 'ring-2-projekt'; Write-Host "Projekt: $($n -join ' | ')"; if ($n -notcontains 'App.sln' -or $n -notcontains 'github.com' -or $n -notcontains 'Explorer') { Mangel "Die Wege ins Projekt fehlen: $($n -join ' | ')" } else { Write-Host 'OK: Projekte' } }
 Beenden; Starten; Hier | Out-Null; Druecken 'Zeichen'; Start-Sleep 3; Get-Process charmap -ErrorAction Ignore | Stop-Process -Force; Hier | Out-Null; Druecken 'Meist'; $n = Hier; if ($n -notcontains 'Zeichen') { Bild 'ring-3-meist'; InsLog 'ring-3-meist'; Mangel "Meistbenutzt zählt nicht: $($n -join ' | ')" } else { Write-Host 'OK: Meistbenutzt' }
 Beenden; Remove-Item (Join-Path $env:LOCALAPPDATA 'Vivaldi'), $fuchs, $projekte -Recurse -Force -ErrorAction Ignore
+
+# Handbuch: aus dem Menü, Suche, F1 in den Einstellungen; alle Sprachen haben alle Kapitel
+Lokal ''; Remove-Item (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore
+foreach ($sprache in 'de', 'en', 'es', 'fr', 'it', 'pt', 'tr') {
+    Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>$sprache</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$zeug</Children></Root></GirAncora>" -Encoding utf8
+    Starten; Menue 59; $h = Fenster (Text $sprache 'ManualTitle'); $w = [Windows.Automation.AutomationElement]::FromHandle($h)
+    $kapitel = $w.FindAll('Descendants', (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::ListItem))).Count
+    if ($kapitel -ne 25) { Bild "handbuch-$sprache"; InsLog "handbuch-$sprache"; Mangel "Das Handbuch ($sprache) hat $kapitel statt 25 Kapitel." } else { Write-Host "OK: Handbuch $sprache" }
+    if ($sprache -eq 'de') {
+        Pruefen 'handbuch-1'; InsLog 'handbuch-1'; [System.Windows.Forms.SendKeys]::SendWait('^f'); Start-Sleep 1; [System.Windows.Forms.SendKeys]::SendWait('stift'); Start-Sleep 2; Bild 'handbuch-2-suche'; InsLog 'handbuch-2-suche'
+        $gefunden = $w.FindAll('Descendants', (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::ListItem))).Count
+        if ($gefunden -lt 1 -or $gefunden -ge 25) { Mangel "Die Suche im Handbuch filtert nicht ($gefunden)." } else { Write-Host "OK: Suche im Handbuch ($gefunden Kapitel)" }
+        Zu; Zu
+        Menue 4; Fenster (Text 'de' 'SettingsTitle') | Out-Null; [System.Windows.Forms.SendKeys]::SendWait('{F1}'); Start-Sleep 3; Fenster (Text 'de' 'ManualTitle') | Out-Null; Bild 'handbuch-3-f1'; InsLog 'handbuch-3-f1'; Write-Host 'OK: F1 in den Einstellungen'
+    }
+    Beenden
+}
 
 # Laufwerke: eingehängtes Abbild als USB-Ersatz, Netzlaufwerk, Freigabe, Ausgeblendete, Auswerfen mit und ohne Blockade
 $abbild = Join-Path $env:TEMP 'girancora-test.vhdx'; Remove-Item $abbild -Force -ErrorAction Ignore

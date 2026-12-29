@@ -1052,6 +1052,10 @@
   <data name="FeaturesIcon" xml:space="preserve"><value>“{0}” simgesini dock’a ekle</value></data>
   <data name="FeaturesTouch" xml:space="preserve"><value>Sağ kenarda tutamaç ve dokunma için daha büyük dock</value></data>
   <data name="FeaturesMore" xml:space="preserve"><value>Dünya saati, sistem yükü, Pomodoro, geri sayım, raf ve daha fazlası ortadaki menüde Ekle altında.</value></data>
+  <data name="ManualMenu" xml:space="preserve"><value>Kılavuz…</value></data>
+  <data name="ManualTitle" xml:space="preserve"><value>GirAncora – Kılavuz</value></data>
+  <data name="ManualFind" xml:space="preserve"><value>Kılavuzda ara</value></data>
+  <data name="ManualNothing" xml:space="preserve"><value>Sonuç yok</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

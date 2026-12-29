@@ -318,7 +318,7 @@ namespace GirAncora
     {
         private readonly WindowLayout _layout;
         private readonly ComboBox _monitors = new ComboBox { Width = 380, DropDownStyle = ComboBoxStyle.DropDownList }, _dock = new ComboBox { Width = 380, DropDownStyle = ComboBoxStyle.DropDownList };
-        private readonly CheckBox _timed = new CheckBox { Text = L.T("LayoutTimed"), AutoSize = true }, _start = new CheckBox { Text = L.T("LayoutAutoStart"), AutoSize = true, Margin = new Padding(3, 14, 3, 0) };
+        private readonly CheckBox _timed = new Toggle { Text = L.T("LayoutTimed"), AutoSize = true }, _start = new Toggle { Text = L.T("LayoutAutoStart"), AutoSize = true, Margin = new Padding(3, 14, 3, 0) };
         private readonly MaskedTextBox _time = new MaskedTextBox("00:00") { Width = 56 };
         private readonly CheckBox[] _days = new CheckBox[7];
         private readonly List<string> _profiles, _docks;
@@ -351,7 +351,7 @@ namespace GirAncora
             for (int i = 0; i < 7; i++)
             {
                 int day = (i + 1) % 7; // Woche beginnt mit Montag
-                _days[day] = new CheckBox { Text = L.Culture.DateTimeFormat.GetAbbreviatedDayName((DayOfWeek)day), AutoSize = true, Checked = (layout.Days & (1 << day)) != 0, Margin = new Padding(3, 4, 6, 0) };
+                _days[day] = new Toggle { Text = L.Culture.DateTimeFormat.GetAbbreviatedDayName((DayOfWeek)day), AutoSize = true, Checked = (layout.Days & (1 << day)) != 0, Margin = new Padding(3, 4, 6, 0) };
                 days.Controls.Add(_days[day]);
             }
             t.Controls.Add(days);
