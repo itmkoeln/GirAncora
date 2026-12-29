@@ -26,6 +26,22 @@ namespace GirAncora
         /// <summary>Nur bei Time: Bit 0 = Sonntag bis Bit 6 = Samstag, wie DayOfWeek.</summary>
         [XmlAttribute, DefaultValue(0x7F)] public int Days { get; set; } = 0x7F;
 
+        /// <summary>Anschluss an die vorige Bedingung.</summary>
+        [XmlAttribute, DefaultValue(RuleJoin.Auto)] public RuleJoin Join { get; set; }
+
+        /// <summary>Und bindet stärker als oder. Ohne Bedingung trifft nichts zu.</summary>
+        internal static bool Hold(IReadOnlyList<DockRule> rules, bool all, Surroundings now)
+        {
+            bool block = rules.Count > 0;
+            for (int i = 0; i < rules.Count; i++)
+            {
+                bool or = i > 0 && (rules[i].Join == RuleJoin.Or || rules[i].Join == RuleJoin.Auto && !all);
+                if (or) { if (block) return true; block = true; }
+                block = block && rules[i].Matches(now);
+            }
+            return block;
+        }
+
         public DockRule Clone() { return (DockRule)MemberwiseClone(); }
 
         public bool Matches(Surroundings now) { return Holds(now) != Not; }
@@ -103,7 +119,7 @@ namespace GirAncora
 
         public bool Matches(Surroundings now)
         {
-            return Rules.Count > 0 && (All ? Rules.All(r => r.Matches(now)) : Rules.Any(r => r.Matches(now)));
+            return DockRule.Hold(Rules, All, now);
         }
     }
 
@@ -157,14 +173,17 @@ namespace GirAncora
                 bool docks = config.Settings.AutoSwitch && pages.Any(p => p.Rules.Count > 0);
                 if (items.Count == 0) ItemRules.Decide(items, null);
                 if (!docks) _last = null;
-                if (!docks && items.Count == 0) return;
-                List<RuleKind> kinds = pages.SelectMany(p => p.Rules).Concat(items.SelectMany(i => i.Rules.ToArray())).Select(r => r.Kind).Distinct().ToList();
+                AutoRule[] auto = AutoRules.Active();
+                if (auto.Length == 0) AutoRules.Decide(auto, null);
+                if (!docks && items.Count == 0 && auto.Length == 0) return;
+                List<RuleKind> kinds = pages.SelectMany(p => p.Rules).Concat(items.SelectMany(i => i.Rules.ToArray())).Concat(auto.SelectMany(a => a.Rules.ToArray())).Select(r => r.Kind).Distinct().ToList();
                 var now = new Surroundings { Monitors = Screen.AllScreens.Length, RemoteDesktop = SystemInformation.TerminalServerSession };
                 if (kinds.Contains(RuleKind.Battery)) now.Battery = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Offline;
                 if (kinds.Contains(RuleKind.Desktop) && VirtualDesktops.Now is VirtualDesktops.Desktop here) { now.Desktop = here.Name; now.DesktopNumber = here.Index + 1; }
                 if (kinds.Contains(RuleKind.Network)) now.Networks = Networks.Connected();
                 if (kinds.Contains(RuleKind.Program)) now.Program = _program = AppWindows.ForegroundProgram() ?? _program;
                 if (items.Count > 0) ItemRules.Decide(items, now);
+                if (auto.Length > 0) AutoRules.Decide(auto, now);
                 if (!docks) return;
                 string id = pages.FirstOrDefault(p => p.Matches(now))?.Id ?? config.DefaultId;
                 if (id == _last) return;

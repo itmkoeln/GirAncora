@@ -1809,4 +1809,28 @@
   <data name="MiniFull" xml:space="preserve"><value>In het minidock is maar plaats voor {0} pictogrammen.</value></data>
   <data name="MiniHide" xml:space="preserve"><value>Minidock verbergen</value></data>
   <data name="MiniShow" xml:space="preserve"><value>In het minidock tonen</value></data>
+  <data name="RulesMixed" xml:space="preserve"><value>zelf combineren (en/of)</value></data>
+  <data name="RuleAnd" xml:space="preserve"><value>en</value></data>
+  <data name="RuleOr" xml:space="preserve"><value>of</value></data>
+  <data name="AutoRules" xml:space="preserve"><value>Regels</value></data>
+  <data name="AutoRuleNew" xml:space="preserve"><value>Nieuwe regel</value></data>
+  <data name="AutoRuleName" xml:space="preserve"><value>Regel {0}</value></data>
+  <data name="AutoRuleOn" xml:space="preserve"><value>Ingeschakeld</value></data>
+  <data name="AutoRuleWhen" xml:space="preserve"><value>Als</value></data>
+  <data name="AutoRuleThen" xml:space="preserve"><value>Dan</value></data>
+  <data name="AutoRulesHint" xml:space="preserve"><value>Stilte geldt zolang de regel klopt. Reeksen en indelingen worden alleen voorgesteld: ze beginnen als je op de melding klikt. Regels gelden alleen voor deze pc.</value></data>
+  <data name="AutoDoQuiet" xml:space="preserve"><value>Niet storen zolang het klopt</value></data>
+  <data name="AutoDoLayout" xml:space="preserve"><value>Indeling</value></data>
+  <data name="AutoRuleIncomplete" xml:space="preserve"><value>De regel “{0}” mist nog een voorwaarde of iets om te doen.</value></data>
+  <data name="AutoOfferLayout" xml:space="preserve"><value>Indeling “{0}” toepassen? Klik hier.</value></data>
+  <data name="AutoOfferSequence" xml:space="preserve"><value>Reeks “{0}” starten? Klik hier.</value></data>
+  <data name="QuietByRule" xml:space="preserve"><value>Regel: {0}</value></data>
+  <data name="RecordMenu" xml:space="preserve"><value>Reeks opnemen…</value></data>
+  <data name="RecordTitle" xml:space="preserve"><value>Reeks opnemen</value></data>
+  <data name="RecordHint" xml:space="preserve"><value>Start nu je programma’s na elkaar en zet de vensters op hun plek. Alleen programma’s en vensterplaatsen worden onthouden, geen toetsen, bestanden of websites. Wat al open was, telt niet.</value></data>
+  <data name="RecordMissed" xml:space="preserve"><value>Een programma met hogere rechten is niet te herkennen</value></data>
+  <data name="RecordDone" xml:space="preserve"><value>Klaar</value></data>
+  <data name="RecordPauses" xml:space="preserve"><value>Tussen de programma’s zaten pauzes. Moeten die bij de reeks horen?</value></data>
+  <data name="RecordNoPauses" xml:space="preserve"><value>Zonder pauzes</value></data>
+  <data name="RecordWithPauses" xml:space="preserve"><value>Met pauzes</value></data>
 </root>

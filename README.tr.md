@@ -54,6 +54,12 @@ Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenileri
 
 Bir simgenin hep görünmesi gerekmez: **sağ tıkla > Yalnızca şu durumda göster…** onu saate, ağa, programa, monitörlere ve daha fazlasına bağlar. Gizlenenleri merkeze sağ tıklayarak bulursun. Belirli bir USB sürücüsünü taktığında bir sıra kendiliğinden başlayabilir (sürücüye sağ tıkla).
 
+**Kaydetme:** **Ekle** > **Dizi kaydet**, hangi programları sırayla başlattığını ve pencerelerinin nerede durduğunu hatırlar. Sonunda aradaki duraklamaların diziye girip girmeyeceğine sen karar verirsin. Tuşlar, dosyalar ve web siteleri kaydedilmez.
+
+**Koşulları birleştirme:** Dock, simge ve kurallarda “**kendin birleştir (ve/veya)**” seç ve her koşulun “ve” ile mi “veya” ile mi bağlanacağını belirle. Önce “ve” geçerlidir: Ofis ağı ve pazartesiden cumaya, veya üç monitör.
+
+**Kurallar:** **Dock'lar** > **Kurallar** altında bir kural, geçerli olduğu sürece “Rahatsız etme”yi açar ya da bir dizi veya pencere düzeni önerir. Bildirime tıklamadan hiçbir şey başlamaz.
+
 ## Birden çok monitör
 
 **Ayarlar > Yerleşim > Monitörler** altında serbestçe taşınan tek dock, her monitörde bir dock veya yalnızca seçilen monitörlerde dock arasında seçim yaparsınız. Her monitör için dock'u seçersiniz: her yerde aynısı veya farklıları. Ortaya sağ tıklayıp **Dock'lar** altında yeni dock oluşturun.

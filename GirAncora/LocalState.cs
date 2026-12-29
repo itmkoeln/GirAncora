@@ -32,6 +32,8 @@ namespace GirAncora
         public System.Collections.Generic.List<string> MonitorsSeen { get; set; } = new System.Collections.Generic.List<string>();
         /// <summary>Gespeicherte Anordnungen der Fenster.</summary>
         public System.Collections.Generic.List<WindowLayout> Layouts { get; set; } = new System.Collections.Generic.List<WindowLayout>();
+        /// <summary>"Wenn … dann …"; je PC wie die Layouts.</summary>
+        public System.Collections.Generic.List<AutoRule> AutoRules { get; set; } = new System.Collections.Generic.List<AutoRule>();
         public System.Collections.Generic.List<SearchUse> SearchUses { get; set; } = new System.Collections.Generic.List<SearchUse>();
         /// <summary>Starts über GirAncora für den Ring "Meistbenutzt".</summary>
         public System.Collections.Generic.List<ItemUse> ItemUses { get; set; } = new System.Collections.Generic.List<ItemUse>();

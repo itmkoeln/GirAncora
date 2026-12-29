@@ -1809,4 +1809,28 @@
   <data name="MiniFull" xml:space="preserve"><value>У міні-доку є місце лише для {0} значків.</value></data>
   <data name="MiniHide" xml:space="preserve"><value>Сховати міні-док</value></data>
   <data name="MiniShow" xml:space="preserve"><value>Показати в міні-доку</value></data>
+  <data name="RulesMixed" xml:space="preserve"><value>поєднати самостійно (і/або)</value></data>
+  <data name="RuleAnd" xml:space="preserve"><value>і</value></data>
+  <data name="RuleOr" xml:space="preserve"><value>або</value></data>
+  <data name="AutoRules" xml:space="preserve"><value>Правила</value></data>
+  <data name="AutoRuleNew" xml:space="preserve"><value>Нове правило</value></data>
+  <data name="AutoRuleName" xml:space="preserve"><value>Правило {0}</value></data>
+  <data name="AutoRuleOn" xml:space="preserve"><value>Увімкнено</value></data>
+  <data name="AutoRuleWhen" xml:space="preserve"><value>Коли</value></data>
+  <data name="AutoRuleThen" xml:space="preserve"><value>Тоді</value></data>
+  <data name="AutoRulesHint" xml:space="preserve"><value>Тиша діє, доки правило виконується. Послідовності та розкладки лише пропонуються: вони починаються, коли ти клацнеш сповіщення. Правила діють лише на цьому ПК.</value></data>
+  <data name="AutoDoQuiet" xml:space="preserve"><value>Не турбувати, доки виконується</value></data>
+  <data name="AutoDoLayout" xml:space="preserve"><value>Розкладка</value></data>
+  <data name="AutoRuleIncomplete" xml:space="preserve"><value>Правилу «{0}» бракує умови або дії.</value></data>
+  <data name="AutoOfferLayout" xml:space="preserve"><value>Застосувати розкладку «{0}»? Клацни тут.</value></data>
+  <data name="AutoOfferSequence" xml:space="preserve"><value>Запустити послідовність «{0}»? Клацни тут.</value></data>
+  <data name="QuietByRule" xml:space="preserve"><value>Правило: {0}</value></data>
+  <data name="RecordMenu" xml:space="preserve"><value>Записати послідовність…</value></data>
+  <data name="RecordTitle" xml:space="preserve"><value>Записати послідовність</value></data>
+  <data name="RecordHint" xml:space="preserve"><value>Запускай тепер програми по черзі та став вікна на місце. Запам’ятовуються лише програми й місця вікон, без клавіш, файлів і вебсайтів. Те, що вже було відкрито, не рахується.</value></data>
+  <data name="RecordMissed" xml:space="preserve"><value>Програму з вищими правами неможливо розпізнати</value></data>
+  <data name="RecordDone" xml:space="preserve"><value>Готово</value></data>
+  <data name="RecordPauses" xml:space="preserve"><value>Між програмами були паузи. Додати їх до послідовності?</value></data>
+  <data name="RecordNoPauses" xml:space="preserve"><value>Без пауз</value></data>
+  <data name="RecordWithPauses" xml:space="preserve"><value>З паузами</value></data>
 </root>

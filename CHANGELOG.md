@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.58.0 (2026-12-30, intern)
+
+- Neu: Abläufe aufzeichnen; GirAncora merkt sich gestartete Programme und Fensterplätze, auf Wunsch mit Pausen / New: record sequences; GirAncora remembers started programs and window places, with pauses if you like
+- Neu: Bedingungen lassen sich mit „und“ und „oder“ mischen, für Docks, Symbole und Regeln / New: conditions can be mixed with “and” and “or”, for docks, icons and rules
+- Neu: Regeln schalten „Nicht stören“ ein oder schlagen einen Ablauf oder ein Fensterlayout vor; gestartet wird erst nach einem Klick / New: rules turn on “Do not disturb” or suggest a sequence or window layout; nothing starts without a click
+
 ## 1.57.0 (2026-12-29, intern)
 
 - Neu: Mini-Dock, ein kleiner Kreis am Bildschirmrand mit bis zu fünf Symbolen; die Mitte öffnet das große Dock daneben, Ziehen verschiebt ihn an jeden Rand und Monitor / New: mini dock, a small circle at the edge of the screen with up to five icons; its center opens the large dock next to it, drag it to any edge and monitor

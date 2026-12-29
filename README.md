@@ -54,6 +54,12 @@ Rechtsklick auf die Mitte: Unter **Docks** legst du weitere an, zum Beispiel fü
 
 Ein Symbol muss nicht immer da sein: **Rechtsklick > Nur anzeigen, wenn…** bindet es an Zeit, Netzwerk, Programm, Monitore und mehr. Ausgeblendetes findest du mit einem Rechtsklick auf die Mitte. Ein Ablauf kann von selbst starten, sobald du ein bestimmtes USB-Laufwerk einsteckst (Rechtsklick auf das Laufwerk).
 
+**Aufzeichnen:** **Hinzufügen** > **Ablauf aufzeichnen** merkt sich, welche Programme du der Reihe nach startest und wo ihre Fenster liegen. Am Ende entscheidest du, ob die Pausen dazwischen zum Ablauf gehören. Tasten, Dateien und Webseiten werden nicht aufgezeichnet.
+
+**Bedingungen verbinden:** Bei Docks, Symbolen und Regeln wählst du „**selbst verbinden (und/oder)**“ und legst für jede Bedingung fest, ob sie mit „und“ oder „oder“ anschließt. „Und“ gilt zuerst: Netzwerk Büro und Montag bis Freitag, oder drei Monitore.
+
+**Regeln:** Unter **Docks** > **Regeln** schaltet eine Regel „Nicht stören“ ein, solange sie zutrifft, oder schlägt einen Ablauf oder ein Fensterlayout vor. Gestartet wird erst, wenn du auf den Hinweis klickst.
+
 ## Mehrere Monitore
 
 Unter **Einstellungen > Anordnung > Monitore** legst du fest, ob ein Dock frei beweglich ist, auf jedem Monitor eines liegt oder nur auf ausgewählten. Je Monitor wählst du das Dock: überall dasselbe oder verschiedene. Weitere Docks legst du per Rechtsklick auf die Mitte unter **Docks** an.

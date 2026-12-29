@@ -1809,4 +1809,28 @@
   <data name="MiniFull" xml:space="preserve"><value>Minidockan har bara plats för {0} ikoner.</value></data>
   <data name="MiniHide" xml:space="preserve"><value>Dölj minidockan</value></data>
   <data name="MiniShow" xml:space="preserve"><value>Visa i minidockan</value></data>
+  <data name="RulesMixed" xml:space="preserve"><value>kombinera själv (och/eller)</value></data>
+  <data name="RuleAnd" xml:space="preserve"><value>och</value></data>
+  <data name="RuleOr" xml:space="preserve"><value>eller</value></data>
+  <data name="AutoRules" xml:space="preserve"><value>Regler</value></data>
+  <data name="AutoRuleNew" xml:space="preserve"><value>Ny regel</value></data>
+  <data name="AutoRuleName" xml:space="preserve"><value>Regel {0}</value></data>
+  <data name="AutoRuleOn" xml:space="preserve"><value>Påslagen</value></data>
+  <data name="AutoRuleWhen" xml:space="preserve"><value>När</value></data>
+  <data name="AutoRuleThen" xml:space="preserve"><value>Då</value></data>
+  <data name="AutoRulesHint" xml:space="preserve"><value>Tystnad gäller så länge regeln stämmer. Sekvenser och layouter föreslås bara: de börjar när du klickar på meddelandet. Regler gäller bara den här datorn.</value></data>
+  <data name="AutoDoQuiet" xml:space="preserve"><value>Stör ej så länge det stämmer</value></data>
+  <data name="AutoDoLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="AutoRuleIncomplete" xml:space="preserve"><value>Regeln ”{0}” saknar ett villkor eller något att göra.</value></data>
+  <data name="AutoOfferLayout" xml:space="preserve"><value>Använda layouten ”{0}”? Klicka här.</value></data>
+  <data name="AutoOfferSequence" xml:space="preserve"><value>Starta sekvensen ”{0}”? Klicka här.</value></data>
+  <data name="QuietByRule" xml:space="preserve"><value>Regel: {0}</value></data>
+  <data name="RecordMenu" xml:space="preserve"><value>Spela in sekvens…</value></data>
+  <data name="RecordTitle" xml:space="preserve"><value>Spela in sekvens</value></data>
+  <data name="RecordHint" xml:space="preserve"><value>Starta nu dina program i tur och ordning och flytta fönstren till rätt plats. Bara program och fönsterplatser sparas, inga tangenter, filer eller webbplatser. Det som redan var öppet räknas inte.</value></data>
+  <data name="RecordMissed" xml:space="preserve"><value>Ett program med högre behörighet går inte att känna igen</value></data>
+  <data name="RecordDone" xml:space="preserve"><value>Klar</value></data>
+  <data name="RecordPauses" xml:space="preserve"><value>Det var pauser mellan programmen. Ska de ingå i sekvensen?</value></data>
+  <data name="RecordNoPauses" xml:space="preserve"><value>Utan pauser</value></data>
+  <data name="RecordWithPauses" xml:space="preserve"><value>Med pauser</value></data>
 </root>

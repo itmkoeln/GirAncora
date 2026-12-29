@@ -504,6 +504,23 @@ Fenster (Text 'de' 'SysShutdown') | Out-Null; Zu
 Write-Host 'OK: Rückfrage vor dem Herunterfahren'
 Beenden
 
+# Bedingungen mischen: falsch und wahr oder wahr = wahr; wahr und falsch = falsch. Regel schlägt den Ablauf vor, der Klick startet ihn.
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+Lokal '<AutoRules><AutoRule Name="Regeltest" Do="Sequence" What="abl1"><When Kind="FileExists" Value="C:\gibtsnicht" /><When Kind="FileExists" Value="C:\Windows" Join="Or" /></AutoRule><AutoRule Name="Nie" Do="Sequence" What="abl1"><When Kind="FileExists" Value="C:\Windows" /><When Kind="FileExists" Value="C:\gibtsnicht" Join="And" /></AutoRule></AutoRules>'
+$misch = (Seite 'nein' 'Nein' '' '<DockRule Kind="FileExists" Value="C:\Windows" /><DockRule Kind="FileExists" Value="C:\gibtsnicht" Join="And" />' $notiz) + (Seite 'ja' 'Ja' '' '<DockRule Kind="FileExists" Value="C:\gibtsnicht" /><DockRule Kind="FileExists" Value="C:\Windows" Join="And" /><DockRule Kind="Monitors" Value="1" Join="Or" />' $notiz)
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language><OwnNotices>true</OwnNotices></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$($ablauf.Replace('Name="Ablauftest"', 'Name="Ablauftest" Uid="abl1"'))</Children></Root><Docks>$misch</Docks></GirAncora>" -Encoding utf8
+Starten; Start-Sleep 6; DockIst 'ja' 'Bedingungen mit und/oder'
+$toast = [IntPtr]::Zero; foreach ($i in 1..10) { $toast = [Test.Maus]::FindWindow([NullString]::Value, 'Regeltest'); if ($toast -ne [IntPtr]::Zero) { break }; Start-Sleep 1 }
+Bild 'regel-1-vorschlag'; InsLog 'regel-1-vorschlag'
+if ($toast -eq [IntPtr]::Zero) { Mangel 'Die Regel schlägt den Ablauf nicht vor.' } else {
+    if (@(Get-Process charmap -ErrorAction Ignore).Count -ne 0) { Mangel 'Die Regel startet den Ablauf ungefragt.' }
+    $k = [Windows.Automation.AutomationElement]::FromHandle($toast).FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, (Text 'de' 'Open'))); $r = $k.Current.BoundingRectangle
+    [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep -Milliseconds 300; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 6
+    if (@(Get-Process charmap -ErrorAction Ignore).Count -ne 1) { Mangel 'Der Klick auf den Vorschlag startet den Ablauf nicht.' } else { Write-Host 'OK: Regel mit Vorschlag' }
+}
+if ([Test.Maus]::FindWindow([NullString]::Value, 'Nie') -ne [IntPtr]::Zero) { Mangel 'Eine Regel mit unerfüllter Bedingung meldet sich.' }
+Get-Process charmap, msinfo32 -ErrorAction Ignore | Stop-Process -Force; Beenden; Lokal ''; Start-Sleep 2
+
 # Netzwerk
 if ($netz) {
     Lokal ''

@@ -1809,4 +1809,28 @@
   <data name="MiniFull" xml:space="preserve"><value>Minidokken har bare plass til {0} ikoner.</value></data>
   <data name="MiniHide" xml:space="preserve"><value>Skjul minidokken</value></data>
   <data name="MiniShow" xml:space="preserve"><value>Vis i minidokken</value></data>
+  <data name="RulesMixed" xml:space="preserve"><value>kombiner selv (og/eller)</value></data>
+  <data name="RuleAnd" xml:space="preserve"><value>og</value></data>
+  <data name="RuleOr" xml:space="preserve"><value>eller</value></data>
+  <data name="AutoRules" xml:space="preserve"><value>Regler</value></data>
+  <data name="AutoRuleNew" xml:space="preserve"><value>Ny regel</value></data>
+  <data name="AutoRuleName" xml:space="preserve"><value>Regel {0}</value></data>
+  <data name="AutoRuleOn" xml:space="preserve"><value>Slått på</value></data>
+  <data name="AutoRuleWhen" xml:space="preserve"><value>Når</value></data>
+  <data name="AutoRuleThen" xml:space="preserve"><value>Så</value></data>
+  <data name="AutoRulesHint" xml:space="preserve"><value>Ro gjelder så lenge regelen stemmer. Sekvenser og oppsett blir bare foreslått: de starter når du klikker på varselet. Regler gjelder bare denne PC-en.</value></data>
+  <data name="AutoDoQuiet" xml:space="preserve"><value>Ikke forstyrr så lenge det stemmer</value></data>
+  <data name="AutoDoLayout" xml:space="preserve"><value>Oppsett</value></data>
+  <data name="AutoRuleIncomplete" xml:space="preserve"><value>Regelen «{0}» mangler en betingelse eller noe å gjøre.</value></data>
+  <data name="AutoOfferLayout" xml:space="preserve"><value>Bruke oppsettet «{0}»? Klikk her.</value></data>
+  <data name="AutoOfferSequence" xml:space="preserve"><value>Starte sekvensen «{0}»? Klikk her.</value></data>
+  <data name="QuietByRule" xml:space="preserve"><value>Regel: {0}</value></data>
+  <data name="RecordMenu" xml:space="preserve"><value>Ta opp sekvens…</value></data>
+  <data name="RecordTitle" xml:space="preserve"><value>Ta opp sekvens</value></data>
+  <data name="RecordHint" xml:space="preserve"><value>Start nå programmene dine etter tur og flytt vinduene på plass. Bare programmer og vindusplasseringer huskes, ingen taster, filer eller nettsteder. Det som allerede var åpent, teller ikke.</value></data>
+  <data name="RecordMissed" xml:space="preserve"><value>Et program med høyere rettigheter kan ikke gjenkjennes</value></data>
+  <data name="RecordDone" xml:space="preserve"><value>Ferdig</value></data>
+  <data name="RecordPauses" xml:space="preserve"><value>Det var pauser mellom programmene. Skal de være med i sekvensen?</value></data>
+  <data name="RecordNoPauses" xml:space="preserve"><value>Uten pauser</value></data>
+  <data name="RecordWithPauses" xml:space="preserve"><value>Med pauser</value></data>
 </root>

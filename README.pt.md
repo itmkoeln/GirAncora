@@ -54,6 +54,12 @@ Clique com o botão direito no centro: em **Docks** cria mais, por exemplo para 
 
 Um ícone não tem de estar sempre lá: **clique direito > Mostrar só quando…** liga-o a hora, rede, programa, monitores e mais. Encontra os ocultos com um clique direito no centro. Uma sequência pode iniciar sozinha ao ligar uma determinada unidade USB (clique direito na unidade).
 
+**Gravar:** **Adicionar** > **Gravar sequência** lembra quais programas você inicia um após o outro e onde ficam as janelas. No fim você decide se as pausas fazem parte da sequência. Teclas, arquivos e sites não são gravados.
+
+**Combinar condições:** Em docks, ícones e regras escolha “**combinar à mão (e/ou)**” e defina para cada condição se ela se liga com “e” ou “ou”. “E” vem primeiro: rede Escritório e de segunda a sexta, ou três monitores.
+
+**Regras:** Em **Docks** > **Regras**, uma regra ativa “Não incomodar” enquanto valer, ou sugere uma sequência ou uma disposição de janelas. Nada começa antes de você clicar no aviso.
+
 ## Vários monitores
 
 Em **Definições > Disposição > Monitores** escolhe entre um dock de movimento livre, um em cada monitor ou só nos monitores escolhidos. Para cada monitor escolhe o dock: o mesmo em todos ou diferentes. Crie mais docks com um clique direito no centro, em **Docks**.

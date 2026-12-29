@@ -1809,4 +1809,28 @@
   <data name="MiniFull" xml:space="preserve"><value>The mini dock only has room for {0} icons.</value></data>
   <data name="MiniHide" xml:space="preserve"><value>Hide mini dock</value></data>
   <data name="MiniShow" xml:space="preserve"><value>Show in mini dock</value></data>
+  <data name="RulesMixed" xml:space="preserve"><value>combine yourself (and/or)</value></data>
+  <data name="RuleAnd" xml:space="preserve"><value>and</value></data>
+  <data name="RuleOr" xml:space="preserve"><value>or</value></data>
+  <data name="AutoRules" xml:space="preserve"><value>Rules</value></data>
+  <data name="AutoRuleNew" xml:space="preserve"><value>New rule</value></data>
+  <data name="AutoRuleName" xml:space="preserve"><value>Rule {0}</value></data>
+  <data name="AutoRuleOn" xml:space="preserve"><value>Turned on</value></data>
+  <data name="AutoRuleWhen" xml:space="preserve"><value>When</value></data>
+  <data name="AutoRuleThen" xml:space="preserve"><value>Then</value></data>
+  <data name="AutoRulesHint" xml:space="preserve"><value>Quiet lasts as long as the rule applies. Sequences and layouts are only suggested: they start when you click the notice. Rules apply to this PC only.</value></data>
+  <data name="AutoDoQuiet" xml:space="preserve"><value>Do not disturb while it applies</value></data>
+  <data name="AutoDoLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="AutoRuleIncomplete" xml:space="preserve"><value>The rule “{0}” still needs a condition or something to do.</value></data>
+  <data name="AutoOfferLayout" xml:space="preserve"><value>Apply layout “{0}”? Click here.</value></data>
+  <data name="AutoOfferSequence" xml:space="preserve"><value>Start sequence “{0}”? Click here.</value></data>
+  <data name="QuietByRule" xml:space="preserve"><value>Rule: {0}</value></data>
+  <data name="RecordMenu" xml:space="preserve"><value>Record sequence…</value></data>
+  <data name="RecordTitle" xml:space="preserve"><value>Record sequence</value></data>
+  <data name="RecordHint" xml:space="preserve"><value>Now start your programs one after another and move the windows into place. Only programs and window places are recorded, no keys, files or websites. What was open before does not count.</value></data>
+  <data name="RecordMissed" xml:space="preserve"><value>A program with higher rights cannot be recognized</value></data>
+  <data name="RecordDone" xml:space="preserve"><value>Done</value></data>
+  <data name="RecordPauses" xml:space="preserve"><value>There were pauses between the programs. Should they be part of the sequence?</value></data>
+  <data name="RecordNoPauses" xml:space="preserve"><value>Without pauses</value></data>
+  <data name="RecordWithPauses" xml:space="preserve"><value>With pauses</value></data>
 </root>

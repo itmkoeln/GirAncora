@@ -39,6 +39,7 @@ namespace GirAncora
             if (LocalState.Current.QuietSkip is DateTime skip && skip > DateTime.UtcNow) return null; // von Hand aufgehoben
             if (s.QuietSchedule && InPeriod(s.QuietTime, s.QuietDays, DateTime.Now)) return L.T("QuietBySchedule");
             if (s.QuietInEvents && Agenda.On && Agenda.Events.Any(e => !e.AllDay && e.Start <= DateTime.Now && e.End > DateTime.Now)) return L.T("QuietByEvent");
+            if (AutoRules.QuietBy is string rule) return L.T("QuietByRule", rule);
             if (s.QuietWithWindows && _windows) return L.T("QuietByWindows");
             return null;
         }

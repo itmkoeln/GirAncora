@@ -1809,4 +1809,28 @@
   <data name="MiniFull" xml:space="preserve"><value>W minidoku jest miejsce tylko na {0} ikon.</value></data>
   <data name="MiniHide" xml:space="preserve"><value>Ukryj minidok</value></data>
   <data name="MiniShow" xml:space="preserve"><value>Pokaż w minidoku</value></data>
+  <data name="RulesMixed" xml:space="preserve"><value>połącz samodzielnie (i/lub)</value></data>
+  <data name="RuleAnd" xml:space="preserve"><value>i</value></data>
+  <data name="RuleOr" xml:space="preserve"><value>lub</value></data>
+  <data name="AutoRules" xml:space="preserve"><value>Reguły</value></data>
+  <data name="AutoRuleNew" xml:space="preserve"><value>Nowa reguła</value></data>
+  <data name="AutoRuleName" xml:space="preserve"><value>Reguła {0}</value></data>
+  <data name="AutoRuleOn" xml:space="preserve"><value>Włączona</value></data>
+  <data name="AutoRuleWhen" xml:space="preserve"><value>Gdy</value></data>
+  <data name="AutoRuleThen" xml:space="preserve"><value>Wtedy</value></data>
+  <data name="AutoRulesHint" xml:space="preserve"><value>Cisza trwa, dopóki reguła jest spełniona. Sekwencje i układy są tylko proponowane: zaczynają się po kliknięciu powiadomienia. Reguły dotyczą tylko tego komputera.</value></data>
+  <data name="AutoDoQuiet" xml:space="preserve"><value>Nie przeszkadzać, dopóki spełniona</value></data>
+  <data name="AutoDoLayout" xml:space="preserve"><value>Układ</value></data>
+  <data name="AutoRuleIncomplete" xml:space="preserve"><value>Regule „{0}” brakuje warunku lub działania.</value></data>
+  <data name="AutoOfferLayout" xml:space="preserve"><value>Zastosować układ „{0}”? Kliknij tutaj.</value></data>
+  <data name="AutoOfferSequence" xml:space="preserve"><value>Uruchomić sekwencję „{0}”? Kliknij tutaj.</value></data>
+  <data name="QuietByRule" xml:space="preserve"><value>Reguła: {0}</value></data>
+  <data name="RecordMenu" xml:space="preserve"><value>Nagraj sekwencję…</value></data>
+  <data name="RecordTitle" xml:space="preserve"><value>Nagraj sekwencję</value></data>
+  <data name="RecordHint" xml:space="preserve"><value>Uruchamiaj teraz programy po kolei i ustawiaj okna na miejsce. Zapamiętywane są tylko programy i położenia okien, bez klawiszy, plików i stron. To, co było już otwarte, się nie liczy.</value></data>
+  <data name="RecordMissed" xml:space="preserve"><value>Nie można rozpoznać programu z wyższymi uprawnieniami</value></data>
+  <data name="RecordDone" xml:space="preserve"><value>Gotowe</value></data>
+  <data name="RecordPauses" xml:space="preserve"><value>Między programami były przerwy. Czy mają należeć do sekwencji?</value></data>
+  <data name="RecordNoPauses" xml:space="preserve"><value>Bez przerw</value></data>
+  <data name="RecordWithPauses" xml:space="preserve"><value>Z przerwami</value></data>
 </root>

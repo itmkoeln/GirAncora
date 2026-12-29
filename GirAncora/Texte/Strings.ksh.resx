@@ -1809,4 +1809,28 @@
   <data name="MiniFull" xml:space="preserve"><value>Em Mini-Dock es nor Plaatz för {0} Symbole.</value></data>
   <data name="MiniHide" xml:space="preserve"><value>Mini-Dock usblende</value></data>
   <data name="MiniShow" xml:space="preserve"><value>Em Mini-Dock zeije</value></data>
+  <data name="RulesMixed" xml:space="preserve"><value>selver verbinge (un/odder)</value></data>
+  <data name="RuleAnd" xml:space="preserve"><value>un</value></data>
+  <data name="RuleOr" xml:space="preserve"><value>odder</value></data>
+  <data name="AutoRules" xml:space="preserve"><value>Rääjele</value></data>
+  <data name="AutoRuleNew" xml:space="preserve"><value>Neu Rääjel</value></data>
+  <data name="AutoRuleName" xml:space="preserve"><value>Rääjel {0}</value></data>
+  <data name="AutoRuleOn" xml:space="preserve"><value>Aanjemaht</value></data>
+  <data name="AutoRuleWhen" xml:space="preserve"><value>Wann</value></data>
+  <data name="AutoRuleThen" xml:space="preserve"><value>Dann</value></data>
+  <data name="AutoRulesHint" xml:space="preserve"><value>Rauh jilt, esu lang de Rääjel zotriff. Avläuf un Layouts wääde nor vürjeschlage: Se fange aan, wann do op dä Hinwies klicks. Rääjele jelte nor för dä PC he.</value></data>
+  <data name="AutoDoQuiet" xml:space="preserve"><value>Nit störe, esu lang et zotriff</value></data>
+  <data name="AutoDoLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="AutoRuleIncomplete" xml:space="preserve"><value>Dä Rääjel „{0}“ fählt noch en Bedingung odder wat se dun soll.</value></data>
+  <data name="AutoOfferLayout" xml:space="preserve"><value>Layout „{0}“ aanwende? He klicke.</value></data>
+  <data name="AutoOfferSequence" xml:space="preserve"><value>Avlauf „{0}“ starte? He klicke.</value></data>
+  <data name="QuietByRule" xml:space="preserve"><value>Rääjel: {0}</value></data>
+  <data name="RecordMenu" xml:space="preserve"><value>Avlauf opnemme…</value></data>
+  <data name="RecordTitle" xml:space="preserve"><value>Avlauf opnemme</value></data>
+  <data name="RecordHint" xml:space="preserve"><value>Start jetz ding Projramme noh der Reih un schieb de Finstere an ehre Plaatz. Jemerk wääde nor Projramme un Finsterplätz, kein Taaste, Dateie odder Websigge. Wat ald op wor, zällt nit.</value></data>
+  <data name="RecordMissed" xml:space="preserve"><value>E Projramm met huhere Räächte lööt sich nit erkenne</value></data>
+  <data name="RecordDone" xml:space="preserve"><value>Fädich</value></data>
+  <data name="RecordPauses" xml:space="preserve"><value>Zwesche de Projramme wore Pause. Solle die zom Avlauf jehöre?</value></data>
+  <data name="RecordNoPauses" xml:space="preserve"><value>Ohne Pause</value></data>
+  <data name="RecordWithPauses" xml:space="preserve"><value>Met Pause</value></data>
 </root>

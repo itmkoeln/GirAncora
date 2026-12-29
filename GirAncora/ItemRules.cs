@@ -34,15 +34,13 @@ namespace GirAncora
             Changed?.Invoke();
         }
 
-        internal static bool Matches(DockItem i, Surroundings now) { DockRule[] rules = i.Rules.ToArray(); return rules.Length == 0 || (i.RulesAll ? rules.All(r => r.Matches(now)) : rules.Any(r => r.Matches(now))); }
+        internal static bool Matches(DockItem i, Surroundings now) { DockRule[] rules = i.Rules.ToArray(); return rules.Length == 0 || DockRule.Hold(rules, i.RulesAll, now); }
     }
 
     /// <summary>Wann ein Symbol erscheint.</summary>
     internal sealed class ItemRulesForm : Form
     {
         private readonly List<DockRule> _rules;
-        private readonly ListBox _list = new ListBox { Width = 360, Height = 120, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle };
-        private readonly ComboBox _mode = new ComboBox { Width = 360, DropDownStyle = ComboBoxStyle.DropDownList };
 
         public ItemRulesForm(DockItem item)
         {
@@ -51,40 +49,16 @@ namespace GirAncora
             SuspendLayout();
             TableLayoutPanel t = Dialogs.Table(1);
             t.Controls.Add(new Label { Text = L.T("ItemRulesHint"), AutoSize = true, Tag = "hinweis", MaximumSize = new Size(360, 0), Margin = new Padding(3, 2, 3, 8) });
-            _mode.Items.AddRange(new object[] { L.T("RulesAny"), L.T("RulesAll") });
-            _mode.SelectedIndex = item.RulesAll ? 1 : 0;
-            t.Controls.Add(_mode);
-            t.Controls.Add(_list);
-            var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
-            Button Small(string text, Action click) { var b = new Button { Text = text, AutoSize = true, MinimumSize = new Size(100, 28) }; b.Click += (s, e) => click(); row.Controls.Add(b); return b; }
-            Small(L.T("RuleAdd"), () => Edit(null));
-            Button edit = Small(L.T("ChangeFolder"), () => Edit(_rules[_list.SelectedIndex])), remove = Small(L.T("Remove"), () => { _rules.RemoveAt(_list.SelectedIndex); Fill(); });
-            t.Controls.Add(row);
+            bool all = item.RulesAll;
+            var box = new RulesBox(360);
+            box.Bind(_rules, all, v => all = v);
+            t.Controls.Add(box);
             Controls.Add(t);
             Controls.Add(Dialogs.OkCancel(this));
-            _list.SelectedIndexChanged += (s, e) => edit.Enabled = remove.Enabled = _list.SelectedIndex >= 0;
-            _list.DoubleClick += (s, e) => { if (_list.SelectedIndex >= 0) Edit(_rules[_list.SelectedIndex]); };
             AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            Fill();
-            edit.Enabled = remove.Enabled = _list.SelectedIndex >= 0;
             ThemedControls.Apply(this);
             ResumeLayout(true);
-            FormClosing += (s, e) => { if (DialogResult == DialogResult.OK) { item.Rules = _rules; item.RulesAll = _mode.SelectedIndex == 1; } };
-        }
-
-        private void Fill()
-        {
-            _list.Items.Clear();
-            _list.Items.AddRange(_rules.Select(r => (object)RuleForm.Describe(r)).ToArray());
-            if (_list.Items.Count > 0) _list.SelectedIndex = _list.Items.Count - 1;
-        }
-
-        private void Edit(DockRule rule)
-        {
-            DockRule work = rule == null ? new DockRule { Value = "08:00-17:00", Days = 0x3E } : rule.Clone();
-            using (var form = new RuleForm(work)) if (form.ShowDialog(this) != DialogResult.OK) return;
-            if (rule == null) _rules.Add(work); else _rules[_rules.IndexOf(rule)] = work;
-            Fill();
+            FormClosing += (s, e) => { if (DialogResult == DialogResult.OK) { item.Rules = _rules; item.RulesAll = all; } };
         }
     }
 }

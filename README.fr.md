@@ -54,6 +54,12 @@ Clic droit au centre : sous **Docks**, vous en créez d’autres, par exemple po
 
 Une icône n’a pas besoin d’être toujours là : **clic droit > Afficher seulement si…** la lie à l’heure, au réseau, à un programme, aux écrans, etc. Retrouvez les icônes masquées par un clic droit sur le centre. Une séquence peut démarrer d’elle-même quand vous branchez un certain lecteur USB (clic droit sur le lecteur).
 
+**Enregistrer :** **Ajouter** > **Enregistrer une séquence** retient les programmes que vous lancez l’un après l’autre et la place de leurs fenêtres. À la fin, vous décidez si les pauses font partie de la séquence. Les touches, fichiers et sites web ne sont pas enregistrés.
+
+**Combiner les conditions :** Pour les docks, icônes et règles, choisissez « **combiner soi-même (et/ou)** » et indiquez pour chaque condition si elle s’ajoute avec « et » ou « ou ». « Et » passe d’abord : réseau Bureau et du lundi au vendredi, ou trois écrans.
+
+**Règles :** Sous **Docks** > **Règles**, une règle active « Ne pas déranger » tant qu’elle s’applique, ou propose une séquence ou une disposition de fenêtres. Rien ne démarre avant que vous cliquiez sur la notification.
+
 ## Plusieurs écrans
 
 Sous **Paramètres > Disposition > Écrans**, vous choisissez entre un dock librement déplaçable, un par écran ou des docks seulement sur certains écrans. Pour chaque écran, vous choisissez le dock : partout le même ou des docks différents.

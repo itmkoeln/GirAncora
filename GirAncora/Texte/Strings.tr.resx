@@ -1809,4 +1809,28 @@
   <data name="MiniFull" xml:space="preserve"><value>Mini dock'ta yalnızca {0} simge için yer var.</value></data>
   <data name="MiniHide" xml:space="preserve"><value>Mini dock'u gizle</value></data>
   <data name="MiniShow" xml:space="preserve"><value>Mini dock'ta göster</value></data>
+  <data name="RulesMixed" xml:space="preserve"><value>kendin birleştir (ve/veya)</value></data>
+  <data name="RuleAnd" xml:space="preserve"><value>ve</value></data>
+  <data name="RuleOr" xml:space="preserve"><value>veya</value></data>
+  <data name="AutoRules" xml:space="preserve"><value>Kurallar</value></data>
+  <data name="AutoRuleNew" xml:space="preserve"><value>Yeni kural</value></data>
+  <data name="AutoRuleName" xml:space="preserve"><value>Kural {0}</value></data>
+  <data name="AutoRuleOn" xml:space="preserve"><value>Açık</value></data>
+  <data name="AutoRuleWhen" xml:space="preserve"><value>Koşul</value></data>
+  <data name="AutoRuleThen" xml:space="preserve"><value>Sonuç</value></data>
+  <data name="AutoRulesHint" xml:space="preserve"><value>Sessizlik, kural geçerli olduğu sürece sürer. Diziler ve düzenler yalnızca önerilir: Bildirime tıklayınca başlar. Kurallar yalnızca bu bilgisayar için geçerlidir.</value></data>
+  <data name="AutoDoQuiet" xml:space="preserve"><value>Geçerli olduğu sürece rahatsız etme</value></data>
+  <data name="AutoDoLayout" xml:space="preserve"><value>Düzen</value></data>
+  <data name="AutoRuleIncomplete" xml:space="preserve"><value>“{0}” kuralında henüz bir koşul veya eylem eksik.</value></data>
+  <data name="AutoOfferLayout" xml:space="preserve"><value>“{0}” düzeni uygulansın mı? Buraya tıkla.</value></data>
+  <data name="AutoOfferSequence" xml:space="preserve"><value>“{0}” dizisi başlatılsın mı? Buraya tıkla.</value></data>
+  <data name="QuietByRule" xml:space="preserve"><value>Kural: {0}</value></data>
+  <data name="RecordMenu" xml:space="preserve"><value>Dizi kaydet…</value></data>
+  <data name="RecordTitle" xml:space="preserve"><value>Dizi kaydet</value></data>
+  <data name="RecordHint" xml:space="preserve"><value>Şimdi programlarını sırayla başlat ve pencereleri yerlerine taşı. Yalnızca programlar ve pencere yerleri kaydedilir; tuşlar, dosyalar veya web siteleri kaydedilmez. Önceden açık olanlar sayılmaz.</value></data>
+  <data name="RecordMissed" xml:space="preserve"><value>Daha yüksek yetkili bir program tanınamıyor</value></data>
+  <data name="RecordDone" xml:space="preserve"><value>Bitti</value></data>
+  <data name="RecordPauses" xml:space="preserve"><value>Programlar arasında duraklamalar vardı. Diziye dahil edilsin mi?</value></data>
+  <data name="RecordNoPauses" xml:space="preserve"><value>Duraklamasız</value></data>
+  <data name="RecordWithPauses" xml:space="preserve"><value>Duraklamalı</value></data>
 </root>

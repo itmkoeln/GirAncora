@@ -15,12 +15,11 @@ namespace GirAncora
         private readonly ListBox _list = new ListBox { Width = 170, Height = 300, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle };
         private readonly TextBox _name = new TextBox { Width = 250 };
         private readonly ShortcutBox _key = new ShortcutBox(true) { Width = 200 };
-        private readonly ComboBox _mode = new ComboBox { Width = 330, DropDownStyle = ComboBoxStyle.DropDownList };
-        private readonly ListBox _rules = new ListBox { Width = 330, Height = 116, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle };
         private readonly CheckBox _auto = new Toggle { Text = L.T("DocksAuto"), AutoSize = true }, _wheel = new Toggle { Text = L.T("DocksWheel"), AutoSize = true };
         private readonly Label _ruleHint = new Label { AutoSize = true, Tag = "hinweis", MaximumSize = new Size(330, 0), Margin = new Padding(3, 4, 3, 4) };
-        private readonly Button _remove, _up, _down, _editRule, _removeRule;
-        private readonly FlowLayoutPanel _rulePanel, _lookPanel;
+        private readonly Button _remove, _up, _down;
+        private readonly RulesBox _rules = new RulesBox(330);
+        private readonly FlowLayoutPanel _lookPanel;
         private readonly DesignBox _look = new DesignBox(L.T("DockLookSame")) { Width = 250 };
         private bool _loading;
 
@@ -62,17 +61,7 @@ namespace GirAncora
             right.Controls.Add(_lookPanel);
             right.Controls.Add(Head(L.T("DockWhen")));
             right.Controls.Add(_ruleHint);
-            _mode.Items.AddRange(new object[] { L.T("RulesAny"), L.T("RulesAll") });
-            // Eigene Fläche: Ein- und Ausblenden einzelner Elemente würde deren Reihenfolge verändern.
-            _rulePanel = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.TopDown, WrapContents = false, Margin = Padding.Empty };
-            _rulePanel.Controls.Add(_mode);
-            _rulePanel.Controls.Add(_rules);
-            row = Row();
-            row.Controls.Add(Small(L.T("RuleAdd"), 110, () => EditRule(null)));
-            row.Controls.Add(_editRule = Small(L.T("ChangeFolder"), 90, () => EditRule(_rules.SelectedIndex < 0 ? null : Page.Rules[_rules.SelectedIndex])));
-            row.Controls.Add(_removeRule = Small("✕", 30, () => { if (_rules.SelectedIndex >= 0) { Page.Rules.RemoveAt(_rules.SelectedIndex); ShowRules(); } }));
-            _rulePanel.Controls.Add(row);
-            right.Controls.Add(_rulePanel);
+            right.Controls.Add(_rules);
             t.Controls.Add(right, 1, 0);
 
             _wheel.Checked = config.Settings.WheelSwitches; _auto.Checked = config.Settings.AutoSwitch;
@@ -88,12 +77,9 @@ namespace GirAncora
 
             _name.TextChanged += (s, e) => { if (_loading) return; Page.Root.Name = _name.Text; _loading = true; _list.Items[Math.Max(0, _list.SelectedIndex)] = Title(Page); _loading = false; };
             _key.TextChanged += (s, e) => { if (!_loading) Page.Shortcut = _key.GetShortcut(); };
-            _mode.SelectedIndexChanged += (s, e) => { if (!_loading) Page.All = _mode.SelectedIndex == 1; };
             int? kept = null;
             _look.Opening += () => kept = Page.Opacity;
             _look.SelectedIndexChanged += (s, e) => { if (_loading) return; Page.Design = _look.SelectedIndex <= 0 ? (DockDesign?)null : (DockDesign)(_look.SelectedIndex - 1); Page.Opacity = _look.Restoring ? kept : null; };
-            _rules.DoubleClick += (s, e) => { if (_rules.SelectedIndex >= 0) EditRule(Page.Rules[_rules.SelectedIndex]); };
-            _rules.SelectedIndexChanged += (s, e) => EnableButtons();
             _list.SelectedIndexChanged += (s, e) => { if (!_loading) ShowPage(); };
             Fill(Math.Max(0, _pages.FindIndex(p => p.Id == active)));
             if (addNew) Shown += (s, e) => AddPage();
@@ -125,7 +111,6 @@ namespace GirAncora
             _loading = true;
             _name.Text = Page.Name;
             _key.SetShortcut(Page.Shortcut);
-            _mode.SelectedIndex = Page.All ? 1 : 0;
             _look.SelectedIndex = Page.Design == null ? 0 : (int)Page.Design.Value + 1;
             _loading = false;
             ShowRules();
@@ -133,10 +118,10 @@ namespace GirAncora
 
         private void ShowRules()
         {
-            _rules.Items.Clear();
-            _rules.Items.AddRange(Page.Rules.Select(r => (object)RuleForm.Describe(r)).ToArray());
+            DockPage page = Page;
+            _rules.Bind(page.Rules, page.All, all => page.All = all);
             _ruleHint.Text = IsMain ? L.T("DockMainHint") : L.T("DockRulesHint");
-            _rulePanel.Visible = _lookPanel.Visible = !IsMain;
+            _rules.Visible = _lookPanel.Visible = !IsMain;
             EnableButtons();
         }
 
@@ -146,7 +131,6 @@ namespace GirAncora
             _remove.Enabled = i > 0;
             _up.Enabled = i > 1;
             _down.Enabled = i > 0 && i < _pages.Count - 1;
-            _editRule.Enabled = _removeRule.Enabled = _rules.SelectedIndex >= 0;
         }
 
         private void AddPage()
@@ -175,16 +159,6 @@ namespace GirAncora
             _pages.RemoveAt(from);
             _pages.Insert(to, page);
             Fill(to);
-        }
-
-        private void EditRule(DockRule rule)
-        {
-            bool isNew = rule == null;
-            DockRule work = isNew ? new DockRule { Value = "08:00-17:00", Days = 0x3E } : rule.Clone();
-            using (var form = new RuleForm(work))
-                if (form.ShowDialog(this) != DialogResult.OK) return;
-            if (isNew) Page.Rules.Add(work); else Page.Rules[Page.Rules.IndexOf(rule)] = work;
-            ShowRules();
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)

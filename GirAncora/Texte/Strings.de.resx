@@ -1809,4 +1809,28 @@
   <data name="MiniFull" xml:space="preserve"><value>Im Mini-Dock ist nur Platz für {0} Symbole.</value></data>
   <data name="MiniHide" xml:space="preserve"><value>Mini-Dock ausblenden</value></data>
   <data name="MiniShow" xml:space="preserve"><value>Im Mini-Dock zeigen</value></data>
+  <data name="RulesMixed" xml:space="preserve"><value>selbst verbinden (und/oder)</value></data>
+  <data name="RuleAnd" xml:space="preserve"><value>und</value></data>
+  <data name="RuleOr" xml:space="preserve"><value>oder</value></data>
+  <data name="AutoRules" xml:space="preserve"><value>Regeln</value></data>
+  <data name="AutoRuleNew" xml:space="preserve"><value>Neue Regel</value></data>
+  <data name="AutoRuleName" xml:space="preserve"><value>Regel {0}</value></data>
+  <data name="AutoRuleOn" xml:space="preserve"><value>Eingeschaltet</value></data>
+  <data name="AutoRuleWhen" xml:space="preserve"><value>Wenn</value></data>
+  <data name="AutoRuleThen" xml:space="preserve"><value>Dann</value></data>
+  <data name="AutoRulesHint" xml:space="preserve"><value>Ruhe gilt, solange die Regel zutrifft. Abläufe und Layouts werden nur vorgeschlagen: Sie beginnen, wenn du auf den Hinweis klickst. Regeln gelten nur für diesen PC.</value></data>
+  <data name="AutoDoQuiet" xml:space="preserve"><value>Nicht stören, solange es zutrifft</value></data>
+  <data name="AutoDoLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="AutoRuleIncomplete" xml:space="preserve"><value>Der Regel „{0}“ fehlt noch eine Bedingung oder das, was sie tun soll.</value></data>
+  <data name="AutoOfferLayout" xml:space="preserve"><value>Layout „{0}“ anwenden? Hier klicken.</value></data>
+  <data name="AutoOfferSequence" xml:space="preserve"><value>Ablauf „{0}“ starten? Hier klicken.</value></data>
+  <data name="QuietByRule" xml:space="preserve"><value>Regel: {0}</value></data>
+  <data name="RecordMenu" xml:space="preserve"><value>Ablauf aufzeichnen…</value></data>
+  <data name="RecordTitle" xml:space="preserve"><value>Ablauf aufzeichnen</value></data>
+  <data name="RecordHint" xml:space="preserve"><value>Starte jetzt deine Programme der Reihe nach und schiebe die Fenster an ihren Platz. Gemerkt werden nur Programme und Fensterplätze, keine Tasten, Dateien oder Webseiten. Was vorher schon offen war, zählt nicht.</value></data>
+  <data name="RecordMissed" xml:space="preserve"><value>Ein Programm mit höheren Rechten lässt sich nicht erkennen</value></data>
+  <data name="RecordDone" xml:space="preserve"><value>Fertig</value></data>
+  <data name="RecordPauses" xml:space="preserve"><value>Zwischen den Programmen lagen Pausen. Sollen sie zum Ablauf gehören?</value></data>
+  <data name="RecordNoPauses" xml:space="preserve"><value>Ohne Pausen</value></data>
+  <data name="RecordWithPauses" xml:space="preserve"><value>Mit Pausen</value></data>
 </root>

@@ -54,6 +54,12 @@ Clic destro sul centro: in **Dock** ne crei altri, ad esempio per lavoro e casa.
 
 Un'icona non deve esserci sempre: **clic destro > Mostra solo quando…** la lega a orario, rete, programma, monitor e altro. Ritrovi quelle nascoste con un clic destro sul centro. Una sequenza può partire da sola quando colleghi una certa unità USB (clic destro sull'unità).
 
+**Registrare:** **Aggiungi** > **Registra sequenza** ricorda quali programmi avvii uno dopo l’altro e dove sono le finestre. Alla fine decidi se le pause fanno parte della sequenza. Tasti, file e siti web non vengono registrati.
+
+**Combinare le condizioni:** Per dock, icone e regole scegli “**combinare a mano (e/o)**” e stabilisci per ogni condizione se si unisce con “e” oppure “o”. “E” ha la precedenza: rete Ufficio e da lunedì a venerdì, o tre monitor.
+
+**Regole:** In **Dock** > **Regole** una regola attiva “Non disturbare” finché è soddisfatta, oppure propone una sequenza o un layout. Nulla parte finché non fai clic sull’avviso.
+
 ## Più monitor
 
 In **Impostazioni > Disposizione > Monitor** scegli tra un dock spostabile liberamente, uno su ogni monitor o solo sui monitor scelti. Per ogni monitor scegli il dock: lo stesso ovunque o diversi. Altri dock si creano con un clic destro al centro, in **Dock**.

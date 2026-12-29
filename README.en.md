@@ -54,6 +54,12 @@ Right-click the center: under **Docks** you can create more, for example for wor
 
 An icon does not always have to be there: **right-click > Show only when…** ties it to time, network, program, monitors and more. Right-click the center to find hidden icons. A sequence can start by itself when you plug in a particular USB drive (right-click the drive).
 
+**Recording:** **Add** > **Record sequence** remembers which programs you start one after another and where their windows are. At the end you decide whether the pauses in between belong to the sequence. Keys, files and websites are not recorded.
+
+**Combining conditions:** For docks, icons and rules choose “**combine yourself (and/or)**” and set for each condition whether it joins with “and” or “or”. “And” comes first: network Office and Monday to Friday, or three monitors.
+
+**Rules:** Under **Docks** > **Rules** a rule turns on “Do not disturb” while it applies, or suggests a sequence or a window layout. Nothing starts until you click the notice.
+
 ## Multiple monitors
 
 Under **Settings > Layout > Monitors** you choose between one freely movable dock, one on every monitor, or docks on selected monitors only. For each monitor you pick the dock: the same everywhere or different ones. Create more docks by right-clicking the center, under **Docks**.

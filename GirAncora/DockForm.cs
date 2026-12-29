@@ -3608,6 +3608,7 @@ namespace GirAncora
                 add.Add(new ToolStripSeparator());
                 add.Add(Entry(L.T("NewGroupMenu"), () => AddNew(new DockItem { Kind = ItemKind.Group, Name = L.T("NewGroup") }, L.T("NewGroup"))));
                 add.Add(Entry(L.T("SequenceMenu"), () => AddNew(new DockItem { Kind = ItemKind.Sequence, Name = L.T("Sequence") }, "")));
+                add.Add(Entry(L.T("RecordMenu"), () => RecorderForm.Begin(this)));
                 add.Add(Entry(L.T("SystemMenu"), () => AddSystemActions(false)));
                 add.Add(Entry(L.T("HelpersMenu"), () => AddSystemActions(true)));
                 var ready = new ToolStripMenuItem(L.T("TemplateMenu"));
@@ -3640,6 +3641,7 @@ namespace GirAncora
                 docks.Add(new ToolStripSeparator());
                 docks.Add(Entry(L.T("DockNewMenu"), () => EditDocks(true)));
                 docks.Add(Entry(L.T("DocksEdit"), () => EditDocks(false)));
+                docks.Add(Entry(L.T("AutoRules") + "…", EditAutoRules));
                 docks.Add(new ToolStripSeparator());
                 if (!Managed) docks.Add(Entry(L.T("DockShare"), ShareDock));
                 if (!Policy.Current.IsOff(Policy.Import)) docks.Add(Entry(L.T("DockImportMenu"), () => ImportDock(null)));
