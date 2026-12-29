@@ -1334,6 +1334,82 @@
   <data name="CheatSheet" xml:space="preserve"><value>Antisèche</value></data>
   <data name="CheatHint" xml:space="preserve"><value>Raccourcis et notes par programme. S’ouvre sur le programme qui était devant.</value></data>
   <data name="CheatWindows" xml:space="preserve"><value>Win+E  Explorateur; Win+D  Afficher le bureau; Win+L  Verrouiller; Win+I  Paramètres; Win+V  Historique du presse-papiers; Win+Maj+S  Capture; Win+Flèche  Ancrer la fenêtre; Win+Maj+Flèche  Fenêtre vers un autre écran; Win+Tab  Vue des tâches; Win+Ctrl+Flèche  Changer de bureau; Win+P  Écrans; Win+.  Emojis; Win+X  Menu rapide; Ctrl+Maj+Échap  Gestionnaire des tâches; Alt+F4  Fermer; F2  Renommer</value></data>
+  <data name="GroupDay" xml:space="preserve"><value>Journée et quotidien</value></data>
+  <data name="FeatureDay" xml:space="preserve"><value>Journée et quotidien (aperçu, habitudes, échéances, colis et plus)</value></data>
+  <data name="DayOverview" xml:space="preserve"><value>Aperçu du jour</value></data>
+  <data name="DayEmpty" xml:space="preserve"><value>Rien de prévu aujourd’hui.</value></data>
+  <data name="DayAuto" xml:space="preserve"><value>Afficher à la première connexion du jour</value></data>
+  <data name="OwnBirthday" xml:space="preserve"><value>Joyeux anniversaire !</value></data>
+  <data name="OwnBirthdayText" xml:space="preserve"><value>GirAncora vous souhaite une belle journée.</value></data>
+  <data name="OwnBirthdayTell" xml:space="preserve"><value>Me féliciter le jour de mon anniversaire</value></data>
+  <data name="WeekReview" xml:space="preserve"><value>Bilan de la semaine</value></data>
+  <data name="WeekTasks" xml:space="preserve"><value>Tâches terminées : {0}</value></data>
+  <data name="WeekEvents" xml:space="preserve"><value>Rendez-vous : {0}</value></data>
+  <data name="WeekAuto" xml:space="preserve"><value>Afficher automatiquement le vendredi</value></data>
+  <data name="DayRing" xml:space="preserve"><value>Anneau du jour</value></data>
+  <data name="Habits" xml:space="preserve"><value>Habitudes</value></data>
+  <data name="HabitsHint" xml:space="preserve"><value>Une habitude par ligne, 12 au plus, par exemple « Marcher » ou « Vocabulaire ».</value></data>
+  <data name="HabitsLive" xml:space="preserve"><value>{0} sur {1} aujourd’hui</value></data>
+  <data name="HabitsStreak" xml:space="preserve"><value>{0} jours d’affilée</value></data>
+  <data name="HabitsWeek" xml:space="preserve"><value>Sept derniers jours</value></data>
+  <data name="WorkEnd" xml:space="preserve"><value>Fin de journée</value></data>
+  <data name="WorkEndOn" xml:space="preserve"><value>Me rappeler la fin de journée</value></data>
+  <data name="WorkEndLeft" xml:space="preserve"><value>encore {0}</value></data>
+  <data name="WorkEndNow" xml:space="preserve"><value>C’est l’heure !</value></data>
+  <data name="WorkEndOpen" xml:space="preserve"><value>Encore ouvertes : {0} tâches. Demain est un autre jour.</value></data>
+  <data name="WorkEndText" xml:space="preserve"><value>Bonne soirée.</value></data>
+  <data name="Water" xml:space="preserve"><value>Boire</value></data>
+  <data name="WaterLive" xml:space="preserve"><value>{0} verres sur {1}</value></data>
+  <data name="WaterDone" xml:space="preserve"><value>Objectif atteint : {0} verres</value></data>
+  <data name="WaterTime" xml:space="preserve"><value>C’est l’heure d’un verre, {0} sur {1} jusqu’ici. Un clic le compte.</value></data>
+  <data name="WaterGoal" xml:space="preserve"><value>Verres par jour</value></data>
+  <data name="WaterEvery" xml:space="preserve"><value>Rappeler après (minutes, 0 = jamais)</value></data>
+  <data name="Deadlines" xml:space="preserve"><value>Échéances et reçus</value></data>
+  <data name="DeadlineHint" xml:space="preserve"><value>Contrats, abonnements, garanties : GirAncora prévient à l’avance, la veille et le jour même.</value></data>
+  <data name="DeadlineName" xml:space="preserve"><value>Pour quoi ?</value></data>
+  <data name="DeadlineEnd" xml:space="preserve"><value>Fin</value></data>
+  <data name="DeadlineLeft" xml:space="preserve"><value>Reste</value></data>
+  <data name="DeadlineDays" xml:space="preserve"><value>{0} jours</value></data>
+  <data name="DeadlineBefore" xml:space="preserve"><value>Rappeler jours avant</value></data>
+  <data name="DeadlineFile" xml:space="preserve"><value>Reçu…</value></data>
+  <data name="DeadlineOpen" xml:space="preserve"><value>Afficher le reçu</value></data>
+  <data name="DeadlineGone" xml:space="preserve"><value>Le fichier n’est plus là.</value></data>
+  <data name="DeadlineAdd" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="Parcels" xml:space="preserve"><value>Colis</value></data>
+  <data name="ParcelsHint" xml:space="preserve"><value>Par ligne : service, numéro et, si vous voulez, un nom, par exemple « DHL 00340434161094 Chaussures ». Un clic ouvre la page du service ; GirAncora n’interroge rien. Services : {0}</value></data>
+  <data name="Flashcards" xml:space="preserve"><value>Fiches</value></data>
+  <data name="FlashcardsHint" xml:space="preserve"><value>Par ligne question = réponse, par exemple « l’ancre = the anchor ».</value></data>
+  <data name="FlashcardTurn" xml:space="preserve"><value>Retourner</value></data>
+  <data name="FlashcardYes" xml:space="preserve"><value>Je savais</value></data>
+  <data name="FlashcardNo" xml:space="preserve"><value>Je ne savais pas</value></data>
+  <data name="FlashcardsNone" xml:space="preserve"><value>Pas encore de fiches. Ajoutez-les sous « Configurer ».</value></data>
+  <data name="FlashcardsDone" xml:space="preserve"><value>Terminé pour aujourd’hui.</value></data>
+  <data name="FlashcardsLeft" xml:space="preserve"><value>Encore {0} aujourd’hui, {1} au total</value></data>
+  <data name="Budget" xml:space="preserve"><value>Budget</value></data>
+  <data name="BudgetAmount" xml:space="preserve"><value>Montant</value></data>
+  <data name="BudgetWhat" xml:space="preserve"><value>Objet</value></data>
+  <data name="BudgetOut" xml:space="preserve"><value>Dépense</value></data>
+  <data name="BudgetIn" xml:space="preserve"><value>Revenu</value></data>
+  <data name="BudgetSum" xml:space="preserve"><value>Revenus {0}, dépenses {1}, reste {2}</value></data>
+  <data name="StudyTime" xml:space="preserve"><value>Temps d’étude</value></data>
+  <data name="StudyHint" xml:space="preserve"><value>Choisissez ou saisissez une matière, puis démarrez.</value></data>
+  <data name="StudyDefault" xml:space="preserve"><value>Étude</value></data>
+  <data name="StudyStop" xml:space="preserve"><value>Arrêter</value></data>
+  <data name="StudySum" xml:space="preserve"><value>aujourd’hui {0}, semaine {1}</value></data>
+  <data name="Shopping" xml:space="preserve"><value>Liste de courses</value></data>
+  <data name="ShoppingHint" xml:space="preserve"><value>Une ligne par article. La liste figure aussi dans vos tâches ; créez-la dans le dossier de données ou Nextcloud pour la partager.</value></data>
+  <data name="ShoppingAdd" xml:space="preserve"><value>Ajouter…</value></data>
+  <data name="Advent" xml:space="preserve"><value>Calendrier de l’Avent</value></data>
+  <data name="AdventEarly" xml:space="preserve"><value>Pas encore !</value></data>
+  <data name="AdventHint" xml:space="preserve"><value>Une porte par jour ; vous pouvez rattraper les oubliées.</value></data>
+  <data name="AdventWait" xml:space="preserve"><value>Encore {0} jours avant la première porte.</value></data>
+  <data name="BatteryCare" xml:space="preserve"><value>Entretien de la batterie</value></data>
+  <data name="BatteryCareOn" xml:space="preserve"><value>Me prévenir à 80 % et à 20 %</value></data>
+  <data name="BatteryCareHint" xml:space="preserve"><value>Entre 20 et 80 %, une batterie vieillit le plus lentement.</value></data>
+  <data name="BatteryCareFull" xml:space="preserve"><value>Chargée à {0} %, vous pouvez débrancher.</value></data>
+  <data name="BatteryCareLow" xml:space="preserve"><value>Plus que {0} %, pensez à charger.</value></data>
+  <data name="BatteryCareReport" xml:space="preserve"><value>Ouvrir le rapport de Windows</value></data>
+  <data name="BatteryCareNone" xml:space="preserve"><value>Ce PC n’a pas de batterie.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorateur de fichiers</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc-notes</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculatrice</value></data>

@@ -14,7 +14,7 @@ permissions:
 jobs:
   bauen:
     runs-on: windows-latest
-    timeout-minutes: 80
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
 

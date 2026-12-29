@@ -130,6 +130,8 @@ For files there are the **Shelf** (drag files and folders onto it and later drag
 
 **Tools:** **Password generator** (copies and clears the clipboard after 30 seconds), **QR code** for links and guest Wi-Fi, **Stopwatch** with laps, **Tea and kitchen** with ready-made times, **Turn off after a time**, **Quick terminal** next to the dock, **Screen magnifier** (`+` and `-` change the level, `Esc` quits), **Color palette** with contrast and CSS, **Converter** for units, dates and dialing codes, **Count words and characters**, **Subnet calculator** and a **Cheat sheet** with your shortcuts per program. All of it works offline.
 
+**Day and everyday:** The **day overview** shows weather, appointments and tasks, by itself at the first sign-in if you like. **Day ring** and **week in review** show what was and what is coming. **Habits** counts days in a row, **end of work** and **drink water** remind you. **Deadlines and receipts** keeps contracts and warranties with their receipt, **parcels** opens the tracking page. There are also **flashcards**, a **household budget**, **study time**, a **shopping list**, an **advent calendar** and **battery care**. This data stays on your PC; only the shopping list travels with your tasks.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

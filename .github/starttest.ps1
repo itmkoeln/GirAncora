@@ -1166,6 +1166,13 @@ Lokal ''; Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Langua
 foreach ($h in $werk) { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 1; Pruefen "werkzeug-$h"; InsLog "werkzeug-$h"; Beenden }
 Get-Process WindowsTerminal, powershell -ErrorAction Ignore | Where-Object { $_.MainWindowHandle -ne 0 -and $_.Id -ne $PID -and $_.StartTime -gt (Get-Date).AddMinutes(-2) } | Stop-Process -Force -ErrorAction Ignore
 
+# Tag und Alltag: jedes Fenster geht auf; Gewohnheit, Frist und Karteikarte stehen darin
+$werk = 'DayOverview', 'Habits', 'WeekReview', 'WorkEnd', 'DayRing', 'Water', 'Deadlines', 'Parcels', 'Flashcards', 'Budget', 'StudyTime', 'Shopping', 'Advent', 'BatteryCare'
+$neu = ($werk | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join ''
+Lokal "<GadgetNotes><GadgetNote Key=`"Habits`">Spazieren</GadgetNote><GadgetNote Key=`"Parcels`">DHL 00340434161094 Schuhe</GadgetNote><GadgetNote Key=`"Flashcards`">der Anker = the anchor</GadgetNote><GadgetNote Key=`"Deadlines`">Handyvertrag`t$((Get-Date).AddDays(20).ToString('yyyy-MM-dd'))`t30`t-</GadgetNote></GadgetNotes>"
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$neu</Children></Root></GirAncora>" -Encoding utf8
+foreach ($h in $werk) { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 1; Pruefen "alltag-$h"; InsLog "alltag-$h"; if ($h -in 'Parcels', 'Shopping') { $n = Hier; Write-Host "$h`: $($n -join ' | ')"; if (-not ($n -match 'Schuhe|Hinzuf')) { Mangel "Der Ring $h ist leer." } }; Beenden }
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

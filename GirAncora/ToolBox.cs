@@ -108,6 +108,8 @@ namespace GirAncora
         /// <summary>Zuletzt im Konstruktor aufrufen.</summary>
         protected void Finish()
         {
+            // schmale Inhalte: Die Titelzeile braucht Platz für Symbol, Namen und Kreuz
+            using (var bold = new Font(Font, FontStyle.Bold)) T.MinimumSize = new Size(TextRenderer.MeasureText(Text, bold).Width * 5 / 4 + 130, 0);
             Controls.Add(T);
             AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
             ThemedControls.Apply(this);
@@ -138,6 +140,23 @@ namespace GirAncora
             return c;
         }
         protected static void Copy(string text) { if (!string.IsNullOrEmpty(text) && ToolBox.Copy(text) is string done) Helpers.Say(done, 1.5); }
+    }
+
+    /// <summary>Fläche zum Zeichnen in einem Werkzeugfenster.</summary>
+    internal sealed class Canvas : Control
+    {
+        private readonly Action<Graphics, Size> _draw;
+        public Canvas(int width, int height, string name, Action<Graphics, Size> draw)
+        {
+            _draw = draw; Size = new Size(width, height); AccessibleName = name; TabStop = false; Margin = new Padding(3);
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+        }
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            e.Graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+            _draw(e.Graphics, ClientSize);
+        }
     }
 
     /// <summary>Mehrzeilige Angaben, eine je Zeile. secret: zusätzliches verdecktes Feld.</summary>

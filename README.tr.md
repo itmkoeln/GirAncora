@@ -130,6 +130,8 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Araçlar:** **Parola oluşturucu** (kopyalar ve panoyu 30 saniye sonra temizler), bağlantılar ve misafir Wi-Fi için **QR kodu**, turlu **Kronometre**, hazır sürelerle **Çay ve mutfak**, **Süre sonunda kapat**, dock yanında **Hızlı terminal**, **Ekran büyüteci** (`+` ve `-` düzeyi değiştirir, `Esc` bitirir), kontrast ve CSS’li **Renk paleti**, birim, tarih ve alan kodları için **Dönüştürücü**, **Sözcük ve karakter say**, **Ağ hesaplayıcı** ve program başına kısayollarınla **Kopya kâğıdı**. Hepsi internetsiz çalışır.
 
+**Gün ve günlük işler:** **Günün özeti** hava durumunu, randevuları ve görevleri gösterir, istersen ilk oturum açılışında kendiliğinden. **Gün halkası** ve **haftaya bakış** olanı ve geleni gösterir. **Alışkanlıklar** üst üste günleri sayar; **mesai bitimi** ve **su iç** hatırlatır. **Süreler ve fişler** sözleşme ve garantileri fişiyle saklar, **paketler** takip sayfasını açar. Ayrıca **bilgi kartları**, **ev bütçesi**, **çalışma süresi**, **alışveriş listesi**, **Noel takvimi** ve **pil bakımı** var. Bu bilgiler bilgisayarında kalır; yalnızca alışveriş listesi görevlerinle gezer.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

@@ -130,6 +130,8 @@ Para ficheiros há o **Tabuleiro** (arraste ficheiros e pastas para ele e depois
 
 **Ferramentas:** **Gerador de palavras-passe** (copia e limpa a área de transferência após 30 segundos), **Código QR** para ligações e Wi-Fi de convidados, **Cronómetro** com voltas, **Chá e cozinha** com tempos prontos, **Desligar após um tempo**, **Terminal rápido** ao lado do dock, **Lupa** (`+` e `-` mudam o nível, `Esc` termina), **Paleta de cores** com contraste e CSS, **Conversor** de unidades, datas e indicativos, **Contar palavras e caracteres**, **Calculadora de rede** e **Cábula** com os seus atalhos por programa. Tudo funciona sem Internet.
 
+**Dia a dia:** O **resumo do dia** mostra tempo, compromissos e tarefas, se quiser no primeiro início de sessão. **Anel do dia** e **resumo da semana** mostram o que foi e o que vem. **Hábitos** conta dias seguidos; **fim do trabalho** e **beber água** avisam-no. **Prazos e recibos** guarda contratos e garantias com o recibo, **encomendas** abre o seguimento. Há ainda **cartões de estudo**, **orçamento**, **tempo de estudo**, **lista de compras**, **calendário do Advento** e **cuidado da bateria**. Os dados ficam no seu PC; só a lista de compras acompanha as tarefas.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.

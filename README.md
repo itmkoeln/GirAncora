@@ -130,6 +130,8 @@ Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später
 
 **Werkzeuge:** **Kennwort-Erzeuger** (kopiert und räumt die Zwischenablage nach 30 Sekunden), **QR-Code** für Links und das Gäste-WLAN, **Stoppuhr** mit Runden, **Tee und Küche** mit fertigen Zeiten, **Ausschalten nach Zeit**, **Schnell-Terminal** neben dem Dock, **Bildschirmlupe** (`+` und `-` ändern die Stufe, `Esc` beendet), **Farbpalette** mit Kontrast und CSS, **Umrechner** für Einheiten, Datum und Vorwahlen, **Wörter und Zeichen zählen**, **Netzwerk-Rechner** und **Spickzettel** mit deinen Tastenkürzeln je Programm. Alles arbeitet ohne Internet.
 
+**Tag und Alltag:** Die **Tagesübersicht** zeigt Wetter, Termine und Aufgaben, auf Wunsch von selbst beim ersten Anmelden. **Tagesring** und **Wochenrückblick** zeigen, was war und was kommt. **Gewohnheiten** zählt Tage in Folge, **Feierabend** und **Trinken** erinnern dich. **Fristen und Belege** merkt sich Verträge und Garantien samt Beleg, **Pakete** öffnet die Sendungsverfolgung. Dazu **Karteikarten**, **Haushaltsplan**, **Lernzeit**, **Einkaufsliste**, **Adventskalender** und **Akku-Pflege**. Diese Angaben bleiben auf deinem PC, nur die Einkaufsliste wandert mit deinen Aufgaben.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

@@ -2,6 +2,10 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.46.0 (2026-12-29, intern)
+
+- Vierzehn Helfer für Tag und Alltag, darunter Tagesübersicht, Gewohnheiten, Feierabend, Fristen und Belege, Pakete, Karteikarten, Haushaltsplan, Lernzeit, Einkaufsliste und Adventskalender / Fourteen tools for day and everyday, including day overview, habits, end of work, deadlines and receipts, parcels, flashcards, household budget, study time, shopping list and advent calendar
+
 ## 1.45.0 (2026-12-29, intern)
 
 - Zwölf neue Werkzeuge: Kennwort-Erzeuger, QR-Code, Stoppuhr, Tee und Küche, Ausschalten nach Zeit, Schnell-Terminal, Bildschirmlupe, Farbpalette, Umrechner, Wörter zählen, Netzwerk-Rechner, Spickzettel / Twelve new tools: password generator, QR code, stopwatch, tea and kitchen, turn off after a time, quick terminal, screen magnifier, color palette, converter, word count, subnet calculator, cheat sheet

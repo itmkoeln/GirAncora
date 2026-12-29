@@ -130,6 +130,8 @@ Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali alt
 
 **Strumenti:** **Generatore di password** (copia e svuota gli appunti dopo 30 secondi), **Codice QR** per link e Wi-Fi ospiti, **Cronometro** con giri, **Tè e cucina** con tempi pronti, **Spegni dopo un tempo**, **Terminale rapido** accanto al dock, **Lente** (`+` e `-` cambiano il livello, `Esc` chiude), **Tavolozza** con contrasto e CSS, **Convertitore** per unità, date e prefissi, **Conta parole e caratteri**, **Calcolatore di rete** e **Foglietto** con le scorciatoie per programma. Tutto funziona senza Internet.
 
+**Giornata e quotidiano:** Il **riepilogo del giorno** mostra meteo, impegni e attività, se vuoi al primo accesso. **Anello del giorno** e **riepilogo della settimana** mostrano cosa è stato e cosa arriva. **Abitudini** conta i giorni di fila; **fine lavoro** e **bere** ti avvisano. **Scadenze e ricevute** conserva contratti e garanzie con la ricevuta, **pacchi** apre il tracciamento. In più **schede di studio**, **bilancio di casa**, **tempo di studio**, **lista della spesa**, **calendario dell’Avvento** e **cura della batteria**. I dati restano sul tuo PC; solo la lista della spesa segue le tue attività.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

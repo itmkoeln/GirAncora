@@ -128,6 +128,8 @@ Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, pui
 
 **Outils :** **Générateur de mots de passe** (copie et vide le presse-papiers après 30 secondes), **Code QR** pour liens et Wi-Fi invité, **Chronomètre** avec tours, **Thé et cuisine** avec durées prêtes, **Éteindre après un délai**, **Terminal rapide** à côté du dock, **Loupe** (`+` et `-` changent le niveau, `Échap` quitte), **Palette de couleurs** avec contraste et CSS, **Convertisseur** d’unités, de dates et d’indicatifs, **Compter mots et caractères**, **Calculateur réseau** et **Antisèche** avec vos raccourcis par programme. Tout fonctionne sans Internet.
 
+**Journée et quotidien :** L’**aperçu du jour** montre météo, rendez-vous et tâches, si vous le souhaitez dès la première connexion. **Anneau du jour** et **bilan de la semaine** montrent ce qui fut et ce qui vient. **Habitudes** compte les jours d’affilée ; **fin de journée** et **boire** vous préviennent. **Échéances et reçus** garde contrats et garanties avec leur reçu, **colis** ouvre le suivi. S’y ajoutent **fiches**, **budget**, **temps d’étude**, **liste de courses**, **calendrier de l’Avent** et **entretien de la batterie**. Ces données restent sur votre PC ; seule la liste de courses suit vos tâches.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.
