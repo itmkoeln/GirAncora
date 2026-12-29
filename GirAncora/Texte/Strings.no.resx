@@ -1875,4 +1875,12 @@
   <data name="ProfPassShort" xml:space="preserve"><value>Passordet må ha minst 8 tegn.</value></data>
   <data name="ProfPassDiffers" xml:space="preserve"><value>De to inntastingene er forskjellige.</value></data>
   <data name="ProfPassSureFirst" xml:space="preserve"><value>Bekreft at du har husket passordet.</value></data>
+  <data name="TopicMini" xml:space="preserve"><value>Minidokk ved kanten</value></data>
+  <data name="TopicMiniText" xml:space="preserve"><value>En liten sirkel med opptil fem ikoner, alltid synlig. Midten åpner den store dokken, som lukkes igjen etter bruk.</value></data>
+  <data name="TopicMiniOn" xml:space="preserve"><value>Slå på minidokken</value></data>
+  <data name="TopicFlow" xml:space="preserve"><value>Regler og sekvenser</value></data>
+  <data name="TopicFlowText" xml:space="preserve"><value>Vis en sekvens én gang: Legg til &gt; Ta opp sekvens. Regler under Dokker &gt; Regler foreslår den til rett tid eller sørger for ro.</value></data>
+  <data name="TopicProfiles" xml:space="preserve"><value>Brukerprofiler</value></data>
+  <data name="TopicProfilesText" xml:space="preserve"><value>Jobb, privat eller flere personer: hver profil med egne dokker, kalendere og lapper, med passord om du vil. Finnes under Dokker &gt; Administrer profiler.</value></data>
+  <data name="ProfPassNotSaved" xml:space="preserve"><value>Passordet kunne ikke lagres. Det som gjaldt før, gjelder fortsatt.</value></data>
 </root>

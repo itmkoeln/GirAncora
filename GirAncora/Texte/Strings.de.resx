@@ -1875,4 +1875,12 @@
   <data name="ProfPassShort" xml:space="preserve"><value>Das Kennwort braucht mindestens 8 Zeichen.</value></data>
   <data name="ProfPassDiffers" xml:space="preserve"><value>Die beiden Eingaben sind verschieden.</value></data>
   <data name="ProfPassSureFirst" xml:space="preserve"><value>Bitte bestätige noch, dass du dir das Kennwort gemerkt hast.</value></data>
+  <data name="TopicMini" xml:space="preserve"><value>Mini-Dock am Rand</value></data>
+  <data name="TopicMiniText" xml:space="preserve"><value>Ein kleiner Kreis mit bis zu fünf Symbolen, immer zu sehen. Seine Mitte öffnet das große Dock, das sich nach der Benutzung wieder schließt.</value></data>
+  <data name="TopicMiniOn" xml:space="preserve"><value>Mini-Dock einschalten</value></data>
+  <data name="TopicFlow" xml:space="preserve"><value>Regeln und Abläufe</value></data>
+  <data name="TopicFlowText" xml:space="preserve"><value>Mach einen Ablauf einfach vor: Hinzufügen &gt; Ablauf aufzeichnen. Regeln unter Docks &gt; Regeln schlagen ihn zur passenden Zeit vor oder sorgen für Ruhe.</value></data>
+  <data name="TopicProfiles" xml:space="preserve"><value>Benutzerprofile</value></data>
+  <data name="TopicProfilesText" xml:space="preserve"><value>Arbeit, Privat oder mehrere Personen: jedes Profil mit eigenen Docks, Kalendern und Zetteln, auf Wunsch mit Kennwort. Zu finden unter Docks &gt; Profile verwalten.</value></data>
+  <data name="ProfPassNotSaved" xml:space="preserve"><value>Das Kennwort ließ sich nicht speichern. Es gilt weiter, was vorher galt.</value></data>
 </root>

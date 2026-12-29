@@ -1875,4 +1875,12 @@
   <data name="ProfPassShort" xml:space="preserve"><value>Dat Kennwoot bruch winnichstens 8 Zeiche.</value></data>
   <data name="ProfPassDiffers" xml:space="preserve"><value>De zwei Enjabe sin verschieden.</value></data>
   <data name="ProfPassSureFirst" xml:space="preserve"><value>Bes esu jot un bestätich, dat do dir dat Kennwoot jemerk häs.</value></data>
+  <data name="TopicMini" xml:space="preserve"><value>Mini-Dock am Rand</value></data>
+  <data name="TopicMiniText" xml:space="preserve"><value>Ene kleine Kreis met bes zo fünf Symbole, immer zo sinn. De Medde mäht et jroße Dock op, dat donoh widder zojeiht.</value></data>
+  <data name="TopicMiniOn" xml:space="preserve"><value>Mini-Dock aanmaache</value></data>
+  <data name="TopicFlow" xml:space="preserve"><value>Rääjele un Avläuf</value></data>
+  <data name="TopicFlowText" xml:space="preserve"><value>Maach enen Avlauf einfach ens vür: Dobeidun &gt; Avlauf opnemme. Rääjele unger Docks &gt; Rääjele schlage en zor räächte Zick vür odder sorje för Rauh.</value></data>
+  <data name="TopicProfiles" xml:space="preserve"><value>Benutzerprofile</value></data>
+  <data name="TopicProfilesText" xml:space="preserve"><value>Arbeit, privat odder mieh Lück: jedes Profil met eije Docks, Kalender un Zeddele, wann do wells met Kennwoot. Ze finge unger Docks &gt; Profile verwalde.</value></data>
+  <data name="ProfPassNotSaved" xml:space="preserve"><value>Dat Kennwoot leeß sich nit speichere. Et jilt wigger, wat vörher jejolde hät.</value></data>
 </root>

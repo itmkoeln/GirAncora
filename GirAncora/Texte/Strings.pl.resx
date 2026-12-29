@@ -1875,4 +1875,12 @@
   <data name="ProfPassShort" xml:space="preserve"><value>Hasło musi mieć co najmniej 8 znaków.</value></data>
   <data name="ProfPassDiffers" xml:space="preserve"><value>Oba wpisy są różne.</value></data>
   <data name="ProfPassSureFirst" xml:space="preserve"><value>Potwierdź, że pamiętasz hasło.</value></data>
+  <data name="TopicMini" xml:space="preserve"><value>Minidok przy krawędzi</value></data>
+  <data name="TopicMiniText" xml:space="preserve"><value>Małe kółko z maksymalnie pięcioma ikonami, zawsze widoczne. Środek otwiera duży dok, który po użyciu się zamyka.</value></data>
+  <data name="TopicMiniOn" xml:space="preserve"><value>Włącz minidok</value></data>
+  <data name="TopicFlow" xml:space="preserve"><value>Reguły i sekwencje</value></data>
+  <data name="TopicFlowText" xml:space="preserve"><value>Pokaż sekwencję raz: Dodaj &gt; Nagraj sekwencję. Reguły w Doki &gt; Reguły zaproponują ją w odpowiednim czasie albo zadbają o ciszę.</value></data>
+  <data name="TopicProfiles" xml:space="preserve"><value>Profile użytkownika</value></data>
+  <data name="TopicProfilesText" xml:space="preserve"><value>Praca, dom albo kilka osób: każdy profil ma własne doki, kalendarze i notatki, na życzenie z hasłem. Znajdziesz w Doki &gt; Zarządzaj profilami.</value></data>
+  <data name="ProfPassNotSaved" xml:space="preserve"><value>Nie udało się zapisać hasła. Nadal obowiązuje poprzedni stan.</value></data>
 </root>

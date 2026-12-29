@@ -1875,4 +1875,12 @@
   <data name="ProfPassShort" xml:space="preserve"><value>Пароль має містити щонайменше 8 символів.</value></data>
   <data name="ProfPassDiffers" xml:space="preserve"><value>Два введення різні.</value></data>
   <data name="ProfPassSureFirst" xml:space="preserve"><value>Підтвердь, що пароль запам’ятовано.</value></data>
+  <data name="TopicMini" xml:space="preserve"><value>Міні-док біля краю</value></data>
+  <data name="TopicMiniText" xml:space="preserve"><value>Маленьке коло з щонайбільше п’ятьма значками, завжди видиме. Його центр відкриває великий док, який після використання закривається.</value></data>
+  <data name="TopicMiniOn" xml:space="preserve"><value>Увімкнути міні-док</value></data>
+  <data name="TopicFlow" xml:space="preserve"><value>Правила й послідовності</value></data>
+  <data name="TopicFlowText" xml:space="preserve"><value>Покажи послідовність один раз: Додати &gt; Записати послідовність. Правила в Доки &gt; Правила запропонують її вчасно або подбають про тишу.</value></data>
+  <data name="TopicProfiles" xml:space="preserve"><value>Профілі користувача</value></data>
+  <data name="TopicProfilesText" xml:space="preserve"><value>Робота, дім або кілька людей: кожен профіль має власні доки, календарі й нотатки, за бажанням з паролем. Шукай у Доки &gt; Керувати профілями.</value></data>
+  <data name="ProfPassNotSaved" xml:space="preserve"><value>Не вдалося зберегти пароль. Далі діє те, що було.</value></data>
 </root>

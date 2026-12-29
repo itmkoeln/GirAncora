@@ -1875,4 +1875,12 @@
   <data name="ProfPassShort" xml:space="preserve"><value>Adgangskoden skal have mindst 8 tegn.</value></data>
   <data name="ProfPassDiffers" xml:space="preserve"><value>De to indtastninger er forskellige.</value></data>
   <data name="ProfPassSureFirst" xml:space="preserve"><value>Bekræft, at du har husket adgangskoden.</value></data>
+  <data name="TopicMini" xml:space="preserve"><value>Minidock ved kanten</value></data>
+  <data name="TopicMiniText" xml:space="preserve"><value>En lille cirkel med op til fem ikoner, altid synlig. Midten åbner den store dock, som lukker igen efter brug.</value></data>
+  <data name="TopicMiniOn" xml:space="preserve"><value>Slå minidocken til</value></data>
+  <data name="TopicFlow" xml:space="preserve"><value>Regler og sekvenser</value></data>
+  <data name="TopicFlowText" xml:space="preserve"><value>Vis en sekvens én gang: Tilføj &gt; Optag sekvens. Regler under Dokke &gt; Regler foreslår den på det rette tidspunkt eller sørger for ro.</value></data>
+  <data name="TopicProfiles" xml:space="preserve"><value>Brugerprofiler</value></data>
+  <data name="TopicProfilesText" xml:space="preserve"><value>Arbejde, privat eller flere personer: hver profil med egne docks, kalendere og noter, med adgangskode, hvis du vil. Findes under Dokke &gt; Administrer profiler.</value></data>
+  <data name="ProfPassNotSaved" xml:space="preserve"><value>Adgangskoden kunne ikke gemmes. Det, der gjaldt før, gælder stadig.</value></data>
 </root>

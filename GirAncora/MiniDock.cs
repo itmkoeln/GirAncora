@@ -34,6 +34,14 @@ namespace GirAncora
         private static LocalState Local => LocalState.Current;
         public static bool Wanted => Local.Mini != EdgeMode.Off && Local.Mini != EdgeMode.Any;
 
+        /// <summary>Neu eingeschaltet: Das große Dock soll Platz machen, sonst hätte das kleine keinen Sinn. Danach ist beides frei einstellbar.</summary>
+        public static void Turn(Settings s, EdgeMode edge)
+        {
+            if (Local.Mini == EdgeMode.Off && edge != EdgeMode.Off && s.AlwaysOpen && s.Layer == DockLayer.Front && !Policy.Current.IsLocked("HideOnFocusLoss") && !Policy.Current.IsLocked("HideAfterLaunch")) s.AlwaysOpen = false;
+            Local.Mini = edge;
+            Local.Save();
+        }
+
         /// <summary>null, wenn ausgeschaltet.</summary>
         public static MiniDock Create(DockConfig config, DockGroup docks, IconLoader icons, Action settings, Action changed)
         {

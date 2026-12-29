@@ -105,7 +105,8 @@ namespace GirAncora
 
         internal static string KeyFile(string id) { return FolderOf(id) + ".key"; }
 
-        public static void Save()
+        /// <summary>false: nicht auf der Platte. Für Schlüssel zählt das, sonst wäre das Profil nach dem Verschließen verloren.</summary>
+        public static bool Save()
         {
             try
             {
@@ -121,8 +122,16 @@ namespace GirAncora
                     File.Move(key + ".tmp", key, true);
                 }
                 if (File.Exists(FilePath)) File.Replace(temp, FilePath, FilePath + ".bak", true); else File.Move(temp, FilePath);
+                return true;
             }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); return false; }
+        }
+
+        /// <summary>Liegt der Schlüssel zu diesem Profil wirklich in seiner Datei? Letzte Sicherung vor dem Verschließen.</summary>
+        internal static bool KeyIsSafe(Profile p)
+        {
+            try { using (var reader = new StreamReader(KeyFile(p.Id), Encoding.UTF8)) return Xml.Load<Profile>(reader).Secret is ProfileSecret s && s.Key != null && s.Salt != null && p.Secret.Public.AsSpan().SequenceEqual(s.Public); }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidOperationException) { return false; }
         }
 
         // ------------------------------------------------------------------ Start und Wechsel
@@ -155,9 +164,9 @@ namespace GirAncora
             List.Language = Features.Settings().Language;
             List<Alarm> running = LocalState.Current.Alarms.Where(a => !a.Daily).ToList();
             if (running.Count == 0) return;
+            if (Current.Secret != null) { List.Timers.AddRange(running.Select(a => new Alarm { Due = a.Due, Clock = a.Clock })); return; } // aus einem geschützten Profil geht kein Text nach draußen; das Original bleibt drin
             LocalState.Current.Alarms.RemoveAll(running.Contains);
             LocalState.Current.Save();
-            if (Current.Secret != null) foreach (Alarm a in running) a.Text = ""; // aus einem geschützten Profil geht kein Text nach draußen
             List.Timers.AddRange(running);
         }
 
@@ -193,8 +202,10 @@ namespace GirAncora
         /// <summary>Umgezogene Timer übernehmen.</summary>
         public static void TakeTimers()
         {
-            if (List.Timers.Count == 0) return;
-            LocalState.Current.Alarms.AddRange(List.Timers);
+            List<Alarm> mine = LocalState.Current.Alarms;
+            bool rang = Current.Secret != null && mine.RemoveAll(a => !a.Daily && a.Due <= DateTime.UtcNow) > 0; // hat schon geklingelt, während verschlossen war
+            if (List.Timers.Count == 0) { if (rang) LocalState.Current.Save(); return; }
+            mine.AddRange(List.Timers.Where(t => !mine.Any(a => a.Due == t.Due)));
             LocalState.Current.Save();
             List.Timers.Clear();
             Save();
@@ -398,7 +409,8 @@ namespace GirAncora
 
         private void Add()
         {
-            int how = ChoiceForm.Ask(this, L.T("ProfileNew"), L.T("ProfileNewQuestion", Profiles.Current.Title), L.T("ProfileEmpty"), L.T("ProfileCopy"), L.T("Cancel"));
+            // Aus einem geschützten Profil wird keine ungeschützte Kopie.
+            int how = Profiles.Current.Secret != null ? 0 : ChoiceForm.Ask(this, L.T("ProfileNew"), L.T("ProfileNewQuestion", Profiles.Current.Title), L.T("ProfileEmpty"), L.T("ProfileCopy"), L.T("Cancel"));
             if (how != 0 && how != 1) return;
             try { UseWaitCursor = true; _all.Add(Profiles.Create(L.T("ProfileName", _all.Count + 1), how == 1)); }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { Dialogs.Error(this, ex.Message); return; }
@@ -425,8 +437,12 @@ namespace GirAncora
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.Cryptography.CryptographicException) { Dialogs.Error(this, ex.Message); return; }
                 finally { UseWaitCursor = false; }
             }
-            Profiles.Save(); // zweimal, damit auch in der Sicherungskopie nur das neue Kennwort gilt
-            Profiles.Save();
+            // zweimal, damit auch in der Sicherungskopie nur das neue Kennwort gilt
+            if (!Profiles.Save() || !Profiles.Save() || !Profiles.KeyIsSafe(Profiles.Current))
+            {
+                if (now == null) Profiles.Current.Secret = null;
+                Dialogs.Error(this, L.T("ProfPassNotSaved"));
+            }
             ShowOne();
         }
 

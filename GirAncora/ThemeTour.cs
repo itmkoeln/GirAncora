@@ -17,6 +17,8 @@ namespace GirAncora
             public string[] Icons = new string[0];
             public string OnText;
             public bool On, Add, Extra;
+            /// <summary>Seit der vorigen Auswahl dazugekommen.</summary>
+            public bool Fresh;
             public Func<bool> Read;
             public Action<bool> Write;
         }
@@ -39,6 +41,7 @@ namespace GirAncora
             Settings s = config.Settings;
             bool mayAdd = Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems);
             _steps = Steps(s).Where(x => x.Feature == null || Features.Offered(x.Feature)).ToList();
+            if (!first && LocalState.Current.FeaturesSeen == "1.55") _steps.RemoveAll(x => !x.Fresh); // der Rest ist bekannt
             foreach (Step x in _steps)
             {
                 x.On = x.Read == null ? x.Feature != null && !Features.IsOff(s, x.Feature) : x.Read();
@@ -93,8 +96,11 @@ namespace GirAncora
                 New(Features.Tech, L.T("TopicTech"), L.T("TopicTechText")),
                 New(Features.Safety, L.T("TopicSafety"), L.T("TopicSafetyText")),
                 New(Features.Places, L.T("TopicPlaces"), L.T("TopicPlacesText")),
+                new Step { Fresh = true, Title = L.T("TopicMini"), Text = L.T("TopicMiniText"), Icons = new[] { Helpers.Timer, Helpers.Notes, Helpers.Tasks, "QrCode" }, OnText = L.T("TopicMiniOn"), Read = () => MiniDock.Wanted, Write = on => MiniDock.Turn(s, on ? EdgeMode.Right : EdgeMode.Off) },
+                new Step { Fresh = true, Title = L.T("TopicFlow"), Text = L.T("TopicFlowText") },
+                Profiles.Offered ? new Step { Fresh = true, Title = L.T("TopicProfiles"), Text = L.T("TopicProfilesText") } : null,
                 new Step { Title = L.T("TopicLinks"), Text = L.T("TopicLinksText"), OnText = L.T("OpenLinks"), Read = () => s.OpenLinks, Write = on => s.OpenLinks = on }
-            };
+            }.Where(x => x != null).ToList();
         }
 
         private void Show(int step)
@@ -104,7 +110,8 @@ namespace GirAncora
             _filling = true;
             _title.Text = x.Title;
             _text.Text = x.Text;
-            _on.Text = x.OnText;
+            _on.Visible = x.OnText != null; // nur zum Lesen
+            _on.Text = x.OnText ?? "";
             _on.Checked = x.On;
             _on.Enabled = x.Feature == null || !Policy.Current.IsLocked("FeaturesOff");
             _add.Visible = x.Extra;
@@ -122,7 +129,7 @@ namespace GirAncora
             foreach (Step x in _steps)
             {
                 if (x.Write != null) { if (x.On != x.Read()) x.Write(x.On); }
-                else if (!Policy.Current.IsLocked("FeaturesOff"))
+                else if (x.Feature != null && !Policy.Current.IsLocked("FeaturesOff"))
                 {
                     Features.Set(config.Settings, x.Feature, x.On);
                     if (x.Feature == Features.Sound && x.On) Features.Set(config.Settings, Features.Desktops, true); // dieselbe Seite der Tour

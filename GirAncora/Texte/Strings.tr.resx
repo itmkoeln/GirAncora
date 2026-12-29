@@ -1875,4 +1875,12 @@
   <data name="ProfPassShort" xml:space="preserve"><value>Parola en az 8 karakter olmalı.</value></data>
   <data name="ProfPassDiffers" xml:space="preserve"><value>İki giriş farklı.</value></data>
   <data name="ProfPassSureFirst" xml:space="preserve"><value>Lütfen parolayı aklında tuttuğunu onayla.</value></data>
+  <data name="TopicMini" xml:space="preserve"><value>Kenarda mini dock</value></data>
+  <data name="TopicMiniText" xml:space="preserve"><value>En çok beş simgeli, hep görünen küçük bir daire. Ortası büyük dock'u açar, o da kullanımdan sonra kapanır.</value></data>
+  <data name="TopicMiniOn" xml:space="preserve"><value>Mini dock'u aç</value></data>
+  <data name="TopicFlow" xml:space="preserve"><value>Kurallar ve diziler</value></data>
+  <data name="TopicFlowText" xml:space="preserve"><value>Bir diziyi bir kez göster: Ekle &gt; Dizi kaydet. Dock'lar &gt; Kurallar altındaki kurallar onu doğru zamanda önerir veya sessizlik sağlar.</value></data>
+  <data name="TopicProfiles" xml:space="preserve"><value>Kullanıcı profilleri</value></data>
+  <data name="TopicProfilesText" xml:space="preserve"><value>İş, ev veya birden çok kişi: Her profilin kendi dock'ları, takvimleri ve notları var, istersen parolayla. Dock'lar &gt; Profilleri yönet altında.</value></data>
+  <data name="ProfPassNotSaved" xml:space="preserve"><value>Parola kaydedilemedi. Önceki durum geçerli.</value></data>
 </root>

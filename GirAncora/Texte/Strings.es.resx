@@ -1875,4 +1875,12 @@
   <data name="ProfPassShort" xml:space="preserve"><value>La contraseña necesita al menos 8 caracteres.</value></data>
   <data name="ProfPassDiffers" xml:space="preserve"><value>Las dos entradas son distintas.</value></data>
   <data name="ProfPassSureFirst" xml:space="preserve"><value>Confirma que has guardado la contraseña.</value></data>
+  <data name="TopicMini" xml:space="preserve"><value>Mini dock en el borde</value></data>
+  <data name="TopicMiniText" xml:space="preserve"><value>Un pequeño círculo con hasta cinco iconos, siempre visible. Su centro abre el dock grande, que se cierra después de usarlo.</value></data>
+  <data name="TopicMiniOn" xml:space="preserve"><value>Activar el mini dock</value></data>
+  <data name="TopicFlow" xml:space="preserve"><value>Reglas y secuencias</value></data>
+  <data name="TopicFlowText" xml:space="preserve"><value>Muestra una secuencia una vez: Añadir &gt; Grabar secuencia. Las reglas en Docks &gt; Reglas la proponen en el momento adecuado o mantienen la calma.</value></data>
+  <data name="TopicProfiles" xml:space="preserve"><value>Perfiles de usuario</value></data>
+  <data name="TopicProfilesText" xml:space="preserve"><value>Trabajo, casa o varias personas: cada perfil con sus docks, calendarios y notas, con contraseña si quieres. Está en Docks &gt; Administrar perfiles.</value></data>
+  <data name="ProfPassNotSaved" xml:space="preserve"><value>No se pudo guardar la contraseña. Sigue valiendo lo anterior.</value></data>
 </root>

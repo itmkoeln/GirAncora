@@ -10,7 +10,7 @@ namespace GirAncora
     internal static class Features
     {
         /// <summary>Erhöhen, wenn etwas dazukommt, nach dem gefragt werden soll.</summary>
-        public const string Edition = "1.55";
+        public const string Edition = "1.60";
         public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Rings = "Rings", Sound = "Sound", Desktops = "VirtualDesktops", Tech = "Tech", Tools = "Tools", Day = "Day", Present = "Present", Media = "Media", Safety = "Safety", Places = "Places", Desk = "Desk", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood", FileTools = "FileTools";
         public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, FileTools, Rings, Sound, Desktops, Tech, Tools, Day, Present, Media, Safety, Places, Desk, Recent };
 

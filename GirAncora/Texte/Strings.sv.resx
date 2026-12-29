@@ -1875,4 +1875,12 @@
   <data name="ProfPassShort" xml:space="preserve"><value>Lösenordet måste ha minst 8 tecken.</value></data>
   <data name="ProfPassDiffers" xml:space="preserve"><value>De två inmatningarna är olika.</value></data>
   <data name="ProfPassSureFirst" xml:space="preserve"><value>Bekräfta att du har memorerat lösenordet.</value></data>
+  <data name="TopicMini" xml:space="preserve"><value>Minidocka vid kanten</value></data>
+  <data name="TopicMiniText" xml:space="preserve"><value>En liten cirkel med upp till fem ikoner, alltid synlig. Mitten öppnar den stora dockan, som stängs igen efter användning.</value></data>
+  <data name="TopicMiniOn" xml:space="preserve"><value>Slå på minidockan</value></data>
+  <data name="TopicFlow" xml:space="preserve"><value>Regler och sekvenser</value></data>
+  <data name="TopicFlowText" xml:space="preserve"><value>Visa en sekvens en gång: Lägg till &gt; Spela in sekvens. Regler under Dockor &gt; Regler föreslår den vid rätt tid eller ser till att det är tyst.</value></data>
+  <data name="TopicProfiles" xml:space="preserve"><value>Användarprofiler</value></data>
+  <data name="TopicProfilesText" xml:space="preserve"><value>Arbete, privat eller flera personer: varje profil har egna dockor, kalendrar och lappar, med lösenord om du vill. Finns under Dockor &gt; Hantera profiler.</value></data>
+  <data name="ProfPassNotSaved" xml:space="preserve"><value>Lösenordet gick inte att spara. Det som gällde förut gäller fortfarande.</value></data>
 </root>

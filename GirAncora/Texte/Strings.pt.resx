@@ -1875,4 +1875,12 @@
   <data name="ProfPassShort" xml:space="preserve"><value>A senha precisa de pelo menos 8 caracteres.</value></data>
   <data name="ProfPassDiffers" xml:space="preserve"><value>As duas entradas são diferentes.</value></data>
   <data name="ProfPassSureFirst" xml:space="preserve"><value>Confirme que você guardou a senha.</value></data>
+  <data name="TopicMini" xml:space="preserve"><value>Mini dock na borda</value></data>
+  <data name="TopicMiniText" xml:space="preserve"><value>Um pequeno círculo com até cinco ícones, sempre visível. O centro abre o dock grande, que se fecha depois do uso.</value></data>
+  <data name="TopicMiniOn" xml:space="preserve"><value>Ativar o mini dock</value></data>
+  <data name="TopicFlow" xml:space="preserve"><value>Regras e sequências</value></data>
+  <data name="TopicFlowText" xml:space="preserve"><value>Mostre uma sequência uma vez: Adicionar &gt; Gravar sequência. As regras em Docks &gt; Regras a sugerem na hora certa ou mantêm o silêncio.</value></data>
+  <data name="TopicProfiles" xml:space="preserve"><value>Perfis de usuário</value></data>
+  <data name="TopicProfilesText" xml:space="preserve"><value>Trabalho, casa ou várias pessoas: cada perfil com seus docks, calendários e notas, com senha se você quiser. Fica em Docks &gt; Gerenciar perfis.</value></data>
+  <data name="ProfPassNotSaved" xml:space="preserve"><value>Não foi possível salvar a senha. Continua valendo o que valia antes.</value></data>
 </root>

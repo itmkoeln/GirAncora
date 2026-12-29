@@ -1875,4 +1875,12 @@
   <data name="ProfPassShort" xml:space="preserve"><value>Het wachtwoord heeft minstens 8 tekens nodig.</value></data>
   <data name="ProfPassDiffers" xml:space="preserve"><value>De twee invoeren zijn verschillend.</value></data>
   <data name="ProfPassSureFirst" xml:space="preserve"><value>Bevestig nog dat je het wachtwoord hebt onthouden.</value></data>
+  <data name="TopicMini" xml:space="preserve"><value>Minidock aan de rand</value></data>
+  <data name="TopicMiniText" xml:space="preserve"><value>Een kleine cirkel met maximaal vijf pictogrammen, altijd zichtbaar. Het midden opent het grote dock, dat na gebruik weer sluit.</value></data>
+  <data name="TopicMiniOn" xml:space="preserve"><value>Minidock inschakelen</value></data>
+  <data name="TopicFlow" xml:space="preserve"><value>Regels en reeksen</value></data>
+  <data name="TopicFlowText" xml:space="preserve"><value>Doe een reeks gewoon één keer voor: Toevoegen &gt; Reeks opnemen. Regels onder Docks &gt; Regels stellen hem op het juiste moment voor of zorgen voor stilte.</value></data>
+  <data name="TopicProfiles" xml:space="preserve"><value>Gebruikersprofielen</value></data>
+  <data name="TopicProfilesText" xml:space="preserve"><value>Werk, privé of meerdere personen: elk profiel met eigen docks, agenda’s en notities, desgewenst met wachtwoord. Te vinden onder Docks &gt; Profielen beheren.</value></data>
+  <data name="ProfPassNotSaved" xml:space="preserve"><value>Het wachtwoord kon niet worden opgeslagen. Wat eerder gold, geldt nog steeds.</value></data>
 </root>

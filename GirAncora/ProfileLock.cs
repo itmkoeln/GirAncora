@@ -182,6 +182,7 @@ namespace GirAncora
             string folder = Profiles.FolderOf(p.Id), box = FileOf(p.Id);
             if (p.Secret == null || !Directory.Exists(folder)) return;
             if (!IsOpen(p.Id)) { if (File.Exists(box)) Remove(folder); return; }
+            if (!Profiles.KeyIsSafe(p) && !(Profiles.Save() && Profiles.KeyIsSafe(p))) throw new IOException("Schlüssel nicht gespeichert"); // dann lieber offen als verloren
             string zip = box + ".zip.tmp", temp = box + ".tmp";
             try
             {
