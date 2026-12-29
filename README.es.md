@@ -142,7 +142,7 @@ Añade el icono **Tareas** en **Añadir > Mini herramientas**. Muestra cuántas 
 - **Vencimientos:** con o sin hora, también periódicos. GirAncora avisa a esa hora o, si no hay, a las 9.
 - **Listas:** cada una está solo en este PC, en la carpeta de datos para todos tus PC o en un servidor CalDAV como Nextcloud o Synology.
 
-**Conectar CalDAV:** los calendarios en **Ajustes > Tiempo, calendario**; las listas, en la ventana de tareas, en **Listas**. Usa una contraseña de aplicación: se guarda cifrada en el PC. Las citas solo se leen. Con iCloud funcionan los calendarios; Apple no ofrece los Recordatorios por esta vía.
+**Conectar CalDAV:** los calendarios en **Configuración > Tiempo, calendario**; las listas, en la ventana de tareas, en **Listas**. Usa una contraseña de aplicación: se guarda cifrada en el PC. Las citas solo se leen. Con iCloud funcionan los calendarios; Apple no ofrece los Recordatorios por esta vía.
 
 
 ## Dedo y lápiz
