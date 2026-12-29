@@ -11,8 +11,8 @@ namespace GirAncora
     {
         /// <summary>Erhöhen, wenn etwas dazukommt, nach dem gefragt werden soll.</summary>
         public const string Edition = "1.35";
-        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Rings = "Rings", Sound = "Sound", Desktops = "VirtualDesktops", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood", FileTools = "FileTools";
-        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, FileTools, Rings, Sound, Desktops, Recent };
+        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Rings = "Rings", Sound = "Sound", Desktops = "VirtualDesktops", Tech = "Tech", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood", FileTools = "FileTools";
+        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, FileTools, Rings, Sound, Desktops, Tech, Recent };
 
         private static readonly Settings None = new Settings();
         /// <summary>Gesetzt von TrayApp.</summary>
@@ -47,6 +47,7 @@ namespace GirAncora
                 case FileTools: return L.T("FeatureFiles");
                 case Rings: return L.T("FeatureRings");
                 case Sound: return L.T("FeatureSound");
+                case Tech: return L.T("FeatureTech");
                 case Desktops: return L.T("Desktops");
                 default: return L.T("RecentShow");
             }

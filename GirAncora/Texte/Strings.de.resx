@@ -1239,6 +1239,39 @@
   <data name="DesktopClose" xml:space="preserve"><value>Diesen Desktop schließen</value></data>
   <data name="RuleDesktop" xml:space="preserve"><value>Virtueller Desktop</value></data>
   <data name="RuleDesktopHint" xml:space="preserve"><value>Name oder Nummer, mehrere mit ; trennen. Vorhanden: {0}</value></data>
+  <data name="FeatureTech" xml:space="preserve"><value>Technik (GitHub, Dienste, Ports, WSL, Docker, Git)</value></data>
+  <data name="GadgetSetup" xml:space="preserve"><value>Einrichten…</value></data>
+  <data name="ToolCancelled" xml:space="preserve"><value>Abgebrochen</value></data>
+  <data name="GitHub" xml:space="preserve"><value>GitHub</value></data>
+  <data name="GitHubHint" xml:space="preserve"><value>Ein Projekt je Zeile, zum Beispiel itmkoeln/GirAncora. Abgefragt wird api.github.com, wenn du den Ring öffnest.</value></data>
+  <data name="GitHubToken" xml:space="preserve"><value>Eigenes Token (nur für private Projekte)</value></data>
+  <data name="GitHubTokenHint" xml:space="preserve"><value>Am besten ein Token, das nur lesen darf. Es liegt verschlüsselt auf diesem PC. Leer lassen = nicht ändern, „-“ löscht es.</value></data>
+  <data name="GitHubEmpty" xml:space="preserve"><value>Kein gültiges Projekt eingetragen.</value></data>
+  <data name="GitHubMissing" xml:space="preserve"><value>nicht gefunden oder privat</value></data>
+  <data name="GitHubRunning" xml:space="preserve"><value>○ Build läuft</value></data>
+  <data name="GitHubBuild" xml:space="preserve"><value>Build</value></data>
+  <data name="GitHubIssues" xml:space="preserve"><value>{0} offen</value></data>
+  <data name="GitHubLimit" xml:space="preserve"><value>Zu viele Abfragen, später noch einmal</value></data>
+  <data name="GitHubDenied" xml:space="preserve"><value>Token abgelehnt</value></data>
+  <data name="GitHubOffline" xml:space="preserve"><value>keine Antwort</value></data>
+  <data name="Services" xml:space="preserve"><value>Windows-Dienste</value></data>
+  <data name="ServicesHint" xml:space="preserve"><value>Diese Dienste kommen in den Ring. Beim Starten und Beenden fragt Windows nach Administratorrechten.</value></data>
+  <data name="ServiceRunning" xml:space="preserve"><value>läuft, Klick beendet</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>beendet, Klick startet</value></data>
+  <data name="ServiceBusy" xml:space="preserve"><value>wechselt gerade</value></data>
+  <data name="ServiceStarting" xml:space="preserve"><value>{0} startet</value></data>
+  <data name="ServiceStopping" xml:space="preserve"><value>{0} wird beendet</value></data>
+  <data name="NetInfo" xml:space="preserve"><value>Netzwerk-Info</value></data>
+  <data name="NetComputer" xml:space="preserve"><value>Computername</value></data>
+  <data name="NetGateway" xml:space="preserve"><value>Router</value></data>
+  <data name="Ports" xml:space="preserve"><value>Belegte Ports</value></data>
+  <data name="PortsEmpty" xml:space="preserve"><value>Außer Windows wartet kein Programm auf Verbindungen.</value></data>
+  <data name="WslEmpty" xml:space="preserve"><value>WSL ist nicht eingerichtet.</value></data>
+  <data name="DockerEmpty" xml:space="preserve"><value>Docker läuft nicht oder hat keine Container.</value></data>
+  <data name="GitStatus" xml:space="preserve"><value>Git-Status</value></data>
+  <data name="GitEmpty" xml:space="preserve"><value>Kein Git-Projekt in den Projektordnern</value></data>
+  <data name="GitChanged" xml:space="preserve"><value>{0} geändert</value></data>
+  <data name="GitClean" xml:space="preserve"><value>sauber</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

@@ -38,6 +38,7 @@ namespace GirAncora
             if (item.Kind != ItemKind.System) return false;
             if (Gadgets.Of(item.Target) is Gadget gadget && gadget.Ring != null)
             {
+                if (gadget.Ready?.Invoke() == false) { RunDialog(gadget.Setup); if (gadget.Ready() == false) return true; }
                 ReadRing(gadget.Ring, found => { if (found.Count == 0) ShowHint(gadget.Empty?.Invoke() ?? L.T("RingEmpty"), 5); else ShowList(item.Name, found, gadget.Action); });
                 return true;
             }
@@ -58,6 +59,15 @@ namespace GirAncora
                     return true;
                 default: return false;
             }
+        }
+
+        /// <summary>Dienste und Container brauchen ein paar Sekunden, bis sie wirklich umgeschaltet sind.</summary>
+        private void RefreshLater(int seconds)
+        {
+            DockItem here = Current;
+            var timer = new System.Windows.Forms.Timer { Interval = seconds * 1000 };
+            timer.Tick += (s, e) => { timer.Dispose(); if (!IsDisposed && Current == here) RefreshRing(); };
+            timer.Start();
         }
 
         /// <summary>Denselben Ring noch einmal füllen, etwa nachdem ein Dienst umgeschaltet wurde.</summary>
@@ -86,6 +96,7 @@ namespace GirAncora
             if (Current.Kind == ItemKind.WindowList && Current.Data as string == MostUsed.Action)
                 AddEntry(L.T("MostUsedForget"), () => { MostUsed.Forget(item); Current.Children.Remove(item); if (Current.Children.Count == 0) GoBack(); else { Rebuild(); StartAnimation(); } });
             if (item.Kind != ItemKind.System) return;
+            if (Gadgets.Of(item.Target)?.Setup is Action setup) AddEntry(L.T("GadgetSetup"), () => RunDialog(setup));
             if (item.Target == MostUsed.Action && Local.ItemUses.Count > 0) AddEntry(L.T("MostUsedClear"), () => { MostUsed.Clear(); ShowHint(L.T("MostUsedCleared"), 2.5); });
             if (item.Target == Projects.Action)
             {

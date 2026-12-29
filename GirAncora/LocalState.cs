@@ -34,6 +34,8 @@ namespace GirAncora
         /// <summary>Ordner, deren Unterordner der Ring "Projekte" zeigt.</summary>
         public System.Collections.Generic.List<string> ProjectFolders { get; set; } = new System.Collections.Generic.List<string>();
         /// <summary>Browser und Profile, deren Lesezeichen nicht gezeigt werden.</summary>
+        /// <summary>Angaben der Mini-Helfer, etwa gewählte Dienste.</summary>
+        public System.Collections.Generic.List<GadgetNote> GadgetNotes { get; set; } = new System.Collections.Generic.List<GadgetNote>();
         /// <summary>vCard-Datei oder Ordner damit für die Suche nach Kontakten.</summary>
         public string ContactsPath { get; set; }
         /// <summary>Einstellungen, die auf der Übersicht oben stehen, und die zuletzt geänderten.</summary>

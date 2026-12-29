@@ -1146,6 +1146,19 @@ foreach ($h in 'Mixer', 'SeeThrough') { Hier | Out-Null; Druecken $h; Pruefen "h
 Hier | Out-Null; Druecken 'Desktops'; $n = Hier; Write-Host "Desktops: $($n -join ' | ')"; Pruefen 'helfer-3-desktops'; InsLog 'helfer-3-desktops'; if ($n -notcontains 'Neuer Desktop') { Mangel 'Der Ring der virtuellen Desktops fehlt.' }
 Beenden
 
+# Technik: Netzwerk, Ports und Dienste geben etwas aus; GitHub fragt das eigene Projekt ab
+$neu = ('NetInfo', 'Ports', 'Services', 'GitHub', 'Wsl', 'Docker', 'GitStatus' | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join ''
+Lokal '<GadgetNotes><GadgetNote Key="Services">Spooler
+EventLog</GadgetNote><GadgetNote Key="GitHub">itmkoeln/GirAncora</GadgetNote></GadgetNotes>'
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$neu</Children></Root></GirAncora>" -Encoding utf8
+foreach ($h in 'NetInfo', 'Ports', 'Services', 'GitHub', 'Wsl', 'Docker', 'GitStatus') {
+    Starten; Hier | Out-Null; Druecken $h; Start-Sleep 4; $n = Hier; Write-Host "$h`: $($n -join ' | ')"; Pruefen "technik-$h"; InsLog "technik-$h"
+    if ($h -eq 'NetInfo' -and -not ($n -match '\d+\.\d+\.\d+\.\d+')) { Mangel 'Netzwerk-Info zeigt keine Adresse.' }
+    if ($h -eq 'Services' -and @($n -match 'läuft').Count -lt 1) { Mangel 'Der Ring der Dienste ist leer.' }
+    if ($h -eq 'GitHub' -and -not ($n -match 'GirAncora')) { Mangel 'Der GitHub-Ring ist leer.' }
+    Beenden
+}
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

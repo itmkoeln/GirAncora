@@ -126,6 +126,8 @@ Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali alt
 
 **Audio, testo e finestre:** **Volume per programma** ha un cursore per ogni programma e cambia il dispositivo di uscita. **Leggi testo dallo schermo** riconosce il testo in un rettangolo e lo copia; lo fa Windows sul tuo PC. **Rendi trasparenti le finestre** regola ogni finestra aperta e la ripristina all’uscita. **Desktop virtuali** mostra i desktop come anello; con la condizione **Desktop virtuale** ognuno ha il suo dock.
 
+**Tecnica:** Anelli per ciò che di solito richiede una finestra. **GitHub** mostra build, ultima versione e segnalazioni aperte dei tuoi progetti; per quelli privati salvi un tuo token di sola lettura. **Servizi di Windows** avvia e arresta i servizi scelti. **Info di rete** copia indirizzo, router o DNS con un clic, **Porte occupate** mostra quale programma è in ascolto. In più **WSL**, **Docker** e lo **Stato Git** delle cartelle dei progetti.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.
@@ -209,6 +211,8 @@ Solo con il tuo consenso GirAncora chiede a GitHub una volta al giorno se c'è u
 I server CalDAV e Nextcloud ricevono attività, appuntamenti e note solo se li configuri. GirAncora contatta brevemente i server nel dock e le condivisioni di rete per mostrare se sono raggiungibili; si disattiva per ogni voce e in **Impostazioni > Funzioni**.
 
 Se li attivi, gli avvisi di maltempo inviano la tua località arrotondata a circa 1 km al servizio meteo tedesco e le vacanze scolastiche inviano il Land a openholidaysapi.org.
+
+L’anello **GitHub** interroga solo i progetti che indichi e solo quando lo apri.
 
 ## Per le aziende
 

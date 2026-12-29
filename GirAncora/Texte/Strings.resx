@@ -1239,6 +1239,39 @@
   <data name="DesktopClose" xml:space="preserve"><value>Close this desktop</value></data>
   <data name="RuleDesktop" xml:space="preserve"><value>Virtual desktop</value></data>
   <data name="RuleDesktopHint" xml:space="preserve"><value>Name or number, separate several with ; Available: {0}</value></data>
+  <data name="FeatureTech" xml:space="preserve"><value>Tech (GitHub, services, ports, WSL, Docker, Git)</value></data>
+  <data name="GadgetSetup" xml:space="preserve"><value>Set up…</value></data>
+  <data name="ToolCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="GitHub" xml:space="preserve"><value>GitHub</value></data>
+  <data name="GitHubHint" xml:space="preserve"><value>One project per line, for example itmkoeln/GirAncora. api.github.com is queried when you open the ring.</value></data>
+  <data name="GitHubToken" xml:space="preserve"><value>Your own token (only for private projects)</value></data>
+  <data name="GitHubTokenHint" xml:space="preserve"><value>Best a read-only token. It is stored encrypted on this PC. Leave empty = no change, “-” deletes it.</value></data>
+  <data name="GitHubEmpty" xml:space="preserve"><value>No valid project entered.</value></data>
+  <data name="GitHubMissing" xml:space="preserve"><value>not found or private</value></data>
+  <data name="GitHubRunning" xml:space="preserve"><value>○ build running</value></data>
+  <data name="GitHubBuild" xml:space="preserve"><value>build</value></data>
+  <data name="GitHubIssues" xml:space="preserve"><value>{0} open</value></data>
+  <data name="GitHubLimit" xml:space="preserve"><value>Too many requests, try again later</value></data>
+  <data name="GitHubDenied" xml:space="preserve"><value>Token rejected</value></data>
+  <data name="GitHubOffline" xml:space="preserve"><value>no answer</value></data>
+  <data name="Services" xml:space="preserve"><value>Windows services</value></data>
+  <data name="ServicesHint" xml:space="preserve"><value>These services appear in the ring. Windows asks for administrator rights when you start or stop them.</value></data>
+  <data name="ServiceRunning" xml:space="preserve"><value>running, click stops</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>stopped, click starts</value></data>
+  <data name="ServiceBusy" xml:space="preserve"><value>changing</value></data>
+  <data name="ServiceStarting" xml:space="preserve"><value>{0} is starting</value></data>
+  <data name="ServiceStopping" xml:space="preserve"><value>{0} is stopping</value></data>
+  <data name="NetInfo" xml:space="preserve"><value>Network info</value></data>
+  <data name="NetComputer" xml:space="preserve"><value>Computer name</value></data>
+  <data name="NetGateway" xml:space="preserve"><value>Router</value></data>
+  <data name="Ports" xml:space="preserve"><value>Ports in use</value></data>
+  <data name="PortsEmpty" xml:space="preserve"><value>Apart from Windows, no program is waiting for connections.</value></data>
+  <data name="WslEmpty" xml:space="preserve"><value>WSL is not set up.</value></data>
+  <data name="DockerEmpty" xml:space="preserve"><value>Docker is not running or has no containers.</value></data>
+  <data name="GitStatus" xml:space="preserve"><value>Git status</value></data>
+  <data name="GitEmpty" xml:space="preserve"><value>No Git project in the project folders</value></data>
+  <data name="GitChanged" xml:space="preserve"><value>{0} changed</value></data>
+  <data name="GitClean" xml:space="preserve"><value>clean</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

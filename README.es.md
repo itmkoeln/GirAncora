@@ -126,6 +126,8 @@ Para archivos están la **Bandeja** (arrastra archivos y carpetas a ella y luego
 
 **Sonido, texto y ventanas:** **Volumen por programa** tiene un control para cada programa y cambia el dispositivo de salida. **Leer texto de la pantalla** reconoce el texto de un rectángulo y lo copia; lo hace Windows en tu PC. **Hacer ventanas transparentes** ajusta cualquier ventana abierta y la restablece al salir. **Escritorios virtuales** muestra tus escritorios como anillo; con la condición **Escritorio virtual** cada uno tiene su dock.
 
+**Técnica:** Anillos para lo que normalmente necesita una ventana. **GitHub** muestra compilación, última versión e incidencias de tus proyectos; para los privados guardas un token propio de solo lectura. **Servicios de Windows** inicia y detiene los servicios que elijas. **Info de red** copia dirección, router o DNS con un clic, **Puertos ocupados** muestra qué programa espera. Además: **WSL**, **Docker** y el **Estado de Git** de tus carpetas de proyectos.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.
@@ -209,6 +211,8 @@ Solo con tu permiso, GirAncora pregunta a GitHub una vez al día si hay una vers
 Los servidores CalDAV y Nextcloud solo reciben tareas, citas y notas si los configuras. GirAncora contacta brevemente con los servidores del dock y los recursos compartidos para mostrar si están accesibles; se desactiva por elemento y en **Configuración > Funciones**.
 
 Si los activas, los avisos de tiempo severo envían tu ubicación redondeada a 1 km aprox. al servicio meteorológico alemán, y las vacaciones escolares envían el estado a openholidaysapi.org.
+
+El anillo **GitHub** solo consulta los proyectos que indiques, y solo al abrirlo.
 
 ## Para empresas
 

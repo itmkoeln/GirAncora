@@ -124,6 +124,8 @@ Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, pui
 
 **Son, texte et fenêtres :** **Volume par programme** offre un curseur par programme et change le périphérique de sortie. **Lire le texte à l’écran** reconnaît l’écriture dans un rectangle et la copie ; c’est Windows qui s’en charge sur votre PC. **Rendre des fenêtres transparentes** règle toute fenêtre ouverte et la rétablit à la fermeture. **Bureaux virtuels** affiche vos bureaux en anneau ; la condition **Bureau virtuel** donne à chacun son dock.
 
+**Technique :** Des anneaux pour ce qui demande d’habitude une fenêtre. **GitHub** affiche le build, la dernière version et les tickets ouverts de vos projets ; pour les projets privés, vous enregistrez votre propre jeton en lecture seule. **Services Windows** démarre et arrête les services choisis. **Infos réseau** copie adresse, routeur ou DNS d’un clic, **Ports occupés** montre quel programme écoute. S’y ajoutent **WSL**, **Docker** et l’**État Git** de vos dossiers de projets.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.
@@ -205,6 +207,8 @@ Avec votre accord seulement, GirAncora demande une fois par jour à GitHub s’i
 Les serveurs CalDAV et Nextcloud ne reçoivent tâches, rendez-vous et notes que si vous les configurez. GirAncora contacte brièvement les serveurs du dock et les partages réseau pour indiquer s’ils sont joignables ; cela se désactive par élément et sous **Paramètres > Fonctions**.
 
 Si vous les activez, les alertes d’intempéries envoient votre lieu arrondi à environ 1 km au service météo allemand, et les vacances scolaires envoient le Land à openholidaysapi.org.
+
+L’anneau **GitHub** n’interroge que les projets indiqués, et seulement à l’ouverture.
 
 ## Pour les organisations
 

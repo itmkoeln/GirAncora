@@ -126,6 +126,8 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Ses, metin ve pencereler:** **Program başına ses** her program için bir sürgü sunar ve çıkış aygıtını değiştirir. **Ekrandan metin oku** bir dikdörtgendeki yazıyı tanır ve kopyalar; bunu bilgisayarındaki Windows yapar. **Pencereleri saydamlaştır** açık her pencereyi ayarlar, çıkışta eski hâline döndürür. **Sanal masaüstleri** masaüstlerini halka olarak gösterir; **Sanal masaüstü** koşuluyla her birine ayrı dock verirsin.
 
+**Teknik:** Normalde pencere gerektiren şeyler için halkalar. **GitHub** projelerinin derlemesini, son sürümünü ve açık kayıtlarını gösterir; özel projeler için salt okunur kendi token’ını eklersin. **Windows hizmetleri** seçtiğin hizmetleri başlatır ve durdurur. **Ağ bilgisi** adresi, yönlendiriciyi veya DNS’i tek tıkla kopyalar, **Kullanılan portlar** hangi programın beklediğini gösterir. Ayrıca **WSL**, **Docker** ve proje klasörlerinin **Git durumu** var.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.
@@ -209,6 +211,8 @@ GirAncora yalnızca izninizle günde bir kez GitHub'a yeni sürüm olup olmadı�
 CalDAV sunucuları ve Nextcloud; görevleri, randevuları ve notları yalnızca sen kurarsan alır. GirAncora, erişilebilirliği göstermek için dock'taki sunuculara ve ağ paylaşımlarına kısaca bağlanır; bu, her öğe için ve **Ayarlar > Özellikler** altında kapatılabilir.
 
 Açarsan, şiddetli hava uyarıları için yaklaşık 1 km'ye yuvarlanmış konumun Alman meteoroloji servisine, okul tatilleri için eyalet openholidaysapi.org'a gönderilir.
+
+**GitHub** halkası yalnızca girdiğin projeleri ve yalnızca açtığında sorgular.
 
 ## Kuruluşlar için
 

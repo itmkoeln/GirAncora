@@ -24,13 +24,16 @@ namespace GirAncora
         public Func<List<DockItem>> Ring;
         /// <summary>Hinweis, wenn der Ring leer ist.</summary>
         public Func<string> Empty;
+        /// <summary>Einrichten: im Menü des Symbols und beim ersten Klick, solange Ready falsch ist.</summary>
+        public Action Setup;
+        public Func<bool> Ready;
         /// <summary>Zusätzliche Zeile unter der Maus.</summary>
         public Func<string> Live;
     }
 
     internal static class Gadgets
     {
-        public static readonly Gadget[] All = SoundTools.Gadgets.Concat(DesktopTools.Gadgets).ToArray();
+        public static readonly Gadget[] All = SoundTools.Gadgets.Concat(DesktopTools.Gadgets).Concat(TechTools.Gadgets).ToArray();
         private static readonly Dictionary<string, Gadget> ByAction = All.ToDictionary(g => g.Action);
 
         public static Gadget Of(string action) { return action != null && ByAction.TryGetValue(action, out Gadget g) ? g : null; }

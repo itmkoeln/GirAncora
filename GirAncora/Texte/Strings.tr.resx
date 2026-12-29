@@ -1239,6 +1239,39 @@
   <data name="DesktopClose" xml:space="preserve"><value>Bu masaüstünü kapat</value></data>
   <data name="RuleDesktop" xml:space="preserve"><value>Sanal masaüstü</value></data>
   <data name="RuleDesktopHint" xml:space="preserve"><value>Ad veya numara, birden fazlasını ; ile ayır. Mevcut: {0}</value></data>
+  <data name="FeatureTech" xml:space="preserve"><value>Teknik (GitHub, hizmetler, portlar, WSL, Docker, Git)</value></data>
+  <data name="GadgetSetup" xml:space="preserve"><value>Ayarla…</value></data>
+  <data name="ToolCancelled" xml:space="preserve"><value>İptal edildi</value></data>
+  <data name="GitHub" xml:space="preserve"><value>GitHub</value></data>
+  <data name="GitHubHint" xml:space="preserve"><value>Her satıra bir proje, örneğin itmkoeln/GirAncora. Halkayı açtığında api.github.com sorgulanır.</value></data>
+  <data name="GitHubToken" xml:space="preserve"><value>Kendi token’ın (yalnızca özel projeler için)</value></data>
+  <data name="GitHubTokenHint" xml:space="preserve"><value>En iyisi salt okunur bir token. Bu bilgisayarda şifreli saklanır. Boş = değişmez, “-” siler.</value></data>
+  <data name="GitHubEmpty" xml:space="preserve"><value>Geçerli proje girilmedi.</value></data>
+  <data name="GitHubMissing" xml:space="preserve"><value>bulunamadı veya özel</value></data>
+  <data name="GitHubRunning" xml:space="preserve"><value>○ derleniyor</value></data>
+  <data name="GitHubBuild" xml:space="preserve"><value>derleme</value></data>
+  <data name="GitHubIssues" xml:space="preserve"><value>{0} açık</value></data>
+  <data name="GitHubLimit" xml:space="preserve"><value>Çok fazla istek, sonra tekrar dene</value></data>
+  <data name="GitHubDenied" xml:space="preserve"><value>Token reddedildi</value></data>
+  <data name="GitHubOffline" xml:space="preserve"><value>yanıt yok</value></data>
+  <data name="Services" xml:space="preserve"><value>Windows hizmetleri</value></data>
+  <data name="ServicesHint" xml:space="preserve"><value>Bu hizmetler halkada görünür. Başlatırken ve durdururken Windows yönetici izni ister.</value></data>
+  <data name="ServiceRunning" xml:space="preserve"><value>çalışıyor, tık durdurur</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>durdu, tık başlatır</value></data>
+  <data name="ServiceBusy" xml:space="preserve"><value>değişiyor</value></data>
+  <data name="ServiceStarting" xml:space="preserve"><value>{0} başlıyor</value></data>
+  <data name="ServiceStopping" xml:space="preserve"><value>{0} duruyor</value></data>
+  <data name="NetInfo" xml:space="preserve"><value>Ağ bilgisi</value></data>
+  <data name="NetComputer" xml:space="preserve"><value>Bilgisayar adı</value></data>
+  <data name="NetGateway" xml:space="preserve"><value>Yönlendirici</value></data>
+  <data name="Ports" xml:space="preserve"><value>Kullanılan portlar</value></data>
+  <data name="PortsEmpty" xml:space="preserve"><value>Windows dışında bağlantı bekleyen program yok.</value></data>
+  <data name="WslEmpty" xml:space="preserve"><value>WSL kurulu değil.</value></data>
+  <data name="DockerEmpty" xml:space="preserve"><value>Docker çalışmıyor veya kapsayıcı yok.</value></data>
+  <data name="GitStatus" xml:space="preserve"><value>Git durumu</value></data>
+  <data name="GitEmpty" xml:space="preserve"><value>Proje klasörlerinde Git projesi yok</value></data>
+  <data name="GitChanged" xml:space="preserve"><value>{0} değişti</value></data>
+  <data name="GitClean" xml:space="preserve"><value>temiz</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

@@ -126,6 +126,8 @@ Para ficheiros há o **Tabuleiro** (arraste ficheiros e pastas para ele e depois
 
 **Som, texto e janelas:** **Volume por programa** tem um controlo para cada programa e muda o dispositivo de saída. **Ler texto do ecrã** reconhece o texto num retângulo e copia-o; é o Windows que o faz no seu PC. **Tornar janelas transparentes** ajusta qualquer janela aberta e repõe-na ao sair. **Ambientes de trabalho virtuais** mostra os ambientes como anel; com a condição **Ambiente de trabalho virtual** cada um tem o seu dock.
 
+**Técnica:** Anéis para o que normalmente precisa de uma janela. **GitHub** mostra compilação, última versão e questões abertas dos seus projetos; para os privados guarda um token próprio só de leitura. **Serviços do Windows** inicia e para os serviços escolhidos. **Info de rede** copia endereço, router ou DNS com um clique, **Portas ocupadas** mostra que programa está à escuta. Há ainda **WSL**, **Docker** e o **Estado do Git** das suas pastas de projetos.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.
@@ -209,6 +211,8 @@ Só com o seu consentimento, o GirAncora pergunta ao GitHub uma vez por dia se h
 Os servidores CalDAV e o Nextcloud só recebem tarefas, compromissos e notas se os configurar. O GirAncora contacta brevemente os servidores da dock e as partilhas de rede para mostrar se estão acessíveis; pode desativar por item e em **Definições > Funcionalidades**.
 
 Se os ativar, os avisos de mau tempo enviam a sua localização arredondada a cerca de 1 km ao serviço meteorológico alemão e as férias escolares enviam o estado a openholidaysapi.org.
+
+O anel **GitHub** só consulta os projetos que indicar, e só quando o abre.
 
 ## Para empresas
 

@@ -126,6 +126,8 @@ Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später
 
 **Ton, Text und Fenster:** **Lautstärke je Programm** hat für jedes Programm einen Regler und wechselt das Ausgabegerät. **Text vom Bildschirm lesen** erkennt Schrift in einem Rechteck und kopiert sie; das macht Windows auf deinem PC. **Fenster durchsichtig machen** stellt jedes offene Fenster ein und beim Beenden wieder zurück. **Virtuelle Desktops** zeigt deine Desktops als Ring; ein eigenes Dock je Desktop richtest du mit der Bedingung **Virtueller Desktop** ein.
 
+**Technik:** Ringe für alles, was sonst ein Fenster braucht. **GitHub** zeigt Build, letzte Version und offene Meldungen deiner Projekte; für private hinterlegst du ein eigenes Token, das nur lesen darf. **Windows-Dienste** startet und beendet Dienste, die du auswählst. **Netzwerk-Info** kopiert Adresse, Router oder DNS per Klick, **Belegte Ports** zeigt, welches Programm wartet. Dazu kommen **WSL**, **Docker** und **Git-Status** deiner Projektordner.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.
@@ -209,6 +211,8 @@ Nur mit deiner Zustimmung fragt GirAncora einmal täglich bei GitHub nach einer 
 CalDAV-Server und Nextcloud bekommen Aufgaben, Termine und Zettel nur, wenn du sie einrichtest. Die Server im Dock und Netzfreigaben fragt GirAncora kurz ab, um ihre Erreichbarkeit zu zeigen; das lässt sich je Eintrag und unter **Einstellungen > Funktionen** abschalten.
 
 Schaltest du sie ein, gehen für Unwetterwarnungen dein auf etwa 1 km gerundeter Ort an den Deutschen Wetterdienst und für Schulferien das Bundesland an openholidaysapi.org.
+
+Der Ring **GitHub** fragt nur die Projekte ab, die du einträgst, und nur, wenn du ihn öffnest.
 
 ## Für Firmen
 

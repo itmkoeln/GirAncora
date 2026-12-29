@@ -2,6 +2,10 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.44.0 (2026-12-29, intern)
+
+- Neue Ringe für Technik: GitHub, Windows-Dienste, Netzwerk-Info, belegte Ports, WSL, Docker und Git-Status / New tech rings: GitHub, Windows services, network info, ports in use, WSL, Docker and Git status
+
 ## 1.43.0 (2026-12-29, intern)
 
 - Neue Mini-Helfer: Lautstärke je Programm samt Ausgabegerät, Text vom Bildschirm lesen, Fenster durchsichtig machen, virtuelle Desktops / New mini tools: volume per program and output device, read text from the screen, see-through windows, virtual desktops

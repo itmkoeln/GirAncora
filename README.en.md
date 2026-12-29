@@ -126,6 +126,8 @@ For files there are the **Shelf** (drag files and folders onto it and later drag
 
 **Sound, text and windows:** **Volume per program** has a slider for every program and switches the output device. **Read text from the screen** recognizes writing in a rectangle and copies it; Windows does this on your PC. **Make windows see-through** adjusts any open window and restores it when GirAncora quits. **Virtual desktops** shows your desktops as a ring; set up a dock per desktop with the condition **Virtual desktop**.
 
+**Tech:** Rings for things that otherwise need a window. **GitHub** shows the build, latest version and open issues of your projects; for private ones you store your own read-only token. **Windows services** starts and stops the services you pick. **Network info** copies address, router or DNS with a click, **Ports in use** shows which program is listening. There are also **WSL**, **Docker** and the **Git status** of your project folders.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.
@@ -209,6 +211,8 @@ Only with your consent, GirAncora asks GitHub once a day whether there is a new 
 CalDAV servers and Nextcloud only receive tasks, events and notes if you set them up. GirAncora briefly contacts the servers in the dock and network shares to show whether they can be reached; you can turn this off per item and under **Settings > Features**.
 
 If you turn them on, severe weather warnings send your location rounded to about 1 km to the German weather service, and school holidays send the state to openholidaysapi.org.
+
+The **GitHub** ring only queries the projects you enter, and only when you open it.
 
 ## For organizations
 

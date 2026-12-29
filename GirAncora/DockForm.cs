@@ -1390,7 +1390,7 @@ namespace GirAncora
                 string said = action.Run(this);
                 if (IsDisposed) return;
                 if (said != null) ShowHint(said, said.Length > 40 ? 4 : 1.8);
-                if (action.Again) RefreshRing(); else if (Current.Kind == ItemKind.WindowList && Gadgets.Of(Current.Data as string) != null) AfterLaunch(null);
+                if (action.Again) { RefreshRing(); if (Gadgets.Of(Current.Data as string)?.Feature == Features.Tech) RefreshLater(3); } else if (Current.Kind == ItemKind.WindowList && Gadgets.Of(Current.Data as string) != null) AfterLaunch(null);
                 return;
             }
             if (answer.Data is QuickTask quick)

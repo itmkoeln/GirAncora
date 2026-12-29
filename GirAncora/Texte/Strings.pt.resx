@@ -1239,6 +1239,39 @@
   <data name="DesktopClose" xml:space="preserve"><value>Fechar este ambiente</value></data>
   <data name="RuleDesktop" xml:space="preserve"><value>Ambiente de trabalho virtual</value></data>
   <data name="RuleDesktopHint" xml:space="preserve"><value>Nome ou número, separe vários com ; Disponíveis: {0}</value></data>
+  <data name="FeatureTech" xml:space="preserve"><value>Técnica (GitHub, serviços, portas, WSL, Docker, Git)</value></data>
+  <data name="GadgetSetup" xml:space="preserve"><value>Configurar…</value></data>
+  <data name="ToolCancelled" xml:space="preserve"><value>Cancelado</value></data>
+  <data name="GitHub" xml:space="preserve"><value>GitHub</value></data>
+  <data name="GitHubHint" xml:space="preserve"><value>Um projeto por linha, por exemplo itmkoeln/GirAncora. api.github.com é consultado ao abrir o anel.</value></data>
+  <data name="GitHubToken" xml:space="preserve"><value>Token próprio (só para projetos privados)</value></data>
+  <data name="GitHubTokenHint" xml:space="preserve"><value>De preferência um token só de leitura. Fica cifrado neste PC. Vazio = sem alteração, «-» apaga-o.</value></data>
+  <data name="GitHubEmpty" xml:space="preserve"><value>Nenhum projeto válido.</value></data>
+  <data name="GitHubMissing" xml:space="preserve"><value>não encontrado ou privado</value></data>
+  <data name="GitHubRunning" xml:space="preserve"><value>○ a compilar</value></data>
+  <data name="GitHubBuild" xml:space="preserve"><value>compilação</value></data>
+  <data name="GitHubIssues" xml:space="preserve"><value>{0} abertas</value></data>
+  <data name="GitHubLimit" xml:space="preserve"><value>Demasiados pedidos, tente mais tarde</value></data>
+  <data name="GitHubDenied" xml:space="preserve"><value>Token recusado</value></data>
+  <data name="GitHubOffline" xml:space="preserve"><value>sem resposta</value></data>
+  <data name="Services" xml:space="preserve"><value>Serviços do Windows</value></data>
+  <data name="ServicesHint" xml:space="preserve"><value>Estes serviços aparecem no anel. Ao iniciar ou parar, o Windows pede direitos de administrador.</value></data>
+  <data name="ServiceRunning" xml:space="preserve"><value>a correr, clique para</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>parado, clique inicia</value></data>
+  <data name="ServiceBusy" xml:space="preserve"><value>a mudar</value></data>
+  <data name="ServiceStarting" xml:space="preserve"><value>{0} está a iniciar</value></data>
+  <data name="ServiceStopping" xml:space="preserve"><value>{0} está a parar</value></data>
+  <data name="NetInfo" xml:space="preserve"><value>Info de rede</value></data>
+  <data name="NetComputer" xml:space="preserve"><value>Nome do computador</value></data>
+  <data name="NetGateway" xml:space="preserve"><value>Router</value></data>
+  <data name="Ports" xml:space="preserve"><value>Portas ocupadas</value></data>
+  <data name="PortsEmpty" xml:space="preserve"><value>Além do Windows, nenhum programa espera ligações.</value></data>
+  <data name="WslEmpty" xml:space="preserve"><value>O WSL não está configurado.</value></data>
+  <data name="DockerEmpty" xml:space="preserve"><value>O Docker não está a correr ou não tem contentores.</value></data>
+  <data name="GitStatus" xml:space="preserve"><value>Estado do Git</value></data>
+  <data name="GitEmpty" xml:space="preserve"><value>Nenhum projeto Git nas pastas</value></data>
+  <data name="GitChanged" xml:space="preserve"><value>{0} alterados</value></data>
+  <data name="GitClean" xml:space="preserve"><value>limpo</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>
