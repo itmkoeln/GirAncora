@@ -1891,4 +1891,15 @@
   <data name="Suited" xml:space="preserve"><value>Adapté au moment</value></data>
   <data name="SuitedEmpty" xml:space="preserve"><value>Encore vide. Désormais, GirAncora retient sur ce PC ce que vous lancez, quand et dans quel contexte.</value></data>
   <data name="SuitedForget" xml:space="preserve"><value>Retirer de « Adapté au moment »</value></data>
+  <data name="ProfLockAfter" xml:space="preserve"><value>Verrouiller sans activité :</value></data>
+  <data name="ProfLockMinutes" xml:space="preserve"><value>après {0} min</value></data>
+  <data name="ProfLockNever" xml:space="preserve"><value>jamais automatiquement</value></data>
+  <data name="ProfBackup" xml:space="preserve"><value>Sauvegarder…</value></data>
+  <data name="ProfBackupFolder" xml:space="preserve"><value>Automatiquement dans un dossier…</value></data>
+  <data name="ProfBackupStop" xml:space="preserve"><value>Ne plus sauvegarder automatiquement</value></data>
+  <data name="ProfBackupHint" xml:space="preserve"><value>La sauvegarde est chiffrée avec le mot de passe du profil et peut aussi être ouverte sur un autre PC. Vers un dossier, elle part toute seule à chaque verrouillage ; les sept derniers jours sont conservés.</value></data>
+  <data name="ProfBackupOn" xml:space="preserve"><value>Au verrouillage, une sauvegarde chiffrée part vers « {0} ».</value></data>
+  <data name="ProfBackupDone" xml:space="preserve"><value>Sauvegardé : {0}</value></data>
+  <data name="ProfRestore" xml:space="preserve"><value>Ouvrir une sauvegarde…</value></data>
+  <data name="ProfBackupBad" xml:space="preserve"><value>Ce fichier n’est pas une sauvegarde de GirAncora ou il est endommagé. Rien n’a été modifié.</value></data>
 </root>

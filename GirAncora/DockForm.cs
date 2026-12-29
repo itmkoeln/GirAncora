@@ -2013,7 +2013,7 @@ namespace GirAncora
         }
 
         /// <summary>Ohne die Schritte von Abläufen: Sie sind keine eigenen Einträge.</summary>
-        private static IEnumerable<DockItem> AllItems(DockItem root) { return root.Kind == ItemKind.Sequence ? Enumerable.Empty<DockItem>() : root.Children.SelectMany(c => new[] { c }.Concat(AllItems(c))); }
+        internal static IEnumerable<DockItem> AllItems(DockItem root) { return root.Kind == ItemKind.Sequence ? Enumerable.Empty<DockItem>() : root.Children.SelectMany(c => new[] { c }.Concat(AllItems(c))); }
         /// <summary>Einträge aller Docks, die des gezeigten zuerst.</summary>
         private IEnumerable<DockItem> Everything => AllItems(Root).Concat(_config.VisibleRoots.Where(r => r != Root).SelectMany(AllItems));
 
@@ -3350,8 +3350,9 @@ namespace GirAncora
         {
             if (!e.Data.GetDataPresent(DataFormats.FileDrop)) return null;
             Cell c = HitTest(PointToDock(new Point(e.X, e.Y)), 0.46f);
-            return c != null && c.Item.OpenWith == null && (TakesFilesHere(c.Item) || FileActions.TakesFiles(c.Item) || Drives.Of(c.Item) is Volume v && v.Ready && v.Kind != VolumeKind.Optical) ? c : null;
+            return c != null && Takes(c.Item) ? c : null;
         }
+        internal bool Takes(DockItem item) { return item.OpenWith == null && (TakesFilesHere(item) || FileActions.TakesFiles(item) || Drives.Of(item) is Volume v && v.Ready && v.Kind != VolumeKind.Optical); }
 
         private void GiveFiles(DockItem taker, string[] files)
         {

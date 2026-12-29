@@ -1891,4 +1891,15 @@
   <data name="Suited" xml:space="preserve"><value>Adatto adesso</value></data>
   <data name="SuitedEmpty" xml:space="preserve"><value>Ancora vuoto. Da ora GirAncora ricorda su questo PC cosa avvii, quando e in quale contesto.</value></data>
   <data name="SuitedForget" xml:space="preserve"><value>Rimuovi da “Adatto adesso”</value></data>
+  <data name="ProfLockAfter" xml:space="preserve"><value>Blocca se inattivo:</value></data>
+  <data name="ProfLockMinutes" xml:space="preserve"><value>dopo {0} min</value></data>
+  <data name="ProfLockNever" xml:space="preserve"><value>mai da solo</value></data>
+  <data name="ProfBackup" xml:space="preserve"><value>Backup…</value></data>
+  <data name="ProfBackupFolder" xml:space="preserve"><value>Automaticamente in una cartella…</value></data>
+  <data name="ProfBackupStop" xml:space="preserve"><value>Non più in automatico</value></data>
+  <data name="ProfBackupHint" xml:space="preserve"><value>Il backup è cifrato con la password del profilo e si può aprire anche su un altro PC. In una cartella va da solo a ogni blocco; restano gli ultimi sette giorni.</value></data>
+  <data name="ProfBackupOn" xml:space="preserve"><value>Al blocco un backup cifrato va in “{0}”.</value></data>
+  <data name="ProfBackupDone" xml:space="preserve"><value>Backup creato: {0}</value></data>
+  <data name="ProfRestore" xml:space="preserve"><value>Apri backup…</value></data>
+  <data name="ProfBackupBad" xml:space="preserve"><value>Questo file non è un backup di GirAncora o è danneggiato. Non è stato modificato nulla.</value></data>
 </root>

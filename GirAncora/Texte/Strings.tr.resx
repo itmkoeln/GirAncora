@@ -1891,4 +1891,15 @@
   <data name="Suited" xml:space="preserve"><value>Şimdi uygun</value></data>
   <data name="SuitedEmpty" xml:space="preserve"><value>Henüz boş. GirAncora bundan sonra neyi, ne zaman ve ne sırada başlattığını bu bilgisayarda hatırlar.</value></data>
   <data name="SuitedForget" xml:space="preserve"><value>“Şimdi uygun”dan çıkar</value></data>
+  <data name="ProfLockAfter" xml:space="preserve"><value>Boştayken kilitle:</value></data>
+  <data name="ProfLockMinutes" xml:space="preserve"><value>{0} dk sonra</value></data>
+  <data name="ProfLockNever" xml:space="preserve"><value>asla kendiliğinden</value></data>
+  <data name="ProfBackup" xml:space="preserve"><value>Yedekle…</value></data>
+  <data name="ProfBackupFolder" xml:space="preserve"><value>Kendiliğinden bir klasöre…</value></data>
+  <data name="ProfBackupStop" xml:space="preserve"><value>Artık kendiliğinden değil</value></data>
+  <data name="ProfBackupHint" xml:space="preserve"><value>Yedek, profilin parolasıyla şifrelenir ve başka bir bilgisayarda da açılabilir. Profil her kilitlendiğinde kendiliğinden bir klasöre gider; son yedi gün saklanır.</value></data>
+  <data name="ProfBackupOn" xml:space="preserve"><value>Kilitlenirken şifreli bir yedek “{0}” konumuna gider.</value></data>
+  <data name="ProfBackupDone" xml:space="preserve"><value>Yedeklendi: {0}</value></data>
+  <data name="ProfRestore" xml:space="preserve"><value>Yedeği aç…</value></data>
+  <data name="ProfBackupBad" xml:space="preserve"><value>Bu dosya bir GirAncora yedeği değil veya bozuk. Hiçbir şey değiştirilmedi.</value></data>
 </root>

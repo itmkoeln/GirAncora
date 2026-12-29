@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.62.0 (2026-12-30, intern)
+
+- Neu: Sperrzeit je Profil einstellbar; ein geschütztes Profil lässt sich verschlüsselt sichern, von Hand oder bei jedem Verschließen, und auf einem anderen PC öffnen / New: lock time per profile; a protected profile can be backed up encrypted, by hand or whenever it is locked, and opened on another PC
+- Neu: Dateien auf Symbole im Mini-Dock ziehen; Zahlen für Ungelesenes auch dort / New: drop files on icons in the mini dock; unread counts there too
+
 ## 1.61.0 (2026-12-30, intern)
 
 - Neu: Dateien, Ordner und Programme aus dem Dock hinausziehen; beim Ziehen wird die Mitte zum Papierkorb / New: drag files, folders and programs out of the dock; while dragging, the middle turns into a bin

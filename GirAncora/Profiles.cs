@@ -21,6 +21,11 @@ namespace GirAncora
         /// <summary>null = ohne Kennwort.</summary>
         public ProfileSecret Secret { get; set; }
 
+        /// <summary>Nach so vielen Minuten ohne Eingabe verschließen; 0 = nicht von selbst.</summary>
+        [XmlAttribute, System.ComponentModel.DefaultValue(15)] public int LockMinutes { get; set; } = 15;
+        /// <summary>Hierhin geht beim Verschließen eine verschlüsselte Sicherung; null = keine.</summary>
+        [XmlAttribute] public string BackupFolder { get; set; }
+
         [XmlIgnore] public string Title => Name.Trim().Length > 0 ? Name.Trim() : L.T("ProfileFirst");
         internal Profile Copy() { var c = (Profile)MemberwiseClone(); c.Rules = Rules.Select(r => r.Clone()).ToList(); return c; }
     }
@@ -327,9 +332,13 @@ namespace GirAncora
         private readonly ListBox _list = new ListBox { Width = 170, Height = 250, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle, AccessibleName = L.T("Profiles") };
         private readonly TextBox _name = new TextBox { Width = 330 };
         private readonly RulesBox _when = new RulesBox(330, Profiles.Kinds);
-        private readonly Button _remove, _open, _password, _noPassword;
+        private readonly Button _remove, _open, _password, _noPassword, _backup, _folder;
+        private readonly ComboBox _lock = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 150, AccessibleName = L.T("ProfLockAfter") };
+        private readonly FlowLayoutPanel _lockRow = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty }, _backupRow = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+        private static readonly int[] LockTimes = { 1, 5, 15, 30, 60, 120, 0 };
         private readonly CheckBox _hello = new Toggle { Text = L.T("ProfileHello"), AutoSize = true };
         private readonly Label _passwordHint = new Label { AutoSize = true, Tag = "hinweis", MaximumSize = new Size(330, 0), Margin = new Padding(3, 2, 3, 4) };
+        private readonly Label _backupHint = new Label { AutoSize = true, Tag = "hinweis", MaximumSize = new Size(330, 0), Margin = new Padding(3, 2, 3, 4) };
         private bool _loading;
 
         /// <summary>Nach dem Schließen dorthin wechseln; null = bleiben.</summary>
@@ -350,6 +359,7 @@ namespace GirAncora
             row.Controls.Add(Small(L.T("ProfileNew"), 110, Add));
             row.Controls.Add(_remove = Small("✕", 30, Remove)); _remove.AccessibleName = L.T("Remove");
             left.Controls.Add(row);
+            left.Controls.Add(Small(L.T("ProfRestore"), 150, Restore));
             t.Controls.Add(left, 0, 1);
 
             var right = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.TopDown, WrapContents = false, Margin = Padding.Empty };
@@ -366,6 +376,16 @@ namespace GirAncora
             right.Controls.Add(row);
             right.Controls.Add(_hello);
             _hello.Click += (s, e) => SetHello();
+            _lockRow.Controls.Add(new Label { Text = L.T("ProfLockAfter"), AutoSize = true, Margin = new Padding(3, 7, 6, 3) });
+            foreach (int m in LockTimes) _lock.Items.Add(m == 0 ? L.T("ProfLockNever") : L.T("ProfLockMinutes", m));
+            _lock.SelectedIndexChanged += (s, e) => { if (!_loading) Shown.LockMinutes = LockTimes[Math.Max(0, _lock.SelectedIndex)]; };
+            _lockRow.Controls.Add(_lock);
+            right.Controls.Add(_lockRow);
+            _backupRow.Controls.Add(_backup = Small(L.T("ProfBackup"), 110, Backup));
+            _backupRow.Controls.Add(_folder = Small(L.T("ProfBackupFolder"), 160, ChooseBackupFolder));
+            right.Controls.Add(_backupRow);
+            _folder.AccessibleDescription = L.T("ProfBackupHint");
+            right.Controls.Add(_backupHint);
             right.Controls.Add(_open = Small(L.T("ProfileOpen"), 160, () => { Wanted = Shown.Id; DialogResult = DialogResult.OK; }));
             t.Controls.Add(right, 1, 1);
             Controls.Add(t);
@@ -403,6 +423,12 @@ namespace GirAncora
             _passwordHint.Text = p.Id.Length == 0 ? L.T("ProfPassNotFirst") : !here ? L.T("ProfPassOpenFirst") + (has ? " " + L.T("ProfPassHas") : "") : has ? L.T("ProfPassHas") : L.T("ProfPassHint");
             _password.Visible = here && p.Id.Length > 0; _noPassword.Visible = _hello.Visible = here && has;
             _password.Text = has ? L.T("ProfPassChange") : L.T("ProfPassSet");
+            _lockRow.Visible = _backupRow.Visible = _backupHint.Visible = has;
+            int time = Array.IndexOf(LockTimes, p.LockMinutes);
+            if (time < 0) time = Array.IndexOf(LockTimes, 15);
+            _lock.SelectedIndex = time;
+            _backupHint.Text = p.BackupFolder == null ? L.T("ProfBackupHint") : L.T("ProfBackupOn", p.BackupFolder);
+            _folder.Text = p.BackupFolder == null ? L.T("ProfBackupFolder") : L.T("ProfBackupStop");
             _hello.Checked = has && Profiles.Current.Secret.HelloSeal != null;
             _loading = false;
         }
@@ -446,6 +472,47 @@ namespace GirAncora
             ShowOne();
         }
 
+        private void Backup()
+        {
+            Profile p = Profiles.List.Items.Find(x => x.Id == Shown.Id);
+            using (var dialog = new SaveFileDialog { Filter = L.T("ProfBackup").TrimEnd('…') + "|*" + ProfileBackup.Extension, FileName = ProfileBackup.NameOf(p), OverwritePrompt = true })
+            {
+                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                UseWaitCursor = true;
+                try { ProfileBackup.Write(p, dialog.FileName); Quiet.Notice(L.T("Profiles"), L.T("ProfBackupDone", Path.GetFileName(dialog.FileName)), null, true); }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.Cryptography.CryptographicException) { Dialogs.Error(this, ex.Message); }
+                finally { UseWaitCursor = false; }
+            }
+        }
+
+        private void ChooseBackupFolder()
+        {
+            Profile p = Shown;
+            if (p.BackupFolder != null) { p.BackupFolder = null; ShowOne(); return; }
+            using (var dialog = new FolderBrowserDialog { Description = L.T("ProfBackupHint"), UseDescriptionForTitle = true }) if (dialog.ShowDialog(this) == DialogResult.OK) p.BackupFolder = dialog.SelectedPath;
+            ShowOne();
+        }
+
+        /// <summary>Kommt immer als weiteres Profil dazu; ein vorhandenes wird nie überschrieben.</summary>
+        private void Restore()
+        {
+            string file;
+            using (var dialog = new OpenFileDialog { Filter = L.T("ProfBackup").TrimEnd('…') + "|*" + ProfileBackup.Extension }) { if (dialog.ShowDialog(this) != DialogResult.OK) return; file = dialog.FileName; }
+            try
+            {
+                Profile stored = ProfileBackup.Read(file);
+                byte[] key;
+                using (var form = new ProfilePasswordForm(true, false)) { if (form.ShowDialog(this) != DialogResult.OK) return; UseWaitCursor = true; key = stored.Secret.Open(form.Old); }
+                if (key == null) { Dialogs.Error(this, L.T("ProfileWrong")); return; }
+                Profile p;
+                try { p = ProfileBackup.Restore(file, key); } finally { System.Security.Cryptography.CryptographicOperations.ZeroMemory(key); }
+                _all.Add(p.Copy());
+                Fill(_all.Count - 1);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidDataException || ex is InvalidOperationException || ex is System.Security.Cryptography.CryptographicException) { ErrorLog.Write(ex); Dialogs.Error(this, L.T("ProfBackupBad")); }
+            finally { UseWaitCursor = false; }
+        }
+
         private void RemovePassword()
         {
             using (var form = new ProfilePasswordForm(true, false))
@@ -456,6 +523,7 @@ namespace GirAncora
                 System.Security.Cryptography.CryptographicOperations.ZeroMemory(key);
             }
             Profiles.Current.Secret = null;
+            Profiles.Current.BackupFolder = Shown.BackupFolder = null; // ohne Kennwort gibt es keinen Behälter
             Profiles.Save();
             foreach (string f in new[] { Vault.FileOf(Profiles.Current.Id), Vault.FileOf(Profiles.Current.Id) + ".alt" })
                 try { File.Delete(f); } catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
@@ -511,7 +579,7 @@ namespace GirAncora
             foreach (Profile p in _all)
             {
                 Profile old = Profiles.List.Items.Find(x => x.Id == p.Id);
-                old.Name = p.Name; old.All = p.All; old.Rules = p.Rules;
+                old.Name = p.Name; old.All = p.All; old.Rules = p.Rules; old.LockMinutes = p.LockMinutes; old.BackupFolder = p.BackupFolder;
             }
             Profiles.List.Items.RemoveAll(x => !_all.Any(p => p.Id == x.Id));
             Profiles.Save();

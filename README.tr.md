@@ -68,6 +68,10 @@ Bir simgenin hep görünmesi gerekmez: **sağ tıkla > Yalnızca şu durumda gö
 
 **Parola:** Eklenen her profile parola verilebilir. Profil değiştirdiğinde, GirAncora'yı kapattığında, Windows'u kilitlediğinde veya 15 dakika işlem yapmadığında verileri şifrelenir; ardından GirAncora parolayı veya Windows Hello'yu sorar. Profil açıkken dosyaları bilgisayarda şifresiz durur. Unutulan parola sıfırlanamaz, veriler kaybolur. İlk profil parolasız kalır.
 
+**Korunan profilin kilit süresi ve yedeği:** **Profilleri yönet** altında kaç dakika hareketsizlikten sonra profilin kilitleneceğini ayarlarsın. **Yedekle** onu şifreli olarak bir dosyaya kaydeder, **Kendiliğinden bir klasöre** bunu her kilitlenmede yapar. Başka bir bilgisayarda **Yedeği aç** ile açarsın; her zaman ek bir profil oluşur, hiçbir şeyin üzerine yazılmaz. Yedek yalnızca alındığı sırada geçerli olan parolayla açılır. Takvim ve sunucu oturumları Windows hesabına bağlıdır ve diğer bilgisayarda yeniden girilmelidir.
+
+**Mini dock:** Dosyaları doğrudan mini dock’taki bir simgenin üzerine bırakabilirsin. Ortanın üzerinde biraz bekleyince büyük dock açılır. Okunmamış iletiler burada da simgede sayı olarak görünür.
+
 ## Birden çok monitör
 
 **Ayarlar > Yerleşim > Monitörler** altında serbestçe taşınan tek dock, her monitörde bir dock veya yalnızca seçilen monitörlerde dock arasında seçim yaparsınız. Her monitör için dock'u seçersiniz: her yerde aynısı veya farklıları. Ortaya sağ tıklayıp **Dock'lar** altında yeni dock oluşturun.

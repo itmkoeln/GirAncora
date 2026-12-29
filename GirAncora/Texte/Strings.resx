@@ -1891,4 +1891,15 @@
   <data name="Suited" xml:space="preserve"><value>Right for now</value></data>
   <data name="SuitedEmpty" xml:space="preserve"><value>Still empty. From now on GirAncora remembers on this PC what you start, when and alongside what.</value></data>
   <data name="SuitedForget" xml:space="preserve"><value>Remove from “Right for now”</value></data>
+  <data name="ProfLockAfter" xml:space="preserve"><value>Lock when idle:</value></data>
+  <data name="ProfLockMinutes" xml:space="preserve"><value>after {0} min</value></data>
+  <data name="ProfLockNever" xml:space="preserve"><value>never by itself</value></data>
+  <data name="ProfBackup" xml:space="preserve"><value>Back up…</value></data>
+  <data name="ProfBackupFolder" xml:space="preserve"><value>Automatically to a folder…</value></data>
+  <data name="ProfBackupStop" xml:space="preserve"><value>No longer automatically</value></data>
+  <data name="ProfBackupHint" xml:space="preserve"><value>The backup is encrypted with the profile’s password and can be opened on another PC too. To a folder it goes by itself whenever the profile is locked; the last seven days are kept.</value></data>
+  <data name="ProfBackupOn" xml:space="preserve"><value>When locking, an encrypted backup goes to “{0}”.</value></data>
+  <data name="ProfBackupDone" xml:space="preserve"><value>Backed up: {0}</value></data>
+  <data name="ProfRestore" xml:space="preserve"><value>Open backup…</value></data>
+  <data name="ProfBackupBad" xml:space="preserve"><value>This file is not a GirAncora backup or it is damaged. Nothing was changed.</value></data>
 </root>

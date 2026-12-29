@@ -68,6 +68,10 @@ Une icône n’a pas besoin d’être toujours là : **clic droit > Afficher seu
 
 **Mot de passe :** Chaque profil supplémentaire peut recevoir un mot de passe. Ses données sont chiffrées dès que vous changez de profil, quittez GirAncora, verrouillez Windows ou restez 15 minutes sans activité ; GirAncora demande ensuite le mot de passe ou Windows Hello. Tant que le profil est ouvert, ses fichiers sont non chiffrés sur le PC. Un mot de passe oublié ne peut pas être réinitialisé, les données sont alors perdues. Le premier profil reste sans mot de passe.
 
+**Délai de verrouillage et sauvegarde d’un profil protégé :** Sous **Gérer les profils**, choisissez après combien de minutes d’inactivité le profil est verrouillé. **Sauvegarder** l’enregistre chiffré dans un fichier ; **Automatiquement dans un dossier** le fait à chaque verrouillage. Sur un autre PC, ouvrez-la avec **Ouvrir une sauvegarde** ; un profil supplémentaire est toujours créé, rien n’est écrasé. Une sauvegarde ne s’ouvre qu’avec le mot de passe valable au moment de sa création. Les connexions aux agendas et serveurs sont liées au compte Windows et doivent être ressaisies sur l’autre PC.
+
+**Mini-dock :** Vous pouvez déposer des fichiers directement sur une icône du mini-dock. Au centre, le grand dock s’ouvre après un instant. Les messages non lus y figurent aussi, sous forme de nombre sur l’icône.
+
 ## Plusieurs écrans
 
 Sous **Paramètres > Disposition > Écrans**, vous choisissez entre un dock librement déplaçable, un par écran ou des docks seulement sur certains écrans. Pour chaque écran, vous choisissez le dock : partout le même ou des docks différents.

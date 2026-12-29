@@ -58,6 +58,7 @@ namespace GirAncora
             Text = L.T("MiniDock"); AccessibleName = L.T("MiniDock"); AccessibleRole = AccessibleRole.ToolBar;
             FormBorderStyle = FormBorderStyle.None; ShowInTaskbar = false; TopMost = true; StartPosition = FormStartPosition.Manual; AutoScaleMode = AutoScaleMode.None;
             ThemedControls.Style(_menu);
+            AllowDrop = true;
             _icons.Loaded += Redraw;
             _watch.Tick += (s, e) => Watch();
             _watch.Start();
@@ -103,6 +104,7 @@ namespace GirAncora
             if (_down != Nothing || _menu.Visible) return;
             if (!Wanted) { Visible = false; return; }
             Refresh(false);
+            Count();
             IntPtr front = Native.GetForegroundWindow();
             bool covered = _config.Settings.HideInFullscreen && front != Handle && AppWindows.IsFullscreen(front, Home.Bounds);
             if (covered == Visible) Visible = !covered;
@@ -152,8 +154,76 @@ namespace GirAncora
             g.ResetTransform();
             g.Clear(Color.Transparent);
             g.TranslateTransform(Width / 2, Height / 2);
-            _docks.Main.DrawMini(g, _items, Enumerable.Range(0, _items.Count).Select(Spot).ToArray(), Outer * _scale, Hub * _scale, IconSize * _scale, _scale, _hot);
+            _docks.Main.DrawMini(g, _items, Enumerable.Range(0, _items.Count).Select(Spot).ToArray(), Outer * _scale, Hub * _scale, IconSize * _scale, _scale, _hot, _items.Select(i => _unread.TryGetValue(i, out int n) ? n : 0).ToArray());
             _surface.Present(Handle, Location, 255);
+        }
+
+        // ------------------------------------------------------------------ Ungelesenes
+
+        private Dictionary<DockItem, int> _unread = new Dictionary<DockItem, int>();
+        private bool _counting;
+        private DateTime _countAt;
+
+        private void Count()
+        {
+            bool wanted = _config.Settings.BadgeUnread && !Quiet.Active && !Presenting.On;
+            if (!wanted) { if (_unread.Count > 0) { _unread = new Dictionary<DockItem, int>(); Draw(); } return; }
+            if (_counting || DateTime.UtcNow < _countAt || Native.IdleSeconds() > 300) return;
+            _counting = true;
+            Dictionary<DockItem, List<DockItem>> all = _items.ToDictionary(i => i, i => i.Kind == ItemKind.Group ? DockForm.AllItems(i).ToList() : new List<DockItem> { i });
+            var thread = new System.Threading.Thread(() =>
+            {
+                var found = new Dictionary<DockItem, int>();
+                try
+                {
+                    Dictionary<DockItem, RunInfo> running = AppWindows.CountWindows(all.Values.SelectMany(x => x).Distinct().ToList());
+                    foreach (var one in all) { int n = one.Value.Sum(i => running.TryGetValue(i, out RunInfo r) ? r.Unread : 0); if (n > 0) found[one.Key] = n; }
+                }
+                catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex.Message); }
+                try
+                {
+                    BeginInvoke(new Action(() =>
+                    {
+                        _counting = false; _countAt = DateTime.UtcNow.AddSeconds(3);
+                        if (found.Count == _unread.Count && found.All(f => _unread.TryGetValue(f.Key, out int n) && n == f.Value)) return;
+                        _unread = found;
+                        if (Visible) Draw();
+                    }));
+                }
+                catch (InvalidOperationException) { } // Fenster ist schon zu
+            }) { IsBackground = true, Name = "Mini-Zahlen" };
+            thread.SetApartmentState(System.Threading.ApartmentState.STA);
+            thread.Start();
+        }
+
+        // ------------------------------------------------------------------ Dateien darauf ablegen
+
+        private DateTime _overMiddle;
+
+        protected override void OnDragEnter(DragEventArgs e) { _overMiddle = DateTime.MaxValue; OnDragOver(e); }
+
+        protected override void OnDragOver(DragEventArgs e)
+        {
+            int hit = Hit(PointToClient(new Point(e.X, e.Y)));
+            bool files = e.Data.GetDataPresent(DataFormats.FileDrop);
+            SetHot(hit);
+            e.Effect = hit >= 0 && files && Near.Takes(_items[hit]) ? (e.AllowedEffect & DragDropEffects.Copy) != 0 ? DragDropEffects.Copy : e.AllowedEffect & DragDropEffects.Link : DragDropEffects.None;
+            if (hit != Middle) { _overMiddle = DateTime.MaxValue; return; }
+            // Auf der Mitte kurz warten: Das große Dock geht auf und nimmt die Datei an.
+            if (_overMiddle == DateTime.MaxValue) _overMiddle = DateTime.UtcNow.AddMilliseconds(600);
+            else if (DateTime.UtcNow > _overMiddle) { _overMiddle = DateTime.UtcNow.AddMinutes(5); if (!Near.Visible) BeginInvoke(new Action(() => _docks.OpenAt(Center, Bounds))); }
+        }
+
+        protected override void OnDragLeave(EventArgs e) { base.OnDragLeave(e); SetHot(Nothing); }
+
+        protected override void OnDragDrop(DragEventArgs e)
+        {
+            int hit = Hit(PointToClient(new Point(e.X, e.Y)));
+            SetHot(Nothing);
+            if (hit < 0 || hit >= _items.Count || !(e.Data.GetData(DataFormats.FileDrop) is string[] files) || files.Length == 0) return;
+            DockItem to = _items[hit];
+            DockForm near = Near;
+            BeginInvoke(new Action(() => near.GiveFromMini(to, files))); // erst nach dem Drop, sonst wartet das Quellprogramm
         }
 
         /// <summary>Wo es gerade liegt; leer, wenn es keines gibt.</summary>
@@ -344,8 +414,10 @@ namespace GirAncora
             Activate(item);
         }
 
+        internal void GiveFromMini(DockItem item, string[] files) { if (!DialogOpen) { _comeOutUntil = DateTime.MinValue; GiveFiles(item, files); } }
+
         /// <summary>Zeichnet das Mini-Dock im Design des Docks. hot: Symbol unter der Maus, -1 = Mitte.</summary>
-        internal void DrawMini(Graphics g, IReadOnlyList<DockItem> items, PointF[] spots, float outer, float hub, float icon, float scale, int hot)
+        internal void DrawMini(Graphics g, IReadOnlyList<DockItem> items, PointF[] spots, float outer, float hub, float icon, float scale, int hot, int[] unread)
         {
             float scaleWas = _scale;
             DockLayout layoutWas = _layout;
@@ -367,6 +439,11 @@ namespace GirAncora
                     for (int i = 0; i < 8; i++) { double a = Math.PI * 2 * i / 8; float d = hub * 0.09f; g.FillEllipse(dot, (float)Math.Cos(a) * hub * 0.45f - d, (float)Math.Sin(a) * hub * 0.45f - d, d * 2, d * 2); }
                 _colors = dock;
                 for (int i = 0; i < items.Count; i++) DrawIcon(g, items[i], spots[i], i == hot ? icon * 1.18f : icon, true, 1);
+                float content = _contentOpacity;
+                _contentOpacity = 1;
+                for (int i = 0; i < items.Count; i++)
+                    if (unread[i] > 0) DrawBadge(g, new PointF(spots[i].X + icon * 0.42f, spots[i].Y - icon * 0.42f), unread[i] > 99 ? "99+" : unread[i].ToString(), 13 * scale, _colors.HighContrast ? _colors.Accent : Color.FromArgb(0xC4, 0x2B, 0x1C), _colors.HighContrast ? _colors.OnAccent : Color.White);
+                _contentOpacity = content;
             }
             finally { _colors = dock; _scale = scaleWas; _layout = layoutWas; }
         }

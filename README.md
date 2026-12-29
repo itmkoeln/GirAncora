@@ -68,6 +68,10 @@ Ein Symbol muss nicht immer da sein: **Rechtsklick > Nur anzeigen, wenn…** bin
 
 **Kennwort:** Jedes weitere Profil kann ein Kennwort bekommen. Seine Daten werden verschlüsselt, sobald du wechselst, GirAncora beendest, Windows sperrst oder 15 Minuten nichts tust; danach fragt GirAncora nach Kennwort oder Windows Hello. Solange das Profil offen ist, liegen die Dateien unverschlüsselt auf dem PC. Ein vergessenes Kennwort lässt sich nicht zurücksetzen, die Daten sind dann verloren. Das erste Profil bleibt ohne Kennwort.
 
+**Sperrzeit und Sicherung eines geschützten Profils:** Unter **Profile verwalten** stellst du ein, nach wie vielen Minuten ohne Eingabe das Profil verschlossen wird. Mit **Sichern** speicherst du es verschlüsselt in eine Datei, mit **Von selbst in einen Ordner** geschieht das bei jedem Verschließen. Auf einem anderen PC öffnest du sie mit **Sicherung öffnen**; es entsteht immer ein weiteres Profil, nichts wird überschrieben. Eine Sicherung öffnet nur das Kennwort, das beim Sichern galt. Anmeldungen bei Kalendern und Servern hängen am Windows-Konto und sind auf dem anderen PC neu einzugeben.
+
+**Mini-Dock:** Dateien lassen sich direkt auf ein Symbol im Mini-Dock ziehen. Auf der Mitte geht nach einem Moment das große Dock auf. Ungelesene Nachrichten stehen auch hier als Zahl am Symbol.
+
 ## Mehrere Monitore
 
 Unter **Einstellungen > Anordnung > Monitore** legst du fest, ob ein Dock frei beweglich ist, auf jedem Monitor eines liegt oder nur auf ausgewählten. Je Monitor wählst du das Dock: überall dasselbe oder verschiedene. Weitere Docks legst du per Rechtsklick auf die Mitte unter **Docks** an.

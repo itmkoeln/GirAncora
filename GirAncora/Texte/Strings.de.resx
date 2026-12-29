@@ -1891,4 +1891,15 @@
   <data name="Suited" xml:space="preserve"><value>Jetzt passend</value></data>
   <data name="SuitedEmpty" xml:space="preserve"><value>Noch leer. GirAncora merkt sich ab jetzt auf diesem PC, was du wann und wobei startest.</value></data>
   <data name="SuitedForget" xml:space="preserve"><value>Aus „Jetzt passend“ entfernen</value></data>
+  <data name="ProfLockAfter" xml:space="preserve"><value>Sperren ohne Eingabe:</value></data>
+  <data name="ProfLockMinutes" xml:space="preserve"><value>nach {0} min</value></data>
+  <data name="ProfLockNever" xml:space="preserve"><value>nie von selbst</value></data>
+  <data name="ProfBackup" xml:space="preserve"><value>Sichern…</value></data>
+  <data name="ProfBackupFolder" xml:space="preserve"><value>Von selbst in einen Ordner…</value></data>
+  <data name="ProfBackupStop" xml:space="preserve"><value>Nicht mehr von selbst</value></data>
+  <data name="ProfBackupHint" xml:space="preserve"><value>Die Sicherung ist mit dem Kennwort des Profils verschlüsselt und lässt sich auch auf einem anderen PC öffnen. In einen Ordner geht sie von selbst bei jedem Verschließen; die letzten sieben Tage bleiben.</value></data>
+  <data name="ProfBackupOn" xml:space="preserve"><value>Beim Verschließen geht eine verschlüsselte Sicherung nach „{0}“.</value></data>
+  <data name="ProfBackupDone" xml:space="preserve"><value>Gesichert: {0}</value></data>
+  <data name="ProfRestore" xml:space="preserve"><value>Sicherung öffnen…</value></data>
+  <data name="ProfBackupBad" xml:space="preserve"><value>Diese Datei ist keine Sicherung von GirAncora oder sie ist beschädigt. Es wurde nichts verändert.</value></data>
 </root>

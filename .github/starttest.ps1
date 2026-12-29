@@ -566,6 +566,21 @@ if (-not $k) { Mangel 'Das Kennwort lässt sich nicht festlegen: Fenster fehlt.'
         Start-Process (Resolve-Path $Exe); Start-Sleep 8; if (Test-Path $offen) { Mangel 'Nach einem Absturz bleibt das Profil offen liegen.' }
         $f = [Test.Maus]::FindWindow([NullString]::Value, $zu); if ($f -ne [IntPtr]::Zero) { [Test.Maus]::SetForegroundWindow($f) | Out-Null; Tippen 'geheim-geheim{ENTER}' }
         if (-not (WarteDock 'Streng geheim') -or (Get-Content (Join-Path $offen 'Data\Probe.txt') -ErrorAction Ignore) -ne 'neuester Stand') { Mangel 'Nach einem Absturz fehlt der neueste Stand des Profils.' } else { Write-Host 'OK: Profil nach Absturz' }
+        # Sicherung beim Verschließen in einen Ordner und als weiteres Profil wieder öffnen
+        $sich = 'C:\sicherung'; Remove-Item $sich -Recurse -Force -ErrorAction Ignore; New-Item -ItemType Directory $sich | Out-Null
+        Start-Process (Resolve-Path $Exe) '--quit' -Wait; Start-Sleep 3; $pl = Join-Path $lokal 'Profiles.xml'; Set-Content $pl ((Get-Content $pl -Raw) -replace '<Profile Id="privat1"', "<Profile BackupFolder=`"$sich`" Id=`"privat1`"") -Encoding utf8
+        Start-Process (Resolve-Path $Exe); Start-Sleep 7; $f = [Test.Maus]::FindWindow([NullString]::Value, $zu); if ($f -ne [IntPtr]::Zero) { [Test.Maus]::SetForegroundWindow($f) | Out-Null; Tippen 'geheim-geheim{ENTER}' }
+        WarteDock 'Streng geheim' | Out-Null; Start-Process (Resolve-Path $Exe) '--quit' -Wait; Start-Sleep 4; $da = @(Get-ChildItem $sich -Filter *.girprofil)
+        if ($da.Count -ne 1) { Mangel "Die Sicherung beim Verschließen fehlt: $((Get-ChildItem $sich).Name -join ', ')"; Get-Content (Join-Path $lokal 'Profile.log') -ErrorAction Ignore } else {
+            Write-Host "OK: Sicherung $($da[0].Name) $($da[0].Length)"; Copy-Item $da[0].FullName 'C:\sicherung\a.girprofil'
+            Set-Content $pl ((Get-Content $pl -Raw) -replace 'Active="privat1"', 'Active=""') -Encoding utf8; Start-Process (Resolve-Path $Exe); WarteDock 'Nur Arbeit' | Out-Null; Start-Sleep 2
+            Menue; $m = Ueberall (Text 'de' 'Profiles'); if ($m) { Drauf $m; $m = Ueberall (Text 'de' 'ProfilesEdit'); if ($m) { Drauf $m } }
+            $k = Ueberall (Text 'de' 'ProfRestore'); if (-not $k) { Bild 'profil-7-wieder'; Mangel 'Der Knopf für die Sicherung fehlt.' } else {
+                Drauf $k; Start-Sleep 2; Tippen 'C:\sicherung\a.girprofil{ENTER}'; Start-Sleep 2; Tippen 'geheim-geheim{ENTER}'; Start-Sleep 5; Bild 'profil-7-wieder'; InsLog 'profil-7-wieder'
+                $boxen = @(Get-ChildItem $pdaten -Filter *.dock); if ($boxen.Count -ne 2 -or (Get-Content $pl -Raw) -notmatch 'Privat 2') { Mangel "Die Sicherung lässt sich nicht öffnen: $($boxen.Name -join ', ')"; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 20 } else { Write-Host 'OK: Sicherung geöffnet' }
+                if (Get-ChildItem $pdaten -Filter *.tmp) { Mangel 'Beim Öffnen der Sicherung bleibt etwas Unverschlüsseltes liegen.' }; Tippen '{ENTER}'
+            }
+        }
     }
 }
 Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force -ErrorAction Ignore; Start-Sleep 2; Remove-Item $pdaten, (Join-Path $lokal 'Profiles.xml*') -Recurse -Force -ErrorAction Ignore; Lokal ''

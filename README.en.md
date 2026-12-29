@@ -68,6 +68,10 @@ An icon does not always have to be there: **right-click > Show only when…** ti
 
 **Password:** Every additional profile can have a password. Its data is encrypted as soon as you switch, quit GirAncora, lock Windows or do nothing for 15 minutes; after that GirAncora asks for the password or Windows Hello. While the profile is open, its files are unencrypted on the PC. A forgotten password cannot be reset, the data is then lost. The first profile has no password.
 
+**Lock time and backup of a protected profile:** Under **Manage profiles** you set after how many idle minutes the profile is locked. **Back up** saves it encrypted to a file, **Automatically to a folder** does so whenever it is locked. On another PC you open it with **Open backup**; this always creates an additional profile, nothing is overwritten. A backup only opens with the password that applied when it was made. Sign-ins for calendars and servers are tied to the Windows account and must be entered again on the other PC.
+
+**Mini dock:** You can drop files directly on an icon in the mini dock. Over the middle, the large dock opens after a moment. Unread messages are shown here too, as a number on the icon.
+
 ## Multiple monitors
 
 Under **Settings > Layout > Monitors** you choose between one freely movable dock, one on every monitor, or docks on selected monitors only. For each monitor you pick the dock: the same everywhere or different ones. Create more docks by right-clicking the center, under **Docks**.

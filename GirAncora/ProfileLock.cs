@@ -183,7 +183,21 @@ namespace GirAncora
             if (p.Secret == null || !Directory.Exists(folder)) return;
             if (!IsOpen(p.Id)) { if (File.Exists(box)) Remove(folder); return; }
             if (!Profiles.KeyIsSafe(p) && !(Profiles.Save() && Profiles.KeyIsSafe(p))) throw new IOException("Schlüssel nicht gespeichert"); // dann lieber offen als verloren
-            string zip = box + ".zip.tmp", temp = box + ".tmp";
+            string temp = box + ".tmp";
+            try
+            {
+                using (FileStream to = File.Create(temp)) { Pack(p, to); to.Flush(true); }
+                if (File.Exists(box)) File.Replace(temp, box, box + ".alt", true); else File.Move(temp, box);
+            }
+            finally { try { File.Delete(temp); } catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { } }
+            Remove(folder);
+            ProfileBackup.AfterSeal(p);
+        }
+
+        /// <summary>Der ganze Ordner als verschlüsseltes Zip.</summary>
+        internal static void Pack(Profile p, Stream to)
+        {
+            string folder = Profiles.FolderOf(p.Id), zip = FileOf(p.Id) + ".zip.tmp";
             try
             {
                 using (FileStream z = File.Create(zip)) using (var archive = new ZipArchive(z, ZipArchiveMode.Create))
@@ -192,13 +206,11 @@ namespace GirAncora
                         if (file.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase)) continue;
                         ZipArchiveEntry entry = archive.CreateEntry(Path.GetRelativePath(folder, file).Replace('\\', '/'), CompressionLevel.Fastest);
                         entry.LastWriteTime = File.GetLastWriteTime(file);
-                        using (var from = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) using (Stream to = entry.Open()) from.CopyTo(to);
+                        using (var from = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) using (Stream into = entry.Open()) from.CopyTo(into);
                     }
-                using (FileStream z = File.OpenRead(zip)) using (FileStream to = File.Create(temp)) { Encrypt(z, to, p.Secret.Public, p.Id); to.Flush(true); }
-                if (File.Exists(box)) File.Replace(temp, box, box + ".alt", true); else File.Move(temp, box);
+                using (FileStream z = File.OpenRead(zip)) Encrypt(z, to, p.Secret.Public, p.Id);
             }
-            finally { foreach (string f in new[] { zip, temp }) try { File.Delete(f); } catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { } }
-            Remove(folder);
+            finally { try { File.Delete(zip); } catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { } }
         }
 
         /// <summary>Erst umbenennen, dann löschen: Bricht das Löschen ab, hält beim nächsten Start niemand den halben Ordner für den ganzen Stand.</summary>
@@ -246,7 +258,7 @@ namespace GirAncora
         }
 
         /// <summary>Nicht ErrorLog: Das läge im Ordner des Profils.</summary>
-        private static void Debug(Exception ex) { try { File.AppendAllText(Path.Combine(Profiles.Base, "Profile.log"), DateTime.Now.ToString("s") + " " + ex + "\r\n"); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { } }
+        internal static void Debug(Exception ex) { try { File.AppendAllText(Path.Combine(Profiles.Base, "Profile.log"), DateTime.Now.ToString("s") + " " + ex + "\r\n"); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { } }
     }
 
     /// <summary>

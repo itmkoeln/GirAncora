@@ -68,6 +68,10 @@ Um ícone não tem de estar sempre lá: **clique direito > Mostrar só quando…
 
 **Senha:** Cada perfil adicional pode ter uma senha. Os dados são criptografados assim que você muda de perfil, fecha o GirAncora, bloqueia o Windows ou passam 15 minutos sem atividade; depois o GirAncora pede a senha ou o Windows Hello. Enquanto o perfil está aberto, os arquivos ficam sem criptografia no PC. Uma senha esquecida não pode ser redefinida e os dados se perdem. O primeiro perfil fica sem senha.
 
+**Tempo de bloqueio e cópia de um perfil protegido:** Em **Gerenciar perfis** define após quantos minutos sem atividade o perfil é fechado. **Cópia de segurança** guarda-o cifrado num ficheiro; **Automaticamente numa pasta** fá-lo sempre que é fechado. Noutro PC abre-a com **Abrir cópia**; é sempre criado mais um perfil, nada é substituído. Uma cópia só abre com a senha em vigor quando foi feita. Os acessos a calendários e servidores estão ligados à conta do Windows e têm de ser introduzidos de novo no outro PC.
+
+**Mini dock:** Pode largar ficheiros diretamente num ícone do mini dock. Sobre o centro, o dock grande abre-se ao fim de um momento. As mensagens não lidas também aparecem aqui como número no ícone.
+
 ## Vários monitores
 
 Em **Definições > Disposição > Monitores** escolhe entre um dock de movimento livre, um em cada monitor ou só nos monitores escolhidos. Para cada monitor escolhe o dock: o mesmo em todos ou diferentes. Crie mais docks com um clique direito no centro, em **Docks**.

@@ -1891,4 +1891,15 @@
   <data name="Suited" xml:space="preserve"><value>Passer nu</value></data>
   <data name="SuitedEmpty" xml:space="preserve"><value>Stadig tom. Fra nu af husker GirAncora på denne pc, hvad du starter, hvornår og i hvilken sammenhæng.</value></data>
   <data name="SuitedForget" xml:space="preserve"><value>Fjern fra “Passer nu”</value></data>
+  <data name="ProfLockAfter" xml:space="preserve"><value>Lås uden aktivitet:</value></data>
+  <data name="ProfLockMinutes" xml:space="preserve"><value>efter {0} min</value></data>
+  <data name="ProfLockNever" xml:space="preserve"><value>aldrig af sig selv</value></data>
+  <data name="ProfBackup" xml:space="preserve"><value>Sikkerhedskopiér…</value></data>
+  <data name="ProfBackupFolder" xml:space="preserve"><value>Automatisk til en mappe…</value></data>
+  <data name="ProfBackupStop" xml:space="preserve"><value>Ikke længere automatisk</value></data>
+  <data name="ProfBackupHint" xml:space="preserve"><value>Sikkerhedskopien er krypteret med profilens adgangskode og kan også åbnes på en anden pc. Til en mappe går den af sig selv, hver gang profilen låses; de seneste syv dage gemmes.</value></data>
+  <data name="ProfBackupOn" xml:space="preserve"><value>Ved låsning går en krypteret kopi til “{0}”.</value></data>
+  <data name="ProfBackupDone" xml:space="preserve"><value>Sikkerhedskopieret: {0}</value></data>
+  <data name="ProfRestore" xml:space="preserve"><value>Åbn sikkerhedskopi…</value></data>
+  <data name="ProfBackupBad" xml:space="preserve"><value>Filen er ikke en sikkerhedskopi fra GirAncora, eller den er beskadiget. Intet er ændret.</value></data>
 </root>

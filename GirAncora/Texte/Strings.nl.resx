@@ -1891,4 +1891,15 @@
   <data name="Suited" xml:space="preserve"><value>Nu passend</value></data>
   <data name="SuitedEmpty" xml:space="preserve"><value>Nog leeg. GirAncora onthoudt vanaf nu op deze pc wat je wanneer en waarbij start.</value></data>
   <data name="SuitedForget" xml:space="preserve"><value>Uit “Nu passend” verwijderen</value></data>
+  <data name="ProfLockAfter" xml:space="preserve"><value>Vergrendelen zonder invoer:</value></data>
+  <data name="ProfLockMinutes" xml:space="preserve"><value>na {0} min</value></data>
+  <data name="ProfLockNever" xml:space="preserve"><value>nooit vanzelf</value></data>
+  <data name="ProfBackup" xml:space="preserve"><value>Back-up maken…</value></data>
+  <data name="ProfBackupFolder" xml:space="preserve"><value>Automatisch naar een map…</value></data>
+  <data name="ProfBackupStop" xml:space="preserve"><value>Niet meer automatisch</value></data>
+  <data name="ProfBackupHint" xml:space="preserve"><value>De back-up is versleuteld met het wachtwoord van het profiel en kan ook op een andere pc worden geopend. Naar een map gaat hij vanzelf bij elke vergrendeling; de laatste zeven dagen blijven bewaard.</value></data>
+  <data name="ProfBackupOn" xml:space="preserve"><value>Bij het vergrendelen gaat een versleutelde back-up naar “{0}”.</value></data>
+  <data name="ProfBackupDone" xml:space="preserve"><value>Back-up gemaakt: {0}</value></data>
+  <data name="ProfRestore" xml:space="preserve"><value>Back-up openen…</value></data>
+  <data name="ProfBackupBad" xml:space="preserve"><value>Dit bestand is geen back-up van GirAncora of het is beschadigd. Er is niets veranderd.</value></data>
 </root>

@@ -1891,4 +1891,15 @@
   <data name="Suited" xml:space="preserve"><value>Jetz passend</value></data>
   <data name="SuitedEmpty" xml:space="preserve"><value>Noch leddich. GirAncora merk sich av jetz op däm PC, wat do wann un wobei aanmähs.</value></data>
   <data name="SuitedForget" xml:space="preserve"><value>Us „Jetz passend“ erus</value></data>
+  <data name="ProfLockAfter" xml:space="preserve"><value>Sperre ohne Enjav:</value></data>
+  <data name="ProfLockMinutes" xml:space="preserve"><value>noh {0} min</value></data>
+  <data name="ProfLockNever" xml:space="preserve"><value>nie vun allein</value></data>
+  <data name="ProfBackup" xml:space="preserve"><value>Sichere…</value></data>
+  <data name="ProfBackupFolder" xml:space="preserve"><value>Vun allein en ene Ordner…</value></data>
+  <data name="ProfBackupStop" xml:space="preserve"><value>Nit mih vun allein</value></data>
+  <data name="ProfBackupHint" xml:space="preserve"><value>De Sicherung es mem Kennwoot vum Profil verschlösselt un jeiht och op enem andere PC op. En ene Ordner jeiht se vun allein bei jedem Zomaache; de letzte sibbe Dääch blieve.</value></data>
+  <data name="ProfBackupOn" xml:space="preserve"><value>Beim Zomaache jeiht en verschlösselte Sicherung noh „{0}“.</value></data>
+  <data name="ProfBackupDone" xml:space="preserve"><value>Jesichert: {0}</value></data>
+  <data name="ProfRestore" xml:space="preserve"><value>Sicherung opmaache…</value></data>
+  <data name="ProfBackupBad" xml:space="preserve"><value>Die Datei es kein Sicherung vun GirAncora oder se es kapott. Et wood nix verändert.</value></data>
 </root>

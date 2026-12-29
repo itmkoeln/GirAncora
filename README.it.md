@@ -68,6 +68,10 @@ Un'icona non deve esserci sempre: **clic destro > Mostra solo quando…** la leg
 
 **Password:** Ogni altro profilo può avere una password. I suoi dati vengono cifrati appena cambi profilo, chiudi GirAncora, blocchi Windows o passano 15 minuti senza attività; poi GirAncora chiede la password o Windows Hello. Finché il profilo è aperto, i file sono sul PC non cifrati. Una password dimenticata non si può reimpostare e i dati sono persi. Il primo profilo resta senza password.
 
+**Tempo di blocco e backup di un profilo protetto:** In **Gestisci profili** scegli dopo quanti minuti di inattività il profilo si blocca. **Backup** lo salva cifrato in un file, **Automaticamente in una cartella** lo fa a ogni blocco. Su un altro PC lo apri con **Apri backup**; nasce sempre un profilo in più, nulla viene sovrascritto. Un backup si apre solo con la password valida quando è stato creato. Gli accessi a calendari e server sono legati all’account Windows e vanno reinseriti sull’altro PC.
+
+**Mini dock:** Puoi rilasciare file direttamente su un’icona del mini dock. Sul centro, dopo un momento si apre il dock grande. I messaggi non letti compaiono anche qui come numero sull’icona.
+
 ## Più monitor
 
 In **Impostazioni > Disposizione > Monitor** scegli tra un dock spostabile liberamente, uno su ogni monitor o solo sui monitor scelti. Per ogni monitor scegli il dock: lo stesso ovunque o diversi. Altri dock si creano con un clic destro al centro, in **Dock**.

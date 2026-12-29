@@ -1891,4 +1891,15 @@
   <data name="Suited" xml:space="preserve"><value>Adequado agora</value></data>
   <data name="SuitedEmpty" xml:space="preserve"><value>Ainda vazio. A partir de agora o GirAncora memoriza neste PC o que inicia, quando e em que contexto.</value></data>
   <data name="SuitedForget" xml:space="preserve"><value>Remover de “Adequado agora”</value></data>
+  <data name="ProfLockAfter" xml:space="preserve"><value>Bloquear sem atividade:</value></data>
+  <data name="ProfLockMinutes" xml:space="preserve"><value>após {0} min</value></data>
+  <data name="ProfLockNever" xml:space="preserve"><value>nunca sozinho</value></data>
+  <data name="ProfBackup" xml:space="preserve"><value>Cópia de segurança…</value></data>
+  <data name="ProfBackupFolder" xml:space="preserve"><value>Automaticamente numa pasta…</value></data>
+  <data name="ProfBackupStop" xml:space="preserve"><value>Deixar de o fazer sozinho</value></data>
+  <data name="ProfBackupHint" xml:space="preserve"><value>A cópia é cifrada com a senha do perfil e também pode ser aberta noutro PC. Para uma pasta vai sozinha sempre que o perfil é fechado; ficam os últimos sete dias.</value></data>
+  <data name="ProfBackupOn" xml:space="preserve"><value>Ao fechar, uma cópia cifrada vai para “{0}”.</value></data>
+  <data name="ProfBackupDone" xml:space="preserve"><value>Cópia guardada: {0}</value></data>
+  <data name="ProfRestore" xml:space="preserve"><value>Abrir cópia…</value></data>
+  <data name="ProfBackupBad" xml:space="preserve"><value>Este ficheiro não é uma cópia do GirAncora ou está danificado. Nada foi alterado.</value></data>
 </root>

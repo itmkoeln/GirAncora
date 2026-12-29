@@ -1891,4 +1891,15 @@
   <data name="Suited" xml:space="preserve"><value>Teraz pasuje</value></data>
   <data name="SuitedEmpty" xml:space="preserve"><value>Jeszcze pusto. Od teraz GirAncora zapamiętuje na tym komputerze, co, kiedy i przy czym uruchamiasz.</value></data>
   <data name="SuitedForget" xml:space="preserve"><value>Usuń z „Teraz pasuje”</value></data>
+  <data name="ProfLockAfter" xml:space="preserve"><value>Blokuj po bezczynności:</value></data>
+  <data name="ProfLockMinutes" xml:space="preserve"><value>po {0} min</value></data>
+  <data name="ProfLockNever" xml:space="preserve"><value>nigdy samoczynnie</value></data>
+  <data name="ProfBackup" xml:space="preserve"><value>Kopia zapasowa…</value></data>
+  <data name="ProfBackupFolder" xml:space="preserve"><value>Automatycznie do folderu…</value></data>
+  <data name="ProfBackupStop" xml:space="preserve"><value>Już nie automatycznie</value></data>
+  <data name="ProfBackupHint" xml:space="preserve"><value>Kopia jest zaszyfrowana hasłem profilu i można ją otworzyć także na innym komputerze. Do folderu trafia sama przy każdym zablokowaniu; zostaje siedem ostatnich dni.</value></data>
+  <data name="ProfBackupOn" xml:space="preserve"><value>Przy blokowaniu zaszyfrowana kopia trafia do „{0}”.</value></data>
+  <data name="ProfBackupDone" xml:space="preserve"><value>Utworzono kopię: {0}</value></data>
+  <data name="ProfRestore" xml:space="preserve"><value>Otwórz kopię…</value></data>
+  <data name="ProfBackupBad" xml:space="preserve"><value>Ten plik nie jest kopią GirAncora lub jest uszkodzony. Nic nie zmieniono.</value></data>
 </root>
