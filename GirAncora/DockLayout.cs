@@ -22,6 +22,21 @@ namespace GirAncora
         public int Rings => _s.Shape == DockShape.Spiral || IsFlow ? 1 : _rings.Count;
         public bool IsFlow => _s.Shape == DockShape.CoverFlow;
         private bool IsHalf => _s.Shape == DockShape.Half;
+        private bool IsQuarter => _s.Shape == DockShape.Quarter;
+        private bool IsBar => _s.Shape == DockShape.Bar;
+        private bool BarUpright => _s.HalfSide == DockSide.Left || _s.HalfSide == DockSide.Right;
+        /// <summary>Ecken eines Vielecks statt einer Ellipse; 0 = rund.</summary>
+        private int Corners => _s.Shape == DockShape.Honeycomb ? 6 : _s.Shape == DockShape.Square ? 4 : 0;
+        /// <summary>Gerade Kanten: Richtung nach außen; der Abstand ist immer Cut.</summary>
+        public PointF[] Edges
+        {
+            get
+            {
+                if (Cut <= 0) return Array.Empty<PointF>();
+                PointF t = Toward, away = new PointF(-t.X, -t.Y);
+                return IsQuarter ? new[] { away, new PointF(t.Y, -t.X) } : IsBar ? (BarUpright ? new[] { new PointF(-1, 0), new PointF(1, 0) } : new[] { new PointF(0, -1), new PointF(0, 1) }) : new[] { away };
+            }
+        }
         public float Icon { get; }
         /// <summary>Verfügbare Breite einer dauerhaften Beschriftung.</summary>
         public float LabelWidth => Icon + _iconGap * 0.9f;
@@ -40,7 +55,7 @@ namespace GirAncora
             get
             {
                 float l = Shift.X - Extent.Width, t = Shift.Y - Extent.Height, r = Shift.X + Extent.Width, b = Shift.Y + Extent.Height;
-                if (Cut > 0) { if (_s.HalfSide == DockSide.Up) b = Cut; else if (_s.HalfSide == DockSide.Down) t = -Cut; else if (_s.HalfSide == DockSide.Left) r = Cut; else l = -Cut; }
+                foreach (PointF e in Edges) { if (e.Y > 0) b = Cut; else if (e.Y < 0) t = -Cut; else if (e.X > 0) r = Cut; else l = -Cut; }
                 return RectangleF.FromLTRB(l, t, r, b);
             }
         }
@@ -71,13 +86,17 @@ namespace GirAncora
             HubRadius = Math.Min(inner - Icon * 0.62f, inner * 0.52f);
             if (settings.Shape == DockShape.Spiral) BuildSpiral(inner);
             else if (IsFlow) BuildFlow();
+            else if (IsBar) BuildBar();
             else BuildRings(inner);
         }
 
         private void BuildRings(double radius)
         {
             double cell = Icon + _iconGap;
-            double ringStep = Icon + _ringGap, share = IsHalf ? 0.5 : 1;
+            double ringStep = Icon + _ringGap, share = IsHalf ? 0.5 : IsQuarter ? 0.25 : 1;
+            // Vieleck: Umfang im Verhältnis zum Kreis durch die Ecken; zwischen den Ecken rücken die Seiten nach innen.
+            double around = Corners == 0 ? 1 : Corners * 2 * Math.Sin(Math.PI / Corners) / Tau, side = Corners == 0 ? 1 : Math.Cos(Math.PI / Corners);
+            if (Corners > 0) { radius = Math.Max(radius, (HubRadius + Icon * 0.62) / side); ringStep /= side; }
             double stretch = _s.Shape == DockShape.Ellipse ? _s.EllipsePercent / 100.0 : 1;
             // Beim Oval wird nur die Differenz der Halbachsen addiert, damit die Ringe gleich weit auseinanderliegen.
             double extraA = radius * (stretch - 1);
@@ -87,7 +106,7 @@ namespace GirAncora
             {
                 var ring = new Ring { A = radius + extraA, B = radius };
                 ring.Arc = ArcTable(ring.A, ring.B);
-                capacities.Add(Math.Max(1, (int)(ring.Arc[ring.Arc.Length - 1] * share / cell)));
+                capacities.Add(Math.Max(1, (int)(ring.Arc[ring.Arc.Length - 1] * share * around / cell)));
                 total += capacities[capacities.Count - 1];
                 _rings.Add(ring);
                 radius += ringStep;
@@ -102,10 +121,28 @@ namespace GirAncora
                 room -= capacities[r];
             }
             if (_rings[0].Count > 0) Step = Tau * share / _rings[0].Count;
-            if (IsHalf) Cut = Math.Max(HubRadius + 9 * _scale, Icon * 0.5f + Edge);
+            if (IsHalf || IsQuarter) Cut = Math.Max(HubRadius + 9 * _scale, Icon * 0.5f + Edge);
             Ring outer = _rings[_rings.Count - 1];
             float pad = Icon * 0.5f + Edge;
             Extent = new SizeF((float)outer.A + pad, (float)outer.B + pad);
+        }
+
+        /// <summary>Leiste: eine Reihe, die Mitte steckt dazwischen.</summary>
+        private void BuildBar()
+        {
+            _rings.Add(new Ring { Count = Count });
+            float cell = Icon + _iconGap, half = BarAt(Count == 0 ? 0 : Count - 1, 0, cell) + Icon * 0.5f + Edge;
+            Step = Tau / Math.Max(1, Count);
+            Cut = Math.Max(HubRadius + 8 * _scale, Icon * 0.5f + Edge);
+            float b = Cut * 2.6f, a = Math.Max(half, HubRadius + Edge) / (float)Math.Sqrt(1 - Cut * Cut / (b * b));
+            Extent = BarUpright ? new SizeF(b, a) : new SizeF(a, b);
+        }
+        /// <summary>Platz entlang der Leiste; die erste Hälfte vor der Mitte, die zweite dahinter.</summary>
+        private float BarAt(int slot, double turn, float cell)
+        {
+            int before = Count / 2;
+            float start = HubRadius + Icon * 0.5f + _iconGap;
+            return slot < before ? -(start + (before - 1 - slot) * cell) : start + (slot - before) * cell;
         }
 
         // ------------------------------------------------------------------ Cover Flow
@@ -176,13 +213,20 @@ namespace GirAncora
                 for (int i = 0; i < Count; i++) { Frame f = FrameOf(i, rotation); result[i] = new PointF(FlowX(f.Offset) * Icon * spread, FlowY * spread); }
                 return result;
             }
-            if (IsHalf)
+            if (IsBar)
             {
-                double middle = Math.Atan2(Toward.Y, Toward.X);
+                float cell = Icon + _iconGap;
+                int turn = Count == 0 ? 0 : (int)Math.Round(rotation / Step);
+                for (int i = 0; i < Count; i++) { float at = BarAt(((i + turn) % Count + Count) % Count, 0, cell) * spread; result[i] = BarUpright ? new PointF(0, at) : new PointF(at, 0); }
+                return result;
+            }
+            if (IsHalf || IsQuarter)
+            {
+                double open = IsHalf ? Math.PI : Math.PI / 2, middle = Math.Atan2(Toward.Y, Toward.X) + (IsHalf ? 0 : Math.PI / 4);
                 foreach (Ring ring in _rings)
                     for (int i = 0; i < ring.Count; i++)
                     {
-                        double t = (i + 0.5 + rotation / Step) / ring.Count, a = middle + (t - Math.Floor(t) - 0.5) * Math.PI;
+                        double t = (i + 0.5 + rotation / Step) / ring.Count, a = middle + (t - Math.Floor(t) - 0.5) * open;
                         result[n++] = new PointF((float)(Math.Cos(a) * ring.A * spread), (float)(Math.Sin(a) * ring.B * spread));
                     }
                 return result;
@@ -194,6 +238,14 @@ namespace GirAncora
                 for (int i = 0; i < ring.Count; i++)
                 {
                     double t = (double)i / ring.Count + dir * rotation / Tau;
+                    if (Corners > 0)
+                    {
+                        // gleichmäßig entlang der Kanten des Vielecks, eine Ecke steht oben
+                        double walk = (t - Math.Floor(t)) * Corners, first = Math.Floor(walk), part = walk - first, turn0 = Corners == 4 ? Math.PI / 4 : 0;
+                        double p = first / Corners * Tau - Math.PI / 2 + turn0, q = (first + 1) / Corners * Tau - Math.PI / 2 + turn0;
+                        result[n++] = new PointF((float)((Math.Cos(p) * (1 - part) + Math.Cos(q) * part) * ring.A * spread), (float)((Math.Sin(p) * (1 - part) + Math.Sin(q) * part) * ring.B * spread));
+                        continue;
+                    }
                     double a = AngleAt(ring, t - Math.Floor(t)) - Math.PI / 2;
                     result[n++] = new PointF((float)(Math.Cos(a) * ring.A * spread), (float)(Math.Sin(a) * ring.B * spread));
                 }

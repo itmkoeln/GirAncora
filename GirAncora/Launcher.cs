@@ -21,6 +21,7 @@ namespace GirAncora
         public static void Run(DockItem item, bool asAdmin, Action<string> onError, int monitor = 0)
         {
             string target = item.ExpandedTarget;
+            if (!asAdmin && Browsers.Open(item)) return;
             if (target.Length == 0) { onError(L.T("NoTarget", item.Name)); return; }
             string args = Environment.ExpandEnvironmentVariables(item.Arguments ?? "");
             string dir = Environment.ExpandEnvironmentVariables(item.WorkingDirectory ?? "");
@@ -31,7 +32,7 @@ namespace GirAncora
                 var info = new ProcessStartInfo(target, args) { UseShellExecute = true };
                 if (dir.Length > 0) info.WorkingDirectory = dir;
                 else if (Path.IsPathRooted(target) && File.Exists(target)) info.WorkingDirectory = Path.GetDirectoryName(target);
-                if (admin) info.Verb = "runas";
+                if (admin) info.Verb = "runas"; else if (item.AsUser) info.Verb = "runasuser";
                 using (Process.Start(info)) { }
                 if (before != null) WindowPlacer.PlaceNew(item, before, monitor);
             }

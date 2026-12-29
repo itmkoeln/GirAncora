@@ -138,6 +138,12 @@ Para archivos están la **Bandeja** (arrastra archivos y carpetas a ella y luego
 
 **Manejo más cómodo:** En **Configuración > Control**, **Avanzado**, inicias iconos arrastrando con el botón derecho desde el centro o dejando quieto el puntero, y bloqueas el dock contra movimientos accidentales.
 
+**Más anillos:** **Programas abiertos**, **Navegadores y perfiles**, **Cerrados hace poco**, **Archivos de Office recientes**, **Plantillas de archivo**, **Borrador de correo** y **Enviar atajos**. Todos leen solo en tu PC.
+
+**Más por icono:** Clic derecho, **Más propiedades**: un segundo destino para Ctrl+clic y clic central, un pequeño signo, navegador y perfil para enlaces, otro usuario para programas, un color para grupos. **Abrir como lista** muestra grupos y carpetas como menú. **Separador** divide el dock en secciones.
+
+**Docks y formas listos:** En **Añadir**, **Nuevo dock desde plantilla** crea un dock para oficina, administración, desarrollo, escuela o presentaciones. Además de círculo y óvalo hay **Panal**, **Cuadrado**, **Cuarto de círculo** y **Barra**. El centro puede mostrar tu imagen o la próxima tarea, y tú decides qué hacen allí el clic y la rueda.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.

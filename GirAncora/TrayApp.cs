@@ -133,7 +133,7 @@ namespace GirAncora
             DriveWatch.Arrived += id => _ui.Post(_ => { if (!_dock.IsDisposed && Features.On(Features.Drives)) _dock.RunOnArrival(id); }, null);
             void WatchArrivals() { if (Features.On(Features.Drives) && _config.Settings.DriveRules.Any(r => r.Run != null || r.BackupDays > 0)) DriveWatch.Want(); }
             WatchArrivals();
-            _minute.Tick += (s, e) => { WatchArrivals(); DailyChecks.Run(); DayTools.Tick(); };
+            _minute.Tick += (s, e) => { WatchArrivals(); DailyChecks.Run(); DayTools.Tick(); ClosedApps.Tick(Features.On(Features.Rings) && _config.Roots.Any(r => r.Children.Any(c => c.Target == RingTools.Closed || c.Children.Any(x => x.Target == RingTools.Closed)))); };
             _focus.Tick += (s, e) => { SwitchList.Tick(); Pomodoro.Tick(); Quiet.Check(); ScreenDimmer.Check(); };
             _focus.Start();
             _minute.Start();

@@ -173,7 +173,7 @@ namespace GirAncora
         {
             Combo(t, L.T("Shape"), Result.Shape, v => Result.Shape = (DockShape)v,
                 new[] { new Choice { Value = DockShape.Circle, Text = L.T("ShapeCircle") }, new Choice { Value = DockShape.Ellipse, Text = L.T("ShapeEllipse") }, new Choice { Value = DockShape.Spiral, Text = L.T("ShapeSpiral") },
-                new Choice { Value = DockShape.Half, Text = L.T("ShapeHalf") }, new Choice { Value = DockShape.CoverFlow, Text = "Cover Flow" } });
+                new Choice { Value = DockShape.Half, Text = L.T("ShapeHalf") }, new Choice { Value = DockShape.CoverFlow, Text = "Cover Flow" }, new Choice { Value = DockShape.Honeycomb, Text = L.T("ShapeHoneycomb") }, new Choice { Value = DockShape.Square, Text = L.T("ShapeSquare") }, new Choice { Value = DockShape.Quarter, Text = L.T("ShapeQuarter") }, new Choice { Value = DockShape.Bar, Text = L.T("ShapeBar") } });
             Number(t, L.T("IconSize"), Result.IconSize, 24, 160, v => Result.IconSize = v);
             Number(t, L.T("IconSpacing"), Result.IconSpacing, 0, 100, v => Result.IconSpacing = v);
             Advanced(t);
@@ -293,6 +293,7 @@ namespace GirAncora
             FillSearch(t);
             Advanced(t);
             FillWebShortcuts(t);
+            Check(t, L.T("GroupHover"), Result.GroupHover, v => Result.GroupHover = v);
             Check(t, L.T("DockLocked"), Result.DockLocked, v => Result.DockLocked = v);
             Check(t, L.T("FlickLaunch"), Result.FlickLaunch, v => Result.FlickLaunch = v);
             Number(t, L.T("DwellClick"), Result.DwellClick, 0, 50, v => Result.DwellClick = v);
@@ -582,6 +583,10 @@ namespace GirAncora
             Check(t, L.T("HubBattery"), Result.HubBattery, v => Result.HubBattery = v);
             Check(t, L.T("HubNetwork"), Result.HubNetwork, v => Result.HubNetwork = v);
             Check(t, L.T("HubMedia"), Result.HubMedia, v => Result.HubMedia = v);
+            if (TaskStore.Allowed) Check(t, L.T("HubTask"), Result.HubTask, v => Result.HubTask = v);
+            Combo(t, L.T("HubClick"), Result.HubClick, v => Result.HubClick = (HubAction)v, new[] { new Choice { Value = HubAction.Auto, Text = L.T("HubClickAuto") }, new Choice { Value = HubAction.Search, Text = L.T("ActionSearch") }, new Choice { Value = HubAction.NextDock, Text = L.T("ActionNextDock") }, new Choice { Value = HubAction.Settings, Text = L.T("HubClickSettings") }, new Choice { Value = HubAction.Overview, Text = L.T("DayOverview") }, new Choice { Value = HubAction.Nothing, Text = L.T("DoNotUse") } });
+            Combo(t, L.T("HubWheel"), Result.HubWheel, v => Result.HubWheel = (HubWheel)v, new[] { new Choice { Value = HubWheel.Rotate, Text = L.T("HubWheelRotate") }, new Choice { Value = HubWheel.Volume, Text = L.T("HubWheelVolume") }, new Choice { Value = HubWheel.Docks, Text = L.T("ActionNextDock") } });
+            HubPicture(t);
             Check(t, L.T("HubVolume"), Result.HubVolume, v => Result.HubVolume = v);
             if (Features.On(Features.Displays))
             {
@@ -598,6 +603,18 @@ namespace GirAncora
         }
 
         private readonly Dictionary<DockAction, ShortcutBox> _shortcuts = new Dictionary<DockAction, ShortcutBox>();
+
+        private void HubPicture(TableLayoutPanel t)
+        {
+            var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+            var name = new Label { AutoSize = true, Margin = new Padding(3, 8, 8, 3) };
+            void Show() { name.Text = string.IsNullOrEmpty(Result.HubImage) ? L.T("TintNone") : System.IO.Path.GetFileName(Result.HubImage) is string f && f.Length > 26 ? f.Substring(0, 25) + "…" : System.IO.Path.GetFileName(Result.HubImage); }
+            var pick = new Button { Text = "…", Width = 40, Height = 28 }; var none = new Button { Text = "✕", Width = 34, Height = 28 };
+            pick.Click += (s, e) => { using (var d = new OpenFileDialog { Filter = "PNG, JPG, BMP, GIF, ICO|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.ico" }) if (d.ShowDialog(this) == DialogResult.OK) { Result.HubImage = d.FileName; Show(); } };
+            none.Click += (s, e) => { Result.HubImage = null; Show(); };
+            row.Controls.Add(name); row.Controls.Add(pick); row.Controls.Add(none); Show();
+            Row(t, L.T("HubImage"), row);
+        }
 
         private void FillShortcuts(TableLayoutPanel t)
         {

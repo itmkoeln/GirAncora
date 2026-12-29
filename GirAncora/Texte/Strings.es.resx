@@ -1444,6 +1444,56 @@
   <data name="DockLocked" xml:space="preserve"><value>Bloquear el dock: nada se mueve sin querer</value></data>
   <data name="FlickLaunch" xml:space="preserve"><value>Arrastrar el botón derecho del centro a un icono lo inicia</value></data>
   <data name="DwellClick" xml:space="preserve"><value>Clic por espera tras décimas (0 = no)</value></data>
+  <data name="Running" xml:space="preserve"><value>Programas abiertos</value></data>
+  <data name="RunningEmpty" xml:space="preserve"><value>Ningún programa con ventana.</value></data>
+  <data name="Browsers" xml:space="preserve"><value>Navegadores y perfiles</value></data>
+  <data name="BrowsersEmpty" xml:space="preserve"><value>Ningún navegador conocido.</value></data>
+  <data name="Templates" xml:space="preserve"><value>Plantillas de archivo</value></data>
+  <data name="TemplatesHint" xml:space="preserve"><value>Elige la carpeta de plantillas</value></data>
+  <data name="TemplatesEmpty" xml:space="preserve"><value>La carpeta está vacía.</value></data>
+  <data name="ClosedApps" xml:space="preserve"><value>Cerrados hace poco</value></data>
+  <data name="ClosedAppsEmpty" xml:space="preserve"><value>Aún no se ha cerrado nada.</value></data>
+  <data name="OfficeRecent" xml:space="preserve"><value>Archivos de Office recientes</value></data>
+  <data name="OfficeRecentEmpty" xml:space="preserve"><value>Ningún archivo de Office.</value></data>
+  <data name="MailDraft" xml:space="preserve"><value>Borrador de correo</value></data>
+  <data name="MailDraftHint" xml:space="preserve"><value>Por línea: nombre; dirección; asunto; texto. Un clic abre el borrador en tu programa de correo.</value></data>
+  <data name="SendKeys" xml:space="preserve"><value>Enviar atajos</value></data>
+  <data name="SendKeysHint" xml:space="preserve"><value>Por línea nombre = teclas, por ejemplo «Nueva pestaña = Ctrl+T». Las teclas van al programa que está delante.</value></data>
+  <data name="ItemMore" xml:space="preserve"><value>Más propiedades</value></data>
+  <data name="ItemMoreMenu" xml:space="preserve"><value>Más propiedades…</value></data>
+  <data name="ItemMoreHint" xml:space="preserve"><value>Los destinos son programas, archivos, carpetas o direcciones web. Vacío = como antes.</value></data>
+  <data name="CtrlTarget" xml:space="preserve"><value>Ctrl+clic abre</value></data>
+  <data name="MiddleTarget" xml:space="preserve"><value>Clic central abre</value></data>
+  <data name="BadgeSign" xml:space="preserve"><value>Signo en el icono</value></data>
+  <data name="BrowserFor" xml:space="preserve"><value>Abrir con</value></data>
+  <data name="BrowserDefault" xml:space="preserve"><value>Navegador predeterminado</value></data>
+  <data name="AsUser" xml:space="preserve"><value>Ejecutar como otro usuario</value></data>
+  <data name="AsList" xml:space="preserve"><value>Abrir como lista</value></data>
+  <data name="GroupTint" xml:space="preserve"><value>Color del grupo</value></data>
+  <data name="TintNone" xml:space="preserve"><value>Ninguno</value></data>
+  <data name="GapMenu" xml:space="preserve"><value>Separador</value></data>
+  <data name="GapLine" xml:space="preserve"><value>Mostrar línea</value></data>
+  <data name="TemplateMenu" xml:space="preserve"><value>Nuevo dock desde plantilla</value></data>
+  <data name="TemplateDone" xml:space="preserve"><value>Dock «{0}» creado</value></data>
+  <data name="TemplateOffice" xml:space="preserve"><value>Oficina</value></data>
+  <data name="TemplateAdmin" xml:space="preserve"><value>Administración</value></data>
+  <data name="TemplateDev" xml:space="preserve"><value>Desarrollo</value></data>
+  <data name="TemplateSchool" xml:space="preserve"><value>Escuela y estudio</value></data>
+  <data name="TemplateShow" xml:space="preserve"><value>Presentación</value></data>
+  <data name="TemplateManage" xml:space="preserve"><value>Administración de equipos</value></data>
+  <data name="ShapeHoneycomb" xml:space="preserve"><value>Panal</value></data>
+  <data name="ShapeSquare" xml:space="preserve"><value>Cuadrado</value></data>
+  <data name="ShapeQuarter" xml:space="preserve"><value>Cuarto de círculo</value></data>
+  <data name="ShapeBar" xml:space="preserve"><value>Barra</value></data>
+  <data name="HubTask" xml:space="preserve"><value>Próxima tarea en el centro</value></data>
+  <data name="HubClick" xml:space="preserve"><value>Clic en el centro</value></data>
+  <data name="HubClickAuto" xml:space="preserve"><value>Como antes (cierra o busca)</value></data>
+  <data name="HubClickSettings" xml:space="preserve"><value>Abrir configuración</value></data>
+  <data name="HubWheel" xml:space="preserve"><value>Rueda sobre el centro</value></data>
+  <data name="HubWheelRotate" xml:space="preserve"><value>Girar el dock</value></data>
+  <data name="HubWheelVolume" xml:space="preserve"><value>Volumen</value></data>
+  <data name="HubImage" xml:space="preserve"><value>Imagen propia en el centro</value></data>
+  <data name="GroupHover" xml:space="preserve"><value>Abrir grupos al dejar el ratón encima</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

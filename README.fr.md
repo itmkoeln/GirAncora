@@ -136,6 +136,12 @@ Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, pui
 
 **Commandes plus simples :** Sous **Paramètres > Utilisation**, **Avancé**, lancez les icônes en glissant du centre avec le bouton droit ou en restant dessus, et verrouillez le dock contre les déplacements accidentels.
 
+**D’autres anneaux :** **Programmes en cours**, **Navigateurs et profils**, **Fermés récemment**, **Fichiers Office récents**, **Modèles de fichiers**, **Brouillon de mail** et **Envoyer des raccourcis**. Tous ne lisent que sur votre PC.
+
+**Plus par icône :** Clic droit, **Autres propriétés** : une seconde cible pour Ctrl+clic et le clic du milieu, un petit signe, navigateur et profil pour les liens, un autre utilisateur pour les programmes, une couleur pour les groupes. **Ouvrir en liste** affiche groupes et dossiers en menu. **Séparateur** divise le dock en sections.
+
+**Docks et formes prêts à l’emploi :** Sous **Ajouter**, **Nouveau dock depuis un modèle** crée un dock pour le bureau, l’administration, le développement, l’école ou les présentations. Outre le cercle et l’ovale, il y a **Nid d’abeille**, **Carré**, **Quart de cercle** et **Barre**. Le centre peut montrer votre image ou la prochaine tâche, et vous choisissez ce qu’y font clic et molette.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

@@ -1071,7 +1071,7 @@ namespace GirAncora
             {
                 // Die gerade Seite eines Halbkreises darf bis an den Bildschirmrand
                 RectangleF body = _layout.Body;
-                float Room(float side) => side + (_layout.Cut > 0 && Math.Abs(side - _layout.Cut) < 0.5f ? 1 : 34 * _scale);
+                float Room(float side) => side + (_layout.Cut > 0 && S.Shape != DockShape.Bar && Math.Abs(side - _layout.Cut) < 0.5f ? 1 : 34 * _scale);
                 _center.X = (int)Math.Max(area.Left + Room(-body.Left), Math.Min(area.Right - Room(body.Right), _center.X));
                 _center.Y = (int)Math.Max(area.Top + Room(-body.Top), Math.Min(area.Bottom - Room(body.Bottom), _center.Y));
             }
@@ -1177,6 +1177,8 @@ namespace GirAncora
         {
             if (Locks.Closed(item)) { Locks.Ask(this, item, () => Activate(item, asAdmin, forceNew)); return; }
             if (item.Kind == ItemKind.Window) { AppWindows.Activate(item.Window); GoBackTo(item); AfterLaunch(null); return; }
+            if (item.Kind == ItemKind.Gap) return;
+            if (item.AsList && (item.Kind == ItemKind.Group || item.Kind == ItemKind.LiveFolder)) { OpenAsList(item); return; }
             if (item.Kind == ItemKind.Answer) { UseAnswer(item); return; }
             if (item.Kind == ItemKind.Info) { OpenInfo(item); return; }
             if (item.Kind == ItemKind.System && item.Target == Drives.Ring) { if (DrivesOn) OpenDrives(); else ShowHint(L.T("Managed"), 3); return; }
@@ -1457,7 +1459,7 @@ namespace GirAncora
         private bool _scanning;
         private DateTime _wantAt;
         private int _minute = -1;
-        private bool HubInfo => Pomodoro.Now != Pomodoro.Phase.Off || HubDevice || S.HubClock || S.HubDate || S.HubBattery || S.HubNetwork || S.HubVolume || S.HubWeather && Weather.Now != null || S.HubEvent && Agenda.Next() != null;
+        private bool HubInfo => Pomodoro.Now != Pomodoro.Phase.Off || HubDevice || S.HubClock || S.HubDate || S.HubTask && !Presenting.On && NextTask() != null || S.HubBattery || S.HubNetwork || S.HubVolume || S.HubWeather && Weather.Now != null || S.HubEvent && Agenda.Next() != null;
 
         /// <summary>Alle paar Sekunden im Hintergrund nachsehen; gezeichnet wird nur bei Änderungen.</summary>
         private void RefreshInfo()
@@ -1696,6 +1698,7 @@ namespace GirAncora
             if (S.HubClock) Row(0.50f, (y, h) => DrawLine(g, now.ToString("t"), new RectangleF(-r, y - h * 0.62f, r * 2, h * 1.24f), h * 0.88f, color, false, Chord(r, Math.Abs(y) + h * 0.34f) * 0.88f)); // mit "AM" sonst breiter als die Mitte
             if (S.HubDate) Row(S.HubClock ? 0.25f : 0.34f, (y, h) => DrawLine(g, now.ToString("ddd d. MMM", L.Culture), new RectangleF(-r * 0.95f, y - h * 0.7f, r * 1.9f, h * 1.4f), h * 0.78f, Color.FromArgb(200, color), false));
             AddHubRows(g, r, color, Row);
+            if (S.HubTask && !Presenting.On && NextTask() is TaskItem task) Row(0.28f, (y, h) => DrawLine(g, "☐ " + task.Title, new RectangleF(-r * 0.95f, y - h * 0.7f, r * 1.9f, h * 1.4f), h * 0.66f, Color.FromArgb(210, color), true, Chord(r, Math.Abs(y) + h * 0.34f) * 0.9f));
             if (weather != null || next != null) Row(rows.Count > 0 ? 0.30f : 0.44f, (y, h) => DrawAgendaRow(g, r, y, h, weather, next, color));
             if (status) Row(0.27f, (y, h) => _status.Draw(g, y, h * 0.74f, color, S));
             const float gap = 0.05f;
@@ -2285,16 +2288,19 @@ namespace GirAncora
             {
                 g.TranslateTransform(half.Width / 2, half.Height / 2);
                 float far = disc.Width + disc.Height, c = _layout.Cut;
-                RectangleF keep = S.HalfSide == DockSide.Up ? RectangleF.FromLTRB(-far, -far, far, c) : S.HalfSide == DockSide.Down ? RectangleF.FromLTRB(-far, -c, far, far)
-                    : S.HalfSide == DockSide.Left ? RectangleF.FromLTRB(-far, -far, c, far) : RectangleF.FromLTRB(-c, -far, far, far);
+                RectangleF keep = RectangleF.FromLTRB(-far, -far, far, far);
+                foreach (PointF n in _layout.Edges) keep.Intersect(n.Y > 0 ? RectangleF.FromLTRB(-far, -far, far, c) : n.Y < 0 ? RectangleF.FromLTRB(-far, -c, far, far) : n.X > 0 ? RectangleF.FromLTRB(-far, -far, c, far) : RectangleF.FromLTRB(-c, -far, far, far));
                 g.SetClip(keep);
                 g.DrawImage(disc, -half.Width / 2, -half.Height / 2, disc.Width, disc.Height);
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 float e = _layout.Extent.Width, f = _layout.Extent.Height, line = Math.Max(1, _scale) * (_strongBorder ? 1.5f : 1);
-                bool upright = S.HalfSide == DockSide.Left || S.HalfSide == DockSide.Right;
-                float reach = (upright ? f * (float)Math.Sqrt(Math.Max(0, 1 - c * c / (e * e))) : e * (float)Math.Sqrt(Math.Max(0, 1 - c * c / (f * f)))) - 1, at = (S.HalfSide == DockSide.Up || S.HalfSide == DockSide.Left ? 1 : -1) * (c - line / 2);
+                foreach (PointF n in _layout.Edges)
+                {
+                bool upright = n.X != 0;
+                float reach = (upright ? f * (float)Math.Sqrt(Math.Max(0, 1 - c * c / (e * e))) : e * (float)Math.Sqrt(Math.Max(0, 1 - c * c / (f * f)))) - 1, at = (n.X + n.Y > 0 ? 1 : -1) * (c - line / 2);
                 using (var pen = new Pen(_strongBorder ? Color.FromArgb(230, TextColor) : Color.FromArgb((int)(90 * Math.Min(1, _opacity * 5)), TextColor), line))
                     if (upright) g.DrawLine(pen, at, -reach, at, reach); else g.DrawLine(pen, -reach, at, reach, at);
+                }
             }
             return half;
         }
@@ -2550,6 +2556,8 @@ namespace GirAncora
         private void DrawIcon(Graphics g, DockItem item, PointF pos, float size, bool crisp, float opacity)
         {
             var box = new RectangleF(pos.X - size / 2, pos.Y - size / 2, size, size);
+            if (item.Kind == ItemKind.Gap) { DrawGap(g, item, pos, size, opacity); return; }
+            if (item.Badge != null) { string badge = item.Badge; item.Badge = null; try { DrawIcon(g, item, pos, size, crisp, opacity); } finally { item.Badge = badge; } DrawSign(g, badge, box, opacity); return; }
             bool ownIcon = !string.IsNullOrWhiteSpace(item.IconPath);
             if (Drives.Is(item))
             {
@@ -2652,7 +2660,7 @@ namespace GirAncora
         private void DrawGroupIcon(Graphics g, DockItem group, RectangleF box, float opacity)
         {
             using (GraphicsPath path = IconShapes.Path(box, box.Width * 0.24f))
-            using (var brush = new SolidBrush(Color.FromArgb((int)(46 * opacity), TextColor)))
+            using (var brush = new SolidBrush(TintOf(group) is Color tint ? Color.FromArgb((int)(200 * opacity), tint) : Color.FromArgb((int)(46 * opacity), TextColor)))
             using (var pen = new Pen(Color.FromArgb((int)(90 * opacity), TextColor), Math.Max(1, box.Width / 56)))
             {
                 g.FillPath(brush, path);
@@ -2737,6 +2745,7 @@ namespace GirAncora
             else if (_dragging && deep) text = L.T("OneLevelUp");
             else if (deep) text = Current.Name;
             else if (_cells.Count == 0) text = L.T("DropFilesHere");
+            else if (!_hubHot && HubPicture() is Bitmap logo) { DrawHubPicture(g, logo, r); if (ManyDocks) DrawDockDots(g, r, text2); return; }
             else if (MediaShown is MediaInfo media) { DrawMedia(g, r, media, text2); if (ManyDocks) DrawDockDots(g, r, text2); return; }
             else if (HubInfo && !_hubHot) { DrawHubInfo(g, r, text2); if (ManyDocks) DrawDockDots(g, r, text2); return; }
             else if (_hubHot && S.HubEvent && Agenda.Next() is CalendarEvent soon) text = soon.Start.ToString("t") + "\n" + soon.Title; // Titel nur unter der Maus
@@ -2950,10 +2959,11 @@ namespace GirAncora
         private void Dwell(Cell hot)
         {
             _dwell.Stop();
-            if (S.DwellClick <= 0 || hot == null || hot == _dwellOn) return;
+            bool group = S.GroupHover && hot != null && (hot.Item.Kind == ItemKind.Group || hot.Item.Kind == ItemKind.LiveFolder) && !hot.Item.AsList && !Locks.Closed(hot.Item);
+            if (S.DwellClick <= 0 && !group || hot == null || hot == _dwellOn) return;
             _dwellOn = hot;
             if (_dwell.Tag == null) { _dwell.Tag = true; _dwell.Tick += (s, e) => { _dwell.Stop(); if (Visible && _hot != null && _hot == _dwellOn && !_menuOpen && !DialogOpen && MouseButtons == MouseButtons.None) ClickCell(_hot); }; }
-            _dwell.Interval = Math.Max(3, S.DwellClick) * 100;
+            _dwell.Interval = (group ? Math.Min(6, S.DwellClick <= 0 ? 6 : Math.Max(3, S.DwellClick)) : Math.Max(3, S.DwellClick)) * 100;
             _dwell.Start();
         }
 
@@ -3052,7 +3062,7 @@ namespace GirAncora
                 }
                 else if (!dragged)
                 {
-                    if (pressed != null && HitTest(p) == pressed) ClickCell(pressed);
+                    if (pressed != null && HitTest(p) == pressed) { if ((ModifierKeys & Keys.Control) != 0 && pressed.Item.CtrlTarget != null) StartOther(pressed.Item, pressed.Item.CtrlTarget); else ClickCell(pressed); }
                     else if (hub && MediaButtonAt(p) >= 0)
                     {
                         try { SystemActions.Run(MediaActions[MediaButtonAt(p)], null); }
@@ -3061,6 +3071,7 @@ namespace GirAncora
                     else if (hub && OverHub(p) && _offer != null && !Searching) AcceptOffer();
                     else if (hub && OverHub(p) && (Searching || _searchMode)) CloseSearch();
                     // Klick in die Mitte holt das Dock: Es bekommt den Fokus und öffnet die Suche.
+                    else if (hub && OverHub(p) && _path.Count == 1 && S.HubClick != HubAction.Auto) ClickHub();
                     else if (hub && OverHub(p) && HubSearches) { BringToFront(); OpenSearch(); }
                     else if (hub && OverHub(p)) GoBack();
                 }
@@ -3076,6 +3087,7 @@ namespace GirAncora
             {
                 // Gruppe: alles darin starten. Programm: neues Fenster, wie in der Taskleiste.
                 if (Locks.Closed(middle.Item)) ClickCell(middle);
+                else if (middle.Item.MiddleTarget != null) StartOther(middle.Item, middle.Item.MiddleTarget);
                 else if (middle.Item.Kind == ItemKind.Group) StartAll(middle.Item.Children, S.SwitchToWindow, middle.Item.Name);
                 else if (middle.Item.Kind == ItemKind.Shortcut) Activate(middle.Item, false, true);
             }
@@ -3109,6 +3121,7 @@ namespace GirAncora
                 _wheel += e.Delta;
                 if (Math.Abs(_wheel) >= 120) { StepDock(_wheel > 0 ? -1 : 1); _wheel = 0; }
             }
+            else if (S.HubWheel != HubWheel.Rotate && !Searching && OverHub(PointToDock(Cursor.Position))) TurnHub(e.Delta);
             else Rotate(e.Delta / 120.0);
             base.OnMouseWheel(e);
         }
@@ -3537,7 +3550,9 @@ namespace GirAncora
             if (ParentOf(item) is DockItem home && _config.Roots.Contains(home)) AddEntry(L.T("GuestAllow"), () => { item.ForGuests = !item.ForGuests; SaveConfig(); }, item.ForGuests);
             if (item.Kind == ItemKind.Group) AddEntry(L.T("LockGroup"), () => { if (item.Locked) Verify.Ask(this, L.T("LockOpen", item.Name), () => { item.Locked = false; SaveConfig(); Render(); }); else { item.Locked = true; SaveConfig(); Render(); } }, item.Locked);
             AddEntry(L.T("ChangeIcon"), () => ChangeIcon(item));
-            AddEntry(L.T("PropertiesMenu"), () => Edit(item));
+            if (item.Kind != ItemKind.Gap) AddEntry(L.T("ItemMoreMenu"), () => RunDialog(() => { using (var form = new ItemMoreForm(item)) if (form.ShowDialog(Visible ? this : null) == DialogResult.OK) { SaveConfig(); Rebuild(); StartAnimation(); } }));
+            else AddEntry(L.T("GapLine"), () => { item.Name = item.Name == "|" ? "" : "|"; SaveConfig(); Render(); }, item.Name == "|");
+            AddEntry(L.T("PropertiesMenu"), () => Edit(item), false, item.Kind != ItemKind.Gap);
             AddEntry(L.T("Remove"), () => Remove(item));
         }
 
@@ -3577,9 +3592,12 @@ namespace GirAncora
                 if (DrivesOn) add.Add(Entry(L.T("DrivesMenu"), () => SettingsPageRequested?.Invoke(L.T("Drives"))));
                 add.Add(new ToolStripSeparator());
                 add.Add(Entry(L.T("NewGroupMenu"), () => AddNew(new DockItem { Kind = ItemKind.Group, Name = L.T("NewGroup") }, L.T("NewGroup"))));
+                add.Add(Entry(L.T("GapMenu"), () => AddItems(new List<DockItem> { new DockItem { Kind = ItemKind.Gap, Name = "|" } })));
                 add.Add(Entry(L.T("SequenceMenu"), () => AddNew(new DockItem { Kind = ItemKind.Sequence, Name = L.T("Sequence") }, "")));
                 add.Add(Entry(L.T("SystemMenu"), () => AddSystemActions(false)));
                 add.Add(Entry(L.T("HelpersMenu"), () => AddSystemActions(true)));
+                ToolStripItemCollection ready = AddSubmenu(L.T("TemplateMenu")).DropDownItems;
+                foreach ((string name, DockItem[] items) in DockTemplates.All()) ready.Add(Entry(name, () => AddTemplate(name, items)));
                 if (Current.Children.Count > 2) AddEntry(L.T("GroupMenu"), MakeGroup);
                 if (Current.Kind == ItemKind.Group && _path.Count > 1 && Current.Children.Count > 0) { DockItem group = Current; AddEntry(L.T("StartAll"), () => StartAll(group.Children, S.SwitchToWindow, group.Name)); }
                 _menu.Items.Add(new ToolStripSeparator());

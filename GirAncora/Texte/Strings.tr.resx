@@ -1444,6 +1444,56 @@
   <data name="DockLocked" xml:space="preserve"><value>Dock’u kilitle: yanlışlıkla bir şey kaymasın</value></data>
   <data name="FlickLaunch" xml:space="preserve"><value>Sağ düğmeyi ortadan simgeye sürüklemek onu başlatır</value></data>
   <data name="DwellClick" xml:space="preserve"><value>Bekleme tıklaması, saniyenin onda biri (0 = kapalı)</value></data>
+  <data name="Running" xml:space="preserve"><value>Açık programlar</value></data>
+  <data name="RunningEmpty" xml:space="preserve"><value>Penceresi olan program yok.</value></data>
+  <data name="Browsers" xml:space="preserve"><value>Tarayıcılar ve profiller</value></data>
+  <data name="BrowsersEmpty" xml:space="preserve"><value>Bilinen tarayıcı yok.</value></data>
+  <data name="Templates" xml:space="preserve"><value>Dosya şablonları</value></data>
+  <data name="TemplatesHint" xml:space="preserve"><value>Şablon klasörünü seç</value></data>
+  <data name="TemplatesEmpty" xml:space="preserve"><value>Şablon klasörü boş.</value></data>
+  <data name="ClosedApps" xml:space="preserve"><value>Son kapatılanlar</value></data>
+  <data name="ClosedAppsEmpty" xml:space="preserve"><value>Henüz kapatılan yok.</value></data>
+  <data name="OfficeRecent" xml:space="preserve"><value>Son Office dosyaları</value></data>
+  <data name="OfficeRecentEmpty" xml:space="preserve"><value>Office dosyası yok.</value></data>
+  <data name="MailDraft" xml:space="preserve"><value>E-posta taslağı</value></data>
+  <data name="MailDraftHint" xml:space="preserve"><value>Her satırda: ad; adres; konu; metin. Tık taslağı posta programında açar.</value></data>
+  <data name="SendKeys" xml:space="preserve"><value>Kısayol gönder</value></data>
+  <data name="SendKeysHint" xml:space="preserve"><value>Her satırda ad = tuşlar, örneğin “Yeni sekme = Ctrl+T”. Tuşlar öndeki programa gider.</value></data>
+  <data name="ItemMore" xml:space="preserve"><value>Diğer özellikler</value></data>
+  <data name="ItemMoreMenu" xml:space="preserve"><value>Diğer özellikler…</value></data>
+  <data name="ItemMoreHint" xml:space="preserve"><value>Hedefler program, dosya, klasör veya web adresidir. Boş = eskisi gibi.</value></data>
+  <data name="CtrlTarget" xml:space="preserve"><value>Ctrl+tık açar</value></data>
+  <data name="MiddleTarget" xml:space="preserve"><value>Orta tık açar</value></data>
+  <data name="BadgeSign" xml:space="preserve"><value>Simgede işaret</value></data>
+  <data name="BrowserFor" xml:space="preserve"><value>Şununla aç</value></data>
+  <data name="BrowserDefault" xml:space="preserve"><value>Varsayılan tarayıcı</value></data>
+  <data name="AsUser" xml:space="preserve"><value>Farklı kullanıcı olarak çalıştır</value></data>
+  <data name="AsList" xml:space="preserve"><value>Liste olarak aç</value></data>
+  <data name="GroupTint" xml:space="preserve"><value>Grup rengi</value></data>
+  <data name="TintNone" xml:space="preserve"><value>Yok</value></data>
+  <data name="GapMenu" xml:space="preserve"><value>Ayırıcı</value></data>
+  <data name="GapLine" xml:space="preserve"><value>Çizgiyi göster</value></data>
+  <data name="TemplateMenu" xml:space="preserve"><value>Şablondan yeni dock</value></data>
+  <data name="TemplateDone" xml:space="preserve"><value>“{0}” dock’u oluşturuldu</value></data>
+  <data name="TemplateOffice" xml:space="preserve"><value>Ofis</value></data>
+  <data name="TemplateAdmin" xml:space="preserve"><value>Yönetim</value></data>
+  <data name="TemplateDev" xml:space="preserve"><value>Geliştirme</value></data>
+  <data name="TemplateSchool" xml:space="preserve"><value>Okul ve öğrenim</value></data>
+  <data name="TemplateShow" xml:space="preserve"><value>Sunum</value></data>
+  <data name="TemplateManage" xml:space="preserve"><value>Bilgisayar Yönetimi</value></data>
+  <data name="ShapeHoneycomb" xml:space="preserve"><value>Petek</value></data>
+  <data name="ShapeSquare" xml:space="preserve"><value>Kare</value></data>
+  <data name="ShapeQuarter" xml:space="preserve"><value>Çeyrek daire</value></data>
+  <data name="ShapeBar" xml:space="preserve"><value>Çubuk</value></data>
+  <data name="HubTask" xml:space="preserve"><value>Ortada sıradaki görev</value></data>
+  <data name="HubClick" xml:space="preserve"><value>Ortaya tıklama</value></data>
+  <data name="HubClickAuto" xml:space="preserve"><value>Eskisi gibi (kapatır veya arar)</value></data>
+  <data name="HubClickSettings" xml:space="preserve"><value>Ayarları aç</value></data>
+  <data name="HubWheel" xml:space="preserve"><value>Ortada tekerlek</value></data>
+  <data name="HubWheelRotate" xml:space="preserve"><value>Dock’u döndür</value></data>
+  <data name="HubWheelVolume" xml:space="preserve"><value>Ses</value></data>
+  <data name="HubImage" xml:space="preserve"><value>Ortada kendi resmin</value></data>
+  <data name="GroupHover" xml:space="preserve"><value>Fare üzerinde durunca grupları aç</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

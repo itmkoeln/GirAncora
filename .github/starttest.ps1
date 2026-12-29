@@ -1187,6 +1187,16 @@ $n = Hier; if ($n -notcontains 'Innen') { Bild 'verweilen'; InsLog 'verweilen'; 
 (Get-Content $datei -Raw) -replace '<DwellClick>8</DwellClick>', '' | Set-Content $datei -Encoding utf8
 Starten; Hier | Out-Null; Druecken 'Tresor'; Start-Sleep 3; $n = Hier; Bild 'tresor'; InsLog 'tresor'; if ($n -contains 'Drinnen') { Mangel 'Die gesperrte Gruppe geht ohne Bestätigung auf.' } else { Write-Host 'OK: gesperrte Gruppe' }; Beenden
 
+# Weitere Ringe, Formen, Zeichen, zweites Ziel
+$werk = 'Running', 'Browsers', 'ClosedApps', 'OfficeRecent', 'MailDraft', 'SendKeys'
+$neu = ($werk | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join ''
+Lokal '<GadgetNotes><GadgetNote Key="MailDraft">Chef; chef@example.com; Urlaub</GadgetNote><GadgetNote Key="SendKeys">Alles = Strg+A</GadgetNote></GadgetNotes>'
+Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$neu</Children></Root></GirAncora>" -Encoding utf8
+$np = Start-Process notepad.exe -PassThru; Start-Sleep 2
+foreach ($h in $werk) { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 2; $n = Hier; Write-Host "$h`: $($n -join ' | ')"; Pruefen "ringe2-$h"; InsLog "ringe2-$h"; if ($h -eq 'MailDraft' -and -not ($n -match 'Chef') -or $h -eq 'SendKeys' -and -not ($n -match 'Alles')) { Mangel "Der Ring $h ist leer." }; Beenden }
+Stop-Process -Name notepad -Force -ErrorAction Ignore
+foreach ($d in 'Honeycomb', 'Square', 'Quarter', 'Bar') { Form "<Shape>$d</Shape>"; Pruefen "form-$d"; InsLog "form-$d"; Beenden }
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

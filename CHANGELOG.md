@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.48.0 (2026-12-29, intern)
+
+- Neue Ringe: laufende Programme, Browser und Profile, zuletzt geschlossen, letzte Office-Dateien, Dateivorlagen, Mail-Entwurf, Tastenkürzel senden / New rings: running programs, browsers and profiles, recently closed, recent Office files, file templates, mail draft, send shortcuts
+- Je Symbol: Strg+Klick und Mittelklick, Zeichen, Browser und Profil, anderer Benutzer; Gruppen mit Farbe und als Liste; Trennlinien / Per icon: Ctrl+click and middle click, sign, browser and profile, different user; groups with color and as a list; dividers
+- Formen Wabe, Quadrat, Viertelkreis und Leiste; eigenes Bild, nächste Aufgabe und eigene Klicks in der Mitte; Docks aus Vorlagen / Shapes honeycomb, square, quarter circle and bar; own picture, next task and own clicks in the center; docks from templates
+
 ## 1.47.0 (2026-12-29, intern)
 
 - Vorführmodus, Tasten zeigen, Zeichnen, Scheinwerfer, Mauszeiger hervorheben, großer Countdown, Sonderzeichen, Schalter-Ring und Notfall-Knopf / Presentation mode, show keys, drawing, spotlight, highlighted pointer, big countdown, special characters, switches ring and panic button

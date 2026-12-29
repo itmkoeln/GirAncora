@@ -9,8 +9,11 @@ using System.Xml.Serialization;
 
 namespace GirAncora
 {
-    public enum ItemKind { Shortcut, Group, LiveFolder, Sequence, System, /* nur zur Laufzeit: */ Window, WindowList, Answer, Info, InfoList }
-    public enum DockShape { Circle, Ellipse, Spiral, Half, CoverFlow }
+    public enum ItemKind { Shortcut, Group, LiveFolder, Sequence, System, /* nur zur Laufzeit: */ Window, WindowList, Answer, Info, InfoList, /* wieder gespeichert: Lücke oder Trennlinie */ Gap }
+    public enum DockShape { Circle, Ellipse, Spiral, Half, CoverFlow, Honeycomb, Square, Quarter, Bar }
+    /// <summary>Was ein Klick auf die Mitte tut.</summary>
+    public enum HubAction { Auto, Search, NextDock, Settings, Overview, Nothing }
+    public enum HubWheel { Rotate, Volume, Docks }
     public enum DockSide { Up, Right, Down, Left }
     /// <summary>Bewegter Hintergrund der Dockfläche.</summary>
     public enum LiveBack { None, Gradient, Stars, Waves, NeonGrid }
@@ -43,6 +46,19 @@ namespace GirAncora
         [DefaultValue(false)] public bool RunAsAdmin { get; set; }
         /// <summary>Gruppe: öffnet sich erst nach Windows Hello oder Kennwort.</summary>
         [XmlAttribute, DefaultValue(false)] public bool Locked { get; set; }
+        /// <summary>Zweites Ziel bei Strg+Klick und bei Klick mit der mittleren Taste.</summary>
+        public string CtrlTarget { get; set; }
+        public string MiddleTarget { get; set; }
+        /// <summary>Kleines Zeichen am Symbol, höchstens vier Buchstaben oder ein Emoji.</summary>
+        [XmlAttribute] public string Badge { get; set; }
+        /// <summary>Link in diesem Browser und Profil öffnen, z. B. "Chrome|Default".</summary>
+        [XmlAttribute] public string Browser { get; set; }
+        /// <summary>Als anderer Benutzer starten; Windows fragt nach Name und Kennwort.</summary>
+        [XmlAttribute, DefaultValue(false)] public bool AsUser { get; set; }
+        /// <summary>Gruppe oder Ordner als Liste statt als Ring öffnen.</summary>
+        [XmlAttribute, DefaultValue(false)] public bool AsList { get; set; }
+        /// <summary>Farbe hinter den Symbolen einer Gruppe, "#RRGGBB".</summary>
+        [XmlAttribute] public string Tint { get; set; }
         /// <summary>Im Gästemodus sichtbar.</summary>
         [XmlAttribute, DefaultValue(false)] public bool ForGuests { get; set; }
         /// <summary>Server: "name:Port", dessen Erreichbarkeit das Dock anzeigt.</summary>
@@ -107,6 +123,14 @@ namespace GirAncora
         public string Language { get; set; } = "";
 
         public DockShape Shape { get; set; } = DockShape.Circle;
+        /// <summary>Eigenes Bild oder Logo in der Mitte.</summary>
+        public string HubImage { get; set; }
+        public HubAction HubClick { get; set; }
+        public HubWheel HubWheel { get; set; }
+        /// <summary>Nächste fällige Aufgabe in der Mitte.</summary>
+        public bool HubTask { get; set; }
+        /// <summary>Gruppen öffnen sich, wenn die Maus kurz darauf ruht.</summary>
+        public bool GroupHover { get; set; }
         /// <summary>Rechte Maustaste aus der Mitte zu einem Symbol ziehen startet es.</summary>
         public bool FlickLaunch { get; set; }
         /// <summary>Ruht die Maus so viele Zehntelsekunden auf einem Symbol, gilt das als Klick; 0 = aus.</summary>

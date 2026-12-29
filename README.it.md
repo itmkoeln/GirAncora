@@ -138,6 +138,12 @@ Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali alt
 
 **Comandi più comodi:** In **Impostazioni > Controlli**, **Avanzate**, avvii le icone trascinando con il tasto destro dal centro o sostando sopra, e blocchi il dock contro spostamenti accidentali.
 
+**Altri anelli:** **Programmi aperti**, **Browser e profili**, **Chiusi di recente**, **File Office recenti**, **Modelli di file**, **Bozza e-mail** e **Invia scorciatoie**. Tutti leggono solo sul tuo PC.
+
+**Di più per icona:** Clic destro, **Altre proprietà**: una seconda destinazione per Ctrl+clic e clic centrale, un piccolo segno, browser e profilo per i link, un altro utente per i programmi, un colore per i gruppi. **Apri come elenco** mostra gruppi e cartelle come menu. **Separatore** divide il dock in sezioni.
+
+**Dock e forme pronti:** In **Aggiungi**, **Nuovo dock da modello** crea un dock per ufficio, amministrazione, sviluppo, scuola o presentazioni. Oltre a cerchio e ovale ci sono **Alveare**, **Quadrato**, **Quarto di cerchio** e **Barra**. Il centro può mostrare la tua immagine o la prossima attività, e decidi tu cosa fanno lì clic e rotellina.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

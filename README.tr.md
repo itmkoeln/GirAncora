@@ -138,6 +138,12 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Daha rahat kullanım:** **Ayarlar > Kullanım**, **Gelişmiş** altında simgeleri ortadan sağ düğmeyle sürükleyerek veya üzerinde bekleyerek başlatır, dock’u yanlışlıkla kaymaya karşı kilitlersin.
 
+**Diğer halkalar:** **Açık programlar**, **Tarayıcılar ve profiller**, **Son kapatılanlar**, **Son Office dosyaları**, **Dosya şablonları**, **E-posta taslağı** ve **Kısayol gönder**. Hepsi yalnızca bilgisayarında okur.
+
+**Simge başına daha fazlası:** Sağ tık, **Diğer özellikler**: Ctrl+tık ve orta tık için ikinci hedef, simgede küçük işaret, bağlantılar için tarayıcı ve profil, programlar için farklı kullanıcı, gruplar için renk. **Liste olarak aç** grupları ve klasörleri menü olarak gösterir. **Ayırıcı** dock’u bölümlere ayırır.
+
+**Hazır dock ve biçimler:** **Ekle** altında **Şablondan yeni dock** ofis, yönetim, geliştirme, okul veya sunum için dock oluşturur. Daire ve ovalin yanında **Petek**, **Kare**, **Çeyrek daire** ve **Çubuk** var. Orta, istersen kendi resmini veya sıradaki görevi gösterir; orada tık ve tekerleğin ne yapacağını sen belirlersin.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

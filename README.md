@@ -138,6 +138,12 @@ Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später
 
 **Bequemer bedienen:** Unter **Einstellungen > Bedienung** bei **Erweitert** startest du Symbole durch Ziehen mit der rechten Maustaste aus der Mitte oder durch bloßes Verweilen und sperrst das Dock gegen versehentliches Verschieben.
 
+**Weitere Ringe:** **Laufende Programme**, **Browser und Profile**, **Zuletzt geschlossen**, **Letzte Office-Dateien**, **Dateivorlagen**, **Mail-Entwurf** und **Tastenkürzel senden**. Alles davon liest nur auf deinem PC.
+
+**Mehr je Symbol:** Rechtsklick, **Weitere Eigenschaften**: ein zweites Ziel für Strg+Klick und Mittelklick, ein kleines Zeichen am Symbol, für Links der Browser samt Profil, für Programme ein anderer Benutzer, für Gruppen eine Farbe. **Als Liste öffnen** zeigt Gruppen und Ordner als Menü. **Trennlinie** teilt das Dock in Abschnitte.
+
+**Fertige Docks und Formen:** Unter **Hinzufügen** legt **Neues Dock aus Vorlage** ein Dock für Büro, Administration, Entwicklung, Schule oder Vorträge an. Neben Kreis und Oval gibt es **Wabe**, **Quadrat**, **Viertelkreis** und **Leiste**. Die Mitte zeigt auf Wunsch dein eigenes Bild oder die nächste Aufgabe, und du bestimmst, was Klick und Mausrad dort tun.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

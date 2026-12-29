@@ -138,6 +138,12 @@ For files there are the **Shelf** (drag files and folders onto it and later drag
 
 **Easier control:** Under **Settings > Controls**, **Advanced**, you start icons by dragging with the right button from the center or by simply resting on them, and lock the dock against accidental moves.
 
+**More rings:** **Running programs**, **Browsers and profiles**, **Recently closed**, **Recent Office files**, **File templates**, **Mail draft** and **Send shortcuts**. All of them only read on your PC.
+
+**More per icon:** Right-click, **More properties**: a second target for Ctrl+click and middle click, a small sign on the icon, browser and profile for links, a different user for programs, a color for groups. **Open as a list** shows groups and folders as a menu. **Divider** divides the dock into sections.
+
+**Ready-made docks and shapes:** Under **Add**, **New dock from template** creates a dock for office, administration, development, school or talks. Besides circle and oval there are **Honeycomb**, **Square**, **Quarter circle** and **Bar**. The center can show your own picture or the next task, and you decide what click and mouse wheel do there.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.
