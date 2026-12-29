@@ -63,7 +63,7 @@ namespace GirAncora
                 {
                     Debug.WriteLine("Medien: " + ex.Message);
                     WinRt.Release(ref _manager); // z. B. nach einem Neustart des Mediendienstes
-                    if (++failed > 5) { Post(null); return; } // gibt es hier nicht, etwa auf manchen Servern
+                    if (++failed > 5) { if (last != null) Post(null); last = null; Thread.Sleep(60000); continue; } // gibt es hier nicht oder noch nicht: selten nachsehen
                 }
                 if (now == null ? last != null : !now.SameTrack(last) || now.Playing != last.Playing || now.Cover != last.Cover) Post(now);
                 last = now;

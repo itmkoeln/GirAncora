@@ -50,10 +50,14 @@ namespace GirAncora
                 Application.SetCompatibleTextRenderingDefault(false);
                 Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
                 AppDomain.CurrentDomain.UnhandledException += (s, e) => { if (e.ExceptionObject is Exception ex) ErrorLog.Write(ex); SafeStart.Crashed(); };
+                bool telling = false;
                 Application.ThreadException += (s, e) =>
                 {
                     ErrorLog.Write(e.Exception);
+                    if (telling) return; // ein Fehler im Takt eines Zeitgebers soll nicht Fenster um Fenster öffnen
+                    telling = true;
                     Dialogs.Error(null, L.T("UnexpectedError") + "\n" + e.Exception.Message + "\n\n" + L.T("ReportWhere"));
+                    telling = false;
                 };
 
                 NetLog.Start();
@@ -68,7 +72,13 @@ namespace GirAncora
             // Erst jetzt ist die Sperre für eine zweite Instanz frei.
             if (Updater.AfterExit != null)
                 try { using (System.Diagnostics.Process.Start(Updater.AfterExit)) { } }
-                catch (System.ComponentModel.Win32Exception ex) { ErrorLog.Write(ex); }
+                catch (System.ComponentModel.Win32Exception ex)
+                {
+                    ErrorLog.Write(ex);
+                    // Windows-Abfrage abgelehnt: dann eben mit der bisherigen Version weiter
+                    try { if (Environment.ProcessPath is string me) using (System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(me, "--tray") { UseShellExecute = true })) { } }
+                    catch (System.ComponentModel.Win32Exception) { }
+                }
         }
     }
 }

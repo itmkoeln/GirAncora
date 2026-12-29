@@ -2,6 +2,16 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.55.4 (2026-12-29)
+
+- Zweites, vollständiges Audit des gesamten Codes vor der Veröffentlichung / Second, complete audit of the whole code before release
+- Behoben: Ein Dock weiterzugeben nahm auch geprüfte Serveradressen und Strg-Klick-Ziele mit / Fixed: sharing a dock also passed on checked server addresses and Ctrl-click targets
+- Behoben: Ein zweiter schneller Klick auf eine Aufgabe konnte auf dem Server Notizen und Schritte löschen / Fixed: a second quick click on a task could delete notes and steps on the server
+- Behoben: Ein einzelner fehlerhafter Termin oder ein eingebettetes Bild legte den ganzen Kalender lahm; nach dem Vorführen fehlten Termine bis zu 15 Minuten / Fixed: a single broken event or an embedded picture stopped the whole calendar; after presenting, events were missing for up to 15 minutes
+- Behoben: Einstellungen wurden schon übernommen, wenn das Fenster wegen doppelter Tasten offen blieb und danach abgebrochen wurde / Fixed: settings were already applied when the window stayed open because of duplicate shortcuts and was then canceled
+- Behoben: Ist die Dock-Datei beim Start kurz gesperrt, wartet GirAncora jetzt; wird ein Update nicht erlaubt, startet es wieder / Fixed: if the dock file is briefly locked at startup, GirAncora now waits; if an update is not allowed, it starts again
+- Behoben: Langer Druck zeigte im Gästemodus und beim Vorführen zuletzt benutzte Dateien / Fixed: a long press showed recent files in guest mode and while presenting
+
 ## 1.55.3 (2026-12-29, intern)
 
 - Behoben: Ein unsichtbares Steuerzeichen in einem eingefügten Text konnte Zettel, Aufgaben oder Einstellungen beim nächsten Start unlesbar machen; betroffene Dateien werden jetzt wieder gelesen / Fixed: an invisible control character in pasted text could make notes, tasks or settings unreadable at the next start; affected files can be read again

@@ -46,6 +46,7 @@ namespace GirAncora
                         Launcher.Run(step, false, error);
                     }
                 }
+                catch (Exception ex) { ErrorLog.Write(ex); error(ex.Message); }
                 finally { done(); }
             }) { IsBackground = true, Name = "Ablauf" };
             _thread.SetApartmentState(ApartmentState.STA);

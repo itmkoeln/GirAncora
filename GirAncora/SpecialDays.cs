@@ -71,6 +71,8 @@ namespace GirAncora
     {
         private const string Source = "https://openholidaysapi.org/SchoolHolidays";
         private static bool _busy;
+        private static string _asked;
+        private static DateTime _again;
         private static Settings S => Features.Settings();
         private static LocalState Local => LocalState.Current;
 
@@ -95,8 +97,8 @@ namespace GirAncora
         public static async Task Refresh()
         {
             if (_busy || !Agenda.Allowed || !S.SchoolBreaks || !Holidays.States.Contains(S.HolidayState)) return;
-            if (Local.BreaksFor == S.HolidayState && DateTime.UtcNow < Local.BreaksNext) return;
-            _busy = true;
+            if (Local.BreaksFor == S.HolidayState && DateTime.UtcNow < Local.BreaksNext || _asked == S.HolidayState && DateTime.UtcNow < _again) return;
+            _busy = true; _asked = S.HolidayState; _again = DateTime.UtcNow.AddMinutes(30); // klappt es nicht, nicht alle 20 Sekunden neu fragen
             string state = S.HolidayState;
             try
             {

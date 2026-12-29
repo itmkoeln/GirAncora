@@ -35,7 +35,11 @@ namespace GirAncora
                 _file = new NoteFile();
                 foreach (string path in new[] { FilePath, FilePath + ".bak" })
                     try { if (File.Exists(path)) using (var r = new StreamReader(path, Encoding.UTF8)) { _file = Xml.Load<NoteFile>(r); break; } }
-                    catch (Exception ex) when (ex is IOException || ex is InvalidOperationException || ex is UnauthorizedAccessException) { ErrorLog.Write(ex); }
+                    catch (Exception ex) when (ex is IOException || ex is InvalidOperationException || ex is UnauthorizedAccessException)
+                    {
+                        ErrorLog.Write(ex);
+                        if (ex is InvalidOperationException) try { File.Copy(path, path + ".defekt", true); } catch (Exception no) when (no is IOException || no is UnauthorizedAccessException) { }
+                    }
                 foreach (Note n in _file.Notes) { n.Text = Note.Lines(n.Text); if (n.Base != null) n.Base = Note.Lines(n.Base); if (n.Id == null) n.Id = Guid.NewGuid().ToString("N"); }
                 return _file;
             }

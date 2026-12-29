@@ -262,8 +262,7 @@ namespace GirAncora
                 Backdrop fresh = null;
                 try { fresh = Backdrop.Capture(area, self); }
                 catch (Exception ex) { Debug.WriteLine(ex.Message); }
-                if (IsDisposed) return;
-                BeginInvoke(new Action(() =>
+                Post(() =>
                 {
                     _backdropBusy = false;
                     _backdropAt = DateTime.UtcNow.AddMilliseconds(SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Offline ? 2500 : 700);
@@ -273,7 +272,7 @@ namespace GirAncora
                     _backdrop = fresh;
                     CheckVisibility();
                     Render();
-                }));
+                });
             });
         }
 
@@ -318,7 +317,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; DisplaysOn(false); Storms.Changed -= AgendaChanged; ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
+                _anim.Dispose(); _dwell.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; DisplaysOn(false); Storms.Changed -= AgendaChanged; ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose(); _fadeFrom?.Dispose();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
@@ -844,7 +843,8 @@ namespace GirAncora
             try { if (ConfigStore.Save(_config) == SaveResult.Conflict) _conflict = true; } // Rückfrage kommt über Synchronize
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
-                BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(this, L.T("ConfigSaveFailed") + "\n\n" + ex.Message))));
+                ErrorLog.Write(ex);
+                Post(() => RunDialog(() => Dialogs.Error(this, L.T("ConfigSaveFailed") + "\n\n" + ex.Message)));
             }
         }
 
@@ -866,7 +866,7 @@ namespace GirAncora
                 ConfigStore.Save(_config, true);
                 History.Saved(ConfigStore.Serialize(_config), L.T("HistoryBack", chosen.Time.ToLocalTime().ToString("g", L.Culture)));
             }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { RunDialog(() => Dialogs.Error(this, ex.Message)); }
+            catch (Exception ex) when (ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException) { RunDialog(() => Dialogs.Error(this, ex.Message)); }
         }
 
         /// <summary>Einrichtung beim ersten Start; Abbrechen heißt "später in den Einstellungen".</summary>
@@ -1221,13 +1221,12 @@ namespace GirAncora
                     if (S.ShowPreviews && windows.Count > 1) foreach (AppWindow w in windows.Take(20)) w.Preview = WindowPreview.Capture(w.Handle, 320);
                 }
                 catch (Exception ex) { Debug.WriteLine(ex.Message); } // dann eben neu starten
-                if (IsDisposed) return;
-                BeginInvoke(new Action(() =>
+                Post(() =>
                 {
                     if (windows.Count == 0) Launch(item, false);
                     else if (windows.Count == 1) { AppWindows.Activate(windows[0].Handle); AfterLaunch(null); }
                     else ShowWindows(item, windows);
-                }));
+                });
             }) { IsBackground = true };
             thread.SetApartmentState(System.Threading.ApartmentState.STA);
             thread.Start();
@@ -1259,7 +1258,7 @@ namespace GirAncora
         public void ApplyLayout(WindowLayout layout, bool start = true, bool bySelf = false)
         {
             if (layout == null) { ShowHint(L.T("LayoutMissing"), 4); return; }
-            Layouts.Apply(layout, start, text => { if (!IsDisposed) BeginInvoke(new Action(() => { if (Visible) ShowHint(text, 3); })); });
+            Layouts.Apply(layout, start, text => Post(() => { if (Visible) ShowHint(text, 3); }));
             if (start && !bySelf) AfterLaunch(null);
         }
 
@@ -1292,7 +1291,8 @@ namespace GirAncora
         private async void CheckTask(DockItem item, TaskItem task)
         {
             bool repeats = !task.Done && !string.IsNullOrEmpty(task.Rule);
-            item.Data = new TaskItem { Id = task.Id, List = task.List, Title = task.Title, Due = task.Due, HasTime = task.HasTime, Rule = task.Rule, Done = !task.Done, Raw = task.Raw, ETag = task.ETag, Address = task.Address };
+            TaskItem shown = task.Copy(); shown.Done = !task.Done; // ganze Kopie: Ein zweiter Klick speichert genau diese, samt Notiz und Unterpunkten
+            item.Data = shown;
             Render();
             Announce(task.Title + ", " + L.T("TaskDone"));
             string error = await TaskStore.Toggle(task);
@@ -1360,7 +1360,7 @@ namespace GirAncora
                 RunDialog(() => answer = ChoiceForm.Ask(Visible ? this : null, name, L.T("StartAllQuestion", steps.Count), L.T("StartAll"), L.T("Cancel")));
                 if (answer != 0) return;
             }
-            void OnUi(Action action) { if (!IsDisposed) BeginInvoke(action); }
+            void OnUi(Action action) { Post(action); }
             var errors = new List<string>();
             _runner.Start(steps, skipRunning,
                 (at, count) => OnUi(() => { _hint = name + "\n" + at + " / " + count; _hintUntil = DateTime.UtcNow.AddSeconds(2); if (Visible) Render(); }),
@@ -1371,7 +1371,7 @@ namespace GirAncora
 
         private void ShowError(string message)
         {
-            if (!IsDisposed) BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(Visible ? this : null, message))));
+            Post(() => RunDialog(() => Dialogs.Error(Visible ? this : null, message)));
         }
 
         public void ShowHint(string text, double seconds = 1.8)
@@ -1486,8 +1486,7 @@ namespace GirAncora
                 HubStatus now = null;
                 try { running = AppWindows.CountWindows(items); if (here != null) foreach (RunInfo run in running.Values) run.Count = run.Windows.Count(w => Screen.FromHandle(w).DeviceName == here); now = HubStatus.Read(battery, network, volume); }
                 catch (Exception ex) { Debug.WriteLine(ex.Message); }
-                if (IsDisposed) return;
-                BeginInvoke(new Action(() =>
+                Post(() =>
                 {
                     _scanning = false;
                     _scanAt = DateTime.UtcNow.AddSeconds(2);
@@ -1495,7 +1494,7 @@ namespace GirAncora
                     _running = running;
                     if (now != null) _status = now;
                     if (!same && Visible) Render();
-                }));
+                });
             }) { IsBackground = true, Name = "Status" };
             thread.SetApartmentState(System.Threading.ApartmentState.STA);
             thread.Start();
@@ -1905,7 +1904,7 @@ namespace GirAncora
 
         private readonly Timer _longPress = new Timer { Interval = 550 };
 
-        private static bool HasRecent(DockItem item) { return item.Kind == ItemKind.Shortcut && !item.HideRecent && item.OpenWith == null && FileActions.TakesFiles(item) && RecentFiles.Allowed; }
+        private static bool HasRecent(DockItem item) { return item.Kind == ItemKind.Shortcut && !item.HideRecent && item.OpenWith == null && FileActions.TakesFiles(item) && !GuestMode.On && !Presenting.On && RecentFiles.Allowed; }
 
         /// <summary>Langer Druck auf ein Programm: seine zuletzt benutzten Dateien als Ring.</summary>
         private void OnLongPress()
@@ -1923,8 +1922,7 @@ namespace GirAncora
         {
             RecentFiles.Read(item, files =>
             {
-                if (IsDisposed) return;
-                BeginInvoke(new Action(() =>
+                Post(() =>
                 {
                     if (files.Count == 0) { ShowHint(L.T("RecentNone"), 2.5); return; }
                     var list = new DockItem { Kind = ItemKind.WindowList, Name = item.Name };
@@ -1932,7 +1930,7 @@ namespace GirAncora
                     bool byKey = _keyboardFocus;
                     Navigate(list);
                     if (byKey) MoveSelection(1);
-                }));
+                });
             });
         }
 
@@ -1959,7 +1957,7 @@ namespace GirAncora
         private void Launch(DockItem item, bool asAdmin)
         {
             Launcher.Start(item, asAdmin, message =>
-                BeginInvoke(new Action(() => RunDialog(() => Dialogs.Error(Visible ? this : null, message)))), S.OpenHere ? Monitors.NumberOf(Screen.FromPoint(_center)) : 0);
+                Post(() => RunDialog(() => Dialogs.Error(Visible ? this : null, message))), S.OpenHere ? Monitors.NumberOf(Screen.FromPoint(_center)) : 0);
             if (item.ForceNew) GoBackTo(item);
             AfterLaunch(item);
         }
@@ -2014,7 +2012,7 @@ namespace GirAncora
         /// <summary>Treffer aus dem ganzen Dock (auch aus Gruppen) und aus allen installierten Apps, beste zuerst.</summary>
         private List<DockItem> FindMatches()
         {
-            AppCatalog.Refresh(a => { if (!IsDisposed) BeginInvoke(a); }, () => { if (Searching && Visible) SetSearch(_search); });
+            AppCatalog.Refresh(Post, () => { if (Searching && Visible) SetSearch(_search); });
             int Rank(DockItem item)
             {
                 string target = item.Target ?? "";

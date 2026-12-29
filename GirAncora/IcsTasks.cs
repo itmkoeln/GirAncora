@@ -82,6 +82,12 @@ namespace GirAncora
         /// <summary>Nächster Termin der Wiederholung nach "after"; null, wenn die Serie zu Ende ist. rule wird bei COUNT heruntergezählt.</summary>
         internal static DateTime? Next(ref string rule, DateTime start, bool hasTime, DateTime after)
         {
+            try { return Following(ref rule, start, hasTime, after); }
+            catch (Exception ex) when (ex is ArgumentException || ex is OverflowException) { return null; } // unsinnige Regel vom Server: dann gilt die Aufgabe als einmalig
+        }
+
+        private static DateTime? Following(ref string rule, DateTime start, bool hasTime, DateTime after)
+        {
             var from = new Moment { Wall = start, DateOnly = !hasTime };
             int skipped = 0;
             foreach (DateTime at in Expand(rule, from, start, after.AddYears(9)))
@@ -95,7 +101,7 @@ namespace GirAncora
             return null;
         }
 
-        private static string Escape(string text) { return text.Replace("\\", "\\\\").Replace(";", "\\;").Replace(",", "\\,").Replace("\r\n", "\\n").Replace("\n", "\\n"); }
+        private static string Escape(string text) { return text.Replace("\\", "\\\\").Replace(";", "\\;").Replace(",", "\\,").Replace("\r\n", "\\n").Replace("\n", "\\n").Replace("\r", "\\n"); }
 
         /// <summary>Zeilen über 75 Bytes umbrechen, ohne ein Zeichen zu zerschneiden.</summary>
         private static string Fold(string line)

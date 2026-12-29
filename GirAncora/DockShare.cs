@@ -43,6 +43,7 @@ namespace GirAncora
                     else if (i.Kind == ItemKind.LiveFolder) i.Target = General(i.Target);
                     i.IconPath = Pack(i.IconPath, "Icons", ".png", ".ico", ".jpg", ".jpeg", ".bmp", ".gif");
                     i.Rules = null; i.Uid = null; // Netzwerknamen und Programme sagen nur hier etwas
+                    i.Check = i.CtrlTarget = i.MiddleTarget = i.Browser = null; i.AsUser = false; // Serveradressen und eigene Pfade; beim Einlesen fielen sie ohnehin weg
                     i.Site = i.Note = null; // Kunden und Notizen gehören nicht in fremde Hände
                     i.Arguments = General(i.Arguments); i.WorkingDirectory = General(i.WorkingDirectory);
                     i.Children.RemoveAll(c => c.Kind == ItemKind.System && (Layouts.Is(c.Target) || Drives.Is(c.Target))); // gehören zu den Monitoren dieses PCs

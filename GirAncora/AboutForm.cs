@@ -234,7 +234,11 @@ namespace GirAncora
             string link = "github.com/itmkoeln/GirAncora";
             int lw = Measure(g, link, _mono);
             Draw(g, link, _mono, Hot("web") ? _p.Accent : _dim, right - lw, FootTop + U(14));
-            AddZone("web", new Rectangle(right - lw, FootTop + U(8), lw, U(28)), () => { using (Process.Start(new ProcessStartInfo(Website) { UseShellExecute = true })) { } });
+            AddZone("web", new Rectangle(right - lw, FootTop + U(8), lw, U(28)), () =>
+            {
+                try { using (Process.Start(new ProcessStartInfo(Website) { UseShellExecute = true })) { } }
+                catch (System.ComponentModel.Win32Exception ex) { Dialogs.Error(this, ex.Message); } // kein Browser eingerichtet
+            });
 
             using (var pen = new Pen(_line)) { g.SmoothingMode = SmoothingMode.None; g.DrawRectangle(pen, 0, 0, ClientSize.Width - 1, ClientSize.Height - 1); }
         }

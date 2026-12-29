@@ -83,7 +83,8 @@ namespace GirAncora
         public static List<CalendarEvent> Events { get; private set; } = new List<CalendarEvent>();
         public static event Action Changed;
         public static bool Allowed => Features.On(Features.Calendar) && !Presenting.On;
-        public static bool On => Allowed && (LocalState.Current.Calendars.Count > 0 || SpecialDays.Any);
+        public static bool On => Allowed && Wanted;
+        private static bool Wanted => LocalState.Current.Calendars.Count > 0 || SpecialDays.Any;
         /// <summary>Feiertage oder Geburtstage haben sich geändert.</summary>
         public static void Refreshed() { Changed?.Invoke(); }
 
@@ -107,7 +108,7 @@ namespace GirAncora
 
         public static async Task Refresh(bool force)
         {
-            if (!On) { if (Events.Count > 0) { Events = new List<CalendarEvent>(); Changed?.Invoke(); } return; }
+            if (!Features.On(Features.Calendar) || !Wanted) { if (Events.Count > 0) { Events = new List<CalendarEvent>(); Changed?.Invoke(); } return; }
             if (_busy || !force && DateTime.UtcNow < _next) return;
             _busy = true;
             _next = DateTime.UtcNow.AddMinutes(15);
@@ -217,7 +218,8 @@ namespace GirAncora
             var thread = new Thread(() =>
             {
                 try { source.Problem = null; done.SetResult(ReadNow(source, from, to)); }
-                catch (Exception ex) when (ex is TargetInvocationException || ex is COMException || ex is MissingMethodException || ex is InvalidCastException || ex is NullReferenceException) { source.Problem = L.T("CalendarUnreachable"); Debug.WriteLine(ex.Message); done.SetResult(new List<CalendarEvent>()); }
+                catch (Exception ex) { source.Problem = L.T("CalendarUnreachable"); Debug.WriteLine(ex.Message); // eigener Faden: was hier durchginge, beendete das Programm
+                    done.SetResult(new List<CalendarEvent>()); }
             }) { IsBackground = true, Name = "Outlook" };
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();

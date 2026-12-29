@@ -131,6 +131,7 @@ namespace GirAncora
         private readonly SynchronizationContext _ui;
         private readonly System.Threading.Timer _timer;
         private int _busy;
+        private bool _told;
         private string _last, _program = "";
 
         public DockSwitcher(Func<DockConfig> config, SynchronizationContext ui, Action<string> choose)
@@ -173,6 +174,7 @@ namespace GirAncora
                 _ui.Post(_ => _choose(id), null);
             }
             catch (InvalidOperationException) { } // Liste wurde gerade bearbeitet: beim nächsten Mal
+            catch (Exception ex) { if (!_told) { _told = true; ErrorLog.Write(ex); } } // im Takt eines Zeitgebers: was durchginge, beendete das Programm
             finally { _busy = 0; }
         }
     }

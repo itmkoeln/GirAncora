@@ -12,7 +12,7 @@ namespace GirAncora
         public static void Start(DockItem item, bool asAdmin, Action<string> onError, int monitor = 0)
         {
             Native.AllowSetForegroundWindow(-1);
-            var thread = new Thread(() => Run(item, asAdmin, onError, monitor)) { IsBackground = true };
+            var thread = new Thread(() => { try { Run(item, asAdmin, onError, monitor); } catch (Exception ex) { ErrorLog.Write(ex); onError(L.T("StartFailed", item.Name) + "\n\n" + ex.Message); } }) { IsBackground = true };
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
         }

@@ -57,8 +57,10 @@ namespace GirAncora
                 List<Entry> changed = group.Where(e => e.Get("RECURRENCE-ID") != null).ToList();
                 var replaced = new HashSet<DateTime>();
                 foreach (Entry e in changed) if (Parse(e.Get("RECURRENCE-ID"), out Moment id)) replaced.Add(id.Local(id.Wall));
-                foreach (Entry e in changed) Add(result, e, null, from, to);
-                foreach (Entry e in group.Except(changed)) Add(result, e, replaced, from, to);
+                // Ein einzelner unsinniger Termin soll nicht den ganzen Kalender kosten.
+                foreach (Entry e in group)
+                    try { Add(result, e, changed.Contains(e) ? null : replaced, from, to); }
+                    catch (Exception ex) when (ex is ArgumentException || ex is OverflowException || ex is FormatException) { System.Diagnostics.Debug.WriteLine(ex.Message); }
             }
             return result.OrderBy(e => e.Start).ThenBy(e => e.Title, StringComparer.CurrentCulture).ToList();
         }
@@ -245,14 +247,14 @@ namespace GirAncora
 
         private static IEnumerable<string> Unfold(string text)
         {
-            string line = null;
+            System.Text.StringBuilder line = null; // eingebettete Bilder haben Zehntausende Folgezeilen
             foreach (string raw in text.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n'))
             {
-                if (raw.Length > 0 && (raw[0] == ' ' || raw[0] == '\t') && line != null) { line += raw.Substring(1); continue; }
-                if (!string.IsNullOrEmpty(line)) yield return line;
-                line = raw;
+                if (raw.Length > 0 && (raw[0] == ' ' || raw[0] == '\t') && line != null) { line.Append(raw, 1, raw.Length - 1); continue; }
+                if (line != null && line.Length > 0) yield return line.ToString();
+                line = new System.Text.StringBuilder(raw);
             }
-            if (!string.IsNullOrEmpty(line)) yield return line;
+            if (line != null && line.Length > 0) yield return line.ToString();
         }
 
         private static Line Split(string raw)

@@ -90,7 +90,7 @@ namespace GirAncora
                         using (HttpResponseMessage answer = await _http.SendAsync(request).ConfigureAwait(false))
                         {
                             int code = (int)answer.StatusCode;
-                            if ((code == 301 || code == 302 || code == 307 || code == 308) && answer.Headers.Location != null) { address = new Uri(address, answer.Headers.Location); continue; }
+                            if ((code == 301 || code == 302 || code == 307 || code == 308) && answer.Headers.Location != null) { address = Join(address, answer.Headers.Location.OriginalString); continue; }
                             if (code == 401 || code == 403 && method == "PROPFIND") throw new DavException(L.T("DavLogin"), login: true);
                             string tag = answer.Headers.TryGetValues("ETag", out IEnumerable<string> tags) ? tags.FirstOrDefault() : null;
                             return (answer.StatusCode, await answer.Content.ReadAsStringAsync().ConfigureAwait(false), tag, address);
@@ -101,7 +101,7 @@ namespace GirAncora
                         if (_refused != null) throw new DavException(L.T("DavCertificate"), certificate: _refused);
                         throw new DavException(L.T("CalendarUnreachable") + (ex.InnerException == null ? "" : " (" + ex.InnerException.Message + ")"));
                     }
-                    catch (TaskCanceledException) { throw new DavException(L.T("CalendarUnreachable")); }
+                    catch (Exception ex) when (ex is TaskCanceledException || ex is InvalidOperationException || ex is IOException) { throw new DavException(L.T("CalendarUnreachable")); }
                 }
             }
             throw new DavException(L.T("CalendarUnreachable"));
@@ -153,18 +153,19 @@ namespace GirAncora
                 Uri at = a.Address;
                 if (home == null && principal != null)
                 {
-                    a = await Send("PROPFIND", new Uri(at, principal), "<d:propfind" + Ns + "><d:prop><c:calendar-home-set/></d:prop></d:propfind>", "0").ConfigureAwait(false);
+                    a = await Send("PROPFIND", Join(at, principal), "<d:propfind" + Ns + "><d:prop><c:calendar-home-set/></d:prop></d:propfind>", "0").ConfigureAwait(false);
                     home = Responses(Parse(a.Text)).Select(r => Href(r.Props.Element(C + "calendar-home-set"))).FirstOrDefault(h => h != null);
                     at = a.Address;
                 }
                 if (home == null && IsCalendar(me.Props)) home = at.AbsolutePath; // direkt die Adresse eines Kalenders
                 if (home == null) continue;
-                List<DavCollection> found = await List(new Uri(at, home)).ConfigureAwait(false);
+                List<DavCollection> found = await List(Join(at, home)).ConfigureAwait(false);
                 if (found.Count > 0) return found;
             }
             throw last ?? new DavException(L.T("DavNothing"));
         }
 
+        private static Uri Join(Uri from, string to) { return Uri.TryCreate(from, to, out Uri u) ? u : throw new DavException(L.T("CalendarUnreachable")); }
         private static string Href(XElement e) { string h = ((string)e?.Element(D + "href"))?.Trim(); return string.IsNullOrEmpty(h) ? null : h; }
         private static bool IsCalendar(XElement props) { return props.Element(D + "resourcetype")?.Element(C + "calendar") != null; }
 
@@ -175,7 +176,7 @@ namespace GirAncora
             foreach ((string href, XElement p) in Responses(Parse(a.Text)))
             {
                 if (!IsCalendar(p) || href.Length == 0) continue;
-                var address = new Uri(a.Address, href);
+                Uri address = Join(a.Address, href);
                 if (!SameServer(address)) continue;
                 List<string> kinds = p.Element(C + "supported-calendar-component-set")?.Elements(C + "comp").Select(c => ((string)c.Attribute("name") ?? "").ToUpperInvariant()).ToList() ?? new List<string>();
                 XElement rights = p.Element(D + "current-user-privilege-set");
@@ -205,7 +206,7 @@ namespace GirAncora
             XElement root = (int)a.Status == 207 ? Parse(a.Text) : null;
             if (root == null) throw new DavException(L.T("CalendarUnreachable") + " (" + (int)a.Status + ")");
             return Responses(root).Where(r => r.Props.Element(C + "calendar-data") != null)
-                .Select(r => new DavResource { Address = new Uri(a.Address, r.Href), ETag = ((string)r.Props.Element(D + "getetag"))?.Trim(), Data = (string)r.Props.Element(C + "calendar-data") }).ToList();
+                .Select(r => new DavResource { Address = Join(a.Address, r.Href), ETag = ((string)r.Props.Element(D + "getetag"))?.Trim(), Data = (string)r.Props.Element(C + "calendar-data") }).ToList();
         }
 
         /// <summary>etag null = neu anlegen. Hat inzwischen jemand anderes geändert, wird nichts überschrieben.</summary>

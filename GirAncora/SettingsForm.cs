@@ -744,8 +744,6 @@ namespace GirAncora
         {
             base.OnFormClosing(e);
             if (DialogResult != DialogResult.OK) return;
-            RememberChanges();
-            foreach (Action apply in _apply) apply();
             string problem = CheckShortcuts();
             if (problem != null)
             {
@@ -753,6 +751,8 @@ namespace GirAncora
                 e.Cancel = true;
                 return;
             }
+            RememberChanges();
+            foreach (Action apply in _apply) apply(); // erst nach der Prüfung: Wer danach abbricht, hat nichts geändert
             var map = new ShortcutMap(null);
             foreach (KeyValuePair<DockAction, ShortcutBox> a in _shortcuts) map[a.Key] = a.Value.GetShortcut();
             Result.Shortcuts = map.ToBindings();

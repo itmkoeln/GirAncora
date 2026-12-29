@@ -17,7 +17,7 @@ namespace GirAncora
         public static int UnreadIn(string title)
         {
             Match m = Regex.Match(title ?? "", @"^\s*[\(\[](\d{1,4})\+?[\)\]]\s*\S", RegexOptions.CultureInvariant);
-            if (!m.Success) m = Regex.Match(title ?? "", @"\b(?:Posteingang|Inbox|Posta in arrivo|Bandeja de entrada|A receber|Caixa de Entrada|Gelen Kutusu)\s*[\(\[](\d{1,4})\+?[\)\]]", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            if (!m.Success) m = Regex.Match(title ?? "", @"\b(?:Posteingang|Inbox|Posta in arrivo|Bandeja de entrada|A receber|Caixa de Entrada|Gelen Kutusu|Boîte de réception|Postvak IN|Inkorgen|Indbakke|Innboks|Skrzynka odbiorcza|Вхідні)\s*[\(\[](\d{1,4})\+?[\)\]]", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
             return m.Success ? int.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) : 0;
         }
     }

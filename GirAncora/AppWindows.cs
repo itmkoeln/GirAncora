@@ -324,7 +324,7 @@ namespace GirAncora
                     Marshal.ReleaseComObject(app);
                 }
             }
-            catch (Exception ex) when (ex is TargetInvocationException || ex is COMException || ex is TypeLoadException || ex is MissingMethodException)
+            catch (Exception ex) // eigener Faden: was hier durchginge, beendete das Programm
             {
                 System.Diagnostics.Debug.WriteLine(ex.Message);
             }

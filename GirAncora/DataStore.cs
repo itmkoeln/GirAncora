@@ -78,12 +78,14 @@ namespace GirAncora
             }
 
             DockConfig config = ReadCurrent();
+            // Virenscanner oder OneDrive halten die Datei beim Anmelden manchmal kurz fest: Das ist kein Schaden, nur warten.
+            for (int attempt = 0; config == null && attempt < 10 && File.Exists(ConfigFile) && HashOf(ConfigFile).Length == 0; attempt++) { Thread.Sleep(300); config = ReadCurrent(); }
             if (config != null) return config;
 
             // Beschädigte Datei nie überschreiben, sondern beiseitelegen.
             if (File.Exists(ConfigFile))
             {
-                File.Copy(ConfigFile, ConfigFile + ".defekt", true);
+                TryCopy(ConfigFile, ConfigFile + ".defekt");
                 _known = HashOf(ConfigFile);
             }
             config = TryRead(BackupFile);
@@ -143,7 +145,7 @@ namespace GirAncora
                     return config;
                 }
             }
-            catch (InvalidOperationException) { return null; }
+            catch (Exception ex) when (ex is InvalidOperationException || ex is System.Xml.XmlException) { return null; }
         }
 
         /// <summary>Tastenkombination aus Dateien der Version 1.0.0.</summary>

@@ -352,7 +352,8 @@ namespace GirAncora
 
         private void Typing(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.V && e.Control && !_text.ReadOnly && Clipboard.ContainsImage() && !Clipboard.ContainsText()) { e.SuppressKeyPress = true; TakePicture(Clipboard.GetImage); return; }
+            try { if (e.KeyCode == Keys.V && e.Control && !_text.ReadOnly && Clipboard.ContainsImage() && !Clipboard.ContainsText()) { e.SuppressKeyPress = true; TakePicture(Clipboard.GetImage); return; } }
+            catch (System.Runtime.InteropServices.ExternalException) { return; } // Zwischenablage gerade belegt
             if (e.KeyCode != Keys.Return || e.Modifiers != Keys.None || _text.ReadOnly) return;
             int start = _text.SelectionStart == 0 ? 0 : _text.Text.LastIndexOf('\n', _text.SelectionStart - 1) + 1;
             string line = _text.Text.Substring(start, _text.SelectionStart - start);
@@ -494,7 +495,7 @@ namespace GirAncora
 
         private void Delete()
         {
-            if ((_text.Text.Trim().Length > 0 || !_ink.Empty) && !MessageForm.Ask(this, L.T("HelperNotes"), _note.Place == NotePlace.Local ? L.T("NoteDeleteQuestion") : L.T("NoteDeleteEverywhere"))) return;
+            if ((_text.Text.Trim().Length > 0 || !_ink.Empty || _note.Picture != null) && !MessageForm.Ask(this, L.T("HelperNotes"), _note.Place == NotePlace.Local ? L.T("NoteDeleteQuestion") : L.T("NoteDeleteEverywhere"))) return;
             NoteStore.Delete(_note);
             Close();
         }
@@ -556,7 +557,9 @@ namespace GirAncora
         {
             if (_busy) return;
             _busy = true;
-            var form = new ColorPickerForm(done);
+            ColorPickerForm form;
+            try { form = new ColorPickerForm(done); }
+            catch (System.ComponentModel.Win32Exception) { _busy = false; closed?.Invoke(); return; } // gesperrter Bildschirm: nichts aufzunehmen
             if (closed != null) form.FormClosed += (s, e) => closed();
             form.Show();
         }

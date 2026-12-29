@@ -406,7 +406,7 @@ namespace GirAncora
             AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
             ThemedControls.Apply(this);
             ResumeLayout(true);
-            _list.SelectedIndexChanged += (s, e) => { _loading = true; _delay.Enabled = Index >= 0; if (Index >= 0) _delay.Value = Math.Min(600, _steps[Index].Delay); _place.Enabled = Index >= 0 && CanPlace(_steps[Index]); _place.Place = Index >= 0 ? _steps[Index].Place : null; _loading = false; };
+            _list.SelectedIndexChanged += (s, e) => { _loading = true; _delay.Enabled = Index >= 0; if (Index >= 0) _delay.Value = Math.Clamp(_steps[Index].Delay, 0, 600); _place.Enabled = Index >= 0 && CanPlace(_steps[Index]); _place.Place = Index >= 0 ? _steps[Index].Place : null; _loading = false; };
             _place.Changed += () => { if (_loading || Index < 0) return; _steps[Index].Place = _place.Place; _list.Items[Index].SubItems[1].Text = PlaceOf(_steps[Index]); };
             _delay.ValueChanged += (s, e) => { if (_loading || Index < 0) return; _steps[Index].Delay = (int)_delay.Value; _list.Items[Index].SubItems[2].Text = Pause(_steps[Index]); };
             Fill(-1);
