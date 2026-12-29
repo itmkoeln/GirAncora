@@ -1327,6 +1327,22 @@ if ($h -eq [IntPtr]::Zero) { Mangel 'Der Zettel geht nicht auf (Zeichnen).' } el
     Bild 'finger-3-zeichnen'; InsLog 'finger-3-zeichnen'; Beenden
     if ((Get-Content (Join-Path $lokal 'Notes.xml') -Raw -ErrorAction Ignore) -notmatch '<Ink>\d') { Mangel 'Die Zeichnung wird nicht gespeichert.' } else { Write-Host 'OK: Zeichnen' }
 }
+# Mini-Dock: Symbole, Gruppe daraus öffnen, Mitte schaltet das große Dock um, Ziehen an einen anderen Rand
+Lokal '<Mini>Right</Mini><MiniAt>0.4</MiniAt>'
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><HideOnFocusLoss>true</HideOnFocusLoss><HideAfterLaunch>true</HideAfterLaunch></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="Group" Name="Werkzeug" Mini="true"><Children><DockItem Kind="System" Name="Uhr"><Target>Timer</Target></DockItem></Children></DockItem><DockItem Kind="System" Name="Zettel" Mini="true"><Target>Notes</Target></DockItem><DockItem Kind="System" Name="Farben"><Target>Palette</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; $m = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'MiniDock'))
+if ($m -eq [IntPtr]::Zero) { Mangel 'Das Mini-Dock fehlt.' } else {
+    function MiniLage { [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'MiniDock'))).Current.BoundingRectangle }
+    function MiniKlick($dy) { $r = MiniLage; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2 + $dy * $r.Height)) | Out-Null; Start-Sleep -Milliseconds 400; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 150; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2 }
+    if ((Breite) -gt 0) { MiniKlick 0 }; Bild 'mini-1-allein'; InsLog 'mini-1-allein'
+    if ((Breite) -gt 0) { Mangel 'Ein Klick auf die Mitte des Mini-Docks schließt das große Dock nicht.' }
+    MiniKlick 0; Bild 'mini-2-offen'; InsLog 'mini-2-offen'; if ((Breite) -eq 0) { Mangel 'Die Mitte des Mini-Docks öffnet das große Dock nicht.' }
+    MiniKlick 0; MiniKlick -0.33; $n = Hier; Bild 'mini-3-gruppe'; if ($n -notcontains 'Uhr') { Mangel "Die Gruppe im Mini-Dock geht nicht auf: $($n -join ', ')" } else { Write-Host 'OK: Mini-Dock' }
+    $vor = MiniLage; [Test.Maus]::SetCursorPos([int]($vor.X + $vor.Width / 2), [int]($vor.Y + $vor.Height / 2)) | Out-Null; [Test.Maus]::mouse_event(2, 0, 0, 0, 0)
+    foreach ($s in 1..12) { [Test.Maus]::SetCursorPos([int]($vor.X - ($vor.X - 40) * $s / 12), [int]($vor.Y + $vor.Height / 2 + 5 * $s)) | Out-Null; Start-Sleep -Milliseconds 40 }; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2
+    Bild 'mini-4-links'; if ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -notmatch '<Mini>Left</Mini>' -or (MiniLage).X -gt 60) { Mangel 'Das Mini-Dock lässt sich nicht an den linken Rand ziehen.' } else { Write-Host 'OK: Mini-Dock gezogen' }
+}
+Beenden; Lokal ''
 Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force -ErrorAction Ignore; Remove-Item (Join-Path $lokal 'Notes.xml*') -ErrorAction Ignore
 
 # Ringe: Meistbenutzt, Projekte, Lesezeichen (Vivaldi als JSON, Firefox als echte SQLite-Datei)

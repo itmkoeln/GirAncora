@@ -2,6 +2,10 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.57.0 (2026-12-29, intern)
+
+- Neu: Mini-Dock, ein kleiner Kreis am Bildschirmrand mit bis zu fünf Symbolen; die Mitte öffnet das große Dock daneben, Ziehen verschiebt ihn an jeden Rand und Monitor / New: mini dock, a small circle at the edge of the screen with up to five icons; its center opens the large dock next to it, drag it to any edge and monitor
+
 ## 1.56.0 (2026-12-29, intern)
 
 - Erster Start mit schlankem Dock: Zusätzliche Themen sind aus, eine kurze Tour fragt, was du brauchst. Wer GirAncora schon nutzt, behält alles / First start with a lean dock: extra topics are off, a short tour asks what you need. Existing users keep everything

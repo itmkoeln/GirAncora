@@ -1803,4 +1803,10 @@
   <data name="WhyOrbit" xml:space="preserve"><value>Nur Optik. Sobald du die Maus bewegst, stehen die Symbole still.</value></data>
   <data name="WhyRatesCheck" xml:space="preserve"><value>Lädt einmal am Tag die Kurse der Europäischen Zentralbank. Ohne das rechnet die Suche nur Maße um, keine Währungen.</value></data>
   <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Aus: Das Dock bleibt offen, bis du es selbst schließt. Praktisch zum Hineinziehen von Dateien.</value></data>
+  <data name="MiniDock" xml:space="preserve"><value>Mini-Dock am Rand</value></data>
+  <data name="WhyMiniDock" xml:space="preserve"><value>Ein kleiner Kreis mit bis zu fünf Symbolen bleibt am Bildschirmrand liegen. Seine Mitte öffnet das große Dock. Ziehen verschiebt ihn, die rechte Maustaste wählt die Symbole. Beim Einschalten schließt sich das große Dock künftig nach der Benutzung.</value></data>
+  <data name="MiniItems" xml:space="preserve"><value>Symbole wählen (höchstens {0})</value></data>
+  <data name="MiniFull" xml:space="preserve"><value>Im Mini-Dock ist nur Platz für {0} Symbole.</value></data>
+  <data name="MiniHide" xml:space="preserve"><value>Mini-Dock ausblenden</value></data>
+  <data name="MiniShow" xml:space="preserve"><value>Im Mini-Dock zeigen</value></data>
 </root>

@@ -35,6 +35,8 @@ Le nom associe les mots italiens *giro* (cercle) et *ancora* (ancre) ; « gira a
 
 Toutes les touches se modifient sous **Paramètres > Utilisation > Raccourcis**. Le dock démarre avec Windows, apparaît à sa dernière position et reste soit devant toutes les fenêtres, soit à l’arrière-plan, derrière les fenêtres et devant le bureau. Changez par clic droit ou sous **Utilisation**.
 
+**Mini dock :** Sous **Paramètres** > **Utilisation**, activez un petit cercle au bord de l’écran. Il montre jusqu’à cinq icônes et reste toujours visible. Un clic en son centre ouvre le grand dock à côté. Faites-le glisser pour le déplacer, aussi vers un autre bord ou écran. Le clic droit permet de choisir les icônes.
+
 ## Rechercher, calculer, convertir
 
 La recherche trouve les applications et les pages des paramètres de Windows. Elle calcule (`12*7`, `200+10%`) et convertit (`5 km in mi`, `20 usd in eur`).

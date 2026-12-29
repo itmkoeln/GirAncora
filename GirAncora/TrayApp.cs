@@ -36,6 +36,7 @@ namespace GirAncora
         private GamepadWatcher _gamepad;
         private EdgeWatcher _edge;
         private GripForm _grip;
+        private MiniDock _mini;
 
         public static Icon AppIcon { get; } = LoadIcon();
 
@@ -88,7 +89,7 @@ namespace GirAncora
             SafeTools.Dock = () => _docks.AtMouse;
             PresentTools.GuestRequested = () => GuestMode.Toggle(_docks.AtMouse, () => _config.Roots.Any(r => r.Children.Any(c => c.ForGuests)));
             States.Changed += () => _docks.Each(d => d.SettingsChanged());
-            GuestMode.Changed += () => _docks.Each(d => d.SettingsChanged());
+            GuestMode.Changed += () => { _docks.Each(d => d.SettingsChanged()); _mini?.Renew(); };
             Presenting.Changed += () => _docks.Each(d => d.SettingsChanged());
             SystemEvents.SessionSwitch += Unlocked;
             ManualForm.OpenSettings = page => OpenSettings(page);
@@ -131,7 +132,7 @@ namespace GirAncora
                 Batteries.Want();
                 foreach (DeviceBattery b in Batteries.TakeWarnings(_config.Settings.DeviceWarnAt)) Quiet.Notice(L.T("BatteryLow", b.Name), L.T("BatteryLowText", b.Percent));
             };
-            Mood.Changed += () => _docks.Each(d => d.SettingsChanged());
+            Mood.Changed += () => { _docks.Each(d => d.SettingsChanged()); _mini?.Renew(); };
             _minute.Tick += (s, e) => Mood.Check();
             _ui.Post(_ => Mood.Check(true), null);
             ItemRules.Refresh = () => _switcher.Now();
@@ -179,7 +180,7 @@ namespace GirAncora
         {
             if (e.Category == UserPreferenceCategory.General || e.Category == UserPreferenceCategory.Color
                 || e.Category == UserPreferenceCategory.VisualStyle || e.Category == UserPreferenceCategory.Accessibility)
-                _ui.Post(_ => { _docks.Each(d => d.ThemeChanged()); Mood.Check(); }, null);
+                _ui.Post(_ => { _docks.Each(d => d.ThemeChanged()); Mood.Check(); _mini?.Renew(); }, null);
         }
 
         private static string MonitorSet() { return string.Join("|", Layouts.MonitorsNow().OrderBy(k => k, StringComparer.Ordinal)); }
@@ -228,7 +229,14 @@ namespace GirAncora
             _edge?.Dispose();
             _edge = s.Edge == EdgeMode.Off ? null : new EdgeWatcher(s.Edge, _docks.Toggle);
             _grip?.Close();
-            _grip = GripForm.Create(_docks.OpenAt);
+            _grip = GripForm.Create(at => _docks.OpenAt(at));
+            RenewMini();
+        }
+
+        private void RenewMini()
+        {
+            _mini?.Close();
+            _mini = MiniDock.Create(_config, _docks, _icons, () => OpenSettings(L.T("PageControl")), () => _dock.SaveConfig());
         }
 
         /// <summary>Tasten, die ein anderes Programm belegt; für den Selbsttest.</summary>
@@ -272,6 +280,7 @@ namespace GirAncora
             NoteStore.Apply();
             Mood.Check(true);
             _docks.Each(d => d.SettingsChanged());
+            _mini?.Renew();
             _ui.Post(_ => { if (!_dock.IsDisposed) _docks.Arrange(); }, null); // erst nach dem Dialog, der gerade noch offen sein kann
         }
 
@@ -383,6 +392,7 @@ namespace GirAncora
             _gamepad?.Dispose();
             _edge?.Dispose();
             _grip?.Close();
+            _mini?.Close();
             _hotkey.Dispose();
             _icons.Dispose();
             _screens.Dispose();

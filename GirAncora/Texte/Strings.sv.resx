@@ -1803,4 +1803,10 @@
   <data name="WhyOrbit" xml:space="preserve"><value>Bara för utseendet. Så fort du rör musen står ikonerna stilla.</value></data>
   <data name="WhyRatesCheck" xml:space="preserve"><value>Hämtar Europeiska centralbankens kurser en gång om dagen. Utan det omvandlar sökningen bara mått, inte valutor.</value></data>
   <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Av: dockan förblir öppen tills du stänger den. Praktiskt för att dra in filer.</value></data>
+  <data name="MiniDock" xml:space="preserve"><value>Minidocka vid kanten</value></data>
+  <data name="WhyMiniDock" xml:space="preserve"><value>En liten cirkel med upp till fem ikoner ligger kvar vid skärmkanten. Mitten öppnar den stora dockan. Dra för att flytta, högerklicka för att välja ikoner. När du slår på den stängs den stora dockan efter användning.</value></data>
+  <data name="MiniItems" xml:space="preserve"><value>Välj ikoner (högst {0})</value></data>
+  <data name="MiniFull" xml:space="preserve"><value>Minidockan har bara plats för {0} ikoner.</value></data>
+  <data name="MiniHide" xml:space="preserve"><value>Dölj minidockan</value></data>
+  <data name="MiniShow" xml:space="preserve"><value>Visa i minidockan</value></data>
 </root>

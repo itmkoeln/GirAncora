@@ -35,6 +35,8 @@ Adı İtalyanca *giro* (daire) ve *ancora* (çapa) sözcüklerinden gelir; “gi
 
 Tüm tuşlar **Ayarlar > Kullanım > Kısayollar** bölümünden değiştirilebilir. Dock Windows ile başlar, son konumunda açılır ve isteğe göre önde veya arka planda, pencerelerin arkasında ve masaüstünün önünde kalır. Sağ tıklamayla veya **Kullanım** bölümünden değiştirilir.
 
+**Mini dock:** **Ayarlar** > **Kullanım** altında ekranın kenarında küçük bir daire açabilirsin. En çok beş simge gösterir ve hep görünür. Ortasına tıklayınca büyük dock yanında açılır. Taşımak için sürükle; başka bir kenara veya monitöre de gidebilir. Simgeleri sağ tıkla seçersin.
+
 ## Arama, hesaplama, dönüştürme
 
 Arama, uygulamaları ve Windows Ayarları sayfalarını bulur. Hesaplar (`12*7`, `200+10%`) ve dönüştürür (`5 km in mi`, `20 usd in eur`).

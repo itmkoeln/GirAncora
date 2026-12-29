@@ -21,6 +21,7 @@ namespace GirAncora
             [L.T("Layer")] = L.T("WhyLayer"),
             [L.T("OpenAt")] = L.T("WhyOpenAt"),
             [L.T("ScreenEdge")] = L.T("WhyScreenEdge"),
+            [L.T("MiniDock")] = L.T("WhyMiniDock"),
             [L.T("SwitchToWindow")] = L.T("WhySwitchToWindow"),
             [L.T("GroupHover")] = L.T("WhyGroupHover"),
             [L.T("OpenLinks")] = L.T("WhyOpenLinks"),

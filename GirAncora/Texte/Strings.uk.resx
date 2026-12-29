@@ -1803,4 +1803,10 @@
   <data name="WhyOrbit" xml:space="preserve"><value>Лише для вигляду. Щойно ти рухаєш мишею, значки зупиняються.</value></data>
   <data name="WhyRatesCheck" xml:space="preserve"><value>Раз на день завантажує курси Європейського центрального банку. Без цього пошук перераховує лише міри, а не валюти.</value></data>
   <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Вимкнено: док лишається відкритим, доки ти його не закриєш. Зручно, щоб перетягувати файли.</value></data>
+  <data name="MiniDock" xml:space="preserve"><value>Міні-док біля краю</value></data>
+  <data name="WhyMiniDock" xml:space="preserve"><value>Маленьке коло з щонайбільше п’ятьма значками лишається біля краю екрана. Його центр відкриває великий док. Перетягни, щоб перемістити; права кнопка миші вибирає значки. Після ввімкнення великий док закриватиметься після використання.</value></data>
+  <data name="MiniItems" xml:space="preserve"><value>Вибрати значки (щонайбільше {0})</value></data>
+  <data name="MiniFull" xml:space="preserve"><value>У міні-доку є місце лише для {0} значків.</value></data>
+  <data name="MiniHide" xml:space="preserve"><value>Сховати міні-док</value></data>
+  <data name="MiniShow" xml:space="preserve"><value>Показати в міні-доку</value></data>
 </root>

@@ -1803,4 +1803,10 @@
   <data name="WhyOrbit" xml:space="preserve"><value>Tylko efekt wizualny. Gdy poruszysz myszą, ikony się zatrzymują.</value></data>
   <data name="WhyRatesCheck" xml:space="preserve"><value>Raz dziennie pobiera kursy Europejskiego Banku Centralnego. Bez tego wyszukiwarka przelicza tylko miary, nie waluty.</value></data>
   <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Wyłączone: dok pozostaje otwarty, aż go zamkniesz. Wygodne przy przeciąganiu plików.</value></data>
+  <data name="MiniDock" xml:space="preserve"><value>Minidok przy krawędzi</value></data>
+  <data name="WhyMiniDock" xml:space="preserve"><value>Małe kółko z maksymalnie pięcioma ikonami zostaje przy krawędzi ekranu. Środek otwiera duży dok. Przeciągnij, aby przesunąć, kliknij prawym przyciskiem, aby wybrać ikony. Po włączeniu duży dok zamyka się po użyciu.</value></data>
+  <data name="MiniItems" xml:space="preserve"><value>Wybierz ikony (najwyżej {0})</value></data>
+  <data name="MiniFull" xml:space="preserve"><value>W minidoku jest miejsce tylko na {0} ikon.</value></data>
+  <data name="MiniHide" xml:space="preserve"><value>Ukryj minidok</value></data>
+  <data name="MiniShow" xml:space="preserve"><value>Pokaż w minidoku</value></data>
 </root>

@@ -61,6 +61,8 @@ namespace GirAncora
         [XmlAttribute] public string Tint { get; set; }
         /// <summary>Im Gästemodus sichtbar.</summary>
         [XmlAttribute, DefaultValue(false)] public bool ForGuests { get; set; }
+        /// <summary>Auch im Mini-Dock am Bildschirmrand.</summary>
+        [XmlAttribute, DefaultValue(false)] public bool Mini { get; set; }
         /// <summary>Server: "name:Port", dessen Erreichbarkeit das Dock anzeigt.</summary>
         [XmlAttribute] public string Check { get; set; }
         /// <summary>Server-Ansicht: Standort oder Kunde und eine Notiz (unverschlüsselt).</summary>

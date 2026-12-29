@@ -448,7 +448,8 @@ namespace GirAncora
             ShowAt(InitialCenter(atMouse), quiet);
         }
 
-        public void ShowDockAt(Point center) { if (DialogOpen || Visible) return; _visiting = true; ShowAt(center, false); _visiting = false; }
+        public void ShowDockAt(Point center, Rectangle beside = default) { if (DialogOpen || Visible) return; _visiting = true; _besideNext = beside; ShowAt(center, false); _visiting = false; }
+        private Rectangle _beside, _besideNext; // Mini-Dock, das frei bleiben soll
         private bool _visiting; // am Griff geöffnet: Der gewohnte Platz bleibt gemerkt
 
         private Point InitialCenter(bool atMouse)
@@ -550,6 +551,7 @@ namespace GirAncora
             _search = "";
             _hot = null; _hubHot = false;
             _center = _anchor = center;
+            _beside = _besideNext; _besideNext = Rectangle.Empty;
             _hideWhenDone = false;
             _searchMode = false;
             _byFinger = Touch.Finger;
@@ -571,12 +573,15 @@ namespace GirAncora
             StartAnimation();
         }
 
+        internal DateTime HiddenAt { get; private set; }
+
         public void HideDock()
         {
             _anim.Stop(); _watch.Stop();
             if (Visible && !_suspended) Sounds.Play(Sounds.Kind.Close, Design);
             PlayClosing();
             _suspended = false;
+            if (Visible) HiddenAt = DateTime.UtcNow;
             CancelDrag();
             _hint = null;
             Hide();
@@ -1052,7 +1057,7 @@ namespace GirAncora
             AccessibilityChanged();
 
             _center = _anchor;
-            Rectangle area = Screen.FromPoint(_center).WorkingArea;
+            Rectangle area = MiniDock.Leave(Screen.FromPoint(_center).WorkingArea, _beside);
             _dpi = _scale = Native.ScaleAt(_center) * (_byFinger ? Math.Max(100, Math.Min(250, S.TouchPercent)) / 100f : 1) * (States.LivingRoom ? 1.7f : 1); // für Finger auf Wunsch größer
             Size size = Size.Empty;
             Settings look = Labels == S.Labels ? S : S.WithLabels();
@@ -1067,7 +1072,7 @@ namespace GirAncora
                 _scale *= fit * 0.98f; // sehr volle Docks auf den Bildschirm verkleinern
             }
 
-            if (S.KeepOnScreen)
+            if (S.KeepOnScreen || !_beside.IsEmpty)
             {
                 // Die gerade Seite eines Halbkreises darf bis an den Bildschirmrand
                 RectangleF body = _layout.Body;
@@ -1141,6 +1146,7 @@ namespace GirAncora
 
         private void Navigate(DockItem folder)
         {
+            if (ComesOut) { _comeOutUntil = DateTime.MinValue; if (Slot != null) ShowDock(); else ShowDockAt(_comeOut, MiniDock.Area); if (!Visible) return; }
             _path.Add(folder);
             AfterNavigate();
         }
@@ -1376,6 +1382,7 @@ namespace GirAncora
 
         public void ShowHint(string text, double seconds = 1.8)
         {
+            if (ComesOut) { Quiet.Notice("GirAncora", text, null, true); return; } // aus dem Mini-Dock: Es gibt keine Mitte, in der etwas stehen könnte
             _hint = text;
             _hintUntil = DateTime.UtcNow.AddSeconds(seconds);
             Announce(text);
@@ -3554,6 +3561,7 @@ namespace GirAncora
             if (string.Equals(item.Target, Servers.Rdp, StringComparison.OrdinalIgnoreCase) && (item.Arguments ?? "").Contains("/v:")) AddRdpEntries(item);
             AddEntry(L.T("ItemRulesMenu"), () => EditItemRules(item), ItemRules.HasRules(item));
             if (ParentOf(item) is DockItem home && _config.Roots.Contains(home)) AddEntry(L.T("GuestAllow"), () => { item.ForGuests = !item.ForGuests; SaveConfig(); }, item.ForGuests);
+            if (MiniDock.Wanted && item.Kind != ItemKind.Gap && _config.Roots.Any(r => r.Children.Contains(item))) AddEntry(L.T("MiniShow"), () => { if (MiniDock.Toggle(_config, item)) SaveConfig(); else ShowHint(L.T("MiniFull", MiniDock.Most), 4); }, MiniDock.ItemsOf(_config).Contains(item));
             if (item.Kind == ItemKind.Group) AddEntry(L.T("LockGroup"), () => { if (item.Locked) Verify.Ask(this, L.T("LockOpen", item.Name), () => { item.Locked = false; SaveConfig(); Render(); }); else { item.Locked = true; SaveConfig(); Render(); } }, item.Locked);
             AddEntry(L.T("ChangeIcon"), () => ChangeIcon(item));
             if (item.Kind != ItemKind.Gap) AddEntry(L.T("IconMakerMenu"), () => RunDialog(() => { using (var form = new IconMakerForm(item.Name)) if (form.ShowDialog(Visible ? this : null) == DialogResult.OK && form.Result != null) { item.IconPath = form.Result; SaveConfig(); Rebuild(); StartAnimation(); } }));

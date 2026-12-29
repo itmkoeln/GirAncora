@@ -35,6 +35,8 @@ Il nome unisce *giro* e *ancora*: l'ancora a cui si aggancia un dock, ma anche Â
 
 Tutti i tasti si possono cambiare in **Impostazioni > Controlli > Scorciatoie**. Il dock si avvia con Windows, appare nell'ultima posizione e resta a scelta in primo piano oppure sullo sfondo, dietro le finestre e davanti al desktop. Si cambia con un clic destro o in **Controlli**.
 
+**Mini dock:** In **Impostazioni** > **Controlli** attivi un piccolo cerchio sul bordo dello schermo. Mostra fino a cinque icone e resta sempre visibile. Un clic al centro apre accanto il dock grande. Trascinalo per spostarlo, anche su un altro bordo o monitor. Con il clic destro scegli le icone.
+
 ## Cercare, calcolare, convertire
 
 La ricerca trova app e pagine delle impostazioni di Windows. Calcola (`12*7`, `200+10%`) e converte (`5 km in mi`, `20 usd in eur`).

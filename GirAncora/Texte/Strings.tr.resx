@@ -1803,4 +1803,10 @@
   <data name="WhyOrbit" xml:space="preserve"><value>Yalnızca görsel. Fareyi oynattığın anda simgeler durur.</value></data>
   <data name="WhyRatesCheck" xml:space="preserve"><value>Avrupa Merkez Bankası kurlarını günde bir kez indirir. Bu olmadan arama yalnızca ölçüleri çevirir, para birimlerini değil.</value></data>
   <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Kapalı: dock sen kapatana kadar açık kalır. Dosya sürüklemek için kullanışlıdır.</value></data>
+  <data name="MiniDock" xml:space="preserve"><value>Kenarda mini dock</value></data>
+  <data name="WhyMiniDock" xml:space="preserve"><value>En çok beş simgeli küçük bir daire ekranın kenarında durur. Ortası büyük dock'u açar. Taşımak için sürükle, simgeleri seçmek için sağ tıkla. Açtığında büyük dock bundan sonra kullanımdan sonra kapanır.</value></data>
+  <data name="MiniItems" xml:space="preserve"><value>Simge seç (en çok {0})</value></data>
+  <data name="MiniFull" xml:space="preserve"><value>Mini dock'ta yalnızca {0} simge için yer var.</value></data>
+  <data name="MiniHide" xml:space="preserve"><value>Mini dock'u gizle</value></data>
+  <data name="MiniShow" xml:space="preserve"><value>Mini dock'ta göster</value></data>
 </root>

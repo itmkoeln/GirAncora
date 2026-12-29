@@ -16,8 +16,16 @@ namespace GirAncora
         /// <summary>Finger und Stift; der Griff gilt nur für diesen PC.</summary>
         private void FillTouch(TableLayoutPanel t)
         {
-            Head(t, L.T("TouchHead"));
             LocalState local = LocalState.Current;
+            Combo(t, L.T("MiniDock"), local.Mini, v =>
+                {
+                    // Neu eingeschaltet: Das große Dock soll Platz machen, sonst hätte das kleine keinen Sinn. Danach frei einstellbar.
+                    if (local.Mini == EdgeMode.Off && (EdgeMode)v != EdgeMode.Off && Result.AlwaysOpen && Result.Layer == DockLayer.Front && !Policy.Current.IsLocked("HideOnFocusLoss") && !Policy.Current.IsLocked("HideAfterLaunch")) Result.AlwaysOpen = false;
+                    local.Mini = (EdgeMode)v; local.Save();
+                },
+                new[] { new Choice { Value = EdgeMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = EdgeMode.Left, Text = L.T("EdgeLeft") }, new Choice { Value = EdgeMode.Right, Text = L.T("EdgeRight") },
+                new Choice { Value = EdgeMode.Top, Text = L.T("EdgeTop") }, new Choice { Value = EdgeMode.Bottom, Text = L.T("EdgeBottom") } });
+            Head(t, L.T("TouchHead"));
             Combo(t, L.T("Grip"), local.Grip, v => { local.Grip = (EdgeMode)v; local.Save(); },
                 new[] { new Choice { Value = EdgeMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = EdgeMode.Left, Text = L.T("EdgeLeft") }, new Choice { Value = EdgeMode.Right, Text = L.T("EdgeRight") },
                 new Choice { Value = EdgeMode.Top, Text = L.T("EdgeTop") }, new Choice { Value = EdgeMode.Bottom, Text = L.T("EdgeBottom") } });

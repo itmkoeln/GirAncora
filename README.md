@@ -35,6 +35,8 @@ Der Name verbindet italienisch *giro* (Kreis) und *ancora* (Anker); „gira anco
 
 Alle Tasten lassen sich unter **Einstellungen > Bedienung > Tastenkürzel** ändern. Das Dock startet mit Windows, erscheint an seiner letzten Position und bleibt wahlweise im Vordergrund oder im Hintergrund, also hinter den Fenstern und vor dem Desktop. Umschalten per Rechtsklick oder unter **Bedienung**.
 
+**Mini-Dock:** Unter **Einstellungen** > **Bedienung** schaltest du einen kleinen Kreis am Bildschirmrand ein. Er zeigt bis zu fünf Symbole und bleibt immer zu sehen. Ein Klick auf seine Mitte öffnet das große Dock daneben. Ziehen verschiebt ihn, auch an einen anderen Rand oder Monitor. Mit der rechten Maustaste wählst du die Symbole.
+
 ## Suchen, rechnen, umrechnen
 
 Die Suche findet Apps und Seiten der Windows-Einstellungen. Sie rechnet (`12*7`, `200+10%`) und wandelt um (`5 km in mi`, `20 usd in eur`).

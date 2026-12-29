@@ -35,6 +35,8 @@ O nome junta as palavras italianas *giro* (círculo) e *ancora* (âncora); «gir
 
 Todas as teclas podem ser alteradas em **Definições > Controlos > Atalhos**. O dock inicia com o Windows, aparece na última posição e fica, à escolha, em primeiro plano ou no fundo, atrás das janelas e à frente do ambiente de trabalho. Altera-se com o botão direito ou em **Controlos**.
 
+**Mini dock:** Em **Definições** > **Controlos** você ativa um pequeno círculo na borda da tela. Ele mostra até cinco ícones e fica sempre visível. Um clique no centro abre o dock grande ao lado. Arraste para mover, também para outra borda ou outro monitor. Com o botão direito você escolhe os ícones.
+
 ## Procurar, calcular, converter
 
 A procura encontra aplicações e páginas das definições do Windows. Calcula (`12*7`, `200+10%`) e converte (`5 km in mi`, `20 usd in eur`).

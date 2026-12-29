@@ -35,6 +35,8 @@ The name combines the Italian words *giro* (circle) and *ancora* (anchor); “gi
 
 All keys can be changed under **Settings > Controls > Shortcuts**. The dock starts with Windows, appears at its last position and stays either in front of all windows or in the background, behind the windows and in front of the desktop. Switch with a right-click or under **Controls**.
 
+**Mini dock:** Under **Settings** > **Controls** you can turn on a small circle at the edge of the screen. It shows up to five icons and always stays visible. A click on its center opens the large dock next to it. Drag it to move it, also to another edge or monitor. Right-click to choose the icons.
+
 ## Search, calculate, convert
 
 Search finds apps and pages of Windows Settings. It calculates (`12*7`, `200+10%`) and converts (`5 km in mi`, `20 usd in eur`).

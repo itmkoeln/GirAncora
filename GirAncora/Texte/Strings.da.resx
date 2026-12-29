@@ -1803,4 +1803,10 @@
   <data name="WhyOrbit" xml:space="preserve"><value>Kun for udseendet. Så snart du bevæger musen, står ikonerne stille.</value></data>
   <data name="WhyRatesCheck" xml:space="preserve"><value>Henter Den Europæiske Centralbanks kurser én gang om dagen. Uden det omregner søgningen kun mål, ikke valuta.</value></data>
   <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Fra: docken forbliver åben, til du selv lukker den. Praktisk, når du vil trække filer ind.</value></data>
+  <data name="MiniDock" xml:space="preserve"><value>Minidock ved kanten</value></data>
+  <data name="WhyMiniDock" xml:space="preserve"><value>En lille cirkel med op til fem ikoner bliver ved skærmkanten. Midten åbner den store dock. Træk for at flytte, højreklik for at vælge ikoner. Når du slår den til, lukker den store dock efter brug.</value></data>
+  <data name="MiniItems" xml:space="preserve"><value>Vælg ikoner (højst {0})</value></data>
+  <data name="MiniFull" xml:space="preserve"><value>Minidocken har kun plads til {0} ikoner.</value></data>
+  <data name="MiniHide" xml:space="preserve"><value>Skjul minidocken</value></data>
+  <data name="MiniShow" xml:space="preserve"><value>Vis i minidocken</value></data>
 </root>

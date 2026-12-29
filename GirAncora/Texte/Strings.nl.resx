@@ -1803,4 +1803,10 @@
   <data name="WhyOrbit" xml:space="preserve"><value>Alleen voor het oog. Zodra je de muis beweegt, staan de pictogrammen stil.</value></data>
   <data name="WhyRatesCheck" xml:space="preserve"><value>Haalt één keer per dag de koersen van de Europese Centrale Bank op. Zonder rekent de zoekfunctie alleen maten om, geen valuta.</value></data>
   <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Uit: het dock blijft open tot je het zelf sluit. Handig om bestanden erin te slepen.</value></data>
+  <data name="MiniDock" xml:space="preserve"><value>Minidock aan de rand</value></data>
+  <data name="WhyMiniDock" xml:space="preserve"><value>Een kleine cirkel met maximaal vijf pictogrammen blijft aan de rand van het scherm. Het midden opent het grote dock. Slepen verplaatst hem, de rechtermuisknop kiest de pictogrammen. Als je het inschakelt, sluit het grote dock voortaan na gebruik.</value></data>
+  <data name="MiniItems" xml:space="preserve"><value>Pictogrammen kiezen (maximaal {0})</value></data>
+  <data name="MiniFull" xml:space="preserve"><value>In het minidock is maar plaats voor {0} pictogrammen.</value></data>
+  <data name="MiniHide" xml:space="preserve"><value>Minidock verbergen</value></data>
+  <data name="MiniShow" xml:space="preserve"><value>In het minidock tonen</value></data>
 </root>

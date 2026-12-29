@@ -1803,4 +1803,10 @@
   <data name="WhyOrbit" xml:space="preserve"><value>Only for looks. As soon as you move the mouse, the icons stand still.</value></data>
   <data name="WhyRatesCheck" xml:space="preserve"><value>Loads the European Central Bank rates once a day. Without it, search converts units only, not currencies.</value></data>
   <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Off: the dock stays open until you close it. Handy for dragging files into it.</value></data>
+  <data name="MiniDock" xml:space="preserve"><value>Mini dock at the edge</value></data>
+  <data name="WhyMiniDock" xml:space="preserve"><value>A small circle with up to five icons stays at the edge of the screen. Its center opens the large dock. Drag to move it, right-click to choose the icons. When you turn it on, the large dock closes after use from then on.</value></data>
+  <data name="MiniItems" xml:space="preserve"><value>Choose icons (at most {0})</value></data>
+  <data name="MiniFull" xml:space="preserve"><value>The mini dock only has room for {0} icons.</value></data>
+  <data name="MiniHide" xml:space="preserve"><value>Hide mini dock</value></data>
+  <data name="MiniShow" xml:space="preserve"><value>Show in mini dock</value></data>
 </root>

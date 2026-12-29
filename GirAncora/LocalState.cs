@@ -20,6 +20,10 @@ namespace GirAncora
         /// <summary>Griff am Bildschirmrand und seine Stelle entlang des Rands, 0 bis 1. Je PC, denn nur das Tablet braucht ihn.</summary>
         public EdgeMode Grip { get; set; }
         public double GripAt { get; set; } = 0.5;
+        /// <summary>Mini-Dock: Rand, Stelle entlang des Rands (0 bis 1) und Monitor. Je PC.</summary>
+        public EdgeMode Mini { get; set; }
+        public double MiniAt { get; set; } = 0.5;
+        public string MiniScreen { get; set; }
         /// <summary>Docks auf mehreren Monitoren.</summary>
         public MonitorMode Monitors { get; set; }
         public System.Collections.Generic.List<MonitorDock> MonitorDocks { get; set; } = new System.Collections.Generic.List<MonitorDock>();

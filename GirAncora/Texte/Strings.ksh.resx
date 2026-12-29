@@ -1803,4 +1803,10 @@
   <data name="WhyOrbit" xml:space="preserve"><value>Nor för et Uussinn. Wann do de Muus beweechs, stonn de Symbole still.</value></data>
   <data name="WhyRatesCheck" xml:space="preserve"><value>Hollt eimol am Dach de Kurse vun der Europäische Zentralbank. Ohne dat rechnet de Söök nor Moße öm, kei Währunge.</value></data>
   <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Us: Et Dock bliev op, bes do et selver zomähs. Praktesch, för Dateie erenzotrecke.</value></data>
+  <data name="MiniDock" xml:space="preserve"><value>Mini-Dock am Rand</value></data>
+  <data name="WhyMiniDock" xml:space="preserve"><value>Ene kleine Kreis met bes zo fünf Symbole bliev am Rand vum Beldscherm lijje. De Medde mäht et jroße Dock op. Trecke verschiev en, de räächte Muustaas wählt de Symbole us. Wann do en aanmähs, jeiht et jroße Dock noh dem Bruche zo.</value></data>
+  <data name="MiniItems" xml:space="preserve"><value>Symbole ussöke (hüchstens {0})</value></data>
+  <data name="MiniFull" xml:space="preserve"><value>Em Mini-Dock es nor Plaatz för {0} Symbole.</value></data>
+  <data name="MiniHide" xml:space="preserve"><value>Mini-Dock usblende</value></data>
+  <data name="MiniShow" xml:space="preserve"><value>Em Mini-Dock zeije</value></data>
 </root>

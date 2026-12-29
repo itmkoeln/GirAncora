@@ -329,11 +329,11 @@ namespace GirAncora
         }
 
         /// <summary>Griff am Rand: Das Dock kommt dort heraus. Liegt es offen, geht es zu oder nach vorn.</summary>
-        public void OpenAt(Point at)
+        public void OpenAt(Point at, Rectangle beside = default)
         {
             DockForm target = _docks.FirstOrDefault(d => d.Home.Bounds.Contains(at)) ?? Main;
             if (target.Slot != null || target.Visible) { if (_config.Settings.AlwaysOpen && _config.Settings.Layer == DockLayer.Front && target.Visible) target.BringToFront(); else target.Toggle(); return; }
-            target.ShowDockAt(at);
+            target.ShowDockAt(at, beside);
         }
 
         public void ShowAll(bool quiet = false)

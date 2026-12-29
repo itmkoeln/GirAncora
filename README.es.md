@@ -35,6 +35,8 @@ El nombre une las palabras italianas *giro* (círculo) y *ancora* (ancla); «gir
 
 Todas las teclas se pueden cambiar en **Configuración > Control > Atajos**. El dock se inicia con Windows, aparece en su última posición y permanece, a elección, en primer plano o al fondo, detrás de las ventanas y delante del escritorio. Se cambia con un clic derecho o en **Control**.
 
+**Mini dock:** En **Configuración** > **Control** activas un pequeño círculo en el borde de la pantalla. Muestra hasta cinco iconos y siempre está visible. Un clic en su centro abre al lado el dock grande. Arrástralo para moverlo, también a otro borde o monitor. Con el botón derecho eliges los iconos.
+
 ## Buscar, calcular, convertir
 
 La búsqueda encuentra aplicaciones y páginas de la configuración de Windows. Calcula (`12*7`, `200+10%`) y convierte (`5 km in mi`, `20 usd in eur`).
