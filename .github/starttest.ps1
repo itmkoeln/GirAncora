@@ -509,7 +509,7 @@ Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 Lokal '<AutoRules><AutoRule Name="Regeltest" Do="Sequence" What="abl1"><When Kind="FileExists" Value="C:\gibtsnicht" /><When Kind="FileExists" Value="C:\Windows" Join="Or" /></AutoRule><AutoRule Name="Nie" Do="Sequence" What="abl1"><When Kind="FileExists" Value="C:\Windows" /><When Kind="FileExists" Value="C:\gibtsnicht" Join="And" /></AutoRule></AutoRules>'
 $misch = (Seite 'nein' 'Nein' '' '<DockRule Kind="FileExists" Value="C:\Windows" /><DockRule Kind="FileExists" Value="C:\gibtsnicht" Join="And" />' $notiz) + (Seite 'ja' 'Ja' '' '<DockRule Kind="FileExists" Value="C:\gibtsnicht" /><DockRule Kind="FileExists" Value="C:\Windows" Join="And" /><DockRule Kind="Monitors" Value="1" Join="Or" />' $notiz)
 Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language><OwnNotices>true</OwnNotices></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$($ablauf.Replace('Name="Ablauftest"', 'Name="Ablauftest" Uid="abl1"'))</Children></Root><Docks>$misch</Docks></GirAncora>" -Encoding utf8
-Starten; Start-Sleep 6; DockIst 'ja' 'Bedingungen mit und/oder'
+Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 8; DockIst 'ja' 'Bedingungen mit und/oder'
 $toast = [IntPtr]::Zero; foreach ($i in 1..10) { $toast = [Test.Maus]::FindWindow([NullString]::Value, 'Regeltest'); if ($toast -ne [IntPtr]::Zero) { break }; Start-Sleep 1 }
 Bild 'regel-1-vorschlag'; InsLog 'regel-1-vorschlag'
 if ($toast -eq [IntPtr]::Zero) { Mangel 'Die Regel schlägt den Ablauf nicht vor.' } else {
@@ -530,9 +530,9 @@ Set-Content (Join-Path $pdaten 'privat1\Data\GirAncora.xml') '<GirAncora><Settin
 Set-Content (Join-Path $lokal 'Profiles.xml') "<Profiles Active=`"`"><Profile Id=`"`" Name=`"Arbeit`" /><Profile Id=`"privat1`" Name=`"Privat`"><When Kind=`"FileExists`" Value=`"$merker`" /></Profile></Profiles>" -Encoding utf8
 $bald = (Get-Date).ToUniversalTime().AddHours(5).ToString('yyyy-MM-ddTHH:mm:ssZ'); Lokal "<Alarms><Alarm Due=`"$bald`" Text=`"Umzug`" /></Alarms>"
 Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Nur Arbeit"><Target>Timer</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
-function DockNamen { $h = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'); if ($h -eq [IntPtr]::Zero) { return @() }; @([Windows.Automation.AutomationElement]::FromHandle($h).FindAll('Children', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }) }
+function DockNamen { $h = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'); if ($h -eq [IntPtr]::Zero) { return @() }; try { @([Windows.Automation.AutomationElement]::FromHandle($h).FindAll('Children', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }) } catch { @() } } # beim Wechsel geht das Fenster gerade zu
 function WarteDock($name) { foreach ($i in 1..40) { Start-Sleep 1; if ((DockNamen) -contains $name) { return $true } }; $false }
-Starten; if (-not (WarteDock 'Nur Arbeit')) { Mangel 'Das erste Profil zeigt nicht das bisherige Dock.' }
+Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; if (-not (WarteDock 'Nur Arbeit')) { Mangel 'Das erste Profil zeigt nicht das bisherige Dock.' }
 Start-Sleep 8; Set-Content $merker 'da'
 if (-not (WarteDock 'Nur privat')) { Mangel "Kein Wechsel in das andere Profil: $((DockNamen) -join ', ')" } else { Write-Host 'OK: Profil wechselt von selbst' }
 Bild 'profil-1-privat'; InsLog 'profil-1-privat'
@@ -547,7 +547,7 @@ Remove-Item $pdaten, (Join-Path $lokal 'Profiles.xml*') -Recurse -Force -ErrorAc
 Set-Content (Join-Path $pdaten 'privat1\Local\Local.xml') $fertig -Encoding utf8
 Set-Content (Join-Path $pdaten 'privat1\Data\GirAncora.xml') '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Streng geheim"><Target>Notes</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
 Set-Content (Join-Path $lokal 'Profiles.xml') '<Profiles Active="privat1"><Profile Id="" Name="Arbeit" /><Profile Id="privat1" Name="Privat" /></Profiles>' -Encoding utf8
-function Ueberall($name) { [Windows.Automation.AutomationElement]::RootElement.FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, $name)) }
+function Ueberall($name) { try { [Windows.Automation.AutomationElement]::RootElement.FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, $name)) } catch { } }
 function Drauf($k) { $r = $k.Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep -Milliseconds 300; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2 }
 $box = Join-Path $pdaten 'privat1.dock'; $offen = Join-Path $pdaten 'privat1'; $zu = (Text 'de' 'ProfileLocked') -f 'Privat'
 Starten; WarteDock 'Streng geheim' | Out-Null; Menue; $m = Ueberall (Text 'de' 'Profiles'); if ($m) { Drauf $m; $m = Ueberall (Text 'de' 'ProfilesEdit'); if ($m) { Drauf $m } }
