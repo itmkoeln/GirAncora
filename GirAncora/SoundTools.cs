@@ -149,7 +149,26 @@ namespace GirAncora
             });
         }
 
+        /// <summary>Schaltet das Ausgabegerät stumm, egal wie es vorher stand.</summary>
+        public static void Silence()
+        {
+            Use(all =>
+            {
+                IMMDevice device = null; object volume = null;
+                try
+                {
+                    if (all.GetDefaultAudioEndpoint(0, 1, out device) != 0) return false;
+                    Guid iid = typeof(IAudioEndpointVolume).GUID, none = Guid.Empty;
+                    return device.Activate(ref iid, 23, IntPtr.Zero, out volume) == 0 && ((IAudioEndpointVolume)volume).SetMute(true, ref none) >= 0;
+                }
+                finally { Free(volume, device); }
+            }, false);
+        }
+
         // ------------------------------------------------------------------ Schnittstellen
+
+        [ComImport, Guid("5CDF2C82-841E-4546-9722-0CF74078229A"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IAudioEndpointVolume { void A(); void B(); void C(); void D(); void E(); void F(); void G(); void H(); void I(); void J(); void K(); [PreserveSig] int SetMute([MarshalAs(UnmanagedType.Bool)] bool mute, ref Guid context); }
 
         [StructLayout(LayoutKind.Sequential)] private struct PropertyKey { public Guid Id; public int Number; }
         [StructLayout(LayoutKind.Explicit, Size = 24)] private struct PropVariant { [FieldOffset(0)] public short Type; [FieldOffset(8)] public IntPtr Value; }

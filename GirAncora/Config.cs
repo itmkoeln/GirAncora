@@ -41,6 +41,10 @@ namespace GirAncora
         /// <summary>Eigenes Symbol: Bilddatei oder "datei.exe,Index".</summary>
         public string IconPath { get; set; }
         [DefaultValue(false)] public bool RunAsAdmin { get; set; }
+        /// <summary>Gruppe: öffnet sich erst nach Windows Hello oder Kennwort.</summary>
+        [XmlAttribute, DefaultValue(false)] public bool Locked { get; set; }
+        /// <summary>Im Gästemodus sichtbar.</summary>
+        [XmlAttribute, DefaultValue(false)] public bool ForGuests { get; set; }
         /// <summary>Server: "name:Port", dessen Erreichbarkeit das Dock anzeigt.</summary>
         [XmlAttribute] public string Check { get; set; }
         /// <summary>Server-Ansicht: Standort oder Kunde und eine Notiz (unverschlüsselt).</summary>
@@ -103,6 +107,12 @@ namespace GirAncora
         public string Language { get; set; } = "";
 
         public DockShape Shape { get; set; } = DockShape.Circle;
+        /// <summary>Rechte Maustaste aus der Mitte zu einem Symbol ziehen startet es.</summary>
+        public bool FlickLaunch { get; set; }
+        /// <summary>Ruht die Maus so viele Zehntelsekunden auf einem Symbol, gilt das als Klick; 0 = aus.</summary>
+        public int DwellClick { get; set; }
+        /// <summary>Dock und Symbole lassen sich nicht mehr versehentlich verschieben.</summary>
+        public bool DockLocked { get; set; }
         public int IconSize { get; set; } = 56;
         public int InnerRadius { get; set; } = 120;
         public int IconSpacing { get; set; } = 18;

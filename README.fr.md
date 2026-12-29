@@ -130,6 +130,12 @@ Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, pui
 
 **Journée et quotidien :** L’**aperçu du jour** montre météo, rendez-vous et tâches, si vous le souhaitez dès la première connexion. **Anneau du jour** et **bilan de la semaine** montrent ce qui fut et ce qui vient. **Habitudes** compte les jours d’affilée ; **fin de journée** et **boire** vous préviennent. **Échéances et reçus** garde contrats et garanties avec leur reçu, **colis** ouvre le suivi. S’y ajoutent **fiches**, **budget**, **temps d’étude**, **liste de courses**, **calendrier de l’Avent** et **entretien de la batterie**. Ces données restent sur votre PC ; seule la liste de courses suit vos tâches.
 
+**Présenter et commander :** Le **mode présentation** masque rendez-vous, tâches, notes et avis. Il va de pair avec **Afficher les touches** (uniquement les combinaisons, jamais le texte saisi), **Dessiner à l’écran**, **Projecteur**, **Mettre le pointeur en valeur** et **Grand compte à rebours**. L’anneau **Interrupteurs** bascule le mode sombre, garder éveillé et plus, **Caractères spéciaux** copie d’un clic et le **Bouton d’urgence** range tout et verrouille le PC.
+
+**Mode invité et groupes verrouillés :** Clic droit sur une icône, **Afficher en mode invité** ; ce mode ne montre qu’elles. Un groupe avec **Verrouiller le groupe** ne s’ouvre qu’après Windows Hello ou votre mot de passe Windows. Les deux écartent les curieux, mais ne chiffrent rien.
+
+**Commandes plus simples :** Sous **Paramètres > Utilisation**, **Avancé**, lancez les icônes en glissant du centre avec le bouton droit ou en restant dessus, et verrouillez le dock contre les déplacements accidentels.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

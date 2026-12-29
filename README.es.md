@@ -132,6 +132,12 @@ Para archivos están la **Bandeja** (arrastra archivos y carpetas a ella y luego
 
 **Día a día:** El **resumen del día** muestra tiempo, citas y tareas, si quieres al iniciar sesión por primera vez. **Anillo del día** y **resumen de la semana** muestran lo que fue y lo que viene. **Hábitos** cuenta días seguidos; **fin de jornada** y **beber agua** te avisan. **Plazos y recibos** guarda contratos y garantías con su recibo, **paquetes** abre el seguimiento. Además: **tarjetas**, **presupuesto**, **tiempo de estudio**, **lista de la compra**, **calendario de Adviento** y **cuidado de la batería**. Los datos quedan en tu PC; solo la lista de la compra viaja con tus tareas.
 
+**Presentar y manejar:** El **modo presentación** oculta citas, tareas, notas y avisos. Combina con **Mostrar teclas** (solo combinaciones, nunca texto escrito), **Dibujar en la pantalla**, **Foco**, **Resaltar el puntero** y **Cuenta atrás grande**. El anillo **Interruptores** cambia el modo oscuro, mantener despierto y más; **Caracteres especiales** copia con un clic y el **Botón de emergencia** lo quita todo y bloquea el PC.
+
+**Modo invitado y grupos bloqueados:** Clic derecho en un icono, **Mostrar en modo invitado**; en ese modo solo se ven esos. Un grupo con **Bloquear grupo** se abre solo tras Windows Hello o tu contraseña de Windows. Ambos evitan clics curiosos, pero no cifran nada.
+
+**Manejo más cómodo:** En **Configuración > Control**, **Avanzado**, inicias iconos arrastrando con el botón derecho desde el centro o dejando quieto el puntero, y bloqueas el dock contra movimientos accidentales.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.

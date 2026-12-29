@@ -1410,6 +1410,40 @@
   <data name="BatteryCareLow" xml:space="preserve"><value>Yalnızca %{0} kaldı, şarj et.</value></data>
   <data name="BatteryCareReport" xml:space="preserve"><value>Windows raporunu aç</value></data>
   <data name="BatteryCareNone" xml:space="preserve"><value>Bu bilgisayarda pil yok.</value></data>
+  <data name="GroupPresent" xml:space="preserve"><value>Sunum ve kullanım</value></data>
+  <data name="FeaturePresent" xml:space="preserve"><value>Sunum ve kullanım (sunum modu, çizim, spot ışığı, anahtarlar ve dahası)</value></data>
+  <data name="Presenting" xml:space="preserve"><value>Sunum modu</value></data>
+  <data name="PresentingOn" xml:space="preserve"><value>Randevular, görevler, notlar ve bildirimler gizli.</value></data>
+  <data name="PresentingOff" xml:space="preserve"><value>Her şey yeniden görünür.</value></data>
+  <data name="ShowKeys" xml:space="preserve"><value>Tuşları göster</value></data>
+  <data name="ShowKeysOn" xml:space="preserve"><value>Yalnızca tuş bileşimleri görünür, yazılan metin asla.</value></data>
+  <data name="Sketch" xml:space="preserve"><value>Ekrana çiz</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>Çizmek için sürükle, Shift ile ok olur. 1–5 renk, + ve - kalınlık, Geri tuşu son çizgiyi siler, Ctrl+C kopyalar, Esc bitirir</value></data>
+  <data name="Spotlight" xml:space="preserve"><value>Spot ışığı</value></data>
+  <data name="PointerHalo" xml:space="preserve"><value>İmleci vurgula</value></data>
+  <data name="BigCountdown" xml:space="preserve"><value>Büyük geri sayım</value></data>
+  <data name="BigCountdownText" xml:space="preserve"><value>Altındaki metin, örn. “Birazdan devam”</value></data>
+  <data name="Signs" xml:space="preserve"><value>Özel karakterler</value></data>
+  <data name="SignsHint" xml:space="preserve"><value>Boşluk veya satırla ayrılır. Halkada bir tık kopyalar.</value></data>
+  <data name="Switches" xml:space="preserve"><value>Anahtarlar</value></data>
+  <data name="SwitchDark" xml:space="preserve"><value>Windows koyu modu</value></data>
+  <data name="SwitchAwake" xml:space="preserve"><value>Bilgisayarı uyanık tut</value></data>
+  <data name="SwitchCaps" xml:space="preserve"><value>Caps Lock’u bildir</value></data>
+  <data name="CapsOn" xml:space="preserve"><value>Caps Lock açık</value></data>
+  <data name="CapsOff" xml:space="preserve"><value>Caps Lock kapalı</value></data>
+  <data name="Panic" xml:space="preserve"><value>Acil düğmesi</value></data>
+  <data name="GuestMode" xml:space="preserve"><value>Misafir modu</value></data>
+  <data name="GuestNone" xml:space="preserve"><value>Önce simgelere izin ver: simgeye sağ tık, “Misafir modunda göster”.</value></data>
+  <data name="GuestAllow" xml:space="preserve"><value>Misafir modunda göster</value></data>
+  <data name="GuestEnter" xml:space="preserve"><value>Misafir modunu aç</value></data>
+  <data name="GuestLeave" xml:space="preserve"><value>Misafir modundan çık</value></data>
+  <data name="GuestOn" xml:space="preserve"><value>Misafir modu açık</value></data>
+  <data name="GuestOff" xml:space="preserve"><value>Misafir modu kapalı</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Grubu kilitle</value></data>
+  <data name="LockOpen" xml:space="preserve"><value>“{0}” grubunu aç</value></data>
+  <data name="DockLocked" xml:space="preserve"><value>Dock’u kilitle: yanlışlıkla bir şey kaymasın</value></data>
+  <data name="FlickLaunch" xml:space="preserve"><value>Sağ düğmeyi ortadan simgeye sürüklemek onu başlatır</value></data>
+  <data name="DwellClick" xml:space="preserve"><value>Bekleme tıklaması, saniyenin onda biri (0 = kapalı)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

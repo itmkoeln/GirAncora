@@ -39,7 +39,7 @@ namespace GirAncora
             if (Gadgets.Of(item.Target) is Gadget gadget && gadget.Ring != null)
             {
                 if (gadget.Ready?.Invoke() == false) { RunDialog(gadget.Setup); if (gadget.Ready() == false) return true; }
-                ReadRing(gadget.Ring, found => { if (found.Count == 0) ShowHint(gadget.Empty?.Invoke() ?? L.T("RingEmpty"), 5); else ShowList(item.Name, found, gadget.Action); });
+                ReadRing(gadget.Ring, found => { if (found.Count == 0) Helpers.Say(gadget.Empty?.Invoke() ?? L.T("RingEmpty"), 5); else ShowList(item.Name, found, gadget.Action); });
                 return true;
             }
             switch (item.Target)

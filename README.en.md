@@ -132,6 +132,12 @@ For files there are the **Shelf** (drag files and folders onto it and later drag
 
 **Day and everyday:** The **day overview** shows weather, appointments and tasks, by itself at the first sign-in if you like. **Day ring** and **week in review** show what was and what is coming. **Habits** counts days in a row, **end of work** and **drink water** remind you. **Deadlines and receipts** keeps contracts and warranties with their receipt, **parcels** opens the tracking page. There are also **flashcards**, a **household budget**, **study time**, a **shopping list**, an **advent calendar** and **battery care**. This data stays on your PC; only the shopping list travels with your tasks.
 
+**Presenting and controls:** **Presentation mode** hides appointments, tasks, notes and notices. It goes with **Show keys** (only key combinations, never typed text), **Draw on the screen**, **Spotlight**, **Highlight the pointer** and **Big countdown**. The **Switches** ring flips dark mode, keep awake and more, **Special characters** copies with a click, and the **Panic button** clears everything away and locks the PC.
+
+**Guest mode and locked groups:** Right-click an icon, **Show in guest mode**; in guest mode only these are visible. A group with **Lock group** opens only after Windows Hello or your Windows password. Both keep curious clicks away but encrypt nothing.
+
+**Easier control:** Under **Settings > Controls**, **Advanced**, you start icons by dragging with the right button from the center or by simply resting on them, and lock the dock against accidental moves.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

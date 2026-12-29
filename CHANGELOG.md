@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.47.0 (2026-12-29, intern)
+
+- Vorführmodus, Tasten zeigen, Zeichnen, Scheinwerfer, Mauszeiger hervorheben, großer Countdown, Sonderzeichen, Schalter-Ring und Notfall-Knopf / Presentation mode, show keys, drawing, spotlight, highlighted pointer, big countdown, special characters, switches ring and panic button
+- Gästemodus und gesperrte Gruppen mit Windows Hello oder Windows-Kennwort / Guest mode and locked groups with Windows Hello or Windows password
+- Mausgeste aus der Mitte, Verweilklick und gesperrtes Dock / Mouse gesture from the center, dwell click and locked dock
+
 ## 1.46.0 (2026-12-29, intern)
 
 - Vierzehn Helfer für Tag und Alltag, darunter Tagesübersicht, Gewohnheiten, Feierabend, Fristen und Belege, Pakete, Karteikarten, Haushaltsplan, Lernzeit, Einkaufsliste und Adventskalender / Fourteen tools for day and everyday, including day overview, habits, end of work, deadlines and receipts, parcels, flashcards, household budget, study time, shopping list and advent calendar

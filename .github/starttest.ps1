@@ -1173,6 +1173,20 @@ Lokal "<GadgetNotes><GadgetNote Key=`"Habits`">Spazieren</GadgetNote><GadgetNote
 Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$neu</Children></Root></GirAncora>" -Encoding utf8
 foreach ($h in $werk) { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 1; Pruefen "alltag-$h"; InsLog "alltag-$h"; if ($h -in 'Parcels', 'Shopping') { $n = Hier; Write-Host "$h`: $($n -join ' | ')"; if (-not ($n -match 'Schuhe|Hinzuf')) { Mangel "Der Ring $h ist leer." } }; Beenden }
 
+# Vorführen, Gästemodus, gesperrte Gruppe, Verweilklick
+$werk = 'Presenting', 'ShowKeys', 'Sketch', 'Spotlight', 'PointerHalo', 'BigCountdown', 'Signs', 'Switches', 'GuestMode'
+$neu = ($werk | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join ''
+Lokal ''; Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$neu</Children></Root></GirAncora>" -Encoding utf8
+foreach ($h in $werk) { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 1; Pruefen "vorfuehren-$h"; InsLog "vorfuehren-$h"; Beenden }
+Lokal '<GadgetNotes><GadgetNote Key="Guest">1</GadgetNote></GadgetNotes>'
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="Shortcut" Name="Erlaubt" ForGuests="true"><Target>notepad.exe</Target></DockItem><DockItem Kind="Shortcut" Name="Geheim"><Target>cmd.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; $n = Hier; if ($n -notcontains 'Erlaubt' -or $n -contains 'Geheim') { Mangel "Der Gästemodus zeigt das Falsche: $($n -join ' | ')" } else { Write-Host 'OK: Gästemodus' }; Pruefen 'gast'; InsLog 'gast'; Beenden
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><DwellClick>8</DwellClick></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="Group" Name="Tresor" Locked="true"><Children><DockItem Kind="Shortcut" Name="Drinnen"><Target>notepad.exe</Target></DockItem></Children></DockItem><DockItem Kind="Group" Name="Offen"><Children><DockItem Kind="Shortcut" Name="Innen"><Target>notepad.exe</Target></DockItem></Children></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Hier | Out-Null; $r = (Eintrag 'Offen').Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2) - 3, [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep -Milliseconds 300; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep 2
+$n = Hier; if ($n -notcontains 'Innen') { Bild 'verweilen'; InsLog 'verweilen'; Mangel "Der Verweilklick öffnet nichts: $($n -join ' | ')" } else { Write-Host 'OK: Verweilklick' }; Beenden
+(Get-Content $datei -Raw) -replace '<DwellClick>8</DwellClick>', '' | Set-Content $datei -Encoding utf8
+Starten; Hier | Out-Null; Druecken 'Tresor'; Start-Sleep 3; $n = Hier; Bild 'tresor'; InsLog 'tresor'; if ($n -contains 'Drinnen') { Mangel 'Die gesperrte Gruppe geht ohne Bestätigung auf.' } else { Write-Host 'OK: gesperrte Gruppe' }; Beenden
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

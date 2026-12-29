@@ -1410,6 +1410,40 @@
   <data name="BatteryCareLow" xml:space="preserve"><value>Plus que {0} %, pensez à charger.</value></data>
   <data name="BatteryCareReport" xml:space="preserve"><value>Ouvrir le rapport de Windows</value></data>
   <data name="BatteryCareNone" xml:space="preserve"><value>Ce PC n’a pas de batterie.</value></data>
+  <data name="GroupPresent" xml:space="preserve"><value>Présenter et commander</value></data>
+  <data name="FeaturePresent" xml:space="preserve"><value>Présenter et commander (mode présentation, dessin, projecteur, interrupteurs et plus)</value></data>
+  <data name="Presenting" xml:space="preserve"><value>Mode présentation</value></data>
+  <data name="PresentingOn" xml:space="preserve"><value>Rendez-vous, tâches, notes et avis sont masqués.</value></data>
+  <data name="PresentingOff" xml:space="preserve"><value>Tout est de nouveau visible.</value></data>
+  <data name="ShowKeys" xml:space="preserve"><value>Afficher les touches</value></data>
+  <data name="ShowKeysOn" xml:space="preserve"><value>Seules les combinaisons de touches s’affichent, jamais le texte saisi.</value></data>
+  <data name="Sketch" xml:space="preserve"><value>Dessiner à l’écran</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>Glissez pour dessiner, avec Maj c’est une flèche. 1–5 couleur, + et - épaisseur, Retour arrière efface le dernier trait, Ctrl+C copie, Échap quitte</value></data>
+  <data name="Spotlight" xml:space="preserve"><value>Projecteur</value></data>
+  <data name="PointerHalo" xml:space="preserve"><value>Mettre le pointeur en valeur</value></data>
+  <data name="BigCountdown" xml:space="preserve"><value>Grand compte à rebours</value></data>
+  <data name="BigCountdownText" xml:space="preserve"><value>Texte dessous, p. ex. « On reprend bientôt »</value></data>
+  <data name="Signs" xml:space="preserve"><value>Caractères spéciaux</value></data>
+  <data name="SignsHint" xml:space="preserve"><value>Séparés par des espaces ou des lignes. Un clic dans l’anneau copie.</value></data>
+  <data name="Switches" xml:space="preserve"><value>Interrupteurs</value></data>
+  <data name="SwitchDark" xml:space="preserve"><value>Mode sombre de Windows</value></data>
+  <data name="SwitchAwake" xml:space="preserve"><value>Garder le PC éveillé</value></data>
+  <data name="SwitchCaps" xml:space="preserve"><value>Signaler Verr. Maj</value></data>
+  <data name="CapsOn" xml:space="preserve"><value>Verr. Maj activée</value></data>
+  <data name="CapsOff" xml:space="preserve"><value>Verr. Maj désactivée</value></data>
+  <data name="Panic" xml:space="preserve"><value>Bouton d’urgence</value></data>
+  <data name="GuestMode" xml:space="preserve"><value>Mode invité</value></data>
+  <data name="GuestNone" xml:space="preserve"><value>Autorisez d’abord des icônes : clic droit sur une icône, « Afficher en mode invité ».</value></data>
+  <data name="GuestAllow" xml:space="preserve"><value>Afficher en mode invité</value></data>
+  <data name="GuestEnter" xml:space="preserve"><value>Activer le mode invité</value></data>
+  <data name="GuestLeave" xml:space="preserve"><value>Quitter le mode invité</value></data>
+  <data name="GuestOn" xml:space="preserve"><value>Mode invité activé</value></data>
+  <data name="GuestOff" xml:space="preserve"><value>Mode invité désactivé</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Verrouiller le groupe</value></data>
+  <data name="LockOpen" xml:space="preserve"><value>Ouvrir le groupe « {0} »</value></data>
+  <data name="DockLocked" xml:space="preserve"><value>Verrouiller le dock : rien ne bouge par erreur</value></data>
+  <data name="FlickLaunch" xml:space="preserve"><value>Glisser le bouton droit du centre vers une icône la lance</value></data>
+  <data name="DwellClick" xml:space="preserve"><value>Clic par maintien après dixièmes (0 = non)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorateur de fichiers</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc-notes</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculatrice</value></data>

@@ -1410,6 +1410,40 @@
   <data name="BatteryCareLow" xml:space="preserve"><value>Só {0} %, convém carregar.</value></data>
   <data name="BatteryCareReport" xml:space="preserve"><value>Abrir o relatório do Windows</value></data>
   <data name="BatteryCareNone" xml:space="preserve"><value>Este PC não tem bateria.</value></data>
+  <data name="GroupPresent" xml:space="preserve"><value>Apresentar e controlar</value></data>
+  <data name="FeaturePresent" xml:space="preserve"><value>Apresentar e controlar (modo de apresentação, desenho, foco, interruptores e mais)</value></data>
+  <data name="Presenting" xml:space="preserve"><value>Modo de apresentação</value></data>
+  <data name="PresentingOn" xml:space="preserve"><value>Compromissos, tarefas, notas e avisos estão ocultos.</value></data>
+  <data name="PresentingOff" xml:space="preserve"><value>Tudo está novamente visível.</value></data>
+  <data name="ShowKeys" xml:space="preserve"><value>Mostrar teclas</value></data>
+  <data name="ShowKeysOn" xml:space="preserve"><value>Só aparecem combinações de teclas, nunca texto escrito.</value></data>
+  <data name="Sketch" xml:space="preserve"><value>Desenhar no ecrã</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>Arraste para desenhar, com Shift é uma seta. 1–5 cor, + e - espessura, Retrocesso apaga o último traço, Ctrl+C copia, Esc termina</value></data>
+  <data name="Spotlight" xml:space="preserve"><value>Foco</value></data>
+  <data name="PointerHalo" xml:space="preserve"><value>Realçar o ponteiro</value></data>
+  <data name="BigCountdown" xml:space="preserve"><value>Contagem decrescente grande</value></data>
+  <data name="BigCountdownText" xml:space="preserve"><value>Texto por baixo, p. ex. «Voltamos já»</value></data>
+  <data name="Signs" xml:space="preserve"><value>Caracteres especiais</value></data>
+  <data name="SignsHint" xml:space="preserve"><value>Separados por espaços ou linhas. Um clique no anel copia.</value></data>
+  <data name="Switches" xml:space="preserve"><value>Interruptores</value></data>
+  <data name="SwitchDark" xml:space="preserve"><value>Modo escuro do Windows</value></data>
+  <data name="SwitchAwake" xml:space="preserve"><value>Manter o PC acordado</value></data>
+  <data name="SwitchCaps" xml:space="preserve"><value>Avisar do Caps Lock</value></data>
+  <data name="CapsOn" xml:space="preserve"><value>Caps Lock ligado</value></data>
+  <data name="CapsOff" xml:space="preserve"><value>Caps Lock desligado</value></data>
+  <data name="Panic" xml:space="preserve"><value>Botão de emergência</value></data>
+  <data name="GuestMode" xml:space="preserve"><value>Modo de convidado</value></data>
+  <data name="GuestNone" xml:space="preserve"><value>Primeiro autorize ícones: clique direito num ícone, «Mostrar no modo de convidado».</value></data>
+  <data name="GuestAllow" xml:space="preserve"><value>Mostrar no modo de convidado</value></data>
+  <data name="GuestEnter" xml:space="preserve"><value>Ativar o modo de convidado</value></data>
+  <data name="GuestLeave" xml:space="preserve"><value>Sair do modo de convidado</value></data>
+  <data name="GuestOn" xml:space="preserve"><value>Modo de convidado ativado</value></data>
+  <data name="GuestOff" xml:space="preserve"><value>Modo de convidado desativado</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Bloquear grupo</value></data>
+  <data name="LockOpen" xml:space="preserve"><value>Abrir o grupo «{0}»</value></data>
+  <data name="DockLocked" xml:space="preserve"><value>Bloquear o dock: nada se move por engano</value></data>
+  <data name="FlickLaunch" xml:space="preserve"><value>Arrastar o botão direito do centro para um ícone inicia-o</value></data>
+  <data name="DwellClick" xml:space="preserve"><value>Clique por permanência após décimos (0 = não)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

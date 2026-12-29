@@ -239,6 +239,7 @@ namespace GirAncora
         /// <summary>Füllt dieses Fenster den ganzen Bildschirm (Präsentation, Video, Spiel)?</summary>
         public static bool IsFullscreen(IntPtr window, System.Drawing.Rectangle screen)
         {
+            if (PointerForm.Is(window)) return false;
             if (window == IntPtr.Zero || !Native.IsWindowVisible(window)) return false;
             switch (Native.ClassOf(window))
             {

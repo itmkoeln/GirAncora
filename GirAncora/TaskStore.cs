@@ -42,7 +42,7 @@ namespace GirAncora
         /// <summary>Offene Aufgaben aller Listen: erst Überfälliges und nach Termin, dann ohne Termin.</summary>
         public static List<TaskItem> Open() { return Sort(Lists.SelectMany(Items).Where(t => !t.Done)); }
         public static List<TaskItem> Sort(IEnumerable<TaskItem> items) { return items.OrderBy(t => t.Done).ThenBy(t => t.Due ?? DateTime.MaxValue).ThenBy(t => t.Title, StringComparer.CurrentCultureIgnoreCase).ToList(); }
-        public static int Pressing => Allowed ? Lists.SelectMany(Items).Count(t => t.Pressing) : 0;
+        public static int Pressing => Allowed && !Presenting.On ? Lists.SelectMany(Items).Count(t => t.Pressing) : 0;
 
         /// <summary>Zuletzt benutzte Liste; gibt es noch keine, entsteht eine auf diesem PC.</summary>
         public static TaskList DefaultList()

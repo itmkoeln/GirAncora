@@ -51,7 +51,7 @@ namespace GirAncora
         private bool IsGuestDrive(DockItem item) { return _guests.ContainsValue(item); }
 
         /// <summary>Was die aktuelle Ansicht zeigt: ohne abgeschaltete Funktionen, dazu die eingesteckten Laufwerke.</summary>
-        private IEnumerable<DockItem> VisibleChildren() { return Current.Children.Where(c => !Features.Hides(c) && !ItemRules.Hides(c)).Concat(Guests()); }
+        private IEnumerable<DockItem> VisibleChildren() { return Current.Children.Where(c => !Features.Hides(c) && !ItemRules.Hides(c) && !GuestMode.Hides(c, _path.Count == 1)).Concat(GuestMode.On ? new List<DockItem>() : Guests()); }
 
         /// <summary>Platz in der gespeicherten Liste zu einem Platz im Ring; beide unterscheiden sich, wenn etwas ausgeblendet oder zu Gast ist.</summary>
         private int ListIndex(int cell)

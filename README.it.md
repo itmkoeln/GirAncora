@@ -132,6 +132,12 @@ Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali alt
 
 **Giornata e quotidiano:** Il **riepilogo del giorno** mostra meteo, impegni e attività, se vuoi al primo accesso. **Anello del giorno** e **riepilogo della settimana** mostrano cosa è stato e cosa arriva. **Abitudini** conta i giorni di fila; **fine lavoro** e **bere** ti avvisano. **Scadenze e ricevute** conserva contratti e garanzie con la ricevuta, **pacchi** apre il tracciamento. In più **schede di studio**, **bilancio di casa**, **tempo di studio**, **lista della spesa**, **calendario dell’Avvento** e **cura della batteria**. I dati restano sul tuo PC; solo la lista della spesa segue le tue attività.
 
+**Presentare e comandi:** La **modalità presentazione** nasconde impegni, attività, note e avvisi. Con essa vanno **Mostra tasti** (solo combinazioni, mai testo digitato), **Disegna sullo schermo**, **Riflettore**, **Evidenzia il puntatore** e **Grande conto alla rovescia**. L’anello **Interruttori** cambia modalità scura, tieni sveglio e altro, **Caratteri speciali** copia con un clic e il **Pulsante di emergenza** toglie tutto e blocca il PC.
+
+**Modalità ospite e gruppi bloccati:** Clic destro su un’icona, **Mostra in modalità ospite**; in quella modalità si vedono solo queste. Un gruppo con **Blocca gruppo** si apre solo dopo Windows Hello o la password di Windows. Entrambi tengono lontani i curiosi, ma non cifrano nulla.
+
+**Comandi più comodi:** In **Impostazioni > Controlli**, **Avanzate**, avvii le icone trascinando con il tasto destro dal centro o sostando sopra, e blocchi il dock contro spostamenti accidentali.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

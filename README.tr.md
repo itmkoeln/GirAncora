@@ -132,6 +132,12 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Gün ve günlük işler:** **Günün özeti** hava durumunu, randevuları ve görevleri gösterir, istersen ilk oturum açılışında kendiliğinden. **Gün halkası** ve **haftaya bakış** olanı ve geleni gösterir. **Alışkanlıklar** üst üste günleri sayar; **mesai bitimi** ve **su iç** hatırlatır. **Süreler ve fişler** sözleşme ve garantileri fişiyle saklar, **paketler** takip sayfasını açar. Ayrıca **bilgi kartları**, **ev bütçesi**, **çalışma süresi**, **alışveriş listesi**, **Noel takvimi** ve **pil bakımı** var. Bu bilgiler bilgisayarında kalır; yalnızca alışveriş listesi görevlerinle gezer.
 
+**Sunum ve kullanım:** **Sunum modu** randevuları, görevleri, notları ve bildirimleri gizler. Yanında **Tuşları göster** (yalnızca bileşimler, yazılan metin asla), **Ekrana çiz**, **Spot ışığı**, **İmleci vurgula** ve **Büyük geri sayım** var. **Anahtarlar** halkası koyu modu, uyanık tutmayı ve dahasını değiştirir, **Özel karakterler** tek tıkla kopyalar, **Acil düğmesi** her şeyi kaldırıp bilgisayarı kilitler.
+
+**Misafir modu ve kilitli gruplar:** Simgeye sağ tık, **Misafir modunda göster**; misafir modunda yalnızca bunlar görünür. **Grubu kilitle** ile işaretli grup ancak Windows Hello veya Windows parolandan sonra açılır. İkisi de meraklı tıklamaları önler ama hiçbir şeyi şifrelemez.
+
+**Daha rahat kullanım:** **Ayarlar > Kullanım**, **Gelişmiş** altında simgeleri ortadan sağ düğmeyle sürükleyerek veya üzerinde bekleyerek başlatır, dock’u yanlışlıkla kaymaya karşı kilitlersin.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

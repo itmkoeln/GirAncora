@@ -153,9 +153,9 @@ namespace GirAncora
         private IntPtr _giveBack;        // Fenster, das nach dem Menü wieder aktiv wird
         private DateTime _giveBackAt;
         /// <summary>Ansichten, deren Einträge nicht zum Dock gehören: Ordnerinhalt, Suchtreffer, Fensterliste.</summary>
-        private bool ReadOnlyView => InLiveFolder || Searching || Managed || Current.Kind == ItemKind.WindowList || Current.Kind == ItemKind.InfoList;
+        private bool ReadOnlyView => S.DockLocked || GuestMode.On || InLiveFolder || Searching || Managed || Current.Kind == ItemKind.WindowList || Current.Kind == ItemKind.InfoList;
         // Terminlisten nennen Titel nur unter der Maus, auch wenn Beschriftungen sonst immer an sind.
-        private LabelMode Labels => Current.Kind == ItemKind.InfoList && !Searching ? LabelMode.Hover : Current.Kind == ItemKind.WindowList && !Searching ? LabelMode.Always : S.Labels;
+        private LabelMode Labels => Current.Kind == ItemKind.InfoList && !Searching ? LabelMode.Hover : Current.Kind == ItemKind.WindowList && !Searching ? LabelMode.Always : Presenting.On && S.Labels == LabelMode.Always ? LabelMode.Hover : S.Labels;
         // Über Remotedesktop kostet jede Animation Bandbreite, deshalb dort aus.
         private bool UseAnimation => S.Animations && !SystemInformation.TerminalServerSession;
 
@@ -1175,6 +1175,7 @@ namespace GirAncora
 
         private void Activate(DockItem item, bool asAdmin = false, bool forceNew = false)
         {
+            if (Locks.Closed(item)) { Locks.Ask(this, item, () => Activate(item, asAdmin, forceNew)); return; }
             if (item.Kind == ItemKind.Window) { AppWindows.Activate(item.Window); GoBackTo(item); AfterLaunch(null); return; }
             if (item.Kind == ItemKind.Answer) { UseAnswer(item); return; }
             if (item.Kind == ItemKind.Info) { OpenInfo(item); return; }
@@ -2017,7 +2018,7 @@ namespace GirAncora
                 bool noFile = target.StartsWith("shell:", StringComparison.OrdinalIgnoreCase) || item.Kind == ItemKind.System;
                 return SearchRank.Of(item.Name, noFile ? null : target.Substring(target.LastIndexOfAny(new[] { '\\', '/' }) + 1), _search);
             }
-            List<DockItem> mine = Everything.ToList();
+            List<DockItem> mine = Everything.Except(_config.VisibleRoots.SelectMany(AllItems).Where(Locks.Closed).SelectMany(AllItems)).ToList();
             var names = new HashSet<string>(mine.Select(i => i.Name ?? ""), StringComparer.CurrentCultureIgnoreCase);
             IEnumerable<DockItem> others = Layouts.Active.Select(Layouts.Item).Concat(AppCatalog.Known).Concat(WindowsSettings.All()).Where(a => !names.Contains(a.Name ?? ""));
             // Bei gleichem Rang zählt, was oft gewählt wird, dann was schon im Dock liegt.
@@ -2657,6 +2658,12 @@ namespace GirAncora
                 g.FillPath(brush, path);
                 g.DrawPath(pen, path);
             }
+            if (Locks.Closed(group))
+            {
+                float u = box.Width, x = box.X + u / 2, y = box.Y + u / 2;
+                using (var pen = new Pen(Color.FromArgb((int)(220 * opacity), TextColor), u * .06f)) using (var body = new SolidBrush(Color.FromArgb((int)(220 * opacity), TextColor))) { g.DrawArc(pen, x - u * .12f, y - u * .25f, u * .24f, u * .26f, 180, 180); g.FillRectangle(body, x - u * .19f, y - u * .1f, u * .38f, u * .3f); }
+                return;
+            }
             float pad = box.Width * 0.13f, cell = (box.Width - pad * 2.6f) / 2;
             for (int i = 0; i < Math.Min(4, group.Children.Count); i++)
             {
@@ -2921,7 +2928,33 @@ namespace GirAncora
             if (hot == _hot && hub == _hubHot && media == _mediaHot) return;
             _mediaHot = media;
             _hot = hot; _hubHot = hub; _keyboardFocus = false;
+            if (hot == null) _dwellOn = null;
+            if (animate) Dwell(hot);
             if (animate) { Render(); StartAnimation(); }
+        }
+
+        private bool _flick;
+        private readonly System.Windows.Forms.Timer _dwell = new System.Windows.Forms.Timer();
+        private Cell _dwellOn;
+
+        /// <summary>Symbol in Richtung der gezogenen rechten Maustaste; null, solange der Weg zu kurz ist.</summary>
+        private Cell FlickTarget()
+        {
+            float x = Cursor.Position.X - _pressPoint.X, y = Cursor.Position.Y - _pressPoint.Y;
+            if (x * x + y * y < 900 * _dpi * _dpi || _cells.Count == 0) return null;
+            double way = Math.Atan2(y, x);
+            return _cells.MinBy(c => Math.Abs(Math.IEEERemainder(Math.Atan2(c.Pos.Y, c.Pos.X) - way, Math.PI * 2)));
+        }
+
+        /// <summary>Verweilklick: Wer nicht klicken kann oder will, lässt die Maus einfach ruhen.</summary>
+        private void Dwell(Cell hot)
+        {
+            _dwell.Stop();
+            if (S.DwellClick <= 0 || hot == null || hot == _dwellOn) return;
+            _dwellOn = hot;
+            if (_dwell.Tag == null) { _dwell.Tag = true; _dwell.Tick += (s, e) => { _dwell.Stop(); if (Visible && _hot != null && _hot == _dwellOn && !_menuOpen && !DialogOpen && MouseButtons == MouseButtons.None) ClickCell(_hot); }; }
+            _dwell.Interval = Math.Max(3, S.DwellClick) * 100;
+            _dwell.Start();
         }
 
         protected override void OnMouseDown(MouseEventArgs e)
@@ -2940,6 +2973,8 @@ namespace GirAncora
                 _longPress.Stop();
                 if (_pressed != null && HasRecent(_pressed.Item)) _longPress.Start();
             }
+            else if (e.Button == MouseButtons.Right && S.FlickLaunch && OverHub(p) && !Searching) { _flick = true; _pressPoint = Cursor.Position; Capture = true; }
+            _dwell.Stop();
             base.OnMouseDown(e);
         }
 
@@ -2979,7 +3014,7 @@ namespace GirAncora
                         Render();
                     }
                 }
-                else if (moved || _movingDock)
+                else if ((moved || _movingDock) && !S.DockLocked)
                 {
                     if (!_movingDock) { _movingDock = true; RefreshBackdrop(true); }
                     _center = new Point(_pressCenter.X + screen.X - _pressPoint.X, _pressCenter.Y + screen.Y - _pressPoint.Y);
@@ -2987,6 +3022,7 @@ namespace GirAncora
                     Render();
                 }
             }
+            else if (_flick && e.Button == MouseButtons.Right) { Cell to = FlickTarget(); if (to != _hot) { _hot = to; _hubHot = to == null; Render(); StartAnimation(); } }
             else UpdateHot(p);
             base.OnMouseMove(e);
         }
@@ -3029,11 +3065,18 @@ namespace GirAncora
                     else if (hub && OverHub(p)) GoBack();
                 }
             }
+            else if (e.Button == MouseButtons.Right && _flick)
+            {
+                Cell to = FlickTarget();
+                _flick = false; Capture = false;
+                if (to != null) ClickCell(to); else ShowMenu(HitTest(p));
+            }
             else if (e.Button == MouseButtons.Right && !dragged) ShowMenu(HitTest(p));
             else if (e.Button == MouseButtons.Middle && !dragged && HitTest(p) is Cell middle)
             {
                 // Gruppe: alles darin starten. Programm: neues Fenster, wie in der Taskleiste.
-                if (middle.Item.Kind == ItemKind.Group) StartAll(middle.Item.Children, S.SwitchToWindow, middle.Item.Name);
+                if (Locks.Closed(middle.Item)) ClickCell(middle);
+                else if (middle.Item.Kind == ItemKind.Group) StartAll(middle.Item.Children, S.SwitchToWindow, middle.Item.Name);
                 else if (middle.Item.Kind == ItemKind.Shortcut) Activate(middle.Item, false, true);
             }
             base.OnMouseUp(e);
@@ -3148,6 +3191,7 @@ namespace GirAncora
 
         private void Run(DockAction action)
         {
+            if (GuestMode.On && (action == DockAction.EditItem || action == DockAction.RemoveItem || action == DockAction.StartAsAdmin || action == DockAction.Search || action == DockAction.OpenSettings)) return;
             switch (action)
             {
                 case DockAction.RotateLeft: Rotate(-1); break;
@@ -3178,6 +3222,7 @@ namespace GirAncora
 
         private void OpenSearch()
         {
+            if (GuestMode.On) return;
             _searchMode = true;
             _searchTime = DateTime.UtcNow;
             Announce(L.T("TypeToSearch"));
@@ -3401,8 +3446,9 @@ namespace GirAncora
         private void ShowMenu(Cell cell, Point? at = null)
         {
             _menu.Items.Clear();
-            if (cell != null && cell.Item.Kind == ItemKind.Answer) { ClickCell(cell); return; }
-            if (cell != null) { AddRecentEntries(cell.Item); AddItemEntries(cell.Item); }
+            if (GuestMode.On) AddEntry(L.T("GuestLeave"), () => PresentTools.GuestRequested());
+            else if (cell != null && cell.Item.Kind == ItemKind.Answer) { ClickCell(cell); return; }
+            else if (cell != null) { AddRecentEntries(cell.Item); AddItemEntries(cell.Item); }
             else AddDockEntries();
             _menuOpen = true;
             // Ein Menü braucht den Fokus, sonst schließt es beim Klick daneben nicht. Danach bekommt ihn das vorige Fenster zurück.
@@ -3460,7 +3506,7 @@ namespace GirAncora
                 AddEntry(S.AgendaRing ? L.T("AgendaAsWindow") : L.T("AgendaAsRing"), () => OpenAgenda(item.Target, !S.AgendaRing));
                 AddEntry(L.T("PageAgendaMenu"), () => SettingsPageRequested?.Invoke(L.T("PageAgenda")));
             }
-            if (item.Kind == ItemKind.Group && item.Children.Count > 0) AddEntry(L.T("StartAll"), () => StartAll(item.Children, S.SwitchToWindow, item.Name));
+            if (item.Kind == ItemKind.Group && item.Children.Count > 0 && !Locks.Closed(item)) AddEntry(L.T("StartAll"), () => StartAll(item.Children, S.SwitchToWindow, item.Name));
             if (item.Kind == ItemKind.System && item.Target == SystemActions.RecycleBin) AddEntry(L.T("SysEmptyBin"), () => SystemActions.EmptyRecycleBin(Handle));
             if (isFile) AddEntry(L.T("NewWindow"), () => Activate(item, false, true));
             if (isFile) AddEntry(L.T("RunAsAdmin"), () => Activate(item, true));
@@ -3488,6 +3534,8 @@ namespace GirAncora
             if (item.Place != null) AddEntry(L.T("PlaceForget"), () => { item.Place = null; SaveConfig(); });
             if (Servers.CanCheck(item)) AddEntry(L.T("ServerCheck"), () => { item.Check = item.Check == null ? Servers.CheckFor(item) : null; SaveConfig(); Render(); }, item.Check != null);
             AddEntry(L.T("ItemRulesMenu"), () => EditItemRules(item), ItemRules.HasRules(item));
+            if (ParentOf(item) is DockItem home && _config.Roots.Contains(home)) AddEntry(L.T("GuestAllow"), () => { item.ForGuests = !item.ForGuests; SaveConfig(); }, item.ForGuests);
+            if (item.Kind == ItemKind.Group) AddEntry(L.T("LockGroup"), () => { if (item.Locked) Verify.Ask(this, L.T("LockOpen", item.Name), () => { item.Locked = false; SaveConfig(); Render(); }); else { item.Locked = true; SaveConfig(); Render(); } }, item.Locked);
             AddEntry(L.T("ChangeIcon"), () => ChangeIcon(item));
             AddEntry(L.T("PropertiesMenu"), () => Edit(item));
             AddEntry(L.T("Remove"), () => Remove(item));

@@ -1410,6 +1410,40 @@
   <data name="BatteryCareLow" xml:space="preserve"><value>Only {0}% left, please charge.</value></data>
   <data name="BatteryCareReport" xml:space="preserve"><value>Open the Windows report</value></data>
   <data name="BatteryCareNone" xml:space="preserve"><value>This PC has no battery.</value></data>
+  <data name="GroupPresent" xml:space="preserve"><value>Presenting and controls</value></data>
+  <data name="FeaturePresent" xml:space="preserve"><value>Presenting and controls (presentation mode, drawing, spotlight, switches and more)</value></data>
+  <data name="Presenting" xml:space="preserve"><value>Presentation mode</value></data>
+  <data name="PresentingOn" xml:space="preserve"><value>Appointments, tasks, notes and notices are hidden.</value></data>
+  <data name="PresentingOff" xml:space="preserve"><value>Everything is visible again.</value></data>
+  <data name="ShowKeys" xml:space="preserve"><value>Show keys</value></data>
+  <data name="ShowKeysOn" xml:space="preserve"><value>Only key combinations appear, never typed text.</value></data>
+  <data name="Sketch" xml:space="preserve"><value>Draw on the screen</value></data>
+  <data name="SketchHint" xml:space="preserve"><value>Drag to draw, with Shift it becomes an arrow. 1–5 color, + and - width, Backspace removes the last stroke, Ctrl+C copies, Esc quits</value></data>
+  <data name="Spotlight" xml:space="preserve"><value>Spotlight</value></data>
+  <data name="PointerHalo" xml:space="preserve"><value>Highlight the pointer</value></data>
+  <data name="BigCountdown" xml:space="preserve"><value>Big countdown</value></data>
+  <data name="BigCountdownText" xml:space="preserve"><value>Text below, e.g. “Back in a moment”</value></data>
+  <data name="Signs" xml:space="preserve"><value>Special characters</value></data>
+  <data name="SignsHint" xml:space="preserve"><value>Separated by spaces or lines. A click in the ring copies.</value></data>
+  <data name="Switches" xml:space="preserve"><value>Switches</value></data>
+  <data name="SwitchDark" xml:space="preserve"><value>Windows dark mode</value></data>
+  <data name="SwitchAwake" xml:space="preserve"><value>Keep the PC awake</value></data>
+  <data name="SwitchCaps" xml:space="preserve"><value>Report Caps Lock</value></data>
+  <data name="CapsOn" xml:space="preserve"><value>Caps Lock on</value></data>
+  <data name="CapsOff" xml:space="preserve"><value>Caps Lock off</value></data>
+  <data name="Panic" xml:space="preserve"><value>Panic button</value></data>
+  <data name="GuestMode" xml:space="preserve"><value>Guest mode</value></data>
+  <data name="GuestNone" xml:space="preserve"><value>First allow some icons: right-click an icon, “Show in guest mode”.</value></data>
+  <data name="GuestAllow" xml:space="preserve"><value>Show in guest mode</value></data>
+  <data name="GuestEnter" xml:space="preserve"><value>Turn on guest mode</value></data>
+  <data name="GuestLeave" xml:space="preserve"><value>Leave guest mode</value></data>
+  <data name="GuestOn" xml:space="preserve"><value>Guest mode on</value></data>
+  <data name="GuestOff" xml:space="preserve"><value>Guest mode off</value></data>
+  <data name="LockGroup" xml:space="preserve"><value>Lock group</value></data>
+  <data name="LockOpen" xml:space="preserve"><value>Open group “{0}”</value></data>
+  <data name="DockLocked" xml:space="preserve"><value>Lock the dock: nothing moves by accident</value></data>
+  <data name="FlickLaunch" xml:space="preserve"><value>Dragging the right button from the center to an icon starts it</value></data>
+  <data name="DwellClick" xml:space="preserve"><value>Dwell click after tenths of a second (0 = off)</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

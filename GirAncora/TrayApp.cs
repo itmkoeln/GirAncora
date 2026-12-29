@@ -69,7 +69,7 @@ namespace GirAncora
             });
             _docks.Arrange();
             Helpers.Place = f => { DockForm near = _docks.AtMouse; if (near.Visible) near.PlaceBeside(f); };
-            Helpers.Say = (text, seconds) => { DockForm near = _docks.AtMouse; if (near.Visible) near.ShowHint(text, seconds); else Quiet.Notice("GirAncora", text, null, true); };
+            Helpers.Say = (text, seconds) => { DockForm near = _docks.AtMouse; if (near.Visible && text.Length <= 48) near.ShowHint(text, seconds); else Quiet.Notice("GirAncora", text, null, true); };
             Helpers.Copied += text => _docks.AtMouse.ShowHint(L.T("ColorCopied", text), 2.5);
             Backups.Failed += folder => _ui.Post(_ => Quiet.Notice(L.T("BackupFailed", folder), "GirAncora"), null);
 
@@ -84,6 +84,10 @@ namespace GirAncora
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             Quiet.Tell = (title, text, click) => { _balloonClick = click; _tray.ShowBalloonTip(12000, title.Length > 63 ? title.Substring(0, 62) + "…" : title, text.Length > 255 ? text.Substring(0, 254) + "…" : text, ToolTipIcon.Info); };
             Helpers.SaveConfig = () => _dock.SaveConfig();
+            PresentTools.GuestRequested = () => GuestMode.Toggle(_docks.AtMouse, () => _config.Roots.Any(r => r.Children.Any(c => c.ForGuests)));
+            GuestMode.Changed += () => _docks.Each(d => d.SettingsChanged());
+            Presenting.Changed += () => _docks.Each(d => d.SettingsChanged());
+            SystemEvents.SessionSwitch += Unlocked;
             ManualForm.OpenSettings = page => OpenSettings(page);
             ManualForm.Shortcuts = () => new ShortcutMap(_config.Settings.Shortcuts);
             History.Picture = () => _docks.AtMouse.Picture();
@@ -130,7 +134,7 @@ namespace GirAncora
             void WatchArrivals() { if (Features.On(Features.Drives) && _config.Settings.DriveRules.Any(r => r.Run != null || r.BackupDays > 0)) DriveWatch.Want(); }
             WatchArrivals();
             _minute.Tick += (s, e) => { WatchArrivals(); DailyChecks.Run(); DayTools.Tick(); };
-            _focus.Tick += (s, e) => { Pomodoro.Tick(); Quiet.Check(); ScreenDimmer.Check(); };
+            _focus.Tick += (s, e) => { SwitchList.Tick(); Pomodoro.Tick(); Quiet.Check(); ScreenDimmer.Check(); };
             _focus.Start();
             _minute.Start();
             _screens.Tick += (s, e) => { if (_dock.DialogOpen) return; _screens.Stop(); if (_dock.IsDisposed) return; _docks.Arrange(); string now = MonitorSet(); if (now == _monitorsBefore) return; _monitorsBefore = now; _docks.AutoLayout(); };
@@ -193,8 +197,12 @@ namespace GirAncora
             menu.Items.Add(L.T("OpenDataFolder"), null, (s, e) => Launcher.ShowInExplorer(ConfigStore.DataDir));
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(L.T("Exit"), null, (s, e) => ExitThread());
+            ToolStripItem leave = menu.Items.Add(L.T("GuestLeave"), null, (s, e) => PresentTools.GuestRequested());
+            menu.Opening += (s, e) => { foreach (ToolStripItem i in menu.Items) i.Visible = i == leave ? GuestMode.On : !GuestMode.On || i == show; };
             return menu;
         }
+
+        private void Unlocked(object sender, SessionSwitchEventArgs e) { if (e.Reason == SessionSwitchReason.SessionUnlock) _ui.Post(_ => PanicButton.Back(), null); else if (e.Reason == SessionSwitchReason.SessionLock) _ui.Post(_ => Locks.Forget(), null); }
 
         private void ApplyTriggers()
         {
@@ -292,7 +300,7 @@ namespace GirAncora
 
         private void OpenSettings(string page = null, DockForm from = null)
         {
-            if (_dock.DialogOpen) return;
+            if (_dock.DialogOpen || GuestMode.On) return;
             DockForm dock = from != null && !from.IsDisposed ? from : _docks.AtMouse;
             _hotkey.Unregister(); // sonst ließe sich die aktuelle Kombination nicht erneut eingeben
             dock.RunDialog(() =>

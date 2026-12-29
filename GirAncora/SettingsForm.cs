@@ -293,6 +293,9 @@ namespace GirAncora
             FillSearch(t);
             Advanced(t);
             FillWebShortcuts(t);
+            Check(t, L.T("DockLocked"), Result.DockLocked, v => Result.DockLocked = v);
+            Check(t, L.T("FlickLaunch"), Result.FlickLaunch, v => Result.FlickLaunch = v);
+            Number(t, L.T("DwellClick"), Result.DwellClick, 0, 50, v => Result.DwellClick = v);
             Combo(t, L.T("MiddleButton"), Result.MiddleMouse, v => Result.MiddleMouse = (MiddleMouseMode)v,
                 new[] { new Choice { Value = MiddleMouseMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = MiddleMouseMode.Plain, Text = L.T("OpensDock") }, new Choice { Value = MiddleMouseMode.WithCtrl, Text = L.T("CtrlOpensDock") }, new Choice { Value = MiddleMouseMode.Gesture, Text = L.T("MiddleGesture") } });
             Check(t, L.T("KeepOnScreen"), Result.KeepOnScreen, v => Result.KeepOnScreen = v);

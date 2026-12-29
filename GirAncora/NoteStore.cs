@@ -57,6 +57,9 @@ namespace GirAncora
             _ = Tick(true);
         }
 
+        /// <summary>Beim Vorführen: Zettel nur verdecken, ihr Zustand bleibt.</summary>
+        public static void Cover(bool hide) { foreach (NoteForm f in Open.ToList()) if (f.Visible == hide) f.Visible = !hide; }
+
         /// <summary>Klick auf das Symbol: alle zeigen, alle verstecken oder den ersten Zettel anlegen.</summary>
         public static void Toggle()
         {

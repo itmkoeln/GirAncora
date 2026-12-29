@@ -132,6 +132,12 @@ Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später
 
 **Tag und Alltag:** Die **Tagesübersicht** zeigt Wetter, Termine und Aufgaben, auf Wunsch von selbst beim ersten Anmelden. **Tagesring** und **Wochenrückblick** zeigen, was war und was kommt. **Gewohnheiten** zählt Tage in Folge, **Feierabend** und **Trinken** erinnern dich. **Fristen und Belege** merkt sich Verträge und Garantien samt Beleg, **Pakete** öffnet die Sendungsverfolgung. Dazu **Karteikarten**, **Haushaltsplan**, **Lernzeit**, **Einkaufsliste**, **Adventskalender** und **Akku-Pflege**. Diese Angaben bleiben auf deinem PC, nur die Einkaufsliste wandert mit deinen Aufgaben.
 
+**Vorführen und Bedienen:** Der **Vorführmodus** verbirgt Termine, Aufgaben, Zettel und Hinweise. Dazu passen **Tasten zeigen** (nur Tastenkombinationen, nie getippter Text), **Auf dem Bildschirm zeichnen**, **Scheinwerfer**, **Mauszeiger hervorheben** und **Großer Countdown**. Der Ring **Schalter** legt Dunkelmodus, Wachhalten und mehr um, **Sonderzeichen** kopiert mit einem Klick, der **Notfall-Knopf** räumt alles weg und sperrt den PC.
+
+**Gästemodus und gesperrte Gruppen:** Rechtsklick auf ein Symbol, **Im Gästemodus zeigen**; im Gästemodus ist nur das zu sehen. Eine Gruppe mit **Gruppe sperren** öffnet sich erst nach Windows Hello oder deinem Windows-Kennwort. Beides hält neugierige Klicks ab, verschlüsselt aber nichts.
+
+**Bequemer bedienen:** Unter **Einstellungen > Bedienung** bei **Erweitert** startest du Symbole durch Ziehen mit der rechten Maustaste aus der Mitte oder durch bloßes Verweilen und sperrst das Dock gegen versehentliches Verschieben.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

@@ -132,6 +132,12 @@ Para ficheiros há o **Tabuleiro** (arraste ficheiros e pastas para ele e depois
 
 **Dia a dia:** O **resumo do dia** mostra tempo, compromissos e tarefas, se quiser no primeiro início de sessão. **Anel do dia** e **resumo da semana** mostram o que foi e o que vem. **Hábitos** conta dias seguidos; **fim do trabalho** e **beber água** avisam-no. **Prazos e recibos** guarda contratos e garantias com o recibo, **encomendas** abre o seguimento. Há ainda **cartões de estudo**, **orçamento**, **tempo de estudo**, **lista de compras**, **calendário do Advento** e **cuidado da bateria**. Os dados ficam no seu PC; só a lista de compras acompanha as tarefas.
 
+**Apresentar e controlar:** O **modo de apresentação** oculta compromissos, tarefas, notas e avisos. Combina com **Mostrar teclas** (só combinações, nunca texto escrito), **Desenhar no ecrã**, **Foco**, **Realçar o ponteiro** e **Contagem decrescente grande**. O anel **Interruptores** muda o modo escuro, manter acordado e mais, **Caracteres especiais** copia com um clique e o **Botão de emergência** arruma tudo e bloqueia o PC.
+
+**Modo de convidado e grupos bloqueados:** Clique direito num ícone, **Mostrar no modo de convidado**; nesse modo só estes se veem. Um grupo com **Bloquear grupo** só abre após o Windows Hello ou a sua palavra-passe do Windows. Ambos afastam cliques curiosos, mas não cifram nada.
+
+**Controlo mais cómodo:** Em **Definições > Controlos**, **Avançado**, inicia ícones arrastando com o botão direito a partir do centro ou parando o ponteiro, e bloqueia o dock contra movimentos acidentais.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.
