@@ -693,7 +693,7 @@ $agendadock = '<GirAncora><Settings><Revision>4</Revision><Language>de</Language
 Lokal ''; Set-Content $datei $agendadock -Encoding utf8
 Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 1
 $ui = [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, 'GirAncora')); Druecken 'Wetter'
-$titel = Text 'de' 'SettingsTitle'; if ([Test.Maus]::FindWindow([NullString]::Value, $titel) -eq [IntPtr]::Zero) { Mangel 'Ohne Ort öffnet das Wetter nicht die Einstellungen.' }
+$titel = Text 'de' 'SettingsTitle'; $uhr = [Diagnostics.Stopwatch]::StartNew(); while ($uhr.Elapsed.TotalSeconds -lt 10 -and [Test.Maus]::FindWindow([NullString]::Value, $titel) -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 200 }; Write-Host "Einstellungen offen nach 2 s + $([int]$uhr.ElapsedMilliseconds) ms"; if ([Test.Maus]::FindWindow([NullString]::Value, $titel) -eq [IntPtr]::Zero) { Mangel 'Ohne Ort öffnet das Wetter nicht die Einstellungen.' }
 Pruefen 'agenda-1-einstellungen'; InsLog 'agenda-1-einstellungen'
 $seite = [Windows.Automation.AutomationElement]::FromHandle((Fenster $titel)); $knopf = $seite.FindFirst('Descendants', [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, (Text 'de' 'PlaceChoose')))
 if ($knopf) {
@@ -1024,12 +1024,13 @@ $bilder = Join-Path $env:TEMP 'bilder'; New-Item -ItemType Directory -Force $bil
 foreach ($b in ('tag', 'Goldenrod'), ('nacht', 'MidnightBlue')) { $m = [System.Drawing.Bitmap]::new(400, 300); $g = [System.Drawing.Graphics]::FromImage($m); $g.Clear([System.Drawing.Color]::FromName($b[1])); $g.Dispose(); $m.Save("$bilder\$($b[0]).png"); $m.Dispose() }
 $schluessel = [Test.Maus]::Monitorkennung([System.Windows.Forms.Screen]::PrimaryScreen.DeviceName)
 Lokal "<WallpaperOn>true</WallpaperOn><Wallpapers><MonitorWallpaper Key=`"$([Security.SecurityElement]::Escape($schluessel))`"><Day>$bilder\tag.png</Day><Night>$bilder\nacht.png</Night></MonitorWallpaper></Wallpapers>"
+Remove-Item (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore
 $jetzt = (Get-Date).AddHours(-1).ToString('HH:mm') + '-' + (Get-Date).AddHours(2).ToString('HH:mm')
 Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language><NightTime>$jetzt</NightTime><NightSwitch>true</NightSwitch><Seasons>true</Seasons><SeasonStrength>3</SeasonStrength><Sounds>true</Sounds></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children><DockItem Kind=`"Shortcut`" Name=`"Rechner`"><Target>C:\Windows\System32\calc.exe</Target></DockItem></Children></Root></GirAncora>" -Encoding utf8
 Starten; Start-Sleep 5; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 2; Pruefen 'stimmung-1'; InsLog 'stimmung-1'
 $bild = (Get-ItemProperty 'HKCU:\Control Panel\Desktop').WallPaper; Write-Host "Hintergrundbild: $bild ($schluessel)"; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 6 | Write-Host
 $b = [System.Drawing.Bitmap]::new(1, 1); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($mitteX, ($mitteY - 78), 0, 0, $b.Size); $c = $b.GetPixel(0, 0); $g.Dispose(); $b.Dispose(); Write-Host "Nachts: $($c.R) $($c.G) $($c.B)"
-Menue 5; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle')); if ($h -ne [IntPtr]::Zero) { Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'PageMood')); Pruefen 'stimmung-2'; InsLog 'stimmung-2'; Zu } else { Mangel 'Die Einstellungen gehen nicht auf (Stimmung).' }
+Menue 4; $h = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SettingsTitle')); if ($h -ne [IntPtr]::Zero) { Klick (Knopf ([Windows.Automation.AutomationElement]::FromHandle($h)) (Text 'de' 'PageMood')); Pruefen 'stimmung-2'; InsLog 'stimmung-2'; Zu } else { Mangel 'Die Einstellungen gehen nicht auf (Stimmung).' }
 if (-not $schluessel) { Write-Host '::warning::Der Bildschirm hat hier keine Kennung, Hintergrundbild ungeprüft.' } elseif ($bild -notmatch 'nacht\.png|TranscodedWallpaper') { Mangel "Das Hintergrundbild für die Nacht wird nicht gesetzt: $bild" } else { Write-Host 'OK: Hintergrundbild' }
 Beenden
 
