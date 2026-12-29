@@ -169,7 +169,9 @@ Os pontos mostram que programas estão em execução. Em **Definições > Extras
 
 ## Cores e legibilidade
 
-Em **Definições > Aspeto** escolhe um dos 36 designs, entre eles vidro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, clássicos do Windows 3.1 ao Amiga e um como o macOS. O modo claro/escuro, a cor de destaque e os temas de contraste vêm do Windows. Ao abrir, o dock verifica as cores por trás (só na memória, nada é guardado) e coloca uma base atrás de textos e ícones difíceis de ver. A transparência é regulável de 0 a 100 %.
+Em **Definições > Aspeto** escolhe um dos 72 designs, entre eles vidro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, clássicos do Windows 3.1 ao Amiga e um como o macOS. O modo claro/escuro, a cor de destaque e os temas de contraste vêm do Windows. Ao abrir, o dock verifica as cores por trás (só na memória, nada é guardado) e coloca uma base atrás de textos e ícones difíceis de ver. A transparência é regulável de 0 a 100 %.
+
+Há também estilos de Linux e Unix (GNOME, KDE, COSMIC, CDE, IRIX), mais clássicos e materiais como madeira, couro, papel, latão, disco de vinil ou monitor de tubo. **As janelas e os menus acompanham:** barra de título, botões, caixas e campos ficam como na época do design. Para os manter como habitual, ative **Manter janelas e menus modernos**. Tudo é desenhado de raiz, sem imagens nem logótipos dos fabricantes.
 
 Na galeria, com **Novo design** cria o seu: use um existente como modelo e altere cores, contorno, brilho e a forma dos ícones (círculo, arredondado, quadrado). A dock mostra logo cada alteração. Os designs próprios partilham-se como ficheiro `.girdesign`, que só contém nome, números e cores.
 

@@ -112,6 +112,8 @@ namespace GirAncora
         public int TouchPercent { get; set; } = 100;
         public LiveBack LiveBack { get; set; } = LiveBack.None;
         public IconPack IconPack { get; set; } = IconPack.None;
+        /// <summary>Fenster und Menüs bleiben modern, auch wenn das Design eigene hat.</summary>
+        public bool PlainWindows { get; set; }
         public bool CounterRotate { get; set; }
         /// <summary>Auch eigene Designs (ab 1000). In der Datei stehen Vorlage und Nummer getrennt, damit ältere Versionen die Vorlage zeigen.</summary>
         [XmlIgnore] public DockDesign Design { get => OwnDesign > 0 ? (DockDesign)(OwnDesigns.First + OwnDesign) : DesignBase; set { OwnDesign = OwnDesigns.Is(value) ? (int)value - OwnDesigns.First : 0; DesignBase = OwnDesigns.BaseOf(value); } }

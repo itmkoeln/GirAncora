@@ -185,6 +185,7 @@ namespace GirAncora
                 slider.Value = design.Restoring ? kept : Designs.Transparency(chosen); // dazu passender Vorschlag, bleibt verstellbar
             };
 
+            Check(t, L.T("PlainWindows"), Result.PlainWindows, v => Result.PlainWindows = v);
             Combo(t, L.T("Labels"), Result.Labels, v => Result.Labels = (LabelMode)v,
                 new[] { new Choice { Value = LabelMode.Hover, Text = L.T("LabelsHover") }, new Choice { Value = LabelMode.Always, Text = L.T("Always") }, new Choice { Value = LabelMode.Never, Text = L.T("Never") } });
             Combo(t, L.T("IconPack"), Result.IconPack, v => Result.IconPack = (IconPack)v,
@@ -213,7 +214,8 @@ namespace GirAncora
                 new Choice { Value = SystemIconStyle.Windows2000, Text = "Windows 2000" }, new Choice { Value = SystemIconStyle.Windows95, Text = "Windows 95" }, new Choice { Value = SystemIconStyle.Windows3, Text = "Windows 3.1" }, new Choice { Value = SystemIconStyle.Windows1, Text = "Windows 1.0" },
                 new Choice { Value = SystemIconStyle.Phone, Text = "Windows Phone" }, new Choice { Value = SystemIconStyle.LiquidGlass, Text = L.T("DesignLiquid") }, new Choice { Value = SystemIconStyle.Aqua, Text = L.T("DesignAqua") }, new Choice { Value = SystemIconStyle.Platinum, Text = L.T("DesignPlatinum") },
                 new Choice { Value = SystemIconStyle.System7, Text = L.T("DesignSystem7") }, new Choice { Value = SystemIconStyle.NextStep, Text = L.T("DesignNextStep") }, new Choice { Value = SystemIconStyle.BeOS, Text = L.T("DesignBeOS") }, new Choice { Value = SystemIconStyle.Os2, Text = L.T("DesignOS2") },
-                new Choice { Value = SystemIconStyle.Amiga, Text = L.T("DesignAmiga") }, new Choice { Value = SystemIconStyle.Neon, Text = L.T("DesignSynthwave") } });
+                new Choice { Value = SystemIconStyle.Amiga, Text = L.T("DesignAmiga") }, new Choice { Value = SystemIconStyle.Neon, Text = L.T("DesignSynthwave") },
+                new Choice { Value = SystemIconStyle.Brass, Text = L.T("DesignBrass") }, new Choice { Value = SystemIconStyle.Sketch, Text = L.T("DesignPaper") }, new Choice { Value = SystemIconStyle.Phosphor, Text = L.T("DesignTube") } });
             var export = new Button { Text = L.T("IconExport"), AutoSize = true, MinimumSize = new Size(190, 26) };
             export.Click += (s, e) => ExportIcons(design.Design);
             Row(t, "", export);

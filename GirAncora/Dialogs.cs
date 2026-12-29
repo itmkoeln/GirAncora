@@ -70,7 +70,7 @@ namespace GirAncora
         public static void Setup(Form form, string title)
         {
             form.Text = title;
-            form.Font = SystemFonts.MessageBoxFont;
+            form.Font = WindowSkin.FontNow();
             form.Icon = TrayApp.AppIcon;
             form.AutoScaleMode = AutoScaleMode.Font;
             form.AutoScaleDimensions = new SizeF(7, 15);

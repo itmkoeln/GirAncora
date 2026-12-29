@@ -193,7 +193,7 @@ namespace GirAncora
         {
             Palette p = Palette.Read(S);
             _colors = p; // Design fragt den Kontrastmodus ab
-            ThemedControls.Current = Designs.IsXp(Design) ? Xp.Of(Design).Windows() : p;
+            ThemedControls.Current = p.HighContrast || S.PlainWindows ? p : Designs.IsXp(Design) ? Xp.Of(Design).Windows() : WindowSkin.For(Design, p.Dark) ?? p;
             _colors = Designs.Colors(p, Design);
         }
 

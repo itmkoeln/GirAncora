@@ -56,6 +56,8 @@ namespace GirAncora
         public bool Dark, HighContrast;
         /// <summary>Gesetzt, wenn auch Fenster im Stil von Windows XP erscheinen sollen.</summary>
         public Xp Look;
+        /// <summary>Gesetzt, wenn Fenster und Menüs zum Look des Docks passen sollen.</summary>
+        public WindowSkin Skin;
         public Color Back, Control, Text, SecondaryText, Accent, OnAccent;
 
         private const string Personalize = @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
@@ -213,7 +215,11 @@ namespace GirAncora
                 if (value != null && !value.HighContrast && (_current == null || _current.Dark != value.Dark))
                     // Native Steuerelemente (Bildlaufleisten, Auswahllisten) zeichnen damit selbst dunkel.
                     Application.SetColorMode(value.Dark ? SystemColorMode.Dark : SystemColorMode.Classic);
+                if (_current == null || value == null || _current.HighContrast || value.HighContrast) { _current = value; return; }
+                Modern.Tones before = Modern.Now();
                 _current = value;
+                // offene Fenster ziehen mit, etwa wenn in den Einstellungen ein anderes Design ausprobiert wird
+                if (!before.Equals(Modern.Now())) foreach (Form form in Application.OpenForms.Cast<Form>().Where(f => Modern.Has(f)).ToList()) Modern.Restyle(form, before);
             }
         }
 
@@ -289,16 +295,19 @@ namespace GirAncora
             Native.DwmSetWindowAttribute(hwnd, 36, ref text, 4);
         }
 
+        /// <summary>Runde Ecken ab Windows 11, eckige zu den alten Looks.</summary>
+        internal static int Corners => Current?.Skin is WindowSkin s && s.Kind != SkinKind.Soft ? 1 : 2;
+
         public static void Style(ContextMenuStrip menu)
         {
-            menu.HandleCreated += (s, e) => { int round = 2; Native.DwmSetWindowAttribute(menu.Handle, 33, ref round, 4); };
+            menu.HandleCreated += (s, e) => { int round = Corners; Native.DwmSetWindowAttribute(menu.Handle, 33, ref round, 4); };
             menu.Opening += (s, e) =>
             {
                 WatchSubmenus(menu.Items);
                 Palette p = Current;
                 if (p == null || p.HighContrast) { menu.RenderMode = ToolStripRenderMode.System; return; }
                 menu.Renderer = new MenuRenderer(p);
-                menu.BackColor = p.Control;
+                menu.BackColor = p.Skin?.Back ?? p.Control;
                 menu.ForeColor = p.Text;
             };
         }
@@ -318,7 +327,7 @@ namespace GirAncora
             foreach (ToolStripMenuItem item in items.OfType<ToolStripMenuItem>()) item.Padding = new Padding(item.Padding.Left, Touch.Finger ? 11 : 4, item.Padding.Right, Touch.Finger ? 11 : 4); // mit dem Finger größere Zeilen
             foreach (ToolStripMenuItem item in items.OfType<ToolStripMenuItem>().Where(i => i.HasDropDownItems))
             {
-                if (item.DropDown is ToolStripDropDown drop && drop.Tag == null) { drop.Tag = "rund"; drop.HandleCreated += (s, e) => { int round = 2; Native.DwmSetWindowAttribute(drop.Handle, 33, ref round, 4); }; }
+                if (item.DropDown is ToolStripDropDown drop && drop.Tag == null) { drop.Tag = "rund"; drop.HandleCreated += (s, e) => { int round = Corners; Native.DwmSetWindowAttribute(drop.Handle, 33, ref round, 4); }; }
                 item.DropDownOpening -= ChooseSide; item.DropDownOpening += ChooseSide;
                 item.DropDownOpened -= KeepOnMonitor; item.DropDownOpened += KeepOnMonitor;
                 WatchSubmenus(item.DropDownItems);
@@ -353,18 +362,40 @@ namespace GirAncora
             protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e)
             {
                 if (!e.Item.Selected && !e.Item.Pressed || !e.Item.Enabled) return;
+                if (Classic)
+                {
+                    // bis Windows 10 füllte die Auswahl die ganze Zeile
+                    using (var b = new SolidBrush(_p.Skin.Kind == SkinKind.Mono ? _p.Text : _p.Accent)) e.Graphics.FillRectangle(b, new Rectangle(3, 0, e.Item.Width - 5, e.Item.Height));
+                    return;
+                }
                 e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-                Color hover = Contrast.Mix(_p.Control, _p.Text, 0.10f);
+                Color hover = Contrast.Mix(_p.Skin?.Back ?? _p.Control, _p.Text, 0.10f);
                 Modern.Box(e.Graphics, new Rectangle(4, 1, e.Item.Width - 7, e.Item.Height - 2), Math.Max(4, e.Item.Height / 5), hover, hover);
             }
 
             protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
             {
-                if (e.Text == e.Item.Text) MenuGlyphs.Draw(e.Graphics, e.Item, e.Item.Enabled ? _p.Accent : _p.SecondaryText); // nicht noch einmal bei der Tastenanzeige
-                e.TextColor = e.Item.Enabled ? _p.Text : _p.SecondaryText;
+                bool chosen = Classic && (e.Item.Selected || e.Item.Pressed) && e.Item.Enabled;
+                Color over = _p.Skin?.Kind == SkinKind.Mono ? _p.Skin.Back : _p.OnAccent;
+                if (e.Text == e.Item.Text) MenuGlyphs.Draw(e.Graphics, e.Item, chosen ? over : e.Item.Enabled ? _p.Accent : _p.SecondaryText); // nicht noch einmal bei der Tastenanzeige
+                e.TextColor = chosen ? over : e.Item.Enabled ? _p.Text : _p.SecondaryText;
                 e.TextRectangle = new Rectangle(e.TextRectangle.X, 0, e.TextRectangle.Width, e.Item.Height);
                 e.TextFormat = e.TextFormat & ~TextFormatFlags.Bottom | TextFormatFlags.VerticalCenter;
                 base.OnRenderItemText(e);
+            }
+
+            private bool Classic => _p.Skin != null && _p.Skin.Kind != SkinKind.Soft;
+
+            protected override void OnRenderArrow(ToolStripArrowRenderEventArgs e)
+            {
+                e.ArrowColor = Classic && e.Item.Selected && e.Item.Enabled ? _p.Skin.Kind == SkinKind.Mono ? _p.Skin.Back : _p.OnAccent : _p.Text;
+                base.OnRenderArrow(e);
+            }
+
+            protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
+            {
+                if (_p.Skin?.Kind != SkinKind.Bevel) { base.OnRenderToolStripBorder(e); return; }
+                _p.Skin.Edge(e.Graphics, new Rectangle(Point.Empty, e.ToolStrip.Size), false, 1);
             }
 
             protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
@@ -382,9 +413,9 @@ namespace GirAncora
             public MenuColors(Palette p)
             {
                 UseSystemColors = false;
-                _back = p.Control;
-                _hover = Contrast.Mix(p.Control, p.Text, 0.10f);
-                _line = Contrast.Mix(p.Control, p.Text, 0.22f);
+                _back = p.Skin?.Back ?? p.Control;
+                _hover = Contrast.Mix(_back, p.Text, 0.10f);
+                _line = p.Skin?.Line ?? Contrast.Mix(p.Control, p.Text, 0.22f);
             }
             public override Color ToolStripDropDownBackground => _back;
             public override Color ImageMarginGradientBegin => _back;

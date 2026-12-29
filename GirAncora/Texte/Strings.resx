@@ -1059,6 +1059,45 @@
   <data name="PackSystem" xml:space="preserve"><value>Matching the design</value></data>
   <data name="IconExport" xml:space="preserve"><value>Save icons as images…</value></data>
   <data name="IconExportDone" xml:space="preserve"><value>{0} icons saved:</value></data>
+  <data name="DesignWinMe" xml:space="preserve"><value>Windows Me</value></data>
+  <data name="DesignGnome" xml:space="preserve"><value>GNOME</value></data>
+  <data name="DesignPlasma" xml:space="preserve"><value>KDE Plasma</value></data>
+  <data name="DesignCosmic" xml:space="preserve"><value>COSMIC</value></data>
+  <data name="DesignUnity" xml:space="preserve"><value>Unity</value></data>
+  <data name="DesignCinnamon" xml:space="preserve"><value>Cinnamon</value></data>
+  <data name="DesignMate" xml:space="preserve"><value>MATE</value></data>
+  <data name="DesignLxde" xml:space="preserve"><value>LXDE</value></data>
+  <data name="DesignGnome2" xml:space="preserve"><value>GNOME 2</value></data>
+  <data name="DesignKde3" xml:space="preserve"><value>KDE 3</value></data>
+  <data name="DesignEnlightenment" xml:space="preserve"><value>Enlightenment</value></data>
+  <data name="DesignCde" xml:space="preserve"><value>CDE</value></data>
+  <data name="DesignOpenWindows" xml:space="preserve"><value>OpenWindows</value></data>
+  <data name="DesignIrix" xml:space="preserve"><value>IRIX</value></data>
+  <data name="DesignRiscOs" xml:space="preserve"><value>RISC OS</value></data>
+  <data name="DesignGem" xml:space="preserve"><value>GEM</value></data>
+  <data name="DesignPalm" xml:space="preserve"><value>Palm OS</value></data>
+  <data name="DesignSymbian" xml:space="preserve"><value>Symbian</value></data>
+  <data name="DesignWebOs" xml:space="preserve"><value>webOS</value></data>
+  <data name="DesignSteampunk" xml:space="preserve"><value>Steampunk</value></data>
+  <data name="DesignWinBob" xml:space="preserve"><value>Bob</value></data>
+  <data name="DesignWinPlus" xml:space="preserve"><value>Plus!</value></data>
+  <data name="DesignSkinPlayer" xml:space="preserve"><value>Media player 90s</value></data>
+  <data name="DesignWood" xml:space="preserve"><value>Wood</value></data>
+  <data name="DesignLeather" xml:space="preserve"><value>Leather</value></data>
+  <data name="DesignPaper" xml:space="preserve"><value>Paper</value></data>
+  <data name="DesignBrass" xml:space="preserve"><value>Brass</value></data>
+  <data name="DesignClockwork" xml:space="preserve"><value>Clockwork</value></data>
+  <data name="DesignCompass" xml:space="preserve"><value>Compass</value></data>
+  <data name="DesignVinyl" xml:space="preserve"><value>Vinyl record</value></data>
+  <data name="DesignSciFi" xml:space="preserve"><value>Control deck</value></data>
+  <data name="DesignNeonSign" xml:space="preserve"><value>Neon sign</value></data>
+  <data name="DesignArcade" xml:space="preserve"><value>Arcade</value></data>
+  <data name="DesignTube" xml:space="preserve"><value>Tube monitor</value></data>
+  <data name="DesignPixelArt" xml:space="preserve"><value>Pixel world</value></data>
+  <data name="DesignCarnival" xml:space="preserve"><value>Carnival</value></data>
+  <data name="GalleryLinux" xml:space="preserve"><value>Linux and Unix</value></data>
+  <data name="GalleryFantasy" xml:space="preserve"><value>Materials and fantasy</value></data>
+  <data name="PlainWindows" xml:space="preserve"><value>Keep windows and menus modern</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

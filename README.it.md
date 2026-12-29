@@ -169,7 +169,9 @@ I punti mostrano quali programmi sono in esecuzione. In **Impostazioni > Extra**
 
 ## Colori e leggibilità
 
-In **Impostazioni > Aspetto** scegli uno dei 36 design, tra cui vetro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, classici da Windows 3.1 ad Amiga e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.
+In **Impostazioni > Aspetto** scegli uno dei 72 design, tra cui vetro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, classici da Windows 3.1 ad Amiga e uno come macOS. Tema chiaro/scuro, colore principale e temi a contrasto provengono da Windows. All'apertura il dock controlla i colori sullo sfondo (solo in memoria, nulla viene salvato) e aggiunge una base ai testi e alle icone poco visibili. La trasparenza è regolabile da 0 a 100%.
+
+Ci sono anche stili di Linux e Unix (GNOME, KDE, COSMIC, CDE, IRIX), altri classici e materiali come legno, pelle, carta, ottone, disco in vinile o monitor a tubo. **Finestre e menu si adeguano:** barra del titolo, pulsanti, caselle e campi appaiono come ai tempi del design. Per lasciarli come sempre, attiva **Lascia moderne finestre e menu**. Tutto è disegnato da zero, senza immagini o loghi dei produttori.
 
 Nella galleria, con **Nuovo design** crei il tuo: prendi un design esistente come modello e cambia colori, bordo, riflesso e forma delle icone (cerchio, arrotondata, quadrata). Il dock mostra subito ogni modifica. I design personali si condividono come file `.girdesign`, che contiene solo nome, numeri e colori.
 

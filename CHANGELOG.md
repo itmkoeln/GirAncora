@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.38.0 (2026-12-29, intern)
+
+- 36 neue Designs: Linux und Unix, weitere Klassiker, Materialien und Fantasie, jedes mit passenden Symbolen / 36 new designs: Linux and Unix, more classics, materials and fantasy, each with matching icons
+- Fenster und Menüs folgen dem Design; ein Schalter lässt sie modern / Windows and menus follow the design; a switch keeps them modern
+- Offene Fenster zeigen ein neues Design sofort / Open windows show a new design right away
+
 ## 1.37.0 (2026-12-29, intern)
 
 - Gezeichnete Symbole passen zum Design: 15 neue Stile von Windows 1.0 über Mac OS, NeXTSTEP, BeOS, OS/2 und Amiga bis Neon / Drawn icons match the design: 15 new styles from Windows 1.0, Mac OS, NeXTSTEP, BeOS, OS/2 and Amiga to neon

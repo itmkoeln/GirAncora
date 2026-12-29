@@ -1106,6 +1106,12 @@ foreach ($d in 'Win1', 'Win31', 'Win95', 'Win2000', 'Luna', 'Phone8', 'System7',
     Form "<Design>$d</Design><IconPack>System</IconPack><SystemIcons>Auto</SystemIcons>"; Pruefen "stil-$d"; InsLog "stil-$d"; Beenden
 }
 
+# Neue Designs samt Fenster und Menü; danach mit modernen Fenstern
+foreach ($d in 'Win95', 'Win2000', 'System7', 'Plasma', 'Cde', 'Wood', 'Steampunk', 'Tube', 'Carnival') {
+    Form "<Design>$d</Design><IconPack>System</IconPack>"; Pruefen "look-$d"; Menue 5; Start-Sleep 2; Pruefen "look-$d-fenster"; InsLog "look-$d-fenster"; Beenden
+}
+Form '<Design>Win95</Design><PlainWindows>true</PlainWindows>'; Menue 5; Start-Sleep 2; Pruefen 'look-modern'; InsLog 'look-modern'; Beenden
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

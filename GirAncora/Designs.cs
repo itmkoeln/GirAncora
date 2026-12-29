@@ -7,7 +7,8 @@ namespace GirAncora
 {
     public enum DockDesign { Standard, Windows11, Aero, Flat, Glow, Aqua, Liquid, Luna, LunaOlive, LunaSilver, Royale, RoyaleNoir, Zune, Plex, Slate, Jade,
         Win31, Win95, Win2000, MediaCenter, Platinum, BeOS, NextStep, Amiga,
-        Win1, VistaBasic, Win8, Win10, Phone7, Phone8, System7, Rhapsody, BrushedMetal, OS2, Synthwave, LiquidPhone }
+        Win1, VistaBasic, Win8, Win10, Phone7, Phone8, System7, Rhapsody, BrushedMetal, OS2, Synthwave, LiquidPhone,
+        WinMe, WinBob, WinPlus, Gnome, Plasma, Cosmic, Unity, Cinnamon, Mate, Lxde, Gnome2, Kde3, Enlightenment, Cde, OpenWindows, Irix, RiscOs, Gem, Palm, Symbian, WebOs, SkinPlayer, Wood, Leather, Paper, Brass, Steampunk, Clockwork, Compass, Vinyl, SciFi, NeonSign, Arcade, Tube, PixelArt, Carnival }
 
     /// <summary>Fertige Designs: Fläche, Mitte und Verhalten der Symbole. Farben kommen weiter aus der Palette.</summary>
     internal static class Designs
@@ -81,6 +82,42 @@ namespace GirAncora
                 case DockDesign.BrushedMetal: return L.T("DesignBrushed");
                 case DockDesign.OS2: return L.T("DesignOS2");
                 case DockDesign.Synthwave: return L.T("DesignSynthwave");
+                case DockDesign.WinMe: return L.T("DesignWinMe");
+                case DockDesign.WinBob: return L.T("DesignWinBob");
+                case DockDesign.WinPlus: return L.T("DesignWinPlus");
+                case DockDesign.Gnome: return L.T("DesignGnome");
+                case DockDesign.Plasma: return L.T("DesignPlasma");
+                case DockDesign.Cosmic: return L.T("DesignCosmic");
+                case DockDesign.Unity: return L.T("DesignUnity");
+                case DockDesign.Cinnamon: return L.T("DesignCinnamon");
+                case DockDesign.Mate: return L.T("DesignMate");
+                case DockDesign.Lxde: return L.T("DesignLxde");
+                case DockDesign.Gnome2: return L.T("DesignGnome2");
+                case DockDesign.Kde3: return L.T("DesignKde3");
+                case DockDesign.Enlightenment: return L.T("DesignEnlightenment");
+                case DockDesign.Cde: return L.T("DesignCde");
+                case DockDesign.OpenWindows: return L.T("DesignOpenWindows");
+                case DockDesign.Irix: return L.T("DesignIrix");
+                case DockDesign.RiscOs: return L.T("DesignRiscOs");
+                case DockDesign.Gem: return L.T("DesignGem");
+                case DockDesign.Palm: return L.T("DesignPalm");
+                case DockDesign.Symbian: return L.T("DesignSymbian");
+                case DockDesign.WebOs: return L.T("DesignWebOs");
+                case DockDesign.SkinPlayer: return L.T("DesignSkinPlayer");
+                case DockDesign.Wood: return L.T("DesignWood");
+                case DockDesign.Leather: return L.T("DesignLeather");
+                case DockDesign.Paper: return L.T("DesignPaper");
+                case DockDesign.Brass: return L.T("DesignBrass");
+                case DockDesign.Steampunk: return L.T("DesignSteampunk");
+                case DockDesign.Clockwork: return L.T("DesignClockwork");
+                case DockDesign.Compass: return L.T("DesignCompass");
+                case DockDesign.Vinyl: return L.T("DesignVinyl");
+                case DockDesign.SciFi: return L.T("DesignSciFi");
+                case DockDesign.NeonSign: return L.T("DesignNeonSign");
+                case DockDesign.Arcade: return L.T("DesignArcade");
+                case DockDesign.Tube: return L.T("DesignTube");
+                case DockDesign.PixelArt: return L.T("DesignPixelArt");
+                case DockDesign.Carnival: return L.T("DesignCarnival");
                 case DockDesign.LiquidPhone: return L.T("DesignLiquidPhone");
                 default: return L.T("DesignStandard");
             }

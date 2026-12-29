@@ -107,7 +107,7 @@ namespace GirAncora
             {
                 switch (style)
                 {
-                    case SystemIconStyle.WindowsXp: case SystemIconStyle.Aqua: case SystemIconStyle.LiquidGlass: case SystemIconStyle.Neon: case SystemIconStyle.Phone: case SystemIconStyle.Windows2000:
+                    case SystemIconStyle.Brass: case SystemIconStyle.Sketch: case SystemIconStyle.Phosphor: case SystemIconStyle.WindowsXp: case SystemIconStyle.Aqua: case SystemIconStyle.LiquidGlass: case SystemIconStyle.Neon: case SystemIconStyle.Phone: case SystemIconStyle.Windows2000:
                         g.TranslateTransform(box.X, box.Y); g.ScaleTransform(box.Width / 100f, box.Width / 100f);
                         Fine(g, action, letter, style, accent, color, opacity);
                         break;
@@ -266,6 +266,35 @@ namespace GirAncora
                     foreach ((float width, int alpha, Color c) in new[] { (15f, a / 9, glow), (9f, a / 5, glow), (4.4f, a, glow), (1.6f, a, Color.White) })
                         using (var pen = new Pen(Color.FromArgb(alpha, c), width) { LineJoin = LineJoin.Round, StartCap = LineCap.Round, EndCap = LineCap.Round })
                             foreach ((PartKind _, GraphicsPath p) in parts.Parts) if (action != null || p != parts.Parts[0].Path) g.DrawPath(pen, p);
+                    break;
+                }
+                case SystemIconStyle.Brass: // Plakette mit eingraviertem Zeichen
+                {
+                    using (var shadow = new SolidBrush(Color.FromArgb(a / 4, Color.Black))) g.FillEllipse(shadow, 6, 9, 90, 90);
+                    using (var rim = new LinearGradientBrush(new RectangleF(3, 3, 94, 94), Color.FromArgb(a, 0xFF, 0xF0, 0xBC), Color.FromArgb(a, 0x7A, 0x52, 0x14), 50f)) g.FillEllipse(rim, 4, 4, 92, 92);
+                    using (var face = new LinearGradientBrush(new RectangleF(9, 9, 82, 82), Color.FromArgb(a, 0xC4, 0x96, 0x40), Color.FromArgb(a, 0xF0, 0xD2, 0x86), 50f)) g.FillEllipse(face, 10, 10, 80, 80);
+                    void Cut(Color c, float by) { GraphicsState before = g.Save(); g.TranslateTransform(50 + by, 50 + by); g.ScaleTransform(0.88f, 0.88f); if (action != null) SystemIcons.Glyph(g, action, c, 6.4f, LineCap.Round, false); else using (GraphicsPath path = Letter(letter, 52)) using (var brush = new SolidBrush(c)) g.FillPath(brush, path); g.Restore(before); }
+                    Cut(Color.FromArgb(a * 7 / 10, 0xFF, 0xF4, 0xCC), 1.6f); Cut(Color.FromArgb(a, 0x3E, 0x26, 0x06), 0);
+                    break;
+                }
+                case SystemIconStyle.Sketch: // Buntstift: Strich doppelt gezogen, Farbe schraffiert
+                    g.TranslateTransform(50, 50); g.ScaleTransform(1.36f, 1.36f);
+                    using (var pencil = new HatchBrush(HatchStyle.WideUpwardDiagonal, Color.FromArgb(a * 6 / 10, Contrast.Mix(color, Color.White, 0.30f)), Color.FromArgb(a * 2 / 10, color)))
+                        foreach ((PartKind kind, GraphicsPath p) in parts.Parts) if (kind != PartKind.Line) g.FillPath(pencil, p);
+                    foreach ((float turn, float by, int alpha) in new[] { (-1.6f, 0.4f, a), (1.4f, -0.5f, a / 2) })
+                    {
+                        GraphicsState before = g.Save(); g.RotateTransform(turn); g.TranslateTransform(by, -by);
+                        using (var pen = new Pen(Color.FromArgb(alpha, Contrast.Mix(color, Color.Black, 0.45f)), 2.3f) { LineJoin = LineJoin.Round, StartCap = LineCap.Round, EndCap = LineCap.Round }) foreach ((PartKind _, GraphicsPath p) in parts.Parts) g.DrawPath(pen, p);
+                        g.Restore(before);
+                    }
+                    break;
+                case SystemIconStyle.Phosphor: // grün nachleuchtend, mit Zeilen
+                {
+                    Color green = Color.FromArgb(a, 0x5C, 0xFF, 0x8C);
+                    g.TranslateTransform(50, 50); g.ScaleTransform(1.3f, 1.3f);
+                    foreach ((float width, int alpha) in new[] { (12f, a / 10), (7.5f, a / 5), (4f, a) })
+                        using (var pen = new Pen(Color.FromArgb(alpha, green), width) { LineJoin = LineJoin.Round }) foreach ((PartKind _, GraphicsPath p) in parts.Parts) g.DrawPath(pen, p);
+                    using (var row = new Pen(Color.FromArgb(a * 3 / 10, 0, 20, 8), 1)) for (float y = -36; y < 36; y += 3.4f) g.DrawLine(row, -36, y, 36, y);
                     break;
                 }
                 default: // flüssiges Glas

@@ -169,7 +169,9 @@ Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Ekstralar
 
 ## Renkler ve okunabilirlik
 
-**Ayarlar > Görünüm** altında 36 tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero, Windows XP Luna ile Royale, Longhorn, Windows 3.1'den Amiga'ya klasikler ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
+**Ayarlar > Görünüm** altında 72 tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero, Windows XP Luna ile Royale, Longhorn, Windows 3.1'den Amiga'ya klasikler ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
+
+Ayrıca Linux ve Unix görünümleri (GNOME, KDE, COSMIC, CDE, IRIX), başka klasikler ve ahşap, deri, kâğıt, pirinç, plak veya tüplü monitör gibi malzemeler var. **Pencereler ve menüler de uyum sağlar:** başlık çubuğu, düğmeler, kutular ve alanlar tasarımın dönemindeki gibi görünür. Alıştığın gibi kalsınlar istiyorsan **Pencereler ve menüler modern kalsın** seçeneğini aç. Her şey baştan çizildi, üreticilerin resim veya logolarını içermez.
 
 Galeride **Yeni tasarım** ile kendi tasarımını oluşturursun: var olan birini şablon alıp renkleri, kenarlığı, parlaklığı ve simgelerin şeklini (daire, yuvarlatılmış, kare) değiştir. Dock her değişikliği hemen gösterir. Kendi tasarımların `.girdesign` dosyası olarak paylaşılabilir; içinde yalnızca ad, sayılar ve renkler bulunur.
 

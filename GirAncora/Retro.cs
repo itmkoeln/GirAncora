@@ -15,6 +15,7 @@ namespace GirAncora
         public static Palette Dock(DockDesign d)
         {
             if (Looks.Is(d)) return Looks.Dock(d);
+            if (MoreLooks.Is(d)) return MoreLooks.Dock(d);
             switch (d)
             {
                 case DockDesign.Win31: return Xp.Make(C(0xFFFFFF), C(0x000080));
@@ -31,6 +32,7 @@ namespace GirAncora
         public static Palette Hub(DockDesign d)
         {
             if (Looks.Is(d)) return Looks.Hub(d);
+            if (MoreLooks.Is(d)) return MoreLooks.Hub(d);
             switch (d)
             {
                 case DockDesign.Win31: return Xp.Make(C(0x000080), C(0xFFFFFF));
@@ -49,6 +51,7 @@ namespace GirAncora
         public static void Surface(Graphics g, DockDesign d, RectangleF r, Palette p, float line)
         {
             if (Looks.Is(d)) { Looks.Surface(g, d, r, line); return; }
+            if (MoreLooks.Is(d)) { MoreLooks.Surface(g, d, r, line); return; }
             if (d != DockDesign.Win31 && d != DockDesign.MediaCenter) line *= 1.8f; // auf heutigen Bildschirmen wäre ein Pixel Kante kaum zu sehen
             switch (d)
             {
@@ -120,6 +123,7 @@ namespace GirAncora
         public static void HubFace(Graphics g, DockDesign d, RectangleF r, float line, bool filled)
         {
             if (Looks.Is(d)) { Looks.HubFace(g, d, r, line, filled); return; }
+            if (MoreLooks.Is(d)) { MoreLooks.HubFace(g, d, r, line, filled); return; }
             if (d != DockDesign.Win31 && d != DockDesign.MediaCenter) line *= 1.6f;
             switch (d)
             {
