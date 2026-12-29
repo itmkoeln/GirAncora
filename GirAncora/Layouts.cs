@@ -100,6 +100,7 @@ namespace GirAncora
         public static void Apply(WindowLayout layout, bool start, Action<string> done)
         {
             if (Interlocked.Exchange(ref _running, 1) == 1) return; // das vorige ordnet noch
+            SnapZones.Keep();
             WindowLayout work = layout.Copy();
             List<string> now = MonitorsNow();
             // Dieselben Monitore können an anderer Stelle stehen: erst nach Kennung, sonst bleibt die Nummer.

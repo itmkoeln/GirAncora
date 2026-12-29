@@ -156,6 +156,10 @@ Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, pui
 
 L’anneau **Interrupteurs** contient **Mode voyage (économise l’énergie)**, **Économiser sous 20 %**, **Vue salon (grande)** et **Signaler hors ligne**. Pour les serveurs, le clic droit propose une pause de maintenance et l’**Affichage de la connexion**.
 
+**Avis, réunions, fenêtres :** **Historique des avis** rassemble ce que GirAncora a signalé ; si vous le souhaitez, les avis s’affichent dans le style du dock. **Réunion** montre le prochain rendez-vous, crée une note, dispose vos fenêtres cinq minutes avant et masque le privé pendant les réunions en ligne. **Disposer les fenêtres** place les fenêtres sur des moitiés et des tiers, les dispose toutes et rétablit la disposition précédente.
+
+**Glissez des fichiers sur l’icône :** **Copier le chemin**, **Somme de contrôle** (SHA-256 avec comparaison), **Envoyer par mail** et **Fusionner et diviser des PDF**. Les PDF restent sur votre PC.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

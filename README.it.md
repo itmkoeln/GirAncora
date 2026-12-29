@@ -158,6 +158,10 @@ Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali alt
 
 Nell’anello **Interruttori** ci sono **Modalità viaggio (risparmia energia)**, **Risparmia sotto il 20 %**, **Vista salotto (grande)** e **Segnala offline**. Per i server il clic destro offre una pausa di manutenzione e la **Visualizzazione**.
 
+**Avvisi, riunioni, finestre:** **Cronologia avvisi** raccoglie ciò che GirAncora ha segnalato; se vuoi, gli avvisi appaiono nello stile del dock. **Riunione** mostra il prossimo impegno, crea una nota, dispone le finestre cinque minuti prima e nasconde le cose private nelle riunioni online. **Disponi finestre** sposta le finestre su metà e terzi, le dispone tutte e ripristina la disposizione precedente.
+
+**Trascina file sull’icona:** **Copia percorso**, **Checksum** (SHA-256 con confronto), **Invia per e-mail** e **Unisci e dividi PDF**. I PDF restano sul tuo PC.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

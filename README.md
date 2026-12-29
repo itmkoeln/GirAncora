@@ -158,6 +158,10 @@ Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später
 
 Im Ring **Schalter** gibt es dafür **Reisemodus (spart Strom)**, **Unter 20 % Akku sparen**, **Wohnzimmer-Ansicht (groß)** und **Offline melden**. Bei Servern legst du per Rechtsklick eine Wartungspause ein und wählst die **Anzeige der Verbindung**.
 
+**Hinweise, Besprechungen, Fenster:** **Hinweis-Verlauf** sammelt, was GirAncora gemeldet hat; auf Wunsch erscheinen Hinweise im Stil des Docks. **Besprechung** zeigt den nächsten Termin, legt eine Notiz dazu an, ordnet fünf Minuten vorher deine Fenster und verbirgt Privates in Online-Terminen. **Fenster anordnen** schiebt Fenster auf Hälften und Drittel, ordnet alle und holt die vorherige Anordnung zurück.
+
+**Dateien aufs Symbol ziehen:** **Pfad kopieren**, **Prüfsumme** (SHA-256 mit Vergleich), **Per Mail senden** und **PDF zusammenfügen und teilen**. PDF-Dateien bleiben dabei auf deinem PC.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

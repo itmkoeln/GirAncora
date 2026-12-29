@@ -158,6 +158,10 @@ For files there are the **Shelf** (drag files and folders onto it and later drag
 
 The **Switches** ring has **Travel mode (saves power)**, **Save below 20% battery**, **Living room view (large)** and **Report offline** for this. For servers, right-click to take a maintenance break and choose the **Connection display**.
 
+**Notices, meetings, windows:** **Notice history** collects what GirAncora has reported; if you like, notices appear in the style of the dock. **Meeting** shows the next appointment, creates a note for it, arranges your windows five minutes before and hides private things during online meetings. **Arrange windows** moves windows to halves and thirds, arranges all of them and brings back the previous arrangement.
+
+**Drag files onto the icon:** **Copy path**, **Checksum** (SHA-256 with comparison), **Send by mail** and **Merge and split PDF**. PDF files stay on your PC.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

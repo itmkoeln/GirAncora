@@ -34,6 +34,7 @@ namespace GirAncora
             Ui?.Post(_ =>
             {
                 if (Gadgets.Of(action)?.Open is Action open) { open(); return; }
+                if (Gadgets.Of(action)?.Take is Action<string[]> take) { DeskTools.Ask(take); return; }
                 switch (action)
                 {
                     case Timer: AlarmForm.Open(); break;

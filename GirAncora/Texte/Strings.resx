@@ -1647,6 +1647,51 @@
   <data name="RdpAll" xml:space="preserve"><value>All monitors</value></data>
   <data name="LeftHanded" xml:space="preserve"><value>Left-handed: open windows left of the dock</value></data>
   <data name="LabelPercent" xml:space="preserve"><value>Label size (%)</value></data>
+  <data name="FeatureDesk" xml:space="preserve"><value>Notices and meetings</value></data>
+  <data name="NoticeLog" xml:space="preserve"><value>Notice history</value></data>
+  <data name="NoticeNew" xml:space="preserve"><value>{0} new</value></data>
+  <data name="NoticeLater" xml:space="preserve"><value>In 15 minutes</value></data>
+  <data name="NoticeAgain" xml:space="preserve"><value>Back in 15 minutes</value></data>
+  <data name="NoticeHint" xml:space="preserve"><value>Notices from GirAncora since it started. Only Windows itself may read notices of other programs.</value></data>
+  <data name="OwnNotices" xml:space="preserve"><value>Show notices in the style of the dock</value></data>
+  <data name="Meeting" xml:space="preserve"><value>Meeting</value></data>
+  <data name="MeetingIn" xml:space="preserve"><value>in {0} min</value></data>
+  <data name="MeetingNone" xml:space="preserve"><value>No timed appointment in sight.</value></data>
+  <data name="MeetingNote" xml:space="preserve"><value>Create note</value></data>
+  <data name="MeetingAuto" xml:space="preserve"><value>Automatically</value></data>
+  <data name="MeetingLayout" xml:space="preserve"><value>Arrange 5 minutes before</value></data>
+  <data name="MeetingNoLayout" xml:space="preserve"><value>No layout</value></data>
+  <data name="MeetingHide" xml:space="preserve"><value>Presentation mode during online meetings</value></data>
+  <data name="MeetingGap" xml:space="preserve"><value>Warn when appointments follow without a break</value></data>
+  <data name="MeetingTight" xml:space="preserve"><value>Hardly any break afterwards</value></data>
+  <data name="MeetingTightText" xml:space="preserve"><value>Ends {0}, next at {1}: {2}</value></data>
+  <data name="SnapZones" xml:space="preserve"><value>Arrange windows</value></data>
+  <data name="ZoneLeft" xml:space="preserve"><value>Left half</value></data>
+  <data name="ZoneRight" xml:space="preserve"><value>Right half</value></data>
+  <data name="ZoneThird1" xml:space="preserve"><value>Left third</value></data>
+  <data name="ZoneThird2" xml:space="preserve"><value>Middle third</value></data>
+  <data name="ZoneThird3" xml:space="preserve"><value>Right third</value></data>
+  <data name="ZoneMiddle" xml:space="preserve"><value>Center</value></data>
+  <data name="ZoneTop" xml:space="preserve"><value>Top</value></data>
+  <data name="ZoneBottom" xml:space="preserve"><value>Bottom</value></data>
+  <data name="ZoneTile" xml:space="preserve"><value>Tile all</value></data>
+  <data name="ZoneStack" xml:space="preserve"><value>Cascade all</value></data>
+  <data name="ZoneBack" xml:space="preserve"><value>Previous arrangement</value></data>
+  <data name="CopyPath" xml:space="preserve"><value>Copy path</value></data>
+  <data name="Checksum" xml:space="preserve"><value>Checksum</value></data>
+  <data name="ChecksumDone" xml:space="preserve"><value>SHA-256 copied</value></data>
+  <data name="ChecksumCompare" xml:space="preserve"><value>Compare with…</value></data>
+  <data name="ChecksumSame" xml:space="preserve"><value>matches</value></data>
+  <data name="ChecksumDifferent" xml:space="preserve"><value>does not match</value></data>
+  <data name="MailFiles" xml:space="preserve"><value>Send by mail</value></data>
+  <data name="MailFilesPaste" xml:space="preserve"><value>The files are in the clipboard: attach them in the new mail with Ctrl+V.</value></data>
+  <data name="PdfTool" xml:space="preserve"><value>Merge and split PDF</value></data>
+  <data name="PdfHint" xml:space="preserve"><value>Drag PDF files here or onto the icon. Everything happens on this PC, the originals stay untouched.</value></data>
+  <data name="PdfMerge" xml:space="preserve"><value>Merge all…</value></data>
+  <data name="PdfPages" xml:space="preserve"><value>Pages</value></data>
+  <data name="PdfTake" xml:space="preserve"><value>Extract…</value></data>
+  <data name="PdfLocked" xml:space="preserve"><value>The PDF file is password protected.</value></data>
+  <data name="PdfBroken" xml:space="preserve"><value>The PDF file is damaged, or the pages do not exist.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

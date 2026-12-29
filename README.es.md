@@ -158,6 +158,10 @@ Para archivos están la **Bandeja** (arrastra archivos y carpetas a ella y luego
 
 En el anillo **Interruptores** están **Modo viaje (ahorra energía)**, **Ahorrar por debajo del 20 %**, **Vista de salón (grande)** y **Avisar sin conexión**. En los servidores, el clic derecho ofrece una pausa de mantenimiento y la **Pantalla de la conexión**.
 
+**Avisos, reuniones, ventanas:** **Historial de avisos** reúne lo que GirAncora ha avisado; si quieres, los avisos aparecen al estilo del dock. **Reunión** muestra la próxima cita, crea una nota, ordena tus ventanas cinco minutos antes y oculta lo privado en reuniones en línea. **Ordenar ventanas** lleva ventanas a mitades y tercios, las ordena todas y recupera la disposición anterior.
+
+**Arrastra archivos al icono:** **Copiar ruta**, **Suma de comprobación** (SHA-256 con comparación), **Enviar por correo** y **Unir y dividir PDF**. Los PDF se quedan en tu PC.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.

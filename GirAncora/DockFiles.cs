@@ -59,7 +59,7 @@ namespace GirAncora
             return true;
         }
 
-        private static bool TakesFilesHere(DockItem item) { return item.Kind == ItemKind.System && (item.Target == Shelf.Action || Printers.Is(item)); }
+        private static bool TakesFilesHere(DockItem item) { return item.Kind == ItemKind.System && (item.Target == Shelf.Action || Printers.Is(item) || Gadgets.Of(item.Target)?.Take != null); }
 
         private bool GiveToFileTool(DockItem taker, string[] files)
         {
@@ -70,6 +70,7 @@ namespace GirAncora
                 ShowHint(files.Length == 1 ? L.T("ShelfTookOne", Path.GetFileName(files[0].TrimEnd('\\'))) : L.T("ShelfTook", files.Length), 2.5);
                 return true;
             }
+            if (Gadgets.Of(taker.Target)?.Take is Action<string[]> take) { take(files); return true; }
             if (!Printers.Is(taker)) return false;
             ShowHint(L.T("Printing"), 3);
             Printers.Print(taker.Target, files, ShowError, n => Post(() => ShowHint(L.T("PrintSent", n), 3)));

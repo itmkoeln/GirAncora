@@ -158,6 +158,10 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Anahtarlar** halkasında **Yolculuk modu (enerji tasarrufu)**, **Pil %20 altında tasarruf**, **Salon görünümü (büyük)** ve **Çevrimdışı bildir** var. Sunucularda sağ tıkla bakım arası verir ve **Bağlantı görünümü** seçersin.
 
+**Bildirimler, toplantılar, pencereler:** **Bildirim geçmişi** GirAncora’nın bildirdiklerini toplar; istersen bildirimler dock tarzında çıkar. **Toplantı** sıradaki randevuyu gösterir, not oluşturur, beş dakika önce pencerelerini düzenler ve çevrimiçi toplantıda özel şeyleri gizler. **Pencereleri düzenle** pencereleri yarımlara ve üçte birlere taşır, hepsini düzenler ve önceki düzeni geri getirir.
+
+**Dosyaları simgeye sürükle:** **Yolu kopyala**, **Sağlama toplamı** (karşılaştırmalı SHA-256), **E-postayla gönder** ve **PDF birleştir ve böl**. PDF dosyaları bilgisayarında kalır.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

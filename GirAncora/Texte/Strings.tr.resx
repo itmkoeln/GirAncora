@@ -1647,6 +1647,51 @@
   <data name="RdpAll" xml:space="preserve"><value>Tüm monitörler</value></data>
   <data name="LeftHanded" xml:space="preserve"><value>Solaklar için: pencereler dock’un solunda</value></data>
   <data name="LabelPercent" xml:space="preserve"><value>Etiket boyutu (%)</value></data>
+  <data name="FeatureDesk" xml:space="preserve"><value>Bildirimler ve toplantılar</value></data>
+  <data name="NoticeLog" xml:space="preserve"><value>Bildirim geçmişi</value></data>
+  <data name="NoticeNew" xml:space="preserve"><value>{0} yeni</value></data>
+  <data name="NoticeLater" xml:space="preserve"><value>15 dakika sonra</value></data>
+  <data name="NoticeAgain" xml:space="preserve"><value>15 dakika sonra yine</value></data>
+  <data name="NoticeHint" xml:space="preserve"><value>GirAncora’nın başlangıçtan beri bildirimleri. Diğer programlarınkini yalnızca Windows okuyabilir.</value></data>
+  <data name="OwnNotices" xml:space="preserve"><value>Bildirimleri dock tarzında göster</value></data>
+  <data name="Meeting" xml:space="preserve"><value>Toplantı</value></data>
+  <data name="MeetingIn" xml:space="preserve"><value>{0} dk sonra</value></data>
+  <data name="MeetingNone" xml:space="preserve"><value>Saatli randevu yok.</value></data>
+  <data name="MeetingNote" xml:space="preserve"><value>Not oluştur</value></data>
+  <data name="MeetingAuto" xml:space="preserve"><value>Kendiliğinden</value></data>
+  <data name="MeetingLayout" xml:space="preserve"><value>5 dakika önce düzenle</value></data>
+  <data name="MeetingNoLayout" xml:space="preserve"><value>Düzen yok</value></data>
+  <data name="MeetingHide" xml:space="preserve"><value>Çevrimiçi toplantılarda sunum modu</value></data>
+  <data name="MeetingGap" xml:space="preserve"><value>Aralıksız randevularda uyar</value></data>
+  <data name="MeetingTight" xml:space="preserve"><value>Sonrasında ara yok</value></data>
+  <data name="MeetingTightText" xml:space="preserve"><value>Bitiş {0}, devamı {1}: {2}</value></data>
+  <data name="SnapZones" xml:space="preserve"><value>Pencereleri düzenle</value></data>
+  <data name="ZoneLeft" xml:space="preserve"><value>Sol yarı</value></data>
+  <data name="ZoneRight" xml:space="preserve"><value>Sağ yarı</value></data>
+  <data name="ZoneThird1" xml:space="preserve"><value>Sol üçte bir</value></data>
+  <data name="ZoneThird2" xml:space="preserve"><value>Orta üçte bir</value></data>
+  <data name="ZoneThird3" xml:space="preserve"><value>Sağ üçte bir</value></data>
+  <data name="ZoneMiddle" xml:space="preserve"><value>Orta</value></data>
+  <data name="ZoneTop" xml:space="preserve"><value>Üst</value></data>
+  <data name="ZoneBottom" xml:space="preserve"><value>Alt</value></data>
+  <data name="ZoneTile" xml:space="preserve"><value>Hepsini döşe</value></data>
+  <data name="ZoneStack" xml:space="preserve"><value>Hepsini basamakla</value></data>
+  <data name="ZoneBack" xml:space="preserve"><value>Önceki düzen</value></data>
+  <data name="CopyPath" xml:space="preserve"><value>Yolu kopyala</value></data>
+  <data name="Checksum" xml:space="preserve"><value>Sağlama toplamı</value></data>
+  <data name="ChecksumDone" xml:space="preserve"><value>SHA-256 kopyalandı</value></data>
+  <data name="ChecksumCompare" xml:space="preserve"><value>Şununla karşılaştır…</value></data>
+  <data name="ChecksumSame" xml:space="preserve"><value>eşleşiyor</value></data>
+  <data name="ChecksumDifferent" xml:space="preserve"><value>eşleşmiyor</value></data>
+  <data name="MailFiles" xml:space="preserve"><value>E-postayla gönder</value></data>
+  <data name="MailFilesPaste" xml:space="preserve"><value>Dosyalar panoda: yeni e-postaya Ctrl+V ile ekle.</value></data>
+  <data name="PdfTool" xml:space="preserve"><value>PDF birleştir ve böl</value></data>
+  <data name="PdfHint" xml:space="preserve"><value>PDF dosyalarını buraya veya simgeye sürükle. Her şey bu bilgisayarda olur, asıllar değişmez.</value></data>
+  <data name="PdfMerge" xml:space="preserve"><value>Hepsini birleştir…</value></data>
+  <data name="PdfPages" xml:space="preserve"><value>Sayfalar</value></data>
+  <data name="PdfTake" xml:space="preserve"><value>Ayıkla…</value></data>
+  <data name="PdfLocked" xml:space="preserve"><value>PDF parola korumalı.</value></data>
+  <data name="PdfBroken" xml:space="preserve"><value>PDF bozuk veya sayfalar yok.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

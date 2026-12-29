@@ -1647,6 +1647,51 @@
   <data name="RdpAll" xml:space="preserve"><value>Alle Monitore</value></data>
   <data name="LeftHanded" xml:space="preserve"><value>Für Linkshänder: Fenster links vom Dock öffnen</value></data>
   <data name="LabelPercent" xml:space="preserve"><value>Größe der Beschriftung (%)</value></data>
+  <data name="FeatureDesk" xml:space="preserve"><value>Hinweise und Besprechungen</value></data>
+  <data name="NoticeLog" xml:space="preserve"><value>Hinweis-Verlauf</value></data>
+  <data name="NoticeNew" xml:space="preserve"><value>{0} neu</value></data>
+  <data name="NoticeLater" xml:space="preserve"><value>In 15 Minuten</value></data>
+  <data name="NoticeAgain" xml:space="preserve"><value>Kommt in 15 Minuten wieder</value></data>
+  <data name="NoticeHint" xml:space="preserve"><value>Hinweise von GirAncora seit dem Start. Meldungen anderer Programme darf nur Windows selbst lesen.</value></data>
+  <data name="OwnNotices" xml:space="preserve"><value>Hinweise im Stil des Docks zeigen</value></data>
+  <data name="Meeting" xml:space="preserve"><value>Besprechung</value></data>
+  <data name="MeetingIn" xml:space="preserve"><value>in {0} min</value></data>
+  <data name="MeetingNone" xml:space="preserve"><value>Kein Termin mit Uhrzeit in Sicht.</value></data>
+  <data name="MeetingNote" xml:space="preserve"><value>Notiz anlegen</value></data>
+  <data name="MeetingAuto" xml:space="preserve"><value>Von selbst</value></data>
+  <data name="MeetingLayout" xml:space="preserve"><value>5 Minuten vorher anordnen</value></data>
+  <data name="MeetingNoLayout" xml:space="preserve"><value>Kein Layout</value></data>
+  <data name="MeetingHide" xml:space="preserve"><value>Während Online-Terminen Vorführmodus</value></data>
+  <data name="MeetingGap" xml:space="preserve"><value>Warnen, wenn Termine ohne Pause folgen</value></data>
+  <data name="MeetingTight" xml:space="preserve"><value>Kaum Pause danach</value></data>
+  <data name="MeetingTightText" xml:space="preserve"><value>Ende {0}, weiter um {1} mit {2}</value></data>
+  <data name="SnapZones" xml:space="preserve"><value>Fenster anordnen</value></data>
+  <data name="ZoneLeft" xml:space="preserve"><value>Linke Hälfte</value></data>
+  <data name="ZoneRight" xml:space="preserve"><value>Rechte Hälfte</value></data>
+  <data name="ZoneThird1" xml:space="preserve"><value>Drittel links</value></data>
+  <data name="ZoneThird2" xml:space="preserve"><value>Drittel Mitte</value></data>
+  <data name="ZoneThird3" xml:space="preserve"><value>Drittel rechts</value></data>
+  <data name="ZoneMiddle" xml:space="preserve"><value>Mitte</value></data>
+  <data name="ZoneTop" xml:space="preserve"><value>Oben</value></data>
+  <data name="ZoneBottom" xml:space="preserve"><value>Unten</value></data>
+  <data name="ZoneTile" xml:space="preserve"><value>Alle nebeneinander</value></data>
+  <data name="ZoneStack" xml:space="preserve"><value>Alle gestapelt</value></data>
+  <data name="ZoneBack" xml:space="preserve"><value>Vorherige Anordnung</value></data>
+  <data name="CopyPath" xml:space="preserve"><value>Pfad kopieren</value></data>
+  <data name="Checksum" xml:space="preserve"><value>Prüfsumme</value></data>
+  <data name="ChecksumDone" xml:space="preserve"><value>SHA-256 kopiert</value></data>
+  <data name="ChecksumCompare" xml:space="preserve"><value>Vergleichen mit…</value></data>
+  <data name="ChecksumSame" xml:space="preserve"><value>stimmt überein</value></data>
+  <data name="ChecksumDifferent" xml:space="preserve"><value>stimmt nicht überein</value></data>
+  <data name="MailFiles" xml:space="preserve"><value>Per Mail senden</value></data>
+  <data name="MailFilesPaste" xml:space="preserve"><value>Die Dateien liegen in der Zwischenablage: in der neuen Mail mit Strg+V anhängen.</value></data>
+  <data name="PdfTool" xml:space="preserve"><value>PDF zusammenfügen und teilen</value></data>
+  <data name="PdfHint" xml:space="preserve"><value>PDF-Dateien hierher oder auf das Symbol ziehen. Alles geschieht auf diesem PC, die Originale bleiben unberührt.</value></data>
+  <data name="PdfMerge" xml:space="preserve"><value>Alle zusammenfügen…</value></data>
+  <data name="PdfPages" xml:space="preserve"><value>Seiten</value></data>
+  <data name="PdfTake" xml:space="preserve"><value>Herausnehmen…</value></data>
+  <data name="PdfLocked" xml:space="preserve"><value>Die PDF-Datei ist mit einem Kennwort geschützt.</value></data>
+  <data name="PdfBroken" xml:space="preserve"><value>Die PDF-Datei ist beschädigt, oder die Seiten gibt es nicht.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

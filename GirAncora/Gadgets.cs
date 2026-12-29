@@ -20,6 +20,8 @@ namespace GirAncora
         public Action<GlyphInk, Pen, SolidBrush> Draw;
         /// <summary>Öffnet ein Fenster oder tut etwas; im UI-Thread.</summary>
         public Action Open;
+        /// <summary>Nimmt Dateien, die auf das Symbol gezogen werden; ein Klick fragt danach.</summary>
+        public Action<string[]> Take;
         /// <summary>Oder: füllt einen Ring; läuft im Hintergrund.</summary>
         public Func<List<DockItem>> Ring;
         /// <summary>Hinweis, wenn der Ring leer ist.</summary>
@@ -33,7 +35,7 @@ namespace GirAncora
 
     internal static class Gadgets
     {
-        public static readonly Gadget[] All = SoundTools.Gadgets.Concat(DesktopTools.Gadgets).Concat(TechTools.Gadgets).Concat(SmallTools.Gadgets).Concat(DayTools.Gadgets).Concat(PresentTools.Gadgets).Concat(RingTools.Gadgets).Concat(DisplayTools.Gadgets).Concat(MediaTools.Gadgets).Concat(SafeTools.Gadgets).Concat(PlaceTools.Gadgets).ToArray();
+        public static readonly Gadget[] All = SoundTools.Gadgets.Concat(DesktopTools.Gadgets).Concat(TechTools.Gadgets).Concat(SmallTools.Gadgets).Concat(DayTools.Gadgets).Concat(PresentTools.Gadgets).Concat(RingTools.Gadgets).Concat(DisplayTools.Gadgets).Concat(MediaTools.Gadgets).Concat(SafeTools.Gadgets).Concat(PlaceTools.Gadgets).Concat(DeskTools.Gadgets).ToArray();
         private static readonly Dictionary<string, Gadget> ByAction = All.ToDictionary(g => g.Action);
 
         public static Gadget Of(string action) { return action != null && ByAction.TryGetValue(action, out Gadget g) ? g : null; }

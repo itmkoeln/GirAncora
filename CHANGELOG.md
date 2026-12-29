@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.53.0 (2026-12-29, intern)
+
+- Hinweis-Verlauf, Hinweise im Stil des Docks, Besprechungen vorbereiten / Notice history, notices in the style of the dock, meeting preparation
+- Fenster auf Hälften und Drittel, alle anordnen, vorherige Anordnung zurückholen / Windows to halves and thirds, arrange all, bring back the previous arrangement
+- Dateien aufs Symbol ziehen: Pfad kopieren, Prüfsumme, per Mail senden, PDF zusammenfügen und Seiten herausnehmen / Drag files onto the icon: copy path, checksum, send by mail, merge PDF and extract pages
+
 ## 1.52.0 (2026-12-29, intern)
 
 - Neu: FRITZ!Box, Selbsthilfe, Meldungen der Firma, bekannte WLANs, Wege mit Verkehr, Auflösung und Hertz / New: FRITZ!Box, help desk, company announcements, known Wi-Fi networks, routes with traffic, resolution and refresh rate
