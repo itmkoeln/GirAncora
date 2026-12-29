@@ -1105,14 +1105,14 @@ foreach ($f in @('Up', 'Lines', 'Waves', 'Dark'), @('Right', 'Flat', 'Stars', 'L
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }
 [StructLayout(LayoutKind.Sequential)] public struct R { public int L, T, Rr, B; }
-[StructLayout(LayoutKind.Sequential)] public struct Info { public int Type; public uint Id, Frame, Flags; public IntPtr Device, Target; public P Pixel, Hi, Raw, HiRaw; public uint Time, History; public int Input; public uint Keys; public ulong Counter; public int Change; public uint TouchFlags, Mask; public R Contact, ContactRaw; public uint Orientation, Pressure; }
+[StructLayout(LayoutKind.Sequential)] public struct Info { public int Type; public uint Id, Frame, Flags; public IntPtr Device, Target; public P Pixel, Hi, Raw, HiRaw; public uint Time, History; public int Input; public uint Keys; public ulong Counter; public int Change, Pad; public uint TouchFlags, Mask; public R Contact, ContactRaw; public uint Orientation, Pressure; }
 [DllImport("user32.dll", SetLastError = true)] public static extern bool InitializeTouchInjection(uint max, uint mode);
 [DllImport("user32.dll", SetLastError = true)] public static extern bool InjectTouchInput(uint count, [In] Info[] contacts);
 public static bool Send(int x, int y, uint flags) { var i = new Info { Type = 2, Id = 0, Flags = flags, Mask = 7, Orientation = 90, Pressure = 32000 }; i.Pixel.X = x; i.Pixel.Y = y; i.Contact.L = x - 2; i.Contact.T = y - 2; i.Contact.Rr = x + 2; i.Contact.B = y + 2; return InjectTouchInput(1, new[] { i }); }
 public static bool Tap(int x, int y) { bool ok = Send(x, y, 0x10006); System.Threading.Thread.Sleep(60); Send(x, y, 0x40000); return ok; }
 '@
 $finger = [Test.Finger]::InitializeTouchInjection(1, 1)
-Lokal '<Grip>Right</Grip><GripAt>0.4</GripAt>'; Remove-Item (Join-Path $lokal 'Notes.xml') -ErrorAction Ignore
+Lokal '<Grip>Right</Grip><GripAt>0.4</GripAt>'; Remove-Item (Join-Path $lokal 'Notes.xml*') -ErrorAction Ignore
 Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><HideOnFocusLoss>true</HideOnFocusLoss><HideAfterLaunch>true</HideAfterLaunch><TouchPercent>150</TouchPercent></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Zettel"><Target>Notes</Target></DockItem><DockItem Kind="System" Name="Uhr"><Target>Timer</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
 function Breite { $h = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'); $r = [Windows.Automation.AutomationElement]::FromHandle($h).Current; if ($r.IsOffscreen -or $r.BoundingRectangle.IsEmpty) { 0 } else { $r.BoundingRectangle.Width } }
 $sicht = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $gx = $sicht.Right - 8; $gy = $sicht.Top + [int]($sicht.Height * 0.4)
@@ -1131,7 +1131,7 @@ if ($h -eq [IntPtr]::Zero) { Mangel 'Der Zettel geht nicht auf (Zeichnen).' } el
     Bild 'finger-3-zeichnen'; InsLog 'finger-3-zeichnen'; Beenden
     if ((Get-Content (Join-Path $lokal 'Notes.xml') -Raw -ErrorAction Ignore) -notmatch '<Ink>\d') { Mangel 'Die Zeichnung wird nicht gespeichert.' } else { Write-Host 'OK: Zeichnen' }
 }
-Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force -ErrorAction Ignore; Remove-Item (Join-Path $lokal 'Notes.xml') -ErrorAction Ignore
+Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force -ErrorAction Ignore; Remove-Item (Join-Path $lokal 'Notes.xml*') -ErrorAction Ignore
 
 # Ringe: Meistbenutzt, Projekte, Lesezeichen (Vivaldi als JSON, Firefox als echte SQLite-Datei)
 Add-Type -Namespace Test -Name Lite -MemberDefinition @'
