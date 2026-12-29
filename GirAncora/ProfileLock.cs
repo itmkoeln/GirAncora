@@ -112,7 +112,7 @@ namespace GirAncora
             try { FileStream mine = new FileStream(Profiles.FolderOf(id) + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None, 1, FileOptions.DeleteOnClose); _held?.Dispose(); _held = mine; _heldFor = id; return true; }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { return false; }
         }
-        private static void Release() { _held?.Dispose(); _held = null; _heldFor = null; }
+        public static void Release() { _held?.Dispose(); _held = null; _heldFor = null; }
 
         public static void Mark(string id) { File.WriteAllText(Path.Combine(Profiles.FolderOf(id), Complete), "1"); }
 

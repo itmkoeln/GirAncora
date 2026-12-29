@@ -64,18 +64,19 @@ namespace GirAncora
                 if (Profiles.Locked)
                 {
                     using (var locked = new LockedApp(showEvent, quitEvent, args.Contains("--wait") || args.Contains("--tray"))) Application.Run(locked);
+                    Profiles.End();
                     GC.KeepAlive(mutex);
                 }
                 else
                 {
-                NetLog.Start();
-                Journal.Load();
-                Journal.Write("Start " + typeof(Program).Assembly.GetName().Version);
-                bool startHidden = args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
-                using (var app = new TrayApp(showEvent, quitEvent, startHidden, order))
-                    Application.Run(app);
-                Profiles.End();
-                GC.KeepAlive(mutex);
+                    NetLog.Start();
+                    Journal.Load();
+                    Journal.Write("Start " + typeof(Program).Assembly.GetName().Version);
+                    bool startHidden = args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
+                    using (var app = new TrayApp(showEvent, quitEvent, startHidden, order))
+                        Application.Run(app);
+                    Profiles.End();
+                    GC.KeepAlive(mutex);
                 }
             }
             // Erst jetzt ist die Sperre für eine zweite Instanz frei.

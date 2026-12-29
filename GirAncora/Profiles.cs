@@ -184,7 +184,11 @@ namespace GirAncora
         public static void Opened() { Updater.Restart("--open" + (CameFrom == null ? "" : " --from " + (CameFrom.Id.Length == 0 ? "-" : CameFrom.Id))); }
 
         /// <summary>Allerletzter Schritt im Programm.</summary>
-        public static void End() { if (Current.Secret != null && !Locked && Vault.Hold(Current.Id)) Vault.TrySeal(Current); }
+        public static void End()
+        {
+            if (Current.Secret != null && !Locked && Vault.Hold(Current.Id)) Vault.TrySeal(Current);
+            Vault.Release(); // die nächste Instanz startet, während diese noch zu Ende geht
+        }
 
         /// <summary>Umgezogene Timer übernehmen.</summary>
         public static void TakeTimers()
@@ -421,6 +425,7 @@ namespace GirAncora
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.Cryptography.CryptographicException) { Dialogs.Error(this, ex.Message); return; }
                 finally { UseWaitCursor = false; }
             }
+            Profiles.Save(); // zweimal, damit auch in der Sicherungskopie nur das neue Kennwort gilt
             Profiles.Save();
             ShowOne();
         }
