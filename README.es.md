@@ -176,11 +176,13 @@ Los puntos muestran qué programas están abiertos. En **Configuración > Funcio
 
 ## Colores y legibilidad
 
-En **Configuración > Apariencia** eliges uno de los 72 diseños, entre ellos cristal Windows 11, Windows 7 Aero, Windows XP Luna y Royale, Longhorn, clásicos de Windows 3.1 a Amiga y uno como macOS. El modo claro/oscuro, el color de énfasis y los temas de contraste vienen de Windows. Al abrirse, el dock comprueba los colores del fondo (solo en memoria, no se guarda nada) y pone una base detrás de los textos e iconos difíciles de ver. La transparencia se ajusta de 0 a 100 %.
+En **Configuración > Apariencia** eliges uno de los 135 diseños, entre ellos cristal Windows 11, Windows 7 Aero, Windows XP Luna y Royale, Longhorn, clásicos de Windows 3.1 a Amiga y uno como macOS. El modo claro/oscuro, el color de énfasis y los temas de contraste vienen de Windows. Al abrirse, el dock comprueba los colores del fondo (solo en memoria, no se guarda nada) y pone una base detrás de los textos e iconos difíciles de ver. La transparencia se ajusta de 0 a 100 %.
 
 También hay estilos de Linux y Unix (GNOME, KDE, COSMIC, CDE, IRIX), más clásicos y materiales como madera, cuero, papel, latón, vinilo o monitor de tubo. **Las ventanas y los menús acompañan:** barra de título, botones, casillas y campos se ven como en la época del diseño. Para dejarlos como siempre, activa **Mantener modernas las ventanas y menús**. Todo está dibujado desde cero, sin imágenes ni logotipos de los fabricantes.
 
-**Viaje en el tiempo**, en la galería, te lleva de 1985 a hoy con un control deslizante; el dock muestra cada diseño al momento. En **Configuración > Animaciones** puedes añadir una imagen de inicio, un fundido al cambiar de diseño e iconos que se menean, saltan o giran bajo el puntero. La melodía de inicio está en **Configuración > Apariencia > Ambiente**. De fábrica todo está desactivado.
+Otros diseños muestran lugares (Colonia, Hamburgo, Berlín, Múnich, Fráncfort, Londres, París, Nueva York, Tokio y Sídney de noche, el Mar del Norte, los Alpes, la aurora boreal), objetos (disco de marcar, objetivo, velocímetro, diana, pizza), arte (mosaico, cómic, art déco, plano técnico) y fiestas, del Orgullo a Nochevieja.
+
+**Viaje en el tiempo**, en la galería, te lleva de 1981 a hoy con un control deslizante; el dock muestra cada diseño al momento. En **Configuración > Animaciones** puedes añadir una imagen de inicio, un fundido al cambiar de diseño e iconos que se menean, saltan o giran bajo el puntero. La melodía de inicio está en **Configuración > Apariencia > Ambiente**. De fábrica todo está desactivado.
 
 En la **Configuración**, la página **Resumen** está arriba del todo: tus favoritos, los ajustes que cambiaste por última vez y todo lo que se aparta del valor de fábrica. Con el clic derecho guardas un ajuste como favorito o restableces solo ese. Con **Ver en el dock** comparas antes y después, antes de pulsar Aceptar.
 

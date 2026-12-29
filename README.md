@@ -176,11 +176,13 @@ Punkte zeigen, welche Programme laufen. Unter **Einstellungen > Funktionen > Ext
 
 ## Farben und Erkennbarkeit
 
-72 Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale, Longhorn, Klassiker von Windows 3.1 bis Amiga und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
+135 Designs, darunter Windows 11 Glas, Windows 7 Aero, Windows XP Luna und Royale, Longhorn, Klassiker von Windows 3.1 bis Amiga und eines wie macOS, wählst du unter **Einstellungen > Aussehen**. Hell/Dunkel, Akzentfarbe und Kontrastdesigns kommen aus Windows. Beim Öffnen prüft das Dock die Farben dahinter (nur im Arbeitsspeicher, nichts wird gespeichert) und gibt schlecht lesbaren Texten und Symbolen eine eigene Fläche. Die Transparenz ist von 0 bis 100 % einstellbar.
 
 Dazu kommen Looks von Linux und Unix (GNOME, KDE, COSMIC, CDE, IRIX), weitere Klassiker und Materialien wie Holz, Leder, Papier, Messing, Schallplatte oder Röhrenmonitor. **Fenster und Menüs ziehen mit:** Titelleiste, Knöpfe, Kästchen und Felder sehen dann aus wie zur Zeit des Designs. Willst du sie lieber wie gewohnt, schalte **Fenster und Menüs modern lassen** ein. Alles ist selbst gezeichnet und enthält keine Bilder oder Logos der Hersteller.
 
-**Zeitreise** in der Galerie führt dich mit einem Regler von 1985 bis heute, das Dock zeigt jedes Design sofort. Unter **Einstellungen > Animationen** kommen auf Wunsch ein Startbild, ein weicher Übergang beim Designwechsel und Symbole dazu, die unter dem Mauszeiger wackeln, hüpfen oder sich drehen. Eine Melodie beim Start schaltest du unter **Einstellungen > Aussehen > Stimmung** ein. Ab Werk ist alles davon aus.
+Weitere Designs zeigen Orte (Köln, Hamburg, Berlin, München, Frankfurt, London, Paris, New York, Tokio und Sydney bei Nacht, Nordsee, Alpen, Nordlicht), Dinge (Wählscheibe, Kameraobjektiv, Tacho, Dartscheibe, Pizza), Kunst (Mosaik, Comic, Art déco, Bauplan) und Feste von Pride bis Silvester.
+
+**Zeitreise** in der Galerie führt dich mit einem Regler von 1981 bis heute, das Dock zeigt jedes Design sofort. Unter **Einstellungen > Animationen** kommen auf Wunsch ein Startbild, ein weicher Übergang beim Designwechsel und Symbole dazu, die unter dem Mauszeiger wackeln, hüpfen oder sich drehen. Eine Melodie beim Start schaltest du unter **Einstellungen > Aussehen > Stimmung** ein. Ab Werk ist alles davon aus.
 
 In den **Einstellungen** steht die Seite **Übersicht** ganz oben: deine Favoriten, die zuletzt geänderten Einstellungen und alles, was vom Standard abweicht. Ein Rechtsklick auf eine Einstellung merkt sie als Favorit oder setzt sie einzeln zurück. Mit **Am Dock ansehen** vergleichst du vorher und nachher, bevor du auf OK klickst.
 

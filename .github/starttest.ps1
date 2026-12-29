@@ -1132,6 +1132,9 @@ foreach ($q in @('timer 3 Tee', 'befehl', 'Tee'), @(':lachen', 'emoji', 'Gesicht
 }
 Beenden; Remove-Item $vcf -ErrorAction Ignore
 
+# Orte, Dinge, Feste: einige Designs, dazu der Strahl des Radars
+foreach ($d in 'Cologne', 'Sydney', 'Rotary', 'Radar', 'StainedGlass', 'Chalkboard', 'DosText', 'Pride') { Form "<Design>$d</Design><IconPack>System</IconPack>"; Pruefen "szene-$d"; InsLog "szene-$d"; Beenden }
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

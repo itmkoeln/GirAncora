@@ -59,9 +59,9 @@ namespace GirAncora
     /// <summary>Alle Designs als kleine Bilder. Ein Klick zeigt das Design sofort am Dock, Abbrechen nimmt es zurück.</summary>
     internal sealed class DesignGallery : Form
     {
-        private static readonly DockDesign[] ModernOnes = { DockDesign.Standard, DockDesign.Flat, DockDesign.Glow, DockDesign.Synthwave };
+        private static readonly DockDesign[] ModernOnes = { DockDesign.Standard, DockDesign.Flat, DockDesign.Glow, DockDesign.Synthwave, DockDesign.Android, DockDesign.ChromeOs };
         private static readonly DockDesign[] AppleOnes = { DockDesign.Liquid, DockDesign.LiquidPhone, DockDesign.Aqua, DockDesign.BrushedMetal, DockDesign.Rhapsody, DockDesign.Platinum, DockDesign.System7 };
-        private static readonly DockDesign[] WindowsOnes = { DockDesign.Windows11, DockDesign.Win10, DockDesign.Win8, DockDesign.Aero, DockDesign.VistaBasic, DockDesign.Plex, DockDesign.Slate, DockDesign.Jade, DockDesign.Luna, DockDesign.LunaOlive, DockDesign.LunaSilver, DockDesign.Royale, DockDesign.RoyaleNoir, DockDesign.Zune, DockDesign.MediaCenter, DockDesign.WinMe, DockDesign.Win2000, DockDesign.WinPlus, DockDesign.Win95, DockDesign.WinBob, DockDesign.Win31, DockDesign.Win1, DockDesign.Phone8, DockDesign.Phone7 };
+        private static readonly DockDesign[] WindowsOnes = { DockDesign.Windows11, DockDesign.Win10, DockDesign.Win8, DockDesign.Aero, DockDesign.VistaBasic, DockDesign.Plex, DockDesign.Slate, DockDesign.Jade, DockDesign.Luna, DockDesign.LunaOlive, DockDesign.LunaSilver, DockDesign.Royale, DockDesign.RoyaleNoir, DockDesign.Zune, DockDesign.MediaCenter, DockDesign.WinMe, DockDesign.Win2000, DockDesign.WinNT4, DockDesign.WinPlus, DockDesign.Win95, DockDesign.WinBob, DockDesign.Win31, DockDesign.Win1, DockDesign.Phone8, DockDesign.Phone7 };
         private static readonly DockDesign[] Others = { DockDesign.BeOS, DockDesign.NextStep, DockDesign.OS2, DockDesign.Amiga };
 
         /// <summary>Kommt von der App: eigene Designs speichern und zeigen.</summary>
@@ -135,8 +135,12 @@ namespace GirAncora
             Group(L.T("GalleryWindows"), WindowsOnes);
             Group(L.T("GalleryApple"), AppleOnes);
             Group(L.T("GalleryLinux"), MoreLooks.Linux);
-            Group(L.T("GalleryOthers"), Others.Concat(MoreLooks.Classics));
-            Group(L.T("GalleryFantasy"), MoreLooks.Fantasy);
+            Group(L.T("GalleryOthers"), Others.Concat(MoreLooks.Classics).Concat(Scenes.Systems));
+            Group(L.T("GalleryPlaces"), Scenes.Places);
+            Group(L.T("GalleryThings"), Scenes.Things);
+            Group(L.T("GalleryArts"), Scenes.Arts);
+            Group(L.T("GalleryFeasts"), Scenes.Feasts.Append(DockDesign.Carnival));
+            Group(L.T("GalleryFantasy"), MoreLooks.Fantasy.Where(d => d != DockDesign.Carnival));
             _page.Controls.Add(rows);
             Enable();
         }

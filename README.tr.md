@@ -176,11 +176,13 @@ Noktalar hangi programların çalıştığını gösterir. **Ayarlar > Özellikl
 
 ## Renkler ve okunabilirlik
 
-**Ayarlar > Görünüm** altında 72 tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero, Windows XP Luna ile Royale, Longhorn, Windows 3.1'den Amiga'ya klasikler ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
+**Ayarlar > Görünüm** altında 135 tasarımdan birini seçin; Windows 11 cam, Windows 7 Aero, Windows XP Luna ile Royale, Longhorn, Windows 3.1'den Amiga'ya klasikler ve macOS benzeri bunların arasındadır. Açık/koyu mod, vurgu rengi ve karşıtlık temaları Windows'tan alınır. Dock açılırken arkasındaki renkleri denetler (yalnızca bellekte, hiçbir şey kaydedilmez) ve zor görünen metin ile simgelerin arkasına bir zemin koyar. Saydamlık %0 ile %100 arasında ayarlanabilir.
 
 Ayrıca Linux ve Unix görünümleri (GNOME, KDE, COSMIC, CDE, IRIX), başka klasikler ve ahşap, deri, kâğıt, pirinç, plak veya tüplü monitör gibi malzemeler var. **Pencereler ve menüler de uyum sağlar:** başlık çubuğu, düğmeler, kutular ve alanlar tasarımın dönemindeki gibi görünür. Alıştığın gibi kalsınlar istiyorsan **Pencereler ve menüler modern kalsın** seçeneğini aç. Her şey baştan çizildi, üreticilerin resim veya logolarını içermez.
 
-Galerideki **Zaman yolculuğu** bir sürgüyle 1985’ten bugüne götürür; dock her tasarımı hemen gösterir. **Ayarlar > Animasyonlar** altında açılış resmi, tasarım değişiminde yumuşak geçiş ve işaretçinin altında sallanan, zıplayan veya dönen simgeler ekleyebilirsin. Açılış melodisi **Ayarlar > Görünüm > Ortam** altındadır. Bunların hepsi başlangıçta kapalıdır.
+Diğer tasarımlar yerleri (gece Köln, Hamburg, Berlin, Münih, Frankfurt, Londra, Paris, New York, Tokyo ve Sidney, Kuzey Denizi, Alpler, kuzey ışıkları), eşyaları (çevirmeli telefon, mercek, hız göstergesi, dart tahtası, pizza), sanatı (mozaik, çizgi roman, art deco, teknik çizim) ve Onur’dan yılbaşına kutlamaları gösterir.
+
+Galerideki **Zaman yolculuğu** bir sürgüyle 1981’ten bugüne götürür; dock her tasarımı hemen gösterir. **Ayarlar > Animasyonlar** altında açılış resmi, tasarım değişiminde yumuşak geçiş ve işaretçinin altında sallanan, zıplayan veya dönen simgeler ekleyebilirsin. Açılış melodisi **Ayarlar > Görünüm > Ortam** altındadır. Bunların hepsi başlangıçta kapalıdır.
 
 **Ayarlar** içinde **Genel bakış** sayfası en üsttedir: sık kullandıkların, son değiştirdiğin ayarlar ve varsayılandan farklı olan her şey. Bir ayara sağ tıklayarak onu sık kullanılanlara ekler veya yalnızca onu sıfırlarsın. **Dock üzerinde gör** ile Tamam’a basmadan önce öncesini ve sonrasını karşılaştırırsın.
 

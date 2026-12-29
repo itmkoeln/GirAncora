@@ -12,8 +12,8 @@ namespace GirAncora
     /// </summary>
     internal static class MoreLooks
     {
-        private static Color C(int rgb) { return Palette.Rgb(rgb); }
-        private static Color A(int rgb, int alpha) { return Color.FromArgb(alpha, Palette.Rgb(rgb)); }
+        internal static Color C(int rgb) { return Palette.Rgb(rgb); }
+        internal static Color A(int rgb, int alpha) { return Color.FromArgb(alpha, Palette.Rgb(rgb)); }
         public static bool Is(DockDesign d) { return d >= DockDesign.WinMe && d <= DockDesign.Carnival; }
 
         /// <summary>Heutige Oberflächen und Materialien klingen weich, der Rest wie ein alter Rechner.</summary>
@@ -85,7 +85,7 @@ namespace GirAncora
         private static readonly Dictionary<(DockDesign, bool), int> Wanted = new Dictionary<(DockDesign, bool), int>();
 
         /// <summary>Maserung und Zahnräder sind teuer: das fertige Bild bleibt liegen und wird beim Auf- und Zugehen nur gestreckt.</summary>
-        private static void Cached(Graphics g, DockDesign d, bool hub, RectangleF r, float line, Action<Graphics, float> draw)
+        internal static void Cached(Graphics g, DockDesign d, bool hub, RectangleF r, float line, Action<Graphics, float> draw)
         {
             const int edge = 14; // Platz für Leuchten außerhalb der Scheibe
             void On(Graphics f, RectangleF at) { GraphicsState state = f.Save(); f.TranslateTransform(at.X + at.Width / 2, at.Y + at.Height / 2); f.ScaleTransform(at.Width / 200, at.Height / 200); draw(f, line * 200 / Math.Max(1, at.Width)); f.Restore(state); }
@@ -288,46 +288,46 @@ namespace GirAncora
 
         // ------------------------------------------------------------------ Werkzeug
 
-        private static float Rnd(int seed) { ulong x = (ulong)(seed + 1000) * 0x9E3779B97F4A7C15UL; x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9UL; x ^= x >> 31; return (x >> 40) / (float)(1 << 24); }
-        private static void Inside(Graphics g, Action draw) { Designs.InEllipse(g, new RectangleF(-100, -100, 200, 200), draw); }
-        private static void Ring(Graphics g, float inset, Color c, float width) { float q = 100 - inset; using (var pen = new Pen(c, width)) g.DrawEllipse(pen, -q, -q, q * 2, q * 2); }
-        private static void Bevel(Graphics g, float inset, Color light, Color dark, float width)
+        internal static float Rnd(int seed) { ulong x = (ulong)(seed + 1000) * 0x9E3779B97F4A7C15UL; x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9UL; x ^= x >> 31; return (x >> 40) / (float)(1 << 24); }
+        internal static void Inside(Graphics g, Action draw) { Designs.InEllipse(g, new RectangleF(-100, -100, 200, 200), draw); }
+        internal static void Ring(Graphics g, float inset, Color c, float width) { float q = 100 - inset; using (var pen = new Pen(c, width)) g.DrawEllipse(pen, -q, -q, q * 2, q * 2); }
+        internal static void Bevel(Graphics g, float inset, Color light, Color dark, float width)
         {
             float q = 100 - inset;
             using (var pen = new Pen(light, width)) g.DrawArc(pen, -q, -q, q * 2, q * 2, 135, 180);
             using (var pen = new Pen(dark, width)) g.DrawArc(pen, -q, -q, q * 2, q * 2, 315, 180);
         }
-        private static PointF At(double angle, float far) { return new PointF((float)Math.Sin(angle) * far, -(float)Math.Cos(angle) * far); }
-        private static void Ray(Graphics g, Pen pen, double degrees, float from, float to) { double a = degrees * Math.PI / 180; g.DrawLine(pen, At(a, from), At(a, to)); }
-        private static PointF[] Six(float x, float y, float r) { var p = new PointF[6]; for (int i = 0; i < 6; i++) { PointF a = At(i * Math.PI / 3, r); p[i] = new PointF(x + a.X, y + a.Y); } return p; }
+        internal static PointF At(double angle, float far) { return new PointF((float)Math.Sin(angle) * far, -(float)Math.Cos(angle) * far); }
+        internal static void Ray(Graphics g, Pen pen, double degrees, float from, float to) { double a = degrees * Math.PI / 180; g.DrawLine(pen, At(a, from), At(a, to)); }
+        internal static PointF[] Six(float x, float y, float r) { var p = new PointF[6]; for (int i = 0; i < 6; i++) { PointF a = At(i * Math.PI / 3, r); p[i] = new PointF(x + a.X, y + a.Y); } return p; }
 
         /// <summary>Senkrechter Verlauf zwischen zwei Höhen.</summary>
-        private static void Fade(Graphics g, float top, float low, Color from, Color to) { using (var b = new LinearGradientBrush(new RectangleF(-101, top - 0.5f, 202, low - top + 1), from, to, 90f)) g.FillRectangle(b, -101, top, 202, low - top); }
+        internal static void Fade(Graphics g, float top, float low, Color from, Color to) { using (var b = new LinearGradientBrush(new RectangleF(-101, top - 0.5f, 202, low - top + 1), from, to, 90f)) g.FillRectangle(b, -101, top, 202, low - top); }
 
-        private static void Glow(Graphics g, float x, float y, float r, Color c)
+        internal static void Glow(Graphics g, float x, float y, float r, Color c)
         {
             using (var path = new GraphicsPath()) { path.AddEllipse(x - r, y - r, r * 2, r * 2); using (var b = new PathGradientBrush(path) { CenterColor = c, SurroundColors = new[] { Color.FromArgb(0, c) } }) g.FillPath(b, path); }
         }
 
         /// <summary>Zum Rand hin dunkler.</summary>
-        private static void Shade(Graphics g, int alpha)
+        internal static void Shade(Graphics g, int alpha)
         {
             using (var path = new GraphicsPath()) { path.AddEllipse(-101, -101, 202, 202); using (var b = new PathGradientBrush(path) { CenterColor = Color.FromArgb(0, 0, 0, 0), SurroundColors = new[] { Color.FromArgb(alpha, 0, 0, 0) }, FocusScales = new PointF(0.55f, 0.55f) }) g.FillPath(b, path); }
         }
 
-        private static void Dots(Graphics g, int count, float far, float size, Color c)
+        internal static void Dots(Graphics g, int count, float far, float size, Color c)
         {
             using (var b = new SolidBrush(c)) for (int i = 0; i < count; i++) { PointF p = At(Rnd(i * 3) * Math.PI * 2, (float)Math.Sqrt(Rnd(i * 3 + 1)) * far); float s = size * (0.4f + Rnd(i * 3 + 2)); g.FillEllipse(b, p.X - s / 2, p.Y - s / 2, s, s); }
         }
 
         /// <summary>Helle und dunkle Sprenkel: Stein, Leder, Papier.</summary>
-        private static void Grain(Graphics g, int count, float size, int alpha)
+        internal static void Grain(Graphics g, int count, float size, int alpha)
         {
             using (var light = new SolidBrush(Color.FromArgb(alpha, Color.White))) using (var dark = new SolidBrush(Color.FromArgb(alpha, Color.Black)))
                 for (int i = 0; i < count; i++) { float s = size * (0.5f + Rnd(i * 4 + 2)); g.FillEllipse(i % 2 == 0 ? light : dark, Rnd(i * 4) * 200 - 100, Rnd(i * 4 + 1) * 200 - 100, s, s * 0.8f); }
         }
 
-        private static void Planks(Graphics g)
+        internal static void Planks(Graphics g)
         {
             for (int plank = 0; plank < 5; plank++)
             {
@@ -345,12 +345,12 @@ namespace GirAncora
         }
 
         /// <summary>Poliertes Metall mit umlaufendem Glanz.</summary>
-        private static void Metal(Graphics g, int dark, int light)
+        internal static void Metal(Graphics g, int dark, int light)
         {
             Inside(g, () => { for (int i = 0; i < 120; i++) { double w = Math.Cos(i * Math.PI / 30 + 0.6); using (var b = new SolidBrush(w > 0 ? A(light, (int)(w * 88)) : A(dark, (int)(-w * 70)))) g.FillPie(b, -102, -102, 204, 204, i * 3, 3.2f); } for (float q = 98; q > 4; q -= 2) using (var pen = new Pen(A(dark, 14), 0.5f)) g.DrawEllipse(pen, -q, -q, q * 2, q * 2); });
         }
 
-        private static void Rivets(Graphics g, int count, float far, float size)
+        internal static void Rivets(Graphics g, int count, float far, float size)
         {
             for (int i = 0; i < count; i++)
             {
@@ -361,7 +361,7 @@ namespace GirAncora
             }
         }
 
-        private static void Gear(Graphics g, float x, float y, float r, int teeth, Color c, float turn)
+        internal static void Gear(Graphics g, float x, float y, float r, int teeth, Color c, float turn)
         {
             using (var path = new GraphicsPath { FillMode = FillMode.Alternate })
             {
@@ -377,14 +377,14 @@ namespace GirAncora
         }
 
         /// <summary>Leuchtröhre mit Schein.</summary>
-        private static void Tube(Graphics g, float r, int rgb, float from, float sweep)
+        internal static void Tube(Graphics g, float r, int rgb, float from, float sweep)
         {
             foreach ((float w, int a) in new[] { (13f, 22), (9f, 34), (5.5f, 70) }) using (var soft = new Pen(A(rgb, a), w) { StartCap = LineCap.Round, EndCap = LineCap.Round }) g.DrawArc(soft, -r, -r, r * 2, r * 2, from, sweep);
             using (var core = new Pen(Contrast.Mix(C(rgb), Color.White, 0.5f), 2) { StartCap = LineCap.Round, EndCap = LineCap.Round }) g.DrawArc(core, -r, -r, r * 2, r * 2, from, sweep);
         }
 
         /// <summary>Kreis wie mit der Hand gezogen.</summary>
-        private static void Scribble(Graphics g, float r, Color c, float width, int seed)
+        internal static void Scribble(Graphics g, float r, Color c, float width, int seed)
         {
             var p = new List<PointF>();
             for (int i = 0; i <= 72; i++) { double a = i * Math.PI / 36; p.Add(At(a, r + (float)(Math.Sin(a * 3 + seed) * 0.7 + Math.Sin(a * 7 + seed * 2) * 0.4))); }

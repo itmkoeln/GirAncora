@@ -74,15 +74,15 @@ namespace GirAncora
         }
     }
 
-    /// <summary>Look-Zeitreise: ein Regler von 1985 bis heute, das Dock zeigt jedes Design sofort.</summary>
+    /// <summary>Look-Zeitreise: ein Regler von 1981 bis heute, das Dock zeigt jedes Design sofort.</summary>
     internal sealed class TimeTravelForm : Form
     {
         private static readonly (int Year, DockDesign Design)[] Line =
         {
-            (1985, DockDesign.Win1), (1985, DockDesign.Gem), (1985, DockDesign.Amiga), (1987, DockDesign.RiscOs), (1989, DockDesign.NextStep), (1990, DockDesign.OpenWindows), (1991, DockDesign.System7), (1992, DockDesign.Win31), (1993, DockDesign.Cde), (1993, DockDesign.Irix),
-            (1995, DockDesign.WinBob), (1995, DockDesign.Win95), (1995, DockDesign.BeOS), (1996, DockDesign.Palm), (1996, DockDesign.OS2), (1997, DockDesign.Enlightenment), (1997, DockDesign.SkinPlayer), (1997, DockDesign.Platinum), (1997, DockDesign.Rhapsody), (1998, DockDesign.WinPlus),
-            (2000, DockDesign.Win2000), (2000, DockDesign.WinMe), (2001, DockDesign.Aqua), (2001, DockDesign.Luna), (2002, DockDesign.Symbian), (2002, DockDesign.Kde3), (2002, DockDesign.Gnome2), (2002, DockDesign.MediaCenter), (2003, DockDesign.BrushedMetal), (2003, DockDesign.Plex), (2004, DockDesign.Slate), (2005, DockDesign.Royale),
-            (2006, DockDesign.Lxde), (2007, DockDesign.VistaBasic), (2009, DockDesign.WebOs), (2009, DockDesign.Aero), (2010, DockDesign.Phone7), (2010, DockDesign.Unity), (2011, DockDesign.Mate), (2011, DockDesign.Cinnamon), (2012, DockDesign.Win8), (2012, DockDesign.Phone8), (2014, DockDesign.Plasma), (2015, DockDesign.Win10),
+            (1981, DockDesign.DosText), (1985, DockDesign.Win1), (1985, DockDesign.Gem), (1985, DockDesign.Amiga), (1987, DockDesign.RiscOs), (1989, DockDesign.NextStep), (1990, DockDesign.OpenWindows), (1991, DockDesign.System7), (1992, DockDesign.Win31), (1993, DockDesign.Cde), (1993, DockDesign.Irix),
+            (1995, DockDesign.WinBob), (1995, DockDesign.Win95), (1995, DockDesign.BeOS), (1996, DockDesign.WinNT4), (1996, DockDesign.Palm), (1996, DockDesign.OS2), (1997, DockDesign.Enlightenment), (1997, DockDesign.SkinPlayer), (1997, DockDesign.Platinum), (1997, DockDesign.Rhapsody), (1998, DockDesign.WinPlus),
+            (2000, DockDesign.Win2000), (2000, DockDesign.PocketPc), (2000, DockDesign.WinMe), (2001, DockDesign.Aqua), (2001, DockDesign.Luna), (2002, DockDesign.Symbian), (2002, DockDesign.Kde3), (2002, DockDesign.Gnome2), (2002, DockDesign.MediaCenter), (2003, DockDesign.BrushedMetal), (2003, DockDesign.Plex), (2004, DockDesign.Slate), (2005, DockDesign.Royale),
+            (2006, DockDesign.Lxde), (2007, DockDesign.VistaBasic), (2009, DockDesign.WebOs), (2009, DockDesign.Aero), (2010, DockDesign.Phone7), (2010, DockDesign.Unity), (2011, DockDesign.Mate), (2011, DockDesign.Cinnamon), (2012, DockDesign.Win8), (2012, DockDesign.Phone8), (2014, DockDesign.Plasma), (2015, DockDesign.Win10), (2021, DockDesign.Android),
             (2021, DockDesign.Gnome), (2021, DockDesign.Windows11), (2024, DockDesign.Cosmic), (2025, DockDesign.LiquidPhone), (2025, DockDesign.Liquid)
         };
 

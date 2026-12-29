@@ -163,7 +163,8 @@ namespace GirAncora
         private DateTime _liveCheck;
         private readonly Timer _liveTimer = new Timer { Interval = 66 }; // 15 Bilder je Sekunde genügen für langsame Bewegung
 
-        private bool HasLive => S.LiveBack != LiveBack.None && !HasImage && !_colors.HighContrast;
+        private bool Sweeps => S.LiveBack == LiveBack.None && Basis == DockDesign.Radar && UseAnimation;
+        private bool HasLive => (S.LiveBack != LiveBack.None || Sweeps) && !HasImage && !_colors.HighContrast;
 
         /// <summary>Bewegt sich nur, wenn jemand zusieht: nicht im Akkubetrieb, bei Vollbild, ohne Eingaben, in Fernsitzungen oder verdeckt.</summary>
         private void TickLive()
@@ -191,6 +192,7 @@ namespace GirAncora
             if (_liveOn) _liveTime += Math.Min(200, now - _liveLast) / 1000.0;
             _liveLast = now;
             float a = _layout.Extent.Width * sx - 1.5f, b = _layout.Extent.Height * sy - 1.5f;
+            if (Sweeps) { InsideDisc(g, () => Scenes.Sweep(g, new RectangleF(_layout.Shift.X * sx - a, _layout.Shift.Y * sy - b, a * 2, b * 2), _liveTime, 1)); return; }
             InsideDisc(g, () => LiveBacks.Draw(g, S.LiveBack, new RectangleF(_layout.Shift.X * sx - a, _layout.Shift.Y * sy - b, a * 2, b * 2), _liveTime, _scale, _colors, Math.Min(1, 0.35f + _opacity)));
         }
 

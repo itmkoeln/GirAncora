@@ -107,7 +107,7 @@ namespace GirAncora
             {
                 switch (style)
                 {
-                    case SystemIconStyle.Brass: case SystemIconStyle.Sketch: case SystemIconStyle.Phosphor: case SystemIconStyle.WindowsXp: case SystemIconStyle.Aqua: case SystemIconStyle.LiquidGlass: case SystemIconStyle.Neon: case SystemIconStyle.Phone: case SystemIconStyle.Windows2000:
+                    case SystemIconStyle.Chalk: case SystemIconStyle.Brass: case SystemIconStyle.Sketch: case SystemIconStyle.Phosphor: case SystemIconStyle.WindowsXp: case SystemIconStyle.Aqua: case SystemIconStyle.LiquidGlass: case SystemIconStyle.Neon: case SystemIconStyle.Phone: case SystemIconStyle.Windows2000:
                         g.TranslateTransform(box.X, box.Y); g.ScaleTransform(box.Width / 100f, box.Width / 100f);
                         Fine(g, action, letter, style, accent, color, opacity);
                         break;
@@ -287,6 +287,13 @@ namespace GirAncora
                         using (var pen = new Pen(Color.FromArgb(alpha, Contrast.Mix(color, Color.Black, 0.45f)), 2.3f) { LineJoin = LineJoin.Round, StartCap = LineCap.Round, EndCap = LineCap.Round }) foreach ((PartKind _, GraphicsPath p) in parts.Parts) g.DrawPath(pen, p);
                         g.Restore(before);
                     }
+                    break;
+                case SystemIconStyle.Chalk: // helle, etwas körnige Striche
+                    g.TranslateTransform(50, 50); g.ScaleTransform(1.34f, 1.34f);
+                    Color chalk = Contrast.Mix(color, Color.White, 0.72f);
+                    using (var soft = new HatchBrush(HatchStyle.Percent30, Color.FromArgb(a * 6 / 10, chalk), Color.FromArgb(a / 10, chalk))) foreach ((PartKind kind, GraphicsPath p) in parts.Parts) if (kind == PartKind.Solid) g.FillPath(soft, p);
+                    foreach ((float width, int alpha) in new[] { (4.4f, a * 3 / 10), (2.5f, a) })
+                        using (var pen = new Pen(Color.FromArgb(alpha, chalk), width) { LineJoin = LineJoin.Round, StartCap = LineCap.Round, EndCap = LineCap.Round }) foreach ((PartKind _, GraphicsPath p) in parts.Parts) g.DrawPath(pen, p);
                     break;
                 case SystemIconStyle.Phosphor: // grün nachleuchtend, mit Zeilen
                 {

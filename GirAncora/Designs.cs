@@ -8,7 +8,13 @@ namespace GirAncora
     public enum DockDesign { Standard, Windows11, Aero, Flat, Glow, Aqua, Liquid, Luna, LunaOlive, LunaSilver, Royale, RoyaleNoir, Zune, Plex, Slate, Jade,
         Win31, Win95, Win2000, MediaCenter, Platinum, BeOS, NextStep, Amiga,
         Win1, VistaBasic, Win8, Win10, Phone7, Phone8, System7, Rhapsody, BrushedMetal, OS2, Synthwave, LiquidPhone,
-        WinMe, WinBob, WinPlus, Gnome, Plasma, Cosmic, Unity, Cinnamon, Mate, Lxde, Gnome2, Kde3, Enlightenment, Cde, OpenWindows, Irix, RiscOs, Gem, Palm, Symbian, WebOs, SkinPlayer, Wood, Leather, Paper, Brass, Steampunk, Clockwork, Compass, Vinyl, SciFi, NeonSign, Arcade, Tube, PixelArt, Carnival }
+        WinMe, WinBob, WinPlus, Gnome, Plasma, Cosmic, Unity, Cinnamon, Mate, Lxde, Gnome2, Kde3, Enlightenment, Cde, OpenWindows, Irix, RiscOs, Gem, Palm, Symbian, WebOs, SkinPlayer, Wood, Leather, Paper, Brass, Steampunk, Clockwork, Compass, Vinyl, SciFi, NeonSign, Arcade, Tube, PixelArt, Carnival,
+        Rotary, Lens, Speedo, Vault, Radar, Coffee, Roulette, Rim, Darts, Disco, Football, Pizza,
+        Aurora, Underwater, Cologne, Hamburg, Berlin, Munich, Frankfurt, London, Paris, NewYork, Tokyo, Sydney,
+        NorthSea, Alps, Sakura, Autumn, Winter, Lavender, DosText, WinNT4, Android, ChromeOs, Teletext, PocketPc,
+        Calculator, Cassette, TubeRadio, Nixie, Circuit, EPaper, StarChart, Marble, StainedGlass, Porcelain, Carbon, Denim,
+        Cork, Chalkboard, Seventies, Blueprint, ArtDeco, Comic, Mosaic, Watercolor, CrossStitch, Graffiti, EasterEgg, Pumpkin,
+        Bauble, NewYear, Pride }
 
     /// <summary>Fertige Designs: Fläche, Mitte und Verhalten der Symbole. Farben kommen weiter aus der Palette.</summary>
     internal static class Designs
@@ -118,6 +124,69 @@ namespace GirAncora
                 case DockDesign.Tube: return L.T("DesignTube");
                 case DockDesign.PixelArt: return L.T("DesignPixelArt");
                 case DockDesign.Carnival: return L.T("DesignCarnival");
+                case DockDesign.Rotary: return L.T("DesignRotary");
+                case DockDesign.Lens: return L.T("DesignLens");
+                case DockDesign.Speedo: return L.T("DesignSpeedo");
+                case DockDesign.Vault: return L.T("DesignVault");
+                case DockDesign.Radar: return L.T("DesignRadar");
+                case DockDesign.Coffee: return L.T("DesignCoffee");
+                case DockDesign.Roulette: return L.T("DesignRoulette");
+                case DockDesign.Rim: return L.T("DesignRim");
+                case DockDesign.Darts: return L.T("DesignDarts");
+                case DockDesign.Disco: return L.T("DesignDisco");
+                case DockDesign.Football: return L.T("DesignFootball");
+                case DockDesign.Pizza: return L.T("DesignPizza");
+                case DockDesign.Aurora: return L.T("DesignAurora");
+                case DockDesign.Underwater: return L.T("DesignUnderwater");
+                case DockDesign.Cologne: return L.T("DesignCologne");
+                case DockDesign.Hamburg: return L.T("DesignHamburg");
+                case DockDesign.Berlin: return L.T("DesignBerlin");
+                case DockDesign.Munich: return L.T("DesignMunich");
+                case DockDesign.Frankfurt: return L.T("DesignFrankfurt");
+                case DockDesign.London: return L.T("DesignLondon");
+                case DockDesign.Paris: return L.T("DesignParis");
+                case DockDesign.NewYork: return L.T("DesignNewYork");
+                case DockDesign.Tokyo: return L.T("DesignTokyo");
+                case DockDesign.Sydney: return L.T("DesignSydney");
+                case DockDesign.NorthSea: return L.T("DesignNorthSea");
+                case DockDesign.Alps: return L.T("DesignAlps");
+                case DockDesign.Sakura: return L.T("DesignSakura");
+                case DockDesign.Autumn: return L.T("DesignAutumn");
+                case DockDesign.Winter: return L.T("DesignWinter");
+                case DockDesign.Lavender: return L.T("DesignLavender");
+                case DockDesign.DosText: return L.T("DesignDosText");
+                case DockDesign.WinNT4: return L.T("DesignWinNT4");
+                case DockDesign.Android: return L.T("DesignAndroid");
+                case DockDesign.ChromeOs: return L.T("DesignChromeOs");
+                case DockDesign.Teletext: return L.T("DesignTeletext");
+                case DockDesign.PocketPc: return L.T("DesignPocketPc");
+                case DockDesign.Calculator: return L.T("DesignCalculator");
+                case DockDesign.Cassette: return L.T("DesignCassette");
+                case DockDesign.TubeRadio: return L.T("DesignTubeRadio");
+                case DockDesign.Nixie: return L.T("DesignNixie");
+                case DockDesign.Circuit: return L.T("DesignCircuit");
+                case DockDesign.EPaper: return L.T("DesignEPaper");
+                case DockDesign.StarChart: return L.T("DesignStarChart");
+                case DockDesign.Marble: return L.T("DesignMarble");
+                case DockDesign.StainedGlass: return L.T("DesignStainedGlass");
+                case DockDesign.Porcelain: return L.T("DesignPorcelain");
+                case DockDesign.Carbon: return L.T("DesignCarbon");
+                case DockDesign.Denim: return L.T("DesignDenim");
+                case DockDesign.Cork: return L.T("DesignCork");
+                case DockDesign.Chalkboard: return L.T("DesignChalkboard");
+                case DockDesign.Seventies: return L.T("DesignSeventies");
+                case DockDesign.Blueprint: return L.T("DesignBlueprint");
+                case DockDesign.ArtDeco: return L.T("DesignArtDeco");
+                case DockDesign.Comic: return L.T("DesignComic");
+                case DockDesign.Mosaic: return L.T("DesignMosaic");
+                case DockDesign.Watercolor: return L.T("DesignWatercolor");
+                case DockDesign.CrossStitch: return L.T("DesignCrossStitch");
+                case DockDesign.Graffiti: return L.T("DesignGraffiti");
+                case DockDesign.EasterEgg: return L.T("DesignEasterEgg");
+                case DockDesign.Pumpkin: return L.T("DesignPumpkin");
+                case DockDesign.Bauble: return L.T("DesignBauble");
+                case DockDesign.NewYear: return L.T("DesignNewYear");
+                case DockDesign.Pride: return L.T("DesignPride");
                 case DockDesign.LiquidPhone: return L.T("DesignLiquidPhone");
                 default: return L.T("DesignStandard");
             }

@@ -384,7 +384,7 @@ namespace GirAncora
         }
 
         /// <summary>0 = modern, 1 = Windows, 2 = Klassiker.</summary>
-        public static int GroupOf(DockDesign d) { d = OwnDesigns.BaseOf(d); if (d == DockDesign.VistaBasic) return 1; if (d == DockDesign.Win8 || d == DockDesign.Win10 || d == DockDesign.Phone7 || d == DockDesign.Phone8 || d == DockDesign.BrushedMetal) return 0; if (MoreLooks.Is(d)) return d == DockDesign.WinMe || d == DockDesign.Kde3 || d == DockDesign.Symbian || d == DockDesign.WebOs ? 1 : MoreLooks.IsNew(d) ? 0 : 2; return Designs.IsRetro(d) && d != DockDesign.MediaCenter ? 2 : d == DockDesign.Aero || Designs.IsXp(d) || d == DockDesign.MediaCenter ? 1 : 0; }
+        public static int GroupOf(DockDesign d) { d = OwnDesigns.BaseOf(d); if (d == DockDesign.VistaBasic) return 1; if (d == DockDesign.Win8 || d == DockDesign.Win10 || d == DockDesign.Phone7 || d == DockDesign.Phone8 || d == DockDesign.BrushedMetal) return 0; if (Scenes.Is(d)) return d == DockDesign.WinNT4 || d == DockDesign.PocketPc ? 1 : Array.IndexOf(Scenes.Systems, d) >= 0 || d == DockDesign.Calculator || d == DockDesign.Radar ? 2 : 0; if (MoreLooks.Is(d)) return d == DockDesign.WinMe || d == DockDesign.Kde3 || d == DockDesign.Symbian || d == DockDesign.WebOs ? 1 : MoreLooks.IsNew(d) ? 0 : 2; return Designs.IsRetro(d) && d != DockDesign.MediaCenter ? 2 : d == DockDesign.Aero || Designs.IsXp(d) || d == DockDesign.MediaCenter ? 1 : 0; }
 
         internal static byte[] Make(Kind kind, int group, int volume)
         {

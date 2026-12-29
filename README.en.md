@@ -176,11 +176,13 @@ Dots show which programs are running. Under **Settings > Features > Extras** you
 
 ## Colors and legibility
 
-Choose one of 72 designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero, Windows XP Luna and Royale, Longhorn, classics from Windows 3.1 to Amiga and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
+Choose one of 135 designs under **Settings > Appearance**, including Windows 11 glass, Windows 7 Aero, Windows XP Luna and Royale, Longhorn, classics from Windows 3.1 to Amiga and one like macOS. Light/dark mode, accent color and contrast themes come from Windows. When it opens, the dock checks the colors behind it (in memory only, nothing is stored) and puts a plate behind text and icons that would be hard to see. Transparency can be set from 0 to 100%.
 
 There are also looks from Linux and Unix (GNOME, KDE, COSMIC, CDE, IRIX), more classics and materials such as wood, leather, paper, brass, vinyl record or tube monitor. **Windows and menus follow along:** title bar, buttons, check boxes and fields then look as they did in the days of the design. To keep them as usual, turn on **Keep windows and menus modern**. Everything is drawn from scratch and contains no images or logos from the manufacturers.
 
-**Time travel** in the gallery takes you from 1985 to today with a slider; the dock shows each design right away. Under **Settings > Animations** you can add a start picture, a soft fade when the design changes and icons that wiggle, bounce or turn under the pointer. A melody at startup is found under **Settings > Appearance > Mood**. All of this is off by default.
+More designs show places (Cologne, Hamburg, Berlin, Munich, Frankfurt, London, Paris, New York, Tokyo and Sydney at night, the North Sea, the Alps, northern lights), objects (rotary dial, camera lens, speedometer, dartboard, pizza), art (mosaic, comic, art deco, blueprint) and celebrations from Pride to New Year’s Eve.
+
+**Time travel** in the gallery takes you from 1981 to today with a slider; the dock shows each design right away. Under **Settings > Animations** you can add a start picture, a soft fade when the design changes and icons that wiggle, bounce or turn under the pointer. A melody at startup is found under **Settings > Appearance > Mood**. All of this is off by default.
 
 The page **Overview** sits at the top of the **Settings**: your favorites, the settings you changed last and everything that differs from the default. Right-click a setting to make it a favorite or reset just that one. With **Preview on the dock** you compare before and after, before you click OK.
 

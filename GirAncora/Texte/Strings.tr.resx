@@ -1096,7 +1096,7 @@
   <data name="DesignPixelArt" xml:space="preserve"><value>Piksel dünyası</value></data>
   <data name="DesignCarnival" xml:space="preserve"><value>Karnaval</value></data>
   <data name="GalleryLinux" xml:space="preserve"><value>Linux ve Unix</value></data>
-  <data name="GalleryFantasy" xml:space="preserve"><value>Malzeme ve hayal</value></data>
+  <data name="GalleryFantasy" xml:space="preserve"><value>Hayal ve zanaat</value></data>
   <data name="PlainWindows" xml:space="preserve"><value>Pencereler ve menüler modern kalsın</value></data>
   <data name="HoverMotion" xml:space="preserve"><value>Üzerine gelince hareket</value></data>
   <data name="MotionNone" xml:space="preserve"><value>yok</value></data>
@@ -1149,6 +1149,73 @@
   <data name="SearchContacts" xml:space="preserve"><value>Kişileri bul (e-posta ve telefon)</value></data>
   <data name="ContactsPath" xml:space="preserve"><value>vCard dosyası veya klasörü</value></data>
   <data name="WebShortcuts" xml:space="preserve"><value>Web araması kısaltmaları</value></data>
+  <data name="DesignRotary" xml:space="preserve"><value>Çevirmeli telefon</value></data>
+  <data name="DesignLens" xml:space="preserve"><value>Kamera merceği</value></data>
+  <data name="DesignSpeedo" xml:space="preserve"><value>Hız göstergesi</value></data>
+  <data name="DesignVault" xml:space="preserve"><value>Kasa kapısı</value></data>
+  <data name="DesignRadar" xml:space="preserve"><value>Radar ekranı</value></data>
+  <data name="DesignCoffee" xml:space="preserve"><value>Kahve fincanı</value></data>
+  <data name="DesignRoulette" xml:space="preserve"><value>Rulet</value></data>
+  <data name="DesignRim" xml:space="preserve"><value>Alüminyum jant</value></data>
+  <data name="DesignDarts" xml:space="preserve"><value>Dart tahtası</value></data>
+  <data name="DesignDisco" xml:space="preserve"><value>Disko topu</value></data>
+  <data name="DesignFootball" xml:space="preserve"><value>Futbol topu</value></data>
+  <data name="DesignPizza" xml:space="preserve"><value>Pizza</value></data>
+  <data name="DesignAurora" xml:space="preserve"><value>Kuzey ışıkları</value></data>
+  <data name="DesignUnderwater" xml:space="preserve"><value>Su altı</value></data>
+  <data name="DesignCologne" xml:space="preserve"><value>Gece Köln</value></data>
+  <data name="DesignHamburg" xml:space="preserve"><value>Gece Hamburg</value></data>
+  <data name="DesignBerlin" xml:space="preserve"><value>Gece Berlin</value></data>
+  <data name="DesignMunich" xml:space="preserve"><value>Gece Münih</value></data>
+  <data name="DesignFrankfurt" xml:space="preserve"><value>Gece Frankfurt</value></data>
+  <data name="DesignLondon" xml:space="preserve"><value>Gece Londra</value></data>
+  <data name="DesignParis" xml:space="preserve"><value>Gece Paris</value></data>
+  <data name="DesignNewYork" xml:space="preserve"><value>Gece New York</value></data>
+  <data name="DesignTokyo" xml:space="preserve"><value>Gece Tokyo</value></data>
+  <data name="DesignSydney" xml:space="preserve"><value>Gece Sidney</value></data>
+  <data name="DesignNorthSea" xml:space="preserve"><value>Kuzey Denizi</value></data>
+  <data name="DesignAlps" xml:space="preserve"><value>Şafakta Alpler</value></data>
+  <data name="DesignSakura" xml:space="preserve"><value>Kiraz çiçeği</value></data>
+  <data name="DesignAutumn" xml:space="preserve"><value>Sonbahar ormanı</value></data>
+  <data name="DesignWinter" xml:space="preserve"><value>Buz ve kar</value></data>
+  <data name="DesignLavender" xml:space="preserve"><value>Lavanta tarlası</value></data>
+  <data name="DesignDosText" xml:space="preserve"><value>DOS metin kipi</value></data>
+  <data name="DesignWinNT4" xml:space="preserve"><value>Windows NT 4</value></data>
+  <data name="DesignAndroid" xml:space="preserve"><value>Android</value></data>
+  <data name="DesignChromeOs" xml:space="preserve"><value>ChromeOS</value></data>
+  <data name="DesignTeletext" xml:space="preserve"><value>Teletekst</value></data>
+  <data name="DesignPocketPc" xml:space="preserve"><value>Pocket PC</value></data>
+  <data name="DesignCalculator" xml:space="preserve"><value>Hesap makinesi</value></data>
+  <data name="DesignCassette" xml:space="preserve"><value>Kasetçalar</value></data>
+  <data name="DesignTubeRadio" xml:space="preserve"><value>Lambalı radyo</value></data>
+  <data name="DesignNixie" xml:space="preserve"><value>Nixie tüpleri</value></data>
+  <data name="DesignCircuit" xml:space="preserve"><value>Devre kartı</value></data>
+  <data name="DesignEPaper" xml:space="preserve"><value>E-kâğıt</value></data>
+  <data name="DesignStarChart" xml:space="preserve"><value>Yıldız haritası</value></data>
+  <data name="DesignMarble" xml:space="preserve"><value>Mermer</value></data>
+  <data name="DesignStainedGlass" xml:space="preserve"><value>Vitray</value></data>
+  <data name="DesignPorcelain" xml:space="preserve"><value>Porselen</value></data>
+  <data name="DesignCarbon" xml:space="preserve"><value>Karbon</value></data>
+  <data name="DesignDenim" xml:space="preserve"><value>Kot kumaşı</value></data>
+  <data name="DesignCork" xml:space="preserve"><value>Mantar pano</value></data>
+  <data name="DesignChalkboard" xml:space="preserve"><value>Kara tahta</value></data>
+  <data name="DesignSeventies" xml:space="preserve"><value>70’ler duvar kâğıdı</value></data>
+  <data name="DesignBlueprint" xml:space="preserve"><value>Teknik çizim</value></data>
+  <data name="DesignArtDeco" xml:space="preserve"><value>Art deco</value></data>
+  <data name="DesignComic" xml:space="preserve"><value>Çizgi roman</value></data>
+  <data name="DesignMosaic" xml:space="preserve"><value>Mozaik</value></data>
+  <data name="DesignWatercolor" xml:space="preserve"><value>Sulu boya</value></data>
+  <data name="DesignCrossStitch" xml:space="preserve"><value>Kanaviçe</value></data>
+  <data name="DesignGraffiti" xml:space="preserve"><value>Grafiti</value></data>
+  <data name="DesignEasterEgg" xml:space="preserve"><value>Paskalya yumurtası</value></data>
+  <data name="DesignPumpkin" xml:space="preserve"><value>Cadılar Bayramı kabağı</value></data>
+  <data name="DesignBauble" xml:space="preserve"><value>Noel süsü</value></data>
+  <data name="DesignNewYear" xml:space="preserve"><value>Yılbaşı</value></data>
+  <data name="DesignPride" xml:space="preserve"><value>Onur</value></data>
+  <data name="GalleryPlaces" xml:space="preserve"><value>Yerler ve doğa</value></data>
+  <data name="GalleryThings" xml:space="preserve"><value>Eşyalar ve teknik</value></data>
+  <data name="GalleryArts" xml:space="preserve"><value>Malzeme ve sanat</value></data>
+  <data name="GalleryFeasts" xml:space="preserve"><value>Kutlamalar</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

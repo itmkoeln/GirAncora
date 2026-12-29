@@ -176,11 +176,13 @@ Os pontos mostram que programas estão em execução. Em **Definições > Funcio
 
 ## Cores e legibilidade
 
-Em **Definições > Aspeto** escolhe um dos 72 designs, entre eles vidro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, clássicos do Windows 3.1 ao Amiga e um como o macOS. O modo claro/escuro, a cor de destaque e os temas de contraste vêm do Windows. Ao abrir, o dock verifica as cores por trás (só na memória, nada é guardado) e coloca uma base atrás de textos e ícones difíceis de ver. A transparência é regulável de 0 a 100 %.
+Em **Definições > Aspeto** escolhe um dos 135 designs, entre eles vidro Windows 11, Windows 7 Aero, Windows XP Luna e Royale, Longhorn, clássicos do Windows 3.1 ao Amiga e um como o macOS. O modo claro/escuro, a cor de destaque e os temas de contraste vêm do Windows. Ao abrir, o dock verifica as cores por trás (só na memória, nada é guardado) e coloca uma base atrás de textos e ícones difíceis de ver. A transparência é regulável de 0 a 100 %.
 
 Há também estilos de Linux e Unix (GNOME, KDE, COSMIC, CDE, IRIX), mais clássicos e materiais como madeira, couro, papel, latão, disco de vinil ou monitor de tubo. **As janelas e os menus acompanham:** barra de título, botões, caixas e campos ficam como na época do design. Para os manter como habitual, ative **Manter janelas e menus modernos**. Tudo é desenhado de raiz, sem imagens nem logótipos dos fabricantes.
 
-**Viagem no tempo**, na galeria, leva-o de 1985 até hoje com um controlo deslizante; o dock mostra logo cada design. Em **Definições > Animações** pode juntar uma imagem de arranque, uma transição suave ao mudar de design e ícones que abanam, saltam ou rodam sob o ponteiro. A melodia de arranque está em **Definições > Aspeto > Ambiente**. De origem está tudo desligado.
+Outros designs mostram lugares (Colónia, Hamburgo, Berlim, Munique, Frankfurt, Londres, Paris, Nova Iorque, Tóquio e Sydney à noite, o Mar do Norte, os Alpes, a aurora boreal), objetos (disco de telefone, objetiva, velocímetro, alvo de dardos, piza), arte (mosaico, banda desenhada, art déco, planta técnica) e festas, do Orgulho à passagem de ano.
+
+**Viagem no tempo**, na galeria, leva-o de 1981 até hoje com um controlo deslizante; o dock mostra logo cada design. Em **Definições > Animações** pode juntar uma imagem de arranque, uma transição suave ao mudar de design e ícones que abanam, saltam ou rodam sob o ponteiro. A melodia de arranque está em **Definições > Aspeto > Ambiente**. De origem está tudo desligado.
 
 Nas **Definições**, a página **Vista geral** está no topo: os favoritos, as definições alteradas por último e tudo o que difere do valor de origem. Com o clique direito marca uma definição como favorita ou repõe só essa. Com **Ver no dock** compara antes e depois, antes de clicar em OK.
 

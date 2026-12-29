@@ -1096,7 +1096,7 @@
   <data name="DesignPixelArt" xml:space="preserve"><value>Monde en pixels</value></data>
   <data name="DesignCarnival" xml:space="preserve"><value>Carnaval</value></data>
   <data name="GalleryLinux" xml:space="preserve"><value>Linux et Unix</value></data>
-  <data name="GalleryFantasy" xml:space="preserve"><value>Matières et fantaisie</value></data>
+  <data name="GalleryFantasy" xml:space="preserve"><value>Fantaisie et artisanat</value></data>
   <data name="PlainWindows" xml:space="preserve"><value>Garder les fenêtres et menus modernes</value></data>
   <data name="HoverMotion" xml:space="preserve"><value>Mouvement au survol</value></data>
   <data name="MotionNone" xml:space="preserve"><value>aucun</value></data>
@@ -1149,6 +1149,73 @@
   <data name="SearchContacts" xml:space="preserve"><value>Trouver des contacts (mail et téléphone)</value></data>
   <data name="ContactsPath" xml:space="preserve"><value>Fichier ou dossier vCard</value></data>
   <data name="WebShortcuts" xml:space="preserve"><value>Abréviations de recherche web</value></data>
+  <data name="DesignRotary" xml:space="preserve"><value>Cadran de téléphone</value></data>
+  <data name="DesignLens" xml:space="preserve"><value>Objectif photo</value></data>
+  <data name="DesignSpeedo" xml:space="preserve"><value>Compteur de vitesse</value></data>
+  <data name="DesignVault" xml:space="preserve"><value>Porte de coffre</value></data>
+  <data name="DesignRadar" xml:space="preserve"><value>Écran radar</value></data>
+  <data name="DesignCoffee" xml:space="preserve"><value>Tasse de café</value></data>
+  <data name="DesignRoulette" xml:space="preserve"><value>Roulette</value></data>
+  <data name="DesignRim" xml:space="preserve"><value>Jante alu</value></data>
+  <data name="DesignDarts" xml:space="preserve"><value>Cible de fléchettes</value></data>
+  <data name="DesignDisco" xml:space="preserve"><value>Boule à facettes</value></data>
+  <data name="DesignFootball" xml:space="preserve"><value>Ballon de football</value></data>
+  <data name="DesignPizza" xml:space="preserve"><value>Pizza</value></data>
+  <data name="DesignAurora" xml:space="preserve"><value>Aurore boréale</value></data>
+  <data name="DesignUnderwater" xml:space="preserve"><value>Sous l’eau</value></data>
+  <data name="DesignCologne" xml:space="preserve"><value>Cologne la nuit</value></data>
+  <data name="DesignHamburg" xml:space="preserve"><value>Hambourg la nuit</value></data>
+  <data name="DesignBerlin" xml:space="preserve"><value>Berlin la nuit</value></data>
+  <data name="DesignMunich" xml:space="preserve"><value>Munich la nuit</value></data>
+  <data name="DesignFrankfurt" xml:space="preserve"><value>Francfort la nuit</value></data>
+  <data name="DesignLondon" xml:space="preserve"><value>Londres la nuit</value></data>
+  <data name="DesignParis" xml:space="preserve"><value>Paris la nuit</value></data>
+  <data name="DesignNewYork" xml:space="preserve"><value>New York la nuit</value></data>
+  <data name="DesignTokyo" xml:space="preserve"><value>Tokyo la nuit</value></data>
+  <data name="DesignSydney" xml:space="preserve"><value>Sydney la nuit</value></data>
+  <data name="DesignNorthSea" xml:space="preserve"><value>Mer du Nord</value></data>
+  <data name="DesignAlps" xml:space="preserve"><value>Alpes à l’aube</value></data>
+  <data name="DesignSakura" xml:space="preserve"><value>Cerisiers en fleurs</value></data>
+  <data name="DesignAutumn" xml:space="preserve"><value>Forêt d’automne</value></data>
+  <data name="DesignWinter" xml:space="preserve"><value>Glace et neige</value></data>
+  <data name="DesignLavender" xml:space="preserve"><value>Champ de lavande</value></data>
+  <data name="DesignDosText" xml:space="preserve"><value>DOS mode texte</value></data>
+  <data name="DesignWinNT4" xml:space="preserve"><value>Windows NT 4</value></data>
+  <data name="DesignAndroid" xml:space="preserve"><value>Android</value></data>
+  <data name="DesignChromeOs" xml:space="preserve"><value>ChromeOS</value></data>
+  <data name="DesignTeletext" xml:space="preserve"><value>Télétexte</value></data>
+  <data name="DesignPocketPc" xml:space="preserve"><value>Pocket PC</value></data>
+  <data name="DesignCalculator" xml:space="preserve"><value>Calculatrice</value></data>
+  <data name="DesignCassette" xml:space="preserve"><value>Magnétophone</value></data>
+  <data name="DesignTubeRadio" xml:space="preserve"><value>Radio à lampes</value></data>
+  <data name="DesignNixie" xml:space="preserve"><value>Tubes Nixie</value></data>
+  <data name="DesignCircuit" xml:space="preserve"><value>Circuit imprimé</value></data>
+  <data name="DesignEPaper" xml:space="preserve"><value>Papier électronique</value></data>
+  <data name="DesignStarChart" xml:space="preserve"><value>Carte du ciel</value></data>
+  <data name="DesignMarble" xml:space="preserve"><value>Marbre</value></data>
+  <data name="DesignStainedGlass" xml:space="preserve"><value>Vitrail</value></data>
+  <data name="DesignPorcelain" xml:space="preserve"><value>Porcelaine</value></data>
+  <data name="DesignCarbon" xml:space="preserve"><value>Carbone</value></data>
+  <data name="DesignDenim" xml:space="preserve"><value>Jean</value></data>
+  <data name="DesignCork" xml:space="preserve"><value>Tableau en liège</value></data>
+  <data name="DesignChalkboard" xml:space="preserve"><value>Tableau noir</value></data>
+  <data name="DesignSeventies" xml:space="preserve"><value>Papier peint années 70</value></data>
+  <data name="DesignBlueprint" xml:space="preserve"><value>Plan bleu</value></data>
+  <data name="DesignArtDeco" xml:space="preserve"><value>Art déco</value></data>
+  <data name="DesignComic" xml:space="preserve"><value>Bande dessinée</value></data>
+  <data name="DesignMosaic" xml:space="preserve"><value>Mosaïque</value></data>
+  <data name="DesignWatercolor" xml:space="preserve"><value>Aquarelle</value></data>
+  <data name="DesignCrossStitch" xml:space="preserve"><value>Point de croix</value></data>
+  <data name="DesignGraffiti" xml:space="preserve"><value>Graffiti</value></data>
+  <data name="DesignEasterEgg" xml:space="preserve"><value>Œuf de Pâques</value></data>
+  <data name="DesignPumpkin" xml:space="preserve"><value>Citrouille d’Halloween</value></data>
+  <data name="DesignBauble" xml:space="preserve"><value>Boule de Noël</value></data>
+  <data name="DesignNewYear" xml:space="preserve"><value>Saint-Sylvestre</value></data>
+  <data name="DesignPride" xml:space="preserve"><value>Fierté</value></data>
+  <data name="GalleryPlaces" xml:space="preserve"><value>Lieux et nature</value></data>
+  <data name="GalleryThings" xml:space="preserve"><value>Objets et technique</value></data>
+  <data name="GalleryArts" xml:space="preserve"><value>Matières et art</value></data>
+  <data name="GalleryFeasts" xml:space="preserve"><value>Fêtes</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorateur de fichiers</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc-notes</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculatrice</value></data>

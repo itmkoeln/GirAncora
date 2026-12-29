@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.42.0 (2026-12-29, intern)
+
+- 63 weitere Designs: Städte bei Nacht, Landschaften, Dinge, Materialien, Kunst und Feste; zusammen 135 / 63 more designs: cities at night, landscapes, objects, materials, art and celebrations; 135 in total
+- Der Radarschirm hat einen umlaufenden Strahl, der bei Akku und Vollbild ruht / The radar screen has a sweeping beam that rests on battery and in full screen
+
 ## 1.41.0 (2026-12-29, intern)
 
 - Suche versteht Befehle (Timer, Wecker, Aufgabe, Notiz, Nicht stören) und findet Einstellungsseiten / Search understands commands (timer, alarm, task, note, do not disturb) and finds settings pages

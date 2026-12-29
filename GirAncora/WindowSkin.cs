@@ -83,7 +83,7 @@ namespace GirAncora
                 case DockDesign.Tube: return (flat, 0x06140A, 0x4CFF7C, 0x0E3018, 0x0E3018, no);
                 case DockDesign.PixelArt: return (flat, 0xEAF5FD, 0x1E4C8C, 0x2E7424, 0x2E7424, no);
                 case DockDesign.Carnival: return (soft, 0xFFFFFF, 0xB80E28, 0xC8102E, 0x9A0A20, no);
-                default: return null;
+                default: return Scenes.Is(d) ? Scenes.Window(d) : null;
             }
         }
 

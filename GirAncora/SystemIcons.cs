@@ -6,7 +6,7 @@ namespace GirAncora
 {
     /// <summary>Auto folgt der Windows-Version.</summary>
     public enum SystemIconStyle { Auto, Windows7, Windows8, Windows10, Windows11,
-        Windows1, Windows3, Windows95, Windows2000, WindowsXp, Phone, System7, Platinum, Aqua, LiquidGlass, NextStep, BeOS, Os2, Amiga, Neon, Brass, Sketch, Phosphor }
+        Windows1, Windows3, Windows95, Windows2000, WindowsXp, Phone, System7, Platinum, Aqua, LiquidGlass, NextStep, BeOS, Os2, Amiga, Neon, Brass, Sketch, Phosphor, Chalk }
 
     /// <summary>
     /// Eigene Symbole für Systemaktionen in der Art der jeweiligen Windows-Version (ältere und andere Systeme: StyleIcons):
@@ -41,6 +41,7 @@ namespace GirAncora
                 case DockDesign.Synthwave: return SystemIconStyle.Neon;
             }
             if (MoreLooks.Is(design)) return MoreLooks.Icons(design);
+            if (Scenes.Is(design)) return Scenes.Icons(design);
             if (Designs.IsXp(design)) return SystemIconStyle.WindowsXp;
             return Environment.OSVersion.Version.Build >= 22000 ? SystemIconStyle.Windows11 : SystemIconStyle.Windows10;
         }

@@ -172,11 +172,13 @@ Des points indiquent quels programmes sont ouverts. Sous **Paramètres > Fonctio
 
 ## Couleurs et lisibilité
 
-Choisissez l’un des 72 styles sous **Paramètres > Apparence**, dont Verre Windows 11, Windows 7 Aero, Windows XP Luna et Royale, Longhorn, des classiques de Windows 3.1 à Amiga et un style façon macOS. Le mode clair ou sombre, la couleur d’accentuation et les thèmes à contraste viennent de Windows. À l’ouverture, le dock vérifie les couleurs derrière lui (en mémoire seulement, rien n’est enregistré) et place un fond derrière les textes et icônes difficiles à voir. La transparence se règle de 0 à 100 %.
+Choisissez l’un des 135 styles sous **Paramètres > Apparence**, dont Verre Windows 11, Windows 7 Aero, Windows XP Luna et Royale, Longhorn, des classiques de Windows 3.1 à Amiga et un style façon macOS. Le mode clair ou sombre, la couleur d’accentuation et les thèmes à contraste viennent de Windows. À l’ouverture, le dock vérifie les couleurs derrière lui (en mémoire seulement, rien n’est enregistré) et place un fond derrière les textes et icônes difficiles à voir. La transparence se règle de 0 à 100 %.
 
 S’y ajoutent des styles de Linux et d’Unix (GNOME, KDE, COSMIC, CDE, IRIX), d’autres classiques et des matières comme le bois, le cuir, le papier, le laiton, le disque vinyle ou l’écran cathodique. **Les fenêtres et les menus suivent :** barre de titre, boutons, cases et champs ressemblent alors à ceux de l’époque du style. Pour les garder tels quels, activez **Garder les fenêtres et menus modernes**. Tout est dessiné de zéro, sans image ni logo des fabricants.
 
-**Voyage dans le temps**, dans la galerie, vous mène de 1985 à aujourd’hui avec un curseur ; le dock affiche chaque style aussitôt. Sous **Paramètres > Animations**, vous pouvez ajouter une image de démarrage, un fondu au changement de style et des icônes qui remuent, rebondissent ou tournent sous le pointeur. La mélodie de démarrage se trouve sous **Paramètres > Apparence > Ambiance**. Tout est désactivé d’origine.
+D’autres styles montrent des lieux (Cologne, Hambourg, Berlin, Munich, Francfort, Londres, Paris, New York, Tokyo et Sydney la nuit, la mer du Nord, les Alpes, l’aurore boréale), des objets (cadran, objectif, compteur, cible, pizza), de l’art (mosaïque, bande dessinée, art déco, plan bleu) et des fêtes, de la Fierté à la Saint-Sylvestre.
+
+**Voyage dans le temps**, dans la galerie, vous mène de 1981 à aujourd’hui avec un curseur ; le dock affiche chaque style aussitôt. Sous **Paramètres > Animations**, vous pouvez ajouter une image de démarrage, un fondu au changement de style et des icônes qui remuent, rebondissent ou tournent sous le pointeur. La mélodie de démarrage se trouve sous **Paramètres > Apparence > Ambiance**. Tout est désactivé d’origine.
 
 Dans les **Paramètres**, la page **Vue d’ensemble** se trouve tout en haut : vos favoris, les réglages modifiés en dernier et tout ce qui diffère de la valeur d’origine. Un clic droit ajoute un réglage aux favoris ou ne réinitialise que celui-ci. Avec **Voir sur le dock**, vous comparez avant et après, avant de cliquer sur OK.
 
