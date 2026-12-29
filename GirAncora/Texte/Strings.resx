@@ -1779,4 +1779,28 @@
   <data name="ItemControlPanel" xml:space="preserve"><value>Control Panel</value></data>
   <data name="ItemDesktop" xml:space="preserve"><value>Desktop</value></data>
   <data name="ItemDocuments" xml:space="preserve"><value>Documents</value></data>
+  <data name="TopicFirst" xml:space="preserve"><value>What do you need?</value></data>
+  <data name="WhyShape" xml:space="preserve"><value>A circle is fastest: every icon is equally far away.</value></data>
+  <data name="WhyCounterRotate" xml:space="preserve"><value>With several rings, every second one turns the other way. This is only for looks.</value></data>
+  <data name="WhyIconPack" xml:space="preserve"><value>Redraws all icons in one common style. The programs themselves stay unchanged.</value></data>
+  <data name="WhyLiveBack" xml:space="preserve"><value>Moves only while the dock is open. On battery it uses a little power.</value></data>
+  <data name="WhySystemIconStyle" xml:space="preserve"><value>Only affects icons drawn by GirAncora itself, such as Lock or Volume.</value></data>
+  <data name="WhyCheckContrast" xml:space="preserve"><value>If the background is about as bright as the dock, icons and text get an outline.</value></data>
+  <data name="WhyLayer" xml:space="preserve"><value>In front, the dock sits above all windows. On the desktop, it sits below them like part of the wallpaper.</value></data>
+  <data name="WhyOpenAt" xml:space="preserve"><value>“At the mouse” saves movement: the dock appears right where you are.</value></data>
+  <data name="WhyScreenEdge" xml:space="preserve"><value>Move the mouse to this edge and the dock opens without a key.</value></data>
+  <data name="WhySwitchToWindow" xml:space="preserve"><value>If the program is already running, its window comes to the front. Otherwise it starts a second time.</value></data>
+  <data name="WhyGroupHover" xml:space="preserve"><value>Saves a click, but also opens groups when the mouse just rests there briefly.</value></data>
+  <data name="WhyOpenLinks" xml:space="preserve"><value>Lets other programs and websites show the dock. You are asked before a link starts anything.</value></data>
+  <data name="WhyDockLocked" xml:space="preserve"><value>Icons can then no longer be dragged, deleted or added. Starting still works.</value></data>
+  <data name="WhyFlickLaunch" xml:space="preserve"><value>Press the right button in the center, drag to an icon, release. With practice, you can do it without looking.</value></data>
+  <data name="WhyDwellClick" xml:space="preserve"><value>Clicks by itself when the mouse rests on an icon. 10 means one second. Helps if clicking is difficult.</value></data>
+  <data name="WhyKeepOnScreen" xml:space="preserve"><value>If you open the dock near an edge, it moves in far enough that no icon is cut off.</value></data>
+  <data name="WhyTouchPercent" xml:space="preserve"><value>If you open the dock with a finger, it grows by this much. With the mouse it stays normal.</value></data>
+  <data name="WhyBadgeUnread" xml:space="preserve"><value>Reads the number from the window title, for example “Inbox (3)”. Contents are not read.</value></data>
+  <data name="WhyRunningHere" xml:space="preserve"><value>With several monitors, each dock then shows only what is open on its own monitor.</value></data>
+  <data name="WhyOpenHere" xml:space="preserve"><value>New windows appear where you opened the dock, not where the program was last.</value></data>
+  <data name="WhyOrbit" xml:space="preserve"><value>Only for looks. As soon as you move the mouse, the icons stand still.</value></data>
+  <data name="WhyRatesCheck" xml:space="preserve"><value>Loads the European Central Bank rates once a day. Without it, search converts units only, not currencies.</value></data>
+  <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Off: the dock stays open until you close it. Handy for dragging files into it.</value></data>
 </root>

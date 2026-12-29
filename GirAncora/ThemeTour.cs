@@ -33,7 +33,8 @@ namespace GirAncora
 
         private sealed class Pane : Panel { public Pane() { DoubleBuffered = true; TabStop = false; AccessibleRole = AccessibleRole.Graphic; } }
 
-        public ThemeTour(DockConfig config)
+        /// <param name="first">Nach der Einrichtung: Alles ist noch aus, gefragt wird, was dazukommen soll.</param>
+        public ThemeTour(DockConfig config, bool first = false)
         {
             Settings s = config.Settings;
             bool mayAdd = Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems);
@@ -43,7 +44,7 @@ namespace GirAncora
                 x.On = x.Read == null ? x.Feature != null && !Features.IsOff(s, x.Feature) : x.Read();
                 x.Extra = mayAdd && x.Feature != null && x.Icons.Length > 0;
             }
-            Dialogs.Setup(this, L.T("TopicTour"));
+            Dialogs.Setup(this, first ? L.T("TopicFirst") : L.T("TopicTour"));
             ShowInTaskbar = true;
             SuspendLayout();
             ClientSize = new Size(488, 444);
@@ -121,7 +122,11 @@ namespace GirAncora
             foreach (Step x in _steps)
             {
                 if (x.Write != null) { if (x.On != x.Read()) x.Write(x.On); }
-                else if (!Policy.Current.IsLocked("FeaturesOff")) Features.Set(config.Settings, x.Feature, x.On);
+                else if (!Policy.Current.IsLocked("FeaturesOff"))
+                {
+                    Features.Set(config.Settings, x.Feature, x.On);
+                    if (x.Feature == Features.Sound && x.On) Features.Set(config.Settings, Features.Desktops, true); // dieselbe Seite der Tour
+                }
                 if (x.Extra && x.On && x.Add) config.Root.Children.Add(new DockItem { Kind = ItemKind.Group, Name = x.Title, Children = x.Icons.Select(SystemActions.Item).ToList() });
             }
         }

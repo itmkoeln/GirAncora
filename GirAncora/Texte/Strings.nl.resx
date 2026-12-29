@@ -1779,4 +1779,28 @@
   <data name="ItemControlPanel" xml:space="preserve"><value>Configuratiescherm</value></data>
   <data name="ItemDesktop" xml:space="preserve"><value>Bureaublad</value></data>
   <data name="ItemDocuments" xml:space="preserve"><value>Documenten</value></data>
+  <data name="TopicFirst" xml:space="preserve"><value>Wat heb je nodig?</value></data>
+  <data name="WhyShape" xml:space="preserve"><value>Een cirkel is het snelst: alle pictogrammen zijn even ver weg.</value></data>
+  <data name="WhyCounterRotate" xml:space="preserve"><value>Bij meerdere ringen draait elke tweede andersom. Dit is alleen voor het oog.</value></data>
+  <data name="WhyIconPack" xml:space="preserve"><value>Tekent alle pictogrammen opnieuw in één stijl. De programma’s zelf veranderen niet.</value></data>
+  <data name="WhyLiveBack" xml:space="preserve"><value>Beweegt alleen zolang het dock open is. Op de accu kost het wat stroom.</value></data>
+  <data name="WhySystemIconStyle" xml:space="preserve"><value>Geldt alleen voor pictogrammen die GirAncora zelf tekent, zoals Vergrendelen of Volume.</value></data>
+  <data name="WhyCheckContrast" xml:space="preserve"><value>Is de achtergrond ongeveer even licht als het dock, dan krijgen pictogrammen en tekst een rand.</value></data>
+  <data name="WhyLayer" xml:space="preserve"><value>Vooraan ligt het dock boven alle vensters. Op het bureaublad ligt het eronder, als deel van de achtergrond.</value></data>
+  <data name="WhyOpenAt" xml:space="preserve"><value>“Bij de muis” scheelt afstand: het dock verschijnt precies waar je bent.</value></data>
+  <data name="WhyScreenEdge" xml:space="preserve"><value>Beweeg de muis naar deze rand en het dock opent zonder toets.</value></data>
+  <data name="WhySwitchToWindow" xml:space="preserve"><value>Draait het programma al, dan komt het venster naar voren. Anders start het een tweede keer.</value></data>
+  <data name="WhyGroupHover" xml:space="preserve"><value>Scheelt een klik, maar opent groepen ook als de muis er maar even stilstaat.</value></data>
+  <data name="WhyOpenLinks" xml:space="preserve"><value>Andere programma’s en websites kunnen zo het dock tonen. Voordat een link iets start, krijg je een vraag.</value></data>
+  <data name="WhyDockLocked" xml:space="preserve"><value>Pictogrammen kun je dan niet meer verslepen, verwijderen of toevoegen. Starten werkt nog wel.</value></data>
+  <data name="WhyFlickLaunch" xml:space="preserve"><value>Rechts in het midden indrukken, naar een pictogram slepen, loslaten. Met oefening lukt dat zonder kijken.</value></data>
+  <data name="WhyDwellClick" xml:space="preserve"><value>Klikt vanzelf als de muis op een pictogram rust. 10 is één seconde. Helpt als klikken moeilijk is.</value></data>
+  <data name="WhyKeepOnScreen" xml:space="preserve"><value>Open je het dock dicht bij de rand, dan schuift het zo ver op dat geen pictogram wordt afgesneden.</value></data>
+  <data name="WhyTouchPercent" xml:space="preserve"><value>Open je het dock met je vinger, dan wordt het zo veel groter. Met de muis blijft het normaal.</value></data>
+  <data name="WhyBadgeUnread" xml:space="preserve"><value>Leest het getal uit de venstertitel, bijvoorbeeld “Postvak IN (3)”. De inhoud wordt niet gelezen.</value></data>
+  <data name="WhyRunningHere" xml:space="preserve"><value>Bij meerdere monitoren toont elk dock dan alleen wat op zijn eigen monitor open is.</value></data>
+  <data name="WhyOpenHere" xml:space="preserve"><value>Nieuwe vensters verschijnen waar je het dock opende, niet waar het programma het laatst was.</value></data>
+  <data name="WhyOrbit" xml:space="preserve"><value>Alleen voor het oog. Zodra je de muis beweegt, staan de pictogrammen stil.</value></data>
+  <data name="WhyRatesCheck" xml:space="preserve"><value>Haalt één keer per dag de koersen van de Europese Centrale Bank op. Zonder rekent de zoekfunctie alleen maten om, geen valuta.</value></data>
+  <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Uit: het dock blijft open tot je het zelf sluit. Handig om bestanden erin te slepen.</value></data>
 </root>

@@ -1779,4 +1779,28 @@
   <data name="ItemControlPanel" xml:space="preserve"><value>Panel de control</value></data>
   <data name="ItemDesktop" xml:space="preserve"><value>Escritorio</value></data>
   <data name="ItemDocuments" xml:space="preserve"><value>Documentos</value></data>
+  <data name="TopicFirst" xml:space="preserve"><value>¿Qué necesitas?</value></data>
+  <data name="WhyShape" xml:space="preserve"><value>El círculo es lo más rápido: todos los iconos están a la misma distancia.</value></data>
+  <data name="WhyCounterRotate" xml:space="preserve"><value>Con varios anillos, uno de cada dos gira al revés. Es solo un efecto visual.</value></data>
+  <data name="WhyIconPack" xml:space="preserve"><value>Redibuja todos los iconos con un mismo estilo. Los programas no cambian.</value></data>
+  <data name="WhyLiveBack" xml:space="preserve"><value>Solo se mueve mientras el dock está abierto. Con batería gasta algo de energía.</value></data>
+  <data name="WhySystemIconStyle" xml:space="preserve"><value>Solo afecta a los iconos que dibuja GirAncora, como Bloquear o Volumen.</value></data>
+  <data name="WhyCheckContrast" xml:space="preserve"><value>Si el fondo es tan claro como el dock, los iconos y el texto reciben un borde.</value></data>
+  <data name="WhyLayer" xml:space="preserve"><value>En primer plano, el dock está sobre todas las ventanas. En el escritorio está debajo, como parte del fondo.</value></data>
+  <data name="WhyOpenAt" xml:space="preserve"><value>«Junto al ratón» ahorra movimientos: el dock aparece justo donde estás.</value></data>
+  <data name="WhyScreenEdge" xml:space="preserve"><value>Lleva el ratón a este borde y el dock se abre sin teclas.</value></data>
+  <data name="WhySwitchToWindow" xml:space="preserve"><value>Si el programa ya está abierto, su ventana pasa al frente. Si no, se inicia otra vez.</value></data>
+  <data name="WhyGroupHover" xml:space="preserve"><value>Ahorra un clic, pero también abre grupos si el ratón se detiene ahí un momento.</value></data>
+  <data name="WhyOpenLinks" xml:space="preserve"><value>Permite que otros programas y webs muestren el dock. Antes de que un enlace inicie algo, se te pregunta.</value></data>
+  <data name="WhyDockLocked" xml:space="preserve"><value>Los iconos ya no se pueden arrastrar, eliminar ni añadir. Iniciar sigue funcionando.</value></data>
+  <data name="WhyFlickLaunch" xml:space="preserve"><value>Pulsa el botón derecho en el centro, arrastra hasta un icono y suelta. Con práctica sale sin mirar.</value></data>
+  <data name="WhyDwellClick" xml:space="preserve"><value>Hace clic solo cuando el ratón se detiene en un icono. 10 es un segundo. Ayuda si hacer clic resulta difícil.</value></data>
+  <data name="WhyKeepOnScreen" xml:space="preserve"><value>Si abres el dock cerca del borde, se desplaza lo justo para que no se corte ningún icono.</value></data>
+  <data name="WhyTouchPercent" xml:space="preserve"><value>Si abres el dock con el dedo, crece hasta este tamaño. Con el ratón sigue normal.</value></data>
+  <data name="WhyBadgeUnread" xml:space="preserve"><value>Lee el número del título de la ventana, por ejemplo «Bandeja de entrada (3)». No se lee el contenido.</value></data>
+  <data name="WhyRunningHere" xml:space="preserve"><value>Con varios monitores, cada dock muestra solo lo que está abierto en su monitor.</value></data>
+  <data name="WhyOpenHere" xml:space="preserve"><value>Las ventanas nuevas aparecen donde abriste el dock, no donde estaba el programa la última vez.</value></data>
+  <data name="WhyOrbit" xml:space="preserve"><value>Solo es un efecto visual. En cuanto mueves el ratón, los iconos se detienen.</value></data>
+  <data name="WhyRatesCheck" xml:space="preserve"><value>Descarga una vez al día los tipos del Banco Central Europeo. Sin ello, la búsqueda solo convierte medidas, no monedas.</value></data>
+  <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Desactivado: el dock sigue abierto hasta que lo cierres. Práctico para arrastrar archivos.</value></data>
 </root>

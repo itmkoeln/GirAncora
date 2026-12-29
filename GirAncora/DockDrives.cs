@@ -247,13 +247,13 @@ namespace GirAncora
         }
 
         /// <summary>Einmal nach Einrichtung oder Update: neu die Liste der Funktionen, nach einem Update die Tour durch die neuen Themen.</summary>
-        public void AskFeatures() { AskFeatures(!string.IsNullOrEmpty(Local.FeaturesSeen)); }
-        internal void AskFeatures(bool tour)
+        public void AskFeatures() { bool first = string.IsNullOrEmpty(Local.FeaturesSeen); AskFeatures(!first || Features.Optional.Any(f => Features.IsOff(S, f)), first); }
+        internal void AskFeatures(bool tour, bool first = false)
         {
             bool ok = false;
             RunDialog(() =>
             {
-                using (Form form = tour ? new ThemeTour(_config) : new FeaturesForm(_config))
+                using (Form form = tour ? new ThemeTour(_config, first) : new FeaturesForm(_config))
                 {
                     form.Load += (s, e) => PlaceBeside(form);
                     ok = form.ShowDialog(Visible ? this : null) == DialogResult.OK;

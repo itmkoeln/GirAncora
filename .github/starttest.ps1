@@ -189,7 +189,8 @@ Pruefen 'start-0-einrichtung'
 Fenster (Text $windows 'SetupTitle') | Out-Null
 if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostart ist schon vor der Antwort eingeschaltet.' }
 Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'start-0-tour'; InsLog 'start-0-tour'; Fenster (Text $windows 'TourTitle') | Out-Null; Tippen '{ENTER}{ENTER}{ENTER}{ENTER}'; Bild 'start-0-tour-ende'; Tippen '{ENTER}'
-Pruefen 'start-0-funktionen'; InsLog 'start-0-funktionen'; Fenster (Text $windows 'FeaturesTitle') | Out-Null; Tippen '{ENTER}'
+Pruefen 'start-0-funktionen'; InsLog 'start-0-funktionen'; Fenster (Text $windows 'TopicFirst') | Out-Null; 1..13 | ForEach-Object { [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep -Milliseconds 700 }; Start-Sleep 2
+if ((Get-Content (Join-Path $daten 'GirAncora.xml') -Raw) -notmatch '<FeaturesOff>[^<]*Safety') { Mangel 'Das Dock startet beim ersten Mal nicht schlank.' }
 $antworten = Get-Content (Join-Path $lokal 'Local.xml') -Raw
 if ($antworten -notmatch '<FeaturesSeen>1.55' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
 $sicherung = [regex]::Match($antworten, '<BackupFolder>(.+?)</BackupFolder>').Groups[1].Value
@@ -375,6 +376,7 @@ if ($app) {
     Get-Process msinfo32 | Stop-Process -Force; Start-Sleep 1
     [Test.Maus]::SetCursorPos($mitteX, $mitteY) | Out-Null; Start-Sleep -Milliseconds 400
     [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2; Pruefen 'suche-4-angeheftet'
+    foreach ($i in 1..16) { if ((Get-Content $datei -Raw) -match 'msinfo32') { break }; Start-Sleep -Milliseconds 500 }
     if ((Get-Content $datei -Raw) -notmatch 'msinfo32') { Mangel "'$app' wurde nach dem Klick auf die Mitte nicht angeheftet." }
     Write-Host "OK: Suche startet '$app' und heftet es an"
 }
@@ -1287,6 +1289,14 @@ Starten; Hier | Out-Null; Druecken 'MailDraft'; Start-Sleep 2; $n = Hier; Write-
 if (-not ($n -match 'fin') -or (Test-Path (Join-Path $lokal 'Local.xml.defekt'))) { Mangel 'Ein Steuerzeichen macht die gespeicherten Angaben unlesbar.' }
 Beenden
 
+# Virenscanner oder Cloud-Ordner halten die Dock-Datei beim Anmelden kurz fest: warten, nicht als beschädigt behandeln
+Remove-Item (Join-Path $daten '*.defekt') -Force -ErrorAction Ignore; Lokal ''
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Gesperrte Datei"><Target>Timer</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+$fest = [IO.File]::Open($datei, 'Open', 'Read', 'None')
+$prozess = Start-Process (Resolve-Path $Exe) -PassThru; Start-Sleep -Milliseconds 1800; $fest.Dispose(); Start-Sleep 8; $n = Hier; Write-Host "Gesperrt: $($n -join ' | ')"
+if ($n -notcontains 'Gesperrte Datei' -or (Get-ChildItem $daten -Filter '*.defekt')) { Mangel 'Eine kurz gesperrte Dock-Datei wird für beschädigt gehalten.' } else { Write-Host 'OK: gesperrte Datei' }
+Beenden
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }
@@ -1467,7 +1477,7 @@ if ($maengel) { throw "$($maengel.Count) Mängel: $($maengel -join ' | ')" }
 foreach ($sprache in 'de', 'en', 'it', 'es', 'pt', 'tr', 'fr', 'nl', 'sv', 'da', 'no', 'pl', 'uk', 'ksh') {
     Set-Content (Join-Path $daten 'GirAncora.xml') "<GirAncora><Settings><Language>$sprache</Language></Settings></GirAncora>" -Encoding utf8
     Starten
-    Menue 0; Pruefen "$sprache-1-app-liste"
+    Menue 0; foreach ($i in 1..10) { if ([Test.Maus]::FindWindow([NullString]::Value, (Text $sprache 'AddApp')) -ne [IntPtr]::Zero) { break }; Start-Sleep -Milliseconds 500; if ($i -eq 10) { Write-Host 'Menü ein zweites Mal'; Zu; Menue 0 } }; Pruefen "$sprache-1-app-liste"
     $apps = [Test.Maus]::Listeneintraege((Fenster (Text $sprache 'AddApp')))
     if ($apps -lt 1) { throw 'Die Liste der installierten Apps ist leer.' }
     Zu

@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.56.0 (2026-12-29, intern)
+
+- Erster Start mit schlankem Dock: Zusätzliche Themen sind aus, eine kurze Tour fragt, was du brauchst. Wer GirAncora schon nutzt, behält alles / First start with a lean dock: extra topics are off, a short tour asks what you need. Existing users keep everything
+- Fragezeichen hinter Einstellungen, die sich nicht von selbst erklären; auch für Bildschirmleser / Question marks behind settings that do not explain themselves; also for screen readers
+- Zusätzliche Prüfung vor jeder Version: kurz gesperrte Dock-Datei beim Start / Additional check before every version: briefly locked dock file at startup
+
 ## 1.55.4 (2026-12-29)
 
 - Zweites, vollständiges Audit des gesamten Codes vor der Veröffentlichung / Second, complete audit of the whole code before release

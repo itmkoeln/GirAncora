@@ -1779,4 +1779,28 @@
   <data name="ItemControlPanel" xml:space="preserve"><value>Denetim Masası</value></data>
   <data name="ItemDesktop" xml:space="preserve"><value>Masaüstü</value></data>
   <data name="ItemDocuments" xml:space="preserve"><value>Belgeler</value></data>
+  <data name="TopicFirst" xml:space="preserve"><value>Neye ihtiyacın var?</value></data>
+  <data name="WhyShape" xml:space="preserve"><value>En hızlısı dairedir: tüm simgeler aynı uzaklıktadır.</value></data>
+  <data name="WhyCounterRotate" xml:space="preserve"><value>Birden çok halkada her ikincisi ters yönde döner. Yalnızca görsel bir etkidir.</value></data>
+  <data name="WhyIconPack" xml:space="preserve"><value>Tüm simgeleri ortak bir tarzda yeniden çizer. Programlar değişmez.</value></data>
+  <data name="WhyLiveBack" xml:space="preserve"><value>Yalnızca dock açıkken hareket eder. Pilde biraz enerji harcar.</value></data>
+  <data name="WhySystemIconStyle" xml:space="preserve"><value>Yalnızca GirAncora’nın çizdiği simgeleri etkiler, örneğin Kilitle veya Ses.</value></data>
+  <data name="WhyCheckContrast" xml:space="preserve"><value>Arka plan dock kadar parlaksa simgeler ve yazılar kenar çizgisi alır.</value></data>
+  <data name="WhyLayer" xml:space="preserve"><value>Önde, dock tüm pencerelerin üstündedir. Masaüstünde ise arka planın parçası gibi altta kalır.</value></data>
+  <data name="WhyOpenAt" xml:space="preserve"><value>“Farede” seçeneği yol kazandırır: dock tam bulunduğun yerde açılır.</value></data>
+  <data name="WhyScreenEdge" xml:space="preserve"><value>Fareyi bu kenara götür, dock tuşsuz açılır.</value></data>
+  <data name="WhySwitchToWindow" xml:space="preserve"><value>Program zaten çalışıyorsa penceresi öne gelir. Aksi halde ikinci kez başlar.</value></data>
+  <data name="WhyGroupHover" xml:space="preserve"><value>Bir tıklama kazandırır, ama fare orada kısa süre dursa da grupları açar.</value></data>
+  <data name="WhyOpenLinks" xml:space="preserve"><value>Diğer programlar ve siteler dock’u gösterebilir. Bir bağlantı bir şey başlatmadan önce sana sorulur.</value></data>
+  <data name="WhyDockLocked" xml:space="preserve"><value>Simgeler artık sürüklenemez, silinemez veya eklenemez. Başlatma çalışmaya devam eder.</value></data>
+  <data name="WhyFlickLaunch" xml:space="preserve"><value>Ortada sağ tuşa bas, simgeye sürükle, bırak. Alışınca bakmadan yapılır.</value></data>
+  <data name="WhyDwellClick" xml:space="preserve"><value>Fare simgenin üzerinde durunca kendiliğinden tıklar. 10 bir saniyedir. Tıklamakta zorlananlara yardımcı olur.</value></data>
+  <data name="WhyKeepOnScreen" xml:space="preserve"><value>Dock’u kenara yakın açarsan, hiçbir simge kesilmeyecek kadar içeri kayar.</value></data>
+  <data name="WhyTouchPercent" xml:space="preserve"><value>Dock’u parmakla açarsan bu kadar büyür. Fareyle normal kalır.</value></data>
+  <data name="WhyBadgeUnread" xml:space="preserve"><value>Sayıyı pencere başlığından okur, örneğin “Gelen Kutusu (3)”. İçerikler okunmaz.</value></data>
+  <data name="WhyRunningHere" xml:space="preserve"><value>Birden çok monitörde her dock yalnızca kendi monitöründe açık olanı gösterir.</value></data>
+  <data name="WhyOpenHere" xml:space="preserve"><value>Yeni pencereler programın son yerinde değil, dock’u açtığın yerde görünür.</value></data>
+  <data name="WhyOrbit" xml:space="preserve"><value>Yalnızca görsel. Fareyi oynattığın anda simgeler durur.</value></data>
+  <data name="WhyRatesCheck" xml:space="preserve"><value>Avrupa Merkez Bankası kurlarını günde bir kez indirir. Bu olmadan arama yalnızca ölçüleri çevirir, para birimlerini değil.</value></data>
+  <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Kapalı: dock sen kapatana kadar açık kalır. Dosya sürüklemek için kullanışlıdır.</value></data>
 </root>

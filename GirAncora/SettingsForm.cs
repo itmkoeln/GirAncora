@@ -679,12 +679,13 @@ namespace GirAncora
 
         private readonly Label _managed = new Label { Text = L.T("Managed"), AutoSize = true, Tag = "hinweis", Visible = false, Margin = new Padding(3, 10, 20, 3) };
 
-        private static Label Row(TableLayoutPanel t, string caption, Control input)
+        private Label Row(TableLayoutPanel t, string caption, Control input)
         {
             Label label = Dialogs.Caption(caption);
             t.Controls.Add(label, 0, t.RowCount);
             t.Controls.Add(input, 1, t.RowCount);
             t.RowCount++;
+            Explain(label, input);
             return label;
         }
 
@@ -708,7 +709,7 @@ namespace GirAncora
         {
             var box = new Toggle { Text = caption, Checked = value, AutoSize = true };
             bool shown = Allow(name, box);
-            if (shown) Wide(t, box);
+            if (shown) { Wide(t, box); Explain(box, box); }
             CanReset(name, box, v => box.Checked = (bool)v);
             if (shown) Register(name, caption, box, null, () => box.Checked);
             _apply.Add(() => set(box.Checked));

@@ -1779,4 +1779,28 @@
   <data name="ItemControlPanel" xml:space="preserve"><value>Systemstüürung</value></data>
   <data name="ItemDesktop" xml:space="preserve"><value>Desktop</value></data>
   <data name="ItemDocuments" xml:space="preserve"><value>Dokumente</value></data>
+  <data name="TopicFirst" xml:space="preserve"><value>Wat bruchs do?</value></data>
+  <data name="WhyShape" xml:space="preserve"><value>Ne Kreis es et flöckste: All Symbole sin jlich wick fott.</value></data>
+  <data name="WhyCounterRotate" xml:space="preserve"><value>Bei mih Ringe driht sich jede zweite andersröm. Dat es nor för et Uussinn.</value></data>
+  <data name="WhyIconPack" xml:space="preserve"><value>Molt all Symbole neu en einem Stil. De Projramme blieve, wie se sin.</value></data>
+  <data name="WhyLiveBack" xml:space="preserve"><value>Beweech sich nor, sulang et Dock op es. Om Akku koss et jet Strom.</value></data>
+  <data name="WhySystemIconStyle" xml:space="preserve"><value>Jilt nor för Symbole, die GirAncora selver molt, wie Sperre oder Lautstärke.</value></data>
+  <data name="WhyCheckContrast" xml:space="preserve"><value>Es de Hingerjrund su hell wie et Dock, krijje Symbole un Schreff ene Rand.</value></data>
+  <data name="WhyLayer" xml:space="preserve"><value>Vürre litt et Dock üvver all Finstere. Om Desktop litt et drunger, wie e Stöck vum Hingerjrund.</value></data>
+  <data name="WhyOpenAt" xml:space="preserve"><value>„An der Muus“ spart Wääch: Et Dock kütt jenau do, wo do jrad bes.</value></data>
+  <data name="WhyScreenEdge" xml:space="preserve"><value>Fahr met der Muus an dä Rand, un et Dock jeit op, ohne Tast.</value></data>
+  <data name="WhySwitchToWindow" xml:space="preserve"><value>Läuf dat Projramm ald, kütt sing Finster noh vürre. Söns weed et noch ens jestart.</value></data>
+  <data name="WhyGroupHover" xml:space="preserve"><value>Spart ene Klick, määt Jruppe ävver och op, wann de Muus nor koot do lijje bliev.</value></data>
+  <data name="WhyOpenLinks" xml:space="preserve"><value>Ander Projramme un Websigge künne domet et Dock zeije. Ih ne Link jet start, weesch do jefroch.</value></data>
+  <data name="WhyDockLocked" xml:space="preserve"><value>Symbole kann mer dann nit mih trecke, fottschmieße oder neu drop däue. Starte jeit wigger.</value></data>
+  <data name="WhyFlickLaunch" xml:space="preserve"><value>Räächs en der Medde dröcke, nohm Symbol trecke, losslooße. Met jet Übung jeit dat ohne Hinluure.</value></data>
+  <data name="WhyDwellClick" xml:space="preserve"><value>Klick vun selver, wann de Muus op enem Symbol lit. 10 es ein Sekund. Hilf, wann et Klicke schwer fällt.</value></data>
+  <data name="WhyKeepOnScreen" xml:space="preserve"><value>Mähs do et Dock noh am Rand op, rötsch et su wick eren, dat kei Symbol avjeschnedde es.</value></data>
+  <data name="WhyTouchPercent" xml:space="preserve"><value>Mähs do et Dock met dem Finger op, weed et su vill jrößer. Met der Muus bliev et normal.</value></data>
+  <data name="WhyBadgeUnread" xml:space="preserve"><value>Liss de Zahl us dem Titel vum Finster, zem Beispill „Posteingang (3)“. Dä Enhald weed nit jelesse.</value></data>
+  <data name="WhyRunningHere" xml:space="preserve"><value>Bei mih Monitore zeich jedes Dock dann nor, wat op singem Monitor op es.</value></data>
+  <data name="WhyOpenHere" xml:space="preserve"><value>Neu Finstere kumme do, wo do et Dock opjemaat häs, nit do, wo dat Projramm zoletz wor.</value></data>
+  <data name="WhyOrbit" xml:space="preserve"><value>Nor för et Uussinn. Wann do de Muus beweechs, stonn de Symbole still.</value></data>
+  <data name="WhyRatesCheck" xml:space="preserve"><value>Hollt eimol am Dach de Kurse vun der Europäische Zentralbank. Ohne dat rechnet de Söök nor Moße öm, kei Währunge.</value></data>
+  <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Us: Et Dock bliev op, bes do et selver zomähs. Praktesch, för Dateie erenzotrecke.</value></data>
 </root>

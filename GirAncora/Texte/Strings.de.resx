@@ -1779,4 +1779,28 @@
   <data name="ItemControlPanel" xml:space="preserve"><value>Systemsteuerung</value></data>
   <data name="ItemDesktop" xml:space="preserve"><value>Desktop</value></data>
   <data name="ItemDocuments" xml:space="preserve"><value>Dokumente</value></data>
+  <data name="TopicFirst" xml:space="preserve"><value>Was brauchst du?</value></data>
+  <data name="WhyShape" xml:space="preserve"><value>Kreis ist am schnellsten: Alle Symbole sind gleich weit weg.</value></data>
+  <data name="WhyCounterRotate" xml:space="preserve"><value>Bei mehreren Ringen dreht sich jeder zweite andersherum. Das ist nur Optik.</value></data>
+  <data name="WhyIconPack" xml:space="preserve"><value>Zeichnet alle Symbole in einem einheitlichen Stil neu. Die Programme bleiben unverändert.</value></data>
+  <data name="WhyLiveBack" xml:space="preserve"><value>Bewegt sich nur, solange das Dock offen ist. Auf Akku kostet es etwas Strom.</value></data>
+  <data name="WhySystemIconStyle" xml:space="preserve"><value>Betrifft nur die Symbole, die GirAncora selbst zeichnet, etwa Sperren oder Lautstärke.</value></data>
+  <data name="WhyCheckContrast" xml:space="preserve"><value>Ist der Hintergrund ähnlich hell wie das Dock, bekommen Symbole und Schrift einen Rand.</value></data>
+  <data name="WhyLayer" xml:space="preserve"><value>Im Vordergrund liegt das Dock über allen Fenstern. Auf dem Desktop liegt es darunter, wie ein Teil des Hintergrunds.</value></data>
+  <data name="WhyOpenAt" xml:space="preserve"><value>„An der Maus“ spart Wege: Das Dock erscheint genau dort, wo du gerade bist.</value></data>
+  <data name="WhyScreenEdge" xml:space="preserve"><value>Fahre mit der Maus an diesen Rand, und das Dock öffnet sich ohne Taste.</value></data>
+  <data name="WhySwitchToWindow" xml:space="preserve"><value>Läuft das Programm schon, kommt sein Fenster nach vorn. Sonst startet es ein zweites Mal.</value></data>
+  <data name="WhyGroupHover" xml:space="preserve"><value>Spart einen Klick, öffnet Gruppen aber auch, wenn die Maus nur kurz dort liegen bleibt.</value></data>
+  <data name="WhyOpenLinks" xml:space="preserve"><value>Andere Programme und Webseiten können damit das Dock zeigen. Bevor ein Link etwas startet, wirst du gefragt.</value></data>
+  <data name="WhyDockLocked" xml:space="preserve"><value>Symbole lassen sich dann nicht mehr ziehen, löschen oder neu ablegen. Starten geht weiter.</value></data>
+  <data name="WhyFlickLaunch" xml:space="preserve"><value>Rechts in der Mitte drücken, zum Symbol ziehen, loslassen. Mit Übung geht das ohne Hinsehen.</value></data>
+  <data name="WhyDwellClick" xml:space="preserve"><value>Klickt von selbst, wenn die Maus auf einem Symbol ruht. 10 bedeutet eine Sekunde. Hilft, wenn Klicken schwerfällt.</value></data>
+  <data name="WhyKeepOnScreen" xml:space="preserve"><value>Öffnest du das Dock nah am Rand, rückt es so weit herein, dass kein Symbol abgeschnitten ist.</value></data>
+  <data name="WhyTouchPercent" xml:space="preserve"><value>Öffnest du das Dock mit dem Finger, wird es so viel größer. Mit der Maus bleibt es normal.</value></data>
+  <data name="WhyBadgeUnread" xml:space="preserve"><value>Liest die Zahl aus dem Fenstertitel, zum Beispiel „Posteingang (3)“. Inhalte werden nicht gelesen.</value></data>
+  <data name="WhyRunningHere" xml:space="preserve"><value>Bei mehreren Monitoren zeigt jedes Dock dann nur, was auf seinem Monitor offen ist.</value></data>
+  <data name="WhyOpenHere" xml:space="preserve"><value>Neue Fenster erscheinen dort, wo du das Dock geöffnet hast, nicht dort, wo das Programm zuletzt war.</value></data>
+  <data name="WhyOrbit" xml:space="preserve"><value>Nur Optik. Sobald du die Maus bewegst, stehen die Symbole still.</value></data>
+  <data name="WhyRatesCheck" xml:space="preserve"><value>Lädt einmal am Tag die Kurse der Europäischen Zentralbank. Ohne das rechnet die Suche nur Maße um, keine Währungen.</value></data>
+  <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Aus: Das Dock bleibt offen, bis du es selbst schließt. Praktisch zum Hineinziehen von Dateien.</value></data>
 </root>

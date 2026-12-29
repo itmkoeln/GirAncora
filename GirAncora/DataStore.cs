@@ -73,7 +73,8 @@ namespace GirAncora
             if (firstRun)
             {
                 var fresh = new DockConfig();
-                if (Policy.Current.StartDock != null) fresh.Root.Children = Policy.Current.StartDock.Copy().Children; else DefaultItems.Fill(fresh.Root);
+                if (Policy.Current.StartDock != null) fresh.Root.Children = Policy.Current.StartDock.Copy().Children;
+                else { DefaultItems.Fill(fresh.Root); foreach (string f in Features.Optional) Features.Set(fresh.Settings, f, false); } // schlank anfangen, den Rest zeigt die Tour nach Themen
                 return fresh;
             }
 

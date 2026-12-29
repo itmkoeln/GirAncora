@@ -1779,4 +1779,28 @@
   <data name="ItemControlPanel" xml:space="preserve"><value>Panneau de configuration</value></data>
   <data name="ItemDesktop" xml:space="preserve"><value>Bureau</value></data>
   <data name="ItemDocuments" xml:space="preserve"><value>Documents</value></data>
+  <data name="TopicFirst" xml:space="preserve"><value>De quoi avez-vous besoin ?</value></data>
+  <data name="WhyShape" xml:space="preserve"><value>Le cercle est le plus rapide : toutes les icônes sont à la même distance.</value></data>
+  <data name="WhyCounterRotate" xml:space="preserve"><value>Avec plusieurs anneaux, un sur deux tourne dans l’autre sens. C’est purement visuel.</value></data>
+  <data name="WhyIconPack" xml:space="preserve"><value>Redessine toutes les icônes dans un même style. Les programmes ne changent pas.</value></data>
+  <data name="WhyLiveBack" xml:space="preserve"><value>Ne bouge que lorsque le dock est ouvert. Sur batterie, consomme un peu d’énergie.</value></data>
+  <data name="WhySystemIconStyle" xml:space="preserve"><value>Ne concerne que les icônes dessinées par GirAncora, comme Verrouiller ou Volume.</value></data>
+  <data name="WhyCheckContrast" xml:space="preserve"><value>Si le fond est aussi clair que le dock, les icônes et le texte reçoivent un contour.</value></data>
+  <data name="WhyLayer" xml:space="preserve"><value>Au premier plan, le dock est au-dessus de toutes les fenêtres. Sur le bureau, il est dessous, comme une partie du fond.</value></data>
+  <data name="WhyOpenAt" xml:space="preserve"><value>« Près de la souris » évite des déplacements : le dock apparaît là où vous êtes.</value></data>
+  <data name="WhyScreenEdge" xml:space="preserve"><value>Amenez la souris sur ce bord et le dock s’ouvre sans touche.</value></data>
+  <data name="WhySwitchToWindow" xml:space="preserve"><value>Si le programme est déjà ouvert, sa fenêtre passe devant. Sinon, il démarre une seconde fois.</value></data>
+  <data name="WhyGroupHover" xml:space="preserve"><value>Évite un clic, mais ouvre aussi les groupes si la souris s’y arrête un instant.</value></data>
+  <data name="WhyOpenLinks" xml:space="preserve"><value>Permet à d’autres programmes et sites d’afficher le dock. Une confirmation vous est demandée avant tout lancement.</value></data>
+  <data name="WhyDockLocked" xml:space="preserve"><value>Les icônes ne peuvent plus être déplacées, supprimées ni ajoutées. Le lancement reste possible.</value></data>
+  <data name="WhyFlickLaunch" xml:space="preserve"><value>Appuyez à droite au centre, glissez vers une icône, relâchez. Avec l’habitude, on y arrive sans regarder.</value></data>
+  <data name="WhyDwellClick" xml:space="preserve"><value>Clique tout seul quand la souris reste sur une icône. 10 correspond à une seconde. Utile si cliquer est difficile.</value></data>
+  <data name="WhyKeepOnScreen" xml:space="preserve"><value>Si vous ouvrez le dock près d’un bord, il se décale pour qu’aucune icône ne soit coupée.</value></data>
+  <data name="WhyTouchPercent" xml:space="preserve"><value>Si vous ouvrez le dock au doigt, il s’agrandit d’autant. À la souris, il reste normal.</value></data>
+  <data name="WhyBadgeUnread" xml:space="preserve"><value>Lit le nombre dans le titre de la fenêtre, par exemple « Boîte de réception (3) ». Le contenu n’est pas lu.</value></data>
+  <data name="WhyRunningHere" xml:space="preserve"><value>Avec plusieurs écrans, chaque dock ne montre que ce qui est ouvert sur le sien.</value></data>
+  <data name="WhyOpenHere" xml:space="preserve"><value>Les nouvelles fenêtres apparaissent là où vous avez ouvert le dock, pas là où était le programme.</value></data>
+  <data name="WhyOrbit" xml:space="preserve"><value>Purement visuel. Dès que vous bougez la souris, les icônes s’arrêtent.</value></data>
+  <data name="WhyRatesCheck" xml:space="preserve"><value>Charge une fois par jour les taux de la Banque centrale européenne. Sans cela, la recherche ne convertit que les mesures.</value></data>
+  <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Désactivé : le dock reste ouvert jusqu’à ce que vous le fermiez. Pratique pour y glisser des fichiers.</value></data>
 </root>

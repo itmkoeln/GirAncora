@@ -1779,4 +1779,28 @@
   <data name="ItemControlPanel" xml:space="preserve"><value>Kontrolpanel</value></data>
   <data name="ItemDesktop" xml:space="preserve"><value>Skrivebord</value></data>
   <data name="ItemDocuments" xml:space="preserve"><value>Dokumenter</value></data>
+  <data name="TopicFirst" xml:space="preserve"><value>Hvad har du brug for?</value></data>
+  <data name="WhyShape" xml:space="preserve"><value>En cirkel er hurtigst: alle ikoner er lige langt væk.</value></data>
+  <data name="WhyCounterRotate" xml:space="preserve"><value>Med flere ringe drejer hver anden modsat. Det er kun for udseendet.</value></data>
+  <data name="WhyIconPack" xml:space="preserve"><value>Tegner alle ikoner om i én fælles stil. Selve programmerne ændres ikke.</value></data>
+  <data name="WhyLiveBack" xml:space="preserve"><value>Bevæger sig kun, mens docken er åben. På batteri bruger det lidt strøm.</value></data>
+  <data name="WhySystemIconStyle" xml:space="preserve"><value>Gælder kun ikoner, som GirAncora selv tegner, f.eks. Lås eller Lydstyrke.</value></data>
+  <data name="WhyCheckContrast" xml:space="preserve"><value>Er baggrunden omtrent lige så lys som docken, får ikoner og tekst en kant.</value></data>
+  <data name="WhyLayer" xml:space="preserve"><value>Forrest ligger docken over alle vinduer. På skrivebordet ligger den under, som en del af baggrunden.</value></data>
+  <data name="WhyOpenAt" xml:space="preserve"><value>»Ved musen« sparer bevægelse: docken vises lige dér, hvor du er.</value></data>
+  <data name="WhyScreenEdge" xml:space="preserve"><value>Før musen til denne kant, så åbner docken uden en tast.</value></data>
+  <data name="WhySwitchToWindow" xml:space="preserve"><value>Kører programmet allerede, kommer vinduet frem. Ellers starter det en gang til.</value></data>
+  <data name="WhyGroupHover" xml:space="preserve"><value>Sparer et klik, men åbner også grupper, når musen blot hviler der kort.</value></data>
+  <data name="WhyOpenLinks" xml:space="preserve"><value>Lader andre programmer og websteder vise docken. Du bliver spurgt, før et link starter noget.</value></data>
+  <data name="WhyDockLocked" xml:space="preserve"><value>Ikoner kan så ikke længere trækkes, slettes eller tilføjes. Start virker stadig.</value></data>
+  <data name="WhyFlickLaunch" xml:space="preserve"><value>Tryk højre i midten, træk til et ikon, slip. Med øvelse kan det gøres uden at kigge.</value></data>
+  <data name="WhyDwellClick" xml:space="preserve"><value>Klikker af sig selv, når musen hviler på et ikon. 10 er ét sekund. Hjælper, hvis det er svært at klikke.</value></data>
+  <data name="WhyKeepOnScreen" xml:space="preserve"><value>Åbner du docken tæt på kanten, rykker den ind, så intet ikon skæres af.</value></data>
+  <data name="WhyTouchPercent" xml:space="preserve"><value>Åbner du docken med fingeren, bliver den så meget større. Med musen er den normal.</value></data>
+  <data name="WhyBadgeUnread" xml:space="preserve"><value>Læser tallet i vinduets titel, f.eks. »Indbakke (3)«. Indholdet læses ikke.</value></data>
+  <data name="WhyRunningHere" xml:space="preserve"><value>Med flere skærme viser hver dock kun det, der er åbent på dens egen skærm.</value></data>
+  <data name="WhyOpenHere" xml:space="preserve"><value>Nye vinduer vises dér, hvor du åbnede docken, ikke hvor programmet var sidst.</value></data>
+  <data name="WhyOrbit" xml:space="preserve"><value>Kun for udseendet. Så snart du bevæger musen, står ikonerne stille.</value></data>
+  <data name="WhyRatesCheck" xml:space="preserve"><value>Henter Den Europæiske Centralbanks kurser én gang om dagen. Uden det omregner søgningen kun mål, ikke valuta.</value></data>
+  <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Fra: docken forbliver åben, til du selv lukker den. Praktisk, når du vil trække filer ind.</value></data>
 </root>

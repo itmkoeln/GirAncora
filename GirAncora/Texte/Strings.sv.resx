@@ -1779,4 +1779,28 @@
   <data name="ItemControlPanel" xml:space="preserve"><value>Kontrollpanelen</value></data>
   <data name="ItemDesktop" xml:space="preserve"><value>Skrivbord</value></data>
   <data name="ItemDocuments" xml:space="preserve"><value>Dokument</value></data>
+  <data name="TopicFirst" xml:space="preserve"><value>Vad behöver du?</value></data>
+  <data name="WhyShape" xml:space="preserve"><value>En cirkel är snabbast: alla ikoner är lika långt bort.</value></data>
+  <data name="WhyCounterRotate" xml:space="preserve"><value>Med flera ringar snurrar varannan åt andra hållet. Det är bara för utseendet.</value></data>
+  <data name="WhyIconPack" xml:space="preserve"><value>Ritar om alla ikoner i en gemensam stil. Själva programmen ändras inte.</value></data>
+  <data name="WhyLiveBack" xml:space="preserve"><value>Rör sig bara medan dockan är öppen. På batteri drar det lite ström.</value></data>
+  <data name="WhySystemIconStyle" xml:space="preserve"><value>Gäller bara ikoner som GirAncora ritar själv, till exempel Lås eller Volym.</value></data>
+  <data name="WhyCheckContrast" xml:space="preserve"><value>Om bakgrunden är ungefär lika ljus som dockan får ikoner och text en kant.</value></data>
+  <data name="WhyLayer" xml:space="preserve"><value>Längst fram ligger dockan över alla fönster. På skrivbordet ligger den under, som en del av bakgrunden.</value></data>
+  <data name="WhyOpenAt" xml:space="preserve"><value>”Vid musen” sparar rörelse: dockan visas precis där du är.</value></data>
+  <data name="WhyScreenEdge" xml:space="preserve"><value>För musen till den här kanten så öppnas dockan utan tangent.</value></data>
+  <data name="WhySwitchToWindow" xml:space="preserve"><value>Om programmet redan körs kommer fönstret fram. Annars startas det en gång till.</value></data>
+  <data name="WhyGroupHover" xml:space="preserve"><value>Sparar ett klick, men öppnar även grupper när musen bara vilar där en stund.</value></data>
+  <data name="WhyOpenLinks" xml:space="preserve"><value>Låter andra program och webbplatser visa dockan. Du tillfrågas innan en länk startar något.</value></data>
+  <data name="WhyDockLocked" xml:space="preserve"><value>Ikoner kan då inte längre dras, tas bort eller läggas till. Det går fortfarande att starta.</value></data>
+  <data name="WhyFlickLaunch" xml:space="preserve"><value>Tryck höger i mitten, dra till en ikon, släpp. Med övning går det utan att titta.</value></data>
+  <data name="WhyDwellClick" xml:space="preserve"><value>Klickar av sig självt när musen vilar på en ikon. 10 är en sekund. Hjälper om det är svårt att klicka.</value></data>
+  <data name="WhyKeepOnScreen" xml:space="preserve"><value>Om du öppnar dockan nära kanten flyttas den in så att ingen ikon skärs av.</value></data>
+  <data name="WhyTouchPercent" xml:space="preserve"><value>Öppnar du dockan med fingret blir den så här mycket större. Med musen är den som vanligt.</value></data>
+  <data name="WhyBadgeUnread" xml:space="preserve"><value>Läser siffran i fönstrets rubrik, till exempel ”Inkorg (3)”. Innehållet läses inte.</value></data>
+  <data name="WhyRunningHere" xml:space="preserve"><value>Med flera skärmar visar varje docka bara det som är öppet på dess egen skärm.</value></data>
+  <data name="WhyOpenHere" xml:space="preserve"><value>Nya fönster visas där du öppnade dockan, inte där programmet var senast.</value></data>
+  <data name="WhyOrbit" xml:space="preserve"><value>Bara för utseendet. Så fort du rör musen står ikonerna stilla.</value></data>
+  <data name="WhyRatesCheck" xml:space="preserve"><value>Hämtar Europeiska centralbankens kurser en gång om dagen. Utan det omvandlar sökningen bara mått, inte valutor.</value></data>
+  <data name="WhyHideOnClickOutside" xml:space="preserve"><value>Av: dockan förblir öppen tills du stänger den. Praktiskt för att dra in filer.</value></data>
 </root>
