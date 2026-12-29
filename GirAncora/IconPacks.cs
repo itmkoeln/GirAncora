@@ -143,13 +143,23 @@ namespace GirAncora
                     case LiveBack.Gradient:
                     {
                         Color one = p.Accent, two = Turn(p.Accent, 60), three = Turn(p.Accent, -70);
+                        // Weiche Verläufe vertragen grobe Bildpunkte: klein gerechnet kostet es ein Viertel.
+                        const float n = 72;
+                        using (var small = new Bitmap(72, 72, PixelFormat.Format32bppPArgb))
+                        {
+                            using (Graphics f = Graphics.FromImage(small))
                         foreach ((Color c, double w, double far) in new[] { (one, t * 0.17, 0.42), (two, t * -0.13 + 2.1, 0.48), (three, t * 0.11 + 4.2, 0.45) })
                             using (var path = new GraphicsPath())
                             {
-                                float x = cx + (float)(Math.Cos(w) * r.Width * far * 0.5), y = cy + (float)(Math.Sin(w * 1.3) * r.Height * far * 0.5);
-                                path.AddEllipse(x - r.Width * 0.5f, y - r.Height * 0.5f, r.Width, r.Height);
-                                using (var brush = new PathGradientBrush(path) { CenterColor = Color.FromArgb(A(p.Dark ? 0.42 : 0.34), c), SurroundColors = new[] { Color.FromArgb(0, c) } }) g.FillPath(brush, path);
+                                float x = n / 2 + (float)(Math.Cos(w) * n * far * 0.5), y = n / 2 + (float)(Math.Sin(w * 1.3) * n * far * 0.5);
+                                path.AddEllipse(x - n * 0.5f, y - n * 0.5f, n, n);
+                                using (var brush = new PathGradientBrush(path) { CenterColor = Color.FromArgb(A(p.Dark ? 0.42 : 0.34), c), SurroundColors = new[] { Color.FromArgb(0, c) } }) f.FillPath(brush, path);
                             }
+                            InterpolationMode before = g.InterpolationMode;
+                            g.InterpolationMode = InterpolationMode.Bilinear;
+                            g.DrawImage(small, r.X - r.Width * 0.03f, r.Y - r.Height * 0.03f, r.Width * 1.06f, r.Height * 1.06f); // die weichen Ränder liegen außerhalb
+                            g.InterpolationMode = before;
+                        }
                         break;
                     }
                     case LiveBack.Stars:
