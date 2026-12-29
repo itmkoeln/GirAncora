@@ -146,6 +146,10 @@ For files there are the **Shelf** (drag files and folders onto it and later drag
 
 **More displays:** **Internet speed** measures your connection, **Screen time** counts what you work with once you turn it on, **Sun and moon** shows moon phase and day length. **Pollen (Germany)** and **Rain radar (Germany)** come from the German weather service, **Exchange rates** from the European Central Bank, **Weather elsewhere** from MET Norway. Each display goes online only when you open it.
 
+**Media:** **Games** lists installed games from Steam, Epic and GOG. **Internet radio** plays stations whose address you enter, **Sleep timer** stops the music after a while, **Voice memo** records with a click. **OBS Studio** switches scenes and starts recording and stream. As a moving background there are **Music visualizer** and **Album cover**.
+
+**More with notes:** The check mark in the header turns the note into a **Checklist**; a click on a box ticks it off. In the **⋯** menu you insert a picture (also with `Ctrl+V`) or tie the note to a program. The dock search finds notes too.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

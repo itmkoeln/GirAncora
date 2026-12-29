@@ -41,6 +41,7 @@ namespace GirAncora
                         }
             }
             if (s.SearchWeb && WebSearch.For(text, s.WebShortcuts) is DockItem web) yield return web;
+            if (!Presenting.On) foreach (Note n in NoteStore.Find(text)) { Note one = n; yield return SearchAction.Item(one.Text.Trim().Split('\n')[0] is string first && first.Length > 40 ? first.Substring(0, 39) + "…" : one.Text.Trim().Split('\n')[0], Helpers.Notes, _ => { NoteStore.Reveal(one); return null; }); }
             if (s.SearchContacts) foreach (DockItem i in Contacts.Find(text)) yield return i;
             if (s.SearchEmoji && text[0] == ':') foreach (DockItem i in Emojis.Find(text.Substring(1))) yield return i;
         }

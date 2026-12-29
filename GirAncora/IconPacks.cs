@@ -216,6 +216,18 @@ namespace GirAncora
                         }
                         break;
                     }
+                    case LiveBack.Music:
+                    {
+                        // 48 Strahlen, die neueste Messung oben, nach beiden Seiten älter
+                        Loudness.Measure();
+                        float inner = Math.Min(r.Width, r.Height) * 0.27f, reach = Math.Min(r.Width, r.Height) * 0.5f - inner;
+                        for (int i = 0; i < 96; i++)
+                        {
+                            float v = Loudness.Back(i < 48 ? i : 95 - i), a = (i / 96f - 0.25f) * (float)Math.PI * 2, x = (float)Math.Cos(a), y = (float)Math.Sin(a), far = inner + reach * (0.06f + 0.94f * v);
+                            using (var pen = new Pen(Color.FromArgb(A(0.25 + 0.5 * v), Turn(p.Accent, v * 80)), Math.Max(1.5f, inner * 0.045f)) { StartCap = LineCap.Round, EndCap = LineCap.Round }) g.DrawLine(pen, cx + x * inner, cy + y * inner, cx + x * far, cy + y * far);
+                        }
+                        break;
+                    }
                 }
             });
         }

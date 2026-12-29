@@ -16,6 +16,9 @@ namespace GirAncora
     public class Note
     {
         public string Text { get; set; } = "";
+        /// <summary>Bild unter dem Text (Dateiname im Ordner Zettelbilder) und Programm, zu dem der Zettel gehört; beides bleibt auf diesem PC.</summary>
+        [XmlAttribute] public string Picture { get; set; }
+        [XmlAttribute] public string Program { get; set; }
         /// <summary>Zeichnung; bleibt auf diesem PC.</summary>
         public string Ink { get; set; }
         [XmlAttribute, System.ComponentModel.DefaultValue(false)] public bool InkOpen { get; set; }

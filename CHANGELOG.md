@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.50.0 (2026-12-29, intern)
+
+- Neu: Spiele, Internetradio, Einschlaf-Timer, Sprachmemo und OBS Studio; Musik im Takt und Albumbild als Hintergrund / New: games, Internet radio, sleep timer, voice memo and OBS Studio; music visualizer and album cover as background
+- Zettel mit Checkliste und Bild, an Programme gebunden, in der Suche zu finden / Notes with checklist and picture, tied to programs, found by the search
+
 ## 1.49.0 (2026-12-29, intern)
 
 - Neue Anzeigen: Internet-Tempo, Bildschirmzeit, Sonne und Mond, Pollenflug, Wechselkurse, Regenradar und Wetter anderer Orte / New displays: Internet speed, screen time, sun and moon, pollen, exchange rates, rain radar and weather elsewhere

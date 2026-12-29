@@ -1208,6 +1208,17 @@ foreach ($h in $werk) {
     Pruefen "anzeige-$h"; InsLog "anzeige-$h"; if ($h -eq 'WeatherPlaces') { $n = Hier; Write-Host "Orte: $($n -join ' | ')"; if (-not ($n -match '°')) { Mangel 'Das Wetter anderer Orte fehlt.' } }; Beenden
 }
 
+# Medien und Checkliste auf dem Zettel
+$werk = 'Games', 'Radio', 'SleepTimer', 'VoiceMemo', 'Obs'
+$neu = (($werk + 'Notes') | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join ''
+Lokal ''; Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language><LiveBack>Music</LiveBack></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$neu</Children></Root></GirAncora>" -Encoding utf8
+foreach ($h in 'Games', 'Radio', 'SleepTimer', 'VoiceMemo') { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 2; $n = Hier; Write-Host "$h`: $($n -join ' | ')"; if ($h -eq 'Radio') { Druecken ($n | Where-Object { $_ -like 'Deutschlandfunk*' } | Select-Object -First 1); Start-Sleep 5; Write-Host "Radio danach: $((Hier) -join ' | ')" }; Pruefen "medien-$h"; InsLog "medien-$h"; Beenden }
+Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 12 | Write-Host
+Remove-Item (Join-Path $lokal 'Notes.xml') -ErrorAction Ignore; Starten; Hier | Out-Null; Druecken 'Notes'; Start-Sleep 1; Tippen 'Milch~Brot~Kaffee'
+$w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'HelperNotes'))); Klick (Knopf $w (Text 'de' 'NoteCheck')); Start-Sleep 1; Bild 'zettel-checkliste'; InsLog 'zettel-checkliste'; Start-Sleep 1; Beenden
+if ((Get-Content (Join-Path $lokal 'Notes.xml') -Raw -Encoding utf8) -notmatch '☐ Milch\s+☐ Brot') { Mangel 'Die Checkliste auf dem Zettel fehlt.' } else { Write-Host 'OK: Checkliste' }
+Remove-Item (Join-Path $lokal 'Notes.xml') -ErrorAction Ignore
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

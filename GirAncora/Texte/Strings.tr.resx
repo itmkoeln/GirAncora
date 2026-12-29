@@ -1523,6 +1523,32 @@
   <data name="WeatherPlaces" xml:space="preserve"><value>Başka yerlerde hava</value></data>
   <data name="WeatherPlacesHint" xml:space="preserve"><value>Her satıra bir yer, örneğin Lizbon. Yaklaşık 1 km’ye yuvarlanan yerler halkayı açınca MET Norway’e gider.</value></data>
   <data name="WeatherPlacesNone" xml:space="preserve"><value>Yerlerin hiçbiri bilinmiyor.</value></data>
+  <data name="FeatureMedia" xml:space="preserve"><value>Medya (oyunlar, radyo, uyku zamanlayıcı, sesli not, OBS)</value></data>
+  <data name="Games" xml:space="preserve"><value>Oyunlar</value></data>
+  <data name="GamesEmpty" xml:space="preserve"><value>Steam, Epic veya GOG oyunu yok.</value></data>
+  <data name="Radio" xml:space="preserve"><value>İnternet radyosu</value></data>
+  <data name="RadioHint" xml:space="preserve"><value>Her satırda ad = istasyon adresi (http veya https, örneğin MP3 akışı).</value></data>
+  <data name="RadioStop" xml:space="preserve"><value>Kapat</value></data>
+  <data name="RadioFailed" xml:space="preserve"><value>İstasyon çalınamıyor.</value></data>
+  <data name="SleepTimer" xml:space="preserve"><value>Uyku zamanlayıcı</value></data>
+  <data name="SleepMinutes" xml:space="preserve"><value>{0} dakika</value></data>
+  <data name="SleepSet" xml:space="preserve"><value>Müzik {0} dakika sonra kapanır</value></data>
+  <data name="VoiceMemo" xml:space="preserve"><value>Sesli not</value></data>
+  <data name="MemoFolder" xml:space="preserve"><value>Sesli notlar</value></data>
+  <data name="MemoOn" xml:space="preserve"><value>Kaydediliyor, tekrar tık kaydeder.</value></data>
+  <data name="MemoFailed" xml:space="preserve"><value>Mikrofon yok veya erişim engelli</value></data>
+  <data name="ObsHint" xml:space="preserve"><value>OBS adresi. OBS’te Araçlar &gt; WebSocket Sunucu Ayarları altında aç.</value></data>
+  <data name="ObsPassword" xml:space="preserve"><value>Sunucu parolası</value></data>
+  <data name="ObsPasswordHint" xml:space="preserve"><value>Bu bilgisayarda şifreli saklanır. “-” siler.</value></data>
+  <data name="ObsEmpty" xml:space="preserve"><value>OBS Studio yanıt vermiyor.</value></data>
+  <data name="ObsRecord" xml:space="preserve"><value>Kayıt</value></data>
+  <data name="ObsStream" xml:space="preserve"><value>Yayın</value></data>
+  <data name="LiveMusic" xml:space="preserve"><value>Müziğin ritmi</value></data>
+  <data name="LiveCover" xml:space="preserve"><value>Albüm kapağı</value></data>
+  <data name="NoteCheck" xml:space="preserve"><value>Kontrol listesi</value></data>
+  <data name="NotePicture" xml:space="preserve"><value>Resim ekle…</value></data>
+  <data name="NotePictureDrop" xml:space="preserve"><value>Resmi kaldır</value></data>
+  <data name="NoteProgram" xml:space="preserve"><value>Yalnızca {0} ile göster</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

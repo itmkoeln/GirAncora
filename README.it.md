@@ -146,6 +146,10 @@ Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali alt
 
 **Altri indicatori:** **Velocità Internet** misura la tua connessione, **Tempo di utilizzo** conta con cosa lavori una volta attivato, **Sole e luna** mostra fase lunare e durata del giorno. **Pollini (Germania)** e **Radar pioggia (Germania)** vengono dal servizio meteo tedesco, **Tassi di cambio** dalla Banca centrale europea, **Meteo di altri luoghi** da MET Norway. Ognuno va in rete solo quando lo apri.
 
+**Media:** **Giochi** elenca i giochi installati di Steam, Epic e GOG. **Radio Internet** riproduce le stazioni di cui inserisci l’indirizzo, **Timer sonno** ferma la musica dopo un po’, **Memo vocale** registra con un clic. **OBS Studio** cambia scena e avvia registrazione e diretta. Come sfondo animato ci sono **Musica a tempo** e **Copertina**.
+
+**Di più con le note:** Il segno di spunta in alto trasforma la nota in **Lista di controllo**; un clic su una casella la spunta. Nel menu **⋯** inserisci un’immagine (anche con `Ctrl+V`) o leghi la nota a un programma. Anche la ricerca del dock trova le note.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

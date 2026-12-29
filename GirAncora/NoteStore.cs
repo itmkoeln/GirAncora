@@ -58,7 +58,24 @@ namespace GirAncora
         }
 
         /// <summary>Beim Vorführen: Zettel nur verdecken, ihr Zustand bleibt.</summary>
-        public static void Cover(bool hide) { foreach (NoteForm f in Open.ToList()) if (f.Visible == hide) f.Visible = !hide; }
+        private static bool _covered;
+        public static void Cover(bool hide) { _covered = hide; foreach (NoteForm f in Open.ToList()) if (f.Visible == hide) f.Visible = !hide; }
+
+        /// <summary>Zettel zu einem Programm: nur zu sehen, wenn es vorn ist. Alle zwei Sekunden.</summary>
+        public static void Follow()
+        {
+            if (_covered || !Open.Any(f => f.Note.Program != null)) return;
+            string front = AppWindows.ForegroundProgram();
+            if (front == null && Form.ActiveForm == null) return; // Desktop, Taskleiste oder das Dock: nichts ändern
+            foreach (NoteForm f in Open.Where(f => f.Note.Program != null).ToList())
+            {
+                bool show = f == Form.ActiveForm || front != null && string.Equals(System.IO.Path.GetFileName(front), f.Note.Program, StringComparison.OrdinalIgnoreCase);
+                if (front != null && f.Visible != show) f.Visible = show;
+            }
+        }
+        /// <summary>Zettel mit diesem Text, für die Suche im Dock.</summary>
+        public static List<Note> Find(string text) { return Features.On(Features.Helpers) && text.Length > 2 ? File_.Notes.Where(n => n.Text.Contains(text, StringComparison.CurrentCultureIgnoreCase)).Take(4).ToList() : new List<Note>(); }
+        public static void Reveal(Note n) { NoteForm f = Open.Find(o => o.Note == n); if (f == null) { File_.Visible = true; ShowAll(false); f = Open.Find(o => o.Note == n); } if (f == null) return; f.Visible = true; Native.ForceForeground(f.Handle); f.Activate(); }
 
         /// <summary>Klick auf das Symbol: alle zeigen, alle verstecken oder den ersten Zettel anlegen.</summary>
         public static void Toggle()
@@ -106,7 +123,7 @@ namespace GirAncora
             SaveSoon();
         }
 
-        public static void Delete(Note note) { Drop(note); File_.Notes.Remove(note); Save(); }
+        public static void Delete(Note note) { NoteForm.Forget(note); Drop(note); File_.Notes.Remove(note); Save(); }
 
         /// <summary>Merkt vor, dass der Zettel am bisherigen Ort verschwinden soll.</summary>
         private static void Drop(Note n)

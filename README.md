@@ -146,6 +146,10 @@ Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später
 
 **Weitere Anzeigen:** **Internet-Tempo** misst deinen Anschluss, **Bildschirmzeit** zählt nach dem Einschalten, womit du arbeitest, **Sonne und Mond** zeigt Mondphase und Tageslänge. **Pollenflug (Deutschland)** und **Regenradar (Deutschland)** kommen vom Deutschen Wetterdienst, **Wechselkurse** von der Europäischen Zentralbank, **Wetter anderer Orte** von MET Norway. Ins Internet geht jede Anzeige nur, wenn du sie öffnest.
 
+**Medien:** **Spiele** listet installierte Spiele aus Steam, Epic und GOG. **Internetradio** spielt Sender, deren Adresse du einträgst, **Einschlaf-Timer** hält die Musik nach einiger Zeit an, **Sprachmemo** nimmt auf Klick auf. **OBS Studio** wechselt Szenen und startet Aufnahme und Stream. Als bewegten Hintergrund gibt es **Musik im Takt** und **Albumbild**.
+
+**Mehr mit Zetteln:** Das Häkchen im Kopf macht aus dem Zettel eine **Checkliste**; ein Klick auf ein Kästchen hakt ab. Im Menü **⋯** fügst du ein Bild ein (auch mit `Strg+V`) oder bindest den Zettel an ein Programm. Die Suche im Dock findet auch Zettel.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

@@ -144,6 +144,10 @@ Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, pui
 
 **D’autres affichages :** **Débit Internet** mesure votre connexion, **Temps d’écran** compte ce que vous utilisez une fois activé, **Soleil et lune** montre la phase de la lune et la durée du jour. **Pollens (Allemagne)** et **Radar de pluie (Allemagne)** viennent du service météo allemand, **Taux de change** de la Banque centrale européenne, **Météo ailleurs** de MET Norway. Chacun ne se connecte qu’à l’ouverture.
 
+**Médias :** **Jeux** liste les jeux installés de Steam, Epic et GOG. **Radio Internet** lit les stations dont vous saisissez l’adresse, **Minuterie de sommeil** arrête la musique après un moment, **Mémo vocal** enregistre d’un clic. **OBS Studio** change de scène et lance enregistrement et diffusion. Comme fond animé, il y a **Au rythme de la musique** et **Pochette**.
+
+**Plus avec les notes :** La coche dans l’en-tête transforme la note en **Liste à cocher** ; un clic sur une case la coche. Dans le menu **⋯**, insérez une image (aussi avec `Ctrl+V`) ou liez la note à un programme. La recherche du dock trouve aussi les notes.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

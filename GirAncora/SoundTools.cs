@@ -149,6 +149,32 @@ namespace GirAncora
             });
         }
 
+        private static IAudioMeterInformation _meter;
+        private static long _meterAt;
+        /// <summary>Pegel des Standardgeräts, 0 bis 1. Nur im UI-Thread.</summary>
+        public static float Peak()
+        {
+            if (_meter == null || Environment.TickCount64 - _meterAt > 5000)
+            {
+                _meterAt = Environment.TickCount64;
+                IAudioMeterInformation old = _meter; _meter = null;
+                Use(all =>
+                {
+                    IMMDevice device = null;
+                    try
+                    {
+                        if (all.GetDefaultAudioEndpoint(0, 1, out device) != 0) return false;
+                        Guid iid = typeof(IAudioMeterInformation).GUID;
+                        if (device.Activate(ref iid, 23, IntPtr.Zero, out object meter) == 0) _meter = (IAudioMeterInformation)meter;
+                        return true;
+                    }
+                    finally { Free(device); }
+                }, false);
+                if (old != null) Free(old);
+            }
+            return _meter != null && _meter.GetPeakValue(out float peak) == 0 ? Math.Clamp(peak, 0, 1) : 0;
+        }
+
         /// <summary>Schaltet das Ausgabegerät stumm, egal wie es vorher stand.</summary>
         public static void Silence()
         {
@@ -167,6 +193,8 @@ namespace GirAncora
 
         // ------------------------------------------------------------------ Schnittstellen
 
+        [ComImport, Guid("C02216F6-8C67-4B5B-9D00-D008E73E0064"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IAudioMeterInformation { [PreserveSig] int GetPeakValue(out float peak); }
         [ComImport, Guid("5CDF2C82-841E-4546-9722-0CF74078229A"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
         private interface IAudioEndpointVolume { void A(); void B(); void C(); void D(); void E(); void F(); void G(); void H(); void I(); void J(); void K(); [PreserveSig] int SetMute([MarshalAs(UnmanagedType.Bool)] bool mute, ref Guid context); }
 

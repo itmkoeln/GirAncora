@@ -146,6 +146,10 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Diğer göstergeler:** **İnternet hızı** bağlantını ölçer, **Ekran süresi** açtıktan sonra neyle çalıştığını sayar, **Güneş ve ay** ayın evresini ve gün uzunluğunu gösterir. **Polen (Almanya)** ve **Yağmur radarı (Almanya)** Alman meteoroloji servisinden, **Döviz kurları** Avrupa Merkez Bankası’ndan, **Başka yerlerde hava** MET Norway’den gelir. Her biri yalnızca açtığında internete çıkar.
 
+**Medya:** **Oyunlar** Steam, Epic ve GOG’dan kurulu oyunları listeler. **İnternet radyosu** adresini girdiğin istasyonları çalar, **Uyku zamanlayıcı** müziği bir süre sonra durdurur, **Sesli not** tıkla kaydeder. **OBS Studio** sahne değiştirir, kaydı ve yayını başlatır. Hareketli arka plan olarak **Müziğin ritmi** ve **Albüm kapağı** var.
+
+**Notlarla daha fazlası:** Başlıktaki işaret notu **Kontrol listesi** yapar; kutuya tık işaretler. **⋯** menüsünde resim eklersin (`Ctrl+V` ile de) veya notu bir programa bağlarsın. Dock araması notları da bulur.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

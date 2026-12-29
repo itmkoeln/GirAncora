@@ -16,7 +16,7 @@ namespace GirAncora
     public enum HubWheel { Rotate, Volume, Docks }
     public enum DockSide { Up, Right, Down, Left }
     /// <summary>Bewegter Hintergrund der Dockfläche.</summary>
-    public enum LiveBack { None, Gradient, Stars, Waves, NeonGrid }
+    public enum LiveBack { None, Gradient, Stars, Waves, NeonGrid, Music, Cover }
     /// <summary>Einheitliche Symbole statt der mitgebrachten.</summary>
     public enum IconPack { None, Lines, Flat, Glass, Pixel, /* wie das Design */ System }
     /// <summary>Gesture: Taste halten, Richtung ziehen, loslassen; ein kurzer Klick bleibt ein normaler Mittelklick.</summary>

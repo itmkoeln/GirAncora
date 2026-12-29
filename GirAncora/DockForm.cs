@@ -1464,7 +1464,7 @@ namespace GirAncora
         /// <summary>Alle paar Sekunden im Hintergrund nachsehen; gezeichnet wird nur bei Änderungen.</summary>
         private void RefreshInfo()
         {
-            _media.Enable(S.HubMedia);
+            _media.Enable((S.HubMedia || S.LiveBack == LiveBack.Cover));
             WatchDisplays();
             if ((S.HubClock || S.HubDate || Weather.On || Agenda.On) && DateTime.Now.Minute != _minute) { _minute = DateTime.Now.Minute; Render(); }
             bool watch = S.ShowRunning || S.BadgeWindows || S.BadgeUnread || S.BadgeAttention;

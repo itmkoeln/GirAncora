@@ -294,6 +294,9 @@ namespace GirAncora
             _head.Controls.Add(HeadButton("●", L.T("NoteColor"), DockStyle.Left, () => { _note.Color = (_note.Color + 1) % Colors.Length; Paint2(); NoteStore.SaveSoon(); }));
             _head.Controls.Add(HeadButton("+", L.T("NoteNew"), DockStyle.Left, () => NoteStore.Add(_note)));
             _head.Controls.Add(HeadButton("✎", L.T("NoteDraw"), DockStyle.Left, ToggleInk));
+            _head.Controls.Add(HeadButton("☑", L.T("NoteCheck"), DockStyle.Left, ToggleCheck));
+            _text.MouseClick += (s, e) => Tick(e.Location); _text.KeyDown += Typing;
+            _body.Controls.Add(_picture); _picture.Paint += PaintPicture; ShowPicture();
             _head.Controls.Add(_place = HeadButton("", L.T("NotePlace"), DockStyle.Right, () => PlaceMenu().Show(_place, new Point(0, _place.Height))));
             _head.Controls.Add(HeadButton("✕", L.T("NoteDelete"), DockStyle.Right, Delete));
             ShowPlace();
@@ -316,6 +319,97 @@ namespace GirAncora
             _ink.Visible = _note.InkOpen;
             PlaceInk();
             NoteStore.SaveSoon();
+        }
+
+        // Checkliste: Zeilen beginnen mit einem Kästchen; ein Klick darauf hakt ab. Als Text bleibt sie überall lesbar.
+        private void ToggleCheck()
+        {
+            if (_text.ReadOnly) return;
+            string[] lines = _text.Lines;
+            int from = _text.GetLineFromCharIndex(_text.SelectionStart), to = _text.GetLineFromCharIndex(_text.SelectionStart + _text.SelectionLength), at = _text.SelectionStart;
+            if (_text.SelectionLength == 0 && lines.Length > 0 && !lines.Any(IsCheck)) { from = 0; to = lines.Length - 1; } // beim ersten Mal der ganze Zettel
+            // Umbrochene Zeilen zählen in der Anzeige mehrfach: über die Zeichen zurückrechnen
+            int Logical(int index) { return _text.Text.Substring(0, Math.Min(index, _text.TextLength)).Count(c => c == '\n'); }
+            if (_text.SelectionLength > 0 || lines.Any(IsCheck)) { from = Logical(at); to = Logical(at + _text.SelectionLength); }
+            if (lines.Length == 0) lines = new[] { "" };
+            to = Math.Min(to, lines.Length - 1);
+            bool off = lines.Skip(from).Take(to - from + 1).All(IsCheck);
+            for (int i = from; i <= to; i++) lines[i] = off ? lines[i].Substring(2) : IsCheck(lines[i]) ? lines[i] : "☐ " + lines[i];
+            _text.Text = string.Join(Environment.NewLine, lines);
+            _text.SelectionStart = Math.Min(_text.TextLength, at + (off ? 0 : 2)); _text.Focus();
+        }
+        private static bool IsCheck(string line) { return line.StartsWith("☐ ", StringComparison.Ordinal) || line.StartsWith("☑ ", StringComparison.Ordinal); }
+
+        private void Tick(Point p)
+        {
+            int i = _text.GetCharIndexFromPosition(p);
+            if (_text.ReadOnly || i < 0 || i >= _text.TextLength || i > 0 && _text.Text[i - 1] != '\n' || _text.Text[i] != '☐' && _text.Text[i] != '☑') return;
+            if (Math.Abs(p.X - _text.GetPositionFromCharIndex(i).X) > _text.Font.Height * 1.4f) return;
+            _text.Text = _text.Text.Substring(0, i) + (_text.Text[i] == '☐' ? '☑' : '☐') + _text.Text.Substring(i + 1);
+            _text.SelectionStart = Math.Min(_text.TextLength, i + 2);
+        }
+
+        private void Typing(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.V && e.Control && !_text.ReadOnly && Clipboard.ContainsImage() && !Clipboard.ContainsText()) { e.SuppressKeyPress = true; TakePicture(Clipboard.GetImage); return; }
+            if (e.KeyCode != Keys.Return || e.Modifiers != Keys.None || _text.ReadOnly) return;
+            int start = _text.SelectionStart == 0 ? 0 : _text.Text.LastIndexOf('\n', _text.SelectionStart - 1) + 1;
+            string line = _text.Text.Substring(start, _text.SelectionStart - start);
+            if (!IsCheck(line)) return;
+            e.SuppressKeyPress = true;
+            if (line.Length == 2) { _text.Select(start, 2); _text.SelectedText = ""; } // leere Zeile beendet die Liste
+            else _text.SelectedText = Environment.NewLine + "☐ ";
+        }
+
+        private readonly Panel _picture = new Panel { Dock = DockStyle.Bottom, Visible = false };
+        private Image _shown;
+        private static string PictureFolder => System.IO.Path.Combine(LocalState.Folder, "Zettelbilder");
+
+        private void TakePicture(Func<Image> source)
+        {
+            try
+            {
+                using (Image i = source())
+                {
+                    if (i == null) return;
+                    float k = Math.Min(1, 1600f / Math.Max(i.Width, i.Height));
+                    Forget(_note);
+                    System.IO.Directory.CreateDirectory(PictureFolder);
+                    string name = Guid.NewGuid().ToString("N") + ".png";
+                    using (var small = new Bitmap(i, Math.Max(1, (int)(i.Width * k)), Math.Max(1, (int)(i.Height * k)))) small.Save(System.IO.Path.Combine(PictureFolder, name), ImageFormat.Png);
+                    _note.Picture = name;
+                }
+                if (Height < LogicalToDeviceUnits(260)) Height = LogicalToDeviceUnits(260);
+                ShowPicture(); NoteStore.SaveSoon();
+            }
+            catch (Exception ex) when (ex is System.IO.IOException || ex is UnauthorizedAccessException || ex is ArgumentException || ex is OutOfMemoryException || ex is System.Runtime.InteropServices.ExternalException) { Dialogs.Error(this, ex.Message); }
+        }
+
+        private void ShowPicture()
+        {
+            _shown?.Dispose(); _shown = null;
+            // nur Dateinamen, die GirAncora selbst vergeben hat
+            if (_note.Picture != null && System.Text.RegularExpressions.Regex.IsMatch(_note.Picture, "^[0-9a-f]{32}\\.png$"))
+                try { _shown = Image.FromStream(new System.IO.MemoryStream(System.IO.File.ReadAllBytes(System.IO.Path.Combine(PictureFolder, _note.Picture)))); }
+                catch (Exception ex) when (ex is System.IO.IOException || ex is UnauthorizedAccessException || ex is ArgumentException) { }
+            _picture.Visible = _shown != null;
+            _picture.Height = LogicalToDeviceUnits(120);
+            _picture.Invalidate();
+        }
+        private void PaintPicture(object sender, PaintEventArgs e)
+        {
+            if (_shown == null) return;
+            float k = Math.Min((float)_picture.Width / _shown.Width, (float)_picture.Height / _shown.Height);
+            e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+            e.Graphics.DrawImage(_shown, (_picture.Width - _shown.Width * k) / 2, (_picture.Height - _shown.Height * k) / 2, _shown.Width * k, _shown.Height * k);
+        }
+        /// <summary>Löscht das Bild eines Zettels.</summary>
+        internal static void Forget(Note n)
+        {
+            if (n.Picture == null) return;
+            string name = n.Picture; n.Picture = null;
+            if (!System.Text.RegularExpressions.Regex.IsMatch(name, "^[0-9a-f]{32}\\.png$")) return;
+            try { System.IO.File.Delete(System.IO.Path.Combine(PictureFolder, name)); } catch (Exception ex) when (ex is System.IO.IOException || ex is UnauthorizedAccessException) { }
         }
 
         private readonly ToolTip _tips = new ToolTip();
@@ -365,6 +459,11 @@ namespace GirAncora
                 m.Items.Add(L.T("NoteCloudChange"), null, (s, e) => NoteCloudForm.Connect(this));
                 m.Items.Add(L.T("NoteCloudDetach"), null, (s, e) => { if (MessageForm.Ask(this, L.T("HelperNotes"), L.T("NoteCloudDetachQuestion"))) NoteStore.Disconnect(); });
             }
+            m.Items.Add(new ToolStripSeparator());
+            m.Items.Add(L.T("NotePicture"), null, (s, e) => { using (var d = new OpenFileDialog { Filter = "PNG, JPG, BMP, GIF|*.png;*.jpg;*.jpeg;*.bmp;*.gif" }) if (d.ShowDialog(this) == DialogResult.OK) TakePicture(() => Image.FromFile(d.FileName)); });
+            if (_note.Picture != null) m.Items.Add(L.T("NotePictureDrop"), null, (s, e) => { Forget(_note); ShowPicture(); NoteStore.SaveSoon(); });
+            string program = _note.Program ?? AppWindows.All().Select(w => { Native.GetWindowThreadProcessId(w.Handle, out int id); return System.IO.Path.GetFileName(AppWindows.ProcessPath(id)); }).FirstOrDefault(p => !string.IsNullOrEmpty(p));
+            if (program != null) m.Items.Add(new ToolStripMenuItem(L.T("NoteProgram", System.IO.Path.GetFileNameWithoutExtension(program)), null, (s, e) => { _note.Program = _note.Program == null ? program : null; NoteStore.SaveSoon(); }) { Checked = _note.Program != null });
             if (!_ink.Empty) { m.Items.Add(new ToolStripSeparator()); m.Items.Add(L.T("NoteInkClear"), null, (s, e) => _ink.Clear()); }
             m.Closed += (s, e) => { if (IsHandleCreated) BeginInvoke(new Action(m.Dispose)); };
             return m;
@@ -438,7 +537,7 @@ namespace GirAncora
             _text.BackColorChanged += (s, a) => grip.BackColor = _text.BackColor;
         }
 
-        protected override void OnFormClosed(FormClosedEventArgs e) { base.OnFormClosed(e); _tips.Dispose(); }
+        protected override void OnFormClosed(FormClosedEventArgs e) { base.OnFormClosed(e); _tips.Dispose(); _shown?.Dispose(); }
     }
 
     // ---------------------------------------------------------------------- Farbpipette

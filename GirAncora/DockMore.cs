@@ -114,6 +114,27 @@ namespace GirAncora
             return _task;
         }
 
+        private Bitmap _coverSource, _coverSoft;
+
+        /// <summary>Albumbild des laufenden Titels, weichgezeichnet und gedämpft, damit Symbole und Namen lesbar bleiben.</summary>
+        private void DrawCover(Graphics g, RectangleF box)
+        {
+            Bitmap cover = _media.Current?.Cover;
+            if (cover == null) return;
+            if (cover != _coverSource)
+            {
+                _coverSource = cover; _coverSoft?.Dispose(); _coverSoft = new Bitmap(24, 24);
+                using (Graphics s = Graphics.FromImage(_coverSoft)) { s.InterpolationMode = InterpolationMode.HighQualityBicubic; s.DrawImage(cover, 0, 0, 24, 24); }
+            }
+            InsideDisc(g, () => Designs.InEllipse(g, box, () =>
+            {
+                float side = Math.Max(box.Width, box.Height), x = box.X + (box.Width - side) / 2, y = box.Y + (box.Height - side) / 2;
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.DrawImage(_coverSoft, x - side * .03f, y - side * .03f, side * 1.06f, side * 1.06f);
+                using (var veil = new SolidBrush(Color.FromArgb(150, _colors.Back))) g.FillRectangle(veil, box);
+            }));
+        }
+
         // ------------------------------------------------------------------ Mitte
 
         private void ClickHub()

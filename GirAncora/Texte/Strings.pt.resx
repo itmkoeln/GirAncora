@@ -1523,6 +1523,32 @@
   <data name="WeatherPlaces" xml:space="preserve"><value>Tempo noutros locais</value></data>
   <data name="WeatherPlacesHint" xml:space="preserve"><value>Um local por linha, por exemplo Lisboa. Os locais, arredondados a cerca de 1 km, vão para o MET Norway ao abrir o anel.</value></data>
   <data name="WeatherPlacesNone" xml:space="preserve"><value>Nenhum dos locais é conhecido.</value></data>
+  <data name="FeatureMedia" xml:space="preserve"><value>Multimédia (jogos, rádio, temporizador, nota de voz, OBS)</value></data>
+  <data name="Games" xml:space="preserve"><value>Jogos</value></data>
+  <data name="GamesEmpty" xml:space="preserve"><value>Sem jogos de Steam, Epic ou GOG.</value></data>
+  <data name="Radio" xml:space="preserve"><value>Rádio Internet</value></data>
+  <data name="RadioHint" xml:space="preserve"><value>Por linha nome = endereço da estação (http ou https, por exemplo um fluxo MP3).</value></data>
+  <data name="RadioStop" xml:space="preserve"><value>Desligar</value></data>
+  <data name="RadioFailed" xml:space="preserve"><value>Não é possível reproduzir a estação.</value></data>
+  <data name="SleepTimer" xml:space="preserve"><value>Temporizador de sono</value></data>
+  <data name="SleepMinutes" xml:space="preserve"><value>{0} minutos</value></data>
+  <data name="SleepSet" xml:space="preserve"><value>Música desligada em {0} minutos</value></data>
+  <data name="VoiceMemo" xml:space="preserve"><value>Nota de voz</value></data>
+  <data name="MemoFolder" xml:space="preserve"><value>Notas de voz</value></data>
+  <data name="MemoOn" xml:space="preserve"><value>A gravar, outro clique guarda.</value></data>
+  <data name="MemoFailed" xml:space="preserve"><value>Sem microfone ou acesso bloqueado</value></data>
+  <data name="ObsHint" xml:space="preserve"><value>Endereço do OBS. Ative no OBS em Ferramentas &gt; Definições do servidor WebSocket.</value></data>
+  <data name="ObsPassword" xml:space="preserve"><value>Palavra-passe do servidor</value></data>
+  <data name="ObsPasswordHint" xml:space="preserve"><value>Fica cifrada neste PC. «-» apaga-a.</value></data>
+  <data name="ObsEmpty" xml:space="preserve"><value>O OBS Studio não responde.</value></data>
+  <data name="ObsRecord" xml:space="preserve"><value>Gravação</value></data>
+  <data name="ObsStream" xml:space="preserve"><value>Direto</value></data>
+  <data name="LiveMusic" xml:space="preserve"><value>Ao ritmo da música</value></data>
+  <data name="LiveCover" xml:space="preserve"><value>Capa do álbum</value></data>
+  <data name="NoteCheck" xml:space="preserve"><value>Lista de verificação</value></data>
+  <data name="NotePicture" xml:space="preserve"><value>Inserir imagem…</value></data>
+  <data name="NotePictureDrop" xml:space="preserve"><value>Remover imagem</value></data>
+  <data name="NoteProgram" xml:space="preserve"><value>Mostrar só com {0}</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

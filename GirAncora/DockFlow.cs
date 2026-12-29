@@ -182,7 +182,7 @@ namespace GirAncora
                 }
             }
             if (on != _liveOn) { _liveOn = on; _liveLast = _clock.ElapsedMilliseconds; _liveTimer.Enabled = on; }
-            _liveTimer.Interval = S.LiveBack == LiveBack.Gradient ? 160 : 66; // der Verlauf wandert so langsam, dass 6 Bilder je Sekunde reichen
+            _liveTimer.Interval = S.LiveBack == LiveBack.Cover ? 1000 : S.LiveBack == LiveBack.Gradient ? 160 : 66; // der Verlauf wandert so langsam, dass 6 Bilder je Sekunde reichen
         }
 
         private void DrawLive(Graphics g, float sx, float sy)
@@ -193,6 +193,7 @@ namespace GirAncora
             _liveLast = now;
             float a = _layout.Extent.Width * sx - 1.5f, b = _layout.Extent.Height * sy - 1.5f;
             if (Sweeps) { InsideDisc(g, () => Scenes.Sweep(g, new RectangleF(_layout.Shift.X * sx - a, _layout.Shift.Y * sy - b, a * 2, b * 2), _liveTime, 1)); return; }
+            if (S.LiveBack == LiveBack.Cover) { DrawCover(g, new RectangleF(_layout.Shift.X * sx - a, _layout.Shift.Y * sy - b, a * 2, b * 2)); return; }
             InsideDisc(g, () => LiveBacks.Draw(g, S.LiveBack, new RectangleF(_layout.Shift.X * sx - a, _layout.Shift.Y * sy - b, a * 2, b * 2), _liveTime, _scale, _colors, Math.Min(1, 0.35f + _opacity)));
         }
 

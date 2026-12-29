@@ -146,6 +146,10 @@ Para archivos están la **Bandeja** (arrastra archivos y carpetas a ella y luego
 
 **Más indicadores:** **Velocidad de Internet** mide tu conexión, **Tiempo de pantalla** cuenta con qué trabajas una vez activado, **Sol y luna** muestra la fase lunar y la duración del día. **Polen (Alemania)** y **Radar de lluvia (Alemania)** vienen del servicio meteorológico alemán, **Tipos de cambio** del Banco Central Europeo, **Tiempo en otros lugares** de MET Norway. Cada uno se conecta solo al abrirlo.
 
+**Medios:** **Juegos** muestra los juegos instalados de Steam, Epic y GOG. **Radio por Internet** reproduce emisoras cuya dirección indiques, **Temporizador de sueño** detiene la música tras un rato, **Nota de voz** graba con un clic. **OBS Studio** cambia de escena e inicia grabación y directo. Como fondo animado hay **Al ritmo de la música** y **Portada**.
+
+**Más con las notas:** La marca de la cabecera convierte la nota en **Lista de verificación**; un clic en una casilla la marca. En el menú **⋯** insertas una imagen (también con `Ctrl+V`) o vinculas la nota a un programa. La búsqueda del dock también encuentra notas.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.

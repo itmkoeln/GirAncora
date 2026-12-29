@@ -224,7 +224,7 @@ namespace GirAncora
                 new Choice { Value = IconPack.Glass, Text = L.T("PackGlass") }, new Choice { Value = IconPack.Pixel, Text = L.T("PackPixel") } });
             Combo(t, L.T("LiveBack"), Result.LiveBack, v => Result.LiveBack = (LiveBack)v,
                 new[] { new Choice { Value = LiveBack.None, Text = L.T("LiveNone") }, new Choice { Value = LiveBack.Gradient, Text = L.T("LiveGradient") }, new Choice { Value = LiveBack.Stars, Text = L.T("LiveStars") },
-                new Choice { Value = LiveBack.Waves, Text = L.T("LiveWaves") }, new Choice { Value = LiveBack.NeonGrid, Text = L.T("LiveNeon") } });
+                new Choice { Value = LiveBack.Waves, Text = L.T("LiveWaves") }, new Choice { Value = LiveBack.NeonGrid, Text = L.T("LiveNeon") }, new Choice { Value = LiveBack.Music, Text = L.T("LiveMusic") }, new Choice { Value = LiveBack.Cover, Text = L.T("LiveCover") } });
             Advanced(t);
             var image = new TextBox { Text = Result.BackgroundImage, Width = 170 };
             var browse = new Button { Text = "…", Width = 34, Height = image.PreferredSize.Height + 2 };
