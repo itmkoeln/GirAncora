@@ -94,10 +94,10 @@ namespace GirAncora
         internal static bool Duration(string text, bool withText, out TimeSpan time, out string about)
         {
             time = default; about = "";
-            Match m = Regex.Match(text, @"^(\d{1,3})(?:[.,](\d))?\s*(s|sec|sek|sekunden?|seconds?|segundos?|secondi|secondes?|saniye|sn|m|min|minuten?|minutes?|minutos?|minuti|dakika|dk|h|std|stunden?|hours?|horas?|ore|ora|heures?|saat|sa)?(?:\s*(\d{1,2})\s*(?:m|min|dk)?)?(?:\s+(.*))?$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            Match m = Regex.Match(text, @"^(\d{1,3})(?:[.,](\d))?\s*(s|sec|сек|с|sekunden|seconden?|sekunder|sekund|sekundy|sek|sekunden?|seconds?|segundos?|secondi|secondes?|saniye|sn|m|min|minuten?|minutes?|minuter|minutter|minutt|minutte|minuut|minuty|minut|хвилин|хв|minutos?|minuti|dakika|dk|h|std|stund|uur|u|timmar|timme|timer|time|tim|t|godziny|godzina|godzin|godz|година|годин|год|stunden?|hours?|horas?|ore|ora|heures?|saat|sa)?(?:\s*(\d{1,2})\s*(?:m|min|dk)?)?(?:\s+(.*))?$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
             if (!m.Success) return false;
             string unit = m.Groups[3].Value.ToLowerInvariant();
-            bool hours = unit.Length > 0 && (unit[0] == 'h' || unit.StartsWith("st", StringComparison.Ordinal) || unit.StartsWith("or", StringComparison.Ordinal) || unit == "saat" || unit == "sa"), seconds = !hours && unit.Length > 0 && unit[0] == 's';
+            bool hours = unit.Length > 0 && (unit[0] == 'h' || unit.StartsWith("st", StringComparison.Ordinal) || unit.StartsWith("or", StringComparison.Ordinal) || unit == "saat" || unit == "sa" || unit[0] == 'u' || unit[0] == 't' || unit[0] == 'g' || unit[0] == 'г'), seconds = !hours && unit.Length > 0 && (unit[0] == 's' || unit[0] == 'с');
             if (m.Groups[4].Success && !hours) return false;
             double value = double.Parse(m.Groups[1].Value + "." + (m.Groups[2].Success ? m.Groups[2].Value : "0"), CultureInfo.InvariantCulture);
             time = seconds ? TimeSpan.FromSeconds(value) : hours ? TimeSpan.FromHours(value) + TimeSpan.FromMinutes(m.Groups[4].Success ? int.Parse(m.Groups[4].Value, CultureInfo.InvariantCulture) : 0) : TimeSpan.FromMinutes(value);

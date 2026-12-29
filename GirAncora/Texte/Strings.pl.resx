@@ -1145,7 +1145,7 @@
   <data name="SearchCommands" xml:space="preserve"><value>Znajdź polecenia i ustawienia</value></data>
   <data name="SearchCommandsHint" xml:space="preserve"><value>Na przykład: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
   <data name="SearchWeb" xml:space="preserve"><value>Szukanie w sieci ze skrótami (g Kolonia)</value></data>
-  <data name="SearchEmoji" xml:space="preserve"><value>Znajdź i kopiuj emoji (:śmiech)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Znajdź i kopiuj emoji (:laugh)</value></data>
   <data name="SearchContacts" xml:space="preserve"><value>Znajdź kontakty (poczta i telefon)</value></data>
   <data name="ContactsPath" xml:space="preserve"><value>Plik vCard lub folder</value></data>
   <data name="WebShortcuts" xml:space="preserve"><value>Skróty wyszukiwania w sieci</value></data>
@@ -1739,7 +1739,7 @@
   <data name="TopicLooks" xml:space="preserve"><value>Ponad 100 nowych wyglądów</value></data>
   <data name="TopicLooksText" xml:space="preserve"><value>Dawne systemy, miasta nocą, materiały, pory roku. Okna i menu dopasują się, jeśli chcesz. Znajdziesz je w Ustawienia &gt; Wygląd.</value></data>
   <data name="TopicSearch" xml:space="preserve"><value>Wyszukiwanie z poleceniami</value></data>
-  <data name="TopicSearchText" xml:space="preserve"><value>Po prostu pisz: „minutnik 5 herbata”, „notatka mleko”, „g pogoda” dla sieci lub „:śmiech” dla emoji.</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Po prostu pisz: „minutnik 5 herbata”, „notatka mleko”, „g pogoda” dla sieci lub „:laugh” dla emoji.</value></data>
   <data name="TopicSound" xml:space="preserve"><value>Dźwięk i ekran</value></data>
   <data name="TopicSoundText" xml:space="preserve"><value>Głośność programów, zmiana wyjścia dźwięku, odczyt tekstu z ekranu, przezroczyste okna.</value></data>
   <data name="TopicTools" xml:space="preserve"><value>Mali pomocnicy</value></data>

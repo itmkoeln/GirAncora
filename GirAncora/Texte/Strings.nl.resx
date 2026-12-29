@@ -1145,7 +1145,7 @@
   <data name="SearchCommands" xml:space="preserve"><value>Opdrachten en instellingen vinden</value></data>
   <data name="SearchCommandsHint" xml:space="preserve"><value>Bijvoorbeeld: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
   <data name="SearchWeb" xml:space="preserve"><value>Zoeken op internet met afkortingen (g Keulen)</value></data>
-  <data name="SearchEmoji" xml:space="preserve"><value>Emoji's vinden en kopiëren (:lachen)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Emoji's vinden en kopiëren (:laugh)</value></data>
   <data name="SearchContacts" xml:space="preserve"><value>Contacten vinden (mail en telefoon)</value></data>
   <data name="ContactsPath" xml:space="preserve"><value>vCard-bestand of map</value></data>
   <data name="WebShortcuts" xml:space="preserve"><value>Afkortingen voor zoeken op internet</value></data>
@@ -1739,7 +1739,7 @@
   <data name="TopicLooks" xml:space="preserve"><value>Meer dan 100 nieuwe ontwerpen</value></data>
   <data name="TopicLooksText" xml:space="preserve"><value>Oude systemen, steden bij nacht, materialen, seizoenen. Vensters en menu's gaan mee als je wilt. Te vinden onder Instellingen &gt; Uiterlijk.</value></data>
   <data name="TopicSearch" xml:space="preserve"><value>Zoeken met opdrachten</value></data>
-  <data name="TopicSearchText" xml:space="preserve"><value>Typ gewoon: “timer 5 thee”, “notitie melk”, “g weer” voor zoeken op internet of “:lachen” voor een emoji.</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Typ gewoon: “timer 5 thee”, “notitie melk”, “g weer” voor zoeken op internet of “:laugh” voor een emoji.</value></data>
   <data name="TopicSound" xml:space="preserve"><value>Geluid en scherm</value></data>
   <data name="TopicSoundText" xml:space="preserve"><value>Volume per programma, uitvoerapparaat wisselen, tekst van het scherm lezen, vensters doorzichtig maken.</value></data>
   <data name="TopicTools" xml:space="preserve"><value>Kleine hulpjes</value></data>

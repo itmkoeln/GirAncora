@@ -1145,7 +1145,7 @@
   <data name="SearchCommands" xml:space="preserve"><value>Hitta kommandon och inställningar</value></data>
   <data name="SearchCommandsHint" xml:space="preserve"><value>Till exempel: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
   <data name="SearchWeb" xml:space="preserve"><value>Webbsökning med förkortningar (g Köln)</value></data>
-  <data name="SearchEmoji" xml:space="preserve"><value>Hitta och kopiera emojier (:skratt)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Hitta och kopiera emojier (:laugh)</value></data>
   <data name="SearchContacts" xml:space="preserve"><value>Hitta kontakter (e-post och telefon)</value></data>
   <data name="ContactsPath" xml:space="preserve"><value>vCard-fil eller mapp</value></data>
   <data name="WebShortcuts" xml:space="preserve"><value>Förkortningar för webbsökning</value></data>
@@ -1739,7 +1739,7 @@
   <data name="TopicLooks" xml:space="preserve"><value>Över 100 nya designer</value></data>
   <data name="TopicLooksText" xml:space="preserve"><value>Gamla system, städer på natten, material, årstider. Fönster och menyer följer med om du vill. Finns under Inställningar &gt; Utseende.</value></data>
   <data name="TopicSearch" xml:space="preserve"><value>Sök med kommandon</value></data>
-  <data name="TopicSearchText" xml:space="preserve"><value>Skriv bara: ”timer 5 te”, ”anteckning mjölk”, ”g väder” för webbsökning eller ”:skratt” för en emoji.</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Skriv bara: ”timer 5 te”, ”anteckning mjölk”, ”g väder” för webbsökning eller ”:laugh” för en emoji.</value></data>
   <data name="TopicSound" xml:space="preserve"><value>Ljud och skärm</value></data>
   <data name="TopicSoundText" xml:space="preserve"><value>Volym per program, byt utenhet, läs text från skärmen, gör fönster genomskinliga.</value></data>
   <data name="TopicTools" xml:space="preserve"><value>Små hjälpare</value></data>

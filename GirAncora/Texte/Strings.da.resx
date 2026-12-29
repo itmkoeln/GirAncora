@@ -1145,7 +1145,7 @@
   <data name="SearchCommands" xml:space="preserve"><value>Find kommandoer og indstillinger</value></data>
   <data name="SearchCommandsHint" xml:space="preserve"><value>For eksempel: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
   <data name="SearchWeb" xml:space="preserve"><value>Websøgning med genveje (g Köln)</value></data>
-  <data name="SearchEmoji" xml:space="preserve"><value>Find og kopiér emojis (:grin)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Find og kopiér emojis (:laugh)</value></data>
   <data name="SearchContacts" xml:space="preserve"><value>Find kontakter (mail og telefon)</value></data>
   <data name="ContactsPath" xml:space="preserve"><value>vCard-fil eller mappe</value></data>
   <data name="WebShortcuts" xml:space="preserve"><value>Genveje til websøgning</value></data>
@@ -1739,7 +1739,7 @@
   <data name="TopicLooks" xml:space="preserve"><value>Over 100 nye designs</value></data>
   <data name="TopicLooksText" xml:space="preserve"><value>Gamle systemer, byer om natten, materialer, årstider. Vinduer og menuer følger med, hvis du vil. Find dem under Indstillinger &gt; Udseende.</value></data>
   <data name="TopicSearch" xml:space="preserve"><value>Søg med kommandoer</value></data>
-  <data name="TopicSearchText" xml:space="preserve"><value>Skriv bare: »timer 5 te«, »note mælk«, »g vejr« for websøgning eller »:grin« for en emoji.</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Skriv bare: »timer 5 te«, »note mælk«, »g vejr« for websøgning eller »:laugh« for en emoji.</value></data>
   <data name="TopicSound" xml:space="preserve"><value>Lyd og skærm</value></data>
   <data name="TopicSoundText" xml:space="preserve"><value>Lydstyrke pr. program, skift outputenhed, læs tekst fra skærmen, gør vinduer gennemsigtige.</value></data>
   <data name="TopicTools" xml:space="preserve"><value>Små hjælpere</value></data>

@@ -1145,7 +1145,7 @@
   <data name="SearchCommands" xml:space="preserve"><value>Знаходити команди й налаштування</value></data>
   <data name="SearchCommandsHint" xml:space="preserve"><value>Наприклад: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
   <data name="SearchWeb" xml:space="preserve"><value>Вебпошук зі скороченнями (g Кельн)</value></data>
-  <data name="SearchEmoji" xml:space="preserve"><value>Знаходити й копіювати емодзі (:сміх)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Знаходити й копіювати емодзі (:laugh)</value></data>
   <data name="SearchContacts" xml:space="preserve"><value>Знаходити контакти (пошта й телефон)</value></data>
   <data name="ContactsPath" xml:space="preserve"><value>Файл vCard або папка</value></data>
   <data name="WebShortcuts" xml:space="preserve"><value>Скорочення вебпошуку</value></data>
@@ -1739,7 +1739,7 @@
   <data name="TopicLooks" xml:space="preserve"><value>Понад 100 нових дизайнів</value></data>
   <data name="TopicLooksText" xml:space="preserve"><value>Старі системи, міста вночі, матеріали, пори року. За бажання вікна й меню теж змінюються. Шукайте в Налаштування &gt; Вигляд.</value></data>
   <data name="TopicSearch" xml:space="preserve"><value>Пошук із командами</value></data>
-  <data name="TopicSearchText" xml:space="preserve"><value>Просто пишіть: «таймер 5 чай», «нотатка молоко», «g погода» для вебпошуку або «:сміх» для емодзі.</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Просто пишіть: «таймер 5 чай», «нотатка молоко», «g погода» для вебпошуку або «:laugh» для емодзі.</value></data>
   <data name="TopicSound" xml:space="preserve"><value>Звук і екран</value></data>
   <data name="TopicSoundText" xml:space="preserve"><value>Гучність програм, зміна пристрою, текст з екрана, прозорі вікна.</value></data>
   <data name="TopicTools" xml:space="preserve"><value>Маленькі помічники</value></data>

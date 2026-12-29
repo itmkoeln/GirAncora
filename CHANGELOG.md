@@ -2,6 +2,10 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.55.2 (2026-12-29, intern)
+
+- „timer 5 minutter“, „2 uur“ und andere Zeitangaben der neuen Sprachen werden verstanden / “timer 5 minutter”, “2 uur” and other times in the new languages are understood
+
 ## 1.55.1 (2026-12-29, intern)
 
 - Audit vor der Veröffentlichung: Browser-Ring zeigt auch Browser ohne Lesezeichen, „Nicht stören“ bleibt nach dem Vorführen erhalten, Drittanbieter-Hinweise vervollständigt / Audit before release: the browser ring also shows browsers without bookmarks, “Do not disturb” survives presenting, third-party notices completed

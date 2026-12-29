@@ -1145,7 +1145,7 @@
   <data name="SearchCommands" xml:space="preserve"><value>Befähle un Enstellunge finge</value></data>
   <data name="SearchCommandsHint" xml:space="preserve"><value>För e Beispill: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
   <data name="SearchWeb" xml:space="preserve"><value>Websöök met Kürzele (g Kölle)</value></data>
-  <data name="SearchEmoji" xml:space="preserve"><value>Emojis finge un kopeere (:laache)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Emojis finge un kopeere (:lachen)</value></data>
   <data name="SearchContacts" xml:space="preserve"><value>Kontakte finge (Mail un Telefon)</value></data>
   <data name="ContactsPath" xml:space="preserve"><value>vCard-Datei oder Order</value></data>
   <data name="WebShortcuts" xml:space="preserve"><value>Kürzele för de Websöök</value></data>
@@ -1739,7 +1739,7 @@
   <data name="TopicLooks" xml:space="preserve"><value>Üvver 100 neue Designs</value></data>
   <data name="TopicLooksText" xml:space="preserve"><value>Ahl Systeme, Städt bei Naach, Stoffe, Johreszigge. Finster un Menüs trecke met, wann do wells. Fings do unger Enstellunge &gt; Ussinn.</value></data>
   <data name="TopicSearch" xml:space="preserve"><value>Söke met Befähle</value></data>
-  <data name="TopicSearchText" xml:space="preserve"><value>Tipp einfach: „timer 5 Tee“, „notiz Milch“, „g Wedder“ för de Websöök oder „:laache“ för en Emoji.</value></data>
+  <data name="TopicSearchText" xml:space="preserve"><value>Tipp einfach: „timer 5 Tee“, „notiz Milch“, „g Wedder“ för de Websöök oder „:lachen“ för en Emoji.</value></data>
   <data name="TopicSound" xml:space="preserve"><value>Ton un Beldschirm</value></data>
   <data name="TopicSoundText" xml:space="preserve"><value>Lautstärk je Projramm, Usjavjerät wähßele, Tex vum Beldschirm lese, Finster dorchsichtig maache.</value></data>
   <data name="TopicTools" xml:space="preserve"><value>Klein Helfer</value></data>
