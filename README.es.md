@@ -128,6 +128,8 @@ Para archivos están la **Bandeja** (arrastra archivos y carpetas a ella y luego
 
 **Técnica:** Anillos para lo que normalmente necesita una ventana. **GitHub** muestra compilación, última versión e incidencias de tus proyectos; para los privados guardas un token propio de solo lectura. **Servicios de Windows** inicia y detiene los servicios que elijas. **Info de red** copia dirección, router o DNS con un clic, **Puertos ocupados** muestra qué programa espera. Además: **WSL**, **Docker** y el **Estado de Git** de tus carpetas de proyectos.
 
+**Herramientas:** **Generador de contraseñas** (copia y vacía el portapapeles a los 30 segundos), **Código QR** para enlaces y Wi-Fi de invitados, **Cronómetro** con vueltas, **Té y cocina** con tiempos listos, **Apagar tras un tiempo**, **Terminal rápido** junto al dock, **Lupa** (`+` y `-` cambian el nivel, `Esc` termina), **Paleta de colores** con contraste y CSS, **Conversor** de unidades, fechas y prefijos, **Contar palabras y caracteres**, **Calculadora de red** y **Chuleta** con tus atajos por programa. Todo funciona sin Internet.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.

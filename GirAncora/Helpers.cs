@@ -451,11 +451,14 @@ namespace GirAncora
         private Point _at;
         private static bool _busy;
 
-        public static void Pick(Action<string> done)
+        /// <summary>closed läuft auch nach Abbruch.</summary>
+        public static void Pick(Action<string> done, Action closed = null)
         {
             if (_busy) return;
             _busy = true;
-            new ColorPickerForm(done).Show();
+            var form = new ColorPickerForm(done);
+            if (closed != null) form.FormClosed += (s, e) => closed();
+            form.Show();
         }
 
         private ColorPickerForm(Action<string> done)

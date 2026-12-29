@@ -139,6 +139,14 @@ namespace GirAncora
             return map;
         }
 
+        /// <summary>Gruppen gleichartiger Einheiten für das Umrechner-Fenster.</summary>
+        public static List<(string Kind, List<string> Symbols)> Kinds() { return Units.Values.Distinct().GroupBy(u => u.Kind).Select(g => (g.Key, g.Select(u => u.Symbol).ToList())).ToList(); }
+        public static string Convert(double value, string from, string to)
+        {
+            Unit a = Units[from], b = Units[to];
+            return Show(double.Parse(((value + a.Offset) * a.Factor / b.Factor - b.Offset).ToString("G7", CultureInfo.InvariantCulture), CultureInfo.InvariantCulture));
+        }
+
         private static readonly Regex Question = new Regex(@"^([\d.,\s]*\d)\s*([^\s\d]\S*)\s+(?:in|to|nach|zu|a|en|em|para|as|->|=)\s+(\S+)$", RegexOptions.IgnoreCase);
 
         private static string Convert(string text, IReadOnlyDictionary<string, double> rates, out bool needsRates)

@@ -1159,6 +1159,13 @@ foreach ($h in 'NetInfo', 'Ports', 'Services', 'GitHub', 'Wsl', 'Docker', 'GitSt
     Beenden
 }
 
+# Werkzeuge: jedes geht auf und wirft nichts
+$werk = 'Password', 'QrCode', 'Stopwatch', 'TeaTimer', 'PowerTimer', 'Palette', 'Converter', 'TextCount', 'Subnet', 'CheatSheet', 'Magnifier', 'Terminal'
+$neu = ($werk | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join ''
+Lokal ''; Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$neu</Children></Root></GirAncora>" -Encoding utf8
+foreach ($h in $werk) { Starten; Hier | Out-Null; Druecken $h; Start-Sleep 1; Pruefen "werkzeug-$h"; InsLog "werkzeug-$h"; Beenden }
+Get-Process WindowsTerminal, powershell -ErrorAction Ignore | Where-Object { $_.MainWindowHandle -ne 0 -and $_.Id -ne $PID -and $_.StartTime -gt (Get-Date).AddMinutes(-2) } | Stop-Process -Force -ErrorAction Ignore
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

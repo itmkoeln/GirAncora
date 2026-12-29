@@ -128,6 +128,8 @@ Para ficheiros há o **Tabuleiro** (arraste ficheiros e pastas para ele e depois
 
 **Técnica:** Anéis para o que normalmente precisa de uma janela. **GitHub** mostra compilação, última versão e questões abertas dos seus projetos; para os privados guarda um token próprio só de leitura. **Serviços do Windows** inicia e para os serviços escolhidos. **Info de rede** copia endereço, router ou DNS com um clique, **Portas ocupadas** mostra que programa está à escuta. Há ainda **WSL**, **Docker** e o **Estado do Git** das suas pastas de projetos.
 
+**Ferramentas:** **Gerador de palavras-passe** (copia e limpa a área de transferência após 30 segundos), **Código QR** para ligações e Wi-Fi de convidados, **Cronómetro** com voltas, **Chá e cozinha** com tempos prontos, **Desligar após um tempo**, **Terminal rápido** ao lado do dock, **Lupa** (`+` e `-` mudam o nível, `Esc` termina), **Paleta de cores** com contraste e CSS, **Conversor** de unidades, datas e indicativos, **Contar palavras e caracteres**, **Calculadora de rede** e **Cábula** com os seus atalhos por programa. Tudo funciona sem Internet.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.

@@ -14,7 +14,7 @@ namespace GirAncora
         public string Action, Feature;
         public Func<string> Name;
         public int Rgb;
-        /// <summary>0 Zeit, 1 Dateien, 2 Bildschirm, 3 Anzeigen.</summary>
+        /// <summary>0 Zeit, 1 Dateien, 2 Bildschirm, 3 Anzeigen, 4 Technik, 5 Werkzeuge.</summary>
         public int Group;
         /// <summary>Zeichen um den Nullpunkt, etwa -27 bis 27.</summary>
         public Action<GlyphInk, Pen, SolidBrush> Draw;
@@ -33,7 +33,7 @@ namespace GirAncora
 
     internal static class Gadgets
     {
-        public static readonly Gadget[] All = SoundTools.Gadgets.Concat(DesktopTools.Gadgets).Concat(TechTools.Gadgets).ToArray();
+        public static readonly Gadget[] All = SoundTools.Gadgets.Concat(DesktopTools.Gadgets).Concat(TechTools.Gadgets).Concat(SmallTools.Gadgets).ToArray();
         private static readonly Dictionary<string, Gadget> ByAction = All.ToDictionary(g => g.Action);
 
         public static Gadget Of(string action) { return action != null && ByAction.TryGetValue(action, out Gadget g) ? g : null; }

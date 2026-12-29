@@ -128,6 +128,8 @@ For files there are the **Shelf** (drag files and folders onto it and later drag
 
 **Tech:** Rings for things that otherwise need a window. **GitHub** shows the build, latest version and open issues of your projects; for private ones you store your own read-only token. **Windows services** starts and stops the services you pick. **Network info** copies address, router or DNS with a click, **Ports in use** shows which program is listening. There are also **WSL**, **Docker** and the **Git status** of your project folders.
 
+**Tools:** **Password generator** (copies and clears the clipboard after 30 seconds), **QR code** for links and guest Wi-Fi, **Stopwatch** with laps, **Tea and kitchen** with ready-made times, **Turn off after a time**, **Quick terminal** next to the dock, **Screen magnifier** (`+` and `-` change the level, `Esc` quits), **Color palette** with contrast and CSS, **Converter** for units, dates and dialing codes, **Count words and characters**, **Subnet calculator** and a **Cheat sheet** with your shortcuts per program. All of it works offline.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

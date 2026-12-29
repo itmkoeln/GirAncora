@@ -127,7 +127,9 @@ namespace GirAncora
                 (L.T("GroupTime"), new[] { Helpers.Timer, Helpers.Calendar, Helpers.Tasks, Countdown.Empty, WorldClock.Action, Pomodoro.Action, Quiet.Action }),
                 (L.T("GroupFiles"), new[] { Helpers.Notes, Shelf.Action, DownloadList.Action, Projects.Action, Bookmarks.Action, MostUsed.Action, Printers.Default, Helpers.Drives }),
                 (L.T("GroupScreen"), new[] { Helpers.Picker, Helpers.Ruler, WindowSwap.Action, ScreenDimmer.Action, Brightness.Action }),
-                (L.T("GroupDisplays"), new[] { Helpers.Weather, SysLoad.Action, Batteries.Action, Helpers.ServerView })
+                (L.T("GroupDisplays"), new[] { Helpers.Weather, SysLoad.Action, Batteries.Action, Helpers.ServerView }),
+                (L.T("GroupTech"), new string[0]),
+                (L.T("GroupTools"), new string[0])
             };
         }
 

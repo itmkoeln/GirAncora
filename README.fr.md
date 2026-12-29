@@ -126,6 +126,8 @@ Pour les fichiers, il y a le **Bac** (faites-y glisser fichiers et dossiers, pui
 
 **Technique :** Des anneaux pour ce qui demande d’habitude une fenêtre. **GitHub** affiche le build, la dernière version et les tickets ouverts de vos projets ; pour les projets privés, vous enregistrez votre propre jeton en lecture seule. **Services Windows** démarre et arrête les services choisis. **Infos réseau** copie adresse, routeur ou DNS d’un clic, **Ports occupés** montre quel programme écoute. S’y ajoutent **WSL**, **Docker** et l’**État Git** de vos dossiers de projets.
 
+**Outils :** **Générateur de mots de passe** (copie et vide le presse-papiers après 30 secondes), **Code QR** pour liens et Wi-Fi invité, **Chronomètre** avec tours, **Thé et cuisine** avec durées prêtes, **Éteindre après un délai**, **Terminal rapide** à côté du dock, **Loupe** (`+` et `-` changent le niveau, `Échap` quitte), **Palette de couleurs** avec contraste et CSS, **Convertisseur** d’unités, de dates et d’indicatifs, **Compter mots et caractères**, **Calculateur réseau** et **Antisèche** avec vos raccourcis par programme. Tout fonctionne sans Internet.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

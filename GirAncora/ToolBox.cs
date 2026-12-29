@@ -83,6 +83,63 @@ namespace GirAncora
         public static void Show(Form form) { Helpers.Place(form); form.Show(); form.Activate(); }
     }
 
+    /// <summary>Grundlage kleiner Werkzeugfenster: höchstens eines je Art, Esc schließt, Platz neben dem Dock.</summary>
+    internal abstract class MiniForm : Form
+    {
+        private static readonly Dictionary<Type, MiniForm> Opened = new Dictionary<Type, MiniForm>();
+        protected readonly TableLayoutPanel T;
+
+        /// <summary>Öffnen oder nach vorn holen.</summary>
+        public static F Open<F>() where F : MiniForm, new()
+        {
+            if (!Opened.TryGetValue(typeof(F), out MiniForm form))
+            {
+                Opened[typeof(F)] = form = new F();
+                form.FormClosed += (s, e) => Opened.Remove(typeof(F));
+                Helpers.Place(form);
+                form.Show();
+            }
+            form.Activate();
+            return (F)form;
+        }
+
+        protected MiniForm(string title, int columns = 1) { Dialogs.Setup(this, title); SuspendLayout(); T = Dialogs.Table(columns); }
+
+        /// <summary>Zuletzt im Konstruktor aufrufen.</summary>
+        protected void Finish()
+        {
+            Controls.Add(T);
+            AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            ThemedControls.Apply(this);
+            ResumeLayout(true);
+            KeyPreview = true;
+            KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) Close(); };
+        }
+
+        protected static FlowLayoutPanel Row(params Control[] all)
+        {
+            var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+            row.Controls.AddRange(all);
+            return row;
+        }
+        protected static Button Btn(string text, Action click)
+        {
+            var b = new Button { Text = text, AutoSize = true, MinimumSize = new Size(110, 30), Margin = new Padding(3, 6, 3, 3) };
+            b.Click += (s, e) => click();
+            return b;
+        }
+        protected static Label Hint(string text, int width = 380) { return new Label { Text = text, AutoSize = true, Tag = "hinweis", MaximumSize = new Size(width, 0), Margin = new Padding(3, 2, 3, 6) }; }
+        protected static Toggle Check(string text, bool on, Action changed) { var t = new Toggle { Text = text, AutoSize = true, Checked = on }; t.CheckedChanged += (s, e) => changed(); return t; }
+        protected static ComboBox Combo(int width, int index, params string[] items)
+        {
+            var c = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = width };
+            c.Items.AddRange(items);
+            if (index >= 0 && index < items.Length) c.SelectedIndex = index;
+            return c;
+        }
+        protected static void Copy(string text) { if (!string.IsNullOrEmpty(text) && ToolBox.Copy(text) is string done) Helpers.Say(done, 1.5); }
+    }
+
     /// <summary>Mehrzeilige Angaben, eine je Zeile. secret: zusätzliches verdecktes Feld.</summary>
     internal sealed class LinesForm : Form
     {

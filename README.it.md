@@ -128,6 +128,8 @@ Per i file ci sono il **Vassoio** (trascinaci file e cartelle e poi spostali alt
 
 **Tecnica:** Anelli per ciò che di solito richiede una finestra. **GitHub** mostra build, ultima versione e segnalazioni aperte dei tuoi progetti; per quelli privati salvi un tuo token di sola lettura. **Servizi di Windows** avvia e arresta i servizi scelti. **Info di rete** copia indirizzo, router o DNS con un clic, **Porte occupate** mostra quale programma è in ascolto. In più **WSL**, **Docker** e lo **Stato Git** delle cartelle dei progetti.
 
+**Strumenti:** **Generatore di password** (copia e svuota gli appunti dopo 30 secondi), **Codice QR** per link e Wi-Fi ospiti, **Cronometro** con giri, **Tè e cucina** con tempi pronti, **Spegni dopo un tempo**, **Terminale rapido** accanto al dock, **Lente** (`+` e `-` cambiano il livello, `Esc` chiude), **Tavolozza** con contrasto e CSS, **Convertitore** per unità, date e prefissi, **Conta parole e caratteri**, **Calcolatore di rete** e **Foglietto** con le scorciatoie per programma. Tutto funziona senza Internet.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

@@ -1272,6 +1272,68 @@
   <data name="GitEmpty" xml:space="preserve"><value>Proje klasörlerinde Git projesi yok</value></data>
   <data name="GitChanged" xml:space="preserve"><value>{0} değişti</value></data>
   <data name="GitClean" xml:space="preserve"><value>temiz</value></data>
+  <data name="GroupTech" xml:space="preserve"><value>Teknik</value></data>
+  <data name="GroupTools" xml:space="preserve"><value>Araçlar</value></data>
+  <data name="FeatureTools" xml:space="preserve"><value>Araçlar (parola, QR kodu, kronometre, büyüteç, dönüştürücü ve dahası)</value></data>
+  <data name="Password" xml:space="preserve"><value>Parola oluşturucu</value></data>
+  <data name="PasswordLength" xml:space="preserve"><value>Uzunluk</value></data>
+  <data name="PasswordDigits" xml:space="preserve"><value>Rakamlar</value></data>
+  <data name="PasswordSigns" xml:space="preserve"><value>Özel karakterler</value></data>
+  <data name="PasswordClear" xml:space="preserve"><value>Karışan karakterler olmadan (l, I, 1, O, 0)</value></data>
+  <data name="PasswordCopied" xml:space="preserve"><value>Kopyalandı, 30 saniye sonra silinir</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>GirAncora parolayı hiçbir yere kaydetmez ve pano geçmişine almaz.</value></data>
+  <data name="QrCode" xml:space="preserve"><value>QR kodu</value></data>
+  <data name="QrText" xml:space="preserve"><value>Metin veya bağlantı</value></data>
+  <data name="QrWifi" xml:space="preserve"><value>Misafirler için Wi-Fi</value></data>
+  <data name="QrWifiName" xml:space="preserve"><value>Wi-Fi adı</value></data>
+  <data name="QrWifiKey" xml:space="preserve"><value>Wi-Fi anahtarı (kaydedilmez)</value></data>
+  <data name="QrTooLong" xml:space="preserve"><value>Metin QR kodu için çok uzun.</value></data>
+  <data name="QrSave" xml:space="preserve"><value>PNG olarak kaydet…</value></data>
+  <data name="Stopwatch" xml:space="preserve"><value>Kronometre</value></data>
+  <data name="StopwatchRound" xml:space="preserve"><value>Tur</value></data>
+  <data name="StopwatchReset" xml:space="preserve"><value>Sıfırla</value></data>
+  <data name="StopwatchPause" xml:space="preserve"><value>Duraklat</value></data>
+  <data name="TeaTimer" xml:space="preserve"><value>Çay ve mutfak</value></data>
+  <data name="TeaPresets" xml:space="preserve"><value>Yeşil çay 2; Siyah çay 4; Bitki çayı 8; Rafadan yumurta 5; Katı yumurta 10; Makarna 9; Pizza 12</value></data>
+  <data name="TeaHint" xml:space="preserve"><value>Zamanlayıcı başına bir satır: ad ve dakika, örneğin “Pilav 12” veya “Espresso 0:25”.</value></data>
+  <data name="PowerTimer" xml:space="preserve"><value>Süre sonunda kapat</value></data>
+  <data name="PowerSleep" xml:space="preserve"><value>Uyku</value></data>
+  <data name="PowerHibernate" xml:space="preserve"><value>Hazırda beklet</value></data>
+  <data name="PowerIn" xml:space="preserve"><value>Dakika sonra</value></data>
+  <data name="PowerAt" xml:space="preserve"><value>Saat</value></data>
+  <data name="PowerNone" xml:space="preserve"><value>Planlanan yok</value></data>
+  <data name="PowerLater" xml:space="preserve"><value>15 dakika sonra</value></data>
+  <data name="PowerHint" xml:space="preserve"><value>Bir dakika önce iptal için uyarı gelir. Kaydedilmemiş işi olan programlar kapanmayı durdurur.</value></data>
+  <data name="Terminal" xml:space="preserve"><value>Hızlı terminal</value></data>
+  <data name="Magnifier" xml:space="preserve"><value>Ekran büyüteci</value></data>
+  <data name="Palette" xml:space="preserve"><value>Renk paleti</value></data>
+  <data name="PaletteHint" xml:space="preserve"><value>Tık rengi kopyalar ve arka plan yapar, sağ tık yazı rengi yapar.</value></data>
+  <data name="PalettePick" xml:space="preserve"><value>Renk al</value></data>
+  <data name="PaletteContrast" xml:space="preserve"><value>Kontrast {0} : 1, {1}</value></data>
+  <data name="PaletteLarge" xml:space="preserve"><value>yalnızca büyük yazı için</value></data>
+  <data name="PaletteWeak" xml:space="preserve"><value>okumak için zayıf</value></data>
+  <data name="Converter" xml:space="preserve"><value>Dönüştürücü</value></data>
+  <data name="ConverterUnits" xml:space="preserve"><value>Birimler</value></data>
+  <data name="ConverterKinds" xml:space="preserve"><value>Uzunluk, Ağırlık, Hacim, Alan, Hız, Sıcaklık, Veri, Zaman, Basınç, Enerji, Güç</value></data>
+  <data name="ConverterWeek" xml:space="preserve"><value>{0}. hafta, yılın {1}. günü</value></data>
+  <data name="ConverterDays" xml:space="preserve"><value>Aradaki gün: {0}</value></data>
+  <data name="ConverterCountry" xml:space="preserve"><value>Ülke ve alan kodu</value></data>
+  <data name="ConverterCountryHint" xml:space="preserve"><value>Ülke veya +90</value></data>
+  <data name="TextCount" xml:space="preserve"><value>Sözcük ve karakter say</value></data>
+  <data name="TextCountResult" xml:space="preserve"><value>{0} sözcük, {1} karakter, boşluksuz {2}, {3} satır, okuma yaklaşık {4} dk</value></data>
+  <data name="TextCountPaste" xml:space="preserve"><value>Yapıştır</value></data>
+  <data name="Subnet" xml:space="preserve"><value>Ağ hesaplayıcı</value></data>
+  <data name="SubnetHint" xml:space="preserve"><value>Uzunluk veya maskeyle adres, örneğin 10.0.0.5/20 ya da 10.0.0.5 255.255.240.0</value></data>
+  <data name="SubnetWrong" xml:space="preserve"><value>Geçerli bir IPv4 adresi ve ağı değil</value></data>
+  <data name="SubnetNet" xml:space="preserve"><value>Ağ</value></data>
+  <data name="SubnetMask" xml:space="preserve"><value>Maske</value></data>
+  <data name="SubnetWild" xml:space="preserve"><value>Wildcard</value></data>
+  <data name="SubnetFirst" xml:space="preserve"><value>İlk</value></data>
+  <data name="SubnetLast" xml:space="preserve"><value>Son</value></data>
+  <data name="SubnetHosts" xml:space="preserve"><value>Aygıt</value></data>
+  <data name="CheatSheet" xml:space="preserve"><value>Kopya kâğıdı</value></data>
+  <data name="CheatHint" xml:space="preserve"><value>Program başına kısayollar ve notlar. Az önce önde olan programda açılır.</value></data>
+  <data name="CheatWindows" xml:space="preserve"><value>Win+E  Dosya Gezgini; Win+D  Masaüstünü göster; Win+L  Kilitle; Win+I  Ayarlar; Win+V  Pano geçmişi; Win+Shift+S  Ekran görüntüsü; Win+Ok  Pencereyi yasla; Win+Shift+Ok  Pencereyi diğer monitöre; Win+Tab  Görev görünümü; Win+Ctrl+Ok  Masaüstü değiştir; Win+P  Ekranlar; Win+.  Emojiler; Win+X  Hızlı menü; Ctrl+Shift+Esc  Görev Yöneticisi; Alt+F4  Kapat; F2  Yeniden adlandır</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

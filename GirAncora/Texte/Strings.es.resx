@@ -1272,6 +1272,68 @@
   <data name="GitEmpty" xml:space="preserve"><value>Ningún proyecto Git en las carpetas</value></data>
   <data name="GitChanged" xml:space="preserve"><value>{0} cambiados</value></data>
   <data name="GitClean" xml:space="preserve"><value>limpio</value></data>
+  <data name="GroupTech" xml:space="preserve"><value>Técnica</value></data>
+  <data name="GroupTools" xml:space="preserve"><value>Herramientas</value></data>
+  <data name="FeatureTools" xml:space="preserve"><value>Herramientas (contraseña, código QR, cronómetro, lupa, conversor y más)</value></data>
+  <data name="Password" xml:space="preserve"><value>Generador de contraseñas</value></data>
+  <data name="PasswordLength" xml:space="preserve"><value>Longitud</value></data>
+  <data name="PasswordDigits" xml:space="preserve"><value>Cifras</value></data>
+  <data name="PasswordSigns" xml:space="preserve"><value>Caracteres especiales</value></data>
+  <data name="PasswordClear" xml:space="preserve"><value>Sin caracteres parecidos (l, I, 1, O, 0)</value></data>
+  <data name="PasswordCopied" xml:space="preserve"><value>Copiada, desaparece en 30 segundos</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>GirAncora no guarda la contraseña y la excluye del historial del portapapeles.</value></data>
+  <data name="QrCode" xml:space="preserve"><value>Código QR</value></data>
+  <data name="QrText" xml:space="preserve"><value>Texto o enlace</value></data>
+  <data name="QrWifi" xml:space="preserve"><value>Acceso Wi-Fi para invitados</value></data>
+  <data name="QrWifiName" xml:space="preserve"><value>Nombre de la red Wi-Fi</value></data>
+  <data name="QrWifiKey" xml:space="preserve"><value>Clave Wi-Fi (no se guarda)</value></data>
+  <data name="QrTooLong" xml:space="preserve"><value>El texto es demasiado largo para un código QR.</value></data>
+  <data name="QrSave" xml:space="preserve"><value>Guardar como PNG…</value></data>
+  <data name="Stopwatch" xml:space="preserve"><value>Cronómetro</value></data>
+  <data name="StopwatchRound" xml:space="preserve"><value>Vuelta</value></data>
+  <data name="StopwatchReset" xml:space="preserve"><value>A cero</value></data>
+  <data name="StopwatchPause" xml:space="preserve"><value>Pausar</value></data>
+  <data name="TeaTimer" xml:space="preserve"><value>Té y cocina</value></data>
+  <data name="TeaPresets" xml:space="preserve"><value>Té verde 2; Té negro 4; Infusión 8; Huevo pasado 5; Huevo duro 10; Pasta 9; Pizza 12</value></data>
+  <data name="TeaHint" xml:space="preserve"><value>Una línea por temporizador: nombre y minutos, por ejemplo «Arroz 12» o «Espresso 0:25».</value></data>
+  <data name="PowerTimer" xml:space="preserve"><value>Apagar tras un tiempo</value></data>
+  <data name="PowerSleep" xml:space="preserve"><value>Suspender</value></data>
+  <data name="PowerHibernate" xml:space="preserve"><value>Hibernar</value></data>
+  <data name="PowerIn" xml:space="preserve"><value>En minutos</value></data>
+  <data name="PowerAt" xml:space="preserve"><value>A las</value></data>
+  <data name="PowerNone" xml:space="preserve"><value>Nada previsto</value></data>
+  <data name="PowerLater" xml:space="preserve"><value>15 minutos después</value></data>
+  <data name="PowerHint" xml:space="preserve"><value>Un minuto antes, un aviso permite cancelar. Los programas con trabajo sin guardar detienen el apagado.</value></data>
+  <data name="Terminal" xml:space="preserve"><value>Terminal rápido</value></data>
+  <data name="Magnifier" xml:space="preserve"><value>Lupa</value></data>
+  <data name="Palette" xml:space="preserve"><value>Paleta de colores</value></data>
+  <data name="PaletteHint" xml:space="preserve"><value>Un clic copia el color y lo usa de fondo; el clic derecho lo usa para el texto.</value></data>
+  <data name="PalettePick" xml:space="preserve"><value>Tomar color</value></data>
+  <data name="PaletteContrast" xml:space="preserve"><value>Contraste {0} : 1, {1}</value></data>
+  <data name="PaletteLarge" xml:space="preserve"><value>solo para texto grande</value></data>
+  <data name="PaletteWeak" xml:space="preserve"><value>demasiado débil para leer</value></data>
+  <data name="Converter" xml:space="preserve"><value>Conversor</value></data>
+  <data name="ConverterUnits" xml:space="preserve"><value>Unidades</value></data>
+  <data name="ConverterKinds" xml:space="preserve"><value>Longitud, Peso, Volumen, Superficie, Velocidad, Temperatura, Datos, Tiempo, Presión, Energía, Potencia</value></data>
+  <data name="ConverterWeek" xml:space="preserve"><value>Semana {0}, día {1} del año</value></data>
+  <data name="ConverterDays" xml:space="preserve"><value>Días entre ambos: {0}</value></data>
+  <data name="ConverterCountry" xml:space="preserve"><value>País y prefijo</value></data>
+  <data name="ConverterCountryHint" xml:space="preserve"><value>País o +34</value></data>
+  <data name="TextCount" xml:space="preserve"><value>Contar palabras y caracteres</value></data>
+  <data name="TextCountResult" xml:space="preserve"><value>{0} palabras, {1} caracteres, {2} sin espacios, {3} líneas, unos {4} min de lectura</value></data>
+  <data name="TextCountPaste" xml:space="preserve"><value>Pegar</value></data>
+  <data name="Subnet" xml:space="preserve"><value>Calculadora de red</value></data>
+  <data name="SubnetHint" xml:space="preserve"><value>Dirección con longitud o máscara, por ejemplo 10.0.0.5/20 o 10.0.0.5 255.255.240.0</value></data>
+  <data name="SubnetWrong" xml:space="preserve"><value>Dirección IPv4 con red no válida</value></data>
+  <data name="SubnetNet" xml:space="preserve"><value>Red</value></data>
+  <data name="SubnetMask" xml:space="preserve"><value>Máscara</value></data>
+  <data name="SubnetWild" xml:space="preserve"><value>Wildcard</value></data>
+  <data name="SubnetFirst" xml:space="preserve"><value>Primera</value></data>
+  <data name="SubnetLast" xml:space="preserve"><value>Última</value></data>
+  <data name="SubnetHosts" xml:space="preserve"><value>Equipos</value></data>
+  <data name="CheatSheet" xml:space="preserve"><value>Chuleta</value></data>
+  <data name="CheatHint" xml:space="preserve"><value>Atajos y notas por programa. Se abre en el programa que estaba delante.</value></data>
+  <data name="CheatWindows" xml:space="preserve"><value>Win+E  Explorador; Win+D  Mostrar escritorio; Win+L  Bloquear; Win+I  Configuración; Win+V  Historial del portapapeles; Win+Mayús+S  Captura; Win+Flecha  Acoplar ventana; Win+Mayús+Flecha  Ventana a otro monitor; Win+Tab  Vista de tareas; Win+Ctrl+Flecha  Cambiar escritorio; Win+P  Pantallas; Win+.  Emojis; Win+X  Menú rápido; Ctrl+Mayús+Esc  Administrador de tareas; Alt+F4  Cerrar; F2  Cambiar nombre</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

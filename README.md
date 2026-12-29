@@ -128,6 +128,8 @@ Mit Dateien helfen das **Ablagefach** (Dateien und Ordner darauf ziehen, später
 
 **Technik:** Ringe für alles, was sonst ein Fenster braucht. **GitHub** zeigt Build, letzte Version und offene Meldungen deiner Projekte; für private hinterlegst du ein eigenes Token, das nur lesen darf. **Windows-Dienste** startet und beendet Dienste, die du auswählst. **Netzwerk-Info** kopiert Adresse, Router oder DNS per Klick, **Belegte Ports** zeigt, welches Programm wartet. Dazu kommen **WSL**, **Docker** und **Git-Status** deiner Projektordner.
 
+**Werkzeuge:** **Kennwort-Erzeuger** (kopiert und räumt die Zwischenablage nach 30 Sekunden), **QR-Code** für Links und das Gäste-WLAN, **Stoppuhr** mit Runden, **Tee und Küche** mit fertigen Zeiten, **Ausschalten nach Zeit**, **Schnell-Terminal** neben dem Dock, **Bildschirmlupe** (`+` und `-` ändern die Stufe, `Esc` beendet), **Farbpalette** mit Kontrast und CSS, **Umrechner** für Einheiten, Datum und Vorwahlen, **Wörter und Zeichen zählen**, **Netzwerk-Rechner** und **Spickzettel** mit deinen Tastenkürzeln je Programm. Alles arbeitet ohne Internet.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

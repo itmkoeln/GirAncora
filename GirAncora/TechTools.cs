@@ -24,19 +24,19 @@ namespace GirAncora
         public const string GitHub = "GitHub", Services = "Services", Network = "NetInfo", Ports = "Ports", Wsl = "Wsl", Docker = "Docker", Git = "GitStatus";
         internal static readonly Gadget[] Gadgets =
         {
-            new Gadget { Action = GitHub, Feature = Features.Tech, Name = () => L.T("GitHub"), Rgb = 0x3C4450, Group = 3, Ring = GitHubRing.Read, Empty = () => L.T("GitHubEmpty"), Setup = GitHubRing.Setup, Ready = () => ToolBox.Lines(GitHub).Count > 0,
+            new Gadget { Action = GitHub, Feature = Features.Tech, Name = () => L.T("GitHub"), Rgb = 0x3C4450, Group = 4, Ring = GitHubRing.Read, Empty = () => L.T("GitHubEmpty"), Setup = GitHubRing.Setup, Ready = () => ToolBox.Lines(GitHub).Count > 0,
                 Draw = (g, pen, brush) => { g.DrawLine(pen, -16, -14, -16, 14); g.DrawEllipse(pen, -22, -26, 12, 12); g.DrawEllipse(pen, -22, 14, 12, 12); g.DrawEllipse(pen, 10, -18, 12, 12); g.DrawBezier(pen, 16, -6, 16, 8, -4, 4, -15, 12); } },
-            new Gadget { Action = Services, Feature = Features.Tech, Name = () => L.T("Services"), Rgb = 0x5A6678, Group = 3, Ring = ServiceList.Read, Setup = ServiceList.Setup, Ready = () => ToolBox.Lines(Services).Count > 0,
+            new Gadget { Action = Services, Feature = Features.Tech, Name = () => L.T("Services"), Rgb = 0x5A6678, Group = 4, Ring = ServiceList.Read, Setup = ServiceList.Setup, Ready = () => ToolBox.Lines(Services).Count > 0,
                 Draw = (g, pen, brush) => { for (int k = 0; k < 2; k++) { float x = k == 0 ? -9 : 14, y = k == 0 ? -7 : 14, r = k == 0 ? 13 : 8; g.DrawEllipse(pen, x - r, y - r, r * 2, r * 2); for (int i = 0; i < 8; i++) { double a = i * Math.PI / 4; g.DrawLine(pen, x + (float)Math.Cos(a) * r, y + (float)Math.Sin(a) * r, x + (float)Math.Cos(a) * (r + 5), y + (float)Math.Sin(a) * (r + 5)); } } } },
-            new Gadget { Action = Network, Feature = Features.Tech, Name = () => L.T("NetInfo"), Rgb = 0x1E7BA0, Group = 3, Ring = NetInfo.Read,
+            new Gadget { Action = Network, Feature = Features.Tech, Name = () => L.T("NetInfo"), Rgb = 0x1E7BA0, Group = 4, Ring = NetInfo.Read,
                 Draw = (g, pen, brush) => { g.DrawRectangle(pen, -9, -27, 18, 15); g.DrawRectangle(pen, -27, 12, 18, 15); g.DrawRectangle(pen, 9, 12, 18, 15); g.DrawLine(pen, 0, -12, 0, 0); g.DrawLines(pen, new[] { P(-18, 12), P(-18, 0), P(18, 0), P(18, 12) }); } },
-            new Gadget { Action = Ports, Feature = Features.Tech, Name = () => L.T("Ports"), Rgb = 0x9A5B1E, Group = 3, Ring = PortList.Read, Empty = () => L.T("PortsEmpty"),
+            new Gadget { Action = Ports, Feature = Features.Tech, Name = () => L.T("Ports"), Rgb = 0x9A5B1E, Group = 4, Ring = PortList.Read, Empty = () => L.T("PortsEmpty"),
                 Draw = (g, pen, brush) => { g.DrawRectangle(pen, -26, -20, 52, 40); foreach (int x in new[] { -15, -5, 5, 15 }) g.DrawLine(pen, x, 20, x, 8); g.DrawLine(pen, -10, -8, 10, -8); } },
-            new Gadget { Action = Wsl, Feature = Features.Tech, Name = () => "WSL", Rgb = 0x3C4450, Group = 1, Ring = WslList.Read, Empty = () => L.T("WslEmpty"),
+            new Gadget { Action = Wsl, Feature = Features.Tech, Name = () => "WSL", Rgb = 0x3C4450, Group = 4, Ring = WslList.Read, Empty = () => L.T("WslEmpty"),
                 Draw = (g, pen, brush) => { g.DrawRectangle(pen, -27, -22, 54, 44); g.DrawLines(pen, new[] { P(-17, -8), P(-7, 1), P(-17, 10) }); g.DrawLine(pen, 0, 11, 14, 11); } },
-            new Gadget { Action = Docker, Feature = Features.Tech, Name = () => "Docker", Rgb = 0x1C6CC8, Group = 1, Ring = DockerList.Read, Empty = () => L.T("DockerEmpty"),
+            new Gadget { Action = Docker, Feature = Features.Tech, Name = () => "Docker", Rgb = 0x1C6CC8, Group = 4, Ring = DockerList.Read, Empty = () => L.T("DockerEmpty"),
                 Draw = (g, pen, brush) => { g.DrawRectangle(pen, -22, -4, 13, 13); g.DrawRectangle(pen, -7, -4, 13, 13); g.DrawRectangle(pen, 8, -4, 13, 13); g.DrawRectangle(pen, -7, -20, 13, 13); g.DrawLines(pen, new[] { P(-28, 12), P(-20, 24), P(16, 24), P(27, 12) }); } },
-            new Gadget { Action = Git, Feature = Features.Tech, Name = () => L.T("GitStatus"), Rgb = 0xB8401C, Group = 1, Ring = GitList.Read, Empty = () => L.T("GitEmpty"),
+            new Gadget { Action = Git, Feature = Features.Tech, Name = () => L.T("GitStatus"), Rgb = 0xB8401C, Group = 4, Ring = GitList.Read, Empty = () => L.T("GitEmpty"),
                 Draw = (g, pen, brush) => { g.DrawPolygon(pen, new[] { P(0, -28), P(28, 0), P(0, 28), P(-28, 0) }); g.DrawLine(pen, 0, -12, 0, 12); g.FillEllipse(brush, -5, -16, 10, 10); g.FillEllipse(brush, -5, 7, 10, 10); g.DrawLine(pen, 0, -4, 10, 4); } }
         };
 

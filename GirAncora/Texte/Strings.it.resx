@@ -1272,6 +1272,68 @@
   <data name="GitEmpty" xml:space="preserve"><value>Nessun progetto Git nelle cartelle</value></data>
   <data name="GitChanged" xml:space="preserve"><value>{0} modificati</value></data>
   <data name="GitClean" xml:space="preserve"><value>pulito</value></data>
+  <data name="GroupTech" xml:space="preserve"><value>Tecnica</value></data>
+  <data name="GroupTools" xml:space="preserve"><value>Strumenti</value></data>
+  <data name="FeatureTools" xml:space="preserve"><value>Strumenti (password, codice QR, cronometro, lente, convertitore e altro)</value></data>
+  <data name="Password" xml:space="preserve"><value>Generatore di password</value></data>
+  <data name="PasswordLength" xml:space="preserve"><value>Lunghezza</value></data>
+  <data name="PasswordDigits" xml:space="preserve"><value>Cifre</value></data>
+  <data name="PasswordSigns" xml:space="preserve"><value>Caratteri speciali</value></data>
+  <data name="PasswordClear" xml:space="preserve"><value>Senza caratteri simili (l, I, 1, O, 0)</value></data>
+  <data name="PasswordCopied" xml:space="preserve"><value>Copiata, sparisce tra 30 secondi</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>GirAncora non salva la password e la tiene fuori dalla cronologia degli appunti.</value></data>
+  <data name="QrCode" xml:space="preserve"><value>Codice QR</value></data>
+  <data name="QrText" xml:space="preserve"><value>Testo o link</value></data>
+  <data name="QrWifi" xml:space="preserve"><value>Accesso Wi-Fi per ospiti</value></data>
+  <data name="QrWifiName" xml:space="preserve"><value>Nome della rete Wi-Fi</value></data>
+  <data name="QrWifiKey" xml:space="preserve"><value>Chiave Wi-Fi (non viene salvata)</value></data>
+  <data name="QrTooLong" xml:space="preserve"><value>Il testo è troppo lungo per un codice QR.</value></data>
+  <data name="QrSave" xml:space="preserve"><value>Salva come PNG…</value></data>
+  <data name="Stopwatch" xml:space="preserve"><value>Cronometro</value></data>
+  <data name="StopwatchRound" xml:space="preserve"><value>Giro</value></data>
+  <data name="StopwatchReset" xml:space="preserve"><value>Azzera</value></data>
+  <data name="StopwatchPause" xml:space="preserve"><value>Pausa</value></data>
+  <data name="TeaTimer" xml:space="preserve"><value>Tè e cucina</value></data>
+  <data name="TeaPresets" xml:space="preserve"><value>Tè verde 2; Tè nero 4; Tisana 8; Uovo morbido 5; Uovo sodo 10; Pasta 9; Pizza 12</value></data>
+  <data name="TeaHint" xml:space="preserve"><value>Una riga per timer: nome e minuti, per esempio «Riso 12» o «Espresso 0:25».</value></data>
+  <data name="PowerTimer" xml:space="preserve"><value>Spegni dopo un tempo</value></data>
+  <data name="PowerSleep" xml:space="preserve"><value>Sospendi</value></data>
+  <data name="PowerHibernate" xml:space="preserve"><value>Iberna</value></data>
+  <data name="PowerIn" xml:space="preserve"><value>Tra minuti</value></data>
+  <data name="PowerAt" xml:space="preserve"><value>Alle</value></data>
+  <data name="PowerNone" xml:space="preserve"><value>Niente in programma</value></data>
+  <data name="PowerLater" xml:space="preserve"><value>15 minuti dopo</value></data>
+  <data name="PowerHint" xml:space="preserve"><value>Un minuto prima un avviso permette di annullare. I programmi con lavoro non salvato bloccano lo spegnimento.</value></data>
+  <data name="Terminal" xml:space="preserve"><value>Terminale rapido</value></data>
+  <data name="Magnifier" xml:space="preserve"><value>Lente</value></data>
+  <data name="Palette" xml:space="preserve"><value>Tavolozza</value></data>
+  <data name="PaletteHint" xml:space="preserve"><value>Un clic copia il colore e lo usa come sfondo, il clic destro lo usa per il testo.</value></data>
+  <data name="PalettePick" xml:space="preserve"><value>Preleva colore</value></data>
+  <data name="PaletteContrast" xml:space="preserve"><value>Contrasto {0} : 1, {1}</value></data>
+  <data name="PaletteLarge" xml:space="preserve"><value>solo per testo grande</value></data>
+  <data name="PaletteWeak" xml:space="preserve"><value>troppo debole per leggere</value></data>
+  <data name="Converter" xml:space="preserve"><value>Convertitore</value></data>
+  <data name="ConverterUnits" xml:space="preserve"><value>Unità</value></data>
+  <data name="ConverterKinds" xml:space="preserve"><value>Lunghezza, Peso, Volume, Area, Velocità, Temperatura, Dati, Tempo, Pressione, Energia, Potenza</value></data>
+  <data name="ConverterWeek" xml:space="preserve"><value>Settimana {0}, giorno {1} dell’anno</value></data>
+  <data name="ConverterDays" xml:space="preserve"><value>Giorni di distanza: {0}</value></data>
+  <data name="ConverterCountry" xml:space="preserve"><value>Paese e prefisso</value></data>
+  <data name="ConverterCountryHint" xml:space="preserve"><value>Paese o +39</value></data>
+  <data name="TextCount" xml:space="preserve"><value>Conta parole e caratteri</value></data>
+  <data name="TextCountResult" xml:space="preserve"><value>{0} parole, {1} caratteri, {2} senza spazi, {3} righe, circa {4} min di lettura</value></data>
+  <data name="TextCountPaste" xml:space="preserve"><value>Incolla</value></data>
+  <data name="Subnet" xml:space="preserve"><value>Calcolatore di rete</value></data>
+  <data name="SubnetHint" xml:space="preserve"><value>Indirizzo con lunghezza o maschera, per esempio 10.0.0.5/20 o 10.0.0.5 255.255.240.0</value></data>
+  <data name="SubnetWrong" xml:space="preserve"><value>Indirizzo IPv4 con rete non valido</value></data>
+  <data name="SubnetNet" xml:space="preserve"><value>Rete</value></data>
+  <data name="SubnetMask" xml:space="preserve"><value>Maschera</value></data>
+  <data name="SubnetWild" xml:space="preserve"><value>Wildcard</value></data>
+  <data name="SubnetFirst" xml:space="preserve"><value>Primo</value></data>
+  <data name="SubnetLast" xml:space="preserve"><value>Ultimo</value></data>
+  <data name="SubnetHosts" xml:space="preserve"><value>Host</value></data>
+  <data name="CheatSheet" xml:space="preserve"><value>Foglietto</value></data>
+  <data name="CheatHint" xml:space="preserve"><value>Scorciatoie e appunti per programma. Si apre sul programma che era in primo piano.</value></data>
+  <data name="CheatWindows" xml:space="preserve"><value>Win+E  Explorer; Win+D  Mostra desktop; Win+L  Blocca; Win+I  Impostazioni; Win+V  Cronologia appunti; Win+Maiusc+S  Schermata; Win+Freccia  Affianca finestra; Win+Maiusc+Freccia  Finestra su altro monitor; Win+Tab  Visualizzazione attività; Win+Ctrl+Freccia  Cambia desktop; Win+P  Schermi; Win+.  Emoji; Win+X  Menu rapido; Ctrl+Maiusc+Esc  Gestione attività; Alt+F4  Chiudi; F2  Rinomina</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Esplora file</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Blocco note</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calcolatrice</value></data>
