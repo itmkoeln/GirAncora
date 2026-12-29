@@ -94,10 +94,10 @@ namespace GirAncora
             void Hint(string text) => Wide(t, new Label { Text = text, AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(3, 0, 3, 4) });
             if (_config != null && Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems))
             {
-                var ring = new CheckBox { Text = L.T("DrivesRing"), AutoSize = true, Checked = Features.RingIn(_config) };
+                var ring = new CheckBox { Text = L.T("DrivesRing"), AutoSize = true, Checked = Features.IsIn(_config, Drives.Ring) };
                 bool before = ring.Checked;
                 Wide(t, ring);
-                _apply.Add(() => { if (ring.Checked != before) Features.PutRing(_config, ring.Checked); });
+                _apply.Add(() => { if (ring.Checked != before) Features.Put(_config, Drives.Ring, ring.Checked); });
             }
             Check(t, L.T("DrivesUsb"), Result.UsbAppears, v => Result.UsbAppears = v);
             if (_config != null && _config.DockIds().Count > 1)

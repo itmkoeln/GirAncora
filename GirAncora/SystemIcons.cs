@@ -51,6 +51,9 @@ namespace GirAncora
                 case ServersForm.Action: return Color.FromArgb(0x2B, 0x5C, 0xA8);
                 case Shelf.Action: return Color.FromArgb(0x9A, 0x5B, 0x1E);
                 case DownloadList.Action: return Color.FromArgb(0x1E, 0x7A, 0x8C);
+                case MostUsed.Action: return Color.FromArgb(0xB8, 0x4A, 0x62);
+                case Projects.Action: return Color.FromArgb(0x3A, 0x6E, 0x5A);
+                case Bookmarks.Action: return Color.FromArgb(0x2C, 0x6A, 0xB8);
                 case string printer when Printers.Is(printer): return Color.FromArgb(0x55, 0x60, 0x70);
                 case Countdown.Empty: return Color.FromArgb(0xA8, 0x3A, 0x7A);
                 case SysLoad.Action: return Color.FromArgb(0x2F, 0x6F, 0xC0);
@@ -200,6 +203,14 @@ namespace GirAncora
                         g.DrawRectangle(pen, -27, -24, 54, 48); g.DrawLines(pen, new[] { P(-26, 4), P(-13, 4), P(-6, -10), P(3, 13), P(10, 4), P(26, 4) }); break;
                     case Shelf.Action:
                         g.DrawLines(pen, new[] { P(-27, 4), P(-18, -20), P(18, -20), P(27, 4) }); g.DrawLines(pen, new[] { P(-27, 4), P(-11, 4), P(-6, 12), P(6, 12), P(11, 4), P(27, 4), P(27, 24), P(-27, 24), P(-27, 4) }); break;
+                    case MostUsed.Action: // Stern
+                        var star = new PointF[10];
+                        for (int i = 0; i < 10; i++) { double w = Math.PI * i / 5 - Math.PI / 2; float r = i % 2 == 0 ? 28 : 12; star[i] = new PointF((float)(Math.Cos(w) * r), (float)(Math.Sin(w) * r) + 2); }
+                        g.DrawPolygon(pen, star); break;
+                    case Projects.Action:
+                        g.DrawPolygon(pen, new[] { P(-27, -21), P(-9, -21), P(-3, -13), P(27, -13), P(27, 21), P(-27, 21) }); g.DrawLines(pen, new[] { P(-6, -4), P(-14, 4), P(-6, 12) }); g.DrawLines(pen, new[] { P(6, -4), P(14, 4), P(6, 12) }); break;
+                    case Bookmarks.Action:
+                        g.DrawPolygon(pen, new[] { P(-16, -26), P(16, -26), P(16, 26), P(0, 12), P(-16, 26) }); break;
                     case DownloadList.Action:
                         g.DrawLine(pen, 0, -26, 0, 8); g.DrawLines(pen, new[] { P(-13, -4), P(0, 9), P(13, -4) }); g.DrawLines(pen, new[] { P(-25, 10), P(-25, 25), P(25, 25), P(25, 10) }); break;
                     case string printer when Printers.Is(printer):

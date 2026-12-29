@@ -67,6 +67,14 @@ Bir simgenin hep görünmesi gerekmez: **sağ tıkla > Yalnızca şu durumda gö
 
 Simgenin çevresindeki yay dolu alanı gösterir ve az yer kalınca kırmızı olur. USB sürücülerini sağ tıklayarak güvenle çıkarırsınız; bir program bunu engellerse GirAncora, Windows’un bildirdiği ölçüde adını söyler. Bağlantısı kesilen ağ sürücülerini de oradan yeniden bağlarsınız. `\\nas\veri` gibi harfsiz paylaşımları siz girersiniz. Dahili diskler, boş kart okuyucular ve DVD sürücüleri, disketler ve bağlı olmayan ağ sürücüleri başta gizlidir; bunu her sürücü için değiştirebilirsiniz. GirAncora yalnızca bir dock sürücü gösterirken bakar.
 
+## Kendiliğinden dolan halkalar
+
+Bu simgeleri **Ekle > Mini araçlar** ile eklersiniz.
+
+- **En çok kullanılanlar**, GirAncora ile en sık başlattıklarınızı gösterir. Yalnızca simge dock’tayken ve yalnızca bu bilgisayarda sayılır. Eski başlatmalar giderek daha az sayılır; sağ tıklayarak tek tek veya tümünü silersiniz.
+- **Projeler**, proje klasörlerinizin alt klasörlerini gösterir, en son düzenlenen önce gelir. Bir projeyi Gezgin’de, terminalde, VS Code ve benzeri düzenleyicilerde, çözüm olarak veya deposunun sayfasında açarsınız.
+- **Yer imleri**, Edge, Chrome, Vivaldi, Brave ve Firefox yer imlerini gösterir. Varsayılan tarayıcıda açılırlar. GirAncora bunları yalnızca okur; hangi tarayıcı ve profillerin görüneceğini sağ tıklayarak seçersiniz. Firefox’ta yeni oluşturulan yer imleri bazen biraz geç görünür.
+
 ## Pencere düzenleri
 
 Pencerelerinizi yerleştirin, sonra ortaya sağ tıklayın: **Pencere düzenleri > Şimdiki düzeni kaydet**. Bir düzeni aynı menüden, dock'ta simge olarak, kendi kısayoluyla veya aramadan açabilirsiniz. GirAncora eksik programları başlatır, diğer pencerelere dokunmaz.

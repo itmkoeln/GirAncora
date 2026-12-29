@@ -724,7 +724,7 @@
   <data name="PageFeatures" xml:space="preserve"><value>Funciones</value></data>
   <data name="FeaturesTitle" xml:space="preserve"><value>¿Qué quieres usar?</value></data>
   <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora ahora también muestra unidades. Haz clic aquí y elige lo que quieras.</value></data>
-  <data name="FeaturesNew" xml:space="preserve"><value>Nuevo: unidades</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Novedades</value></data>
   <data name="FeaturesAll" xml:space="preserve"><value>Funciones</value></data>
   <data name="FeaturesHint" xml:space="preserve"><value>Lo que desactives desaparece del dock, los menús y la configuración. No se borra nada. Puedes cambiarlo cuando quieras en Configuración &gt; Funciones.</value></data>
   <data name="FeatureHelpers" xml:space="preserve"><value>Temporizador, notas, cuentagotas y regla</value></data>
@@ -1033,6 +1033,25 @@
   <data name="NoteDraw" xml:space="preserve"><value>Dibujar</value></data>
   <data name="NoteDrawHint" xml:space="preserve"><value>Dibuja aquí con lápiz, dedo o ratón. La goma o el botón derecho borra un trazo.</value></data>
   <data name="NoteInkClear" xml:space="preserve"><value>Eliminar dibujo</value></data>
+  <data name="MostUsed" xml:space="preserve"><value>Más usados</value></data>
+  <data name="MostUsedEmpty" xml:space="preserve"><value>Aún vacío. Desde ahora cuenta lo que inicies con GirAncora.</value></data>
+  <data name="MostUsedForget" xml:space="preserve"><value>Quitar de «Más usados»</value></data>
+  <data name="MostUsedClear" xml:space="preserve"><value>Borrar el recuento</value></data>
+  <data name="MostUsedCleared" xml:space="preserve"><value>Recuento borrado</value></data>
+  <data name="Projects" xml:space="preserve"><value>Proyectos</value></data>
+  <data name="ProjectsEmpty" xml:space="preserve"><value>Las carpetas elegidas no contienen subcarpetas.</value></data>
+  <data name="ProjectsChoose" xml:space="preserve"><value>Elige la carpeta que contiene tus proyectos</value></data>
+  <data name="ProjectsAdd" xml:space="preserve"><value>Añadir carpeta de proyectos…</value></data>
+  <data name="ProjectsRemove" xml:space="preserve"><value>Quitar carpeta de proyectos</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Marcadores</value></data>
+  <data name="BookmarksOther" xml:space="preserve"><value>Otros marcadores</value></data>
+  <data name="BookmarksFrom" xml:space="preserve"><value>Marcadores de</value></data>
+  <data name="BookmarksEmpty" xml:space="preserve"><value>No hay marcadores en Edge, Chrome, Vivaldi, Brave ni Firefox.</value></data>
+  <data name="BookmarksFailed" xml:space="preserve"><value>Ahora mismo no se pueden leer los marcadores.</value></data>
+  <data name="FeatureRings" xml:space="preserve"><value>Anillos: más usados, proyectos, marcadores</value></data>
+  <data name="FeaturesIcon" xml:space="preserve"><value>Añadir el icono «{0}» al dock</value></data>
+  <data name="FeaturesTouch" xml:space="preserve"><value>Tirador en el borde derecho y dock más grande para el dedo</value></data>
+  <data name="FeaturesMore" xml:space="preserve"><value>El reloj mundial, la carga del sistema, Pomodoro, la cuenta atrás, la bandeja y más están en el menú del centro, en Añadir.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de archivos</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloc de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

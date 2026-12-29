@@ -67,6 +67,14 @@ Three ways, each switched on separately under **Settings > Drives**; none is on 
 
 An arc around the icon shows the used space and turns red when little is free. Right-click to eject USB drives safely; if a program prevents this, GirAncora names it as far as Windows reveals it. You also reconnect disconnected network drives there. You enter shares without a letter such as `\\nas\data` yourself. Internal disks, empty card readers and DVD drives, floppies and disconnected network drives are hidden at first; you can change this for each drive. GirAncora only looks while a dock shows drives.
 
+## Rings that fill themselves
+
+You add these icons via **Add > Mini tools**.
+
+- **Most used** shows what you start most often with GirAncora. It only counts while the icon is in the dock, and only on this PC. Older starts gradually count less; right-click to delete single entries or everything.
+- **Projects** shows the subfolders of your project folders, most recently edited first. Open a project in Explorer, in the terminal, in VS Code and related editors, as a solution or on the page of its repository.
+- **Bookmarks** shows the bookmarks from Edge, Chrome, Vivaldi, Brave and Firefox. They open in the default browser. GirAncora only reads them; right-click to choose which browsers and profiles appear. Bookmarks just created in Firefox sometimes appear a little later.
+
 ## Window layouts
 
 Arrange your windows, then right-click the center: **Window layouts > Save current arrangement**. Open a layout from the same menu, as an icon in the dock, with its own hotkey or from the search. GirAncora starts missing programs and leaves other windows alone.

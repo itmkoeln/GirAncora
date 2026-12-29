@@ -15,7 +15,7 @@ namespace GirAncora
     internal static class Helpers
     {
         public const string Timer = "Timer", Notes = "Notes", Picker = "ColorPicker", Ruler = "Ruler", Weather = "Weather", Calendar = "Calendar", Tasks = "Tasks", Drives = GirAncora.Drives.Ring, ServerView = ServersForm.Action;
-        public static readonly string[] All = { Timer, Notes, Picker, Ruler, Weather, Calendar, Tasks, Drives, ServerView, SysLoad.Action, Batteries.Action, WorldClock.Action, Quiet.Action, Pomodoro.Action, WindowSwap.Action, ScreenDimmer.Action, Brightness.Action, Shelf.Action, DownloadList.Action, Printers.Default, Countdown.Empty };
+        public static readonly string[] All = { Timer, Notes, Picker, Ruler, Weather, Calendar, Tasks, Drives, ServerView, SysLoad.Action, Batteries.Action, WorldClock.Action, Quiet.Action, Pomodoro.Action, WindowSwap.Action, ScreenDimmer.Action, Brightness.Action, Shelf.Action, DownloadList.Action, Printers.Default, Countdown.Empty, MostUsed.Action, Projects.Action, Bookmarks.Action };
         public static bool Has(string action) { return Array.IndexOf(All, action) >= 0 || Printers.Is(action) || Countdown.Is(action); }
 
         /// <summary>Gesetzt von TrayApp; Fenster dürfen nur dort entstehen.</summary>

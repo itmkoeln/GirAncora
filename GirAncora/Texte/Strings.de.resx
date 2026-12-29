@@ -724,7 +724,7 @@
   <data name="PageFeatures" xml:space="preserve"><value>Funktionen</value></data>
   <data name="FeaturesTitle" xml:space="preserve"><value>Was möchtest du nutzen?</value></data>
   <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora zeigt jetzt auch Laufwerke. Klicke hier und wähle, was du möchtest.</value></data>
-  <data name="FeaturesNew" xml:space="preserve"><value>Neu: Laufwerke</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Neu</value></data>
   <data name="FeaturesAll" xml:space="preserve"><value>Funktionen</value></data>
   <data name="FeaturesHint" xml:space="preserve"><value>Was du abschaltest, verschwindet aus Dock, Menüs und Einstellungen. Nichts wird gelöscht. Ändern kannst du es jederzeit unter Einstellungen &gt; Funktionen.</value></data>
   <data name="FeatureHelpers" xml:space="preserve"><value>Timer, Notizzettel, Farbpipette und Lineal</value></data>
@@ -1033,6 +1033,25 @@
   <data name="NoteDraw" xml:space="preserve"><value>Zeichnen</value></data>
   <data name="NoteDrawHint" xml:space="preserve"><value>Hier mit Stift, Finger oder Maus zeichnen. Radierer oder rechte Maustaste löscht einen Strich.</value></data>
   <data name="NoteInkClear" xml:space="preserve"><value>Zeichnung löschen</value></data>
+  <data name="MostUsed" xml:space="preserve"><value>Meistbenutzt</value></data>
+  <data name="MostUsedEmpty" xml:space="preserve"><value>Noch leer. Gezählt wird, was du ab jetzt über GirAncora startest.</value></data>
+  <data name="MostUsedForget" xml:space="preserve"><value>Aus „Meistbenutzt“ entfernen</value></data>
+  <data name="MostUsedClear" xml:space="preserve"><value>Zählung löschen</value></data>
+  <data name="MostUsedCleared" xml:space="preserve"><value>Zählung gelöscht</value></data>
+  <data name="Projects" xml:space="preserve"><value>Projekte</value></data>
+  <data name="ProjectsEmpty" xml:space="preserve"><value>In den gewählten Ordnern liegen keine Unterordner.</value></data>
+  <data name="ProjectsChoose" xml:space="preserve"><value>Ordner wählen, in dem deine Projekte liegen</value></data>
+  <data name="ProjectsAdd" xml:space="preserve"><value>Projektordner hinzufügen…</value></data>
+  <data name="ProjectsRemove" xml:space="preserve"><value>Projektordner entfernen</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Lesezeichen</value></data>
+  <data name="BookmarksOther" xml:space="preserve"><value>Weitere Lesezeichen</value></data>
+  <data name="BookmarksFrom" xml:space="preserve"><value>Lesezeichen aus</value></data>
+  <data name="BookmarksEmpty" xml:space="preserve"><value>Keine Lesezeichen in Edge, Chrome, Vivaldi, Brave oder Firefox gefunden.</value></data>
+  <data name="BookmarksFailed" xml:space="preserve"><value>Die Lesezeichen lassen sich gerade nicht lesen.</value></data>
+  <data name="FeatureRings" xml:space="preserve"><value>Ringe: Meistbenutzt, Projekte, Lesezeichen</value></data>
+  <data name="FeaturesIcon" xml:space="preserve"><value>Symbol „{0}“ ins Dock legen</value></data>
+  <data name="FeaturesTouch" xml:space="preserve"><value>Griff am rechten Rand und größeres Dock für die Fingerbedienung</value></data>
+  <data name="FeaturesMore" xml:space="preserve"><value>Weltuhr, Auslastung, Pomodoro, Countdown, Ablagefach und mehr findest du im Menü der Mitte unter Hinzufügen.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

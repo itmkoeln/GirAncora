@@ -29,6 +29,12 @@ namespace GirAncora
         /// <summary>Gespeicherte Anordnungen der Fenster.</summary>
         public System.Collections.Generic.List<WindowLayout> Layouts { get; set; } = new System.Collections.Generic.List<WindowLayout>();
         public System.Collections.Generic.List<SearchUse> SearchUses { get; set; } = new System.Collections.Generic.List<SearchUse>();
+        /// <summary>Starts über GirAncora für den Ring "Meistbenutzt".</summary>
+        public System.Collections.Generic.List<ItemUse> ItemUses { get; set; } = new System.Collections.Generic.List<ItemUse>();
+        /// <summary>Ordner, deren Unterordner der Ring "Projekte" zeigt.</summary>
+        public System.Collections.Generic.List<string> ProjectFolders { get; set; } = new System.Collections.Generic.List<string>();
+        /// <summary>Browser und Profile, deren Lesezeichen nicht gezeigt werden.</summary>
+        public System.Collections.Generic.List<string> BookmarksOff { get; set; } = new System.Collections.Generic.List<string>();
         /// <summary>Zuletzt gezeigtes Dock; leer = Standard-Dock.</summary>
         public string ActiveDock { get; set; }
         /// <summary>Prüfsumme des Stands, den dieser PC zuletzt gelesen oder geschrieben hat.</summary>

@@ -67,6 +67,14 @@ Três formas, cada uma ativada em separado em **Definições > Unidades**; de or
 
 Um arco à volta do ícone mostra o espaço ocupado e fica vermelho quando resta pouco. Com o botão direito ejeta as unidades USB em segurança; se um programa o impedir, o GirAncora indica-o, na medida em que o Windows o revele. Aí também volta a ligar as unidades de rede desligadas. As partilhas sem letra, como `\\nas\dados`, são introduzidas por si. Discos internos, leitores de cartões e DVD vazios, disquetes e unidades de rede desligadas estão inicialmente ocultos; pode mudar isso em cada unidade. O GirAncora só verifica enquanto um dock mostra unidades.
 
+## Anéis que se preenchem sozinhos
+
+Adiciona estes ícones em **Adicionar > Mini ferramentas**.
+
+- **Mais usados** mostra o que inicia com mais frequência através do GirAncora. Só conta enquanto o ícone estiver no dock e só neste PC. Os inícios mais antigos contam cada vez menos; com o botão direito elimina entradas ou tudo.
+- **Projetos** mostra as subpastas das suas pastas de projetos, primeiro as editadas há menos tempo. Abre um projeto no Explorador, no terminal, no VS Code e editores semelhantes, como solução ou na página do seu repositório.
+- **Marcadores** mostra os marcadores do Edge, Chrome, Vivaldi, Brave e Firefox. Abrem no navegador predefinido. O GirAncora apenas os lê; com o botão direito escolhe que navegadores e perfis aparecem. Os marcadores acabados de criar no Firefox por vezes aparecem um pouco mais tarde.
+
 ## Disposições de janelas
 
 Organize as janelas e clique direito no centro: **Disposições de janelas > Guardar a disposição atual**. Abra uma disposição no mesmo menu, como ícone no dock, com um atalho próprio ou pela procura. O GirAncora inicia os programas em falta e não mexe nas outras janelas.

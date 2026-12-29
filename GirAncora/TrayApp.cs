@@ -50,6 +50,7 @@ namespace GirAncora
             Policy.Current.ApplyToMachine(LocalState.Current, firstRun);
             L.Apply(_config.Settings.Language);
             Features.Settings = () => _config.Settings;
+            MostUsed.Wanted = () => Features.IsIn(_config, MostUsed.Action);
             DesignGallery.Changed = () => { foreach (DockPage p in _config.Pages) if (p.Design is DockDesign d && OwnDesigns.Is(d) && OwnDesigns.Of(d) == null) p.Design = p.DesignBase; if (OwnDesigns.Is(_config.Settings.Design) && OwnDesigns.Of(_config.Settings.Design) == null) _config.Settings.OwnDesign = 0; _dock.SaveConfig(); _docks.Each(d => d.PreviewDesign(null)); };
             ServersForm.Config = () => _config;
             ServersForm.Save = () => _dock.SaveConfig();

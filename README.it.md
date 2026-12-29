@@ -67,6 +67,14 @@ Tre modi, attivabili singolarmente in **Impostazioni > Unità**; di fabbrica son
 
 Un arco attorno all’icona mostra lo spazio occupato e diventa rosso quando ne resta poco. Con il clic destro espelli le unità USB in sicurezza; se un programma lo impedisce, GirAncora lo nomina, per quanto Windows lo riveli. Da lì riconnetti anche le unità di rete disconnesse. Le condivisioni senza lettera come `\\nas\dati` le inserisci tu. Dischi interni, lettori di schede e DVD vuoti, floppy e unità di rete disconnesse sono inizialmente nascosti; puoi cambiarlo per ogni unità. GirAncora controlla solo mentre un dock mostra unità.
 
+## Anelli che si riempiono da soli
+
+Aggiungi queste icone con **Aggiungi > Mini strumenti**.
+
+- **Più usati** mostra ciò che avvii più spesso con GirAncora. Si conta solo finché l’icona è nel dock e solo su questo PC. Gli avvii più vecchi contano sempre meno; con il tasto destro elimini singole voci o tutto.
+- **Progetti** mostra le sottocartelle delle tue cartelle dei progetti, prima quelle modificate di recente. Apri un progetto in Esplora file, nel terminale, in VS Code ed editor simili, come soluzione o sulla pagina del suo repository.
+- **Segnalibri** mostra i segnalibri di Edge, Chrome, Vivaldi, Brave e Firefox. Si aprono nel browser predefinito. GirAncora li legge soltanto; con il tasto destro scegli quali browser e profili appaiono. I segnalibri appena creati in Firefox a volte appaiono un po’ più tardi.
+
 ## Layout delle finestre
 
 Disponi le finestre, poi clic destro al centro: **Layout delle finestre > Salva la disposizione attuale**. Apri un layout dallo stesso menu, come icona nel dock, con una scorciatoia propria o dalla ricerca. GirAncora avvia i programmi mancanti e lascia stare le altre finestre.

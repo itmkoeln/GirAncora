@@ -67,6 +67,14 @@ Trois possibilités, activables séparément sous **Paramètres > Lecteurs** ; a
 
 Un arc autour de l’icône montre l’espace occupé et devient rouge quand il en reste peu. Par clic droit, vous éjectez les lecteurs USB en toute sécurité ; si un programme l’empêche, GirAncora le nomme, dans la mesure où Windows le révèle. Vous y reconnectez aussi les lecteurs réseau déconnectés. Vous saisissez vous-même les partages sans lettre comme `\\nas\donnees`. Les disques internes, les lecteurs de cartes et de DVD vides, les disquettes et les lecteurs réseau déconnectés sont d’abord masqués ; vous pouvez le changer pour chaque lecteur. GirAncora ne regarde que tant qu’un dock affiche des lecteurs.
 
+## Anneaux qui se remplissent tout seuls
+
+Vous ajoutez ces icônes via **Ajouter > Mini-outils**.
+
+- **Les plus utilisés** montre ce que vous lancez le plus souvent avec GirAncora. Le décompte n’a lieu que tant que l’icône est dans le dock, et uniquement sur ce PC. Les lancements anciens comptent de moins en moins ; un clic droit permet d’effacer une entrée ou tout.
+- **Projets** montre les sous-dossiers de vos dossiers de projets, les plus récemment modifiés d’abord. Vous ouvrez un projet dans l’Explorateur, dans le terminal, dans VS Code et les éditeurs similaires, comme solution ou sur la page de son dépôt.
+- **Favoris** montre les favoris d’Edge, Chrome, Vivaldi, Brave et Firefox. Ils s’ouvrent dans le navigateur par défaut. GirAncora ne fait que les lire ; un clic droit permet de choisir les navigateurs et profils affichés. Les favoris tout juste créés dans Firefox apparaissent parfois un peu plus tard.
+
 ## Dispositions de fenêtres
 
 Disposez vos fenêtres, puis clic droit au centre : **Dispositions de fenêtres > Enregistrer la disposition actuelle**. Rappelez une disposition depuis le même menu, comme icône dans le dock, avec son propre raccourci ou par la recherche. GirAncora lance les programmes manquants et ne touche pas aux autres fenêtres.

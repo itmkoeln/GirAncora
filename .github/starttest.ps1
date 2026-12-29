@@ -177,7 +177,7 @@ function InsLog($name) {
 function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
 function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2; [Test.Maus]::Kuerzel([byte[]](0x11, 0x10, 0x46)); Start-Sleep 1 } # holen und Suche öffnen
 function Tippen($text) { [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
-function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.24</FeaturesSeen>$inhalt</LocalState>" -Encoding utf8 }
+function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.35</FeaturesSeen>$inhalt</LocalState>" -Encoding utf8 }
 
 # 1. Erststart mit Standardeinträgen in der Sprache von Windows
 Remove-Item $daten, $lokal -Recurse -Force -ErrorAction Ignore
@@ -191,7 +191,7 @@ if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostar
 Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'start-0-tour'; InsLog 'start-0-tour'; Fenster (Text $windows 'TourTitle') | Out-Null; Tippen '{ENTER}{ENTER}{ENTER}{ENTER}'; Bild 'start-0-tour-ende'; Tippen '{ENTER}'
 Pruefen 'start-0-funktionen'; InsLog 'start-0-funktionen'; Fenster (Text $windows 'FeaturesTitle') | Out-Null; Tippen '{ENTER}'
 $antworten = Get-Content (Join-Path $lokal 'Local.xml') -Raw
-if ($antworten -notmatch '<FeaturesSeen>1.24' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
+if ($antworten -notmatch '<FeaturesSeen>1.35' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
 $sicherung = [regex]::Match($antworten, '<BackupFolder>(.+?)</BackupFolder>').Groups[1].Value
 if (-not (Get-ChildItem $sicherung -Filter '*.girancora' -ErrorAction Ignore)) { throw "Keine Sicherung in '$sicherung'." }
 Write-Host "Einrichtung geprüft, Sicherung in $sicherung"
@@ -1132,6 +1132,35 @@ if ($h -eq [IntPtr]::Zero) { Mangel 'Der Zettel geht nicht auf (Zeichnen).' } el
     if ((Get-Content (Join-Path $lokal 'Notes.xml') -Raw -ErrorAction Ignore) -notmatch '<Ink>\d') { Mangel 'Die Zeichnung wird nicht gespeichert.' } else { Write-Host 'OK: Zeichnen' }
 }
 Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force -ErrorAction Ignore; Remove-Item (Join-Path $lokal 'Notes.xml') -ErrorAction Ignore
+
+# Ringe: Meistbenutzt, Projekte, Lesezeichen (Vivaldi als JSON, Firefox als echte SQLite-Datei)
+Add-Type -Namespace Test -Name Lite -MemberDefinition @'
+[DllImport("winsqlite3.dll")] static extern int sqlite3_open(byte[] file, out IntPtr db);
+[DllImport("winsqlite3.dll")] static extern int sqlite3_exec(IntPtr db, byte[] sql, IntPtr a, IntPtr b, IntPtr c);
+[DllImport("winsqlite3.dll")] static extern int sqlite3_close(IntPtr db);
+public static int Run(string file, string sql) { IntPtr db; sqlite3_open(System.Text.Encoding.UTF8.GetBytes(file + "\0"), out db); int r = sqlite3_exec(db, System.Text.Encoding.UTF8.GetBytes(sql + "\0"), IntPtr.Zero, IntPtr.Zero, IntPtr.Zero); sqlite3_close(db); return r; }
+'@
+$viv = Join-Path $env:LOCALAPPDATA 'Vivaldi\User Data\Default'; $fuchs = Join-Path $env:APPDATA 'Mozilla\Firefox\Profiles\ab12.Mein Profil'; $projekte = Join-Path $env:TEMP 'projekte'
+New-Item -ItemType Directory -Force $viv, $fuchs, "$projekte\Alt", "$projekte\Neu\.git" | Out-Null
+Set-Content "$viv\Bookmarks" '{"roots":{"bookmark_bar":{"type":"folder","name":"Leiste","children":[{"type":"url","name":"Wetterdienst","url":"https://www.dwd.de/"},{"type":"folder","name":"Ordner A","children":[{"type":"url","name":"Tief","url":"https://example.org/"},{"type":"url","name":"Skript","url":"javascript:alert(1)"}]}]},"other":{"type":"folder","children":[{"type":"url","name":"Anderswo","url":"https://example.com/"}]}}}' -Encoding utf8
+$sql = "CREATE TABLE moz_places(id INTEGER PRIMARY KEY, url TEXT); CREATE TABLE moz_bookmarks(id INTEGER PRIMARY KEY, type INTEGER, fk INTEGER, parent INTEGER, position INTEGER, title TEXT, guid TEXT); INSERT INTO moz_places VALUES(1,'https://www.mozilla.org/'),(2,'https://example.net/'); INSERT INTO moz_bookmarks VALUES(1,2,NULL,0,0,'','root________'),(2,2,NULL,1,0,'menu','menu________'),(3,2,NULL,1,1,'toolbar','toolbar_____'),(4,1,1,3,0,'Füchse','a'),(5,1,2,2,0,'Im Menü','b');"
+Remove-Item "$fuchs\places.sqlite" -ErrorAction Ignore; Write-Host "SQLite: $([Test.Lite]::Run("$fuchs\places.sqlite", $sql))"; $summe = (Get-FileHash "$fuchs\places.sqlite").Hash
+Set-Content "$projekte\Neu\.git\config" "[remote `"origin`"]`n`turl = git@github.com:itmkoeln/GirAncora.git"; Set-Content "$projekte\Neu\App.sln" ''; (Get-Item "$projekte\Alt").LastWriteTime = (Get-Date).AddDays(-9)
+$aus = @(foreach ($b in 'Microsoft\Edge', 'Google\Chrome', 'BraveSoftware\Brave-Browser') { $n = @{ 'Microsoft\Edge' = 'Edge'; 'Google\Chrome' = 'Chrome'; 'BraveSoftware\Brave-Browser' = 'Brave' }[$b]; Get-ChildItem (Join-Path $env:LOCALAPPDATA "$b\User Data") -Directory -ErrorAction Ignore | ForEach-Object { "<string>$n|$($_.Name)</string>" } }) -join ''
+Lokal "<ProjectFolders><string>$projekte</string></ProjectFolders><BookmarksOff>$aus</BookmarksOff>"
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Meist"><Target>MostUsed</Target></DockItem><DockItem Kind="System" Name="Projekte"><Target>Projects</Target></DockItem><DockItem Kind="System" Name="Lesezeichen"><Target>Bookmarks</Target></DockItem><DockItem Kind="Shortcut" Name="Zeichen"><Target>C:\Windows\System32\charmap.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Hier | Out-Null; Druecken 'Lesezeichen'; $n = Hier; Bild 'ring-1-lesezeichen'; InsLog 'ring-1-lesezeichen'; Write-Host "Lesezeichen: $($n -join ' | ')"
+$v = $n | Where-Object { $_ -like 'Vivaldi*' } | Select-Object -First 1; $f = $n | Where-Object { $_ -like 'Firefox*' } | Select-Object -First 1
+if (-not $v -or -not $f) { Mangel 'Vivaldi oder Firefox fehlt bei den Lesezeichen.' } else {
+    Druecken $v; $n = Hier; Write-Host "Vivaldi: $($n -join ' | ')"; if ($n -notcontains 'Wetterdienst' -or $n -notcontains 'Ordner A' -or $n -notcontains 'Weitere Lesezeichen') { Mangel "Die Lesezeichen aus Vivaldi stimmen nicht: $($n -join ' | ')" }
+    Druecken 'Ordner A'; $n = Hier; if ($n -notcontains 'Tief' -or $n -contains 'Skript') { Mangel "Der Lesezeichenordner stimmt nicht: $($n -join ' | ')" } else { Write-Host 'OK: Lesezeichen Vivaldi' }
+    Beenden; Starten; Hier | Out-Null; Druecken 'Lesezeichen'; Hier | Out-Null; Druecken $f; $n = Hier; if ($n -notcontains 'Füchse' -or $n -notcontains 'Weitere Lesezeichen') { Mangel "Die Lesezeichen aus Firefox stimmen nicht: $($n -join ' | ')" } else { Write-Host 'OK: Lesezeichen Firefox' }
+}
+if ((Get-FileHash "$fuchs\places.sqlite").Hash -ne $summe -or (Get-ChildItem $fuchs).Count -ne 1) { Mangel 'Beim Lesen wurde im Firefox-Profil etwas verändert.' }
+Beenden; Starten; Hier | Out-Null; Druecken 'Projekte'; $n = Hier; $i = [array]::IndexOf($n, 'Neu'); if ($i -lt 0 -or $i -gt [array]::IndexOf($n, 'Alt')) { Mangel "Die Projekte stimmen nicht: $($n -join ' | ')" } else {
+    Druecken 'Neu'; $n = Hier; Bild 'ring-2-projekt'; InsLog 'ring-2-projekt'; Write-Host "Projekt: $($n -join ' | ')"; if ($n -notcontains 'App.sln' -or $n -notcontains 'github.com' -or $n -notcontains 'Explorer') { Mangel "Die Wege ins Projekt fehlen: $($n -join ' | ')" } else { Write-Host 'OK: Projekte' } }
+Beenden; Starten; Hier | Out-Null; Druecken 'Zeichen'; Start-Sleep 3; Get-Process charmap -ErrorAction Ignore | Stop-Process -Force; Hier | Out-Null; Druecken 'Meist'; $n = Hier; if ($n -notcontains 'Zeichen') { Bild 'ring-3-meist'; InsLog 'ring-3-meist'; Mangel "Meistbenutzt zählt nicht: $($n -join ' | ')" } else { Write-Host 'OK: Meistbenutzt' }
+Beenden; Remove-Item (Join-Path $env:LOCALAPPDATA 'Vivaldi'), $fuchs, $projekte -Recurse -Force -ErrorAction Ignore
 
 # Laufwerke: eingehängtes Abbild als USB-Ersatz, Netzlaufwerk, Freigabe, Ausgeblendete, Auswerfen mit und ohne Blockade
 $abbild = Join-Path $env:TEMP 'girancora-test.vhdx'; Remove-Item $abbild -Force -ErrorAction Ignore

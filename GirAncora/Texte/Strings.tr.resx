@@ -724,7 +724,7 @@
   <data name="PageFeatures" xml:space="preserve"><value>Özellikler</value></data>
   <data name="FeaturesTitle" xml:space="preserve"><value>Neleri kullanmak istersin?</value></data>
   <data name="FeaturesOffer" xml:space="preserve"><value>GirAncora artık sürücüleri de gösterebiliyor. Buraya tıkla ve ne istediğini seç.</value></data>
-  <data name="FeaturesNew" xml:space="preserve"><value>Yeni: sürücüler</value></data>
+  <data name="FeaturesNew" xml:space="preserve"><value>Yeni</value></data>
   <data name="FeaturesAll" xml:space="preserve"><value>Özellikler</value></data>
   <data name="FeaturesHint" xml:space="preserve"><value>Kapattıkların dock’tan, menülerden ve ayarlardan kaybolur. Hiçbir şey silinmez. Bunu istediğin zaman Ayarlar &gt; Özellikler altında değiştirebilirsin.</value></data>
   <data name="FeatureHelpers" xml:space="preserve"><value>Zamanlayıcı, notlar, renk seçici ve cetvel</value></data>
@@ -1033,6 +1033,25 @@
   <data name="NoteDraw" xml:space="preserve"><value>Çiz</value></data>
   <data name="NoteDrawHint" xml:space="preserve"><value>Buraya kalem, parmak veya fareyle çizin. Silgi veya sağ tuş bir çizgiyi siler.</value></data>
   <data name="NoteInkClear" xml:space="preserve"><value>Çizimi sil</value></data>
+  <data name="MostUsed" xml:space="preserve"><value>En çok kullanılanlar</value></data>
+  <data name="MostUsedEmpty" xml:space="preserve"><value>Henüz boş. Bundan sonra GirAncora ile başlattıklarınız sayılır.</value></data>
+  <data name="MostUsedForget" xml:space="preserve"><value>“En çok kullanılanlar”dan çıkar</value></data>
+  <data name="MostUsedClear" xml:space="preserve"><value>Sayımı sil</value></data>
+  <data name="MostUsedCleared" xml:space="preserve"><value>Sayım silindi</value></data>
+  <data name="Projects" xml:space="preserve"><value>Projeler</value></data>
+  <data name="ProjectsEmpty" xml:space="preserve"><value>Seçilen klasörlerde alt klasör yok.</value></data>
+  <data name="ProjectsChoose" xml:space="preserve"><value>Projelerinizin bulunduğu klasörü seçin</value></data>
+  <data name="ProjectsAdd" xml:space="preserve"><value>Proje klasörü ekle…</value></data>
+  <data name="ProjectsRemove" xml:space="preserve"><value>Proje klasörünü kaldır</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>Yer imleri</value></data>
+  <data name="BookmarksOther" xml:space="preserve"><value>Diğer yer imleri</value></data>
+  <data name="BookmarksFrom" xml:space="preserve"><value>Yer imleri kaynağı</value></data>
+  <data name="BookmarksEmpty" xml:space="preserve"><value>Edge, Chrome, Vivaldi, Brave veya Firefox’ta yer imi bulunamadı.</value></data>
+  <data name="BookmarksFailed" xml:space="preserve"><value>Yer imleri şu anda okunamıyor.</value></data>
+  <data name="FeatureRings" xml:space="preserve"><value>Halkalar: en çok kullanılanlar, projeler, yer imleri</value></data>
+  <data name="FeaturesIcon" xml:space="preserve"><value>“{0}” simgesini dock’a ekle</value></data>
+  <data name="FeaturesTouch" xml:space="preserve"><value>Sağ kenarda tutamaç ve dokunma için daha büyük dock</value></data>
+  <data name="FeaturesMore" xml:space="preserve"><value>Dünya saati, sistem yükü, Pomodoro, geri sayım, raf ve daha fazlası ortadaki menüde Ekle altında.</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

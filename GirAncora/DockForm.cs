@@ -1147,12 +1147,13 @@ namespace GirAncora
                 AfterLaunch(null);
                 return;
             }
-            if (ActivateFileTool(item)) return;
+            if (ActivateFileTool(item) || ActivateRing(item)) return;
             if (item.Kind == ItemKind.System && Countdown.Is(item.Target)) { EditCountdown(item); return; }
             if (item.Kind == ItemKind.System && Layouts.Is(item.Target)) { ApplyLayout(Layouts.Of(item.Target)); return; }
             if (item.Kind == ItemKind.System) { RunSystem(item); return; }
             if (item.Kind == ItemKind.Sequence) { StartAll(item.Children, !item.StartAgain, item.Name); return; }
             if (item.Kind != ItemKind.Shortcut) { Navigate(item); return; }
+            MostUsed.Count(item);
             if (item.Foreign) { item.Foreign = false; if (InDock(item)) SaveConfig(); } // bewusst gestartet
             if (S.SwitchToWindow && !asAdmin && !forceNew && !item.ForceNew && (ModifierKeys & Keys.Shift) == 0 && Servers.OpenSession(item) is IntPtr session && session != IntPtr.Zero)
             {
@@ -2536,6 +2537,7 @@ namespace GirAncora
                     DrawGroupIcon(g, item, box, opacity);
                     DrawPlayBadge(g, box, opacity);
                     return true;
+                case ItemKind.WindowList when item.IconPath == null: SystemIcons.Draw(g, "App:Folder", SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 case ItemKind.Info: DrawInfo(g, item.Data, box, opacity); return true;
                 case ItemKind.System when DrawDisplay(g, item, box, opacity): return true;
                 case ItemKind.System when Drives.Is(item.Target): SystemIcons.Draw(g, Drives.Glyph(item), SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
@@ -3378,6 +3380,7 @@ namespace GirAncora
             if ((item.Kind == ItemKind.Shortcut || item.Kind == ItemKind.LiveFolder) && Paths.ExistsOrNetwork(target))
                 AddEntry(L.T("ShowInExplorer"), () => { System.Threading.Tasks.Task.Run(() => Launcher.ShowInExplorer(target)); if (S.HideAfterLaunch) HideDock(); });
             AddFileToolEntries(item);
+            AddRingEntries(item);
             if (item.ForceNew || item.OpenWith != null) return;
             if (IsManaged(item)) return;
             if (!InDock(item))

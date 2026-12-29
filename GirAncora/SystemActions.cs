@@ -31,6 +31,9 @@ namespace GirAncora
                 case Helpers.ServerView: return L.T("ServerView");
                 case Shelf.Action: return L.T("Shelf");
                 case DownloadList.Action: return L.T("Downloads");
+                case MostUsed.Action: return L.T("MostUsed");
+                case Projects.Action: return L.T("Projects");
+                case Bookmarks.Action: return L.T("Bookmarks");
                 case Printers.Default: return L.T("Printer");
                 case string printer when Printers.Is(printer): return Printers.NameOf(printer);
                 case string count when Countdown.Is(count): return L.T("Countdown");

@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.35.0 (2026-12-29, intern)
+
+- Meistbenutzt: ein Ring mit dem, was du am häufigsten über GirAncora startest. Gezählt wird nur auf diesem PC / Most used: a ring with what you start most often with GirAncora. Counting stays on this PC
+- Projekte: ein Ring mit deinen Projektordnern, zuletzt bearbeitete zuerst. Öffnen im Explorer, im Terminal, im Editor oder auf der Seite des Repositorys / Projects: a ring with your project folders, most recently edited first. Open them in Explorer, the terminal, an editor or on the repository page
+- Lesezeichen aus Edge, Chrome, Vivaldi, Brave und Firefox als Ring, nur gelesen / Bookmarks from Edge, Chrome, Vivaldi, Brave and Firefox as a ring, read only
+- Nach dem Update fragt GirAncora einmal, welche der neuen Symbole ins Dock sollen / After the update GirAncora asks once which of the new icons should go into the dock
+
 ## 1.34.0 (2026-12-29, intern)
 
 - Griff am Bildschirmrand: antippen oder hereinziehen öffnet das Dock an dieser Stelle / Handle at the screen edge: tap it or pull it in to open the dock right there

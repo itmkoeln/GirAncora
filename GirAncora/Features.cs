@@ -10,9 +10,9 @@ namespace GirAncora
     internal static class Features
     {
         /// <summary>Erhöhen, wenn etwas dazukommt, nach dem gefragt werden soll.</summary>
-        public const string Edition = "1.24";
-        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood", FileTools = "FileTools";
-        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, FileTools, Recent };
+        public const string Edition = "1.35";
+        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Rings = "Rings", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood", FileTools = "FileTools";
+        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, FileTools, Rings, Recent };
 
         private static readonly Settings None = new Settings();
         /// <summary>Gesetzt von TrayApp.</summary>
@@ -45,6 +45,7 @@ namespace GirAncora
                 case Monitors: return L.T("FeatureMonitors");
                 case Mood: return L.T("FeatureMood");
                 case FileTools: return L.T("FeatureFiles");
+                case Rings: return L.T("FeatureRings");
                 default: return L.T("RecentShow");
             }
         }
@@ -61,6 +62,7 @@ namespace GirAncora
             if (item.Target == GirAncora.Helpers.Calendar) return Calendar;
             if (item.Target == GirAncora.Helpers.Tasks) return Tasks;
             if (item.Target == GirAncora.Shelf.Action || item.Target == DownloadList.Action || Printers.Is(item)) return FileTools;
+            if (item.Target == MostUsed.Action || item.Target == Projects.Action || item.Target == Bookmarks.Action) return Rings;
             if (GirAncora.Countdown.Is(item.Target)) return Calendar;
             switch (item.Target)
             {
@@ -73,15 +75,15 @@ namespace GirAncora
 
         public static bool Hides(DockItem item) { return Of(item) is string f && !On(f) || item.Kind == ItemKind.Group && item.Children.Count > 0 && item.Children.All(Hides); }
 
-        public static bool RingIn(DockConfig config) { return config.Roots.Any(HasRing); }
-        private static bool HasRing(DockItem i) { return i.Kind == ItemKind.System && i.Target == GirAncora.Drives.Ring || i.Children.Any(HasRing); }
+        public static bool IsIn(DockConfig config, string action) { return config.Roots.Any(r => Has(r, action)); }
+        private static bool Has(DockItem i, string action) { return i.Kind == ItemKind.System && i.Target == action || i.Children.Any(c => Has(c, action)); }
 
-        /// <summary>Legt das Symbol "Laufwerke" ins Standard-Dock oder nimmt es überall heraus.</summary>
-        public static void PutRing(DockConfig config, bool on)
+        /// <summary>Legt ein Symbol ins Standard-Dock oder nimmt es überall heraus.</summary>
+        public static void Put(DockConfig config, string action, bool on)
         {
-            if (on == RingIn(config)) return;
-            if (on) { config.Root.Children.Add(SystemActions.Item(GirAncora.Drives.Ring)); return; }
-            void Clear(DockItem i) { i.Children.RemoveAll(c => c.Kind == ItemKind.System && c.Target == GirAncora.Drives.Ring); i.Children.ForEach(Clear); }
+            if (on == IsIn(config, action)) return;
+            if (on) { config.Root.Children.Add(SystemActions.Item(action)); return; }
+            void Clear(DockItem i) { i.Children.RemoveAll(c => c.Kind == ItemKind.System && c.Target == action); i.Children.ForEach(Clear); }
             foreach (DockItem root in config.Roots) Clear(root);
         }
     }
@@ -99,16 +101,23 @@ namespace GirAncora
             t.Padding = new Padding(18, 12, 18, 6);
             Label Hint(string text) => new Label { Text = text, AutoSize = true, Tag = "hinweis", MaximumSize = new Size(470, 0), Margin = new Padding(3, 0, 3, 4) };
             Label Head(string text) { Label l = Dialogs.Heading(text); l.Margin = new Padding(3, 12, 3, 4); return l; }
-            CheckBox ring = null, usb = null;
+            CheckBox ring = null, usb = null, grip = null;
+            var icons = new Dictionary<string, CheckBox>();
+            bool mayAdd = Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems);
+            t.Controls.Add(Head(L.T("FeaturesNew")));
+            if (mayAdd && Features.Offered(Features.Rings))
+                foreach (string a in new[] { MostUsed.Action, Projects.Action, Bookmarks.Action })
+                    if (!Policy.Current.IsOff(Policy.SystemPrefix + a)) t.Controls.Add(icons[a] = new CheckBox { Text = L.T("FeaturesIcon", SystemActions.Name(a)), AutoSize = true, Checked = Features.IsIn(config, a), Margin = new Padding(3, 2, 3, 2) });
+            if (Touch.HasScreen) t.Controls.Add(grip = new CheckBox { Text = L.T("FeaturesTouch"), AutoSize = true, Checked = LocalState.Current.Grip != EdgeMode.Off, Margin = new Padding(3, 2, 3, 2) });
             if (Features.Offered(Features.Drives))
             {
-                t.Controls.Add(Head(L.T("FeaturesNew")));
-                ring = new CheckBox { Text = L.T("DrivesRing"), AutoSize = true, Checked = Features.RingIn(config) };
+                ring = new CheckBox { Text = L.T("DrivesRing"), AutoSize = true, Checked = Features.IsIn(config, GirAncora.Drives.Ring) };
                 usb = new CheckBox { Text = L.T("DrivesUsb"), AutoSize = true, Checked = s.UsbAppears, Enabled = !Policy.Current.IsLocked("UsbAppears") };
-                if (Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems)) t.Controls.Add(ring);
+                if (mayAdd) t.Controls.Add(ring);
                 t.Controls.Add(usb);
                 t.Controls.Add(Hint(L.T("DrivesPinHint")));
             }
+            t.Controls.Add(Hint(L.T("FeaturesMore")));
             t.Controls.Add(Head(L.T("FeaturesAll")));
             t.Controls.Add(Hint(L.T("FeaturesHint")));
             var boxes = new Dictionary<string, CheckBox>();
@@ -129,9 +138,15 @@ namespace GirAncora
             {
                 if (DialogResult != DialogResult.OK) return;
                 foreach (KeyValuePair<string, CheckBox> b in boxes) Features.Set(s, b.Key, b.Value.Checked);
+                foreach (KeyValuePair<string, CheckBox> i in icons) Features.Put(config, i.Key, boxes[Features.Rings].Checked && i.Value.Checked);
+                if (grip != null && grip.Checked != (LocalState.Current.Grip != EdgeMode.Off))
+                {
+                    LocalState.Current.Grip = grip.Checked ? EdgeMode.Right : EdgeMode.Off;
+                    if (!Policy.Current.IsLocked("TouchPercent")) s.TouchPercent = grip.Checked ? 150 : 100;
+                }
                 if (ring == null) return;
                 bool on = boxes[Features.Drives].Checked;
-                if (ring.Parent != null) Features.PutRing(config, on && ring.Checked);
+                if (ring.Parent != null) Features.Put(config, GirAncora.Drives.Ring, on && ring.Checked);
                 s.UsbAppears = on && usb.Checked;
             };
         }

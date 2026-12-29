@@ -67,6 +67,14 @@ Drei Wege, einzeln einschaltbar unter **Einstellungen > Laufwerke**, ab Werk ist
 
 Ein Bogen um das Symbol zeigt den belegten Platz und wird rot, wenn wenig frei ist. Per Rechtsklick wirfst du USB-Laufwerke sicher aus; blockiert ein Programm das, nennt GirAncora es, soweit Windows es verrät. Getrennte Netzlaufwerke verbindest du dort neu. Freigaben ohne Buchstaben wie `\\nas\daten` trägst du selbst ein. Interne Festplatten, leere Kartenleser und DVD-Laufwerke, Disketten und getrennte Netzlaufwerke sind zunächst ausgeblendet, das ist für jedes Laufwerk einzeln änderbar. GirAncora sieht nur nach, solange ein Dock Laufwerke zeigt.
 
+## Ringe, die sich selbst füllen
+
+Die Symbole fügst du über **Hinzufügen > Mini-Helfer** ein.
+
+- **Meistbenutzt** zeigt, was du am häufigsten über GirAncora startest. Gezählt wird nur, solange das Symbol im Dock liegt, und nur auf diesem PC. Ältere Starts zählen nach und nach weniger; per Rechtsklick löschst du einzelne Einträge oder alles.
+- **Projekte** zeigt die Unterordner deiner Projektordner, zuletzt bearbeitete zuerst. Ein Projekt öffnest du im Explorer, im Terminal, in VS Code und verwandten Editoren, als Projektmappe oder auf der Seite seines Repositorys.
+- **Lesezeichen** zeigt die Lesezeichen aus Edge, Chrome, Vivaldi, Brave und Firefox. Sie öffnen sich im Standardbrowser. GirAncora liest sie nur; per Rechtsklick wählst du, welche Browser und Profile erscheinen. In Firefox frisch angelegte Lesezeichen erscheinen manchmal etwas später.
+
 ## Fensterlayouts
 
 Ordne deine Fenster an, dann Rechtsklick auf die Mitte: **Fensterlayouts > Jetzige Anordnung speichern**. Aufrufen kannst du ein Layout im selben Menü, als Symbol im Dock, mit eigener Tastenkombination oder über die Suche. GirAncora startet fehlende Programme und lässt andere Fenster in Ruhe.
