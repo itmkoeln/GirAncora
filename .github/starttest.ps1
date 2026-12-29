@@ -1411,6 +1411,28 @@ if ($m -eq [IntPtr]::Zero) { Mangel 'Das Mini-Dock fehlt.' } else {
 Beenden; Lokal ''
 Get-Process | Where-Object ProcessName -like 'GirAncora*' | Stop-Process -Force -ErrorAction Ignore; Remove-Item (Join-Path $lokal 'Notes.xml*') -ErrorAction Ignore
 
+# Hinausziehen in einen Ordner, Papierkorb in der Mitte, Fächer beim Schweben, Ring "Jetzt passend"
+$ziel = Join-Path $env:TEMP 'ziehziel'; $quelle = Join-Path $env:TEMP 'ziehquelle.txt'; Remove-Item $ziel -Recurse -Force -ErrorAction Ignore; New-Item -ItemType Directory -Force $ziel | Out-Null; Set-Content $quelle 'gezogen'
+Lokal ''; Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language><HoverFan>true</HoverFan><HideAfterLaunch>false</HideAfterLaunch></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children><DockItem Name=`"Zieh mich`"><Target>$quelle</Target></DockItem><DockItem Name=`"Zeichen`"><Target>C:\Windows\System32\charmap.exe</Target></DockItem><DockItem Kind=`"System`" Name=`"Passend`"><Target>Suited</Target></DockItem><DockItem Kind=`"System`" Name=`"Weg damit`"><Target>Timer</Target></DockItem></Children></Root></GirAncora>" -Encoding utf8
+Start-Process explorer.exe $ziel; Start-Sleep 6; $w = [Test.Maus]::FindWindow('CabinetWClass', [NullString]::Value)
+Starten; Hier | Out-Null
+function Ziehen($name, $zuX, $zuY) { $r = (Eintrag $name).Current.BoundingRectangle; $vonX = $r.X + $r.Width / 2; $vonY = $r.Y + $r.Height / 2; [Test.Maus]::SetCursorPos([int]$vonX, [int]$vonY) | Out-Null; Start-Sleep -Milliseconds 300; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); foreach ($s in 1..25) { [Test.Maus]::SetCursorPos([int]($vonX + ($zuX - $vonX) * $s / 25), [int]($vonY + ($zuY - $vonY) * $s / 25)) | Out-Null; [Test.Maus]::mouse_event(1, 0, 0, 0, 0); Start-Sleep -Milliseconds 40 }; Start-Sleep 1 }
+if ($w -eq [IntPtr]::Zero) { Write-Host '::warning::Das Explorer-Fenster ist nicht da.' } else {
+    $e = [Test.Maus+RECT]::new(); [Test.Maus]::GetWindowRect($w, [ref]$e) | Out-Null; Write-Host "Explorer: $($e.Left),$($e.Top),$($e.Right),$($e.Bottom)"; $breit = $e.Right - $e.Left
+    $x = if ([math]::Abs($e.Right - 60 - $mitteX) -gt 260) { $e.Right - 60 } else { $e.Left + [int]($breit * 0.45) }; Ziehen 'Zieh mich' $x ($e.Bottom - 90); Bild 'zieh-1-hinaus'; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 3
+    if (-not (Test-Path (Join-Path $ziel 'ziehquelle.txt'))) { InsLog 'zieh-1-hinaus'; Mangel 'Die Datei kommt beim Hinausziehen nicht im Ordner an.' } else { Write-Host 'OK: Datei hinausgezogen' }
+    if (-not (Test-Path $quelle)) { Mangel 'Das Original ist beim Hinausziehen verschwunden.' }
+}
+Hier | Out-Null; if (-not (Eintrag 'Zieh mich')) { Mangel 'Das Symbol ist nach dem Hinausziehen aus dem Dock verschwunden.' }
+Ziehen 'Weg damit' $mitteX $mitteY; Bild 'zieh-2-papierkorb'; InsLog 'zieh-2-papierkorb'; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2; Tippen '{ENTER}'; $n = Hier
+if ($n -contains 'Weg damit') { Bild 'zieh-3-noch-da'; InsLog 'zieh-3-noch-da'; Mangel 'Der Papierkorb in der Mitte entfernt nicht.' } else { Write-Host 'OK: Papierkorb in der Mitte' }
+Druecken 'Zeichen'; Start-Sleep 3; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 1; Hier | Out-Null
+$r = (Eintrag 'Zeichen').Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; [Test.Maus]::mouse_event(1, 1, 0, 0, 0); Start-Sleep 3
+$f = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HoverFan')); Bild 'faecher'; InsLog 'faecher'; if ($f -eq [IntPtr]::Zero) { Mangel 'Der Fächer kommt nicht.' } else { Write-Host 'OK: Fächer' }
+[Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 2; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'HoverFan')) -ne [IntPtr]::Zero) { Mangel 'Der Fächer bleibt stehen.' }
+Hier | Out-Null; Druecken 'Passend'; $n = Hier; Bild 'ring-passend'; if ($n -notcontains 'Zeichen') { InsLog 'ring-passend'; Mangel "Der Ring schlägt das eben Gestartete nicht vor: $($n -join ', ')" } else { Write-Host 'OK: Jetzt passend' }
+Beenden; Get-Process charmap, notepad -ErrorAction Ignore | Stop-Process -Force; Lokal ''
+
 # Ringe: Meistbenutzt, Projekte, Lesezeichen (Vivaldi als JSON, Firefox als echte SQLite-Datei)
 Add-Type -Namespace Test -Name Lite -MemberDefinition @'
 [DllImport("winsqlite3.dll")] static extern int sqlite3_open(byte[] file, out IntPtr db);

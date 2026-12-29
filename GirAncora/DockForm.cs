@@ -116,6 +116,7 @@ namespace GirAncora
             _watch.Tick += (s, e) => { WatchOutsideClick(); WatchPointer(); TickLive(); };
             _liveTimer.Tick += (s, e) => { TickLive(); if (_liveOn && !_anim.Enabled) Render(); };
             _longPress.Tick += (s, e) => OnLongPress();
+            _fan.Tick += (s, e) => OpenFan();
             _attention.Changed += AttentionChanged;
             _media = _media ?? new MediaWatcher(ui);
             _media.Changed += Redraw;
@@ -555,6 +556,7 @@ namespace GirAncora
             _hideWhenDone = false;
             _searchMode = false;
             _byFinger = Touch.Finger;
+            RememberWork();
             ReadColors();
             if (!Visible) CaptureBeforeShow(center);
             if (!Visible && S.CheckContrast) _probe.Capture(Screen.FromPoint(center).Bounds);
@@ -580,6 +582,7 @@ namespace GirAncora
             _anim.Stop(); _watch.Stop();
             if (Visible && !_suspended) Sounds.Play(Sounds.Kind.Close, Design);
             PlayClosing();
+            FanForm.Shut();
             _suspended = false;
             if (Visible) HiddenAt = DateTime.UtcNow;
             CancelDrag();
@@ -642,6 +645,7 @@ namespace GirAncora
             }
             if (_gesture) { UpdateHot(PointToDock(Cursor.Position)); return; }
             FollowForeground();
+            RememberWork();
             if (_suspended) return;
             TrySwitch();
             RefreshInfo();
@@ -652,7 +656,7 @@ namespace GirAncora
             bool down = Native.IsKeyDown(Native.VK_LBUTTON) || Native.IsKeyDown(Native.VK_RBUTTON);
             bool pressedNow = down && !_buttonWasDown;
             _buttonWasDown = down;
-            if (pressedNow && CanAutoHide && Native.GetForegroundWindow() != Handle && !IsOverDock(Cursor.Position)) HideDock();
+            if (pressedNow && CanAutoHide && Native.GetForegroundWindow() != Handle && !IsOverDock(Cursor.Position) && !FanForm.Covers(Cursor.Position)) HideDock();
         }
 
         /// <summary>
@@ -695,6 +699,15 @@ namespace GirAncora
             _probe.Capture(Screen.FromPoint(_center).Bounds, DockBounds);
             CheckVisibility();
             Render();
+        }
+
+        private static IntPtr _workWindow; // womit zuletzt gearbeitet wurde, bevor das Dock an der Reihe war
+        private static void RememberWork()
+        {
+            IntPtr front = Native.GetForegroundWindow();
+            if (front == IntPtr.Zero || front == _workWindow) return;
+            Native.GetWindowThreadProcessId(front, out int process);
+            if (process != Environment.ProcessId) _workWindow = front;
         }
 
         private bool CoversDock(IntPtr window) { return AppWindows.IsFullscreen(window, Screen.FromPoint(_center).Bounds); }
@@ -1206,6 +1219,7 @@ namespace GirAncora
             if (item.Kind == ItemKind.LiveFolder && item.Foreign) { item.Foreign = false; if (InDock(item)) SaveConfig(); }
             if (item.Kind != ItemKind.Shortcut) { Navigate(item); return; }
             MostUsed.Count(item);
+            Suited.Count(item, AppWindows.ProgramOf(_workWindow));
             if (item.Foreign) { item.Foreign = false; if (InDock(item)) SaveConfig(); } // bewusst gestartet
             if (S.SwitchToWindow && !asAdmin && !forceNew && !item.ForceNew && (ModifierKeys & Keys.Shift) == 0 && Servers.OpenSession(item) is IntPtr session && session != IntPtr.Zero)
             {
@@ -2733,7 +2747,7 @@ namespace GirAncora
         {
             float r = _layout.HubRadius;
             bool deep = _path.Count > 1;
-            bool dropOut = _dragging && deep && _hubHot;
+            bool trash = _dragging && !deep && !ReadOnlyView, dropOut = _dragging && deep && _hubHot || trash && _hubHot;
             Color back = Color.FromArgb((int)Math.Round(_hubOpacity * 255), HubColor(_hubHot));
             bool offer = _offer != null && !Searching && _hint == null;
             Color text2 = dropOut || offer ? _colors.OnAccent : TextColor;
@@ -2750,6 +2764,7 @@ namespace GirAncora
             else if (_searchMode) { DrawFittedText(g, L.T("TypeToSearch"), new RectangleF(-r * 0.86f, -r * 0.5f, r * 1.72f, r), 13 * _scale, Color.FromArgb(170, text2)); return; }
             else if (_offer != null) text = L.T("PinOffer", _offer.Name);
             else if (_dragging && deep) text = L.T("OneLevelUp");
+            else if (trash) { DrawTrash(g, r, text2); return; }
             else if (deep) text = Current.Name;
             else if (_cells.Count == 0) text = L.T("DropFilesHere");
             else if (!_hubHot && HubPicture() is Bitmap logo) { DrawHubPicture(g, logo, r); if (ManyDocks) DrawDockDots(g, r, text2); return; }
@@ -2822,6 +2837,21 @@ namespace GirAncora
                 }
                 if (_cells.Count == 0) DrawFittedText(g, L.T("NothingFound"), new RectangleF(-r * 0.8f, r * 0.25f, r * 1.6f, r * 0.5f), 11 * _scale, faint);
             }
+        }
+
+        /// <summary>Beim Ziehen eines Symbols wird die Mitte zum Papierkorb.</summary>
+        private void DrawTrash(Graphics g, float r, Color color)
+        {
+            float u = r * 0.034f;
+            using (var pen = new Pen(color, Math.Max(1.5f, r * 0.05f)) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
+            {
+                float y = -r * 0.16f;
+                g.DrawLine(pen, -9 * u, y - 7 * u, 9 * u, y - 7 * u);
+                g.DrawLines(pen, new[] { new PointF(-3 * u, y - 7 * u), new PointF(-3 * u, y - 10 * u), new PointF(3 * u, y - 10 * u), new PointF(3 * u, y - 7 * u) });
+                g.DrawLines(pen, new[] { new PointF(-7 * u, y - 7 * u), new PointF(-6 * u, y + 9 * u), new PointF(6 * u, y + 9 * u), new PointF(7 * u, y - 7 * u) });
+                g.DrawLine(pen, -2 * u, y - 2 * u, -2 * u, y + 5 * u); g.DrawLine(pen, 2 * u, y - 2 * u, 2 * u, y + 5 * u);
+            }
+            DrawFittedText(g, L.T("Remove"), new RectangleF(-r * 0.8f, r * 0.26f, r * 1.6f, r * 0.4f), 12 * _scale, color);
         }
 
         private void DrawHubSymbol(Graphics g, float r, bool back, bool raised, Color color)
@@ -2946,7 +2976,7 @@ namespace GirAncora
             _hot = hot; _hubHot = hub; _keyboardFocus = false;
             if (S.HandCursor || Cursor == Cursors.Hand) Cursor = S.HandCursor && (hot != null || hub) ? Cursors.Hand : Cursors.Default;
             if (hot == null) _dwellOn = null;
-            if (animate) Dwell(hot);
+            if (animate) { Dwell(hot); WatchFan(hot); }
             if (animate) { Render(); StartAnimation(); }
         }
 
@@ -3023,7 +3053,8 @@ namespace GirAncora
                 else if (_pressed != null)
                 {
                     if (moved && !_dragging && !_touch && FileOf(_pressed.Item) is string file) { DragOut(file); return; }
-                    if (moved && !ReadOnlyView) _dragging = true;
+                    if (moved && !ReadOnlyView) { _dragging = true; FanForm.Shut(); }
+                    if (_dragging && !_touch && !IsOverDock(screen) && OutgoingData(_pressed.Item) is DataObject data) { DragItemOut(_pressed, data); return; }
                     if (_dragging)
                     {
                         _ghost = p;
@@ -3160,7 +3191,7 @@ namespace GirAncora
             }
             else if (OverHub(p))
             {
-                if (_path.Count < 2) { Render(); return; }
+                if (_path.Count < 2) { Render(); DockItem gone = cell.Item; BeginInvoke(new Action(() => { if (!IsDisposed) Remove(gone); })); return; } // Papierkorb
                 list.Remove(cell.Item);
                 _path[_path.Count - 2].Children.Add(cell.Item);
             }
@@ -3290,6 +3321,15 @@ namespace GirAncora
 
         protected override void OnDragOver(DragEventArgs e)
         {
+            if (_outgoing != null) // eigenes Symbol, wieder über dem Dock: gewöhnlich ordnen
+            {
+                e.Effect = (e.AllowedEffect & DragDropEffects.Link) != 0 ? DragDropEffects.Link : e.AllowedEffect & DragDropEffects.Copy;
+                PointF at = PointToDock(new Point(e.X, e.Y));
+                _pressed = _outgoing; _dragging = IsOverDock(new Point(e.X, e.Y));
+                _ghost = at; _hubHot = OverHub(at); _dropTarget = _dragging ? FindGroupAt(at, _outgoing) : null;
+                Render();
+                return;
+            }
             bool usable = !ReadOnlyView && (e.Data.GetDataPresent(DataFormats.FileDrop) || DroppedUrl(e.Data) != null);
             // Nie "Verschieben" anbieten: die Originaldateien bleiben, wo sie sind.
             e.Effect = !usable ? DragDropEffects.None
@@ -3323,11 +3363,20 @@ namespace GirAncora
             if (answer == 0 || answer == 1) FileActions.PutInto(taker.ExpandedTarget, files, answer == 1, ShowError);
         }
 
-        protected override void OnDragLeave(EventArgs e) { _dropTarget = null; Render(); }
+        protected override void OnDragLeave(EventArgs e) { _dropTarget = null; if (_outgoing != null) { _dragging = _hubHot = false; } Render(); }
 
         protected override void OnDragDrop(DragEventArgs e)
         {
             PointF p = PointToDock(new Point(e.X, e.Y));
+            if (_outgoing != null)
+            {
+                Cell back = _outgoing;
+                bool over = IsOverDock(new Point(e.X, e.Y));
+                _outgoing = null; CancelDrag(); Render();
+                if (over) BeginInvoke(new Action(() => { if (!IsDisposed && _cells.Contains(back)) FinishDrag(back, p); }));
+                e.Effect = DragDropEffects.None;
+                return;
+            }
             Cell group = FindGroupAt(p, null);
             _dropTarget = null;
             if (FileTaker(e) is Cell taker && e.Data.GetData(DataFormats.FileDrop) is string[] given)

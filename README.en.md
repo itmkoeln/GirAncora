@@ -37,6 +37,10 @@ All keys can be changed under **Settings > Controls > Shortcuts**. The dock star
 
 **Mini dock:** Under **Settings** > **Controls** you can turn on a small circle at the edge of the screen. It shows up to five icons and always stays visible. A click on its center opens the large dock next to it. Drag it to move it, also to another edge or monitor. Right-click to choose the icons.
 
+**Dragging out and removing:** Drag a file, folder or program out of the circle to drop it elsewhere, for example into an e-mail or a folder. Programs are dropped as shortcuts, everything else as a copy; the original stays where it is. Inside the circle you rearrange. While dragging, the middle turns into a bin: whatever you release there is removed from the dock after a question.
+
+**Fan:** With **Show windows, files and tasks when hovering over a program** in the settings, a list opens next to a program once the pointer rests on it: open windows, recently used files and tasks such as “New private window”.
+
 ## Search, calculate, convert
 
 Search finds apps and pages of Windows Settings. It calculates (`12*7`, `200+10%`) and converts (`5 km in mi`, `20 usd in eur`).
@@ -93,6 +97,8 @@ You add these icons via **Add > Mini tools**.
 - **Most used** shows what you start most often with GirAncora. It only counts while the icon is in the dock, and only on this PC. Older starts gradually count less; right-click to delete single entries or everything.
 - **Projects** shows the subfolders of your project folders, most recently edited first. Open a project in Explorer, in the terminal, in VS Code and related editors, as a solution or on the page of its repository.
 - **Bookmarks** shows the bookmarks from Edge, Chrome, Vivaldi, Brave and Firefox. They open in the default browser. GirAncora only reads them; right-click to choose which browsers and profiles appear. Bookmarks just created in Firefox sometimes appear a little later.
+
+**Right for now** suggests what you probably need now. The ring learns from your own starts: time and weekday, the program before, network and monitors, the next appointment. The arrangement of your dock stays as it is. It only learns while the icon is in the dock, and only on this PC; network, program and appointment are stored there only as checksums. Right-click to delete everything.
 
 ## Window layouts
 

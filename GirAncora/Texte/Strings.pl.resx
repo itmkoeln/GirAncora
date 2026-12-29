@@ -1883,4 +1883,12 @@
   <data name="TopicProfiles" xml:space="preserve"><value>Profile użytkownika</value></data>
   <data name="TopicProfilesText" xml:space="preserve"><value>Praca, dom albo kilka osób: każdy profil ma własne doki, kalendarze i notatki, na życzenie z hasłem. Znajdziesz w Doki &gt; Zarządzaj profilami.</value></data>
   <data name="ProfPassNotSaved" xml:space="preserve"><value>Nie udało się zapisać hasła. Nadal obowiązuje poprzedni stan.</value></data>
+  <data name="HoverFan" xml:space="preserve"><value>Pokazuj okna, pliki i zadania po najechaniu na program</value></data>
+  <data name="WhyHoverFan" xml:space="preserve"><value>Gdy wskaźnik zatrzyma się na chwilę na programie, obok otworzy się mała lista: jego otwarte okna, ostatnio używane pliki i zadania, np. „Nowe okno prywatne”. Wszystko pochodzi z Windows; GirAncora niczego nie zapisuje.</value></data>
+  <data name="FanWindows" xml:space="preserve"><value>Otwarte okna</value></data>
+  <data name="FanFiles" xml:space="preserve"><value>Ostatnio używane</value></data>
+  <data name="FanTasks" xml:space="preserve"><value>Zadania</value></data>
+  <data name="Suited" xml:space="preserve"><value>Teraz pasuje</value></data>
+  <data name="SuitedEmpty" xml:space="preserve"><value>Jeszcze pusto. Od teraz GirAncora zapamiętuje na tym komputerze, co, kiedy i przy czym uruchamiasz.</value></data>
+  <data name="SuitedForget" xml:space="preserve"><value>Usuń z „Teraz pasuje”</value></data>
 </root>

@@ -102,6 +102,8 @@ namespace GirAncora
             return result;
         }
 
+        public static string ProgramOf(IntPtr window) { if (window == IntPtr.Zero) return null; Native.GetWindowThreadProcessId(window, out int process); return process == Environment.ProcessId ? null : ProcessPath(process); }
+
         /// <summary>EXE des aktiven Fensters; null bei Desktop, Taskleiste und GirAncora selbst (dann gilt das vorige weiter).</summary>
         public static string ForegroundProgram()
         {

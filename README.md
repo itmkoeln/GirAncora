@@ -37,6 +37,10 @@ Alle Tasten lassen sich unter **Einstellungen > Bedienung > Tastenkürzel** änd
 
 **Mini-Dock:** Unter **Einstellungen** > **Bedienung** schaltest du einen kleinen Kreis am Bildschirmrand ein. Er zeigt bis zu fünf Symbole und bleibt immer zu sehen. Ein Klick auf seine Mitte öffnet das große Dock daneben. Ziehen verschiebt ihn, auch an einen anderen Rand oder Monitor. Mit der rechten Maustaste wählst du die Symbole.
 
+**Hinausziehen und entfernen:** Ziehst du eine Datei, einen Ordner oder ein Programm aus dem Kreis hinaus, legst du es dort ab, etwa in einer E-Mail oder einem Ordner. Programme werden dabei als Verknüpfung abgelegt, alles andere als Kopie; das Original bleibt, wo es ist. Innerhalb des Kreises ordnest du um. Beim Ziehen wird die Mitte zum Papierkorb: Was du dort loslässt, nimmt GirAncora nach einer Rückfrage aus dem Dock.
+
+**Fächer:** Mit **Beim Schweben über einem Programm Fenster, Dateien und Aufgaben zeigen** in den Einstellungen klappt neben einem Programm eine Liste auf, sobald der Zeiger kurz darauf ruht: offene Fenster, zuletzt benutzte Dateien und Aufgaben wie „Neues privates Fenster“.
+
 ## Suchen, rechnen, umrechnen
 
 Die Suche findet Apps und Seiten der Windows-Einstellungen. Sie rechnet (`12*7`, `200+10%`) und wandelt um (`5 km in mi`, `20 usd in eur`).
@@ -93,6 +97,8 @@ Die Symbole fügst du über **Hinzufügen > Mini-Helfer** ein.
 - **Meistbenutzt** zeigt, was du am häufigsten über GirAncora startest. Gezählt wird nur, solange das Symbol im Dock liegt, und nur auf diesem PC. Ältere Starts zählen nach und nach weniger; per Rechtsklick löschst du einzelne Einträge oder alles.
 - **Projekte** zeigt die Unterordner deiner Projektordner, zuletzt bearbeitete zuerst. Ein Projekt öffnest du im Explorer, im Terminal, in VS Code und verwandten Editoren, als Projektmappe oder auf der Seite seines Repositorys.
 - **Lesezeichen** zeigt die Lesezeichen aus Edge, Chrome, Vivaldi, Brave und Firefox. Sie öffnen sich im Standardbrowser. GirAncora liest sie nur; per Rechtsklick wählst du, welche Browser und Profile erscheinen. In Firefox frisch angelegte Lesezeichen erscheinen manchmal etwas später.
+
+**Jetzt passend** schlägt vor, was gerade dran ist. Der Ring lernt aus deinen eigenen Starts: Uhrzeit und Wochentag, das Programm davor, Netzwerk und Monitore, der nächste Termin. Deine Anordnung im Dock bleibt, wie sie ist. Gelernt wird nur, solange das Symbol im Dock liegt, und nur auf diesem PC; Netzwerk, Programm und Termin stehen dort nur als Prüfsumme. Per Rechtsklick löschst du alles.
 
 ## Fensterlayouts
 

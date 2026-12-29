@@ -1883,4 +1883,12 @@
   <data name="TopicProfiles" xml:space="preserve"><value>Användarprofiler</value></data>
   <data name="TopicProfilesText" xml:space="preserve"><value>Arbete, privat eller flera personer: varje profil har egna dockor, kalendrar och lappar, med lösenord om du vill. Finns under Dockor &gt; Hantera profiler.</value></data>
   <data name="ProfPassNotSaved" xml:space="preserve"><value>Lösenordet gick inte att spara. Det som gällde förut gäller fortfarande.</value></data>
+  <data name="HoverFan" xml:space="preserve"><value>Visa fönster, filer och uppgifter när du pekar på ett program</value></data>
+  <data name="WhyHoverFan" xml:space="preserve"><value>Om pekaren vilar en stund på ett program öppnas en liten lista bredvid: dess öppna fönster, de senast använda filerna och uppgifter som ”Nytt privat fönster”. Allt kommer från Windows; GirAncora sparar inget.</value></data>
+  <data name="FanWindows" xml:space="preserve"><value>Öppna fönster</value></data>
+  <data name="FanFiles" xml:space="preserve"><value>Senast använda</value></data>
+  <data name="FanTasks" xml:space="preserve"><value>Uppgifter</value></data>
+  <data name="Suited" xml:space="preserve"><value>Passar nu</value></data>
+  <data name="SuitedEmpty" xml:space="preserve"><value>Fortfarande tom. Från och med nu minns GirAncora på den här datorn vad du startar, när och i vilket sammanhang.</value></data>
+  <data name="SuitedForget" xml:space="preserve"><value>Ta bort från ”Passar nu”</value></data>
 </root>

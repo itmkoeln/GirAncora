@@ -37,6 +37,10 @@ Todas as teclas podem ser alteradas em **Definições > Controlos > Atalhos**. O
 
 **Mini dock:** Em **Definições** > **Controlos** você ativa um pequeno círculo na borda da tela. Ele mostra até cinco ícones e fica sempre visível. Um clique no centro abre o dock grande ao lado. Arraste para mover, também para outra borda ou outro monitor. Com o botão direito você escolhe os ícones.
 
+**Arrastar para fora e remover:** Arraste um ficheiro, uma pasta ou um programa para fora do círculo para o largar noutro sítio, por exemplo num e-mail ou numa pasta. Os programas são largados como atalho, tudo o resto como cópia; o original fica onde está. Dentro do círculo, reordena. Ao arrastar, o centro transforma-se num caixote do lixo: o que largar aí é removido do dock após uma pergunta.
+
+**Leque:** Com **Mostrar janelas, ficheiros e tarefas ao passar por um programa** nas definições, abre-se uma lista ao lado de um programa quando o ponteiro para sobre ele: janelas abertas, ficheiros recentes e tarefas como “Nova janela privada”.
+
 ## Procurar, calcular, converter
 
 A procura encontra aplicações e páginas das definições do Windows. Calcula (`12*7`, `200+10%`) e converte (`5 km in mi`, `20 usd in eur`).
@@ -93,6 +97,8 @@ Adiciona estes ícones em **Adicionar > Mini ferramentas**.
 - **Mais usados** mostra o que inicia com mais frequência através do GirAncora. Só conta enquanto o ícone estiver no dock e só neste PC. Os inícios mais antigos contam cada vez menos; com o botão direito elimina entradas ou tudo.
 - **Projetos** mostra as subpastas das suas pastas de projetos, primeiro as editadas há menos tempo. Abre um projeto no Explorador, no terminal, no VS Code e editores semelhantes, como solução ou na página do seu repositório.
 - **Marcadores** mostra os marcadores do Edge, Chrome, Vivaldi, Brave e Firefox. Abrem no navegador predefinido. O GirAncora apenas os lê; com o botão direito escolhe que navegadores e perfis aparecem. Os marcadores acabados de criar no Firefox por vezes aparecem um pouco mais tarde.
+
+**Adequado agora** sugere o que faz sentido neste momento. O anel aprende com o que você próprio inicia: hora e dia da semana, o programa anterior, rede e monitores, o próximo compromisso. A disposição do dock não muda. Só aprende enquanto o ícone está no dock e só neste PC; rede, programa e compromisso ficam guardados apenas como soma de verificação. Com o botão direito apaga tudo.
 
 ## Disposições de janelas
 

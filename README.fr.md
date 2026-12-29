@@ -37,6 +37,10 @@ Toutes les touches se modifient sous **Paramètres > Utilisation > Raccourcis**.
 
 **Mini dock :** Sous **Paramètres** > **Utilisation**, activez un petit cercle au bord de l’écran. Il montre jusqu’à cinq icônes et reste toujours visible. Un clic en son centre ouvre le grand dock à côté. Faites-le glisser pour le déplacer, aussi vers un autre bord ou écran. Le clic droit permet de choisir les icônes.
 
+**Glisser dehors et retirer :** Glissez un fichier, un dossier ou un programme hors du cercle pour le déposer ailleurs, par exemple dans un e-mail ou un dossier. Les programmes sont déposés sous forme de raccourci, tout le reste sous forme de copie ; l’original reste en place. À l’intérieur du cercle, vous réorganisez. Pendant le glissement, le centre devient une corbeille : ce que vous y lâchez est retiré du dock après confirmation.
+
+**Éventail :** Avec **Afficher fenêtres, fichiers et tâches au survol d’un programme** dans les réglages, une liste s’ouvre à côté d’un programme dès que le pointeur s’y arrête : fenêtres ouvertes, fichiers récents et tâches comme « Nouvelle fenêtre privée ».
+
 ## Rechercher, calculer, convertir
 
 La recherche trouve les applications et les pages des paramètres de Windows. Elle calcule (`12*7`, `200+10%`) et convertit (`5 km in mi`, `20 usd in eur`).
@@ -93,6 +97,8 @@ Vous ajoutez ces icônes via **Ajouter > Mini-outils**.
 - **Les plus utilisés** montre ce que vous lancez le plus souvent avec GirAncora. Le décompte n’a lieu que tant que l’icône est dans le dock, et uniquement sur ce PC. Les lancements anciens comptent de moins en moins ; un clic droit permet d’effacer une entrée ou tout.
 - **Projets** montre les sous-dossiers de vos dossiers de projets, les plus récemment modifiés d’abord. Vous ouvrez un projet dans l’Explorateur, dans le terminal, dans VS Code et les éditeurs similaires, comme solution ou sur la page de son dépôt.
 - **Favoris** montre les favoris d’Edge, Chrome, Vivaldi, Brave et Firefox. Ils s’ouvrent dans le navigateur par défaut. GirAncora ne fait que les lire ; un clic droit permet de choisir les navigateurs et profils affichés. Les favoris tout juste créés dans Firefox apparaissent parfois un peu plus tard.
+
+**Adapté au moment** propose ce qui convient maintenant. L’anneau apprend de vos propres lancements : heure et jour de la semaine, programme précédent, réseau et écrans, prochain rendez-vous. La disposition du dock ne change pas. Il n’apprend que tant que l’icône est dans le dock, et seulement sur ce PC ; réseau, programme et rendez-vous n’y figurent que sous forme de somme de contrôle. Un clic droit permet de tout effacer.
 
 ## Dispositions de fenêtres
 

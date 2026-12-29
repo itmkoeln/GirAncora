@@ -37,6 +37,10 @@ Todas las teclas se pueden cambiar en **Configuración > Control > Atajos**. El 
 
 **Mini dock:** En **Configuración** > **Control** activas un pequeño círculo en el borde de la pantalla. Muestra hasta cinco iconos y siempre está visible. Un clic en su centro abre al lado el dock grande. Arrástralo para moverlo, también a otro borde o monitor. Con el botón derecho eliges los iconos.
 
+**Arrastrar fuera y quitar:** Arrastra un archivo, una carpeta o un programa fuera del círculo para soltarlo en otro sitio, por ejemplo en un correo o una carpeta. Los programas se sueltan como acceso directo y lo demás como copia; el original se queda donde está. Dentro del círculo reordenas. Mientras arrastras, el centro se convierte en papelera: lo que sueltes allí se quita del dock tras una pregunta.
+
+**Abanico:** Con **Mostrar ventanas, archivos y tareas al pasar por un programa** en los ajustes, se abre una lista junto a un programa cuando el puntero se detiene sobre él: ventanas abiertas, archivos recientes y tareas como «Nueva ventana privada».
+
 ## Buscar, calcular, convertir
 
 La búsqueda encuentra aplicaciones y páginas de la configuración de Windows. Calcula (`12*7`, `200+10%`) y convierte (`5 km in mi`, `20 usd in eur`).
@@ -93,6 +97,8 @@ Añades estos iconos con **Añadir > Mini herramientas**.
 - **Más usados** muestra lo que más inicias con GirAncora. Solo cuenta mientras el icono está en el dock y solo en este PC. Los inicios antiguos cuentan cada vez menos; con el botón derecho borras entradas sueltas o todo.
 - **Proyectos** muestra las subcarpetas de tus carpetas de proyectos, primero las editadas hace menos. Abres un proyecto en el Explorador, en el terminal, en VS Code y editores similares, como solución o en la página de su repositorio.
 - **Marcadores** muestra los marcadores de Edge, Chrome, Vivaldi, Brave y Firefox. Se abren en el navegador predeterminado. GirAncora solo los lee; con el botón derecho eliges qué navegadores y perfiles aparecen. Los marcadores recién creados en Firefox a veces aparecen un poco más tarde.
+
+**Adecuado ahora** propone lo que toca en este momento. El anillo aprende de lo que tú mismo inicias: hora y día de la semana, el programa anterior, red y monitores, la próxima cita. El orden de tu dock no cambia. Solo aprende mientras el icono está en el dock y solo en este PC; red, programa y cita se guardan únicamente como suma de comprobación. Con clic derecho lo borras todo.
 
 ## Diseños de ventanas
 

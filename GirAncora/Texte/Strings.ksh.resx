@@ -1883,4 +1883,12 @@
   <data name="TopicProfiles" xml:space="preserve"><value>Benutzerprofile</value></data>
   <data name="TopicProfilesText" xml:space="preserve"><value>Arbeit, privat odder mieh Lück: jedes Profil met eije Docks, Kalender un Zeddele, wann do wells met Kennwoot. Ze finge unger Docks &gt; Profile verwalde.</value></data>
   <data name="ProfPassNotSaved" xml:space="preserve"><value>Dat Kennwoot leeß sich nit speichere. Et jilt wigger, wat vörher jejolde hät.</value></data>
+  <data name="HoverFan" xml:space="preserve"><value>Beim Schwevve övver enem Projramm Finstere, Dateie un Opjave zeije</value></data>
+  <data name="WhyHoverFan" xml:space="preserve"><value>Bliev dä Zeijer koot op enem Projramm ston, klapp donevve en klein Liss op: sing offe Finstere, de letzte Dateie un Opjave wie „Neu privat Finster“. Alles kütt vun Windows; GirAncora merk sich dovun nix.</value></data>
+  <data name="FanWindows" xml:space="preserve"><value>Offe Finstere</value></data>
+  <data name="FanFiles" xml:space="preserve"><value>Zoletz jebruch</value></data>
+  <data name="FanTasks" xml:space="preserve"><value>Opjave</value></data>
+  <data name="Suited" xml:space="preserve"><value>Jetz passend</value></data>
+  <data name="SuitedEmpty" xml:space="preserve"><value>Noch leddich. GirAncora merk sich av jetz op däm PC, wat do wann un wobei aanmähs.</value></data>
+  <data name="SuitedForget" xml:space="preserve"><value>Us „Jetz passend“ erus</value></data>
 </root>

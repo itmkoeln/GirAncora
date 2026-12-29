@@ -1883,4 +1883,12 @@
   <data name="TopicProfiles" xml:space="preserve"><value>Профілі користувача</value></data>
   <data name="TopicProfilesText" xml:space="preserve"><value>Робота, дім або кілька людей: кожен профіль має власні доки, календарі й нотатки, за бажанням з паролем. Шукай у Доки &gt; Керувати профілями.</value></data>
   <data name="ProfPassNotSaved" xml:space="preserve"><value>Не вдалося зберегти пароль. Далі діє те, що було.</value></data>
+  <data name="HoverFan" xml:space="preserve"><value>Показувати вікна, файли й завдання при наведенні на програму</value></data>
+  <data name="WhyHoverFan" xml:space="preserve"><value>Якщо вказівник трохи затримається на програмі, поруч відкриється невеликий список: її відкриті вікна, останні файли й завдання, як-от «Нове приватне вікно». Усе надходить від Windows; GirAncora нічого не зберігає.</value></data>
+  <data name="FanWindows" xml:space="preserve"><value>Відкриті вікна</value></data>
+  <data name="FanFiles" xml:space="preserve"><value>Нещодавно використані</value></data>
+  <data name="FanTasks" xml:space="preserve"><value>Завдання</value></data>
+  <data name="Suited" xml:space="preserve"><value>Зараз доречно</value></data>
+  <data name="SuitedEmpty" xml:space="preserve"><value>Ще порожньо. Відтепер GirAncora запам’ятовує на цьому ПК, що, коли й за яких обставин ви запускаєте.</value></data>
+  <data name="SuitedForget" xml:space="preserve"><value>Вилучити з «Зараз доречно»</value></data>
 </root>

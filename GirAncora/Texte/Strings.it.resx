@@ -1883,4 +1883,12 @@
   <data name="TopicProfiles" xml:space="preserve"><value>Profili utente</value></data>
   <data name="TopicProfilesText" xml:space="preserve"><value>Lavoro, casa o più persone: ogni profilo con i propri dock, calendari e note, se vuoi con password. Lo trovi in Dock &gt; Gestisci profili.</value></data>
   <data name="ProfPassNotSaved" xml:space="preserve"><value>Impossibile salvare la password. Resta valido ciò che valeva prima.</value></data>
+  <data name="HoverFan" xml:space="preserve"><value>Mostra finestre, file e attività al passaggio su un programma</value></data>
+  <data name="WhyHoverFan" xml:space="preserve"><value>Se il puntatore si ferma un momento su un programma, accanto si apre un piccolo elenco: le finestre aperte, gli ultimi file usati e attività come “Nuova finestra privata”. Tutto viene da Windows; GirAncora non ne salva nulla.</value></data>
+  <data name="FanWindows" xml:space="preserve"><value>Finestre aperte</value></data>
+  <data name="FanFiles" xml:space="preserve"><value>Usati di recente</value></data>
+  <data name="FanTasks" xml:space="preserve"><value>Attività</value></data>
+  <data name="Suited" xml:space="preserve"><value>Adatto adesso</value></data>
+  <data name="SuitedEmpty" xml:space="preserve"><value>Ancora vuoto. Da ora GirAncora ricorda su questo PC cosa avvii, quando e in quale contesto.</value></data>
+  <data name="SuitedForget" xml:space="preserve"><value>Rimuovi da “Adatto adesso”</value></data>
 </root>

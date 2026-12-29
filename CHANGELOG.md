@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.61.0 (2026-12-30, intern)
+
+- Neu: Dateien, Ordner und Programme aus dem Dock hinausziehen; beim Ziehen wird die Mitte zum Papierkorb / New: drag files, folders and programs out of the dock; while dragging, the middle turns into a bin
+- Neu: Fächer beim Schweben über einem Programm mit offenen Fenstern, zuletzt benutzten Dateien und Aufgaben (Einstellungen, anfangs aus) / New: fan when hovering over a program with open windows, recent files and tasks (settings, off at first)
+- Neu: Ring „Jetzt passend“ schlägt vor, was zu Uhrzeit, Programm, Ort und Termin passt; gelernt wird nur auf diesem PC / New: the ring “Right for now” suggests what fits time, program, place and appointment; it learns on this PC only
+
 ## 1.60.1 (2026-12-30, intern)
 
 - Tour nach dem Update zeigt nur noch, was neu ist: Mini-Dock, Regeln und Abläufe, Benutzerprofile / Tour after the update only shows what is new: mini dock, rules and sequences, user profiles

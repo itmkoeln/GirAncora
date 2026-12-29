@@ -1883,4 +1883,12 @@
   <data name="TopicProfiles" xml:space="preserve"><value>Benutzerprofile</value></data>
   <data name="TopicProfilesText" xml:space="preserve"><value>Arbeit, Privat oder mehrere Personen: jedes Profil mit eigenen Docks, Kalendern und Zetteln, auf Wunsch mit Kennwort. Zu finden unter Docks &gt; Profile verwalten.</value></data>
   <data name="ProfPassNotSaved" xml:space="preserve"><value>Das Kennwort ließ sich nicht speichern. Es gilt weiter, was vorher galt.</value></data>
+  <data name="HoverFan" xml:space="preserve"><value>Beim Schweben über einem Programm Fenster, Dateien und Aufgaben zeigen</value></data>
+  <data name="WhyHoverFan" xml:space="preserve"><value>Bleibt der Zeiger kurz auf einem Programm stehen, klappt daneben eine kleine Liste auf: seine offenen Fenster, die zuletzt damit benutzten Dateien und Aufgaben wie „Neues privates Fenster“. Alles kommt von Windows; GirAncora merkt sich davon nichts.</value></data>
+  <data name="FanWindows" xml:space="preserve"><value>Offene Fenster</value></data>
+  <data name="FanFiles" xml:space="preserve"><value>Zuletzt verwendet</value></data>
+  <data name="FanTasks" xml:space="preserve"><value>Aufgaben</value></data>
+  <data name="Suited" xml:space="preserve"><value>Jetzt passend</value></data>
+  <data name="SuitedEmpty" xml:space="preserve"><value>Noch leer. GirAncora merkt sich ab jetzt auf diesem PC, was du wann und wobei startest.</value></data>
+  <data name="SuitedForget" xml:space="preserve"><value>Aus „Jetzt passend“ entfernen</value></data>
 </root>

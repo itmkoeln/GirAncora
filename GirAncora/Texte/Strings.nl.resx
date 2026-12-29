@@ -1883,4 +1883,12 @@
   <data name="TopicProfiles" xml:space="preserve"><value>Gebruikersprofielen</value></data>
   <data name="TopicProfilesText" xml:space="preserve"><value>Werk, privé of meerdere personen: elk profiel met eigen docks, agenda’s en notities, desgewenst met wachtwoord. Te vinden onder Docks &gt; Profielen beheren.</value></data>
   <data name="ProfPassNotSaved" xml:space="preserve"><value>Het wachtwoord kon niet worden opgeslagen. Wat eerder gold, geldt nog steeds.</value></data>
+  <data name="HoverFan" xml:space="preserve"><value>Vensters, bestanden en taken tonen bij aanwijzen van een programma</value></data>
+  <data name="WhyHoverFan" xml:space="preserve"><value>Blijft de aanwijzer even op een programma staan, dan opent ernaast een lijstje: de open vensters, de laatst gebruikte bestanden en taken zoals “Nieuw privévenster”. Alles komt van Windows; GirAncora bewaart er niets van.</value></data>
+  <data name="FanWindows" xml:space="preserve"><value>Open vensters</value></data>
+  <data name="FanFiles" xml:space="preserve"><value>Onlangs gebruikt</value></data>
+  <data name="FanTasks" xml:space="preserve"><value>Taken</value></data>
+  <data name="Suited" xml:space="preserve"><value>Nu passend</value></data>
+  <data name="SuitedEmpty" xml:space="preserve"><value>Nog leeg. GirAncora onthoudt vanaf nu op deze pc wat je wanneer en waarbij start.</value></data>
+  <data name="SuitedForget" xml:space="preserve"><value>Uit “Nu passend” verwijderen</value></data>
 </root>

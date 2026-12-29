@@ -37,6 +37,10 @@ Tüm tuşlar **Ayarlar > Kullanım > Kısayollar** bölümünden değiştirilebi
 
 **Mini dock:** **Ayarlar** > **Kullanım** altında ekranın kenarında küçük bir daire açabilirsin. En çok beş simge gösterir ve hep görünür. Ortasına tıklayınca büyük dock yanında açılır. Taşımak için sürükle; başka bir kenara veya monitöre de gidebilir. Simgeleri sağ tıkla seçersin.
 
+**Dışarı sürükleme ve kaldırma:** Bir dosyayı, klasörü veya programı dairenin dışına sürükleyip başka bir yere bırak, örneğin bir e-postaya ya da klasöre. Programlar kısayol, diğer her şey kopya olarak bırakılır; aslı yerinde kalır. Dairenin içinde sıralarsın. Sürüklerken orta kısım çöp kutusuna dönüşür: oraya bıraktığın şey bir sorudan sonra dock’tan kaldırılır.
+
+**Yelpaze:** Ayarlarda **Bir programın üzerine gelince pencereleri, dosyaları ve görevleri göster** açıkken işaretçi bir programın üzerinde durunca yanında bir liste açılır: açık pencereler, son kullanılan dosyalar ve “Yeni gizli pencere” gibi görevler.
+
 ## Arama, hesaplama, dönüştürme
 
 Arama, uygulamaları ve Windows Ayarları sayfalarını bulur. Hesaplar (`12*7`, `200+10%`) ve dönüştürür (`5 km in mi`, `20 usd in eur`).
@@ -93,6 +97,8 @@ Bu simgeleri **Ekle > Mini araçlar** ile eklersiniz.
 - **En çok kullanılanlar**, GirAncora ile en sık başlattıklarınızı gösterir. Yalnızca simge dock’tayken ve yalnızca bu bilgisayarda sayılır. Eski başlatmalar giderek daha az sayılır; sağ tıklayarak tek tek veya tümünü silersiniz.
 - **Projeler**, proje klasörlerinizin alt klasörlerini gösterir, en son düzenlenen önce gelir. Bir projeyi Gezgin’de, terminalde, VS Code ve benzeri düzenleyicilerde, çözüm olarak veya deposunun sayfasında açarsınız.
 - **Yer imleri**, Edge, Chrome, Vivaldi, Brave ve Firefox yer imlerini gösterir. Varsayılan tarayıcıda açılırlar. GirAncora bunları yalnızca okur; hangi tarayıcı ve profillerin görüneceğini sağ tıklayarak seçersiniz. Firefox’ta yeni oluşturulan yer imleri bazen biraz geç görünür.
+
+**Şimdi uygun** şu an gerekeni önerir. Halka kendi başlattıklarından öğrenir: saat ve haftanın günü, önceki program, ağ ve monitörler, sıradaki randevu. Dock’undaki düzen değişmez. Yalnızca simge dock’ta olduğu sürece ve yalnızca bu bilgisayarda öğrenir; ağ, program ve randevu orada sadece sağlama toplamı olarak durur. Sağ tıklayarak hepsini silersin.
 
 ## Pencere düzenleri
 

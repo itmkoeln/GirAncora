@@ -1883,4 +1883,12 @@
   <data name="TopicProfiles" xml:space="preserve"><value>Brugerprofiler</value></data>
   <data name="TopicProfilesText" xml:space="preserve"><value>Arbejde, privat eller flere personer: hver profil med egne docks, kalendere og noter, med adgangskode, hvis du vil. Findes under Dokke &gt; Administrer profiler.</value></data>
   <data name="ProfPassNotSaved" xml:space="preserve"><value>Adgangskoden kunne ikke gemmes. Det, der gjaldt før, gælder stadig.</value></data>
+  <data name="HoverFan" xml:space="preserve"><value>Vis vinduer, filer og opgaver, når du peger på et program</value></data>
+  <data name="WhyHoverFan" xml:space="preserve"><value>Hviler markøren kort på et program, åbnes en lille liste ved siden af: dets åbne vinduer, de senest brugte filer og opgaver som “Nyt privat vindue”. Alt kommer fra Windows; GirAncora gemmer intet.</value></data>
+  <data name="FanWindows" xml:space="preserve"><value>Åbne vinduer</value></data>
+  <data name="FanFiles" xml:space="preserve"><value>Senest brugt</value></data>
+  <data name="FanTasks" xml:space="preserve"><value>Opgaver</value></data>
+  <data name="Suited" xml:space="preserve"><value>Passer nu</value></data>
+  <data name="SuitedEmpty" xml:space="preserve"><value>Stadig tom. Fra nu af husker GirAncora på denne pc, hvad du starter, hvornår og i hvilken sammenhæng.</value></data>
+  <data name="SuitedForget" xml:space="preserve"><value>Fjern fra “Passer nu”</value></data>
 </root>

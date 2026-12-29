@@ -49,12 +49,15 @@ namespace GirAncora
         {
             AppWindows.Identity id = AppWindows.Resolve(program);
             if (id == null) return new List<string>();
-            string appId = id.AppId.Length > 0 ? id.AppId : AppIdOf(id.Exe);
+            string appId = IdOf(id);
             List<string> files = appId.Length > 0 ? JumpList(appId) : new List<string>();
             if (files.Count == 0 && id.Exe.Length > 0) files = ByFileType(id.Exe);
             return files.Where(f => !IsNetwork(f) || File.Exists(f)).Where(f => IsNetwork(f) || File.Exists(f) || Directory.Exists(f))
                 .Distinct(StringComparer.OrdinalIgnoreCase).Take(Count).ToList();
         }
+
+        /// <summary>Kennung, unter der Windows die Sprungliste führt; leer = unbekannt.</summary>
+        internal static string IdOf(AppWindows.Identity id) { return id.AppId.Length > 0 ? id.AppId : AppIdOf(id.Exe); }
 
         private static bool IsNetwork(string path) { return path.StartsWith(@"\\", StringComparison.Ordinal); }
 

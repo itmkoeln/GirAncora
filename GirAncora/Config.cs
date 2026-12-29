@@ -148,6 +148,8 @@ namespace GirAncora
         public bool HubTask { get; set; }
         /// <summary>Gruppen öffnen sich, wenn die Maus kurz darauf ruht.</summary>
         public bool GroupHover { get; set; }
+        /// <summary>Beim Schweben über einem Programm: Fenster, Dateien und Aufgaben daneben.</summary>
+        public bool HoverFan { get; set; }
         /// <summary>Rechte Maustaste aus der Mitte zu einem Symbol ziehen startet es.</summary>
         public bool FlickLaunch { get; set; }
         /// <summary>Ruht die Maus so viele Zehntelsekunden auf einem Symbol, gilt das als Klick; 0 = aus.</summary>

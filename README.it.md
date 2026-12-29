@@ -37,6 +37,10 @@ Tutti i tasti si possono cambiare in **Impostazioni > Controlli > Scorciatoie**.
 
 **Mini dock:** In **Impostazioni** > **Controlli** attivi un piccolo cerchio sul bordo dello schermo. Mostra fino a cinque icone e resta sempre visibile. Un clic al centro apre accanto il dock grande. Trascinalo per spostarlo, anche su un altro bordo o monitor. Con il clic destro scegli le icone.
 
+**Trascinare fuori e rimuovere:** Trascina un file, una cartella o un programma fuori dal cerchio per rilasciarlo altrove, per esempio in un’e-mail o in una cartella. I programmi vengono rilasciati come collegamento, tutto il resto come copia; l’originale resta dov’è. All’interno del cerchio riordini. Durante il trascinamento il centro diventa un cestino: ciò che rilasci lì viene tolto dal dock dopo una domanda.
+
+**Ventaglio:** Con **Mostra finestre, file e attività al passaggio su un programma** nelle impostazioni, accanto a un programma si apre un elenco quando il puntatore vi si ferma: finestre aperte, file usati di recente e attività come “Nuova finestra privata”.
+
 ## Cercare, calcolare, convertire
 
 La ricerca trova app e pagine delle impostazioni di Windows. Calcola (`12*7`, `200+10%`) e converte (`5 km in mi`, `20 usd in eur`).
@@ -93,6 +97,8 @@ Aggiungi queste icone con **Aggiungi > Mini strumenti**.
 - **Più usati** mostra ciò che avvii più spesso con GirAncora. Si conta solo finché l’icona è nel dock e solo su questo PC. Gli avvii più vecchi contano sempre meno; con il tasto destro elimini singole voci o tutto.
 - **Progetti** mostra le sottocartelle delle tue cartelle dei progetti, prima quelle modificate di recente. Apri un progetto in Esplora file, nel terminale, in VS Code ed editor simili, come soluzione o sulla pagina del suo repository.
 - **Segnalibri** mostra i segnalibri di Edge, Chrome, Vivaldi, Brave e Firefox. Si aprono nel browser predefinito. GirAncora li legge soltanto; con il tasto destro scegli quali browser e profili appaiono. I segnalibri appena creati in Firefox a volte appaiono un po’ più tardi.
+
+**Adatto adesso** propone ciò che serve in questo momento. L’anello impara dai tuoi avvii: ora e giorno della settimana, il programma precedente, rete e monitor, il prossimo appuntamento. La disposizione del dock resta com’è. Impara solo finché l’icona è nel dock e solo su questo PC; rete, programma e appuntamento sono salvati soltanto come somma di controllo. Con il clic destro cancelli tutto.
 
 ## Layout delle finestre
 

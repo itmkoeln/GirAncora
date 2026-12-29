@@ -293,6 +293,7 @@ namespace GirAncora
             FillSearch(t);
             Advanced(t);
             FillWebShortcuts(t);
+            Check(t, L.T("HoverFan"), Result.HoverFan, v => Result.HoverFan = v);
             Check(t, L.T("GroupHover"), Result.GroupHover, v => Result.GroupHover = v);
             Check(t, L.T("OpenLinks"), Result.OpenLinks, v => Result.OpenLinks = v);
             Check(t, L.T("LeftHanded"), Result.LeftHanded, v => Result.LeftHanded = v);

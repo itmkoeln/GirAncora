@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -113,6 +114,48 @@ namespace GirAncora
         {
             if (!InLiveFolder && !(Current.Kind == ItemKind.InfoList && Current.Data is string)) return null;
             return item.Kind == ItemKind.LiveFolder || item.Kind == ItemKind.Shortcut && !item.IsUrl ? item.ExpandedTarget : null;
+        }
+
+        private Cell _outgoing; // eigenes Symbol, das gerade außerhalb unterwegs ist
+
+        /// <summary>Was ein Symbol außerhalb des Docks ist: die Datei, der Ordner oder die Verknüpfung dahinter; null, wenn es dort nichts gibt (Store-Apps, Systemaktionen).</summary>
+        private DataObject OutgoingData(DockItem item)
+        {
+            if (item.Kind != ItemKind.Shortcut && item.Kind != ItemKind.LiveFolder) return null;
+            string file = item.ExpandedTarget;
+            var data = new DataObject();
+            if (item.IsUrl)
+            {
+                data.SetText(file);
+                try
+                {
+                    string folder = Path.Combine(Path.GetTempPath(), "GirAncora");
+                    Directory.CreateDirectory(folder);
+                    string name = new string(item.Name.Where(c => !Path.GetInvalidFileNameChars().Contains(c)).Take(80).ToArray()).Trim(' ', '.');
+                    File.WriteAllText(file = Path.Combine(folder, (name.Length == 0 ? "Link" : name) + ".url"), "[InternetShortcut]\r\nURL=" + new string(item.ExpandedTarget.Where(c => !char.IsControl(c)).ToArray()) + "\r\n");
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { return data; }
+            }
+            else if (!Path.IsPathRooted(file) || !Paths.ExistsOrNetwork(file)) return null;
+            data.SetData(DataFormats.FileDrop, new[] { file });
+            // Programme als Verknüpfung ablegen, alles andere als Kopie. Verschieben gibt es nicht: Das Original bleibt, wo es ist.
+            data.SetData("Preferred DropEffect", new MemoryStream(BitConverter.GetBytes(Path.GetExtension(file).Equals(".exe", StringComparison.OrdinalIgnoreCase) ? 4 : 1)));
+            return data;
+        }
+
+        private void DragItemOut(Cell cell, DataObject data)
+        {
+            CancelDrag();
+            Capture = false;
+            _outgoing = cell;
+            Render();
+            try { DoDragDrop(data, DragDropEffects.Copy | DragDropEffects.Link); }
+            catch (System.Runtime.InteropServices.ExternalException ex) { Debug.WriteLine(ex.Message); }
+            if (IsDisposed) return;
+            _outgoing = null;
+            CancelDrag();
+            Render();
+            StartAnimation();
         }
 
         private void DragOut(string file)

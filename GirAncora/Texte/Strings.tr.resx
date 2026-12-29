@@ -1883,4 +1883,12 @@
   <data name="TopicProfiles" xml:space="preserve"><value>Kullanıcı profilleri</value></data>
   <data name="TopicProfilesText" xml:space="preserve"><value>İş, ev veya birden çok kişi: Her profilin kendi dock'ları, takvimleri ve notları var, istersen parolayla. Dock'lar &gt; Profilleri yönet altında.</value></data>
   <data name="ProfPassNotSaved" xml:space="preserve"><value>Parola kaydedilemedi. Önceki durum geçerli.</value></data>
+  <data name="HoverFan" xml:space="preserve"><value>Bir programın üzerine gelince pencereleri, dosyaları ve görevleri göster</value></data>
+  <data name="WhyHoverFan" xml:space="preserve"><value>İşaretçi bir programın üzerinde kısa süre durursa yanında küçük bir liste açılır: açık pencereleri, onunla son kullanılan dosyalar ve “Yeni gizli pencere” gibi görevler. Hepsi Windows’tan gelir; GirAncora hiçbirini saklamaz.</value></data>
+  <data name="FanWindows" xml:space="preserve"><value>Açık pencereler</value></data>
+  <data name="FanFiles" xml:space="preserve"><value>Son kullanılanlar</value></data>
+  <data name="FanTasks" xml:space="preserve"><value>Görevler</value></data>
+  <data name="Suited" xml:space="preserve"><value>Şimdi uygun</value></data>
+  <data name="SuitedEmpty" xml:space="preserve"><value>Henüz boş. GirAncora bundan sonra neyi, ne zaman ve ne sırada başlattığını bu bilgisayarda hatırlar.</value></data>
+  <data name="SuitedForget" xml:space="preserve"><value>“Şimdi uygun”dan çıkar</value></data>
 </root>

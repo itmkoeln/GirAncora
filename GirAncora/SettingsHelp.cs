@@ -23,6 +23,7 @@ namespace GirAncora
             [L.T("ScreenEdge")] = L.T("WhyScreenEdge"),
             [L.T("MiniDock")] = L.T("WhyMiniDock"),
             [L.T("SwitchToWindow")] = L.T("WhySwitchToWindow"),
+            [L.T("HoverFan")] = L.T("WhyHoverFan"),
             [L.T("GroupHover")] = L.T("WhyGroupHover"),
             [L.T("OpenLinks")] = L.T("WhyOpenLinks"),
             [L.T("DockLocked")] = L.T("WhyDockLocked"),
