@@ -181,6 +181,7 @@ namespace GirAncora
                 }
             }
             if (on != _liveOn) { _liveOn = on; _liveLast = _clock.ElapsedMilliseconds; _liveTimer.Enabled = on; }
+            _liveTimer.Interval = S.LiveBack == LiveBack.Gradient ? 160 : 66; // der Verlauf wandert so langsam, dass 6 Bilder je Sekunde reichen
         }
 
         private void DrawLive(Graphics g, float sx, float sy)
