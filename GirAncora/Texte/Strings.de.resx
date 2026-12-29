@@ -1130,6 +1130,25 @@
   <data name="GroupFiles" xml:space="preserve"><value>Notizen, Dateien, Programme</value></data>
   <data name="GroupScreen" xml:space="preserve"><value>Bildschirm</value></data>
   <data name="GroupDisplays" xml:space="preserve"><value>Anzeigen</value></data>
+  <data name="WordsTimer" xml:space="preserve"><value>timer,wecker</value></data>
+  <data name="WordsTask" xml:space="preserve"><value>aufgabe,todo</value></data>
+  <data name="WordsNote" xml:space="preserve"><value>notiz,zettel</value></data>
+  <data name="WordsQuiet" xml:space="preserve"><value>nicht stören,ruhe</value></data>
+  <data name="WordsOff" xml:space="preserve"><value>aus,ende</value></data>
+  <data name="CommandTimer" xml:space="preserve"><value>Timer {0} starten</value></data>
+  <data name="CommandAlarm" xml:space="preserve"><value>Wecker um {0} stellen</value></data>
+  <data name="CommandNote" xml:space="preserve"><value>Notizzettel: {0}</value></data>
+  <data name="CommandQuiet" xml:space="preserve"><value>Nicht stören für {0}</value></data>
+  <data name="CommandQuietOff" xml:space="preserve"><value>Nicht stören beenden</value></data>
+  <data name="CommandDone" xml:space="preserve"><value>Erledigt</value></data>
+  <data name="SearchHead" xml:space="preserve"><value>Suche im Dock</value></data>
+  <data name="SearchCommands" xml:space="preserve"><value>Befehle und Einstellungen finden</value></data>
+  <data name="SearchCommandsHint" xml:space="preserve"><value>Zum Beispiel: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
+  <data name="SearchWeb" xml:space="preserve"><value>Websuche mit Kürzeln (g Köln)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Emojis finden und kopieren (:lachen)</value></data>
+  <data name="SearchContacts" xml:space="preserve"><value>Kontakte finden (Mail und Telefon)</value></data>
+  <data name="ContactsPath" xml:space="preserve"><value>vCard-Datei oder Ordner</value></data>
+  <data name="WebShortcuts" xml:space="preserve"><value>Kürzel für die Websuche</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Editor</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Rechner</value></data>

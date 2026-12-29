@@ -180,6 +180,12 @@ namespace GirAncora
         public bool Splash { get; set; }
         /// <summary>Altes und neues Design blenden ineinander über.</summary>
         public bool DesignFade { get; set; }
+        /// <summary>Suche: Befehle und Einstellungsseiten, Websuche mit Kürzeln, Kontakte, Emojis.</summary>
+        public bool SearchCommands { get; set; }
+        public bool SearchWeb { get; set; }
+        public string WebShortcuts { get; set; }
+        public bool SearchContacts { get; set; }
+        public bool SearchEmoji { get; set; }
         public HoverMotion HoverMotion { get; set; } = HoverMotion.None;
         public int SoundVolume { get; set; } = 40;
 

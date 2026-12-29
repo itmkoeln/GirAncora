@@ -1130,6 +1130,25 @@
   <data name="GroupFiles" xml:space="preserve"><value>Notes, files, programs</value></data>
   <data name="GroupScreen" xml:space="preserve"><value>Screen</value></data>
   <data name="GroupDisplays" xml:space="preserve"><value>Displays</value></data>
+  <data name="WordsTimer" xml:space="preserve"><value>timer,alarm</value></data>
+  <data name="WordsTask" xml:space="preserve"><value>task,todo</value></data>
+  <data name="WordsNote" xml:space="preserve"><value>note</value></data>
+  <data name="WordsQuiet" xml:space="preserve"><value>do not disturb,quiet</value></data>
+  <data name="WordsOff" xml:space="preserve"><value>off,end</value></data>
+  <data name="CommandTimer" xml:space="preserve"><value>Start timer {0}</value></data>
+  <data name="CommandAlarm" xml:space="preserve"><value>Set alarm for {0}</value></data>
+  <data name="CommandNote" xml:space="preserve"><value>Sticky note: {0}</value></data>
+  <data name="CommandQuiet" xml:space="preserve"><value>Do not disturb for {0}</value></data>
+  <data name="CommandQuietOff" xml:space="preserve"><value>End do not disturb</value></data>
+  <data name="CommandDone" xml:space="preserve"><value>Done</value></data>
+  <data name="SearchHead" xml:space="preserve"><value>Search in the dock</value></data>
+  <data name="SearchCommands" xml:space="preserve"><value>Find commands and settings</value></data>
+  <data name="SearchCommandsHint" xml:space="preserve"><value>For example: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
+  <data name="SearchWeb" xml:space="preserve"><value>Web search with shortcuts (g Cologne)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Find and copy emojis (:laugh)</value></data>
+  <data name="SearchContacts" xml:space="preserve"><value>Find contacts (mail and phone)</value></data>
+  <data name="ContactsPath" xml:space="preserve"><value>vCard file or folder</value></data>
+  <data name="WebShortcuts" xml:space="preserve"><value>Web search shortcuts</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>File Explorer</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Notepad</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculator</value></data>

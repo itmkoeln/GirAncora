@@ -39,6 +39,13 @@ Tutti i tasti si possono cambiare in **Impostazioni > Controlli > Scorciatoie**.
 
 La ricerca trova app e pagine delle impostazioni di Windows. Calcola (`12*7`, `200+10%`) e converte (`5 km in mi`, `20 usd in eur`).
 
+In **Impostazioni > Controlli** puoi attivare altro; di fabbrica è spento:
+
+- **Comandi:** «timer 10 pasta», «sveglia 14:30», «attività latte domani», «non disturbare 1h» o «nota …». Così trovi anche le pagine delle impostazioni.
+- **Ricerca web:** «g Colonia» cerca su Google, «d» su DuckDuckGo, «k» sulla mappa OpenStreetMap. Aggiungi le tue sigle in **Avanzate**. Il testo va al browser solo quando apri.
+- **Emoji:** «:ridere» mostra i segni adatti, un clic copia.
+- **Contatti:** da un file vCard sul PC. Un clic apre posta o telefono.
+
 ## Dock, sequenze e azioni di sistema
 
 Clic destro sul centro: in **Dock** ne crei altri, ad esempio per lavoro e casa. Ognuno può avere una scorciatoia propria o apparire da solo: per ora e giorno, programma attivo, rete, numero di monitor, Desktop remoto, batteria o file presente, anche combinati. In **Aggiungi** trovi anche **Sequenza** (più programmi in ordine, con pause) e **Azioni di sistema** come blocco, volume o schermata.

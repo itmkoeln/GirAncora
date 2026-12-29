@@ -89,11 +89,11 @@ namespace GirAncora
             if (beside != null) { n.Width = beside.Width; n.Height = beside.Height; }
         }
 
-        public static void Add(Note beside)
+        public static void Add(Note beside, string text = "")
         {
             NotePlace place = beside?.Place ?? LocalState.Current.NotePlace;
             if (!Shares || place == NotePlace.Cloud && !Connected) place = NotePlace.Local;
-            var n = new Note { Id = Guid.NewGuid().ToString("N"), Color = beside?.Color ?? 0, Place = place };
+            var n = new Note { Id = Guid.NewGuid().ToString("N"), Color = beside?.Color ?? 0, Place = place, Text = text };
             Settle(n, beside); n.Width = n.Height = 0;
             File_.Notes.Add(n);
             File_.Visible = true;

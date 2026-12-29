@@ -290,12 +290,52 @@ namespace GirAncora
             Check(t, L.T("ShowAtStartup"), Result.ShowAtStartup, v => Result.ShowAtStartup = v);
             if (!Policy.Current.IsOff(Policy.Updates)) Check(t, L.T("UpdateCheck"), LocalState.Current.CheckUpdates == true, v => { LocalState.Current.CheckUpdates = v; LocalState.Current.Save(); });
             FillTouch(t);
+            FillSearch(t);
             Advanced(t);
+            FillWebShortcuts(t);
             Combo(t, L.T("MiddleButton"), Result.MiddleMouse, v => Result.MiddleMouse = (MiddleMouseMode)v,
                 new[] { new Choice { Value = MiddleMouseMode.Off, Text = L.T("DoNotUse") }, new Choice { Value = MiddleMouseMode.Plain, Text = L.T("OpensDock") }, new Choice { Value = MiddleMouseMode.WithCtrl, Text = L.T("CtrlOpensDock") }, new Choice { Value = MiddleMouseMode.Gesture, Text = L.T("MiddleGesture") } });
             Check(t, L.T("KeepOnScreen"), Result.KeepOnScreen, v => Result.KeepOnScreen = v);
             Check(t, L.T("ShowTips"), Result.ShowTips, v => Result.ShowTips = v);
             if (!Policy.Current.IsOff(Policy.Currency)) Check(t, L.T("RatesCheck"), LocalState.Current.CurrencyRates == true, v => { if (v || LocalState.Current.CurrencyRates != null) { LocalState.Current.CurrencyRates = v; LocalState.Current.Save(); } });
+        }
+
+        /// <summary>Alle Seiten und Abschnitte, die sich öffnen lassen; für die Suche im Dock.</summary>
+        internal static IEnumerable<string> PageNames()
+        {
+            yield return L.T("PageOverview"); yield return L.T("PageLook");
+            if (Features.On(Features.Mood)) yield return L.T("PageMood");
+            yield return L.T("PageLayout"); yield return L.T("PageMonitors"); yield return L.T("PageAnimation"); yield return L.T("PageControl"); yield return L.T("PageShortcuts"); yield return L.T("PageFeatures"); yield return L.T("PageExtras");
+            if (Features.On(Features.Drives)) yield return L.T("Drives");
+            if (Weather.Allowed || Agenda.Allowed) yield return L.T("PageAgenda");
+            yield return L.T("PageReminders");
+            if (Features.On(Features.Focus) || Features.On(Features.Monitors)) yield return L.T("PageFocus");
+        }
+
+        private void FillSearch(TableLayoutPanel t)
+        {
+            LocalState local = LocalState.Current;
+            Head(t, L.T("SearchHead"));
+            Check(t, L.T("SearchCommands"), Result.SearchCommands, v => Result.SearchCommands = v);
+            Hint(t, L.T("SearchCommandsHint", L.T("WordsTimer").Split(',')[0], L.T("WordsTask").Split(',')[0], L.T("WordsQuiet").Split(',')[0], L.T("WordsNote").Split(',')[0]));
+            Check(t, L.T("SearchWeb"), Result.SearchWeb, v => Result.SearchWeb = v);
+            Check(t, L.T("SearchEmoji"), Result.SearchEmoji, v => Result.SearchEmoji = v);
+            Check(t, L.T("SearchContacts"), Result.SearchContacts, v => Result.SearchContacts = v);
+            var path = new TextBox { Text = local.ContactsPath, Width = 170, AccessibleName = L.T("ContactsPath") };
+            var browse = new Button { Text = "…", Width = 34, Height = path.PreferredSize.Height + 2 };
+            browse.Click += (s, e) => { using (var dialog = new OpenFileDialog { Filter = "vCard|*.vcf" }) if (dialog.ShowDialog(this) == DialogResult.OK) path.Text = dialog.FileName; };
+            var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+            row.Controls.Add(path); row.Controls.Add(browse);
+            Row(t, "   " + L.T("ContactsPath"), row);
+            _apply.Add(() => { string to = path.Text.Trim().Trim('"'); if (to.Length == 0) to = null; if (to == local.ContactsPath) return; local.ContactsPath = to; local.Save(); });
+        }
+
+        private void FillWebShortcuts(TableLayoutPanel t)
+        {
+            var lines = new TextBox { Multiline = true, WordWrap = false, ScrollBars = ScrollBars.Both, Width = 300, Height = 84, Text = Result.WebShortcuts ?? WebSearch.Defaults, AccessibleName = L.T("WebShortcuts") };
+            if (Allow("Result.WebShortcuts", lines)) Row(t, L.T("WebShortcuts"), lines);
+            _resets.Add(() => lines.Text = WebSearch.Defaults);
+            _apply.Add(() => Result.WebShortcuts = lines.Text.Trim() == WebSearch.Defaults || lines.Text.Trim().Length == 0 ? null : lines.Text.Trim());
         }
 
         /// <summary>

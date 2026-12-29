@@ -39,6 +39,13 @@ Todas as teclas podem ser alteradas em **Definições > Controlos > Atalhos**. O
 
 A procura encontra aplicações e páginas das definições do Windows. Calcula (`12*7`, `200+10%`) e converte (`5 km in mi`, `20 usd in eur`).
 
+Em **Definições > Controlos** pode ligar mais; de origem está desligado:
+
+- **Comandos:** «temporizador 10 massa», «alarme 14:30», «tarefa leite amanhã», «não incomodar 1h» ou «nota …». Assim também aparecem as páginas das definições.
+- **Pesquisa web:** «g Colónia» pesquisa no Google, «d» no DuckDuckGo, «k» no mapa OpenStreetMap. Junte os seus atalhos em **Avançado**. O texto só vai para o navegador quando abre.
+- **Emojis:** «:rir» mostra os sinais, um clique copia.
+- **Contactos:** de um ficheiro vCard no PC. Um clique abre o e-mail ou o telefone.
+
 ## Docks, sequências e ações do sistema
 
 Clique com o botão direito no centro: em **Docks** cria mais, por exemplo para trabalho e casa. Cada um pode ter um atalho próprio ou aparecer sozinho: por hora e dia, programa ativo, rede, número de monitores, Ambiente de Trabalho Remoto, bateria ou ficheiro existente, também combinados. Em **Adicionar** encontra ainda **Sequência** (vários programas por ordem, com pausas) e **Ações do sistema** como bloquear, volume ou captura.

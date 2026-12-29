@@ -39,6 +39,13 @@ Tüm tuşlar **Ayarlar > Kullanım > Kısayollar** bölümünden değiştirilebi
 
 Arama, uygulamaları ve Windows Ayarları sayfalarını bulur. Hesaplar (`12*7`, `200+10%`) ve dönüştürür (`5 km in mi`, `20 usd in eur`).
 
+**Ayarlar > Kullanım** altında daha fazlasını açabilirsin; başlangıçta kapalıdır:
+
+- **Komutlar:** “zamanlayıcı 10 makarna”, “alarm 14:30”, “görev süt yarın”, “rahatsız etme 1h” veya “not …”. Ayar sayfaları da böyle bulunur.
+- **Web araması:** “g Köln” Google’da, “d” DuckDuckGo’da, “k” OpenStreetMap haritasında arar. Kendi kısaltmalarını **Gelişmiş** altına ekle. Metin ancak açtığında tarayıcıya gider.
+- **Emojiler:** “:gülmek” uygun işaretleri gösterir, bir tık kopyalar.
+- **Kişiler:** bilgisayarındaki bir vCard dosyasından. Bir tık e-postayı veya telefonu açar.
+
 ## Dock'lar, diziler ve sistem işlemleri
 
 Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenilerini oluşturun. Her birinin kendi kısayolu olabilir veya kendiliğinden görünebilir: saat ve güne, etkin programa, ağa, monitör sayısına, Uzak Masaüstü'ne, pile veya var olan bir dosyaya göre, birleştirilerek de. **Ekle** altında ayrıca **Dizi** (sırayla, bekleyerek birden çok program) ve kilitleme, ses, ekran görüntüsü gibi **Sistem işlemleri** bulunur.

@@ -1130,6 +1130,25 @@
   <data name="GroupFiles" xml:space="preserve"><value>Notlar, dosyalar, programlar</value></data>
   <data name="GroupScreen" xml:space="preserve"><value>Ekran</value></data>
   <data name="GroupDisplays" xml:space="preserve"><value>Göstergeler</value></data>
+  <data name="WordsTimer" xml:space="preserve"><value>zamanlayıcı,alarm</value></data>
+  <data name="WordsTask" xml:space="preserve"><value>görev,todo</value></data>
+  <data name="WordsNote" xml:space="preserve"><value>not</value></data>
+  <data name="WordsQuiet" xml:space="preserve"><value>rahatsız etme,sessiz</value></data>
+  <data name="WordsOff" xml:space="preserve"><value>kapat,son</value></data>
+  <data name="CommandTimer" xml:space="preserve"><value>{0} zamanlayıcı başlat</value></data>
+  <data name="CommandAlarm" xml:space="preserve"><value>{0} için alarm kur</value></data>
+  <data name="CommandNote" xml:space="preserve"><value>Not: {0}</value></data>
+  <data name="CommandQuiet" xml:space="preserve"><value>{0} rahatsız etme</value></data>
+  <data name="CommandQuietOff" xml:space="preserve"><value>Rahatsız etmeyi bitir</value></data>
+  <data name="CommandDone" xml:space="preserve"><value>Tamam</value></data>
+  <data name="SearchHead" xml:space="preserve"><value>Dock içinde arama</value></data>
+  <data name="SearchCommands" xml:space="preserve"><value>Komutları ve ayarları bul</value></data>
+  <data name="SearchCommandsHint" xml:space="preserve"><value>Örneğin: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
+  <data name="SearchWeb" xml:space="preserve"><value>Kısaltmayla web araması (g Köln)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Emoji bul ve kopyala (:gülmek)</value></data>
+  <data name="SearchContacts" xml:space="preserve"><value>Kişileri bul (e-posta ve telefon)</value></data>
+  <data name="ContactsPath" xml:space="preserve"><value>vCard dosyası veya klasörü</value></data>
+  <data name="WebShortcuts" xml:space="preserve"><value>Web araması kısaltmaları</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Dosya Gezgini</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Not Defteri</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Hesap Makinesi</value></data>

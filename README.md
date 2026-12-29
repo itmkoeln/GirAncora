@@ -39,6 +39,13 @@ Alle Tasten lassen sich unter **Einstellungen > Bedienung > Tastenkürzel** änd
 
 Die Suche findet Apps und Seiten der Windows-Einstellungen. Sie rechnet (`12*7`, `200+10%`) und wandelt um (`5 km in mi`, `20 usd in eur`).
 
+Unter **Einstellungen > Bedienung** schaltest du mehr dazu, ab Werk ist es aus:
+
+- **Befehle:** „timer 10 Nudeln“, „wecker 14:30“, „aufgabe Milch morgen“, „nicht stören 1h“ oder „notiz …“. Auch die Seiten der Einstellungen finden sich so.
+- **Websuche:** „g Köln“ sucht bei Google, „d“ bei DuckDuckGo, „k“ in der OpenStreetMap-Karte. Eigene Kürzel trägst du unter **Erweitert** ein. Der Text geht erst beim Öffnen an deinen Browser.
+- **Emojis:** „:lachen“ zeigt passende Zeichen, ein Klick kopiert.
+- **Kontakte:** Aus einer vCard-Datei auf deinem PC. Ein Klick öffnet Mail oder Telefon.
+
 ## Docks, Abläufe und Systemaktionen
 
 Rechtsklick auf die Mitte: Unter **Docks** legst du weitere an, zum Beispiel für Arbeit und Privat. Jedes kann eine eigene Taste haben oder von selbst erscheinen: nach Uhrzeit und Wochentag, aktivem Programm, Netzwerk, Zahl der Monitore, Remotedesktop, Akkubetrieb oder einer vorhandenen Datei, auch kombiniert. Unter **Hinzufügen** findest du außerdem **Ablauf** (mehrere Programme nacheinander, mit Pausen) und **Systemaktionen** wie Sperren, Lautstärke oder Bildschirmfoto.

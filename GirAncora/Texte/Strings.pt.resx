@@ -1130,6 +1130,25 @@
   <data name="GroupFiles" xml:space="preserve"><value>Notas, ficheiros, programas</value></data>
   <data name="GroupScreen" xml:space="preserve"><value>Ecrã</value></data>
   <data name="GroupDisplays" xml:space="preserve"><value>Indicadores</value></data>
+  <data name="WordsTimer" xml:space="preserve"><value>temporizador,alarme</value></data>
+  <data name="WordsTask" xml:space="preserve"><value>tarefa,todo</value></data>
+  <data name="WordsNote" xml:space="preserve"><value>nota</value></data>
+  <data name="WordsQuiet" xml:space="preserve"><value>não incomodar,silêncio</value></data>
+  <data name="WordsOff" xml:space="preserve"><value>fim,desligar</value></data>
+  <data name="CommandTimer" xml:space="preserve"><value>Iniciar temporizador {0}</value></data>
+  <data name="CommandAlarm" xml:space="preserve"><value>Definir alarme para as {0}</value></data>
+  <data name="CommandNote" xml:space="preserve"><value>Nota: {0}</value></data>
+  <data name="CommandQuiet" xml:space="preserve"><value>Não incomodar durante {0}</value></data>
+  <data name="CommandQuietOff" xml:space="preserve"><value>Terminar não incomodar</value></data>
+  <data name="CommandDone" xml:space="preserve"><value>Feito</value></data>
+  <data name="SearchHead" xml:space="preserve"><value>Pesquisa no dock</value></data>
+  <data name="SearchCommands" xml:space="preserve"><value>Encontrar comandos e definições</value></data>
+  <data name="SearchCommandsHint" xml:space="preserve"><value>Por exemplo: {0} 10 · {1} … 14:00 · {2} 1h · {3} …</value></data>
+  <data name="SearchWeb" xml:space="preserve"><value>Pesquisa web com atalhos (g Colónia)</value></data>
+  <data name="SearchEmoji" xml:space="preserve"><value>Encontrar e copiar emojis (:rir)</value></data>
+  <data name="SearchContacts" xml:space="preserve"><value>Encontrar contactos (e-mail e telefone)</value></data>
+  <data name="ContactsPath" xml:space="preserve"><value>Ficheiro ou pasta vCard</value></data>
+  <data name="WebShortcuts" xml:space="preserve"><value>Atalhos da pesquisa web</value></data>
   <data name="ItemExplorer" xml:space="preserve"><value>Explorador de Ficheiros</value></data>
   <data name="ItemNotepad" xml:space="preserve"><value>Bloco de notas</value></data>
   <data name="ItemCalculator" xml:space="preserve"><value>Calculadora</value></data>

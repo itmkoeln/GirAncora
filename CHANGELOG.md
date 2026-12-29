@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.41.0 (2026-12-29, intern)
+
+- Suche versteht Befehle (Timer, Wecker, Aufgabe, Notiz, Nicht stören) und findet Einstellungsseiten / Search understands commands (timer, alarm, task, note, do not disturb) and finds settings pages
+- Suche: Websuche mit Kürzeln, Emojis kopieren, Kontakte aus einer vCard-Datei; alles einzeln einschaltbar / Search: web search with shortcuts, copy emojis, contacts from a vCard file; each can be turned on separately
+- Lizenzhinweise nennen jetzt auch Deutscher Wetterdienst, OpenHolidays, EZB und Unicode CLDR / License notices now also name Deutscher Wetterdienst, OpenHolidays, ECB and Unicode CLDR
+
 ## 1.40.0 (2026-12-29, intern)
 
 - Einstellungen aufgeräumt: neun statt dreizehn Seiten, mit Übersicht über Favoriten, zuletzt Geändertes und Abweichungen vom Standard / Settings tidied up: nine pages instead of thirteen, with an overview of favorites, recent changes and differences from the default

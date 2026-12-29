@@ -1379,9 +1379,18 @@ namespace GirAncora
             Render();
         }
 
+        internal void OpenSettingsPage(string page) { SettingsPageRequested?.Invoke(page); }
+
         /// <summary>Ergebnis in die Zwischenablage; bei Währungen ohne Kurse zuerst um Erlaubnis fragen.</summary>
         private async void UseAnswer(DockItem answer)
         {
+            if (answer.Data is SearchAction action)
+            {
+                CloseSearch();
+                string said = action.Run(this);
+                if (said != null && !IsDisposed) ShowHint(said);
+                return;
+            }
             if (answer.Data is QuickTask quick)
             {
                 CloseSearch();
@@ -2011,9 +2020,11 @@ namespace GirAncora
             IEnumerable<DockItem> others = Layouts.Active.Select(Layouts.Item).Concat(AppCatalog.Known).Concat(WindowsSettings.All()).Where(a => !names.Contains(a.Name ?? ""));
             // Bei gleichem Rang zählt, was oft gewählt wird, dann was schon im Dock liegt.
             DockItem answer = FindAnswer();
-            return (answer == null ? Enumerable.Empty<DockItem>() : new[] { answer }).Concat(
+            List<DockItem> actions = Commands.For(_search, S).Take(12).ToList();
+            if (S.SearchEmoji && _search.TrimStart().StartsWith(":", StringComparison.Ordinal) && actions.Count > 0) return actions;
+            return (answer == null ? Enumerable.Empty<DockItem>() : new[] { answer }).Concat(actions).Concat(
                 mine.Select(i => new { Item = i, Rank = Rank(i), Foreign = 0 }).Concat(others.Select(i => new { Item = i, Rank = Rank(i), Foreign = 1 })).Where(x => x.Rank >= 0)
-                .OrderBy(x => x.Rank).ThenByDescending(x => SearchRank.Habit(x.Item)).ThenBy(x => x.Foreign).ThenBy(x => (x.Item.Name ?? "").Length).Take(12).Select(x => x.Item)).ToList();
+                .OrderBy(x => x.Rank).ThenByDescending(x => SearchRank.Habit(x.Item)).ThenBy(x => x.Foreign).ThenBy(x => (x.Item.Name ?? "").Length).Take(Math.Max(4, 12 - actions.Count)).Select(x => x.Item)).ToList();
         }
 
         /// <summary>Vollständiger Name des gewählten Treffers, wenn er mit der Eingabe beginnt.</summary>
@@ -2609,6 +2620,15 @@ namespace GirAncora
                 case ItemKind.System when item.Target == Helpers.Weather: DrawWeatherTile(g, box, opacity); return true;
                 case ItemKind.System when item.Target == Helpers.Calendar: DrawCalendarTile(g, box, opacity); return true;
                 case ItemKind.Answer when item.Data is QuickTask: SystemIcons.Draw(g, Helpers.Tasks, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
+                case ItemKind.Answer when item.Data is SearchAction found:
+                    if (found.Emoji == null) SystemIcons.Draw(g, found.Glyph, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity);
+                    else
+                    {
+                        DrawTile(g, box, opacity);
+                        using (var font = new Font("Segoe UI Emoji", box.Width * 0.56f, GraphicsUnit.Pixel)) using (var ink = new SolidBrush(Color.FromArgb((int)(255 * opacity), TextColor))) using (var f = new StringFormat(StringFormat.GenericTypographic) { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+                            g.DrawString(found.Emoji, font, ink, box, f);
+                    }
+                    return true;
                 case ItemKind.Answer: SystemIcons.Draw(g, SystemIcons.Answer, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;
                 case ItemKind.System when (S.IconPack == IconPack.Lines || S.IconPack == IconPack.Flat) && !_colors.HighContrast: IconPacks.Draw(g, S.IconPack, item.Target, item.Name, _colors.Accent, box, TextColor, opacity); return true;
                 case ItemKind.System: SystemIcons.Draw(g, item.Target, SystemIcons.StyleFor(S, Design), box, _colors.Accent, opacity); return true;

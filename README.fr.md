@@ -39,6 +39,13 @@ Toutes les touches se modifient sous **Paramètres > Utilisation > Raccourcis**.
 
 La recherche trouve les applications et les pages des paramètres de Windows. Elle calcule (`12*7`, `200+10%`) et convertit (`5 km in mi`, `20 usd in eur`).
 
+Sous **Paramètres > Utilisation**, vous pouvez activer davantage ; tout est désactivé d’origine :
+
+- **Commandes :** « minuteur 10 pâtes », « réveil 14:30 », « tâche lait demain », « ne pas déranger 1h » ou « note … ». Les pages des paramètres se trouvent aussi ainsi.
+- **Recherche web :** « g Cologne » cherche sur Google, « d » sur DuckDuckGo, « k » sur la carte OpenStreetMap. Ajoutez vos abréviations sous **Avancé**. Le texte ne part vers le navigateur qu’à l’ouverture.
+- **Émojis :** « :rire » affiche les signes, un clic les copie.
+- **Contacts :** depuis un fichier vCard de votre PC. Un clic ouvre la messagerie ou le téléphone.
+
 ## Docks, séquences et actions système
 
 Clic droit au centre : sous **Docks**, vous en créez d’autres, par exemple pour le travail et la maison. Chacun peut avoir son propre raccourci ou apparaître de lui-même : selon l’heure et le jour, le programme actif, le réseau, le nombre d’écrans, le Bureau à distance, la batterie ou un fichier existant, aussi combinés. Sous **Ajouter**, vous trouvez aussi **Séquence** (plusieurs programmes dans l’ordre, avec pauses) et **Actions système** comme verrouiller, volume ou capture d’écran.

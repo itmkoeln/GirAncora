@@ -1121,6 +1121,17 @@ Form '<Design>Flat</Design><IconSize>70</IconSize>'; Menue 5; $w = [Windows.Auto
 Klick (Knopf $w (Text 'de' 'PageOverview')); Start-Sleep 1; Pruefen 'uebersicht-1'; InsLog 'uebersicht-1'
 Klick (Knopf $w (Text 'de' 'PreviewStart')); Start-Sleep 1; Pruefen 'uebersicht-2-vorschau'; Klick (Knopf $w (Text 'de' 'PreviewBefore')); Start-Sleep 1; Tippen '{ESC}'; Start-Sleep 1; Pruefen 'uebersicht-3-zu'; Beenden
 
+# Suche: Befehl, Emoji (farblos, aber als Zeichen statt Kästchen), Kontakt, Websuche
+$vcf = Join-Path $env:TEMP 'kontakte.vcf'; Set-Content $vcf "BEGIN:VCARD`nFN:Anna Köster`nEMAIL:anna@example.org`nEND:VCARD" -Encoding utf8
+Form '<SearchCommands>true</SearchCommands><SearchWeb>true</SearchWeb><SearchEmoji>true</SearchEmoji><SearchContacts>true</SearchContacts>'; Beenden
+Lokal "<ContactsPath>$vcf</ContactsPath>"; Starten
+foreach ($q in @('timer 3 Tee', 'befehl', 'Tee'), @(':lachen', 'emoji', 'Gesicht'), @('anna', 'kontakt', 'Anna Köster'), @('g Dom', 'web', 'google.com')) {
+    Hier | Out-Null; Tippen $q[0]; Start-Sleep 2; if ($q[1] -eq 'kontakt') { Tippen '{BACKSPACE}'; Start-Sleep 1; Tippen 'a'; Start-Sleep 1 }
+    $n = Hier; Bild "suche-$($q[1])"; InsLog "suche-$($q[1])"; if (-not ($n | Where-Object { $_ -like "*$($q[2])*" })) { Mangel "Suche '$($q[0])' findet nichts Passendes: $($n -join ' | ')" } else { Write-Host "OK: Suche $($q[1])" }
+    Tippen '{ESC}'; Start-Sleep 1
+}
+Beenden; Remove-Item $vcf -ErrorAction Ignore
+
 # Finger: Griff am Rand, größeres Dock, Zeichnen auf dem Zettel (Berührung wird eingespielt)
 Add-Type -Namespace Test -Name Finger -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct P { public int X, Y; }

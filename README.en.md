@@ -39,6 +39,13 @@ All keys can be changed under **Settings > Controls > Shortcuts**. The dock star
 
 Search finds apps and pages of Windows Settings. It calculates (`12*7`, `200+10%`) and converts (`5 km in mi`, `20 usd in eur`).
 
+Under **Settings > Controls** you can turn on more; it is off by default:
+
+- **Commands:** “timer 10 pasta”, “alarm 14:30”, “task milk tomorrow”, “do not disturb 1h” or “note …”. The pages of the settings turn up this way too.
+- **Web search:** “g Cologne” searches Google, “d” DuckDuckGo, “k” the OpenStreetMap map. Add your own shortcuts under **Advanced**. The text goes to your browser only when you open it.
+- **Emojis:** “:laugh” shows matching characters, a click copies.
+- **Contacts:** from a vCard file on your PC. A click opens mail or phone.
+
 ## Docks, sequences and system actions
 
 Right-click the center: under **Docks** you can create more, for example for work and private use. Each can have its own shortcut or appear by itself: by time and weekday, active program, network, number of monitors, Remote Desktop, battery or an existing file, also combined. Under **Add** you will also find **Sequence** (several programs in order, with pauses) and **System actions** such as lock, volume or screenshot.

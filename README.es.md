@@ -39,6 +39,13 @@ Todas las teclas se pueden cambiar en **Configuración > Control > Atajos**. El 
 
 La búsqueda encuentra aplicaciones y páginas de la configuración de Windows. Calcula (`12*7`, `200+10%`) y convierte (`5 km in mi`, `20 usd in eur`).
 
+En **Configuración > Control** puedes activar más; de fábrica está desactivado:
+
+- **Órdenes:** «temporizador 10 pasta», «alarma 14:30», «tarea leche mañana», «no molestar 1h» o «nota …». Así también aparecen las páginas de la configuración.
+- **Búsqueda web:** «g Colonia» busca en Google, «d» en DuckDuckGo, «k» en el mapa de OpenStreetMap. Añade tus abreviaturas en **Avanzado**. El texto solo va al navegador cuando lo abres.
+- **Emojis:** «:reír» muestra los signos, un clic copia.
+- **Contactos:** desde un archivo vCard de tu PC. Un clic abre el correo o el teléfono.
+
 ## Docks, secuencias y acciones del sistema
 
 Clic derecho en el centro: en **Docks** puedes crear más, por ejemplo para trabajo y casa. Cada uno puede tener su propio atajo o aparecer solo: según hora y día, programa activo, red, número de monitores, Escritorio remoto, batería o un archivo existente, también combinados. En **Añadir** están además **Secuencia** (varios programas en orden, con pausas) y **Acciones del sistema** como bloquear, volumen o captura.
