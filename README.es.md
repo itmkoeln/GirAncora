@@ -216,6 +216,8 @@ En el anillo **Interruptores** están **Modo viaje (ahorra energía)**, **Ahorra
 
 **Estado de los discos** muestra con un semáforo cómo están tus discos: temperatura, horas de uso, desgaste, puntos defectuosos e historial, además de autopruebas. Los discos solo responden a administradores, por eso Windows pregunta. Si quieres, una tarea de Windows los comprueba cada día y GirAncora avisa si un disco empeora. Los valores los lee el smartctl incluido (smartmontools, GPLv2). **DNS y ping** consulta entradas DNS en el servidor que elijas y muestra lo rápido que responde un equipo.
 
+**Noticias** cuenta en el icono las novedades de tus canales RSS; un clic muestra la lista. **Nivel del agua** muestra en el icono la estación que elijas en las vías navegables alemanas, por ejemplo Colonia en el Rin. **Avisos oficiales (Alemania)** avisa de peligros en tu lugar de Alemania, los mismos avisos que en la app NINA; tu PC calcula cuáles te afectan y tu lugar nunca sale de él. Las páginas web pueden abrirse en ventana propia: clic derecho en el enlace, más propiedades.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.

@@ -33,6 +33,12 @@ not part of the program:
   https://opendatacommons.org/licenses/odbl/1-0/.
 - Exchange rates: euro foreign exchange reference rates of the European
   Central Bank, https://www.ecb.europa.eu. Source: ECB statistics.
+- Water levels: PEGELONLINE, German Federal Waterways and Shipping
+  Administration (WSV), https://www.pegelonline.wsv.de. Unchecked raw values.
+- Civil protection alerts: Federal Office of Civil Protection and Disaster
+  Assistance (BBK), https://warnung.bund.de. GirAncora is not an official app and
+  not affiliated with the BBK; NINA is the name of its warning app.
+- News feeds the user enters: the content belongs to the respective publisher.
 - Builds, releases and issues of projects the user enters: GitHub REST API,
   https://docs.github.com/rest. GitHub is a trademark of GitHub, Inc.
 

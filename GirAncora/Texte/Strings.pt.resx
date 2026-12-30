@@ -2298,4 +2298,40 @@
   <data name="ProbeNoPing" xml:space="preserve"><value>sem resposta; alguns computadores nunca respondem ao ping</value></data>
   <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (mínimo, médio, máximo)</value></data>
   <data name="ProbeLost" xml:space="preserve"><value>{0} de {1} perdidos</value></data>
+  <data name="WebWindow" xml:space="preserve"><value>Abrir em janela própria (com Edge ou um navegador semelhante)</value></data>
+  <data name="NewsHint" xml:space="preserve"><value>Um endereço por linha: um feed RSS ou Atom, ou simplesmente o site, e o GirAncora procura o feed. Verifica a cada 30 minutos enquanto o ícone estiver na dock.</value></data>
+  <data name="NewsNoFeed" xml:space="preserve"><value>não há nenhum feed aqui</value></data>
+  <data name="NewsTitle" xml:space="preserve"><value>Título</value></data>
+  <data name="NewsSource" xml:space="preserve"><value>Fonte</value></data>
+  <data name="NewsTime" xml:space="preserve"><value>Hora</value></data>
+  <data name="NewsAllRead" xml:space="preserve"><value>Marcar tudo lido</value></data>
+  <data name="NewsNow" xml:space="preserve"><value>Recarregar</value></data>
+  <data name="NewsFeeds" xml:space="preserve"><value>Fontes …</value></data>
+  <data name="NewsLoading" xml:space="preserve"><value>A carregar …</value></data>
+  <data name="NewsEmpty" xml:space="preserve"><value>Ainda não há notícias.</value></data>
+  <data name="NewsCount" xml:space="preserve"><value>{0} novas. Duplo clique abre a notícia no navegador.</value></data>
+  <data name="RiverLevel" xml:space="preserve"><value>Nível da água</value></data>
+  <data name="RiverSince" xml:space="preserve"><value>{0} desde ontem</value></data>
+  <data name="RiverLow" xml:space="preserve"><value>baixo</value></data>
+  <data name="RiverHigh" xml:space="preserve"><value>alto</value></data>
+  <data name="RiverNormal" xml:space="preserve"><value>normal</value></data>
+  <data name="RiverPickHint" xml:space="preserve"><value>Estações nas vias navegáveis alemãs, primeiro as mais próximas. Escreva um lugar ou rio.</value></data>
+  <data name="RiverOther" xml:space="preserve"><value>Escolher estação</value></data>
+  <data name="RiverSource" xml:space="preserve"><value>Fonte: PEGELONLINE, administração federal alemã das vias navegáveis. Valores não verificados, não usar para decisões sobre cheias.</value></data>
+  <data name="RiverNone" xml:space="preserve"><value>Ainda sem estação escolhida.</value></data>
+  <data name="CivilWarnings" xml:space="preserve"><value>Avisos oficiais (Alemanha)</value></data>
+  <data name="NinaLevel1" xml:space="preserve"><value>Informação</value></data>
+  <data name="NinaLevel2" xml:space="preserve"><value>Perigo moderado</value></data>
+  <data name="NinaLevel3" xml:space="preserve"><value>Perigo</value></data>
+  <data name="NinaLevel4" xml:space="preserve"><value>Perigo extremo</value></data>
+  <data name="NinaOver" xml:space="preserve"><value>Aviso terminado</value></data>
+  <data name="NinaOn" xml:space="preserve"><value>Avisar de perigos no meu local</value></data>
+  <data name="NinaPlace" xml:space="preserve"><value>Escolher local</value></data>
+  <data name="NinaFrom" xml:space="preserve"><value>A partir do nível</value></data>
+  <data name="NinaHint" xml:space="preserve"><value>Fonte: serviço federal alemão de proteção civil (warnung.bund.de), os mesmos avisos da app NINA; os avisos meteorológicos estão no tempo. O seu PC calcula sozinho que avisos afetam o seu local. “Não incomodar” também vale aqui. Não confie apenas nisto.</value></data>
+  <data name="NinaNoPlace" xml:space="preserve"><value>Ainda sem local escolhido</value></data>
+  <data name="NinaOff" xml:space="preserve"><value>Desligado. Nada é carregado.</value></data>
+  <data name="NinaGermany" xml:space="preserve"><value>Só há avisos para locais na Alemanha.</value></data>
+  <data name="NinaNone" xml:space="preserve"><value>Sem avisos para o seu local. Atualizado: {0}</value></data>
+  <data name="Headlines" xml:space="preserve"><value>Notícias</value></data>
 </root>

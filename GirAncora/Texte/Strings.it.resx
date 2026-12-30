@@ -2298,4 +2298,40 @@
   <data name="ProbeNoPing" xml:space="preserve"><value>nessuna risposta; alcuni computer non rispondono mai al ping</value></data>
   <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (minimo, medio, massimo)</value></data>
   <data name="ProbeLost" xml:space="preserve"><value>{0} di {1} persi</value></data>
+  <data name="WebWindow" xml:space="preserve"><value>Apri in una finestra propria (con Edge o un browser simile)</value></data>
+  <data name="NewsHint" xml:space="preserve"><value>Un indirizzo per riga: un feed RSS o Atom, o semplicemente il sito, e GirAncora cerca il feed da solo. Controlla ogni 30 minuti finché l’icona è nel dock.</value></data>
+  <data name="NewsNoFeed" xml:space="preserve"><value>qui non c’è alcun feed</value></data>
+  <data name="NewsTitle" xml:space="preserve"><value>Titolo</value></data>
+  <data name="NewsSource" xml:space="preserve"><value>Fonte</value></data>
+  <data name="NewsTime" xml:space="preserve"><value>Ora</value></data>
+  <data name="NewsAllRead" xml:space="preserve"><value>Segna tutto letto</value></data>
+  <data name="NewsNow" xml:space="preserve"><value>Ricarica</value></data>
+  <data name="NewsFeeds" xml:space="preserve"><value>Fonti …</value></data>
+  <data name="NewsLoading" xml:space="preserve"><value>Caricamento …</value></data>
+  <data name="NewsEmpty" xml:space="preserve"><value>Ancora nessuna notizia.</value></data>
+  <data name="NewsCount" xml:space="preserve"><value>{0} nuove. Doppio clic per aprire nel browser.</value></data>
+  <data name="RiverLevel" xml:space="preserve"><value>Livello dell’acqua</value></data>
+  <data name="RiverSince" xml:space="preserve"><value>{0} da ieri</value></data>
+  <data name="RiverLow" xml:space="preserve"><value>basso</value></data>
+  <data name="RiverHigh" xml:space="preserve"><value>alto</value></data>
+  <data name="RiverNormal" xml:space="preserve"><value>normale</value></data>
+  <data name="RiverPickHint" xml:space="preserve"><value>Idrometri sulle vie navigabili federali tedesche, i più vicini per primi. Digita una località o un fiume.</value></data>
+  <data name="RiverOther" xml:space="preserve"><value>Scegli stazione</value></data>
+  <data name="RiverSource" xml:space="preserve"><value>Fonte: PEGELONLINE, amministrazione federale tedesca delle vie navigabili. Valori grezzi non verificati, non per decisioni sulle piene.</value></data>
+  <data name="RiverNone" xml:space="preserve"><value>Nessuna stazione scelta.</value></data>
+  <data name="CivilWarnings" xml:space="preserve"><value>Allerte ufficiali (Germania)</value></data>
+  <data name="NinaLevel1" xml:space="preserve"><value>Informazione</value></data>
+  <data name="NinaLevel2" xml:space="preserve"><value>Pericolo moderato</value></data>
+  <data name="NinaLevel3" xml:space="preserve"><value>Pericolo</value></data>
+  <data name="NinaLevel4" xml:space="preserve"><value>Pericolo estremo</value></data>
+  <data name="NinaOver" xml:space="preserve"><value>Allerta terminata</value></data>
+  <data name="NinaOn" xml:space="preserve"><value>Avvisa dei pericoli nel mio luogo</value></data>
+  <data name="NinaPlace" xml:space="preserve"><value>Scegli luogo</value></data>
+  <data name="NinaFrom" xml:space="preserve"><value>Dal livello</value></data>
+  <data name="NinaHint" xml:space="preserve"><value>Fonte: ufficio federale tedesco per la protezione civile (warnung.bund.de), gli stessi avvisi dell’app NINA; le allerte meteo sono nel meteo. Il tuo PC calcola da solo quali avvisi riguardano il tuo luogo. “Non disturbare” vale anche qui. Non affidarti solo a questo.</value></data>
+  <data name="NinaNoPlace" xml:space="preserve"><value>Nessun luogo scelto</value></data>
+  <data name="NinaOff" xml:space="preserve"><value>Disattivato. Non viene caricato nulla.</value></data>
+  <data name="NinaGermany" xml:space="preserve"><value>Le allerte ci sono solo per luoghi in Germania.</value></data>
+  <data name="NinaNone" xml:space="preserve"><value>Nessuna allerta per il tuo luogo. Aggiornato: {0}</value></data>
+  <data name="Headlines" xml:space="preserve"><value>Notizie</value></data>
 </root>

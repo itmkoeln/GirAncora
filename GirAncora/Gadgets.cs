@@ -31,11 +31,13 @@ namespace GirAncora
         public Func<bool> Ready;
         /// <summary>Zusätzliche Zeile unter der Maus.</summary>
         public Func<string> Live;
+        /// <summary>Zahl oder Zeichen oben rechts am Symbol und kurzer Text darunter; läuft bei jedem Zeichnen, also nur Fertiges liefern.</summary>
+        public Func<string> Badge, Under;
     }
 
     internal static class Gadgets
     {
-        public static readonly Gadget[] All = SoundTools.Gadgets.Concat(DesktopTools.Gadgets).Concat(Snapshot.Gadgets).Concat(PlanTools.Gadgets).Concat(PaperTools.Gadgets).Concat(TechTools.Gadgets).Concat(SmallTools.Gadgets).Concat(DayTools.Gadgets).Concat(PresentTools.Gadgets).Concat(RingTools.Gadgets).Concat(Suited.Gadgets).Concat(Aside.Gadgets).Concat(Recorder.Gadgets).Concat(DisplayTools.Gadgets).Concat(MediaTools.Gadgets).Concat(SafeTools.Gadgets).Concat(PlaceTools.Gadgets).Concat(DeskTools.Gadgets).Concat(Extensions.Gadgets).ToArray();
+        public static readonly Gadget[] All = SoundTools.Gadgets.Concat(DesktopTools.Gadgets).Concat(Snapshot.Gadgets).Concat(PlanTools.Gadgets).Concat(PaperTools.Gadgets).Concat(NewsTools.Gadgets).Concat(TechTools.Gadgets).Concat(SmallTools.Gadgets).Concat(DayTools.Gadgets).Concat(PresentTools.Gadgets).Concat(RingTools.Gadgets).Concat(Suited.Gadgets).Concat(Aside.Gadgets).Concat(Recorder.Gadgets).Concat(DisplayTools.Gadgets).Concat(MediaTools.Gadgets).Concat(SafeTools.Gadgets).Concat(PlaceTools.Gadgets).Concat(DeskTools.Gadgets).Concat(Extensions.Gadgets).ToArray();
         private static readonly Dictionary<string, Gadget> ByAction = All.ToDictionary(g => g.Action);
 
         public static Gadget Of(string action) { return action != null && ByAction.TryGetValue(action, out Gadget g) ? g : null; }

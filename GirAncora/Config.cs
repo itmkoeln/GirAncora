@@ -59,6 +59,8 @@ namespace GirAncora
         [XmlAttribute] public string Badge { get; set; }
         /// <summary>Link in diesem Browser und Profil öffnen, z. B. "Chrome|Default".</summary>
         [XmlAttribute] public string Browser { get; set; }
+        /// <summary>Webseite als eigenes Fenster ohne Adressleiste öffnen.</summary>
+        [XmlAttribute, DefaultValue(false)] public bool WebWindow { get; set; }
         /// <summary>Als anderer Benutzer starten; Windows fragt nach Name und Kennwort.</summary>
         [XmlAttribute, DefaultValue(false)] public bool AsUser { get; set; }
         /// <summary>Gruppe oder Ordner als Liste statt als Ring öffnen.</summary>

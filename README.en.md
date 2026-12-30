@@ -216,6 +216,8 @@ The **Switches** ring has **Travel mode (saves power)**, **Save below 20% batter
 
 **Disk health** shows with a traffic light how your disks are doing: temperature, hours of use, wear, bad spots and history, plus self-tests. Disks only answer administrators, so Windows asks you when checking. If you like, a Windows task checks every day and GirAncora warns when a disk gets worse. The values are read by the included smartctl (smartmontools, GPLv2). **DNS and ping** queries DNS records from a server of your choice and shows how fast a computer answers.
 
+**News** counts new items from your RSS feeds on the icon; a click shows the list. **Water level** shows the gauge of your choice on German waterways, such as Cologne on the Rhine, right on the icon. **Official warnings (Germany)** reports dangers at your place in Germany, the same alerts as in the NINA app; your PC works out itself which ones affect you, your place never leaves it. Web pages can open as their own window: right-click the link, “More properties”.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

@@ -2298,4 +2298,40 @@
   <data name="ProbeNoPing" xml:space="preserve"><value>ingen svar; noen maskiner svarer aldri på ping</value></data>
   <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (korteste, snitt, lengste)</value></data>
   <data name="ProbeLost" xml:space="preserve"><value>{0} av {1} tapt</value></data>
+  <data name="WebWindow" xml:space="preserve"><value>Åpne i eget vindu (med Edge eller en lignende nettleser)</value></data>
+  <data name="NewsHint" xml:space="preserve"><value>Én adresse per linje: en RSS- eller Atom-strøm, eller bare nettstedet, så finner GirAncora strømmen selv. Det sjekkes hvert 30. minutt så lenge ikonet ligger i docken.</value></data>
+  <data name="NewsNoFeed" xml:space="preserve"><value>fant ingen strøm her</value></data>
+  <data name="NewsTitle" xml:space="preserve"><value>Overskrift</value></data>
+  <data name="NewsSource" xml:space="preserve"><value>Kilde</value></data>
+  <data name="NewsTime" xml:space="preserve"><value>Tid</value></data>
+  <data name="NewsAllRead" xml:space="preserve"><value>Merk alt lest</value></data>
+  <data name="NewsNow" xml:space="preserve"><value>Last på nytt</value></data>
+  <data name="NewsFeeds" xml:space="preserve"><value>Kilder …</value></data>
+  <data name="NewsLoading" xml:space="preserve"><value>Lastes inn …</value></data>
+  <data name="NewsEmpty" xml:space="preserve"><value>Ingen nyheter ennå.</value></data>
+  <data name="NewsCount" xml:space="preserve"><value>{0} nye. Dobbeltklikk åpner saken i nettleseren.</value></data>
+  <data name="RiverLevel" xml:space="preserve"><value>Vannstand</value></data>
+  <data name="RiverSince" xml:space="preserve"><value>{0} siden i går</value></data>
+  <data name="RiverLow" xml:space="preserve"><value>lav</value></data>
+  <data name="RiverHigh" xml:space="preserve"><value>høy</value></data>
+  <data name="RiverNormal" xml:space="preserve"><value>normal</value></data>
+  <data name="RiverPickHint" xml:space="preserve"><value>Målestasjoner ved tyske vannveier, de nærmeste først. Skriv et sted eller en elv.</value></data>
+  <data name="RiverOther" xml:space="preserve"><value>Velg stasjon</value></data>
+  <data name="RiverSource" xml:space="preserve"><value>Kilde: PEGELONLINE, den tyske vannveimyndigheten. Ukontrollerte råverdier, ikke for beslutninger ved flom.</value></data>
+  <data name="RiverNone" xml:space="preserve"><value>Ingen stasjon valgt ennå.</value></data>
+  <data name="CivilWarnings" xml:space="preserve"><value>Offisielle varsler (Tyskland)</value></data>
+  <data name="NinaLevel1" xml:space="preserve"><value>Informasjon</value></data>
+  <data name="NinaLevel2" xml:space="preserve"><value>Moderat fare</value></data>
+  <data name="NinaLevel3" xml:space="preserve"><value>Fare</value></data>
+  <data name="NinaLevel4" xml:space="preserve"><value>Ekstrem fare</value></data>
+  <data name="NinaOver" xml:space="preserve"><value>Varselet er opphevet</value></data>
+  <data name="NinaOn" xml:space="preserve"><value>Varsle om farer på mitt sted</value></data>
+  <data name="NinaPlace" xml:space="preserve"><value>Velg sted</value></data>
+  <data name="NinaFrom" xml:space="preserve"><value>Fra nivå</value></data>
+  <data name="NinaHint" xml:space="preserve"><value>Kilde: det tyske forbundskontoret for sivilt beredskap (warnung.bund.de), de samme meldingene som i appen NINA; værvarsler står ved været. PC-en regner selv ut hvilke som gjelder ditt sted. «Ikke forstyrr» gjelder også her. Ikke stol bare på dette.</value></data>
+  <data name="NinaNoPlace" xml:space="preserve"><value>Ingen sted valgt ennå</value></data>
+  <data name="NinaOff" xml:space="preserve"><value>Av. Ingenting lastes.</value></data>
+  <data name="NinaGermany" xml:space="preserve"><value>Varsler finnes bare for steder i Tyskland.</value></data>
+  <data name="NinaNone" xml:space="preserve"><value>Ingen varsler for ditt sted. Sist: {0}</value></data>
+  <data name="Headlines" xml:space="preserve"><value>Nyheter</value></data>
 </root>

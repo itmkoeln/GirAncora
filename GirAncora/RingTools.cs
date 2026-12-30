@@ -85,8 +85,15 @@ namespace GirAncora
         /// <summary>Link in einem bestimmten Browser und Profil; false, wenn es das nicht mehr gibt.</summary>
         public static bool Open(DockItem item)
         {
-            if (string.IsNullOrEmpty(item.Browser) || !item.IsUrl || !Uri.TryCreate(item.ExpandedTarget, UriKind.Absolute, out Uri u) || u.Scheme != "http" && u.Scheme != "https") return false;
-            Bookmarks.Source s = All().Find(x => x.Key == item.Browser);
+            if (string.IsNullOrEmpty(item.Browser) && !item.WebWindow || !item.IsUrl || !Uri.TryCreate(item.ExpandedTarget, UriKind.Absolute, out Uri u) || u.Scheme != "http" && u.Scheme != "https") return false;
+            Bookmarks.Source s = string.IsNullOrEmpty(item.Browser) ? null : All().Find(x => x.Key == item.Browser);
+            if (item.WebWindow)
+            {
+                // Firefox kennt solche Fenster nicht; ohne Edge öffnet sich der Link wie gewohnt
+                if (s == null || s.Firefox) s = All().Find(x => x.Browser == "Edge");
+                if (s != null) return ToolBox.Start(s.Exe, (s.Profile.Length == 0 ? "" : "--profile-directory=\"" + s.Profile + "\" ") + "--app=\"" + u.AbsoluteUri + "\"") == null;
+                return false;
+            }
             return s != null && Open(s, u.AbsoluteUri) == null;
         }
     }
@@ -200,7 +207,7 @@ namespace GirAncora
         private readonly DockItem _item;
         private readonly TextBox _ctrl = new TextBox { Width = 320 }, _middle = new TextBox { Width = 320 }, _badge = new TextBox { Width = 60, MaxLength = 4 };
         private readonly ComboBox _browser = new ComboBox { Width = 320, DropDownStyle = ComboBoxStyle.DropDownList };
-        private readonly Toggle _user = new Toggle { Text = L.T("AsUser"), AutoSize = true }, _list = new Toggle { Text = L.T("AsList"), AutoSize = true };
+        private readonly Toggle _user = new Toggle { Text = L.T("AsUser"), AutoSize = true }, _list = new Toggle { Text = L.T("AsList"), AutoSize = true }, _window = new Toggle { Text = L.T("WebWindow"), AutoSize = true };
         private readonly Button _color = new Button { Width = 90, Height = 28, Tag = "farbe" };
         private readonly List<Bookmarks.Source> _sources;
         private string _tint;
@@ -224,6 +231,7 @@ namespace GirAncora
                 _browser.Items.Add(L.T("BrowserDefault")); _browser.Items.AddRange(_sources.Select(s => (object)s.Name).ToArray());
                 _browser.SelectedIndex = 1 + _sources.FindIndex(s => s.Key == item.Browser);
                 Add(L.T("BrowserFor"), _browser);
+                _window.Checked = item.WebWindow; t.Controls.Add(_window, 1, row++);
             }
             else if (item.Kind == ItemKind.Shortcut) { t.Controls.Add(_user, 1, row++); }
             if (item.Kind == ItemKind.LiveFolder || item.Kind == ItemKind.Group) t.Controls.Add(_list, 1, row++);
@@ -245,6 +253,7 @@ namespace GirAncora
             if (DialogResult != DialogResult.OK) return;
             string Of(TextBox b) { string x = b.Text.Trim().Trim('"'); return x.Length == 0 ? null : x; }
             _item.CtrlTarget = Of(_ctrl); _item.MiddleTarget = Of(_middle); _item.Badge = Of(_badge); _item.AsUser = _user.Checked; _item.AsList = _list.Checked; _item.Tint = _tint;
+            if (_sources != null) _item.WebWindow = _window.Checked;
             if (_sources != null) _item.Browser = _browser.SelectedIndex <= 0 ? null : _sources[_browser.SelectedIndex - 1].Key;
         }
     }

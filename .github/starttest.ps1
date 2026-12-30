@@ -1271,6 +1271,17 @@ Beenden
 $p = Start-Process $Exe -ArgumentList '--disks-uninstall' -PassThru; $p.WaitForExit(60000) | Out-Null
 if ((Test-Path $smart) -or (Get-ScheduledTask 'GirAncora Festplatten' -ErrorAction Ignore)) { Mangel 'smartctl oder die Aufgabe bleibt beim Entfernen zurück.' } else { Write-Host 'OK: smartctl entfernt' }
 
+# Nachrichten, Wasserstand, amtliche Warnungen, Webseite als Fenster (echte Quellen)
+Lokal '<Place Name="Köln" Lat="50.94" Lon="6.96" /><GadgetNotes><GadgetNote Key="News">https://www.tagesschau.de/index~rss2.xml</GadgetNote><GadgetNote Key="RiverLevel">a6ee8177-107b-47dd-bcfd-30960ccc6e9c|Köln|Rhein|2730010</GadgetNote><GadgetNote Key="NinaOn">1</GadgetNote></GadgetNotes>'
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="News"><Target>News</Target></DockItem><DockItem Kind="System" Name="Pegel"><Target>RiverLevel</Target></DockItem><DockItem Kind="System" Name="Warnungen"><Target>CivilWarnings</Target></DockItem><DockItem Kind="Shortcut" Name="Web" WebWindow="true"><Target>https://example.org/</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Hier | Out-Null
+Dockklick 0 -100; Start-Sleep 4; Bild 'netz-1-news'; InsLog 'netz-1-news'; Zu
+Dockklick 100 0; Start-Sleep 4; Bild 'netz-2-pegel'; InsLog 'netz-2-pegel'; if (Ueberall (Text 'de' 'GitHubOffline')) { Write-Host '::warning::PEGELONLINE antwortet nicht.' } elseif (-not (Ueberall ' cm')) { Mangel 'Der Wasserstand fehlt.' } else { Write-Host 'OK: Wasserstand' }; Zu
+Dockklick 0 100; Start-Sleep 12; Bild 'netz-3-warnungen'; InsLog 'netz-3-warnungen'; Zu
+Dockklick -100 0; Start-Sleep 6; Bild 'netz-4-web'; $edge = Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object CommandLine -match '--app='; if ($edge) { Write-Host 'OK: Webseite als Fenster' } else { Mangel 'Die Webseite öffnet sich nicht als eigenes Fenster.' }
+Get-Process msedge -ErrorAction Ignore | Stop-Process -Force -ErrorAction Ignore
+Beenden
+
 # Einstellungen: Übersicht und Vorschau am Dock
 Form '<Design>Flat</Design><IconSize>70</IconSize>'; Menue 5; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'SettingsTitle')))
 Klick (Knopf $w (Text 'de' 'PageOverview')); Start-Sleep 1; Pruefen 'uebersicht-1'; InsLog 'uebersicht-1'

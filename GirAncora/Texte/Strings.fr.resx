@@ -2298,4 +2298,40 @@
   <data name="ProbeNoPing" xml:space="preserve"><value>pas de réponse ; certains ordinateurs ne répondent jamais au ping</value></data>
   <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (min., moyenne, max.)</value></data>
   <data name="ProbeLost" xml:space="preserve"><value>{0} sur {1} perdus</value></data>
+  <data name="WebWindow" xml:space="preserve"><value>Ouvrir dans sa propre fenêtre (avec Edge ou un navigateur apparenté)</value></data>
+  <data name="NewsHint" xml:space="preserve"><value>Une adresse par ligne : un flux RSS ou Atom, ou simplement le site, et GirAncora cherche le flux lui-même. Vérification toutes les 30 minutes tant que l’icône est dans le dock.</value></data>
+  <data name="NewsNoFeed" xml:space="preserve"><value>aucun flux trouvé ici</value></data>
+  <data name="NewsTitle" xml:space="preserve"><value>Titre</value></data>
+  <data name="NewsSource" xml:space="preserve"><value>Source</value></data>
+  <data name="NewsTime" xml:space="preserve"><value>Heure</value></data>
+  <data name="NewsAllRead" xml:space="preserve"><value>Tout marquer lu</value></data>
+  <data name="NewsNow" xml:space="preserve"><value>Recharger</value></data>
+  <data name="NewsFeeds" xml:space="preserve"><value>Sources …</value></data>
+  <data name="NewsLoading" xml:space="preserve"><value>Chargement …</value></data>
+  <data name="NewsEmpty" xml:space="preserve"><value>Pas encore d’actualités.</value></data>
+  <data name="NewsCount" xml:space="preserve"><value>{0} nouvelles. Un double-clic ouvre l’article dans le navigateur.</value></data>
+  <data name="RiverLevel" xml:space="preserve"><value>Niveau d’eau</value></data>
+  <data name="RiverSince" xml:space="preserve"><value>{0} depuis hier</value></data>
+  <data name="RiverLow" xml:space="preserve"><value>bas</value></data>
+  <data name="RiverHigh" xml:space="preserve"><value>haut</value></data>
+  <data name="RiverNormal" xml:space="preserve"><value>normal</value></data>
+  <data name="RiverPickHint" xml:space="preserve"><value>Stations des voies navigables allemandes, les plus proches d’abord. Saisissez un lieu ou un fleuve.</value></data>
+  <data name="RiverOther" xml:space="preserve"><value>Choisir la station</value></data>
+  <data name="RiverSource" xml:space="preserve"><value>Source : PEGELONLINE, administration fédérale allemande des voies navigables. Valeurs brutes non vérifiées, pas pour des décisions en cas de crue.</value></data>
+  <data name="RiverNone" xml:space="preserve"><value>Aucune station choisie.</value></data>
+  <data name="CivilWarnings" xml:space="preserve"><value>Alertes officielles (Allemagne)</value></data>
+  <data name="NinaLevel1" xml:space="preserve"><value>Information</value></data>
+  <data name="NinaLevel2" xml:space="preserve"><value>Danger modéré</value></data>
+  <data name="NinaLevel3" xml:space="preserve"><value>Danger</value></data>
+  <data name="NinaLevel4" xml:space="preserve"><value>Danger extrême</value></data>
+  <data name="NinaOver" xml:space="preserve"><value>Alerte levée</value></data>
+  <data name="NinaOn" xml:space="preserve"><value>Avertir des dangers dans ma localité</value></data>
+  <data name="NinaPlace" xml:space="preserve"><value>Choisir le lieu</value></data>
+  <data name="NinaFrom" xml:space="preserve"><value>À partir du niveau</value></data>
+  <data name="NinaHint" xml:space="preserve"><value>Source : office fédéral allemand de la protection civile (warnung.bund.de), les mêmes alertes que l’application NINA ; les alertes météo sont avec la météo. Votre PC détermine lui-même quelles alertes concernent votre localité. « Ne pas déranger » s’applique ici aussi. Ne vous fiez pas uniquement à cela.</value></data>
+  <data name="NinaNoPlace" xml:space="preserve"><value>Aucun lieu choisi</value></data>
+  <data name="NinaOff" xml:space="preserve"><value>Désactivé. Rien n’est chargé.</value></data>
+  <data name="NinaGermany" xml:space="preserve"><value>Les alertes n’existent que pour des lieux en Allemagne.</value></data>
+  <data name="NinaNone" xml:space="preserve"><value>Aucune alerte pour votre localité. Mise à jour : {0}</value></data>
+  <data name="Headlines" xml:space="preserve"><value>Actualités</value></data>
 </root>

@@ -2298,4 +2298,40 @@
   <data name="ProbeNoPing" xml:space="preserve"><value>geen antwoord; sommige computers antwoorden nooit op ping</value></data>
   <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (kortste, gemiddelde, langste)</value></data>
   <data name="ProbeLost" xml:space="preserve"><value>{0} van {1} verloren</value></data>
+  <data name="WebWindow" xml:space="preserve"><value>Als eigen venster openen (met Edge of een verwante browser)</value></data>
+  <data name="NewsHint" xml:space="preserve"><value>Eén adres per regel: een RSS- of Atom-feed, of gewoon de website, dan zoekt GirAncora de feed zelf. Elke 30 minuten wordt gekeken, zolang het pictogram in het dock staat.</value></data>
+  <data name="NewsNoFeed" xml:space="preserve"><value>hier is geen feed te vinden</value></data>
+  <data name="NewsTitle" xml:space="preserve"><value>Bericht</value></data>
+  <data name="NewsSource" xml:space="preserve"><value>Bron</value></data>
+  <data name="NewsTime" xml:space="preserve"><value>Tijd</value></data>
+  <data name="NewsAllRead" xml:space="preserve"><value>Alles gelezen</value></data>
+  <data name="NewsNow" xml:space="preserve"><value>Opnieuw laden</value></data>
+  <data name="NewsFeeds" xml:space="preserve"><value>Bronnen …</value></data>
+  <data name="NewsLoading" xml:space="preserve"><value>Wordt geladen …</value></data>
+  <data name="NewsEmpty" xml:space="preserve"><value>Nog geen berichten.</value></data>
+  <data name="NewsCount" xml:space="preserve"><value>{0} nieuw. Dubbelklik opent het bericht in de browser.</value></data>
+  <data name="RiverLevel" xml:space="preserve"><value>Waterstand</value></data>
+  <data name="RiverSince" xml:space="preserve"><value>{0} sinds gisteren</value></data>
+  <data name="RiverLow" xml:space="preserve"><value>laag</value></data>
+  <data name="RiverHigh" xml:space="preserve"><value>hoog</value></data>
+  <data name="RiverNormal" xml:space="preserve"><value>normaal</value></data>
+  <data name="RiverPickHint" xml:space="preserve"><value>Meetpunten aan Duitse vaarwegen, de dichtstbijzijnde eerst. Typ een plaats of rivier.</value></data>
+  <data name="RiverOther" xml:space="preserve"><value>Meetpunt kiezen</value></data>
+  <data name="RiverSource" xml:space="preserve"><value>Bron: PEGELONLINE, Duitse federale vaarwegenbeheerder. Ongecontroleerde ruwe waarden, niet voor beslissingen bij hoogwater.</value></data>
+  <data name="RiverNone" xml:space="preserve"><value>Nog geen meetpunt gekozen.</value></data>
+  <data name="CivilWarnings" xml:space="preserve"><value>Officiële waarschuwingen (Duitsland)</value></data>
+  <data name="NinaLevel1" xml:space="preserve"><value>Informatie</value></data>
+  <data name="NinaLevel2" xml:space="preserve"><value>Matig gevaar</value></data>
+  <data name="NinaLevel3" xml:space="preserve"><value>Gevaar</value></data>
+  <data name="NinaLevel4" xml:space="preserve"><value>Extreem gevaar</value></data>
+  <data name="NinaOver" xml:space="preserve"><value>Waarschuwing opgeheven</value></data>
+  <data name="NinaOn" xml:space="preserve"><value>Waarschuwen voor gevaar in mijn plaats</value></data>
+  <data name="NinaPlace" xml:space="preserve"><value>Plaats kiezen</value></data>
+  <data name="NinaFrom" xml:space="preserve"><value>Vanaf niveau</value></data>
+  <data name="NinaHint" xml:space="preserve"><value>Bron: Duits federaal bureau voor bevolkingsbescherming (warnung.bund.de), dezelfde meldingen als in de app NINA; weerwaarschuwingen staan bij het weer. Je pc berekent zelf welke melding jouw plaats betreft. ‘Niet storen’ geldt ook hier. Vertrouw hier niet alleen op.</value></data>
+  <data name="NinaNoPlace" xml:space="preserve"><value>Nog geen plaats gekozen</value></data>
+  <data name="NinaOff" xml:space="preserve"><value>Uitgeschakeld. Er wordt niets geladen.</value></data>
+  <data name="NinaGermany" xml:space="preserve"><value>Waarschuwingen zijn er alleen voor plaatsen in Duitsland.</value></data>
+  <data name="NinaNone" xml:space="preserve"><value>Geen waarschuwing voor je plaats. Stand: {0}</value></data>
+  <data name="Headlines" xml:space="preserve"><value>Nieuws</value></data>
 </root>

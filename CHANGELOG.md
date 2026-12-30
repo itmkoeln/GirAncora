@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.75.0 (2026-12-31, intern)
+
+- Neu: Nachrichten aus eigenen RSS-Feeds, mit Zahl am Symbol / New: news from your own RSS feeds, with a number on the icon
+- Neu: Wasserstand am Symbol, etwa der Rheinpegel Köln / New: water level on the icon, such as the Rhine at Cologne
+- Neu: Amtliche Warnungen für deinen Ort in Deutschland, ab der Stufe deiner Wahl / New: official warnings for your place in Germany, from the level you choose
+- Neu: Webseiten als eigenes Fenster öffnen / New: open web pages as their own window
+
 ## 1.74.0 (2026-12-31, intern)
 
 - Neu: Zustand der Festplatten als Ampel mit Klartext, Verlauf, Selbsttest und täglicher Prüfung auf Wunsch; smartctl ist dabei / New: disk health as a traffic light in plain words, with history, self-test and an optional daily check; smartctl is included

@@ -2298,4 +2298,40 @@
   <data name="ProbeNoPing" xml:space="preserve"><value>yanıt yok; bazı bilgisayarlar ping’e hiç yanıt vermez</value></data>
   <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (en kısa, ortalama, en uzun)</value></data>
   <data name="ProbeLost" xml:space="preserve"><value>{1} içinden {0} kayıp</value></data>
+  <data name="WebWindow" xml:space="preserve"><value>Ayrı pencerede aç (Edge ya da benzer bir tarayıcıyla)</value></data>
+  <data name="NewsHint" xml:space="preserve"><value>Her satıra bir adres: RSS ya da Atom beslemesi veya yalnızca web sitesi; GirAncora beslemeyi kendisi bulur. Simge dock’ta durduğu sürece her 30 dakikada bir bakar.</value></data>
+  <data name="NewsNoFeed" xml:space="preserve"><value>burada besleme bulunamadı</value></data>
+  <data name="NewsTitle" xml:space="preserve"><value>Başlık</value></data>
+  <data name="NewsSource" xml:space="preserve"><value>Kaynak</value></data>
+  <data name="NewsTime" xml:space="preserve"><value>Zaman</value></data>
+  <data name="NewsAllRead" xml:space="preserve"><value>Tümü okundu</value></data>
+  <data name="NewsNow" xml:space="preserve"><value>Yenile</value></data>
+  <data name="NewsFeeds" xml:space="preserve"><value>Kaynaklar …</value></data>
+  <data name="NewsLoading" xml:space="preserve"><value>Yükleniyor …</value></data>
+  <data name="NewsEmpty" xml:space="preserve"><value>Henüz haber yok.</value></data>
+  <data name="NewsCount" xml:space="preserve"><value>{0} yeni. Çift tıklama haberi tarayıcıda açar.</value></data>
+  <data name="RiverLevel" xml:space="preserve"><value>Su seviyesi</value></data>
+  <data name="RiverSince" xml:space="preserve"><value>dünden beri {0}</value></data>
+  <data name="RiverLow" xml:space="preserve"><value>düşük</value></data>
+  <data name="RiverHigh" xml:space="preserve"><value>yüksek</value></data>
+  <data name="RiverNormal" xml:space="preserve"><value>normal</value></data>
+  <data name="RiverPickHint" xml:space="preserve"><value>Alman federal su yollarındaki ölçüm noktaları, en yakını önce. Bir yer ya da nehir yazın.</value></data>
+  <data name="RiverOther" xml:space="preserve"><value>Nokta seç</value></data>
+  <data name="RiverSource" xml:space="preserve"><value>Kaynak: PEGELONLINE, Alman Federal Su Yolları İdaresi. Denetlenmemiş ham değerler; taşkın kararları için uygun değildir.</value></data>
+  <data name="RiverNone" xml:space="preserve"><value>Henüz ölçüm noktası seçilmedi.</value></data>
+  <data name="CivilWarnings" xml:space="preserve"><value>Resmî uyarılar (Almanya)</value></data>
+  <data name="NinaLevel1" xml:space="preserve"><value>Bilgi</value></data>
+  <data name="NinaLevel2" xml:space="preserve"><value>Orta tehlike</value></data>
+  <data name="NinaLevel3" xml:space="preserve"><value>Tehlike</value></data>
+  <data name="NinaLevel4" xml:space="preserve"><value>Aşırı tehlike</value></data>
+  <data name="NinaOver" xml:space="preserve"><value>Uyarı sona erdi</value></data>
+  <data name="NinaOn" xml:space="preserve"><value>Bulunduğum yerdeki tehlikelere karşı uyar</value></data>
+  <data name="NinaPlace" xml:space="preserve"><value>Yer seç</value></data>
+  <data name="NinaFrom" xml:space="preserve"><value>Şu düzeyden</value></data>
+  <data name="NinaHint" xml:space="preserve"><value>Kaynak: Alman Federal Sivil Savunma Dairesi (warnung.bund.de), NINA uygulamasındaki uyarıların aynısı; hava uyarıları hava durumundadır. Hangi uyarının yerinizi ilgilendirdiğini bilgisayarınız kendisi hesaplar. “Rahatsız etmeyin” burada da geçerlidir. Yalnızca buna güvenmeyin.</value></data>
+  <data name="NinaNoPlace" xml:space="preserve"><value>Henüz yer seçilmedi</value></data>
+  <data name="NinaOff" xml:space="preserve"><value>Kapalı. Hiçbir şey yüklenmez.</value></data>
+  <data name="NinaGermany" xml:space="preserve"><value>Uyarılar yalnızca Almanya’daki yerler içindir.</value></data>
+  <data name="NinaNone" xml:space="preserve"><value>Yeriniz için uyarı yok. Güncelleme: {0}</value></data>
+  <data name="Headlines" xml:space="preserve"><value>Haberler</value></data>
 </root>

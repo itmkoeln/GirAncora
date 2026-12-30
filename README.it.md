@@ -216,6 +216,8 @@ Nell’anello **Interruttori** ci sono **Modalità viaggio (risparmia energia)**
 
 **Stato dei dischi** mostra con un semaforo come stanno i tuoi dischi: temperatura, ore di funzionamento, usura, punti difettosi e cronologia, più gli autotest. I dischi rispondono solo agli amministratori, quindi Windows chiede conferma. Se vuoi, un’attività di Windows controlla ogni giorno e GirAncora avvisa se un disco peggiora. I valori li legge lo smartctl incluso (smartmontools, GPLv2). **DNS e ping** interroga le voci DNS da un server a scelta e mostra quanto velocemente risponde un computer.
 
+**Notizie** conta sull’icona le novità dei tuoi feed RSS; un clic mostra l’elenco. **Livello dell’acqua** mostra sull’icona l’idrometro che scegli sulle vie navigabili tedesche, per esempio Colonia sul Reno. **Allerte ufficiali (Germania)** segnala i pericoli nel tuo luogo in Germania, gli stessi avvisi dell’app NINA; il tuo PC calcola da solo quali ti riguardano, il luogo non lo lascia mai. Le pagine web possono aprirsi in una finestra propria: clic destro sul link, altre proprietà.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

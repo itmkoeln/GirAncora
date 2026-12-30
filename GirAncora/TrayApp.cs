@@ -149,9 +149,10 @@ namespace GirAncora
             AutoRules.Offer = rule => _ui.Post(_ => { if (!_dock.IsDisposed) _docks.AtMouse.OfferRule(rule); }, null);
             ItemRules.Refresh = () => _switcher.Now();
             DriveWatch.Arrived += id => _ui.Post(_ => { if (!_dock.IsDisposed && Features.On(Features.Drives)) _dock.RunOnArrival(id); }, null);
+            bool Placed(string target) { return _config.Roots.Any(r => r.Children.Any(c => c.Target == target || c.Children.Any(x => x.Target == target))); }
             void WatchArrivals() { if (Features.On(Features.Drives) && _config.Settings.DriveRules.Any(r => r.Run != null || r.BackupDays > 0)) DriveWatch.Want(); }
             WatchArrivals();
-            _minute.Tick += (s, e) => { WatchArrivals(); SharedShelf.Refresh(); DailyChecks.Run(); Disks.Watch(); SafeStart.Well(); DayTools.Tick(); Announce.Check(); Meetings.Check(l => _docks.AtMouse.ApplyLayout(l, true, true)); ScreenTime.Tick(); ClosedApps.Tick(Features.On(Features.Rings) && _config.Roots.Any(r => r.Children.Any(c => c.Target == RingTools.Closed || c.Children.Any(x => x.Target == RingTools.Closed)))); };
+            _minute.Tick += (s, e) => { WatchArrivals(); SharedShelf.Refresh(); DailyChecks.Run(); Disks.Watch(); NewsTools.Tick(Placed); SafeStart.Well(); DayTools.Tick(); Announce.Check(); Meetings.Check(l => _docks.AtMouse.ApplyLayout(l, true, true)); ScreenTime.Tick(); ClosedApps.Tick(Features.On(Features.Rings) && Placed(RingTools.Closed)); };
             _focus.Tick += (s, e) => { if (Profiles.Current.Secret != null && Profiles.Current.LockMinutes > 0 && Native.IdleSeconds() >= Profiles.Current.LockMinutes * 60) { Profiles.Lock(); return; } SwitchList.Tick(); States.Tick(); NoteStore.Follow(); Pomodoro.Tick(); Times.Tick(); Quiet.Check(); ScreenDimmer.Check(); };
             _focus.Start();
             _minute.Start();

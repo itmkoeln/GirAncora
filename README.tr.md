@@ -216,6 +216,8 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Disk durumu** disklerinizin durumunu trafik ışığıyla gösterir: sıcaklık, çalışma saati, yıpranma, bozuk noktalar ve geçmiş; ayrıca testler vardır. Diskler yalnızca yöneticilere yanıt verir, bu yüzden Windows sorar. İsterseniz bir Windows görevi her gün denetler ve bir disk kötüleşirse GirAncora uyarır. Değerleri birlikte gelen smartctl (smartmontools, GPLv2) okur. **DNS ve ping** seçtiğiniz sunucudan DNS kayıtlarını sorgular ve bir bilgisayarın ne kadar hızlı yanıt verdiğini gösterir.
 
+**Haberler** RSS beslemelerinizdeki yeni haberleri simgede sayar; tıklama listeyi gösterir. **Su seviyesi** Alman su yollarında seçtiğiniz ölçüm noktasını, örneğin Ren üzerindeki Köln’ü, simgede gösterir. **Resmî uyarılar (Almanya)** Almanya’daki yerinizde tehlikeleri bildirir; NINA uygulamasındaki uyarıların aynısıdır. Hangisinin sizi ilgilendirdiğini bilgisayarınız kendisi hesaplar, yeriniz dışarı çıkmaz. Web sayfaları ayrı pencerede açılabilir: bağlantıya sağ tık, diğer özellikler.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

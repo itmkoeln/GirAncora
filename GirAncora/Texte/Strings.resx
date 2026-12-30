@@ -2298,4 +2298,40 @@
   <data name="ProbeNoPing" xml:space="preserve"><value>no answer; some computers never answer a ping</value></data>
   <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (shortest, average, longest)</value></data>
   <data name="ProbeLost" xml:space="preserve"><value>{0} of {1} lost</value></data>
+  <data name="WebWindow" xml:space="preserve"><value>Open as its own window (with Edge or a related browser)</value></data>
+  <data name="NewsHint" xml:space="preserve"><value>One address per line: an RSS or Atom feed, or simply the website, then GirAncora looks for the feed itself. It checks every 30 minutes while the icon is in the dock.</value></data>
+  <data name="NewsNoFeed" xml:space="preserve"><value>no feed found here</value></data>
+  <data name="NewsTitle" xml:space="preserve"><value>Headline</value></data>
+  <data name="NewsSource" xml:space="preserve"><value>Source</value></data>
+  <data name="NewsTime" xml:space="preserve"><value>Time</value></data>
+  <data name="NewsAllRead" xml:space="preserve"><value>Mark all read</value></data>
+  <data name="NewsNow" xml:space="preserve"><value>Reload</value></data>
+  <data name="NewsFeeds" xml:space="preserve"><value>Sources …</value></data>
+  <data name="NewsLoading" xml:space="preserve"><value>Loading …</value></data>
+  <data name="NewsEmpty" xml:space="preserve"><value>No news yet.</value></data>
+  <data name="NewsCount" xml:space="preserve"><value>{0} new. Double-click opens the item in the browser.</value></data>
+  <data name="RiverLevel" xml:space="preserve"><value>Water level</value></data>
+  <data name="RiverSince" xml:space="preserve"><value>{0} since yesterday</value></data>
+  <data name="RiverLow" xml:space="preserve"><value>low</value></data>
+  <data name="RiverHigh" xml:space="preserve"><value>high</value></data>
+  <data name="RiverNormal" xml:space="preserve"><value>normal</value></data>
+  <data name="RiverPickHint" xml:space="preserve"><value>Gauges on German federal waterways, nearest first. Type a town or river.</value></data>
+  <data name="RiverOther" xml:space="preserve"><value>Choose gauge</value></data>
+  <data name="RiverSource" xml:space="preserve"><value>Source: PEGELONLINE, German Federal Waterways and Shipping Administration. Unchecked raw values, not for flood decisions.</value></data>
+  <data name="RiverNone" xml:space="preserve"><value>No gauge chosen yet.</value></data>
+  <data name="CivilWarnings" xml:space="preserve"><value>Official warnings (Germany)</value></data>
+  <data name="NinaLevel1" xml:space="preserve"><value>Information</value></data>
+  <data name="NinaLevel2" xml:space="preserve"><value>Moderate danger</value></data>
+  <data name="NinaLevel3" xml:space="preserve"><value>Danger</value></data>
+  <data name="NinaLevel4" xml:space="preserve"><value>Extreme danger</value></data>
+  <data name="NinaOver" xml:space="preserve"><value>Warning ended</value></data>
+  <data name="NinaOn" xml:space="preserve"><value>Warn about dangers at my place</value></data>
+  <data name="NinaPlace" xml:space="preserve"><value>Choose place</value></data>
+  <data name="NinaFrom" xml:space="preserve"><value>From level</value></data>
+  <data name="NinaHint" xml:space="preserve"><value>Source: German Federal Office of Civil Protection (warnung.bund.de), the same alerts as in the NINA app; weather warnings are shown with the weather. Your PC works out itself which alerts affect your place. “Do not disturb” applies here too. Do not rely on this alone.</value></data>
+  <data name="NinaNoPlace" xml:space="preserve"><value>No place chosen yet</value></data>
+  <data name="NinaOff" xml:space="preserve"><value>Off. Nothing is loaded.</value></data>
+  <data name="NinaGermany" xml:space="preserve"><value>Warnings are only available for places in Germany.</value></data>
+  <data name="NinaNone" xml:space="preserve"><value>No warning for your place. As of {0}</value></data>
+  <data name="Headlines" xml:space="preserve"><value>News</value></data>
 </root>

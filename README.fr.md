@@ -214,6 +214,8 @@ L’anneau **Interrupteurs** contient **Mode voyage (économise l’énergie)**,
 
 **État des disques** montre avec un feu tricolore l’état de vos disques : température, heures d’utilisation, usure, emplacements défectueux et historique, avec des autotests. Les disques ne répondent qu’aux administrateurs, c’est pourquoi Windows vous demande. Si vous voulez, une tâche Windows vérifie chaque jour et GirAncora avertit si un disque se dégrade. Les valeurs sont lues par le smartctl fourni (smartmontools, GPLv2). **DNS et ping** interroge les entrées DNS d’un serveur de votre choix et montre à quelle vitesse un ordinateur répond.
 
+**Actualités** compte sur l’icône les nouveautés de vos flux RSS ; un clic montre la liste. **Niveau d’eau** montre sur l’icône la station de votre choix sur les voies navigables allemandes, par exemple Cologne sur le Rhin. **Alertes officielles (Allemagne)** signale les dangers dans votre localité en Allemagne, les mêmes alertes que l’application NINA ; votre PC détermine lui-même lesquelles vous concernent, votre lieu ne le quitte jamais. Les pages web peuvent s’ouvrir dans leur propre fenêtre : clic droit sur le lien, autres propriétés.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

@@ -125,7 +125,7 @@ namespace GirAncora
             ServerWatch.Changed += ReachChanged;
             SharedShelf.Changed += Redraw; Times.Changed += Redraw;
             DisplaysOn(true);
-            Storms.Changed += AgendaChanged;
+            Storms.Changed += AgendaChanged; NewsTools.Changed += Redraw;
             ItemRules.Changed += ItemRulesChanged;
             Alarms.Tick += TimerTick;
             Weather.Changed += AgendaChanged;
@@ -1647,6 +1647,11 @@ namespace GirAncora
                 DrawBadge(g, new PointF(c.Pos.X + size / 2 - 4 * _scale, c.Pos.Y - size / 2 + 4 * _scale), Shelf.Count.ToString(), Math.Max(14, 19 * _scale), _colors.Accent, _colors.OnAccent);
             if (c.Item.Kind == ItemKind.System && c.Item.Target == Helpers.Calendar && Agenda.Next() is CalendarEvent due && due.Start.Date == DateTime.Today)
                 DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), due.Start.ToString("t"), 14 * _scale, _colors.Accent, _colors.OnAccent);
+            if (c.Item.Kind == ItemKind.System && Gadgets.Of(c.Item.Target) is Gadget gadget)
+            {
+                if (gadget.Badge?.Invoke() is string sign) DrawBadge(g, new PointF(c.Pos.X + size / 2 - 4 * _scale, c.Pos.Y - size / 2 + 4 * _scale), sign, Math.Max(14, 19 * _scale), _colors.Accent, _colors.OnAccent);
+                if (gadget.Under?.Invoke() is string under) DrawBadge(g, new PointF(c.Pos.X, c.Pos.Y + size / 2 + 3 * _scale), under, 14 * _scale, _colors.Accent, _colors.OnAccent);
+            }
             if (_running.TryGetValue(c.Item, out RunInfo run))
             {
                 float d = Math.Max(3, 5 * _scale), gap = d * 1.6f, y = c.Pos.Y + _layout.Icon * (0.5f + ZoomMax * c.Zoom * 0.5f) + d * 0.9f;
