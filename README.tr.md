@@ -202,6 +202,10 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Ekran kaydı** (**Medya** öğesi): çizilen bir alanı, bir monitörü veya bir pencereyi video (MP4) ya da en fazla 60 saniyelik GIF olarak kaydeder. **Bilgisayarın sesini kaydet** hoparlörden çıkan sesi ekler; mikrofon asla kaydedilmez. Pencereyi taşırsan kayıt onu izler. **Bitti** düğmesine ya da simgeye yeniden tıklamak kaydı bitirir. Windows 10 sürüm 2004’ten itibaren çubuk ve çerçeve videoda görünmez. Her şey bu bilgisayarda Windows’un araçlarıyla işlenir; Windows Server’da ve N sürümlerinde **Media Foundation** gerekir, GIF onsuz da çalışır.
 
+**GirAncora neler yapabilir?** menüde **Yardım** altında ve aramada: tüm işlevler konulara göre, her biri resimli, **Dene** ve **Dock’a ekle** düğmeleriyle.
+
+**Kendi sağ tık menüleriniz**: **Ayarlar** > **Kullanım** altında ya da menüdeki bir girdiye sağ tıklayarak nelerin üstte duracağını, nelerin **Daha fazla** altına gideceğini seçersiniz.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

@@ -1963,4 +1963,26 @@
   <data name="TopicWindowsText" xml:space="preserve"><value>{0} läht dat aktive Finster op Sick: fott vum Beldschirm un dä Taskleist, em Dock widder ze holle. {1} zeich et als klein lebendich Beld, dat vürre bliev. Beids steiht och unger Mini-Helfer.</value></data>
   <data name="TopicCapture" xml:space="preserve"><value>Opnemme, avläje, finge</value></data>
   <data name="TopicCaptureText" xml:space="preserve"><value>De Beldschirmopnahm mäht MP4 ov GIF. De Avlag jitt et op Wunsch op alle PCs (Enstellunge, Funktione). Un e „?“ vür dä Sök fingk Wööd en Dateie.</value></data>
+  <data name="MenuMore" xml:space="preserve"><value>Mieh</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Menü aanpasse…</value></data>
+  <data name="MenuTitle" xml:space="preserve"><value>Eije Räächsklick-Menüs</value></data>
+  <data name="MenuHint" xml:space="preserve"><value>Wat kei Hökche hät, litt em Menü unger „Mieh“. De Zeile kanns de trecke. Em Menü selver jeiht et met Räächsklick op ene Enndraach.</value></data>
+  <data name="MenuOfItem" xml:space="preserve"><value>Menü vun enem Symbol</value></data>
+  <data name="MenuOfDock" xml:space="preserve"><value>Menü vum Dock</value></data>
+  <data name="MenuShow" xml:space="preserve"><value>Widder em Menü zeije</value></data>
+  <data name="MenuTop" xml:space="preserve"><value>Janz noh bovve</value></data>
+  <data name="MenuUnder" xml:space="preserve"><value>Unger „Mieh“ läje</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Noh bovve</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Noh unge</value></data>
+  <data name="WhatTitle" xml:space="preserve"><value>Wat kann GirAncora?</value></data>
+  <data name="WhatDock" xml:space="preserve"><value>Rund öm et Dock</value></data>
+  <data name="WhatDockText" xml:space="preserve"><value>Links stonn de Theme. „Usprobeere“ mäht en Funktion tirek op, „En et Dock“ läät se als Symbol eren.</value></data>
+  <data name="WhatLayouts" xml:space="preserve"><value>Projramme starte un jedes Finster aan singe Plaatz läje, och üvver mieh Monitore.</value></data>
+  <data name="WhatNone" xml:space="preserve"><value>Nix jefunge.</value></data>
+  <data name="WhatTry" xml:space="preserve"><value>Usprobeere</value></data>
+  <data name="WhatAdd" xml:space="preserve"><value>En et Dock</value></data>
+  <data name="WhatThere" xml:space="preserve"><value>Es em Dock</value></data>
+  <data name="WhatFanOn" xml:space="preserve"><value>Dä Fächer es aan. Loß dä Zeijer koot op enem Projramm rauhe.</value></data>
+  <data name="WhatMiniOn" xml:space="preserve"><value>Et Mini-Dock es ald do, am Rand vum Beldscherm.</value></data>
+  <data name="MenuReset" xml:space="preserve"><value>Wie zo Aanfang</value></data>
 </root>

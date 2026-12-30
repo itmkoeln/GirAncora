@@ -1963,4 +1963,26 @@
   <data name="TopicWindowsText" xml:space="preserve"><value>{0} põe a janela ativa de lado: fora do ecrã e da barra, recupera-se no dock. {1} mostra-a como pequena imagem ao vivo que fica à frente. Ambos estão também nos miniajudantes.</value></data>
   <data name="TopicCapture" xml:space="preserve"><value>Gravar, guardar, encontrar</value></data>
   <data name="TopicCaptureText" xml:space="preserve"><value>A gravação do ecrã cria MP4 ou GIF. O tabuleiro pode estar em todos os PCs (definições, funcionalidades). E um “?” antes da pesquisa encontra palavras em ficheiros.</value></data>
+  <data name="MenuMore" xml:space="preserve"><value>Mais</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Personalizar menu…</value></data>
+  <data name="MenuTitle" xml:space="preserve"><value>Menus de contexto próprios</value></data>
+  <data name="MenuHint" xml:space="preserve"><value>O que não estiver assinalado passa para «Mais». Arraste as linhas para as ordenar. No próprio menu, clique com o botão direito numa entrada.</value></data>
+  <data name="MenuOfItem" xml:space="preserve"><value>Menu de um ícone</value></data>
+  <data name="MenuOfDock" xml:space="preserve"><value>Menu do dock</value></data>
+  <data name="MenuShow" xml:space="preserve"><value>Voltar a mostrar no menu</value></data>
+  <data name="MenuTop" xml:space="preserve"><value>Mover para o topo</value></data>
+  <data name="MenuUnder" xml:space="preserve"><value>Mover para «Mais»</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Mover para cima</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Mover para baixo</value></data>
+  <data name="WhatTitle" xml:space="preserve"><value>O que faz o GirAncora?</value></data>
+  <data name="WhatDock" xml:space="preserve"><value>O dock</value></data>
+  <data name="WhatDockText" xml:space="preserve"><value>À esquerda estão os temas. «Experimentar» abre logo uma função; «Para o dock» coloca-a lá como ícone.</value></data>
+  <data name="WhatLayouts" xml:space="preserve"><value>Abra programas e ponha cada janela no seu lugar, também em vários monitores.</value></data>
+  <data name="WhatNone" xml:space="preserve"><value>Nada encontrado.</value></data>
+  <data name="WhatTry" xml:space="preserve"><value>Experimentar</value></data>
+  <data name="WhatAdd" xml:space="preserve"><value>Para o dock</value></data>
+  <data name="WhatThere" xml:space="preserve"><value>Já está</value></data>
+  <data name="WhatFanOn" xml:space="preserve"><value>O leque está ligado. Deixe o ponteiro um momento sobre um programa.</value></data>
+  <data name="WhatMiniOn" xml:space="preserve"><value>O mini dock já está lá, na margem do ecrã.</value></data>
+  <data name="MenuReset" xml:space="preserve"><value>Predefinição</value></data>
 </root>

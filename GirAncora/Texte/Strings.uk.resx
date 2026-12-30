@@ -1963,4 +1963,26 @@
   <data name="TopicWindowsText" xml:space="preserve"><value>{0} відкладає активне вікно: воно зникає з екрана й панелі завдань і повертається з дока. {1} показує його як маленьке живе зображення поверх інших. Обидва є й серед мініпомічників.</value></data>
   <data name="TopicCapture" xml:space="preserve"><value>Записувати, складати, знаходити</value></data>
   <data name="TopicCaptureText" xml:space="preserve"><value>Запис екрана створює MP4 або GIF. Полиця може бути на всіх ваших ПК (налаштування, функції). А «?» перед пошуком знаходить слова у файлах.</value></data>
+  <data name="MenuMore" xml:space="preserve"><value>Більше</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Налаштувати меню…</value></data>
+  <data name="MenuTitle" xml:space="preserve"><value>Власні контекстні меню</value></data>
+  <data name="MenuHint" xml:space="preserve"><value>Непозначене потрапляє в «Більше». Рядки можна перетягувати. У самому меню клацніть пункт правою кнопкою.</value></data>
+  <data name="MenuOfItem" xml:space="preserve"><value>Меню значка</value></data>
+  <data name="MenuOfDock" xml:space="preserve"><value>Меню дока</value></data>
+  <data name="MenuShow" xml:space="preserve"><value>Знову показати в меню</value></data>
+  <data name="MenuTop" xml:space="preserve"><value>Перемістити на самий верх</value></data>
+  <data name="MenuUnder" xml:space="preserve"><value>Перемістити в «Більше»</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Вгору</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Вниз</value></data>
+  <data name="WhatTitle" xml:space="preserve"><value>Що вміє GirAncora?</value></data>
+  <data name="WhatDock" xml:space="preserve"><value>Усе про док</value></data>
+  <data name="WhatDockText" xml:space="preserve"><value>Теми ліворуч. «Спробувати» одразу відкриває функцію, «У док» додає її як значок.</value></data>
+  <data name="WhatLayouts" xml:space="preserve"><value>Запускайте програми та ставте кожне вікно на своє місце, також на кількох моніторах.</value></data>
+  <data name="WhatNone" xml:space="preserve"><value>Нічого не знайдено.</value></data>
+  <data name="WhatTry" xml:space="preserve"><value>Спробувати</value></data>
+  <data name="WhatAdd" xml:space="preserve"><value>У док</value></data>
+  <data name="WhatThere" xml:space="preserve"><value>Уже в доку</value></data>
+  <data name="WhatFanOn" xml:space="preserve"><value>Віяло ввімкнено. Затримайте вказівник на програмі на мить.</value></data>
+  <data name="WhatMiniOn" xml:space="preserve"><value>Мінідок уже є біля краю екрана.</value></data>
+  <data name="MenuReset" xml:space="preserve"><value>Стандартно</value></data>
 </root>

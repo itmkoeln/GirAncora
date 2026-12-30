@@ -1963,4 +1963,26 @@
   <data name="TopicWindowsText" xml:space="preserve"><value>{0} legt das aktive Fenster beiseite: weg von Bildschirm und Taskleiste, im Dock wieder zu holen. {1} zeigt es als kleines lebendes Bild, das vorn bleibt. Beides steht auch unter Mini-Helfer.</value></data>
   <data name="TopicCapture" xml:space="preserve"><value>Aufnehmen, ablegen, finden</value></data>
   <data name="TopicCaptureText" xml:space="preserve"><value>Die Bildschirmaufnahme macht MP4 oder GIF. Das Ablagefach gibt es auf Wunsch auf allen PCs (Einstellungen, Funktionen). Und ein „?“ vor der Suche findet Wörter in Dateien.</value></data>
+  <data name="MenuMore" xml:space="preserve"><value>Mehr</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Menü anpassen…</value></data>
+  <data name="MenuTitle" xml:space="preserve"><value>Eigene Rechtsklick-Menüs</value></data>
+  <data name="MenuHint" xml:space="preserve"><value>Was kein Häkchen hat, liegt im Menü unter „Mehr“. Zeilen lassen sich ziehen. Im Menü selbst geht es per Rechtsklick auf einen Eintrag.</value></data>
+  <data name="MenuOfItem" xml:space="preserve"><value>Menü eines Symbols</value></data>
+  <data name="MenuOfDock" xml:space="preserve"><value>Menü des Docks</value></data>
+  <data name="MenuShow" xml:space="preserve"><value>Wieder oben im Menü zeigen</value></data>
+  <data name="MenuTop" xml:space="preserve"><value>Ganz nach oben</value></data>
+  <data name="MenuUnder" xml:space="preserve"><value>Unter „Mehr“ ablegen</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Nach oben</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Nach unten</value></data>
+  <data name="WhatTitle" xml:space="preserve"><value>Was kann GirAncora?</value></data>
+  <data name="WhatDock" xml:space="preserve"><value>Rund ums Dock</value></data>
+  <data name="WhatDockText" xml:space="preserve"><value>Links stehen die Themen. „Ausprobieren“ öffnet eine Funktion sofort, „Ins Dock“ legt sie als Symbol hinein.</value></data>
+  <data name="WhatLayouts" xml:space="preserve"><value>Programme starten und jedes Fenster an seinen Platz legen, auch über mehrere Monitore.</value></data>
+  <data name="WhatNone" xml:space="preserve"><value>Nichts gefunden.</value></data>
+  <data name="WhatTry" xml:space="preserve"><value>Ausprobieren</value></data>
+  <data name="WhatAdd" xml:space="preserve"><value>Ins Dock</value></data>
+  <data name="WhatThere" xml:space="preserve"><value>Liegt im Dock</value></data>
+  <data name="WhatFanOn" xml:space="preserve"><value>Der Fächer ist an. Lass den Zeiger kurz auf einem Programm ruhen.</value></data>
+  <data name="WhatMiniOn" xml:space="preserve"><value>Das Mini-Dock ist schon da, am Rand des Bildschirms.</value></data>
+  <data name="MenuReset" xml:space="preserve"><value>Wie ab Werk</value></data>
 </root>

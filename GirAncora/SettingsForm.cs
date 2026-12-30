@@ -293,6 +293,9 @@ namespace GirAncora
             FillSearch(t);
             Advanced(t);
             FillWebShortcuts(t);
+            var menus = new Button { Text = L.T("MenuEdit"), AutoSize = true, MinimumSize = new Size(190, 28) };
+            menus.Click += (o, e) => { using (var form = new MenuForm(Result.ItemMenu, Result.DockMenu, false)) if (form.ShowDialog(this) == DialogResult.OK) { Result.ItemMenu = form.ItemMenu; Result.DockMenu = form.DockMenu; } };
+            if (Allow("ItemMenu", menus) && Allow("DockMenu", menus)) Row(t, L.T("MenuTitle"), menus);
             Check(t, L.T("HoverFan"), Result.HoverFan, v => Result.HoverFan = v);
             Check(t, L.T("GroupHover"), Result.GroupHover, v => Result.GroupHover = v);
             Check(t, L.T("OpenLinks"), Result.OpenLinks, v => Result.OpenLinks = v);

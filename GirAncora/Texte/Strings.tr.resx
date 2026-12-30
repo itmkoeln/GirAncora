@@ -1963,4 +1963,26 @@
   <data name="TopicWindowsText" xml:space="preserve"><value>{0} etkin pencereyi kenara koyar: ekrandan ve görev çubuğundan gider, dock’tan geri gelir. {1} onu önde kalan küçük canlı bir görüntü olarak gösterir. İkisi de mini yardımcılar arasında.</value></data>
   <data name="TopicCapture" xml:space="preserve"><value>Kaydet, bırak, bul</value></data>
   <data name="TopicCaptureText" xml:space="preserve"><value>Ekran kaydı MP4 veya GIF yapar. Raf istenirse tüm bilgisayarlarda olur (ayarlar, özellikler). Aramanın önüne konan “?” dosyaların içindeki sözcükleri bulur.</value></data>
+  <data name="MenuMore" xml:space="preserve"><value>Daha fazla</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Menüyü özelleştir…</value></data>
+  <data name="MenuTitle" xml:space="preserve"><value>Kendi sağ tık menüleriniz</value></data>
+  <data name="MenuHint" xml:space="preserve"><value>İşaretsiz girdiler menüde “Daha fazla” altına gider. Satırları sürükleyerek sıralayın. Menünün içinde bir girdiye sağ tıklamanız yeterli.</value></data>
+  <data name="MenuOfItem" xml:space="preserve"><value>Simge menüsü</value></data>
+  <data name="MenuOfDock" xml:space="preserve"><value>Dock menüsü</value></data>
+  <data name="MenuShow" xml:space="preserve"><value>Menüde yeniden göster</value></data>
+  <data name="MenuTop" xml:space="preserve"><value>En üste taşı</value></data>
+  <data name="MenuUnder" xml:space="preserve"><value>“Daha fazla” altına taşı</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Yukarı taşı</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Aşağı taşı</value></data>
+  <data name="WhatTitle" xml:space="preserve"><value>GirAncora neler yapabilir?</value></data>
+  <data name="WhatDock" xml:space="preserve"><value>Dock hakkında</value></data>
+  <data name="WhatDockText" xml:space="preserve"><value>Konular solda. “Dene” bir işlevi hemen açar, “Dock’a ekle” onu simge olarak yerleştirir.</value></data>
+  <data name="WhatLayouts" xml:space="preserve"><value>Programları başlatın ve her pencereyi yerine koyun, birden çok monitörde de.</value></data>
+  <data name="WhatNone" xml:space="preserve"><value>Bir şey bulunamadı.</value></data>
+  <data name="WhatTry" xml:space="preserve"><value>Dene</value></data>
+  <data name="WhatAdd" xml:space="preserve"><value>Dock’a ekle</value></data>
+  <data name="WhatThere" xml:space="preserve"><value>Dock’ta</value></data>
+  <data name="WhatFanOn" xml:space="preserve"><value>Yelpaze açık. İmleci kısa süre bir programın üzerinde bekletin.</value></data>
+  <data name="WhatMiniOn" xml:space="preserve"><value>Mini dock zaten ekranın kenarında.</value></data>
+  <data name="MenuReset" xml:space="preserve"><value>Varsayılana dön</value></data>
 </root>

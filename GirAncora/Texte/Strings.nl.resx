@@ -1963,4 +1963,26 @@
   <data name="TopicWindowsText" xml:space="preserve"><value>{0} legt het actieve venster opzij: weg van scherm en taakbalk, terug te halen in het dock. {1} toont het als klein levend beeld dat vooraan blijft. Beide staan ook bij de minihulpjes.</value></data>
   <data name="TopicCapture" xml:space="preserve"><value>Opnemen, bewaren, vinden</value></data>
   <data name="TopicCaptureText" xml:space="preserve"><value>De schermopname maakt MP4 of GIF. De plank kan op al je pc’s staan (instellingen, functies). En een “?” voor de zoekopdracht vindt woorden in bestanden.</value></data>
+  <data name="MenuMore" xml:space="preserve"><value>Meer</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Menu aanpassen…</value></data>
+  <data name="MenuTitle" xml:space="preserve"><value>Eigen rechtsklikmenu’s</value></data>
+  <data name="MenuHint" xml:space="preserve"><value>Wat geen vinkje heeft, staat in het menu onder ‘Meer’. Regels kun je slepen. In het menu zelf klik je met rechts op een item.</value></data>
+  <data name="MenuOfItem" xml:space="preserve"><value>Menu van een pictogram</value></data>
+  <data name="MenuOfDock" xml:space="preserve"><value>Menu van het dock</value></data>
+  <data name="MenuShow" xml:space="preserve"><value>Weer in het menu tonen</value></data>
+  <data name="MenuTop" xml:space="preserve"><value>Helemaal naar boven</value></data>
+  <data name="MenuUnder" xml:space="preserve"><value>Onder ‘Meer’ zetten</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Omhoog</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Omlaag</value></data>
+  <data name="WhatTitle" xml:space="preserve"><value>Wat kan GirAncora?</value></data>
+  <data name="WhatDock" xml:space="preserve"><value>Rond het dock</value></data>
+  <data name="WhatDockText" xml:space="preserve"><value>Links staan de onderwerpen. ‘Proberen’ opent een functie meteen, ‘In het dock’ zet haar er als pictogram in.</value></data>
+  <data name="WhatLayouts" xml:space="preserve"><value>Start programma’s en zet elk venster op zijn plek, ook over meerdere monitoren.</value></data>
+  <data name="WhatNone" xml:space="preserve"><value>Niets gevonden.</value></data>
+  <data name="WhatTry" xml:space="preserve"><value>Proberen</value></data>
+  <data name="WhatAdd" xml:space="preserve"><value>In het dock</value></data>
+  <data name="WhatThere" xml:space="preserve"><value>Staat in dock</value></data>
+  <data name="WhatFanOn" xml:space="preserve"><value>De waaier staat aan. Laat de muis even op een programma rusten.</value></data>
+  <data name="WhatMiniOn" xml:space="preserve"><value>Het minidock is er al, aan de rand van het scherm.</value></data>
+  <data name="MenuReset" xml:space="preserve"><value>Standaard</value></data>
 </root>

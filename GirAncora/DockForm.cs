@@ -3529,17 +3529,19 @@ namespace GirAncora
 
         private void ShowMenu(Cell cell, Point? at = null)
         {
+            Point place = at ?? Cursor.Position;
             _menu.Items.Clear();
             if (GuestMode.On) AddEntry(L.T("GuestLeave"), () => PresentTools.GuestRequested());
             else if (cell != null && cell.Item.Kind == ItemKind.Answer) { ClickCell(cell); return; }
             else if (cell != null) { AddRecentEntries(cell.Item); AddItemEntries(cell.Item); }
             else AddDockEntries();
+            if (!GuestMode.On) OwnMenu(cell == null, () => ShowMenu(cell != null && _cells.Find(c => c.Item == cell.Item) is Cell now ? now : cell, place));
             _menuOpen = true;
             // Ein Menü braucht den Fokus, sonst schließt es beim Klick daneben nicht. Danach bekommt ihn das vorige Fenster zurück.
             IntPtr front = Native.GetForegroundWindow();
             _giveBack = front == Handle ? IntPtr.Zero : front;
             if (front != Handle) TakeFocus();
-            ThemedControls.ShowAt(_menu, at ?? Cursor.Position);
+            ThemedControls.ShowAt(_menu, place);
         }
 
         private void AddEntry(string text, Action action, bool isChecked = false, bool enabled = true)
@@ -3549,7 +3551,7 @@ namespace GirAncora
 
         private ToolStripMenuItem Entry(string text, Action action, bool isChecked = false, bool enabled = true)
         {
-            return new ToolStripMenuItem(text.Replace("&", "&&"), null, (s, e) => BeginInvoke(action)) { Checked = isChecked, Enabled = enabled };
+            return new ToolStripMenuItem(text.Replace("&", "&&"), null, (s, e) => { if (!_tweak) BeginInvoke(action); }) { Checked = isChecked, Enabled = enabled };
         }
 
         private ToolStripMenuItem AddSubmenu(string text)
@@ -3730,6 +3732,7 @@ namespace GirAncora
             help.Add(Entry(L.T("TourMenu"), ShowTour));
             help.Add(Entry(L.T("SelfTest") + "…", () => MiniForm.Open<SelfTestForm>()));
             help.Add(Entry(L.T("TopicTour") + "…", () => AskFeatures(true)));
+            help.Add(Entry(L.T("WhatTitle"), () => WhatForm.Open(this)));
             _menu.Items.Add(new ToolStripSeparator());
             AddEntry(L.T("Hide"), HideDock);
             AddEntry(L.T("ExitApp"), () => ExitRequested?.Invoke());

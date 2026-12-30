@@ -202,6 +202,10 @@ Im Ring **Schalter** gibt es dafür **Reisemodus (spart Strom)**, **Unter 20 % A
 
 **Bildschirmaufnahme** (Element **Medien**): nimmt einen aufgezogenen Bereich, einen Monitor oder ein Fenster auf, als Video (MP4) oder als GIF bis 60 Sekunden. Mit **Ton des PCs mit aufnehmen** kommt dazu, was gerade aus den Lautsprechern klingt; das Mikrofon wird nie aufgenommen. Einem Fenster folgt die Aufnahme, wenn du es verschiebst. Ein Klick auf **Fertig** oder noch einmal auf das Symbol beendet sie. Balken und Rahmen sind ab Windows 10 Version 2004 im Video nicht zu sehen. Verarbeitet wird alles auf diesem PC, mit den Werkzeugen von Windows; auf Windows Server und den N-Ausgaben muss dafür das Media Feature Pack beziehungsweise **Media Foundation** installiert sein, GIF geht auch ohne.
 
+**Was kann GirAncora?** steht im Menü unter **Hilfe** und in der Suche: alle Funktionen nach Themen, jede mit Bild, **Ausprobieren** und **Ins Dock**.
+
+**Eigene Rechtsklick-Menüs**: Unter **Einstellungen** > **Bedienung** oder per Rechtsklick auf einen Eintrag im Menü legst du fest, was oben steht und was unter **Mehr** wandert.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

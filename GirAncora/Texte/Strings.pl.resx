@@ -1963,4 +1963,26 @@
   <data name="TopicWindowsText" xml:space="preserve"><value>{0} odkłada aktywne okno na bok: znika z ekranu i paska zadań, wraca z docka. {1} pokazuje je jako mały żywy obraz na wierzchu. Oba są też wśród minipomocników.</value></data>
   <data name="TopicCapture" xml:space="preserve"><value>Nagrywaj, odkładaj, znajduj</value></data>
   <data name="TopicCaptureText" xml:space="preserve"><value>Nagranie ekranu tworzy MP4 lub GIF. Półka może być na wszystkich komputerach (ustawienia, funkcje). A „?” przed wyszukiwaniem znajduje słowa w plikach.</value></data>
+  <data name="MenuMore" xml:space="preserve"><value>Więcej</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Dostosuj menu…</value></data>
+  <data name="MenuTitle" xml:space="preserve"><value>Własne menu kontekstowe</value></data>
+  <data name="MenuHint" xml:space="preserve"><value>To, co nie jest zaznaczone, trafia pod „Więcej”. Wiersze można przeciągać. W samym menu kliknij pozycję prawym przyciskiem.</value></data>
+  <data name="MenuOfItem" xml:space="preserve"><value>Menu ikony</value></data>
+  <data name="MenuOfDock" xml:space="preserve"><value>Menu docka</value></data>
+  <data name="MenuShow" xml:space="preserve"><value>Pokaż znów w menu</value></data>
+  <data name="MenuTop" xml:space="preserve"><value>Przenieś na samą górę</value></data>
+  <data name="MenuUnder" xml:space="preserve"><value>Przenieś pod „Więcej”</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>W górę</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>W dół</value></data>
+  <data name="WhatTitle" xml:space="preserve"><value>Co potrafi GirAncora?</value></data>
+  <data name="WhatDock" xml:space="preserve"><value>Wszystko o docku</value></data>
+  <data name="WhatDockText" xml:space="preserve"><value>Tematy są po lewej. „Wypróbuj” od razu otwiera funkcję, „Do docka” dodaje ją jako ikonę.</value></data>
+  <data name="WhatLayouts" xml:space="preserve"><value>Uruchamiaj programy i ustawiaj każde okno na swoim miejscu, także na kilku monitorach.</value></data>
+  <data name="WhatNone" xml:space="preserve"><value>Nic nie znaleziono.</value></data>
+  <data name="WhatTry" xml:space="preserve"><value>Wypróbuj</value></data>
+  <data name="WhatAdd" xml:space="preserve"><value>Do docka</value></data>
+  <data name="WhatThere" xml:space="preserve"><value>W docku</value></data>
+  <data name="WhatFanOn" xml:space="preserve"><value>Wachlarz jest włączony. Zatrzymaj wskaźnik na chwilę na programie.</value></data>
+  <data name="WhatMiniOn" xml:space="preserve"><value>Mini dock już jest przy krawędzi ekranu.</value></data>
+  <data name="MenuReset" xml:space="preserve"><value>Domyślnie</value></data>
 </root>

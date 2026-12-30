@@ -1963,4 +1963,26 @@
   <data name="TopicWindowsText" xml:space="preserve"><value>{0} puts the active window aside: off the screen and taskbar, back again from the dock. {1} shows it as a small live picture that stays in front. Both are also among the mini helpers.</value></data>
   <data name="TopicCapture" xml:space="preserve"><value>Record, store, find</value></data>
   <data name="TopicCaptureText" xml:space="preserve"><value>The screen recorder makes MP4 or GIF. The shelf can be shared across all your PCs (settings, features). And a “?” before the search finds words inside files.</value></data>
+  <data name="MenuMore" xml:space="preserve"><value>More</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Customize menu…</value></data>
+  <data name="MenuTitle" xml:space="preserve"><value>Your own right-click menus</value></data>
+  <data name="MenuHint" xml:space="preserve"><value>Entries without a check mark move to “More” in the menu. Drag rows to reorder them. In the menu itself, right-click an entry.</value></data>
+  <data name="MenuOfItem" xml:space="preserve"><value>Menu of an icon</value></data>
+  <data name="MenuOfDock" xml:space="preserve"><value>Menu of the dock</value></data>
+  <data name="MenuShow" xml:space="preserve"><value>Show in the menu again</value></data>
+  <data name="MenuTop" xml:space="preserve"><value>Move to the top</value></data>
+  <data name="MenuUnder" xml:space="preserve"><value>Move to “More”</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="WhatTitle" xml:space="preserve"><value>What can GirAncora do?</value></data>
+  <data name="WhatDock" xml:space="preserve"><value>About the dock</value></data>
+  <data name="WhatDockText" xml:space="preserve"><value>Topics are on the left. “Try it” opens a function right away, “Add to dock” places it there as an icon.</value></data>
+  <data name="WhatLayouts" xml:space="preserve"><value>Start programs and put every window in its place, also across several monitors.</value></data>
+  <data name="WhatNone" xml:space="preserve"><value>Nothing found.</value></data>
+  <data name="WhatTry" xml:space="preserve"><value>Try it</value></data>
+  <data name="WhatAdd" xml:space="preserve"><value>Add to dock</value></data>
+  <data name="WhatThere" xml:space="preserve"><value>In the dock</value></data>
+  <data name="WhatFanOn" xml:space="preserve"><value>The fan is on. Rest the pointer on a program for a moment.</value></data>
+  <data name="WhatMiniOn" xml:space="preserve"><value>The mini dock is already there, at the edge of the screen.</value></data>
+  <data name="MenuReset" xml:space="preserve"><value>Restore default</value></data>
 </root>

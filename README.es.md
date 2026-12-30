@@ -202,6 +202,10 @@ En el anillo **Interruptores** están **Modo viaje (ahorra energía)**, **Ahorra
 
 **Grabación de pantalla** (elemento **Multimedia**): graba una zona marcada, un monitor o una ventana, como vídeo (MP4) o como GIF de hasta 60 segundos. **Grabar el sonido del PC** añade lo que suena por los altavoces; el micrófono nunca se graba. Si mueves la ventana, la grabación la sigue. Un clic en **Listo** o de nuevo en el icono la termina. Desde Windows 10 versión 2004, la barra y el marco no se ven en el vídeo. Todo se procesa en este PC con las herramientas de Windows; en Windows Server y las ediciones N hace falta **Media Foundation**, el GIF funciona sin ella.
 
+**¿Qué puede hacer GirAncora?** está en el menú, en **Ayuda**, y en la búsqueda: todas las funciones por temas, cada una con imagen, **Probar** y **Al dock**.
+
+**Menús contextuales propios**: en **Configuración** > **Control**, o con un clic derecho en una entrada del menú, decides qué queda arriba y qué pasa a **Más**.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.

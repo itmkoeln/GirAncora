@@ -64,7 +64,7 @@ namespace GirAncora
         }
 
         /// <summary>Zu welcher Funktion ein Eintrag gehört; null = immer da.</summary>
-        private static string Of(DockItem item)
+        internal static string Of(DockItem item)
         {
             if (item.Kind == ItemKind.Shortcut) return GirAncora.Servers.IsServer(item) ? Servers : null;
             if (item.Kind != ItemKind.System) return null;

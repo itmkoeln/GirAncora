@@ -202,6 +202,10 @@ The **Switches** ring has **Travel mode (saves power)**, **Save below 20% batter
 
 **Screen recording** (element **Media**): records a dragged area, a monitor or a window, as video (MP4) or as a GIF of up to 60 seconds. **Record the PC’s sound** adds whatever is coming out of the speakers; the microphone is never recorded. If you move a recorded window, the recording follows it. Click **Done** or the icon again to finish. From Windows 10 version 2004 the bar and frame are not visible in the video. Everything is processed on this PC with the tools of Windows; on Windows Server and the N editions this needs **Media Foundation** or the Media Feature Pack, GIF works without.
 
+**What can GirAncora do?** is in the menu under **Help** and in the search: all functions by topic, each with a picture, **Try it** and **Add to dock**.
+
+**Your own right-click menus**: Under **Settings** > **Controls**, or with a right-click on an entry in the menu, you decide what is at the top and what moves to **More**.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

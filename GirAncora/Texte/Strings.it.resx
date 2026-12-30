@@ -1963,4 +1963,26 @@
   <data name="TopicWindowsText" xml:space="preserve"><value>{0} mette da parte la finestra attiva: via da schermo e barra, si riprende dal dock. {1} la mostra come piccola immagine dal vivo sempre in primo piano. Entrambi sono anche tra i mini aiutanti.</value></data>
   <data name="TopicCapture" xml:space="preserve"><value>Registrare, riporre, trovare</value></data>
   <data name="TopicCaptureText" xml:space="preserve"><value>La registrazione schermo crea MP4 o GIF. Il vassoio può essere su tutti i PC (impostazioni, funzioni). E un “?” davanti alla ricerca trova parole nei file.</value></data>
+  <data name="MenuMore" xml:space="preserve"><value>Altro</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Personalizza menu…</value></data>
+  <data name="MenuTitle" xml:space="preserve"><value>Menu contestuali personali</value></data>
+  <data name="MenuHint" xml:space="preserve"><value>Le voci senza spunta finiscono in “Altro”. Trascina le righe per ordinarle. Nel menu stesso basta un clic destro su una voce.</value></data>
+  <data name="MenuOfItem" xml:space="preserve"><value>Menu di un’icona</value></data>
+  <data name="MenuOfDock" xml:space="preserve"><value>Menu del dock</value></data>
+  <data name="MenuShow" xml:space="preserve"><value>Mostra di nuovo nel menu</value></data>
+  <data name="MenuTop" xml:space="preserve"><value>Sposta in cima</value></data>
+  <data name="MenuUnder" xml:space="preserve"><value>Sposta in “Altro”</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Sposta su</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Sposta giù</value></data>
+  <data name="WhatTitle" xml:space="preserve"><value>Cosa sa fare GirAncora?</value></data>
+  <data name="WhatDock" xml:space="preserve"><value>Il dock</value></data>
+  <data name="WhatDockText" xml:space="preserve"><value>A sinistra trovi i temi. “Prova” apre subito una funzione, “Nel dock” la aggiunge come icona.</value></data>
+  <data name="WhatLayouts" xml:space="preserve"><value>Avvia programmi e metti ogni finestra al suo posto, anche su più monitor.</value></data>
+  <data name="WhatNone" xml:space="preserve"><value>Nessun risultato.</value></data>
+  <data name="WhatTry" xml:space="preserve"><value>Prova</value></data>
+  <data name="WhatAdd" xml:space="preserve"><value>Nel dock</value></data>
+  <data name="WhatThere" xml:space="preserve"><value>È nel dock</value></data>
+  <data name="WhatFanOn" xml:space="preserve"><value>Il ventaglio è attivo. Ferma il puntatore un attimo su un programma.</value></data>
+  <data name="WhatMiniOn" xml:space="preserve"><value>Il mini dock c’è già, sul bordo dello schermo.</value></data>
+  <data name="MenuReset" xml:space="preserve"><value>Come predefinito</value></data>
 </root>

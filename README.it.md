@@ -202,6 +202,10 @@ Nell’anello **Interruttori** ci sono **Modalità viaggio (risparmia energia)**
 
 **Registrazione schermo** (elemento **Multimedia**): registra un’area selezionata, un monitor o una finestra, come video (MP4) o come GIF fino a 60 secondi. **Registra l’audio del PC** aggiunge ciò che esce dagli altoparlanti; il microfono non viene mai registrato. Se sposti la finestra, la registrazione la segue. Un clic su **Fatto** o di nuovo sull’icona la termina. Da Windows 10 versione 2004 barra e cornice non si vedono nel video. Tutto viene elaborato su questo PC con gli strumenti di Windows; su Windows Server e nelle edizioni N serve **Media Foundation**, la GIF funziona anche senza.
 
+**Cosa sa fare GirAncora?** si trova nel menu sotto **Aiuto** e nella ricerca: tutte le funzioni per tema, ognuna con immagine, **Prova** e **Nel dock**.
+
+**Menu contestuali personali**: in **Impostazioni** > **Controlli**, o con un clic destro su una voce del menu, decidi cosa sta in alto e cosa finisce in **Altro**.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

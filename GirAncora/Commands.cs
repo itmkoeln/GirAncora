@@ -32,6 +32,7 @@ namespace GirAncora
             {
                 DockItem found = Command(text);
                 if (found != null) yield return found;
+                if (text.Length > 2 && SearchRank.Of(L.T("WhatTitle"), null, text) is int fits && fits >= 0 && fits <= 2) yield return SearchAction.Item(L.T("WhatTitle"), "App:Settings", dock => { WhatForm.Open(dock); return null; });
                 if (text.Length > 2)
                     foreach (string page in SettingsForm.PageNames())
                         if (SearchRank.Of(page, null, text) is int rank && rank >= 0 && rank <= 1)

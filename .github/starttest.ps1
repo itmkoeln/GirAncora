@@ -1498,6 +1498,23 @@ foreach ($art in 'gif', 'mp4') {
 }
 Lokal ''
 
+# Eigene Rechtsklick-Menüs und "Was kann GirAncora?"
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><FeaturesOff>Tools</FeaturesOff><DockMenu>SettingsMenu,-DocksMenu,-DataMenu</DockMenu></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Uhr"><Target>Timer</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Hier | Out-Null; Menue
+function Oben($name) { $k = Ueberall $name; if ($k) { $k.Current.BoundingRectangle.Y } else { 99999 } }
+if ((Oben (Text 'de' 'SettingsMenu')) -gt (Oben (Text 'de' 'AddMenu')) -or -not (Ueberall (Text 'de' 'MenuMore'))) { Mangel 'Das eigene Menü steht nicht in der gewählten Reihenfolge.' }
+if (Ueberall (Text 'de' 'DataMenu')) { Mangel 'Ein abgelegter Eintrag steht noch oben im Menü.' }
+Bild 'eigenes-menue-1'; InsLog 'eigenes-menue-1'
+$k = Ueberall (Text 'de' 'HistoryMenu'); if (-not $k) { Mangel 'Der Verlauf fehlt im eigenen Menü.' } else {
+    $r = $k.Current.BoundingRectangle; [Test.Maus]::SetCursorPos([int]($r.X + 30), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep -Milliseconds 400; [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 2
+    $k = Ueberall (Text 'de' 'MenuUnder'); Bild 'eigenes-menue-2'; InsLog 'eigenes-menue-2'; if (-not $k) { Mangel 'Der Rechtsklick auf einen Menüeintrag bietet nichts an.' } else { Drauf $k; Start-Sleep 1; if ((Get-Content $datei -Raw) -notmatch '-HistoryMenu') { Mangel 'Ablegen unter "Mehr" wird nicht gespeichert.' } else { Write-Host 'OK: eigenes Menü' } }
+}
+Zu; Menue; $k = Ueberall (Text 'de' 'HelpMenu'); if ($k) { Drauf $k; $k = Ueberall (Text 'de' 'WhatTitle'); if ($k) { Drauf $k; Start-Sleep 2 } }
+$f = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'WhatTitle')); if ($f -eq [IntPtr]::Zero) { Bild 'was-1'; InsLog 'was-1'; Mangel 'Die Seite "Was kann GirAncora?" geht nicht auf.' } else {
+    $w = [Windows.Automation.AutomationElement]::FromHandle($f); Bild 'was-1'; InsLog 'was-1'; Tippen 'qr'; Start-Sleep 1; Bild 'was-2'; InsLog 'was-2'
+    $k = Knopf $w "$(Text 'de' 'WhatAdd'): $(Text 'de' 'QrCode')"; if (-not $k) { Mangel 'Die Suche nach einer Funktion findet nichts.' } else { Klick $k; Start-Sleep 1; $t = Get-Content $datei -Raw; if ($t -notmatch '<Target>QrCode' -or $t -match 'FeaturesOff>[^<]*Tools') { Mangel 'Ins Dock legen klappt nicht oder schaltet das Thema nicht ein.' } else { Write-Host 'OK: Was kann GirAncora' } }
+}
+Beenden; Lokal ''
 # Ringe: Meistbenutzt, Projekte, Lesezeichen (Vivaldi als JSON, Firefox als echte SQLite-Datei)
 Add-Type -Namespace Test -Name Lite -MemberDefinition @'
 [DllImport("winsqlite3.dll")] static extern int sqlite3_open(byte[] file, out IntPtr db);

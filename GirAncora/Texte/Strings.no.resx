@@ -1963,4 +1963,26 @@
   <data name="TopicWindowsText" xml:space="preserve"><value>{0} legger det aktive vinduet til side: bort fra skjerm og oppgavelinje, tilbake via docken. {1} viser det som et lite levende bilde som blir liggende øverst. Begge finnes også blant minihjelperne.</value></data>
   <data name="TopicCapture" xml:space="preserve"><value>Ta opp, legge, finne</value></data>
   <data name="TopicCaptureText" xml:space="preserve"><value>Skjermopptaket lager MP4 eller GIF. Hyllen kan være på alle PC-ene dine (innstillinger, funksjoner). Og et «?» foran søket finner ord i filer.</value></data>
+  <data name="MenuMore" xml:space="preserve"><value>Mer</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Tilpass menyen…</value></data>
+  <data name="MenuTitle" xml:space="preserve"><value>Egne høyreklikkmenyer</value></data>
+  <data name="MenuHint" xml:space="preserve"><value>Det som ikke er krysset av, ligger under «Mer». Dra radene for å ordne dem. I selve menyen høyreklikker du på et punkt.</value></data>
+  <data name="MenuOfItem" xml:space="preserve"><value>Meny for et ikon</value></data>
+  <data name="MenuOfDock" xml:space="preserve"><value>Dockens meny</value></data>
+  <data name="MenuShow" xml:space="preserve"><value>Vis i menyen igjen</value></data>
+  <data name="MenuTop" xml:space="preserve"><value>Flytt øverst</value></data>
+  <data name="MenuUnder" xml:space="preserve"><value>Legg under «Mer»</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Flytt opp</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Flytt ned</value></data>
+  <data name="WhatTitle" xml:space="preserve"><value>Hva kan GirAncora?</value></data>
+  <data name="WhatDock" xml:space="preserve"><value>Om docken</value></data>
+  <data name="WhatDockText" xml:space="preserve"><value>Temaene står til venstre. «Prøv» åpner en funksjon med en gang, «I docken» legger den der som ikon.</value></data>
+  <data name="WhatLayouts" xml:space="preserve"><value>Start programmer og legg hvert vindu på plass, også over flere skjermer.</value></data>
+  <data name="WhatNone" xml:space="preserve"><value>Ingenting funnet.</value></data>
+  <data name="WhatTry" xml:space="preserve"><value>Prøv</value></data>
+  <data name="WhatAdd" xml:space="preserve"><value>I docken</value></data>
+  <data name="WhatThere" xml:space="preserve"><value>Er der</value></data>
+  <data name="WhatFanOn" xml:space="preserve"><value>Viften er på. La pekeren hvile et øyeblikk på et program.</value></data>
+  <data name="WhatMiniOn" xml:space="preserve"><value>Minidocken er der allerede ved skjermkanten.</value></data>
+  <data name="MenuReset" xml:space="preserve"><value>Standard</value></data>
 </root>

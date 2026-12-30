@@ -1963,4 +1963,26 @@
   <data name="TopicWindowsText" xml:space="preserve"><value>{0} lägger undan det aktiva fönstret: bort från skärm och aktivitetsfält, tillbaka via dockan. {1} visar det som en liten levande bild som ligger överst. Båda finns även bland minihjälparna.</value></data>
   <data name="TopicCapture" xml:space="preserve"><value>Spela in, lägga, hitta</value></data>
   <data name="TopicCaptureText" xml:space="preserve"><value>Skärminspelningen gör MP4 eller GIF. Hyllan kan finnas på alla dina datorer (inställningar, funktioner). Och ett ”?” före sökningen hittar ord i filer.</value></data>
+  <data name="MenuMore" xml:space="preserve"><value>Mer</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Anpassa menyn…</value></data>
+  <data name="MenuTitle" xml:space="preserve"><value>Egna högerklicksmenyer</value></data>
+  <data name="MenuHint" xml:space="preserve"><value>Det som inte är ikryssat hamnar under ”Mer”. Dra raderna för att ordna dem. I själva menyn högerklickar du på en post.</value></data>
+  <data name="MenuOfItem" xml:space="preserve"><value>Menyn för en ikon</value></data>
+  <data name="MenuOfDock" xml:space="preserve"><value>Dockans meny</value></data>
+  <data name="MenuShow" xml:space="preserve"><value>Visa i menyn igen</value></data>
+  <data name="MenuTop" xml:space="preserve"><value>Flytta högst upp</value></data>
+  <data name="MenuUnder" xml:space="preserve"><value>Lägg under ”Mer”</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Flytta upp</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Flytta ned</value></data>
+  <data name="WhatTitle" xml:space="preserve"><value>Vad kan GirAncora?</value></data>
+  <data name="WhatDock" xml:space="preserve"><value>Om dockan</value></data>
+  <data name="WhatDockText" xml:space="preserve"><value>Ämnena finns till vänster. ”Prova” öppnar en funktion direkt, ”Till dockan” lägger den där som ikon.</value></data>
+  <data name="WhatLayouts" xml:space="preserve"><value>Starta program och lägg varje fönster på sin plats, även över flera skärmar.</value></data>
+  <data name="WhatNone" xml:space="preserve"><value>Inget hittades.</value></data>
+  <data name="WhatTry" xml:space="preserve"><value>Prova</value></data>
+  <data name="WhatAdd" xml:space="preserve"><value>Till dockan</value></data>
+  <data name="WhatThere" xml:space="preserve"><value>Finns där</value></data>
+  <data name="WhatFanOn" xml:space="preserve"><value>Solfjädern är på. Låt pekaren vila en stund på ett program.</value></data>
+  <data name="WhatMiniOn" xml:space="preserve"><value>Minidockan finns redan vid skärmens kant.</value></data>
+  <data name="MenuReset" xml:space="preserve"><value>Standard</value></data>
 </root>

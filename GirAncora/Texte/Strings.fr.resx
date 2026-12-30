@@ -1963,4 +1963,26 @@
   <data name="TopicWindowsText" xml:space="preserve"><value>{0} met la fenêtre active de côté : hors de l’écran et de la barre, on la reprend depuis le dock. {1} l’affiche en petite image vivante toujours au premier plan. Les deux sont aussi parmi les mini-assistants.</value></data>
   <data name="TopicCapture" xml:space="preserve"><value>Enregistrer, déposer, trouver</value></data>
   <data name="TopicCaptureText" xml:space="preserve"><value>L’enregistrement d’écran crée un MP4 ou un GIF. Le bac peut être partagé sur tous vos PC (réglages, fonctions). Et un « ? » devant la recherche trouve des mots dans les fichiers.</value></data>
+  <data name="MenuMore" xml:space="preserve"><value>Plus</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Personnaliser le menu…</value></data>
+  <data name="MenuTitle" xml:space="preserve"><value>Vos menus contextuels</value></data>
+  <data name="MenuHint" xml:space="preserve"><value>Ce qui n’est pas coché passe sous « Plus ». Faites glisser les lignes pour les ordonner. Dans le menu même, faites un clic droit sur une entrée.</value></data>
+  <data name="MenuOfItem" xml:space="preserve"><value>Menu d’une icône</value></data>
+  <data name="MenuOfDock" xml:space="preserve"><value>Menu du dock</value></data>
+  <data name="MenuShow" xml:space="preserve"><value>Afficher à nouveau dans le menu</value></data>
+  <data name="MenuTop" xml:space="preserve"><value>Placer tout en haut</value></data>
+  <data name="MenuUnder" xml:space="preserve"><value>Ranger sous « Plus »</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Monter</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Descendre</value></data>
+  <data name="WhatTitle" xml:space="preserve"><value>Que sait faire GirAncora ?</value></data>
+  <data name="WhatDock" xml:space="preserve"><value>Le dock</value></data>
+  <data name="WhatDockText" xml:space="preserve"><value>Les thèmes sont à gauche. « Essayer » ouvre aussitôt une fonction, « Au dock » l’y place comme icône.</value></data>
+  <data name="WhatLayouts" xml:space="preserve"><value>Lancez des programmes et placez chaque fenêtre au bon endroit, même sur plusieurs écrans.</value></data>
+  <data name="WhatNone" xml:space="preserve"><value>Rien trouvé.</value></data>
+  <data name="WhatTry" xml:space="preserve"><value>Essayer</value></data>
+  <data name="WhatAdd" xml:space="preserve"><value>Au dock</value></data>
+  <data name="WhatThere" xml:space="preserve"><value>Déjà là</value></data>
+  <data name="WhatFanOn" xml:space="preserve"><value>L’éventail est activé. Laissez le pointeur un instant sur un programme.</value></data>
+  <data name="WhatMiniOn" xml:space="preserve"><value>Le mini-dock est déjà là, au bord de l’écran.</value></data>
+  <data name="MenuReset" xml:space="preserve"><value>Par défaut</value></data>
 </root>

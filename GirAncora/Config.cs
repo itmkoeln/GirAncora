@@ -342,6 +342,9 @@ namespace GirAncora
 
         /// <summary>Abgeschaltete Funktionen mit ";" getrennt, siehe Features.</summary>
         public string FeaturesOff { get; set; }
+        /// <summary>Selbst zusammengestellte Rechtsklick-Menüs, siehe MenuChoice; null = wie gewohnt.</summary>
+        public string ItemMenu { get; set; }
+        public string DockMenu { get; set; }
 
         // Laufwerke; ab Werk zeigt das Dock keine.
         public bool UsbAppears { get; set; }
