@@ -33,6 +33,7 @@ namespace GirAncora
                 return;
             }
 
+            StartClock.Mark("Main");
             string order = Door.FromArguments(args);
             using (var mutex = new Mutex(true, MutexName, out bool isFirst))
             using (var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName))
@@ -73,6 +74,7 @@ namespace GirAncora
                     Journal.Load();
                     Journal.Write("Start " + typeof(Program).Assembly.GetName().Version);
                     bool startHidden = args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
+                    if (startHidden) StartClock.Gentle();
                     using (var app = new TrayApp(showEvent, quitEvent, startHidden, order))
                         Application.Run(app);
                     Profiles.End();

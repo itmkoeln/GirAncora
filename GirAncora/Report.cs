@@ -98,6 +98,7 @@ namespace GirAncora
             t.Append("Monitors: ").Append(string.Join("; ", Screen.AllScreens.Select(m => m.Bounds.Width + "x" + m.Bounds.Height + " @" + (int)Math.Round(Native.ScaleAt(new Point(m.Bounds.X + m.Bounds.Width / 2, m.Bounds.Y + m.Bounds.Height / 2)) * 100) + "%"))).Append('\n');
             if (Policy.Current.Active) t.Append("Policy: ").Append(string.Join("; ", Policy.Current.Sources)).Append('\n');
             t.Append("Frame: ").Append(DockForm.FrameTime.ToString("0.0", CultureInfo.InvariantCulture)).Append(" ms\n");
+            t.Append("Start: ").Append(StartClock.Text).Append(" ms\n");
             if (SystemInformation.TerminalServerSession) t.Append("Remote Desktop\n");
             string log = ErrorLog.Recent();
             if (log.Length > 0) t.Append('\n').Append(log.Replace("\r\n", "\n")).Append('\n');

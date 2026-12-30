@@ -48,6 +48,7 @@ namespace GirAncora
             _ui = SynchronizationContext.Current;
 
             _config = ConfigStore.Load(out bool firstRun, out string warning);
+            StartClock.Mark("Datei");
             Policy.Current.ApplyTo(_config.Settings, firstRun);
             Policy.Current.ApplyToMachine(LocalState.Current, firstRun);
             L.Apply(_config.Settings.Language);
@@ -72,6 +73,7 @@ namespace GirAncora
                 return dock;
             });
             _docks.Arrange();
+            StartClock.Mark("Fenster");
             Helpers.Place = f => { DockForm near = _docks.AtMouse; if (near.Visible) near.PlaceBeside(f); };
             Helpers.Say = (text, seconds) => { DockForm near = _docks.AtMouse; if (near.Visible && text.Length <= 48) near.ShowHint(text, seconds); else Quiet.Notice("GirAncora", text, null, true); };
             Helpers.Copied += text => _docks.AtMouse.ShowHint(L.T("ColorCopied", text), 2.5);
@@ -87,6 +89,7 @@ namespace GirAncora
             _ui.Post(async _ => { await Weather.Refresh(); await Agenda.Refresh(true); await TaskStore.Tick(true); }, null);
             _ui.Post(_ => NoteStore.Start(), null);
 
+            StartClock.Mark("Dienste");
             _tray = new NotifyIcon { Icon = AppIcon, Visible = true, ContextMenuStrip = BuildMenu() };
             Quiet.Tell = (title, text, click) => { _balloonClick = click; _tray.ShowBalloonTip(12000, title.Length > 63 ? title.Substring(0, 62) + "…" : title, text.Length > 255 ? text.Substring(0, 254) + "…" : text, ToolTipIcon.Info); };
             NoticeLog.Start();
@@ -111,6 +114,7 @@ namespace GirAncora
                 if (LocalState.Current.Monitors != MonitorMode.One) { LocalState.Current.ActiveDock = id; LocalState.Current.Save(); }
                 _docks.Each(d => d.SwitchWhenIdle(id));
             });
+            StartClock.Mark("Symbol");
             ApplyTriggers();
             Door.ShowAll = () => _docks.ShowAll();
             Door.Listen(_ui);
@@ -158,16 +162,18 @@ namespace GirAncora
             if (Profiles.Offered) _profiles = new ProfileWatch(_ui, ChangeProfile);
             else if (Profiles.Current.Id.Length > 0) _ui.Post(_ => Profiles.Switch("", true), null); // inzwischen von der Firma abgeschaltet
             if (Profiles.CameFrom is Profile before2) _ui.Post(_ => Quiet.Notice(L.T("ProfileNow", Profiles.Current.Title), L.T("ProfileBack", before2.Title), () => Profiles.Switch(before2.Id, true), true), null);
+            StartClock.Mark("Rest");
             void Begin(Action rest)
             {
                 Sounds.PlayStart(_config.Settings);
                 if (_config.Settings.Splash) SplashForm.Run(_config.Settings.Design, 100 - _config.Settings.BackOpacity, rest); else rest();
             }
-            if (startHidden && !_config.Settings.ShowAtStartup) _ui.Post(_ => Begin(() => { }), null);
+            if (startHidden && !_config.Settings.ShowAtStartup) _ui.Post(_ => Begin(StartClock.Done), null);
             else _ui.Post(_ => Begin(() =>
             {
                 if (_dock.IsDisposed) return;
                 _docks.ShowAll(startHidden);
+                StartClock.Done();
                 // Nicht beim Windows-Start stören, sondern erst, wenn der Benutzer das Programm selbst öffnet.
                 if (!startHidden && !LocalState.Current.SetupDone) _dock.RunSetup(firstRun);
                 if (LocalState.Current.TourSeen != TourForm.Edition)
