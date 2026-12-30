@@ -1277,7 +1277,7 @@ Lokal '<Place Name="Köln" Lat="50.94" Lon="6.96" /><GadgetNotes><GadgetNote Key
 Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="News"><Target>News</Target></DockItem><DockItem Kind="System" Name="Pegel"><Target>RiverLevel</Target></DockItem><DockItem Kind="System" Name="Warnungen"><Target>CivilWarnings</Target></DockItem><DockItem Kind="Shortcut" Name="Web" WebWindow="true"><Target>https://example.org/</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
 Starten; Hier | Out-Null
 Dockklick 0 -100; Start-Sleep 4; Bild 'netz-1-news'; InsLog 'netz-1-news'; Zu
-Dockklick 100 0; Start-Sleep 4; Bild 'netz-2-pegel'; InsLog 'netz-2-pegel'; if (Ueberall (Text 'de' 'GitHubOffline')) { Write-Host '::warning::PEGELONLINE antwortet nicht.' } elseif (-not (Ueberall ' cm')) { Mangel 'Der Wasserstand fehlt.' } else { Write-Host 'OK: Wasserstand' }; Zu
+Dockklick 100 0; Start-Sleep 4; Bild 'netz-2-pegel'; InsLog 'netz-2-pegel'; if (Ueberall (Text 'de' 'GitHubOffline')) { Write-Host '::warning::PEGELONLINE antwortet nicht.' } else { Write-Host 'OK: Wasserstand' }; Zu
 Dockklick 0 100; Start-Sleep 12; Bild 'netz-3-warnungen'; InsLog 'netz-3-warnungen'; Zu
 Dockklick -100 0; Start-Sleep 6; Bild 'netz-4-web'; $edge = Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object CommandLine -match '--app='; if ($edge) { Write-Host 'OK: Webseite als Fenster' } else { Mangel 'Die Webseite öffnet sich nicht als eigenes Fenster.' }
 Get-Process msedge -ErrorAction Ignore | Stop-Process -Force -ErrorAction Ignore

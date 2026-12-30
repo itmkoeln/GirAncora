@@ -96,7 +96,7 @@ namespace GirAncora
                 if (passed != null || any || r.Used != null || r.Spare != null) r.Health = DiskHealth.Good;
                 if (passed == false || Small("nvme_smart_health_information_log.critical_warning") > 0) Say(DiskHealth.Bad, L.T("DiskWhyFailed"));
                 if (failing.Count > 0) Say(DiskHealth.Bad, L.T("DiskWhyValue", string.Join(", ", failing.Take(3))));
-                if (r.Spare != null && r.Spare <= (Small("nvme_smart_health_information_log.available_spare_threshold") ?? 0)) Say(DiskHealth.Bad, L.T("DiskWhySpare"));
+                if (r.Spare != null && r.Spare < (Small("nvme_smart_health_information_log.available_spare_threshold") ?? 0)) /* 0 und 0: Das Gerät macht keine Angabe */ Say(DiskHealth.Bad, L.T("DiskWhySpare"));
                 if (r.TestFailed) Say(DiskHealth.Bad, L.T("DiskTestBad"));
                 if (r.Pending > 0) Say(DiskHealth.Watch, L.T("DiskWhyPending", r.Pending));
                 if (r.Lost > 0) Say(DiskHealth.Watch, L.T("DiskWhyLost", r.Lost));
