@@ -1227,6 +1227,15 @@ Starten; Hier | Out-Null; Bild 'zeit-1-mitte'; InsLog 'zeit-1-mitte'
 if ((Get-Content "$lokal\Times.xml" -Raw) -notmatch '<Note>Test</Note>' -or (Test-Path "$lokal\Times.run")) { Mangel 'Die laufende Zeit wurde beim Stoppen nicht gebucht.' } else { Write-Host 'OK: Zeit gebucht' }
 Beenden; Remove-Item "$lokal\Times.*" -ErrorAction SilentlyContinue
 
+# Monatskalender, Urlaub, gemeinsame Zeit
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><HolidayState>NW</HolidayState></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Monat"><Target>MonthView</Target></DockItem><DockItem Kind="System" Name="Urlaub"><Target>Vacation</Target></DockItem><DockItem Kind="System" Name="Zeit"><Target>MeetingTime</Target></DockItem><DockItem Kind="System" Name="Uhr"><Target>Timer</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Hier | Out-Null
+foreach ($p in @(0, -100, 'MonthView'), @(100, 0, 'Vacation'), @(0, 100, 'MeetingTime')) {
+    [Test.Maus]::SetCursorPos($mitteX + $p[0], $mitteY + $p[1]) | Out-Null; Start-Sleep 1; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 3
+    Bild "plan-$($p[2])"; InsLog "plan-$($p[2])"; $f = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' $p[2])); if ($f -eq [IntPtr]::Zero) { Mangel "Das Fenster $($p[2]) geht nicht auf." } else { Write-Host "OK: $($p[2])"; [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1 }
+}
+Beenden
+
 # Einstellungen: Übersicht und Vorschau am Dock
 Form '<Design>Flat</Design><IconSize>70</IconSize>'; Menue 5; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'SettingsTitle')))
 Klick (Knopf $w (Text 'de' 'PageOverview')); Start-Sleep 1; Pruefen 'uebersicht-1'; InsLog 'uebersicht-1'

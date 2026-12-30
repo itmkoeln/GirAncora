@@ -2121,4 +2121,45 @@
   <data name="PaperSaved" xml:space="preserve"><value>Zapisano PDF: {0}</value></data>
   <data name="PaperNoPdf" xml:space="preserve"><value>Na tym PC brakuje drukarki „Microsoft Print to PDF”. Można ją włączyć w Funkcjach systemu Windows; drukowanie działa bez niej.</value></data>
   <data name="TimeStopNow" xml:space="preserve"><value>Stop ({0})</value></data>
+  <data name="MonthView" xml:space="preserve"><value>Kalendarz miesięczny</value></data>
+  <data name="MonthBack" xml:space="preserve"><value>Wstecz</value></data>
+  <data name="MonthOn" xml:space="preserve"><value>Dalej</value></data>
+  <data name="MonthFold" xml:space="preserve"><value>Zwiń do tygodnia lub rozwiń</value></data>
+  <data name="MonthLoading" xml:space="preserve"><value>Wczytywanie terminów…</value></data>
+  <data name="Vacation" xml:space="preserve"><value>Urlop</value></data>
+  <data name="VacationClaim" xml:space="preserve"><value>Przysługuje</value></data>
+  <data name="VacationCarry" xml:space="preserve"><value>Przeniesione</value></data>
+  <data name="VacationLeft" xml:space="preserve"><value>Zostało {0} dni, {1} wykorzystane lub zaplanowane</value></data>
+  <data name="VacationDays" xml:space="preserve"><value>Dni</value></data>
+  <data name="VacationHalf" xml:space="preserve"><value>pół dnia</value></data>
+  <data name="VacationClash" xml:space="preserve"><value>W te dni jest już wpisany urlop.</value></data>
+  <data name="VacationBridges" xml:space="preserve"><value>Długie weekendy</value></data>
+  <data name="VacationGain" xml:space="preserve"><value>Daje</value></data>
+  <data name="VacationGainText" xml:space="preserve"><value>weź {0}, {1} wolnych</value></data>
+  <data name="VacationFeast" xml:space="preserve"><value>Święto</value></data>
+  <data name="VacationWeekend" xml:space="preserve"><value>Weekend</value></data>
+  <data name="VacationWeek" xml:space="preserve"><value>Tydz. {0}</value></data>
+  <data name="VacationNoState" xml:space="preserve"><value>Święta liczą się dopiero po wybraniu niemieckiego landu w Ustawieniach, Pogoda i kalendarz.</value></data>
+  <data name="VacationTake" xml:space="preserve"><value>Wpisz</value></data>
+  <data name="VacationPrint" xml:space="preserve"><value>Przegląd roku…</value></data>
+  <data name="VacationYear" xml:space="preserve"><value>Urlop {0}</value></data>
+  <data name="AbsenceText" xml:space="preserve"><value>Tekst nieobecności…</value></data>
+  <data name="AbsenceLanguage" xml:space="preserve"><value>Język</value></data>
+  <data name="AbsenceSecond" xml:space="preserve"><value>Także po</value></data>
+  <data name="AbsenceNone" xml:space="preserve"><value>nic więcej</value></data>
+  <data name="AbsenceDeputy" xml:space="preserve"><value>Zastępstwo</value></data>
+  <data name="AbsenceBody" xml:space="preserve"><value>Dzień dobry,\n\ndziękuję za wiadomość. Od {0} do {1} jestem poza biurem, wracam {2} i wtedy odpowiem.</value></data>
+  <data name="AbsenceContact" xml:space="preserve"><value>W pilnych sprawach pomoże: {0}</value></data>
+  <data name="AbsenceBye" xml:space="preserve"><value>Pozdrawiam</value></data>
+  <data name="MeetingTime" xml:space="preserve"><value>Wspólny czas</value></data>
+  <data name="MeetingHint" xml:space="preserve"><value>Wszystkie wiersze pokazują ten sam dzień w twoim czasie. Kliknij kolumnę, aby zobaczyć godzinę wszędzie.</value></data>
+  <data name="MeetingHere" xml:space="preserve"><value>Tutaj</value></data>
+  <data name="MeetingHours" xml:space="preserve"><value>Godziny pracy</value></data>
+  <data name="MeetingOffice" xml:space="preserve"><value>w biurze</value></data>
+  <data name="MeetingAwake" xml:space="preserve"><value>nie śpi</value></data>
+  <data name="MeetingNight" xml:space="preserve"><value>noc</value></data>
+  <data name="MeetingDrop" xml:space="preserve"><value>Usuń ostatni</value></data>
+  <data name="MeetingCopy" xml:space="preserve"><value>Kopiuj godziny</value></data>
+  <data name="SequenceTimed" xml:space="preserve"><value>Proponuj o godzinie…</value></data>
+  <data name="MeetingNoHour" xml:space="preserve"><value>Żadna godzina nie pasuje wszystkim</value></data>
 </root>

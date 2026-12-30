@@ -166,7 +166,7 @@ namespace GirAncora
 
         private AutoRule Rule => _list.SelectedIndex < 0 ? null : _rules[_list.SelectedIndex];
 
-        public AutoRulesForm(IEnumerable<DockItem> sequences)
+        public AutoRulesForm(IEnumerable<DockItem> sequences, DockItem timed = null)
         {
             Dialogs.Setup(this, L.T("AutoRules"));
             SuspendLayout();
@@ -206,6 +206,15 @@ namespace GirAncora
             _on.CheckedChanged += (s, e) => { if (_loading || Rule == null) return; Rule.Off = !_on.Checked; };
             _list.SelectedIndexChanged += (s, e) => { if (!_loading) ShowRule(); };
             FormClosing += Closing;
+            if (timed != null)
+            {
+                // Vorbereitet: werktags um acht; Uhrzeit und Tage lassen sich gleich ändern
+                timed.Uid = timed.Uid ?? Guid.NewGuid().ToString("N").Substring(0, 12);
+                int there = _rules.FindIndex(r => r.Do == RuleDo.Sequence && r.What == timed.Uid && r.Rules.Any(x => x.Kind == RuleKind.Time));
+                if (there < 0) { _rules.Add(new AutoRule { Name = timed.Name, All = true, Do = RuleDo.Sequence, What = timed.Uid, Rules = { new DockRule { Kind = RuleKind.Time, Value = "08:00-08:15", Days = 0x3E } } }); there = _rules.Count - 1; }
+                Fill(there);
+                return;
+            }
             Fill(_rules.Count > 0 ? 0 : -1);
         }
 
@@ -336,10 +345,12 @@ namespace GirAncora
 
         private List<DockItem> Sequences => _config.Roots.SelectMany(AllItems).Where(i => i.Kind == ItemKind.Sequence).ToList();
 
-        private void EditAutoRules()
+        private void EditAutoRules() { EditAutoRules(null); }
+        /// <summary>timed: Ablauf, der zu einer Uhrzeit vorgeschlagen werden soll.</summary>
+        private void EditAutoRules(DockItem timed)
         {
             bool ok = false;
-            RunDialog(() => { using (var form = new AutoRulesForm(Sequences)) ok = form.ShowDialog(Visible ? this : null) == DialogResult.OK; });
+            RunDialog(() => { using (var form = new AutoRulesForm(Sequences, timed)) ok = form.ShowDialog(Visible ? this : null) == DialogResult.OK; });
             if (!ok) return;
             SaveConfig(); // Abläufe haben vielleicht erst jetzt eine Kennung bekommen
             DocksChanged?.Invoke();

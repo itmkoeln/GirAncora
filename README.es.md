@@ -218,6 +218,8 @@ Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuraci
 
 En **Configuración > Tiempo, calendario > Recordatorios** puedes añadir: **avisos oficiales de tiempo severo** del servicio meteorológico alemán (solo Alemania, nivel ajustable), **festivos** de los 16 estados alemanes, **vacaciones escolares** y **cumpleaños**, también desde un archivo .vcf. Una **cuenta atrás** de las mini herramientas cuenta los días hasta una fecha. GirAncora también avisa cuando Windows quiere reiniciarse por actualizaciones o la unidad de copia lleva mucho sin conectarse (clic derecho en la unidad).
 
+**Calendario mensual** muestra el mes entero con números de semana, festivos, citas y vacaciones; la flecha lo reduce a una semana. **Vacaciones** cuenta los días que quedan con arrastre y medios días, sugiere puentes, imprime un resumen anual y escribe tu texto de ausencia en catorce idiomas para copiarlo. **Hora común** muestra en varias zonas horarias cuándo les va bien a todos. Con un clic derecho en una secuencia, **Sugerir a una hora** la sugiere a una hora fija; solo empieza cuando haces clic.
+
 ## Notas adhesivas
 
 El botón de arriba a la derecha de la nota decide dónde se guarda:

@@ -218,6 +218,8 @@ Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazio
 
 In **Impostazioni > Meteo, calendario > Promemoria** puoi aggiungere: **avvisi ufficiali di maltempo** del servizio meteo tedesco (solo Germania, livello regolabile), **festività** dei 16 Länder, **vacanze scolastiche** e **compleanni**, anche da un file .vcf. Un **conto alla rovescia** dai mini strumenti conta i giorni fino a una data. GirAncora avvisa anche quando Windows vuole riavviarsi per gli aggiornamenti o l'unità di backup non è collegata da molto (clic destro sull'unità).
 
+**Calendario mensile** mostra tutto il mese con numeri di settimana, festività, appuntamenti e ferie; la freccia lo riduce a una settimana. **Ferie** conta i giorni rimasti con residuo e mezze giornate, suggerisce i ponti, stampa una panoramica annuale e scrive il testo di assenza in quattordici lingue, da copiare. **Orario comune** mostra su più fusi orari quando va bene a tutti. Con un clic destro su una sequenza, **Suggerisci a un’ora** la propone a un’ora fissa; parte solo quando fai clic.
+
 ## Note adesive
 
 Il pulsante in alto a destra della nota stabilisce dove si trova:

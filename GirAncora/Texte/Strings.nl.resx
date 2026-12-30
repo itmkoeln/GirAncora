@@ -2121,4 +2121,45 @@
   <data name="PaperSaved" xml:space="preserve"><value>Pdf opgeslagen: {0}</value></data>
   <data name="PaperNoPdf" xml:space="preserve"><value>De printer ‘Microsoft Print to PDF’ ontbreekt op deze pc. Je kunt hem aanzetten bij Windows-onderdelen; afdrukken werkt ook zonder.</value></data>
   <data name="TimeStopNow" xml:space="preserve"><value>Stoppen ({0})</value></data>
+  <data name="MonthView" xml:space="preserve"><value>Maandkalender</value></data>
+  <data name="MonthBack" xml:space="preserve"><value>Terugbladeren</value></data>
+  <data name="MonthOn" xml:space="preserve"><value>Vooruitbladeren</value></data>
+  <data name="MonthFold" xml:space="preserve"><value>Inklappen tot één week of uitklappen</value></data>
+  <data name="MonthLoading" xml:space="preserve"><value>Afspraken laden…</value></data>
+  <data name="Vacation" xml:space="preserve"><value>Vakantie</value></data>
+  <data name="VacationClaim" xml:space="preserve"><value>Recht</value></data>
+  <data name="VacationCarry" xml:space="preserve"><value>Meegenomen</value></data>
+  <data name="VacationLeft" xml:space="preserve"><value>Nog {0} dagen over, {1} opgenomen of gepland</value></data>
+  <data name="VacationDays" xml:space="preserve"><value>Dagen</value></data>
+  <data name="VacationHalf" xml:space="preserve"><value>halve dag</value></data>
+  <data name="VacationClash" xml:space="preserve"><value>Voor deze dagen staat al vakantie.</value></data>
+  <data name="VacationBridges" xml:space="preserve"><value>Brugdagen</value></data>
+  <data name="VacationGain" xml:space="preserve"><value>Levert</value></data>
+  <data name="VacationGainText" xml:space="preserve"><value>{0} opnemen, {1} vrij</value></data>
+  <data name="VacationFeast" xml:space="preserve"><value>Feestdag</value></data>
+  <data name="VacationWeekend" xml:space="preserve"><value>Weekend</value></data>
+  <data name="VacationWeek" xml:space="preserve"><value>Wk {0}</value></data>
+  <data name="VacationNoState" xml:space="preserve"><value>Feestdagen tellen pas mee als bij Instellingen, Weer en agenda een Duitse deelstaat is gekozen.</value></data>
+  <data name="VacationTake" xml:space="preserve"><value>Invoeren</value></data>
+  <data name="VacationPrint" xml:space="preserve"><value>Jaaroverzicht…</value></data>
+  <data name="VacationYear" xml:space="preserve"><value>Vakantie {0}</value></data>
+  <data name="AbsenceText" xml:space="preserve"><value>Afwezigheidstekst…</value></data>
+  <data name="AbsenceLanguage" xml:space="preserve"><value>Taal</value></data>
+  <data name="AbsenceSecond" xml:space="preserve"><value>Ook in het</value></data>
+  <data name="AbsenceNone" xml:space="preserve"><value>niets meer</value></data>
+  <data name="AbsenceDeputy" xml:space="preserve"><value>Vervanger</value></data>
+  <data name="AbsenceBody" xml:space="preserve"><value>Goedendag,\n\nbedankt voor uw bericht. Ik ben afwezig van {0} tot en met {1} en ben er weer op {2}. Dan neem ik contact met u op.</value></data>
+  <data name="AbsenceContact" xml:space="preserve"><value>Voor dringende zaken kunt u terecht bij: {0}</value></data>
+  <data name="AbsenceBye" xml:space="preserve"><value>Met vriendelijke groet</value></data>
+  <data name="MeetingTime" xml:space="preserve"><value>Gezamenlijke tijd</value></data>
+  <data name="MeetingHint" xml:space="preserve"><value>Alle rijen tonen dezelfde dag in jouw tijd. Klik op een kolom om overal de tijd te zien.</value></data>
+  <data name="MeetingHere" xml:space="preserve"><value>Hier</value></data>
+  <data name="MeetingHours" xml:space="preserve"><value>Kantooruren</value></data>
+  <data name="MeetingOffice" xml:space="preserve"><value>op kantoor</value></data>
+  <data name="MeetingAwake" xml:space="preserve"><value>wakker</value></data>
+  <data name="MeetingNight" xml:space="preserve"><value>nacht</value></data>
+  <data name="MeetingDrop" xml:space="preserve"><value>Laatste verwijderen</value></data>
+  <data name="MeetingCopy" xml:space="preserve"><value>Tijden kopiëren</value></data>
+  <data name="SequenceTimed" xml:space="preserve"><value>Op een tijd voorstellen…</value></data>
+  <data name="MeetingNoHour" xml:space="preserve"><value>Geen uur past iedereen</value></data>
 </root>

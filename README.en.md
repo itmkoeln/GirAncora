@@ -218,6 +218,8 @@ Add both under **Add > Mini tools** and set them up under **Settings > Weather, 
 
 Under **Settings > Weather, calendar > Reminders** you can add: official **severe weather warnings** from the German weather service (Germany only, level adjustable), **public holidays** of all 16 German states, **school holidays** and **birthdays**, also from a .vcf file. A **countdown** from the mini tools counts the days to a date. GirAncora can also tell you when Windows wants to restart for updates or the backup drive has not been connected for a long time (right-click the drive).
 
+**Month calendar** shows the whole month with week numbers, public holidays, events and vacation; the arrow collapses it to one week. **Vacation** counts the days left including carry-over and half days, suggests bridge days, prints a year overview and writes your out-of-office text in fourteen languages for copying. **Meeting time** shows across several time zones when it suits everyone. Right-click a sequence and choose **Suggest at a time** to have it suggested at a fixed time; it only starts when you click.
+
 ## Sticky notes
 
 The button at the top right of a note sets where it is kept:

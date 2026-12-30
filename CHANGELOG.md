@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.72.0 (2026-12-30, intern)
+
+- Neu: Monatskalender mit Kalenderwochen, Feiertagen, Terminen und Urlaub, einklappbar auf eine Woche / New: month calendar with week numbers, public holidays, events and vacation, can be collapsed to one week
+- Neu: Urlaubsplaner mit Resttagen, Übertrag, halben Tagen, Brückentagen und Jahresübersicht zum Drucken, dazu der Abwesenheitstext in 14 Sprachen / New: vacation planner with days left, carry-over, half days, bridge days and a year overview to print, plus the out-of-office text in 14 languages
+- Neu: Gemeinsame Zeit über mehrere Zeitzonen finden / New: find a meeting time across several time zones
+- Abläufe lassen sich per Rechtsklick zu einer Uhrzeit vorschlagen / Sequences can be suggested at a set time via right-click
+
 ## 1.71.0 (2026-12-30, intern)
 
 - Neu: Zeiterfassung nach Kunde und Projekt, mit einem Klick gestartet, mit Pausenerkennung und Vorschlägen nach Programm oder Ordner; gebucht wird nichts von selbst / New: time tracking by client and project, started with one click, with break detection and suggestions by program or folder; nothing is recorded by itself

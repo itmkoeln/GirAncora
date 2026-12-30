@@ -2121,4 +2121,45 @@
   <data name="PaperSaved" xml:space="preserve"><value>PDF saved: {0}</value></data>
   <data name="PaperNoPdf" xml:space="preserve"><value>The printer “Microsoft Print to PDF” is missing on this PC. It can be turned on in Windows Features; printing works without it.</value></data>
   <data name="TimeStopNow" xml:space="preserve"><value>Stop ({0})</value></data>
+  <data name="MonthView" xml:space="preserve"><value>Month calendar</value></data>
+  <data name="MonthBack" xml:space="preserve"><value>Go back</value></data>
+  <data name="MonthOn" xml:space="preserve"><value>Go forward</value></data>
+  <data name="MonthFold" xml:space="preserve"><value>Collapse to one week or expand</value></data>
+  <data name="MonthLoading" xml:space="preserve"><value>Loading events…</value></data>
+  <data name="Vacation" xml:space="preserve"><value>Vacation</value></data>
+  <data name="VacationClaim" xml:space="preserve"><value>Entitlement</value></data>
+  <data name="VacationCarry" xml:space="preserve"><value>Carried over</value></data>
+  <data name="VacationLeft" xml:space="preserve"><value>{0} days left, {1} taken or planned</value></data>
+  <data name="VacationDays" xml:space="preserve"><value>Days</value></data>
+  <data name="VacationHalf" xml:space="preserve"><value>half day</value></data>
+  <data name="VacationClash" xml:space="preserve"><value>There is already vacation on these days.</value></data>
+  <data name="VacationBridges" xml:space="preserve"><value>Bridge days</value></data>
+  <data name="VacationGain" xml:space="preserve"><value>Gives</value></data>
+  <data name="VacationGainText" xml:space="preserve"><value>take {0}, {1} off</value></data>
+  <data name="VacationFeast" xml:space="preserve"><value>Public holiday</value></data>
+  <data name="VacationWeekend" xml:space="preserve"><value>Weekend</value></data>
+  <data name="VacationWeek" xml:space="preserve"><value>W {0}</value></data>
+  <data name="VacationNoState" xml:space="preserve"><value>Public holidays only count once a German state is chosen under Settings, Weather and calendar.</value></data>
+  <data name="VacationTake" xml:space="preserve"><value>Add</value></data>
+  <data name="VacationPrint" xml:space="preserve"><value>Year overview…</value></data>
+  <data name="VacationYear" xml:space="preserve"><value>Vacation {0}</value></data>
+  <data name="AbsenceText" xml:space="preserve"><value>Out-of-office text…</value></data>
+  <data name="AbsenceLanguage" xml:space="preserve"><value>Language</value></data>
+  <data name="AbsenceSecond" xml:space="preserve"><value>Also in</value></data>
+  <data name="AbsenceNone" xml:space="preserve"><value>nothing else</value></data>
+  <data name="AbsenceDeputy" xml:space="preserve"><value>Stand-in</value></data>
+  <data name="AbsenceBody" xml:space="preserve"><value>Hello,\n\nthank you for your message. I am away from {0} to {1} and will be back on {2}. I will get back to you then.</value></data>
+  <data name="AbsenceContact" xml:space="preserve"><value>In urgent cases, please contact: {0}</value></data>
+  <data name="AbsenceBye" xml:space="preserve"><value>Kind regards</value></data>
+  <data name="MeetingTime" xml:space="preserve"><value>Meeting time</value></data>
+  <data name="MeetingHint" xml:space="preserve"><value>All rows show the same day in your time. Click a column to see the time everywhere.</value></data>
+  <data name="MeetingHere" xml:space="preserve"><value>Here</value></data>
+  <data name="MeetingHours" xml:space="preserve"><value>Office hours</value></data>
+  <data name="MeetingOffice" xml:space="preserve"><value>in the office</value></data>
+  <data name="MeetingAwake" xml:space="preserve"><value>awake</value></data>
+  <data name="MeetingNight" xml:space="preserve"><value>night</value></data>
+  <data name="MeetingDrop" xml:space="preserve"><value>Remove last</value></data>
+  <data name="MeetingCopy" xml:space="preserve"><value>Copy times</value></data>
+  <data name="SequenceTimed" xml:space="preserve"><value>Suggest at a time…</value></data>
+  <data name="MeetingNoHour" xml:space="preserve"><value>No hour suits everyone</value></data>
 </root>

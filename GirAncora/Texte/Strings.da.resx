@@ -2121,4 +2121,45 @@
   <data name="PaperSaved" xml:space="preserve"><value>PDF gemt: {0}</value></data>
   <data name="PaperNoPdf" xml:space="preserve"><value>Printeren “Microsoft Print to PDF” mangler på denne pc. Den kan slås til i Windows-funktioner; udskrivning virker uden.</value></data>
   <data name="TimeStopNow" xml:space="preserve"><value>Stop ({0})</value></data>
+  <data name="MonthView" xml:space="preserve"><value>Månedskalender</value></data>
+  <data name="MonthBack" xml:space="preserve"><value>Bladr tilbage</value></data>
+  <data name="MonthOn" xml:space="preserve"><value>Bladr frem</value></data>
+  <data name="MonthFold" xml:space="preserve"><value>Fold sammen til en uge eller fold ud</value></data>
+  <data name="MonthLoading" xml:space="preserve"><value>Henter aftaler…</value></data>
+  <data name="Vacation" xml:space="preserve"><value>Ferie</value></data>
+  <data name="VacationClaim" xml:space="preserve"><value>Ret til</value></data>
+  <data name="VacationCarry" xml:space="preserve"><value>Overført</value></data>
+  <data name="VacationLeft" xml:space="preserve"><value>{0} dage tilbage, {1} afholdt eller planlagt</value></data>
+  <data name="VacationDays" xml:space="preserve"><value>Dage</value></data>
+  <data name="VacationHalf" xml:space="preserve"><value>halv dag</value></data>
+  <data name="VacationClash" xml:space="preserve"><value>Der er allerede ferie på de dage.</value></data>
+  <data name="VacationBridges" xml:space="preserve"><value>Indeklemte dage</value></data>
+  <data name="VacationGain" xml:space="preserve"><value>Giver</value></data>
+  <data name="VacationGainText" xml:space="preserve"><value>tag {0}, {1} fri</value></data>
+  <data name="VacationFeast" xml:space="preserve"><value>Helligdag</value></data>
+  <data name="VacationWeekend" xml:space="preserve"><value>Weekend</value></data>
+  <data name="VacationWeek" xml:space="preserve"><value>Uge {0}</value></data>
+  <data name="VacationNoState" xml:space="preserve"><value>Helligdage tæller først med, når en tysk delstat er valgt under Indstillinger, Vejr og kalender.</value></data>
+  <data name="VacationTake" xml:space="preserve"><value>Indsæt</value></data>
+  <data name="VacationPrint" xml:space="preserve"><value>Årsoversigt…</value></data>
+  <data name="VacationYear" xml:space="preserve"><value>Ferie {0}</value></data>
+  <data name="AbsenceText" xml:space="preserve"><value>Fraværstekst…</value></data>
+  <data name="AbsenceLanguage" xml:space="preserve"><value>Sprog</value></data>
+  <data name="AbsenceSecond" xml:space="preserve"><value>Også på</value></data>
+  <data name="AbsenceNone" xml:space="preserve"><value>ikke mere</value></data>
+  <data name="AbsenceDeputy" xml:space="preserve"><value>Stedfortræder</value></data>
+  <data name="AbsenceBody" xml:space="preserve"><value>Hej,\n\ntak for din besked. Jeg er væk fra {0} til {1} og er tilbage {2}. Så vender jeg tilbage til dig.</value></data>
+  <data name="AbsenceContact" xml:space="preserve"><value>I hastende tilfælde kan du kontakte: {0}</value></data>
+  <data name="AbsenceBye" xml:space="preserve"><value>Venlig hilsen</value></data>
+  <data name="MeetingTime" xml:space="preserve"><value>Fælles tid</value></data>
+  <data name="MeetingHint" xml:space="preserve"><value>Alle rækker viser samme dag i din tid. Klik på en kolonne for at se klokken overalt.</value></data>
+  <data name="MeetingHere" xml:space="preserve"><value>Her</value></data>
+  <data name="MeetingHours" xml:space="preserve"><value>Kontortid</value></data>
+  <data name="MeetingOffice" xml:space="preserve"><value>på kontoret</value></data>
+  <data name="MeetingAwake" xml:space="preserve"><value>vågen</value></data>
+  <data name="MeetingNight" xml:space="preserve"><value>nat</value></data>
+  <data name="MeetingDrop" xml:space="preserve"><value>Fjern sidste</value></data>
+  <data name="MeetingCopy" xml:space="preserve"><value>Kopiér tider</value></data>
+  <data name="SequenceTimed" xml:space="preserve"><value>Foreslå på et tidspunkt…</value></data>
+  <data name="MeetingNoHour" xml:space="preserve"><value>Ingen time passer alle</value></data>
 </root>

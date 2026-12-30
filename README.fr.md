@@ -216,6 +216,8 @@ Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramè
 
 Sous **Paramètres > Météo, calendrier > Rappels**, vous pouvez ajouter : les **alertes officielles d’intempéries** du service météo allemand (Allemagne uniquement, niveau réglable), les **jours fériés** des 16 Länder, les **vacances scolaires** et les **anniversaires**, aussi depuis un fichier .vcf. Un **compte à rebours** des mini-outils compte les jours jusqu’à une date. GirAncora peut aussi prévenir quand Windows veut redémarrer pour des mises à jour ou que le lecteur de sauvegarde n’a pas été branché depuis longtemps (clic droit sur le lecteur).
 
+**Calendrier mensuel** montre tout le mois avec numéros de semaine, jours fériés, rendez-vous et congés ; la flèche le réduit à une semaine. **Congés** compte les jours restants, report et demi-journées compris, propose des ponts, imprime une vue annuelle et rédige votre message d’absence en quatorze langues, à copier. **Heure commune** montre, sur plusieurs fuseaux horaires, l’heure qui convient à tous. Par un clic droit sur une séquence, **Proposer à une heure** la propose à heure fixe ; elle ne démarre que si vous cliquez.
+
 ## Pense-bêtes
 
 Le bouton en haut à droite d’une note détermine où elle est conservée :

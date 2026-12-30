@@ -114,8 +114,27 @@ namespace GirAncora
             _next = DateTime.UtcNow.AddMinutes(15);
             try
             {
+                Events = await Collect(DateTime.Today, DateTime.Today.AddDays(9));
+                Changed?.Invoke();
+                Remind();
+            }
+            finally { _busy = false; }
+        }
+
+        /// <summary>Alle Termine eines Zeitraums für den Monatskalender; der laufende Abgleich bleibt davon unberührt. null = gerade beschäftigt.</summary>
+        public static async Task<List<CalendarEvent>> Look(DateTime from, DateTime to)
+        {
+            if (!Allowed) return new List<CalendarEvent>();
+            if (_busy) return null;
+            _busy = true;
+            List<(CalendarSource Source, List<CalendarEvent> Last)> was = LocalState.Current.Calendars.Select(c => (c, c.Last)).ToList();
+            try { return LocalState.Current.Calendars.Count == 0 ? new List<CalendarEvent>() : await Collect(from, to); }
+            finally { foreach ((CalendarSource c, List<CalendarEvent> last) in was) c.Last = last; _busy = false; } // sonst zeigte ein Ausfall danach die Termine dieses Monats als nächste
+        }
+
+        private static async Task<List<CalendarEvent>> Collect(DateTime from, DateTime to)
+        {
                 List<CalendarSource> sources = LocalState.Current.Calendars.ToList();
-                DateTime from = DateTime.Today, to = DateTime.Today.AddDays(9);
                 var all = new List<CalendarEvent>();
                 for (int i = 0; i < sources.Count; i++)
                 {
@@ -125,11 +144,7 @@ namespace GirAncora
                     all.AddRange(events);
                 }
                 // Derselbe Termin in zwei Kalendern erscheint nur einmal.
-                Events = all.GroupBy(e => (e.Start, e.End, e.Title)).Select(g => g.FirstOrDefault(e => e.Join != null) ?? g.First()).OrderBy(e => e.Start).ToList();
-                Changed?.Invoke();
-                Remind();
-            }
-            finally { _busy = false; }
+                return all.GroupBy(e => (e.Start, e.End, e.Title)).Select(g => g.FirstOrDefault(e => e.Join != null) ?? g.First()).OrderBy(e => e.Start).ToList();
         }
 
         private static async Task<List<CalendarEvent>> LoadDav(CalendarSource source, DateTime from, DateTime to)

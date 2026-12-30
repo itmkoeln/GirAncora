@@ -2121,4 +2121,45 @@
   <data name="PaperSaved" xml:space="preserve"><value>PDF sparad: {0}</value></data>
   <data name="PaperNoPdf" xml:space="preserve"><value>Skrivaren ”Microsoft Print to PDF” saknas på datorn. Den kan slås på i Windows-funktioner; utskrift fungerar ändå.</value></data>
   <data name="TimeStopNow" xml:space="preserve"><value>Stoppa ({0})</value></data>
+  <data name="MonthView" xml:space="preserve"><value>Månadskalender</value></data>
+  <data name="MonthBack" xml:space="preserve"><value>Bläddra bakåt</value></data>
+  <data name="MonthOn" xml:space="preserve"><value>Bläddra framåt</value></data>
+  <data name="MonthFold" xml:space="preserve"><value>Fäll ihop till en vecka eller fäll ut</value></data>
+  <data name="MonthLoading" xml:space="preserve"><value>Läser in händelser…</value></data>
+  <data name="Vacation" xml:space="preserve"><value>Semester</value></data>
+  <data name="VacationClaim" xml:space="preserve"><value>Rätt till</value></data>
+  <data name="VacationCarry" xml:space="preserve"><value>Överfört</value></data>
+  <data name="VacationLeft" xml:space="preserve"><value>{0} dagar kvar, {1} uttagna eller planerade</value></data>
+  <data name="VacationDays" xml:space="preserve"><value>Dagar</value></data>
+  <data name="VacationHalf" xml:space="preserve"><value>halv dag</value></data>
+  <data name="VacationClash" xml:space="preserve"><value>Det finns redan semester de här dagarna.</value></data>
+  <data name="VacationBridges" xml:space="preserve"><value>Klämdagar</value></data>
+  <data name="VacationGain" xml:space="preserve"><value>Ger</value></data>
+  <data name="VacationGainText" xml:space="preserve"><value>ta {0}, {1} lediga</value></data>
+  <data name="VacationFeast" xml:space="preserve"><value>Helgdag</value></data>
+  <data name="VacationWeekend" xml:space="preserve"><value>Helg</value></data>
+  <data name="VacationWeek" xml:space="preserve"><value>V. {0}</value></data>
+  <data name="VacationNoState" xml:space="preserve"><value>Helgdagar räknas först när en tysk delstat är vald under Inställningar, Väder och kalender.</value></data>
+  <data name="VacationTake" xml:space="preserve"><value>Lägg in</value></data>
+  <data name="VacationPrint" xml:space="preserve"><value>Årsöversikt…</value></data>
+  <data name="VacationYear" xml:space="preserve"><value>Semester {0}</value></data>
+  <data name="AbsenceText" xml:space="preserve"><value>Frånvarotext…</value></data>
+  <data name="AbsenceLanguage" xml:space="preserve"><value>Språk</value></data>
+  <data name="AbsenceSecond" xml:space="preserve"><value>Även på</value></data>
+  <data name="AbsenceNone" xml:space="preserve"><value>inget mer</value></data>
+  <data name="AbsenceDeputy" xml:space="preserve"><value>Ersättare</value></data>
+  <data name="AbsenceBody" xml:space="preserve"><value>Hej,\n\ntack för ditt meddelande. Jag är borta från {0} till {1} och är tillbaka {2}. Då hör jag av mig.</value></data>
+  <data name="AbsenceContact" xml:space="preserve"><value>I brådskande fall, kontakta: {0}</value></data>
+  <data name="AbsenceBye" xml:space="preserve"><value>Vänliga hälsningar</value></data>
+  <data name="MeetingTime" xml:space="preserve"><value>Gemensam tid</value></data>
+  <data name="MeetingHint" xml:space="preserve"><value>Alla rader visar samma dag i din tid. Klicka på en kolumn för att se tiden överallt.</value></data>
+  <data name="MeetingHere" xml:space="preserve"><value>Här</value></data>
+  <data name="MeetingHours" xml:space="preserve"><value>Kontorstid</value></data>
+  <data name="MeetingOffice" xml:space="preserve"><value>på kontoret</value></data>
+  <data name="MeetingAwake" xml:space="preserve"><value>vaken</value></data>
+  <data name="MeetingNight" xml:space="preserve"><value>natt</value></data>
+  <data name="MeetingDrop" xml:space="preserve"><value>Ta bort sista</value></data>
+  <data name="MeetingCopy" xml:space="preserve"><value>Kopiera tider</value></data>
+  <data name="SequenceTimed" xml:space="preserve"><value>Föreslå vid en tid…</value></data>
+  <data name="MeetingNoHour" xml:space="preserve"><value>Ingen timme passar alla</value></data>
 </root>

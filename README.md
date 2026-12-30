@@ -218,6 +218,8 @@ Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter
 
 Unter **Einstellungen > Wetter, Kalender > Erinnerungen** kommen auf Wunsch dazu: amtliche **Unwetterwarnungen** des Deutschen Wetterdienstes (nur Deutschland, Stufe wählbar), **Feiertage** aller 16 Bundesländer, **Schulferien** und **Geburtstage**, auch aus einer .vcf-Datei. Ein **Countdown** aus den Mini-Helfern zählt die Tage bis zu einem Datum. GirAncora kann auch Bescheid sagen, wenn Windows für Updates neu starten möchte oder die Sicherungsplatte lange nicht angeschlossen war (Rechtsklick auf das Laufwerk).
 
+**Monatskalender** zeigt den ganzen Monat mit Kalenderwochen, Feiertagen, Terminen und Urlaub; der Pfeil klappt ihn auf eine Woche ein. **Urlaub** zählt Resttage samt Übertrag und halben Tagen, schlägt Brückentage vor, druckt eine Jahresübersicht und schreibt dir den Abwesenheitstext in vierzehn Sprachen, zum Kopieren. **Gemeinsame Zeit** zeigt über mehrere Zeitzonen, wann es für alle passt. Einen Ablauf kannst du dir per Rechtsklick, **Zu einer Uhrzeit vorschlagen** zu einer festen Zeit vorschlagen lassen; gestartet wird er erst, wenn du klickst.
+
 ## Notizzettel
 
 Der Knopf rechts oben am Zettel legt fest, wo er liegt:

@@ -218,6 +218,8 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Ayarlar > Hava, takvim > Hatırlatıcılar** altında isteğe bağlı olarak: Alman meteoroloji servisinin resmî **şiddetli hava uyarıları** (yalnızca Almanya, düzey ayarlanabilir), 16 Alman eyaletinin **resmî tatilleri**, **okul tatilleri** ve .vcf dosyasından da alınabilen **doğum günleri**. Mini araçlardaki **geri sayım** bir tarihe kalan günleri sayar. GirAncora, Windows güncellemeler için yeniden başlamak istediğinde veya yedekleme sürücüsü uzun süredir takılmadığında da haber verebilir (sürücüye sağ tıkla).
 
+**Aylık takvim** tüm ayı hafta numaraları, resmî tatiller, randevular ve izinle gösterir; ok bir haftaya daraltır. **İzin** devreden ve yarım günlerle kalan günleri sayar, köprü günleri önerir, yıllık görünüm yazdırır ve kopyalamanız için ofis dışı metnini on dört dilde yazar. **Ortak saat** farklı saat dilimlerinde herkese uyan zamanı gösterir. Bir diziye sağ tıklayıp **Bir saatte öner** ile belirli bir saatte önerilmesini sağlarsınız; yalnızca tıkladığınızda başlar.
+
 ## Yapışkan notlar
 
 Notun sağ üstündeki düğme nerede duracağını belirler:

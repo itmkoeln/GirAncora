@@ -51,6 +51,9 @@ namespace GirAncora
             CultureInfo.DefaultThreadCurrentUICulture = culture;
         }
 
+        /// <summary>Derselbe Text in einer anderen Sprache, etwa für eine Nachricht an andere.</summary>
+        public static string In(string language, string key) { return (Resources.GetString(key, CultureInfo.GetCultureInfo(language)) ?? key).Replace("\\n", "\n"); }
+
         /// <summary>"\n" im Text ist ein Zeilenumbruch (nicht in \\nas). Er wird ersetzt, bevor etwas eingesetzt wird, sonst träfe es auch Pfade wie C:\neu.</summary>
         public static string T(string key)
         {

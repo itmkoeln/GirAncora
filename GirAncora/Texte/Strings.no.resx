@@ -2121,4 +2121,45 @@
   <data name="PaperSaved" xml:space="preserve"><value>PDF lagret: {0}</value></data>
   <data name="PaperNoPdf" xml:space="preserve"><value>Skriveren «Microsoft Print to PDF» mangler på PC-en. Den kan slås på i Windows-funksjoner; utskrift virker uten.</value></data>
   <data name="TimeStopNow" xml:space="preserve"><value>Stopp ({0})</value></data>
+  <data name="MonthView" xml:space="preserve"><value>Månedskalender</value></data>
+  <data name="MonthBack" xml:space="preserve"><value>Bla bakover</value></data>
+  <data name="MonthOn" xml:space="preserve"><value>Bla fremover</value></data>
+  <data name="MonthFold" xml:space="preserve"><value>Fold sammen til én uke eller fold ut</value></data>
+  <data name="MonthLoading" xml:space="preserve"><value>Laster avtaler…</value></data>
+  <data name="Vacation" xml:space="preserve"><value>Ferie</value></data>
+  <data name="VacationClaim" xml:space="preserve"><value>Rett til</value></data>
+  <data name="VacationCarry" xml:space="preserve"><value>Overført</value></data>
+  <data name="VacationLeft" xml:space="preserve"><value>{0} dager igjen, {1} brukt eller planlagt</value></data>
+  <data name="VacationDays" xml:space="preserve"><value>Dager</value></data>
+  <data name="VacationHalf" xml:space="preserve"><value>halv dag</value></data>
+  <data name="VacationClash" xml:space="preserve"><value>Det er allerede ferie disse dagene.</value></data>
+  <data name="VacationBridges" xml:space="preserve"><value>Inneklemte dager</value></data>
+  <data name="VacationGain" xml:space="preserve"><value>Gir</value></data>
+  <data name="VacationGainText" xml:space="preserve"><value>ta {0}, {1} fri</value></data>
+  <data name="VacationFeast" xml:space="preserve"><value>Helligdag</value></data>
+  <data name="VacationWeekend" xml:space="preserve"><value>Helg</value></data>
+  <data name="VacationWeek" xml:space="preserve"><value>Uke {0}</value></data>
+  <data name="VacationNoState" xml:space="preserve"><value>Helligdager teller først når en tysk delstat er valgt under Innstillinger, Vær og kalender.</value></data>
+  <data name="VacationTake" xml:space="preserve"><value>Legg inn</value></data>
+  <data name="VacationPrint" xml:space="preserve"><value>Årsoversikt…</value></data>
+  <data name="VacationYear" xml:space="preserve"><value>Ferie {0}</value></data>
+  <data name="AbsenceText" xml:space="preserve"><value>Fraværstekst…</value></data>
+  <data name="AbsenceLanguage" xml:space="preserve"><value>Språk</value></data>
+  <data name="AbsenceSecond" xml:space="preserve"><value>Også på</value></data>
+  <data name="AbsenceNone" xml:space="preserve"><value>ikke noe mer</value></data>
+  <data name="AbsenceDeputy" xml:space="preserve"><value>Stedfortreder</value></data>
+  <data name="AbsenceBody" xml:space="preserve"><value>Hei,\n\ntakk for meldingen. Jeg er borte fra {0} til {1} og er tilbake {2}. Da tar jeg kontakt.</value></data>
+  <data name="AbsenceContact" xml:space="preserve"><value>I hastesaker kan du kontakte: {0}</value></data>
+  <data name="AbsenceBye" xml:space="preserve"><value>Vennlig hilsen</value></data>
+  <data name="MeetingTime" xml:space="preserve"><value>Felles tid</value></data>
+  <data name="MeetingHint" xml:space="preserve"><value>Alle rader viser samme dag i din tid. Klikk på en kolonne for å se klokka overalt.</value></data>
+  <data name="MeetingHere" xml:space="preserve"><value>Her</value></data>
+  <data name="MeetingHours" xml:space="preserve"><value>Kontortid</value></data>
+  <data name="MeetingOffice" xml:space="preserve"><value>på kontoret</value></data>
+  <data name="MeetingAwake" xml:space="preserve"><value>våken</value></data>
+  <data name="MeetingNight" xml:space="preserve"><value>natt</value></data>
+  <data name="MeetingDrop" xml:space="preserve"><value>Fjern siste</value></data>
+  <data name="MeetingCopy" xml:space="preserve"><value>Kopier tider</value></data>
+  <data name="SequenceTimed" xml:space="preserve"><value>Foreslå på et tidspunkt…</value></data>
+  <data name="MeetingNoHour" xml:space="preserve"><value>Ingen time passer alle</value></data>
 </root>

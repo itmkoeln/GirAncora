@@ -218,6 +218,8 @@ Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definiç�
 
 Em **Definições > Tempo, calendário > Lembretes** pode acrescentar: **avisos oficiais de mau tempo** do serviço meteorológico alemão (só Alemanha, nível ajustável), **feriados** dos 16 estados alemães, **férias escolares** e **aniversários**, também de um ficheiro .vcf. Uma **contagem decrescente** das mini ferramentas conta os dias até uma data. O GirAncora também avisa quando o Windows quer reiniciar para atualizações ou a unidade de cópia não é ligada há muito (clique direito na unidade).
 
+**Calendário mensal** mostra o mês inteiro com números de semana, feriados, compromissos e férias; a seta recolhe-o a uma semana. **Férias** conta os dias restantes com transitados e meios dias, sugere pontes, imprime uma visão anual e escreve o texto de ausência em catorze línguas, para copiar. **Hora em comum** mostra em vários fusos horários quando serve a todos. Com o botão direito numa sequência, **Sugerir a uma hora** sugere-a a uma hora fixa; só começa quando clicar.
+
 ## Notas autocolantes
 
 O botão no canto superior direito da nota define onde ela fica:

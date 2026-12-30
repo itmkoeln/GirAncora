@@ -2121,4 +2121,45 @@
   <data name="PaperSaved" xml:space="preserve"><value>PDF jespeichert: {0}</value></data>
   <data name="PaperNoPdf" xml:space="preserve"><value>Dä Drucker „Microsoft Print to PDF“ fählt op däm PC. Mer kann en en de Windows-Features aanmaache; Drucke jeiht och ohne.</value></data>
   <data name="TimeStopNow" xml:space="preserve"><value>Stopp ({0})</value></data>
+  <data name="MonthView" xml:space="preserve"><value>Mondskalender</value></data>
+  <data name="MonthBack" xml:space="preserve"><value>Zoröckblädere</value></data>
+  <data name="MonthOn" xml:space="preserve"><value>Wigger blädere</value></data>
+  <data name="MonthFold" xml:space="preserve"><value>Op ein Woch zosammeklappe udder opklappe</value></data>
+  <data name="MonthLoading" xml:space="preserve"><value>Termine wääde jelade…</value></data>
+  <data name="Vacation" xml:space="preserve"><value>Urlaub</value></data>
+  <data name="VacationClaim" xml:space="preserve"><value>Aanspruch</value></data>
+  <data name="VacationCarry" xml:space="preserve"><value>Üvverdrach</value></data>
+  <data name="VacationLeft" xml:space="preserve"><value>Noch {0} Dach üvverich, {1} jenomme udder jeplant</value></data>
+  <data name="VacationDays" xml:space="preserve"><value>Dach</value></data>
+  <data name="VacationHalf" xml:space="preserve"><value>halve Dach</value></data>
+  <data name="VacationClash" xml:space="preserve"><value>För die Dach es ald Urlaub enjedrage.</value></data>
+  <data name="VacationBridges" xml:space="preserve"><value>Bröckedach</value></data>
+  <data name="VacationGain" xml:space="preserve"><value>Bringk</value></data>
+  <data name="VacationGainText" xml:space="preserve"><value>{0} nemme, {1} frei</value></data>
+  <data name="VacationFeast" xml:space="preserve"><value>Fierdach</value></data>
+  <data name="VacationWeekend" xml:space="preserve"><value>Wochenengk</value></data>
+  <data name="VacationWeek" xml:space="preserve"><value>KW {0}</value></data>
+  <data name="VacationNoState" xml:space="preserve"><value>Fierdach zälle eets met, wann unger Enstellunge, Wedder un Kalender e Bundesland jewählt es.</value></data>
+  <data name="VacationTake" xml:space="preserve"><value>Endrare</value></data>
+  <data name="VacationPrint" xml:space="preserve"><value>Johresüvverseech…</value></data>
+  <data name="VacationYear" xml:space="preserve"><value>Urlaub {0}</value></data>
+  <data name="AbsenceText" xml:space="preserve"><value>Affwesenheitstex…</value></data>
+  <data name="AbsenceLanguage" xml:space="preserve"><value>Sproch</value></data>
+  <data name="AbsenceSecond" xml:space="preserve"><value>Dozo op</value></data>
+  <data name="AbsenceNone" xml:space="preserve"><value>nix wigger</value></data>
+  <data name="AbsenceDeputy" xml:space="preserve"><value>Verdredung</value></data>
+  <data name="AbsenceBody" xml:space="preserve"><value>Joden Dach,\n\nvillmols Dank för Ehr Nohreech. Vum {0} bes zom {1} ben ich nit do, av däm {2} ben ich widder do un melde mich.</value></data>
+  <data name="AbsenceContact" xml:space="preserve"><value>Wann et ielisch es, hilf Üch jän: {0}</value></data>
+  <data name="AbsenceBye" xml:space="preserve"><value>Leev Jröß</value></data>
+  <data name="MeetingTime" xml:space="preserve"><value>Jemeinsame Zigg</value></data>
+  <data name="MeetingHint" xml:space="preserve"><value>All Zeile zeije dersellve Dach en dinger Zigg. Klick op en Spalt, öm de Uhrzigg üvverall ze sinn.</value></data>
+  <data name="MeetingHere" xml:space="preserve"><value>He</value></data>
+  <data name="MeetingHours" xml:space="preserve"><value>Bürozigg</value></data>
+  <data name="MeetingOffice" xml:space="preserve"><value>em Büro</value></data>
+  <data name="MeetingAwake" xml:space="preserve"><value>wach</value></data>
+  <data name="MeetingNight" xml:space="preserve"><value>Naach</value></data>
+  <data name="MeetingDrop" xml:space="preserve"><value>Letzte fottnemme</value></data>
+  <data name="MeetingCopy" xml:space="preserve"><value>Zigge kopeere</value></data>
+  <data name="SequenceTimed" xml:space="preserve"><value>Zo ener Uhrzigg vörschlage…</value></data>
+  <data name="MeetingNoHour" xml:space="preserve"><value>Kein Stund pass för all</value></data>
 </root>

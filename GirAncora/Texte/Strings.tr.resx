@@ -2121,4 +2121,45 @@
   <data name="PaperSaved" xml:space="preserve"><value>PDF kaydedildi: {0}</value></data>
   <data name="PaperNoPdf" xml:space="preserve"><value>Bu bilgisayarda “Microsoft Print to PDF” yazıcısı yok. Windows Özellikleri’nden açılabilir; yazdırma onsuz da çalışır.</value></data>
   <data name="TimeStopNow" xml:space="preserve"><value>Durdur ({0})</value></data>
+  <data name="MonthView" xml:space="preserve"><value>Aylık takvim</value></data>
+  <data name="MonthBack" xml:space="preserve"><value>Geri</value></data>
+  <data name="MonthOn" xml:space="preserve"><value>İleri</value></data>
+  <data name="MonthFold" xml:space="preserve"><value>Bir haftaya daralt veya genişlet</value></data>
+  <data name="MonthLoading" xml:space="preserve"><value>Randevular yükleniyor…</value></data>
+  <data name="Vacation" xml:space="preserve"><value>İzin</value></data>
+  <data name="VacationClaim" xml:space="preserve"><value>Hak</value></data>
+  <data name="VacationCarry" xml:space="preserve"><value>Devreden</value></data>
+  <data name="VacationLeft" xml:space="preserve"><value>{0} gün kaldı, {1} gün kullanıldı veya planlandı</value></data>
+  <data name="VacationDays" xml:space="preserve"><value>Gün</value></data>
+  <data name="VacationHalf" xml:space="preserve"><value>yarım gün</value></data>
+  <data name="VacationClash" xml:space="preserve"><value>Bu günlerde zaten izin var.</value></data>
+  <data name="VacationBridges" xml:space="preserve"><value>Köprü günleri</value></data>
+  <data name="VacationGain" xml:space="preserve"><value>Kazanç</value></data>
+  <data name="VacationGainText" xml:space="preserve"><value>{0} al, {1} tatil</value></data>
+  <data name="VacationFeast" xml:space="preserve"><value>Resmî tatil</value></data>
+  <data name="VacationWeekend" xml:space="preserve"><value>Hafta sonu</value></data>
+  <data name="VacationWeek" xml:space="preserve"><value>Hf. {0}</value></data>
+  <data name="VacationNoState" xml:space="preserve"><value>Resmî tatiller ancak Ayarlar, Hava durumu ve takvim altında bir Alman eyaleti seçilince sayılır.</value></data>
+  <data name="VacationTake" xml:space="preserve"><value>Ekle</value></data>
+  <data name="VacationPrint" xml:space="preserve"><value>Yıllık görünüm…</value></data>
+  <data name="VacationYear" xml:space="preserve"><value>İzin {0}</value></data>
+  <data name="AbsenceText" xml:space="preserve"><value>Ofis dışı metni…</value></data>
+  <data name="AbsenceLanguage" xml:space="preserve"><value>Dil</value></data>
+  <data name="AbsenceSecond" xml:space="preserve"><value>Ayrıca</value></data>
+  <data name="AbsenceNone" xml:space="preserve"><value>başka yok</value></data>
+  <data name="AbsenceDeputy" xml:space="preserve"><value>Vekil</value></data>
+  <data name="AbsenceBody" xml:space="preserve"><value>Merhaba,\n\nmesajınız için teşekkür ederim. {0} ile {1} arasında yokum, {2} tarihinde döneceğim ve size yanıt vereceğim.</value></data>
+  <data name="AbsenceContact" xml:space="preserve"><value>Acil durumlarda lütfen şuna başvurun: {0}</value></data>
+  <data name="AbsenceBye" xml:space="preserve"><value>Saygılarımla</value></data>
+  <data name="MeetingTime" xml:space="preserve"><value>Ortak saat</value></data>
+  <data name="MeetingHint" xml:space="preserve"><value>Tüm satırlar aynı günü sizin saatinizle gösterir. Her yerdeki saati görmek için bir sütuna tıklayın.</value></data>
+  <data name="MeetingHere" xml:space="preserve"><value>Burada</value></data>
+  <data name="MeetingHours" xml:space="preserve"><value>Çalışma saatleri</value></data>
+  <data name="MeetingOffice" xml:space="preserve"><value>ofiste</value></data>
+  <data name="MeetingAwake" xml:space="preserve"><value>uyanık</value></data>
+  <data name="MeetingNight" xml:space="preserve"><value>gece</value></data>
+  <data name="MeetingDrop" xml:space="preserve"><value>Sonuncuyu kaldır</value></data>
+  <data name="MeetingCopy" xml:space="preserve"><value>Saatleri kopyala</value></data>
+  <data name="SequenceTimed" xml:space="preserve"><value>Bir saatte öner…</value></data>
+  <data name="MeetingNoHour" xml:space="preserve"><value>Herkese uyan saat yok</value></data>
 </root>

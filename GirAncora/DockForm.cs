@@ -3624,6 +3624,7 @@ namespace GirAncora
                 AddEntry(L.T("PageAgendaMenu"), () => SettingsPageRequested?.Invoke(L.T("PageAgenda")));
             }
             if (item.Kind == ItemKind.Group && item.Children.Count > 0 && !Locks.Closed(item)) AddEntry(L.T("StartAll"), () => StartAll(item.Children, S.SwitchToWindow, item.Name));
+            if (item.Kind == ItemKind.Sequence && !GuestMode.On && Sequences.Contains(item)) AddEntry(L.T("SequenceTimed"), () => EditAutoRules(item));
             if (item.Kind == ItemKind.System && item.Target == SystemActions.RecycleBin) AddEntry(L.T("SysEmptyBin"), () => SystemActions.EmptyRecycleBin(Handle));
             if (isFile) AddEntry(L.T("NewWindow"), () => Activate(item, false, true));
             if (isFile) AddEntry(L.T("RunAsAdmin"), () => Activate(item, true));

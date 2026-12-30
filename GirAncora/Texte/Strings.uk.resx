@@ -2121,4 +2121,45 @@
   <data name="PaperSaved" xml:space="preserve"><value>PDF збережено: {0}</value></data>
   <data name="PaperNoPdf" xml:space="preserve"><value>На цьому ПК немає принтера «Microsoft Print to PDF». Його можна ввімкнути в компонентах Windows; друк працює й без нього.</value></data>
   <data name="TimeStopNow" xml:space="preserve"><value>Зупинити ({0})</value></data>
+  <data name="MonthView" xml:space="preserve"><value>Календар на місяць</value></data>
+  <data name="MonthBack" xml:space="preserve"><value>Назад</value></data>
+  <data name="MonthOn" xml:space="preserve"><value>Далі</value></data>
+  <data name="MonthFold" xml:space="preserve"><value>Згорнути до тижня або розгорнути</value></data>
+  <data name="MonthLoading" xml:space="preserve"><value>Завантаження подій…</value></data>
+  <data name="Vacation" xml:space="preserve"><value>Відпустка</value></data>
+  <data name="VacationClaim" xml:space="preserve"><value>Належить</value></data>
+  <data name="VacationCarry" xml:space="preserve"><value>Перенесено</value></data>
+  <data name="VacationLeft" xml:space="preserve"><value>Лишилося {0} дн., {1} використано або заплановано</value></data>
+  <data name="VacationDays" xml:space="preserve"><value>Дні</value></data>
+  <data name="VacationHalf" xml:space="preserve"><value>пів дня</value></data>
+  <data name="VacationClash" xml:space="preserve"><value>На ці дні вже є відпустка.</value></data>
+  <data name="VacationBridges" xml:space="preserve"><value>Дні-містки</value></data>
+  <data name="VacationGain" xml:space="preserve"><value>Дає</value></data>
+  <data name="VacationGainText" xml:space="preserve"><value>взяти {0}, {1} вільних</value></data>
+  <data name="VacationFeast" xml:space="preserve"><value>Свято</value></data>
+  <data name="VacationWeekend" xml:space="preserve"><value>Вихідні</value></data>
+  <data name="VacationWeek" xml:space="preserve"><value>Тижд. {0}</value></data>
+  <data name="VacationNoState" xml:space="preserve"><value>Свята враховуються лише після вибору німецької землі в Налаштуваннях, Погода й календар.</value></data>
+  <data name="VacationTake" xml:space="preserve"><value>Внести</value></data>
+  <data name="VacationPrint" xml:space="preserve"><value>Огляд року…</value></data>
+  <data name="VacationYear" xml:space="preserve"><value>Відпустка {0}</value></data>
+  <data name="AbsenceText" xml:space="preserve"><value>Текст про відсутність…</value></data>
+  <data name="AbsenceLanguage" xml:space="preserve"><value>Мова</value></data>
+  <data name="AbsenceSecond" xml:space="preserve"><value>Також</value></data>
+  <data name="AbsenceNone" xml:space="preserve"><value>більше нічого</value></data>
+  <data name="AbsenceDeputy" xml:space="preserve"><value>Заступник</value></data>
+  <data name="AbsenceBody" xml:space="preserve"><value>Добрий день!\n\nДякую за повідомлення. Мене не буде з {0} до {1}, повернуся {2} і тоді відповім.</value></data>
+  <data name="AbsenceContact" xml:space="preserve"><value>У термінових випадках звертайтеся: {0}</value></data>
+  <data name="AbsenceBye" xml:space="preserve"><value>З повагою</value></data>
+  <data name="MeetingTime" xml:space="preserve"><value>Спільний час</value></data>
+  <data name="MeetingHint" xml:space="preserve"><value>Усі рядки показують той самий день за вашим часом. Клацніть стовпець, щоб побачити час скрізь.</value></data>
+  <data name="MeetingHere" xml:space="preserve"><value>Тут</value></data>
+  <data name="MeetingHours" xml:space="preserve"><value>Робочі години</value></data>
+  <data name="MeetingOffice" xml:space="preserve"><value>в офісі</value></data>
+  <data name="MeetingAwake" xml:space="preserve"><value>не спить</value></data>
+  <data name="MeetingNight" xml:space="preserve"><value>ніч</value></data>
+  <data name="MeetingDrop" xml:space="preserve"><value>Вилучити останнє</value></data>
+  <data name="MeetingCopy" xml:space="preserve"><value>Копіювати час</value></data>
+  <data name="SequenceTimed" xml:space="preserve"><value>Пропонувати о певній годині…</value></data>
+  <data name="MeetingNoHour" xml:space="preserve"><value>Жодна година не підходить усім</value></data>
 </root>
