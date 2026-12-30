@@ -107,7 +107,7 @@ namespace GirAncora
             if (History.Entries.Count == 0) History.Saved(ConfigStore.Serialize(_config));
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _docks.ShowAll(); };
 
-            _hotkey.Pressed += id => { if (GuestMode.On && (id == TaskKey || id >= LayoutKey)) return; if (id == TaskKey) TaskForm.Open(true); else if (id == MoveKey) WindowPlacer.ToNextMonitor(); else if (id == AsideKey) Helpers.Say(Aside.Put(Native.GetForegroundWindow()), 3); else if (id == PipKey) { if (Pip.Open(Native.GetForegroundWindow()) is string why) Helpers.Say(why, 4); } else if (id >= LayoutKey) { if (id - LayoutKey < Layouts.Active.Count) _docks.AtMouse.ApplyLayout(Layouts.Active[id - LayoutKey]); } else if (id == 1) _docks.Toggle(); else _docks.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
+            _hotkey.Pressed += id => { if (GuestMode.On && (id == TaskKey || id == AsideKey || id == PipKey || id >= LayoutKey)) return; if (id == TaskKey) TaskForm.Open(true); else if (id == MoveKey) WindowPlacer.ToNextMonitor(); else if (id == AsideKey) Helpers.Say(Aside.Put(Native.GetForegroundWindow()), 3); else if (id == PipKey) { if (Pip.Open(Native.GetForegroundWindow()) is string why) Helpers.Say(why, 4); } else if (id >= LayoutKey) { if (id - LayoutKey < Layouts.Active.Count) _docks.AtMouse.ApplyLayout(Layouts.Active[id - LayoutKey]); } else if (id == 1) _docks.Toggle(); else _docks.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
             _switcher = new DockSwitcher(() => _config, _ui, id =>
             {
                 // Bei Docks auf mehreren Monitoren folgen nur die, die auf "automatisch" stehen.

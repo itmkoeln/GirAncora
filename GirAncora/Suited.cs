@@ -31,7 +31,7 @@ namespace GirAncora
     internal static class Suited
     {
         public const string Action = "Suited";
-        private const int Shown = 8, Items1 = 80, Each = 40;
+        private const int Shown = 8, Items1 = 40, Each = 25;
         public static Func<bool> Wanted = () => false;
         private static List<SuitedItem> List => LocalState.Current.SuitedItems;
         private static string KeyOf(DockItem i) { return (i.ExpandedTarget + "|" + i.Arguments).ToLowerInvariant(); }

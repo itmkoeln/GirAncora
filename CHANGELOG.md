@@ -2,6 +2,16 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.67.1 (2026-12-30)
+
+- Neu seit 1.55.4: Mini-Dock am Rand, Regeln und aufgezeichnete Abläufe, Benutzerprofile mit Kennwort und verschlüsselter Sicherung, Fächer beim Schweben, Ziehen aus dem Dock, Fenster beiseitelegen, Bild im Bild, Bildschirmaufnahme als MP4 oder GIF, Ablagefach auf allen PCs, Suche in Dateien. Die Einzelheiten stehen darunter / New since 1.55.4: mini dock at the edge, rules and recorded sequences, user profiles with password and encrypted backup, fan on hover, dragging out of the dock, putting windows aside, picture-in-picture, screen recording as MP4 or GIF, shelf on all PCs, search inside files. Details below
+- Vollständiges Audit des Codes vor der Veröffentlichung / Complete audit of the code before release
+- Behoben: Die Profilverwaltung meldete einen Fehler, wenn man von einem Profil ohne Kennwort aus ein geschütztes auswählte / Fixed: the profile manager reported an error when a protected profile was selected from a profile without a password
+- Behoben: War die Profilliste beschädigt und kam aus der älteren Sicherung, konnte der Schlüssel eines eben geschützten Profils verloren gehen / Fixed: if the profile list was damaged and came from the older backup, the key of a newly protected profile could be lost
+- Behoben: Bricht eine Bildschirmaufnahme ab, etwa weil die Platte voll ist, bleibt das bis dahin Aufgenommene erhalten / Fixed: if a screen recording stops, for example because the disk is full, what was recorded so far is kept
+- Behoben: Bild im Bild blieb beim Vergrößern und nach einem Ausschnitt nicht ganz auf dem Bildschirm / Fixed: picture-in-picture did not stay fully on screen when enlarged or after choosing a section
+- Im Gästemodus sind die Tasten fürs Beiseitelegen und für Bild im Bild aus / In guest mode the keys for putting aside and picture-in-picture are off
+
 ## 1.67.0 (2026-12-30, intern)
 
 - Tempo: Die installierte Version startet etwa 40 % schneller und braucht nur noch rund 30 MB Speicher statt 80; auch die EXE zum Mitnehmen startet mit weniger Rechenzeit / Speed: the installed version starts about 40% faster and needs only about 30 MB of memory instead of 80; the portable EXE also starts with less processor time

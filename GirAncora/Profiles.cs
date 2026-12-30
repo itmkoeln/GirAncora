@@ -438,13 +438,14 @@ namespace GirAncora
             _passwordHint.Text = p.Id.Length == 0 ? L.T("ProfPassNotFirst") : !here ? L.T("ProfPassOpenFirst") + (has ? " " + L.T("ProfPassHas") : "") : has ? L.T("ProfPassHas") : L.T("ProfPassHint");
             _password.Visible = here && p.Id.Length > 0; _noPassword.Visible = _hello.Visible = here && has;
             _password.Text = has ? L.T("ProfPassChange") : L.T("ProfPassSet");
-            _lockRow.Visible = _backupRow.Visible = _backupHint.Visible = has;
+            foreach (Control c in new Control[] { _lockRow, _backupRow, _backupHint }) { c.Visible = has; _open.Parent.Controls.SetChildIndex(c, _open.Parent.Controls.Count - 1); } // beim ersten Einblenden ordnet Windows Forms sonst um
+            _open.Parent.Controls.SetChildIndex(_open, _open.Parent.Controls.Count - 1);
             int time = Array.IndexOf(LockTimes, p.LockMinutes);
             if (time < 0) time = Array.IndexOf(LockTimes, 15);
             _lock.SelectedIndex = time;
             _backupHint.Text = p.BackupFolder == null ? L.T("ProfBackupHint") : L.T("ProfBackupOn", p.BackupFolder);
             _folder.Text = p.BackupFolder == null ? L.T("ProfBackupFolder") : L.T("ProfBackupStop");
-            _hello.Checked = has && Profiles.Current.Secret.HelloSeal != null;
+            _hello.Checked = here && has && Profiles.Current.Secret.HelloSeal != null;
             _loading = false;
         }
 
