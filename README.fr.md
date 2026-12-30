@@ -212,6 +212,8 @@ L’anneau **Interrupteurs** contient **Mode voyage (économise l’énergie)**,
 
 **Numériser** récupère des pages du scanner, plusieurs depuis le chargeur aussi, les redresse, coupe les bords sombres et enregistre dans votre dossier un PDF au texte consultable. **Remplir un PDF** place du texte, des coches, des croix et votre signature sur un PDF et l’enregistre dans un nouveau fichier ; ce n’est pas une signature numérique. **Travaux d’impression** montre les files de toutes les imprimantes et annule les travaux bloqués. **Imprimer le dock** fait de vos docks une affiche avec icônes et raccourcis. Tout reste sur votre PC.
 
+**État des disques** montre avec un feu tricolore l’état de vos disques : température, heures d’utilisation, usure, emplacements défectueux et historique, avec des autotests. Les disques ne répondent qu’aux administrateurs, c’est pourquoi Windows vous demande. Si vous voulez, une tâche Windows vérifie chaque jour et GirAncora avertit si un disque se dégrade. Les valeurs sont lues par le smartctl fourni (smartmontools, GPLv2). **DNS et ping** interroge les entrées DNS d’un serveur de votre choix et montre à quelle vitesse un ordinateur répond.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

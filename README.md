@@ -214,6 +214,8 @@ Im Ring **Schalter** gibt es dafür **Reisemodus (spart Strom)**, **Unter 20 % A
 
 **Scannen** holt Seiten vom Scanner, auch mehrere aus dem Einzug, richtet sie gerade, schneidet dunkle Ränder ab und speichert ein PDF mit durchsuchbarem Text in deinen Ordner. **PDF ausfüllen** setzt Text, Haken, Kreuze und deine Unterschrift auf ein PDF und speichert es als neue Datei; es ist keine digitale Signatur. **Druckaufträge** zeigt die Warteschlangen aller Drucker und bricht hängende Aufträge ab. **Dock drucken** macht aus deinen Docks ein Poster mit Symbolen und Tastenkürzeln. Alles bleibt auf deinem PC.
 
+**Festplatten-Zustand** zeigt mit einer Ampel, wie es deinen Festplatten geht: Temperatur, Betriebsstunden, Abnutzung, defekte Stellen und Verlauf; dazu gibt es Selbsttests. Platten antworten nur Administratoren, deshalb fragt Windows beim Prüfen nach. Auf Wunsch prüft eine Windows-Aufgabe jeden Tag, und GirAncora warnt, wenn eine Platte schlechter wird. Die Werte liest das mitgelieferte smartctl (smartmontools, GPLv2). **DNS und Ping** fragt DNS-Einträge bei einem Server deiner Wahl ab und zeigt, wie schnell ein Rechner antwortet.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

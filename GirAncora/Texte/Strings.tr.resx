@@ -2234,4 +2234,68 @@
   <data name="JobDone" xml:space="preserve"><value>yazdırıldı</value></data>
   <data name="JobWaiting" xml:space="preserve"><value>bekliyor</value></data>
   <data name="PosterKeys" xml:space="preserve"><value>Klavye kısayolları</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Disk durumu</value></data>
+  <data name="DiskTestBad" xml:space="preserve"><value>Son kendi kendine test bir hata buldu.</value></data>
+  <data name="DiskTestGood" xml:space="preserve"><value>Geçti</value></data>
+  <data name="DiskTestStopped" xml:space="preserve"><value>Durduruldu</value></data>
+  <data name="DiskWhyFailed" xml:space="preserve"><value>Disk kendisi yakında bozulacağını bildiriyor.</value></data>
+  <data name="DiskWhyValue" xml:space="preserve"><value>İzin verilen değerin altında: {0}.</value></data>
+  <data name="DiskWhySpare" xml:space="preserve"><value>Yedek bellek tükendi.</value></data>
+  <data name="DiskWhyPending" xml:space="preserve"><value>{0} nokta güvenle okunamıyor. Önemli dosyaları yedekleyin.</value></data>
+  <data name="DiskWhyLost" xml:space="preserve"><value>{0} okuma hatası düzeltilemedi.</value></data>
+  <data name="DiskWhyMoved" xml:space="preserve"><value>{0} bozuk nokta değiştirildi. Sayı artarsa diski değiştirin.</value></data>
+  <data name="DiskWhyUsed" xml:space="preserve"><value>Öngörülen ömrün %{0} kadarı tükendi.</value></data>
+  <data name="DiskWhyHot" xml:space="preserve"><value>Disk çok sıcak.</value></data>
+  <data name="DiskFine" xml:space="preserve"><value>Her şey yolunda.</value></data>
+  <data name="DiskNoData" xml:space="preserve"><value>Bu disk bilgi vermiyor, örneğin USB bellek ya da sanal disk.</value></data>
+  <data name="DiskFailed" xml:space="preserve"><value>Denetim başarısız oldu.</value></data>
+  <data name="DiskSave" xml:space="preserve"><value>Dosyalarınızı hemen yedekleyin.</value></data>
+  <data name="DiskAllFine" xml:space="preserve"><value>{0} sağlam</value></data>
+  <data name="DiskRead" xml:space="preserve"><value>Şimdi denetle</value></data>
+  <data name="DiskShort" xml:space="preserve"><value>Kısa test</value></data>
+  <data name="DiskLong" xml:space="preserve"><value>Uzun test</value></data>
+  <data name="DiskDaily" xml:space="preserve"><value>Her gün denetle, disk kötüleşirse uyar</value></data>
+  <data name="DiskHint" xml:space="preserve"><value>Windows yönetici hakkı ister, çünkü diskler yalnızca böyle bilgi verir. Birlikte gelen smartctl (smartmontools, GPLv2) “Program Files\GirAncora-smartctl” içinde durur. İyi bir sonuç yedeğin yerini tutmaz.</value></data>
+  <data name="DiskMissing" xml:space="preserve"><value>Bu sürümde smartctl yok.</value></data>
+  <data name="DiskStop" xml:space="preserve"><value>Testi durdur</value></data>
+  <data name="DiskWait" xml:space="preserve"><value>Bir dakika, diskler yanıtlıyor …</value></data>
+  <data name="DiskFirst" xml:space="preserve"><value>Henüz denetlenmedi. “Şimdi denetle” disklerinizin durumunu gösterir.</value></data>
+  <data name="DiskWhen" xml:space="preserve"><value>Denetim: {0}</value></data>
+  <data name="DiskLongAsk" xml:space="preserve"><value>Uzun test tüm diski okur ve çoğu zaman saatler sürer. Çalışmaya devam edebilirsiniz. Bilgisayarı kapatırsanız durur. Başlatılsın mı?</value></data>
+  <data name="DiskTestRuns" xml:space="preserve"><value>Test diskin içinde sürüyor. “Şimdi denetle” ilerlemeyi gösterir.</value></data>
+  <data name="DiskNone" xml:space="preserve"><value>Bilgi veren disk bulunamadı.</value></data>
+  <data name="DiskHeat" xml:space="preserve"><value>Sıcaklık</value></data>
+  <data name="DiskHours" xml:space="preserve"><value>Çalışma saati</value></data>
+  <data name="DiskYears" xml:space="preserve"><value>yıl</value></data>
+  <data name="DiskUsed" xml:space="preserve"><value>Yıpranma</value></data>
+  <data name="DiskSpare" xml:space="preserve"><value>Yedek bellek</value></data>
+  <data name="DiskMoved" xml:space="preserve"><value>Değiştirilen nokta</value></data>
+  <data name="DiskTest" xml:space="preserve"><value>Test</value></data>
+  <data name="DiskTestLeft" xml:space="preserve"><value>sürüyor, kalan %{0}</value></data>
+  <data name="DiskSerial" xml:space="preserve"><value>Seri numarası</value></data>
+  <data name="DiskNoHistory" xml:space="preserve"><value>Geçmiş ikinci günden itibaren oluşur.</value></data>
+  <data name="NetProbe" xml:space="preserve"><value>DNS ve ping</value></data>
+  <data name="ProbeHint" xml:space="preserve"><value>Bilgisayar adı, web adresi ya da IP adresi. Ping her saniye yanıt olup olmadığını sorar.</value></data>
+  <data name="ProbeHost" xml:space="preserve"><value>Bilgisayar ya da adres</value></data>
+  <data name="ProbeServer" xml:space="preserve"><value>DNS sunucusu</value></data>
+  <data name="ProbeUsual" xml:space="preserve"><value>Yaygınlar</value></data>
+  <data name="ProbePing" xml:space="preserve"><value>Ping başlat</value></data>
+  <data name="ProbeStop" xml:space="preserve"><value>Durdur</value></data>
+  <data name="ProbeDns" xml:space="preserve"><value>DNS sorgula</value></data>
+  <data name="ProbeKind" xml:space="preserve"><value>Tür</value></data>
+  <data name="ProbeValue" xml:space="preserve"><value>Değer</value></data>
+  <data name="ProbeName" xml:space="preserve"><value>Ad</value></data>
+  <data name="ProbeWrong" xml:space="preserve"><value>Geçerli bir bilgisayar adı değil.</value></data>
+  <data name="ProbeNoServer" xml:space="preserve"><value>DNS sunucusu için bir IP adresi girin.</value></data>
+  <data name="ProbeAsking" xml:space="preserve"><value>{0} soruluyor …</value></data>
+  <data name="ProbeSilent" xml:space="preserve"><value>{0} yanıt vermiyor.</value></data>
+  <data name="ProbeOdd" xml:space="preserve"><value>Yanıt anlaşılamadı.</value></data>
+  <data name="ProbeFound" xml:space="preserve"><value>{1} sunucusundan {2} ms içinde {0} kayıt</value></data>
+  <data name="ProbeUnknown" xml:space="preserve"><value>“{0}” yok.</value></data>
+  <data name="ProbeEmpty" xml:space="preserve"><value>Ad var ama böyle kayıt yok.</value></data>
+  <data name="ProbeRefused" xml:space="preserve"><value>{0} soruyu reddetti (kod {1}).</value></data>
+  <data name="ProbeLooking" xml:space="preserve"><value>{0} aranıyor …</value></data>
+  <data name="ProbeNoPing" xml:space="preserve"><value>yanıt yok; bazı bilgisayarlar ping’e hiç yanıt vermez</value></data>
+  <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (en kısa, ortalama, en uzun)</value></data>
+  <data name="ProbeLost" xml:space="preserve"><value>{1} içinden {0} kayıp</value></data>
 </root>

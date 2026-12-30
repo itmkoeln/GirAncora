@@ -36,6 +36,10 @@ namespace GirAncora
                 return;
             }
 
+            // "--disks auftrag": derselbe Aufruf mit Administratorrechten fragt smartctl und endet wieder
+            if (args.Length > 0 && args[0] == Disks.Order) { Environment.ExitCode = Disks.Run(args.Skip(1).ToArray()); return; }
+            if (args.Length == 1 && args[0] == "--disks-uninstall") { Disks.Uninstall(); return; }
+
             StartClock.Mark("Main");
             string order = Door.FromArguments(args);
             using (var mutex = new Mutex(true, MutexName, out bool isFirst))

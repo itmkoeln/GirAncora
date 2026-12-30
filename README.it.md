@@ -214,6 +214,8 @@ Nell’anello **Interruttori** ci sono **Modalità viaggio (risparmia energia)**
 
 **Scansiona** acquisisce pagine dallo scanner, anche più d’una dall’alimentatore, le raddrizza, taglia i bordi scuri e salva un PDF con testo ricercabile nella tua cartella. **Compila PDF** mette testo, spunte, croci e la tua firma su un PDF e lo salva come nuovo file; non è una firma digitale. **Processi di stampa** mostra le code di tutte le stampanti e annulla i processi bloccati. **Stampa il dock** trasforma i tuoi dock in un poster con icone e scorciatoie. Tutto resta sul tuo PC.
 
+**Stato dei dischi** mostra con un semaforo come stanno i tuoi dischi: temperatura, ore di funzionamento, usura, punti difettosi e cronologia, più gli autotest. I dischi rispondono solo agli amministratori, quindi Windows chiede conferma. Se vuoi, un’attività di Windows controlla ogni giorno e GirAncora avvisa se un disco peggiora. I valori li legge lo smartctl incluso (smartmontools, GPLv2). **DNS e ping** interroga le voci DNS da un server a scelta e mostra quanto velocemente risponde un computer.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

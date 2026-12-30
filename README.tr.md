@@ -214,6 +214,8 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Tara** tarayıcıdan sayfaları alır, besleyiciden birden çoğunu da, düzeltir, koyu kenarları keser ve klasörünüze aranabilir metinli bir PDF kaydeder. **PDF doldur** bir PDF’e metin, onay, çarpı ve imzanızı koyar ve yeni dosya olarak kaydeder; dijital imza değildir. **Yazdırma işleri** tüm yazıcıların kuyruklarını gösterir ve takılan işleri iptal eder. **Dock’u yazdır** dock’larınızdan simgeli ve kısayollu bir poster yapar. Her şey bilgisayarınızda kalır.
 
+**Disk durumu** disklerinizin durumunu trafik ışığıyla gösterir: sıcaklık, çalışma saati, yıpranma, bozuk noktalar ve geçmiş; ayrıca testler vardır. Diskler yalnızca yöneticilere yanıt verir, bu yüzden Windows sorar. İsterseniz bir Windows görevi her gün denetler ve bir disk kötüleşirse GirAncora uyarır. Değerleri birlikte gelen smartctl (smartmontools, GPLv2) okur. **DNS ve ping** seçtiğiniz sunucudan DNS kayıtlarını sorgular ve bir bilgisayarın ne kadar hızlı yanıt verdiğini gösterir.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

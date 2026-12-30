@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.74.0 (2026-12-31, intern)
+
+- Neu: Zustand der Festplatten als Ampel mit Klartext, Verlauf, Selbsttest und täglicher Prüfung auf Wunsch; smartctl ist dabei / New: disk health as a traffic light in plain words, with history, self-test and an optional daily check; smartctl is included
+- Neu: DNS und Ping im Fenster, mit Server deiner Wahl / New: DNS and ping in a window, with a server of your choice
+
 ## 1.73.0 (2026-12-30, intern)
 
 - Neu: Scannen aus dem Dock, mehrere Seiten, gerade gerichtet und beschnitten, als durchsuchbares PDF / New: scan from the dock, several pages, straightened and trimmed, as a searchable PDF

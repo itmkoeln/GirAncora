@@ -42,6 +42,10 @@ jobs:
         shell: pwsh
         run: ./.github/texte-pruefen.ps1
 
+      - name: smartctl holen
+        shell: pwsh
+        run: ./.github/smartctl.ps1 -Ausgabe ausgabe
+
       - name: Solution bauen
         run: dotnet build GirAncora.slnx -c Release
 
@@ -50,7 +54,7 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          New-Item -ItemType Directory ausgabe | Out-Null
+          New-Item -ItemType Directory -Force ausgabe | Out-Null
           foreach ($ziel in @(
               @{ Profil = 'Eigenstaendig-x64';   Rid = 'win-x64';   Name = 'x64' },
               @{ Profil = 'Eigenstaendig-ARM64'; Rid = 'win-arm64'; Name = 'ARM64' },
@@ -68,7 +72,7 @@ jobs:
           # Lizenzhinweise der tatsächlich enthaltenen .NET-Pakete, aus der fertigen EXE gelesen
           $hinweise = "$PWD/ausgabe/THIRD-PARTY-NOTICES.txt"
           Start-Process "ausgabe/GirAncora-$env:VERSION-x64.exe" -ArgumentList '--licenses', "`"$hinweise`"" -Wait
-          foreach ($paket in 'Microsoft.NETCore.App.Runtime.win-x64', 'Microsoft.WindowsDesktop.App.Runtime.win-x64') {
+          foreach ($paket in 'Microsoft.NETCore.App.Runtime.win-x64', 'Microsoft.WindowsDesktop.App.Runtime.win-x64', 'smartctl (smartmontools)') {
             $zeile = Select-String -Path $hinweise -SimpleMatch $paket | Select-Object -First 1
             if (-not $zeile) { throw "Lizenzhinweise für $paket fehlen." }
             Write-Host "Lizenzhinweise enthalten: $($zeile.Line)"
@@ -173,6 +177,7 @@ jobs:
           | GirAncora-$version-ARM64.exe | Portable: ARM |
           | GirAncora-$version-x64-klein.exe | Portable: x64 + [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0) |
           | GirAncora-$version-Richtlinien.zip | Gruppenrichtlinien / Group Policy (ADMX) |
+          | smartmontools-7.5.tar.gz | Quelltext des mitgelieferten smartctl (GPLv2) / source code of the bundled smartctl |
           TEXT
           # ADMX-Vorlage und Anleitung für Administratoren
           cp ADMIN.md ADMIN.en.md Richtlinien/ && (cd Richtlinien && zip -qr "../ausgabe/GirAncora-$version-Richtlinien.zip" .)

@@ -2234,4 +2234,68 @@
   <data name="JobDone" xml:space="preserve"><value>jedruck</value></data>
   <data name="JobWaiting" xml:space="preserve"><value>waadt</value></data>
   <data name="PosterKeys" xml:space="preserve"><value>Tastekürzel</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Fessplatte-Zostand</value></data>
+  <data name="DiskTestBad" xml:space="preserve"><value>Dä letzte Selvstess hät ene Fähler jefunge.</value></data>
+  <data name="DiskTestGood" xml:space="preserve"><value>Joot jejange</value></data>
+  <data name="DiskTestStopped" xml:space="preserve"><value>Avjebroche</value></data>
+  <data name="DiskWhyFailed" xml:space="preserve"><value>De Plaat meldt selver, dat se baal kapott jeiht.</value></data>
+  <data name="DiskWhyValue" xml:space="preserve"><value>Unger däm erlaubte Wäät: {0}.</value></data>
+  <data name="DiskWhySpare" xml:space="preserve"><value>Dä Vörrot aan Ersatzspeicher es op.</value></data>
+  <data name="DiskWhyPending" xml:space="preserve"><value>{0} Stelle kann mer nit secher lese. Dun wichtije Dateie sechere.</value></data>
+  <data name="DiskWhyLost" xml:space="preserve"><value>{0} Lesefähler wore nit ze repareere.</value></data>
+  <data name="DiskWhyMoved" xml:space="preserve"><value>{0} kapodde Stelle sin ersatz. Wääde et mieh, dun de Plaat tuusche.</value></data>
+  <data name="DiskWhyUsed" xml:space="preserve"><value>{0} % vun dä jedaachte Levvensduur sin verbruch.</value></data>
+  <data name="DiskWhyHot" xml:space="preserve"><value>De Plaat es ze wärm.</value></data>
+  <data name="DiskFine" xml:space="preserve"><value>Alles en Odenung.</value></data>
+  <data name="DiskNoData" xml:space="preserve"><value>Die Plaat sät nix, zom Beispill ene USB-Stick udder en virtuelle Plaat.</value></data>
+  <data name="DiskFailed" xml:space="preserve"><value>Dat Prööfe hät nit jeklapp.</value></data>
+  <data name="DiskSave" xml:space="preserve"><value>Dun jetz ding Dateie sechere.</value></data>
+  <data name="DiskAllFine" xml:space="preserve"><value>{0} en Odenung</value></data>
+  <data name="DiskRead" xml:space="preserve"><value>Jetz prööfe</value></data>
+  <data name="DiskShort" xml:space="preserve"><value>Koote Selvstess</value></data>
+  <data name="DiskLong" xml:space="preserve"><value>Lange Selvstess</value></data>
+  <data name="DiskDaily" xml:space="preserve"><value>Jeden Dag prööfe un Bescheid sage, wann en Plaat schlächter weed</value></data>
+  <data name="DiskHint" xml:space="preserve"><value>Windows frööch noh Administratorräächte, bloß domet sage Platte jet. Dat metjelivverte smartctl (smartmontools, GPLv2) litt dohnoh unger „Programme\\GirAncora-smartctl“. E joot Erjebnis ersetz kein Secherung.</value></data>
+  <data name="DiskMissing" xml:space="preserve"><value>En dä Fassung es smartctl nit dren.</value></data>
+  <data name="DiskStop" xml:space="preserve"><value>Selvstess avbreche</value></data>
+  <data name="DiskWait" xml:space="preserve"><value>Ene Momang, de Platte antwoode …</value></data>
+  <data name="DiskFirst" xml:space="preserve"><value>Noch nix jeprööf. „Jetz prööfe“ zeich, wie et dinge Platte jeiht.</value></data>
+  <data name="DiskWhen" xml:space="preserve"><value>Jeprööf am {0}</value></data>
+  <data name="DiskLongAsk" xml:space="preserve"><value>Dä lange Selvstess liss de janze Plaat un duurt off e paar Stund. Do kanns wigger arbeide. Määs do dä PC us, brich hä av. Loss jeiht et?</value></data>
+  <data name="DiskTestRuns" xml:space="preserve"><value>Dä Selvstess läuf en dä Plaat wigger. „Jetz prööfe“ zeich, wie wigg hä es.</value></data>
+  <data name="DiskNone" xml:space="preserve"><value>Kein Plaat jefunge, die jet sät.</value></data>
+  <data name="DiskHeat" xml:space="preserve"><value>Temperatur</value></data>
+  <data name="DiskHours" xml:space="preserve"><value>Bedriebsstunde</value></data>
+  <data name="DiskYears" xml:space="preserve"><value>Johr</value></data>
+  <data name="DiskUsed" xml:space="preserve"><value>Avnotzung</value></data>
+  <data name="DiskSpare" xml:space="preserve"><value>Ersatzspeicher</value></data>
+  <data name="DiskMoved" xml:space="preserve"><value>Ersatzte Stelle</value></data>
+  <data name="DiskTest" xml:space="preserve"><value>Selvstess</value></data>
+  <data name="DiskTestLeft" xml:space="preserve"><value>läuf, noch {0} %</value></data>
+  <data name="DiskSerial" xml:space="preserve"><value>Seriennummer</value></data>
+  <data name="DiskNoHistory" xml:space="preserve"><value>Dä Verlauf fängk am zweite Dag aan.</value></data>
+  <data name="NetProbe" xml:space="preserve"><value>DNS un Ping</value></data>
+  <data name="ProbeHint" xml:space="preserve"><value>Rechnername, Webadress udder IP-Adress. Ping frööch jede Sekund, ov dä Rechner antwoot.</value></data>
+  <data name="ProbeHost" xml:space="preserve"><value>Rechner udder Adress</value></data>
+  <data name="ProbeServer" xml:space="preserve"><value>DNS-Server</value></data>
+  <data name="ProbeUsual" xml:space="preserve"><value>Et Üvvliche</value></data>
+  <data name="ProbePing" xml:space="preserve"><value>Ping aanschmieße</value></data>
+  <data name="ProbeStop" xml:space="preserve"><value>Aanhalde</value></data>
+  <data name="ProbeDns" xml:space="preserve"><value>DNS froge</value></data>
+  <data name="ProbeKind" xml:space="preserve"><value>Zoot</value></data>
+  <data name="ProbeValue" xml:space="preserve"><value>Wäät</value></data>
+  <data name="ProbeName" xml:space="preserve"><value>Name</value></data>
+  <data name="ProbeWrong" xml:space="preserve"><value>Dat es keine jöltije Rechnername.</value></data>
+  <data name="ProbeNoServer" xml:space="preserve"><value>Jevv beim DNS-Server en IP-Adress en.</value></data>
+  <data name="ProbeAsking" xml:space="preserve"><value>Ich froge {0} …</value></data>
+  <data name="ProbeSilent" xml:space="preserve"><value>{0} antwoot nit.</value></data>
+  <data name="ProbeOdd" xml:space="preserve"><value>De Antwoot wor nit ze verstonn.</value></data>
+  <data name="ProbeFound" xml:space="preserve"><value>{0} Endräch vun {1} en {2} ms</value></data>
+  <data name="ProbeUnknown" xml:space="preserve"><value>„{0}“ jitt et nit.</value></data>
+  <data name="ProbeEmpty" xml:space="preserve"><value>Dä Name jitt et, ävver kein esu Endräch.</value></data>
+  <data name="ProbeRefused" xml:space="preserve"><value>{0} hät de Froch avjelehnt (Code {1}).</value></data>
+  <data name="ProbeLooking" xml:space="preserve"><value>Ich söke {0} …</value></data>
+  <data name="ProbeNoPing" xml:space="preserve"><value>kein Antwoot; manche Rechner antwoode nie op Ping</value></data>
+  <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (kööztste, meddlere, längste)</value></data>
+  <data name="ProbeLost" xml:space="preserve"><value>{0} vun {1} verlore</value></data>
 </root>

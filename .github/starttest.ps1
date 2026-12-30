@@ -1248,6 +1248,29 @@ Dockklick 0 -100; [System.Windows.Forms.SendKeys]::SendWait($pdf); Start-Sleep 1
 if ([Test.Maus]::FindWindow([NullString]::Value, ((Text 'de' 'PdfFill') + ': probe.pdf')) -eq [IntPtr]::Zero) { Mangel 'Das PDF geht zum Ausfüllen nicht auf.' } elseif (Ueberall (Text 'de' 'FillNoView')) { Mangel 'Windows zeigt die PDF-Seite nicht an.' } else { Write-Host 'OK: PDF ausfüllen' }
 Beenden
 
+# Festplatten: das mitgelieferte smartctl holt Berichte, die tägliche Aufgabe läuft, Aufräumen lässt nichts zurück
+$smart = "$env:ProgramFiles\GirAncora-smartctl"
+$p = Start-Process $Exe -ArgumentList '--disks', 'read' -Verb RunAs -PassThru; $p.WaitForExit(200000) | Out-Null
+$berichte = @(Get-ChildItem $smart -Filter 'disk-*.json' -ErrorAction Ignore)
+Write-Host "smartctl: Ende $($p.ExitCode), $($berichte.Count) Berichte"
+if ($p.ExitCode -ne 0 -or $berichte.Count -eq 0) { Mangel 'smartctl liefert keine Berichte.' } else { $j = Get-Content $berichte[0].FullName -Raw | ConvertFrom-Json; Write-Host "OK: $($j.device.name) $($j.device.type) $($j.model_name)$($j.scsi_model_name)"; if (-not $j.smartctl) { Mangel 'Der Bericht von smartctl ist unvollständig.' } }
+if ((Get-Acl $smart).Access | Where-Object { $_.IdentityReference -match 'Users|Benutzer' -and "$($_.FileSystemRights)" -match 'Write|Modify|FullControl' }) { Mangel 'Normale Benutzer dürfen im Ordner von smartctl schreiben.' }
+$p = Start-Process $Exe -ArgumentList '--disks', 'test', 'short', '/dev/sda;calc', 'ata' -Verb RunAs -PassThru; $p.WaitForExit(60000) | Out-Null; if ($p.ExitCode -ne 2) { Mangel "Ein falscher Gerätename wird angenommen: $($p.ExitCode)" }
+$p = Start-Process $Exe -ArgumentList '--disks', 'daily' -Verb RunAs -PassThru; $p.WaitForExit(200000) | Out-Null
+$aufgabe = Get-ScheduledTask 'GirAncora Festplatten' -ErrorAction Ignore
+if (-not $aufgabe) { Mangel 'Die tägliche Aufgabe fehlt.' } else {
+  Remove-Item "$smart\disk-*.json"; Start-ScheduledTask 'GirAncora Festplatten'
+  for ($i = 0; $i -lt 60 -and -not (Test-Path "$smart\disk-1.json"); $i++) { Start-Sleep 1 }
+  if (Test-Path "$smart\disk-1.json") { Write-Host 'OK: tägliche Aufgabe' } else { Mangel "Die tägliche Aufgabe schreibt keine Berichte: $((Get-ScheduledTaskInfo 'GirAncora Festplatten').LastTaskResult)" }
+}
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Platten"><Target>DiskHealth</Target></DockItem><DockItem Kind="System" Name="DNS"><Target>NetProbe</Target></DockItem><DockItem Kind="System" Name="Uhr"><Target>Timer</Target></DockItem><DockItem Kind="System" Name="Netz"><Target>Subnet</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Hier | Out-Null
+Dockklick 0 -100; Bild 'platten-1'; InsLog 'platten-1'; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'DiskHealth')) -eq [IntPtr]::Zero) { Mangel 'Das Fenster für die Festplatten geht nicht auf.' }; Zu
+Dockklick 100 0; [System.Windows.Forms.SendKeys]::SendWait('github.com{ENTER}'); Start-Sleep 5; Bild 'platten-2-dns'; InsLog 'platten-2-dns'; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'NetProbe')) -eq [IntPtr]::Zero) { Mangel 'Das Fenster für DNS und Ping geht nicht auf.' }; Zu
+Beenden
+$p = Start-Process $Exe -ArgumentList '--disks-uninstall' -PassThru; $p.WaitForExit(60000) | Out-Null
+if ((Test-Path $smart) -or (Get-ScheduledTask 'GirAncora Festplatten' -ErrorAction Ignore)) { Mangel 'smartctl oder die Aufgabe bleibt beim Entfernen zurück.' } else { Write-Host 'OK: smartctl entfernt' }
+
 # Einstellungen: Übersicht und Vorschau am Dock
 Form '<Design>Flat</Design><IconSize>70</IconSize>'; Menue 5; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'SettingsTitle')))
 Klick (Knopf $w (Text 'de' 'PageOverview')); Start-Sleep 1; Pruefen 'uebersicht-1'; InsLog 'uebersicht-1'

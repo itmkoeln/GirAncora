@@ -2234,4 +2234,68 @@
   <data name="JobDone" xml:space="preserve"><value>afgedrukt</value></data>
   <data name="JobWaiting" xml:space="preserve"><value>wacht</value></data>
   <data name="PosterKeys" xml:space="preserve"><value>Sneltoetsen</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Schijfstatus</value></data>
+  <data name="DiskTestBad" xml:space="preserve"><value>De laatste zelftest vond een fout.</value></data>
+  <data name="DiskTestGood" xml:space="preserve"><value>Geslaagd</value></data>
+  <data name="DiskTestStopped" xml:space="preserve"><value>Afgebroken</value></data>
+  <data name="DiskWhyFailed" xml:space="preserve"><value>De schijf meldt zelf dat ze binnenkort uitvalt.</value></data>
+  <data name="DiskWhyValue" xml:space="preserve"><value>Onder de toegestane waarde: {0}.</value></data>
+  <data name="DiskWhySpare" xml:space="preserve"><value>De voorraad reservegeheugen is op.</value></data>
+  <data name="DiskWhyPending" xml:space="preserve"><value>{0} plekken zijn niet betrouwbaar leesbaar. Maak een back-up van belangrijke bestanden.</value></data>
+  <data name="DiskWhyLost" xml:space="preserve"><value>{0} leesfouten konden niet worden hersteld.</value></data>
+  <data name="DiskWhyMoved" xml:space="preserve"><value>{0} defecte plekken vervangen. Loopt het aantal op, vervang dan de schijf.</value></data>
+  <data name="DiskWhyUsed" xml:space="preserve"><value>{0} % van de verwachte levensduur is verbruikt.</value></data>
+  <data name="DiskWhyHot" xml:space="preserve"><value>De schijf is te warm.</value></data>
+  <data name="DiskFine" xml:space="preserve"><value>Alles in orde.</value></data>
+  <data name="DiskNoData" xml:space="preserve"><value>Deze schijf geeft geen informatie, bijvoorbeeld een USB-stick of een virtuele schijf.</value></data>
+  <data name="DiskFailed" xml:space="preserve"><value>De controle is mislukt.</value></data>
+  <data name="DiskSave" xml:space="preserve"><value>Maak nu een back-up van je bestanden.</value></data>
+  <data name="DiskAllFine" xml:space="preserve"><value>{0} in orde</value></data>
+  <data name="DiskRead" xml:space="preserve"><value>Nu controleren</value></data>
+  <data name="DiskShort" xml:space="preserve"><value>Korte zelftest</value></data>
+  <data name="DiskLong" xml:space="preserve"><value>Lange zelftest</value></data>
+  <data name="DiskDaily" xml:space="preserve"><value>Elke dag controleren en waarschuwen als een schijf slechter wordt</value></data>
+  <data name="DiskHint" xml:space="preserve"><value>Windows vraagt om beheerdersrechten, want alleen dan geven schijven informatie. De meegeleverde smartctl (smartmontools, GPLv2) staat daarna in ‘Program Files\\GirAncora-smartctl’. Een goed resultaat vervangt geen back-up.</value></data>
+  <data name="DiskMissing" xml:space="preserve"><value>Deze versie bevat geen smartctl.</value></data>
+  <data name="DiskStop" xml:space="preserve"><value>Zelftest afbreken</value></data>
+  <data name="DiskWait" xml:space="preserve"><value>Een moment, de schijven antwoorden …</value></data>
+  <data name="DiskFirst" xml:space="preserve"><value>Nog niets gecontroleerd. ‘Nu controleren’ laat zien hoe het met je schijven gaat.</value></data>
+  <data name="DiskWhen" xml:space="preserve"><value>Gecontroleerd op {0}</value></data>
+  <data name="DiskLongAsk" xml:space="preserve"><value>De lange zelftest leest de hele schijf en duurt vaak uren. Je kunt doorwerken. Zet je de pc uit, dan stopt hij. Starten?</value></data>
+  <data name="DiskTestRuns" xml:space="preserve"><value>De zelftest loopt door in de schijf. ‘Nu controleren’ toont de voortgang.</value></data>
+  <data name="DiskNone" xml:space="preserve"><value>Geen schijf gevonden die informatie geeft.</value></data>
+  <data name="DiskHeat" xml:space="preserve"><value>Temperatuur</value></data>
+  <data name="DiskHours" xml:space="preserve"><value>Bedrijfsuren</value></data>
+  <data name="DiskYears" xml:space="preserve"><value>jaar</value></data>
+  <data name="DiskUsed" xml:space="preserve"><value>Slijtage</value></data>
+  <data name="DiskSpare" xml:space="preserve"><value>Reservegeheugen</value></data>
+  <data name="DiskMoved" xml:space="preserve"><value>Vervangen plekken</value></data>
+  <data name="DiskTest" xml:space="preserve"><value>Zelftest</value></data>
+  <data name="DiskTestLeft" xml:space="preserve"><value>loopt, nog {0} %</value></data>
+  <data name="DiskSerial" xml:space="preserve"><value>Serienummer</value></data>
+  <data name="DiskNoHistory" xml:space="preserve"><value>Het verloop begint vanaf de tweede dag.</value></data>
+  <data name="NetProbe" xml:space="preserve"><value>DNS en ping</value></data>
+  <data name="ProbeHint" xml:space="preserve"><value>Computernaam, webadres of IP-adres. Ping vraagt elke seconde of de computer antwoordt.</value></data>
+  <data name="ProbeHost" xml:space="preserve"><value>Computer of adres</value></data>
+  <data name="ProbeServer" xml:space="preserve"><value>DNS-server</value></data>
+  <data name="ProbeUsual" xml:space="preserve"><value>Gangbare</value></data>
+  <data name="ProbePing" xml:space="preserve"><value>Ping starten</value></data>
+  <data name="ProbeStop" xml:space="preserve"><value>Stoppen</value></data>
+  <data name="ProbeDns" xml:space="preserve"><value>DNS opvragen</value></data>
+  <data name="ProbeKind" xml:space="preserve"><value>Type</value></data>
+  <data name="ProbeValue" xml:space="preserve"><value>Waarde</value></data>
+  <data name="ProbeName" xml:space="preserve"><value>Naam</value></data>
+  <data name="ProbeWrong" xml:space="preserve"><value>Dat is geen geldige computernaam.</value></data>
+  <data name="ProbeNoServer" xml:space="preserve"><value>Vul bij de DNS-server een IP-adres in.</value></data>
+  <data name="ProbeAsking" xml:space="preserve"><value>Vraag aan {0} …</value></data>
+  <data name="ProbeSilent" xml:space="preserve"><value>{0} antwoordt niet.</value></data>
+  <data name="ProbeOdd" xml:space="preserve"><value>Het antwoord was onbegrijpelijk.</value></data>
+  <data name="ProbeFound" xml:space="preserve"><value>{0} vermeldingen van {1} in {2} ms</value></data>
+  <data name="ProbeUnknown" xml:space="preserve"><value>‘{0}’ bestaat niet.</value></data>
+  <data name="ProbeEmpty" xml:space="preserve"><value>De naam bestaat, maar zonder zulke vermeldingen.</value></data>
+  <data name="ProbeRefused" xml:space="preserve"><value>{0} weigerde de vraag (code {1}).</value></data>
+  <data name="ProbeLooking" xml:space="preserve"><value>Zoeken naar {0} …</value></data>
+  <data name="ProbeNoPing" xml:space="preserve"><value>geen antwoord; sommige computers antwoorden nooit op ping</value></data>
+  <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (kortste, gemiddelde, langste)</value></data>
+  <data name="ProbeLost" xml:space="preserve"><value>{0} van {1} verloren</value></data>
 </root>

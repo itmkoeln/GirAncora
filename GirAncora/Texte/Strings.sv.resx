@@ -2234,4 +2234,68 @@
   <data name="JobDone" xml:space="preserve"><value>utskriven</value></data>
   <data name="JobWaiting" xml:space="preserve"><value>väntar</value></data>
   <data name="PosterKeys" xml:space="preserve"><value>Kortkommandon</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Diskhälsa</value></data>
+  <data name="DiskTestBad" xml:space="preserve"><value>Senaste självtestet hittade ett fel.</value></data>
+  <data name="DiskTestGood" xml:space="preserve"><value>Godkänt</value></data>
+  <data name="DiskTestStopped" xml:space="preserve"><value>Avbrutet</value></data>
+  <data name="DiskWhyFailed" xml:space="preserve"><value>Disken rapporterar själv att den snart går sönder.</value></data>
+  <data name="DiskWhyValue" xml:space="preserve"><value>Under tillåtet värde: {0}.</value></data>
+  <data name="DiskWhySpare" xml:space="preserve"><value>Reservminnet är slut.</value></data>
+  <data name="DiskWhyPending" xml:space="preserve"><value>{0} ställen går inte att läsa säkert. Säkerhetskopiera viktiga filer.</value></data>
+  <data name="DiskWhyLost" xml:space="preserve"><value>{0} läsfel kunde inte rättas.</value></data>
+  <data name="DiskWhyMoved" xml:space="preserve"><value>{0} trasiga ställen har ersatts. Om antalet ökar, byt disk.</value></data>
+  <data name="DiskWhyUsed" xml:space="preserve"><value>{0} % av den beräknade livslängden är förbrukad.</value></data>
+  <data name="DiskWhyHot" xml:space="preserve"><value>Disken är för varm.</value></data>
+  <data name="DiskFine" xml:space="preserve"><value>Allt är i ordning.</value></data>
+  <data name="DiskNoData" xml:space="preserve"><value>Disken lämnar inga uppgifter, till exempel ett USB-minne eller en virtuell disk.</value></data>
+  <data name="DiskFailed" xml:space="preserve"><value>Kontrollen misslyckades.</value></data>
+  <data name="DiskSave" xml:space="preserve"><value>Säkerhetskopiera dina filer nu.</value></data>
+  <data name="DiskAllFine" xml:space="preserve"><value>{0} i ordning</value></data>
+  <data name="DiskRead" xml:space="preserve"><value>Kontrollera nu</value></data>
+  <data name="DiskShort" xml:space="preserve"><value>Kort självtest</value></data>
+  <data name="DiskLong" xml:space="preserve"><value>Långt självtest</value></data>
+  <data name="DiskDaily" xml:space="preserve"><value>Kontrollera varje dag och varna om en disk blir sämre</value></data>
+  <data name="DiskHint" xml:space="preserve"><value>Windows frågar efter administratörsrättigheter, för bara då lämnar diskar uppgifter. Medföljande smartctl (smartmontools, GPLv2) ligger sedan i ”Program\\GirAncora-smartctl”. Ett bra resultat ersätter inte en säkerhetskopia.</value></data>
+  <data name="DiskMissing" xml:space="preserve"><value>Den här versionen innehåller inte smartctl.</value></data>
+  <data name="DiskStop" xml:space="preserve"><value>Avbryt självtest</value></data>
+  <data name="DiskWait" xml:space="preserve"><value>Ett ögonblick, diskarna svarar …</value></data>
+  <data name="DiskFirst" xml:space="preserve"><value>Inget kontrollerat ännu. ”Kontrollera nu” visar hur dina diskar mår.</value></data>
+  <data name="DiskWhen" xml:space="preserve"><value>Kontrollerad {0}</value></data>
+  <data name="DiskLongAsk" xml:space="preserve"><value>Det långa självtestet läser hela disken och tar ofta flera timmar. Du kan arbeta vidare. Stänger du av datorn avbryts det. Starta?</value></data>
+  <data name="DiskTestRuns" xml:space="preserve"><value>Självtestet fortsätter i disken. ”Kontrollera nu” visar läget.</value></data>
+  <data name="DiskNone" xml:space="preserve"><value>Ingen disk hittades som lämnar uppgifter.</value></data>
+  <data name="DiskHeat" xml:space="preserve"><value>Temperatur</value></data>
+  <data name="DiskHours" xml:space="preserve"><value>Drifttimmar</value></data>
+  <data name="DiskYears" xml:space="preserve"><value>år</value></data>
+  <data name="DiskUsed" xml:space="preserve"><value>Slitage</value></data>
+  <data name="DiskSpare" xml:space="preserve"><value>Reservminne</value></data>
+  <data name="DiskMoved" xml:space="preserve"><value>Ersatta ställen</value></data>
+  <data name="DiskTest" xml:space="preserve"><value>Självtest</value></data>
+  <data name="DiskTestLeft" xml:space="preserve"><value>pågår, {0} % kvar</value></data>
+  <data name="DiskSerial" xml:space="preserve"><value>Serienummer</value></data>
+  <data name="DiskNoHistory" xml:space="preserve"><value>Historiken börjar från andra dagen.</value></data>
+  <data name="NetProbe" xml:space="preserve"><value>DNS och ping</value></data>
+  <data name="ProbeHint" xml:space="preserve"><value>Datornamn, webbadress eller IP-adress. Ping frågar varje sekund om datorn svarar.</value></data>
+  <data name="ProbeHost" xml:space="preserve"><value>Dator eller adress</value></data>
+  <data name="ProbeServer" xml:space="preserve"><value>DNS-server</value></data>
+  <data name="ProbeUsual" xml:space="preserve"><value>Vanliga</value></data>
+  <data name="ProbePing" xml:space="preserve"><value>Starta ping</value></data>
+  <data name="ProbeStop" xml:space="preserve"><value>Stoppa</value></data>
+  <data name="ProbeDns" xml:space="preserve"><value>Fråga DNS</value></data>
+  <data name="ProbeKind" xml:space="preserve"><value>Typ</value></data>
+  <data name="ProbeValue" xml:space="preserve"><value>Värde</value></data>
+  <data name="ProbeName" xml:space="preserve"><value>Namn</value></data>
+  <data name="ProbeWrong" xml:space="preserve"><value>Det är inget giltigt datornamn.</value></data>
+  <data name="ProbeNoServer" xml:space="preserve"><value>Ange en IP-adress för DNS-servern.</value></data>
+  <data name="ProbeAsking" xml:space="preserve"><value>Frågar {0} …</value></data>
+  <data name="ProbeSilent" xml:space="preserve"><value>{0} svarar inte.</value></data>
+  <data name="ProbeOdd" xml:space="preserve"><value>Svaret gick inte att förstå.</value></data>
+  <data name="ProbeFound" xml:space="preserve"><value>{0} poster från {1} på {2} ms</value></data>
+  <data name="ProbeUnknown" xml:space="preserve"><value>”{0}” finns inte.</value></data>
+  <data name="ProbeEmpty" xml:space="preserve"><value>Namnet finns, men inga sådana poster.</value></data>
+  <data name="ProbeRefused" xml:space="preserve"><value>{0} avvisade frågan (kod {1}).</value></data>
+  <data name="ProbeLooking" xml:space="preserve"><value>Söker {0} …</value></data>
+  <data name="ProbeNoPing" xml:space="preserve"><value>inget svar; vissa datorer svarar aldrig på ping</value></data>
+  <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (kortast, medel, längst)</value></data>
+  <data name="ProbeLost" xml:space="preserve"><value>{0} av {1} förlorade</value></data>
 </root>

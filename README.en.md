@@ -214,6 +214,8 @@ The **Switches** ring has **Travel mode (saves power)**, **Save below 20% batter
 
 **Scan** fetches pages from the scanner, several from the feeder too, straightens them, cuts off dark edges and saves a PDF with searchable text to your folder. **Fill in PDF** places text, check marks, crosses and your signature on a PDF and saves it as a new file; it is not a digital signature. **Print jobs** shows the queues of all printers and cancels stuck jobs. **Print dock** turns your docks into a poster with icons and keyboard shortcuts. Everything stays on your PC.
 
+**Disk health** shows with a traffic light how your disks are doing: temperature, hours of use, wear, bad spots and history, plus self-tests. Disks only answer administrators, so Windows asks you when checking. If you like, a Windows task checks every day and GirAncora warns when a disk gets worse. The values are read by the included smartctl (smartmontools, GPLv2). **DNS and ping** queries DNS records from a server of your choice and shows how fast a computer answers.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

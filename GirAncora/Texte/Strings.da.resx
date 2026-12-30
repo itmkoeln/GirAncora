@@ -2234,4 +2234,68 @@
   <data name="JobDone" xml:space="preserve"><value>udskrevet</value></data>
   <data name="JobWaiting" xml:space="preserve"><value>venter</value></data>
   <data name="PosterKeys" xml:space="preserve"><value>Genvejstaster</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Disktilstand</value></data>
+  <data name="DiskTestBad" xml:space="preserve"><value>Den seneste selvtest fandt en fejl.</value></data>
+  <data name="DiskTestGood" xml:space="preserve"><value>Bestået</value></data>
+  <data name="DiskTestStopped" xml:space="preserve"><value>Afbrudt</value></data>
+  <data name="DiskWhyFailed" xml:space="preserve"><value>Disken melder selv, at den snart svigter.</value></data>
+  <data name="DiskWhyValue" xml:space="preserve"><value>Under den tilladte værdi: {0}.</value></data>
+  <data name="DiskWhySpare" xml:space="preserve"><value>Reservehukommelsen er brugt op.</value></data>
+  <data name="DiskWhyPending" xml:space="preserve"><value>{0} steder kan ikke læses sikkert. Sikkerhedskopiér vigtige filer.</value></data>
+  <data name="DiskWhyLost" xml:space="preserve"><value>{0} læsefejl kunne ikke rettes.</value></data>
+  <data name="DiskWhyMoved" xml:space="preserve"><value>{0} defekte steder er erstattet. Stiger tallet, så skift disken.</value></data>
+  <data name="DiskWhyUsed" xml:space="preserve"><value>{0} % af den forventede levetid er brugt.</value></data>
+  <data name="DiskWhyHot" xml:space="preserve"><value>Disken er for varm.</value></data>
+  <data name="DiskFine" xml:space="preserve"><value>Alt er i orden.</value></data>
+  <data name="DiskNoData" xml:space="preserve"><value>Disken giver ingen oplysninger, for eksempel et USB-stik eller en virtuel disk.</value></data>
+  <data name="DiskFailed" xml:space="preserve"><value>Kontrollen mislykkedes.</value></data>
+  <data name="DiskSave" xml:space="preserve"><value>Sikkerhedskopiér dine filer nu.</value></data>
+  <data name="DiskAllFine" xml:space="preserve"><value>{0} i orden</value></data>
+  <data name="DiskRead" xml:space="preserve"><value>Tjek nu</value></data>
+  <data name="DiskShort" xml:space="preserve"><value>Kort selvtest</value></data>
+  <data name="DiskLong" xml:space="preserve"><value>Lang selvtest</value></data>
+  <data name="DiskDaily" xml:space="preserve"><value>Tjek hver dag og advar, hvis en disk bliver dårligere</value></data>
+  <data name="DiskHint" xml:space="preserve"><value>Windows beder om administratorrettigheder, for kun sådan giver diske oplysninger. Det medfølgende smartctl (smartmontools, GPLv2) ligger derefter i “Programmer\\GirAncora-smartctl”. Et godt resultat erstatter ikke en sikkerhedskopi.</value></data>
+  <data name="DiskMissing" xml:space="preserve"><value>Denne version indeholder ikke smartctl.</value></data>
+  <data name="DiskStop" xml:space="preserve"><value>Afbryd selvtest</value></data>
+  <data name="DiskWait" xml:space="preserve"><value>Et øjeblik, diskene svarer …</value></data>
+  <data name="DiskFirst" xml:space="preserve"><value>Intet tjekket endnu. “Tjek nu” viser, hvordan dine diske har det.</value></data>
+  <data name="DiskWhen" xml:space="preserve"><value>Tjekket {0}</value></data>
+  <data name="DiskLongAsk" xml:space="preserve"><value>Den lange selvtest læser hele disken og tager ofte flere timer. Du kan arbejde videre. Slukker du pc’en, afbrydes den. Start?</value></data>
+  <data name="DiskTestRuns" xml:space="preserve"><value>Selvtesten fortsætter i disken. “Tjek nu” viser status.</value></data>
+  <data name="DiskNone" xml:space="preserve"><value>Ingen disk fundet, der giver oplysninger.</value></data>
+  <data name="DiskHeat" xml:space="preserve"><value>Temperatur</value></data>
+  <data name="DiskHours" xml:space="preserve"><value>Driftstimer</value></data>
+  <data name="DiskYears" xml:space="preserve"><value>år</value></data>
+  <data name="DiskUsed" xml:space="preserve"><value>Slid</value></data>
+  <data name="DiskSpare" xml:space="preserve"><value>Reservehukommelse</value></data>
+  <data name="DiskMoved" xml:space="preserve"><value>Erstattede steder</value></data>
+  <data name="DiskTest" xml:space="preserve"><value>Selvtest</value></data>
+  <data name="DiskTestLeft" xml:space="preserve"><value>kører, {0} % tilbage</value></data>
+  <data name="DiskSerial" xml:space="preserve"><value>Serienummer</value></data>
+  <data name="DiskNoHistory" xml:space="preserve"><value>Historikken begynder fra dag to.</value></data>
+  <data name="NetProbe" xml:space="preserve"><value>DNS og ping</value></data>
+  <data name="ProbeHint" xml:space="preserve"><value>Computernavn, webadresse eller IP-adresse. Ping spørger hvert sekund, om computeren svarer.</value></data>
+  <data name="ProbeHost" xml:space="preserve"><value>Computer eller adresse</value></data>
+  <data name="ProbeServer" xml:space="preserve"><value>DNS-server</value></data>
+  <data name="ProbeUsual" xml:space="preserve"><value>Almindelige</value></data>
+  <data name="ProbePing" xml:space="preserve"><value>Start ping</value></data>
+  <data name="ProbeStop" xml:space="preserve"><value>Stop</value></data>
+  <data name="ProbeDns" xml:space="preserve"><value>Spørg DNS</value></data>
+  <data name="ProbeKind" xml:space="preserve"><value>Type</value></data>
+  <data name="ProbeValue" xml:space="preserve"><value>Værdi</value></data>
+  <data name="ProbeName" xml:space="preserve"><value>Navn</value></data>
+  <data name="ProbeWrong" xml:space="preserve"><value>Det er ikke et gyldigt computernavn.</value></data>
+  <data name="ProbeNoServer" xml:space="preserve"><value>Angiv en IP-adresse for DNS-serveren.</value></data>
+  <data name="ProbeAsking" xml:space="preserve"><value>Spørger {0} …</value></data>
+  <data name="ProbeSilent" xml:space="preserve"><value>{0} svarer ikke.</value></data>
+  <data name="ProbeOdd" xml:space="preserve"><value>Svaret kunne ikke forstås.</value></data>
+  <data name="ProbeFound" xml:space="preserve"><value>{0} poster fra {1} på {2} ms</value></data>
+  <data name="ProbeUnknown" xml:space="preserve"><value>“{0}” findes ikke.</value></data>
+  <data name="ProbeEmpty" xml:space="preserve"><value>Navnet findes, men ingen sådanne poster.</value></data>
+  <data name="ProbeRefused" xml:space="preserve"><value>{0} afviste spørgsmålet (kode {1}).</value></data>
+  <data name="ProbeLooking" xml:space="preserve"><value>Søger efter {0} …</value></data>
+  <data name="ProbeNoPing" xml:space="preserve"><value>intet svar; nogle computere svarer aldrig på ping</value></data>
+  <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (korteste, middel, længste)</value></data>
+  <data name="ProbeLost" xml:space="preserve"><value>{0} af {1} tabt</value></data>
 </root>

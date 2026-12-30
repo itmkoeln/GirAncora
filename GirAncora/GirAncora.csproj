@@ -10,7 +10,7 @@
     <ApplicationIcon>GirAncora.ico</ApplicationIcon>
     <AssemblyName>GirAncora</AssemblyName>
     <RootNamespace>GirAncora</RootNamespace>
-    <Version>1.73.0</Version>
+    <Version>1.74.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>GirAncora</Product>
@@ -47,6 +47,10 @@
     <EmbeddedResource Include="..\README.tr.md" LogicalName="Readme/tr" WithCulture="false" />
     <EmbeddedResource Include="Orte.txt.gz" LogicalName="Orte.txt.gz" />
     <EmbeddedResource Include="Emojis.txt.gz" LogicalName="Emojis.txt.gz" />
+    <!-- smartctl holt der Release-Bau mit geprüfter Prüfsumme (.github/smartctl.ps1); ohne die Datei fehlt nur das Prüfen der Festplatten -->
+    <EmbeddedResource Include="..\smartctl\smartctl.exe" LogicalName="smartctl.exe" Condition="Exists('..\smartctl\smartctl.exe')" />
+    <EmbeddedResource Include="..\smartctl\COPYING" LogicalName="COPYING.txt" Condition="Exists('..\smartctl\COPYING')" />
+    <EmbeddedResource Include="..\smartctl\COPYING" LogicalName="Lizenzen/5-smartctl (smartmontools) - GPLv2" Condition="Exists('..\smartctl\COPYING')" />
     <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::UtcNow.ToString(`yyyy.MM.dd`))" />
     <EmbeddedResource Update="Texte\Strings*.resx" LogicalName="GirAncora.%(Filename).resources" />
     <EmbeddedResource Include="..\LICENSE.txt" LogicalName="Lizenzen/1-GirAncora" />

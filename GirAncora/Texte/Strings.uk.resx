@@ -2234,4 +2234,68 @@
   <data name="JobDone" xml:space="preserve"><value>надруковано</value></data>
   <data name="JobWaiting" xml:space="preserve"><value>очікує</value></data>
   <data name="PosterKeys" xml:space="preserve"><value>Комбінації клавіш</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Стан дисків</value></data>
+  <data name="DiskTestBad" xml:space="preserve"><value>Останній самотест виявив помилку.</value></data>
+  <data name="DiskTestGood" xml:space="preserve"><value>Пройдено</value></data>
+  <data name="DiskTestStopped" xml:space="preserve"><value>Перервано</value></data>
+  <data name="DiskWhyFailed" xml:space="preserve"><value>Диск сам повідомляє про близьку відмову.</value></data>
+  <data name="DiskWhyValue" xml:space="preserve"><value>Нижче дозволеного значення: {0}.</value></data>
+  <data name="DiskWhySpare" xml:space="preserve"><value>Запас резервної пам’яті вичерпано.</value></data>
+  <data name="DiskWhyPending" xml:space="preserve"><value>{0} місць не читаються надійно. Збережіть копію важливих файлів.</value></data>
+  <data name="DiskWhyLost" xml:space="preserve"><value>{0} помилок читання не вдалося виправити.</value></data>
+  <data name="DiskWhyMoved" xml:space="preserve"><value>Замінено {0} пошкоджених місць. Якщо число зростає, замініть диск.</value></data>
+  <data name="DiskWhyUsed" xml:space="preserve"><value>Використано {0} % очікуваного ресурсу.</value></data>
+  <data name="DiskWhyHot" xml:space="preserve"><value>Диск занадто гарячий.</value></data>
+  <data name="DiskFine" xml:space="preserve"><value>Усе гаразд.</value></data>
+  <data name="DiskNoData" xml:space="preserve"><value>Цей диск не дає відомостей, наприклад USB-накопичувач або віртуальний диск.</value></data>
+  <data name="DiskFailed" xml:space="preserve"><value>Перевірка не вдалася.</value></data>
+  <data name="DiskSave" xml:space="preserve"><value>Збережіть копію своїх файлів зараз.</value></data>
+  <data name="DiskAllFine" xml:space="preserve"><value>{0} справні</value></data>
+  <data name="DiskRead" xml:space="preserve"><value>Перевірити зараз</value></data>
+  <data name="DiskShort" xml:space="preserve"><value>Короткий самотест</value></data>
+  <data name="DiskLong" xml:space="preserve"><value>Довгий самотест</value></data>
+  <data name="DiskDaily" xml:space="preserve"><value>Перевіряти щодня й попереджати, якщо стан диска погіршиться</value></data>
+  <data name="DiskHint" xml:space="preserve"><value>Windows запитує права адміністратора, бо лише з ними диски дають відомості. Доданий smartctl (smartmontools, GPLv2) потім лежить у «Program Files\\GirAncora-smartctl». Добрий результат не замінює резервної копії.</value></data>
+  <data name="DiskMissing" xml:space="preserve"><value>Ця версія не містить smartctl.</value></data>
+  <data name="DiskStop" xml:space="preserve"><value>Перервати самотест</value></data>
+  <data name="DiskWait" xml:space="preserve"><value>Хвилинку, диски відповідають …</value></data>
+  <data name="DiskFirst" xml:space="preserve"><value>Ще нічого не перевірено. «Перевірити зараз» покаже стан ваших дисків.</value></data>
+  <data name="DiskWhen" xml:space="preserve"><value>Перевірено {0}</value></data>
+  <data name="DiskLongAsk" xml:space="preserve"><value>Довгий самотест читає весь диск і часто триває кілька годин. Можна працювати далі. Якщо вимкнути ПК, він перерветься. Почати?</value></data>
+  <data name="DiskTestRuns" xml:space="preserve"><value>Самотест триває в самому диску. «Перевірити зараз» покаже стан.</value></data>
+  <data name="DiskNone" xml:space="preserve"><value>Не знайдено диска, який дає відомості.</value></data>
+  <data name="DiskHeat" xml:space="preserve"><value>Температура</value></data>
+  <data name="DiskHours" xml:space="preserve"><value>Години роботи</value></data>
+  <data name="DiskYears" xml:space="preserve"><value>роки</value></data>
+  <data name="DiskUsed" xml:space="preserve"><value>Зношення</value></data>
+  <data name="DiskSpare" xml:space="preserve"><value>Резервна пам’ять</value></data>
+  <data name="DiskMoved" xml:space="preserve"><value>Замінені місця</value></data>
+  <data name="DiskTest" xml:space="preserve"><value>Самотест</value></data>
+  <data name="DiskTestLeft" xml:space="preserve"><value>триває, лишилося {0} %</value></data>
+  <data name="DiskSerial" xml:space="preserve"><value>Серійний номер</value></data>
+  <data name="DiskNoHistory" xml:space="preserve"><value>Історія з’явиться з другого дня.</value></data>
+  <data name="NetProbe" xml:space="preserve"><value>DNS і ping</value></data>
+  <data name="ProbeHint" xml:space="preserve"><value>Ім’я комп’ютера, вебадреса або IP-адреса. Ping щосекунди питає, чи відповідає комп’ютер.</value></data>
+  <data name="ProbeHost" xml:space="preserve"><value>Комп’ютер або адреса</value></data>
+  <data name="ProbeServer" xml:space="preserve"><value>DNS-сервер</value></data>
+  <data name="ProbeUsual" xml:space="preserve"><value>Звичайні</value></data>
+  <data name="ProbePing" xml:space="preserve"><value>Запустити ping</value></data>
+  <data name="ProbeStop" xml:space="preserve"><value>Зупинити</value></data>
+  <data name="ProbeDns" xml:space="preserve"><value>Запитати DNS</value></data>
+  <data name="ProbeKind" xml:space="preserve"><value>Тип</value></data>
+  <data name="ProbeValue" xml:space="preserve"><value>Значення</value></data>
+  <data name="ProbeName" xml:space="preserve"><value>Назва</value></data>
+  <data name="ProbeWrong" xml:space="preserve"><value>Це не дійсне ім’я комп’ютера.</value></data>
+  <data name="ProbeNoServer" xml:space="preserve"><value>Введіть IP-адресу DNS-сервера.</value></data>
+  <data name="ProbeAsking" xml:space="preserve"><value>Запитую {0} …</value></data>
+  <data name="ProbeSilent" xml:space="preserve"><value>{0} не відповідає.</value></data>
+  <data name="ProbeOdd" xml:space="preserve"><value>Відповідь незрозуміла.</value></data>
+  <data name="ProbeFound" xml:space="preserve"><value>Записів: {0} від {1} за {2} мс</value></data>
+  <data name="ProbeUnknown" xml:space="preserve"><value>«{0}» не існує.</value></data>
+  <data name="ProbeEmpty" xml:space="preserve"><value>Ім’я існує, але таких записів немає.</value></data>
+  <data name="ProbeRefused" xml:space="preserve"><value>{0} відхилив запит (код {1}).</value></data>
+  <data name="ProbeLooking" xml:space="preserve"><value>Шукаю {0} …</value></data>
+  <data name="ProbeNoPing" xml:space="preserve"><value>немає відповіді; деякі комп’ютери ніколи не відповідають на ping</value></data>
+  <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} мс (найменше, середнє, найбільше)</value></data>
+  <data name="ProbeLost" xml:space="preserve"><value>втрачено {0} з {1}</value></data>
 </root>

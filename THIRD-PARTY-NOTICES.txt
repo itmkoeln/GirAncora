@@ -1,5 +1,14 @@
 GirAncora contains no third-party source code and no NuGet packages.
 
+The separate program smartctl 7.5 from smartmontools, https://www.smartmontools.org,
+is included unchanged as smartctl.exe. Copyright (C) 2002-2025 Bruce Allen,
+Christian Franke and others. It is free software under the GNU General Public
+License, version 2 or later (full text: "smartctl (smartmontools) - GPLv2"). It
+comes WITHOUT ANY WARRANTY. GirAncora starts it as its own process and reads its
+output; it is not linked with GirAncora. The complete corresponding source code,
+smartmontools-7.5.tar.gz, is attached to every GirAncora release that contains
+it: https://github.com/itmkoeln/GirAncora-Releases/releases
+
 Place names (Orte.txt.gz) are derived from GeoNames, https://www.geonames.org,
 licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
 Changes: reduced to places with 5000 or more inhabitants, coordinates rounded.

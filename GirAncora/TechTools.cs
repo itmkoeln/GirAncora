@@ -21,9 +21,13 @@ namespace GirAncora
     /// <summary>Ringe für Technik und Entwicklung: GitHub, Windows-Dienste, Netzwerk, belegte Ports, WSL, Docker und Git.</summary>
     internal static class TechTools
     {
-        public const string GitHub = "GitHub", Services = "Services", Network = "NetInfo", Ports = "Ports", Wsl = "Wsl", Docker = "Docker", Git = "GitStatus";
+        public const string GitHub = "GitHub", Services = "Services", Network = "NetInfo", Ports = "Ports", Wsl = "Wsl", Docker = "Docker", Git = "GitStatus", NetProbe = "NetProbe";
         internal static readonly Gadget[] Gadgets =
         {
+            new Gadget { Action = Disks.Action, Feature = Features.Tech, Name = () => L.T("DiskHealth"), Rgb = 0x2F7D5B, Group = 4, Open = () => MiniForm.Open<DiskForm>(), Live = Disks.Live,
+                Draw = (g, pen, brush) => { g.DrawRectangle(pen, -20, -27, 40, 54); g.DrawEllipse(pen, -13, -21, 26, 26); g.FillEllipse(brush, -3, -11, 6, 6); g.DrawLines(pen, new[] { P(-14, 17), P(-6, 17), P(-2, 11), P(3, 22), P(6, 17), P(14, 17) }); } },
+            new Gadget { Action = NetProbe, Feature = Features.Tech, Name = () => L.T("NetProbe"), Rgb = 0x3566B8, Group = 4, Open = () => MiniForm.Open<NetProbeForm>(),
+                Draw = (g, pen, brush) => { g.FillEllipse(brush, -26, -6, 12, 12); g.DrawArc(pen, -30, -14, 28, 28, -55, 110); g.DrawArc(pen, -34, -22, 44, 44, -50, 100); g.DrawRectangle(pen, 14, -14, 14, 28); g.DrawLine(pen, 18, -7, 24, -7); } },
             new Gadget { Action = GitHub, Feature = Features.Tech, Name = () => L.T("GitHub"), Rgb = 0x3C4450, Group = 4, Ring = GitHubRing.Read, Empty = () => L.T("GitHubEmpty"), Setup = GitHubRing.Setup, Ready = () => ToolBox.Lines(GitHub).Count > 0,
                 Draw = (g, pen, brush) => { g.DrawLine(pen, -16, -14, -16, 14); g.DrawEllipse(pen, -22, -26, 12, 12); g.DrawEllipse(pen, -22, 14, 12, 12); g.DrawEllipse(pen, 10, -18, 12, 12); g.DrawBezier(pen, 16, -6, 16, 8, -4, 4, -15, 12); } },
             new Gadget { Action = Services, Feature = Features.Tech, Name = () => L.T("Services"), Rgb = 0x5A6678, Group = 4, Ring = ServiceList.Read, Setup = ServiceList.Setup, Ready = () => ToolBox.Lines(Services).Count > 0,

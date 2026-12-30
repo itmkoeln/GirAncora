@@ -2234,4 +2234,68 @@
   <data name="JobDone" xml:space="preserve"><value>wydrukowane</value></data>
   <data name="JobWaiting" xml:space="preserve"><value>czeka</value></data>
   <data name="PosterKeys" xml:space="preserve"><value>Skróty klawiszowe</value></data>
+  <data name="DiskHealth" xml:space="preserve"><value>Stan dysków</value></data>
+  <data name="DiskTestBad" xml:space="preserve"><value>Ostatni autotest wykrył błąd.</value></data>
+  <data name="DiskTestGood" xml:space="preserve"><value>Zaliczony</value></data>
+  <data name="DiskTestStopped" xml:space="preserve"><value>Przerwany</value></data>
+  <data name="DiskWhyFailed" xml:space="preserve"><value>Dysk sam zgłasza zbliżającą się awarię.</value></data>
+  <data name="DiskWhyValue" xml:space="preserve"><value>Poniżej dozwolonej wartości: {0}.</value></data>
+  <data name="DiskWhySpare" xml:space="preserve"><value>Zapas pamięci zastępczej jest wyczerpany.</value></data>
+  <data name="DiskWhyPending" xml:space="preserve"><value>{0} miejsc nie da się pewnie odczytać. Zrób kopię ważnych plików.</value></data>
+  <data name="DiskWhyLost" xml:space="preserve"><value>{0} błędów odczytu nie udało się naprawić.</value></data>
+  <data name="DiskWhyMoved" xml:space="preserve"><value>Zastąpiono {0} uszkodzonych miejsc. Jeśli liczba rośnie, wymień dysk.</value></data>
+  <data name="DiskWhyUsed" xml:space="preserve"><value>Zużyto {0} % przewidywanej żywotności.</value></data>
+  <data name="DiskWhyHot" xml:space="preserve"><value>Dysk jest za ciepły.</value></data>
+  <data name="DiskFine" xml:space="preserve"><value>Wszystko w porządku.</value></data>
+  <data name="DiskNoData" xml:space="preserve"><value>Ten dysk nie podaje danych, na przykład pendrive lub dysk wirtualny.</value></data>
+  <data name="DiskFailed" xml:space="preserve"><value>Sprawdzanie nie powiodło się.</value></data>
+  <data name="DiskSave" xml:space="preserve"><value>Zrób teraz kopię swoich plików.</value></data>
+  <data name="DiskAllFine" xml:space="preserve"><value>{0} w porządku</value></data>
+  <data name="DiskRead" xml:space="preserve"><value>Sprawdź teraz</value></data>
+  <data name="DiskShort" xml:space="preserve"><value>Krótki autotest</value></data>
+  <data name="DiskLong" xml:space="preserve"><value>Długi autotest</value></data>
+  <data name="DiskDaily" xml:space="preserve"><value>Sprawdzaj codziennie i ostrzegaj, gdy dysk się pogorszy</value></data>
+  <data name="DiskHint" xml:space="preserve"><value>Windows pyta o uprawnienia administratora, bo tylko z nimi dyski podają dane. Dołączony smartctl (smartmontools, GPLv2) leży potem w „Program Files\\GirAncora-smartctl”. Dobry wynik nie zastępuje kopii zapasowej.</value></data>
+  <data name="DiskMissing" xml:space="preserve"><value>Ta wersja nie zawiera smartctl.</value></data>
+  <data name="DiskStop" xml:space="preserve"><value>Przerwij autotest</value></data>
+  <data name="DiskWait" xml:space="preserve"><value>Chwileczkę, dyski odpowiadają …</value></data>
+  <data name="DiskFirst" xml:space="preserve"><value>Jeszcze nic nie sprawdzono. „Sprawdź teraz” pokaże stan dysków.</value></data>
+  <data name="DiskWhen" xml:space="preserve"><value>Sprawdzono {0}</value></data>
+  <data name="DiskLongAsk" xml:space="preserve"><value>Długi autotest czyta cały dysk i często trwa kilka godzin. Możesz dalej pracować. Wyłączenie komputera go przerwie. Rozpocząć?</value></data>
+  <data name="DiskTestRuns" xml:space="preserve"><value>Autotest trwa dalej w dysku. „Sprawdź teraz” pokazuje postęp.</value></data>
+  <data name="DiskNone" xml:space="preserve"><value>Nie znaleziono dysku, który podaje dane.</value></data>
+  <data name="DiskHeat" xml:space="preserve"><value>Temperatura</value></data>
+  <data name="DiskHours" xml:space="preserve"><value>Godziny pracy</value></data>
+  <data name="DiskYears" xml:space="preserve"><value>lat</value></data>
+  <data name="DiskUsed" xml:space="preserve"><value>Zużycie</value></data>
+  <data name="DiskSpare" xml:space="preserve"><value>Pamięć zapasowa</value></data>
+  <data name="DiskMoved" xml:space="preserve"><value>Zastąpione miejsca</value></data>
+  <data name="DiskTest" xml:space="preserve"><value>Autotest</value></data>
+  <data name="DiskTestLeft" xml:space="preserve"><value>trwa, zostało {0} %</value></data>
+  <data name="DiskSerial" xml:space="preserve"><value>Numer seryjny</value></data>
+  <data name="DiskNoHistory" xml:space="preserve"><value>Historia powstaje od drugiego dnia.</value></data>
+  <data name="NetProbe" xml:space="preserve"><value>DNS i ping</value></data>
+  <data name="ProbeHint" xml:space="preserve"><value>Nazwa komputera, adres WWW lub IP. Ping co sekundę pyta, czy komputer odpowiada.</value></data>
+  <data name="ProbeHost" xml:space="preserve"><value>Komputer lub adres</value></data>
+  <data name="ProbeServer" xml:space="preserve"><value>Serwer DNS</value></data>
+  <data name="ProbeUsual" xml:space="preserve"><value>Typowe</value></data>
+  <data name="ProbePing" xml:space="preserve"><value>Uruchom ping</value></data>
+  <data name="ProbeStop" xml:space="preserve"><value>Zatrzymaj</value></data>
+  <data name="ProbeDns" xml:space="preserve"><value>Zapytaj DNS</value></data>
+  <data name="ProbeKind" xml:space="preserve"><value>Typ</value></data>
+  <data name="ProbeValue" xml:space="preserve"><value>Wartość</value></data>
+  <data name="ProbeName" xml:space="preserve"><value>Nazwa</value></data>
+  <data name="ProbeWrong" xml:space="preserve"><value>To nie jest prawidłowa nazwa komputera.</value></data>
+  <data name="ProbeNoServer" xml:space="preserve"><value>Podaj adres IP serwera DNS.</value></data>
+  <data name="ProbeAsking" xml:space="preserve"><value>Pytam {0} …</value></data>
+  <data name="ProbeSilent" xml:space="preserve"><value>{0} nie odpowiada.</value></data>
+  <data name="ProbeOdd" xml:space="preserve"><value>Odpowiedź była niezrozumiała.</value></data>
+  <data name="ProbeFound" xml:space="preserve"><value>Wpisy: {0} z {1} w {2} ms</value></data>
+  <data name="ProbeUnknown" xml:space="preserve"><value>„{0}” nie istnieje.</value></data>
+  <data name="ProbeEmpty" xml:space="preserve"><value>Nazwa istnieje, ale nie ma takich wpisów.</value></data>
+  <data name="ProbeRefused" xml:space="preserve"><value>{0} odrzucił pytanie (kod {1}).</value></data>
+  <data name="ProbeLooking" xml:space="preserve"><value>Szukam {0} …</value></data>
+  <data name="ProbeNoPing" xml:space="preserve"><value>brak odpowiedzi; niektóre komputery nigdy nie odpowiadają na ping</value></data>
+  <data name="ProbeTimes" xml:space="preserve"><value>{0} / {1} / {2} ms (najkrótszy, średni, najdłuższy)</value></data>
+  <data name="ProbeLost" xml:space="preserve"><value>{0} z {1} utracono</value></data>
 </root>

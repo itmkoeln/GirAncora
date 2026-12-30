@@ -214,6 +214,8 @@ No anel **Interruptores** há **Modo de viagem (poupa energia)**, **Poupar abaix
 
 **Digitalizar** obtém páginas do digitalizador, também várias do alimentador, endireita-as, corta margens escuras e guarda na sua pasta um PDF com texto pesquisável. **Preencher PDF** coloca texto, vistos, cruzes e a sua assinatura num PDF e guarda-o como novo ficheiro; não é uma assinatura digital. **Trabalhos de impressão** mostra as filas de todas as impressoras e cancela trabalhos presos. **Imprimir o dock** faz das suas docks um cartaz com ícones e atalhos. Tudo fica no seu PC.
 
+**Estado dos discos** mostra com um semáforo como estão os seus discos: temperatura, horas de uso, desgaste, pontos defeituosos e histórico, além de autotestes. Os discos só respondem a administradores, por isso o Windows pergunta. Se quiser, uma tarefa do Windows verifica todos os dias e o GirAncora avisa se um disco piorar. Os valores são lidos pelo smartctl incluído (smartmontools, GPLv2). **DNS e ping** consulta entradas DNS num servidor à sua escolha e mostra a rapidez com que um computador responde.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.
