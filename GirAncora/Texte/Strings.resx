@@ -1954,7 +1954,7 @@
   <data name="UploadSend" xml:space="preserve"><value>Submit</value></data>
   <data name="UploadSending" xml:space="preserve"><value>Sending …</value></data>
   <data name="UploadDone" xml:space="preserve"><value>Thank you! The design has arrived and will be reviewed.</value></data>
-  <data name="UploadOffline" xml:space="preserve"><value>The website cannot be reached right now. Nothing was submitted; with “Save…” you can pass the design on as a file.</value></data>
+  <data name="UploadOffline" xml:space="preserve"><value>The website cannot be reached right now. Nothing was submitted; with “Save as file…” you can pass the design on as a file.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Many designs came from here just now. Please try again in an hour.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Exactly this design is already there.</value></data>
   <data name="TopicFan" xml:space="preserve"><value>Fan and dragging</value></data>

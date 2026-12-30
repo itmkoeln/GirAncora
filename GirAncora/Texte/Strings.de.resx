@@ -1954,7 +1954,7 @@
   <data name="UploadSend" xml:space="preserve"><value>Einreichen</value></data>
   <data name="UploadSending" xml:space="preserve"><value>Wird gesendet …</value></data>
   <data name="UploadDone" xml:space="preserve"><value>Danke! Das Design ist angekommen und wird angesehen.</value></data>
-  <data name="UploadOffline" xml:space="preserve"><value>Die Webseite ist gerade nicht erreichbar. Es wurde nichts eingereicht; mit „Speichern…“ kannst du das Design als Datei weitergeben.</value></data>
+  <data name="UploadOffline" xml:space="preserve"><value>Die Webseite ist gerade nicht erreichbar. Es wurde nichts eingereicht; mit „Als Datei speichern…“ kannst du das Design als Datei weitergeben.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Von hier kamen gerade viele Designs. Bitte versuch es in einer Stunde noch einmal.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Genau dieses Design liegt dort schon.</value></data>
   <data name="TopicFan" xml:space="preserve"><value>Fächer und Ziehen</value></data>
