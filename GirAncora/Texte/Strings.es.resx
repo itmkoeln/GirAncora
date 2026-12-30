@@ -2004,4 +2004,47 @@
   <data name="NewYearShow" xml:space="preserve"><value>Nochevieja: cuenta atrás en la última hora, fuegos artificiales a medianoche</value></data>
   <data name="NewYearTest" xml:space="preserve"><value>Ver los fuegos</value></data>
   <data name="NewYearWish" xml:space="preserve"><value>¡Feliz año {0}!</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Captura de pantalla</value></data>
+  <data name="SnapFile" xml:space="preserve"><value>Captura</value></data>
+  <data name="SnapAreaHint" xml:space="preserve"><value>Arrastra un área, Esc cancela</value></data>
+  <data name="SnapLong" xml:space="preserve"><value>Ventana larga con desplazamiento</value></data>
+  <data name="SnapLongHint" xml:space="preserve"><value>GirAncora recorre la ventana y une las imágenes. Mientras tanto no muevas nada, Esc lo detiene. No funciona en todos los programas.</value></data>
+  <data name="SnapNow" xml:space="preserve"><value>Sin retardo</value></data>
+  <data name="SnapDelay" xml:space="preserve"><value>En {0} segundos</value></data>
+  <data name="SnapDelayName" xml:space="preserve"><value>Retardo</value></data>
+  <data name="SnapTake" xml:space="preserve"><value>Capturar</value></data>
+  <data name="SnapHint" xml:space="preserve"><value>{0} elige un área al momento. Con retardo, los menús abiertos quedan en la imagen.</value></data>
+  <data name="SnapFailed" xml:space="preserve"><value>No se pudo capturar</value></data>
+  <data name="SnapCopied" xml:space="preserve"><value>Copiado al portapapeles</value></data>
+  <data name="SnapNotCopied" xml:space="preserve"><value>El portapapeles está ocupado</value></data>
+  <data name="SnapEdit" xml:space="preserve"><value>Editar</value></data>
+  <data name="SnapEditTitle" xml:space="preserve"><value>Editar imagen</value></data>
+  <data name="SnapSave" xml:space="preserve"><value>Guardar</value></data>
+  <data name="SnapPin" xml:space="preserve"><value>Fijar</value></data>
+  <data name="SnapPinHint" xml:space="preserve"><value>Imagen fijada: arrastra para moverla, la rueda cambia el tamaño, Esc cierra</value></data>
+  <data name="SnapSaved" xml:space="preserve"><value>Guardado en Imágenes: {0}</value></data>
+  <data name="SnapNotSaved" xml:space="preserve"><value>No se pudo guardar la imagen</value></data>
+  <data name="SnapCopy" xml:space="preserve"><value>Copiar</value></data>
+  <data name="SnapArrow" xml:space="preserve"><value>Flecha</value></data>
+  <data name="SnapFrame" xml:space="preserve"><value>Marco</value></data>
+  <data name="SnapPen" xml:space="preserve"><value>Lápiz</value></data>
+  <data name="SnapMarker" xml:space="preserve"><value>Marcador</value></data>
+  <data name="SnapText" xml:space="preserve"><value>Texto</value></data>
+  <data name="SnapNumber" xml:space="preserve"><value>Número</value></data>
+  <data name="SnapPixel" xml:space="preserve"><value>Pixelar</value></data>
+  <data name="SnapBlack" xml:space="preserve"><value>Tachar</value></data>
+  <data name="SnapCrop" xml:space="preserve"><value>Recortar</value></data>
+  <data name="SnapColor" xml:space="preserve"><value>Color</value></data>
+  <data name="SnapThinner" xml:space="preserve"><value>Más fino</value></data>
+  <data name="SnapThicker" xml:space="preserve"><value>Más grueso</value></data>
+  <data name="SnapUndo" xml:space="preserve"><value>Deshacer</value></data>
+  <data name="SnapChosen" xml:space="preserve"><value>seleccionado</value></data>
+  <data name="SnapEditHint" xml:space="preserve"><value>Para contraseñas, mejor tachar que pixelar. Al copiar y guardar todo queda fijo.</value></data>
+  <data name="SnapDiscard" xml:space="preserve"><value>¿Descartar los cambios?</value></data>
+  <data name="ReadQr" xml:space="preserve"><value>Código QR de la pantalla</value></data>
+  <data name="ReadQrHint" xml:space="preserve"><value>Arrastra un área alrededor del código QR, Esc cancela</value></data>
+  <data name="ReadQrNone" xml:space="preserve"><value>No se encontró ningún código QR. Funciona mejor con algo de margen o más grande.</value></data>
+  <data name="ReadQrLink" xml:space="preserve"><value>Lleva a: {0}</value></data>
+  <data name="ReadQrMore" xml:space="preserve"><value>{0} códigos en el área, se muestra el primero</value></data>
+  <data name="ReadQrOpen" xml:space="preserve"><value>Abrir enlace</value></data>
 </root>

@@ -19,7 +19,7 @@ namespace GirAncora
         private readonly System.Windows.Forms.Timer _screens = new System.Windows.Forms.Timer { Interval = 1200 };
         private readonly IconLoader _icons;
         private readonly NotifyIcon _tray;
-        private const int TaskKey = 1000, MoveKey = 1001, AsideKey = 1002, PipKey = 1003, LayoutKey = 1100;
+        private const int TaskKey = 1000, MoveKey = 1001, AsideKey = 1002, PipKey = 1003, SnapKey = 1004, LayoutKey = 1100;
         private string _monitorsBefore;
         private readonly HotkeyWindow _hotkey = new HotkeyWindow();
         private readonly SynchronizationContext _ui;
@@ -107,7 +107,7 @@ namespace GirAncora
             if (History.Entries.Count == 0) History.Saved(ConfigStore.Serialize(_config));
             _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) _docks.ShowAll(); };
 
-            _hotkey.Pressed += id => { if (GuestMode.On && (id == TaskKey || id == AsideKey || id == PipKey || id >= LayoutKey)) return; if (id == TaskKey) TaskForm.Open(true); else if (id == MoveKey) WindowPlacer.ToNextMonitor(); else if (id == AsideKey) Helpers.Say(Aside.Put(Native.GetForegroundWindow()), 3); else if (id == PipKey) { if (Pip.Open(Native.GetForegroundWindow()) is string why) Helpers.Say(why, 4); } else if (id >= LayoutKey) { if (id - LayoutKey < Layouts.Active.Count) _docks.AtMouse.ApplyLayout(Layouts.Active[id - LayoutKey]); } else if (id == 1) _docks.Toggle(); else _docks.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
+            _hotkey.Pressed += id => { if (GuestMode.On && (id == TaskKey || id == AsideKey || id == PipKey || id == SnapKey || id >= LayoutKey)) return; if (id == TaskKey) TaskForm.Open(true); else if (id == SnapKey) Snapshot.Quick(); else if (id == MoveKey) WindowPlacer.ToNextMonitor(); else if (id == AsideKey) Helpers.Say(Aside.Put(Native.GetForegroundWindow()), 3); else if (id == PipKey) { if (Pip.Open(Native.GetForegroundWindow()) is string why) Helpers.Say(why, 4); } else if (id >= LayoutKey) { if (id - LayoutKey < Layouts.Active.Count) _docks.AtMouse.ApplyLayout(Layouts.Active[id - LayoutKey]); } else if (id == 1) _docks.Toggle(); else _docks.ToggleDock(id == 2 ? "" : _config.Pages.ElementAtOrDefault(id - 3)?.Id ?? ""); };
             _switcher = new DockSwitcher(() => _config, _ui, id =>
             {
                 // Bei Docks auf mehreren Monitoren folgen nur die, die auf "automatisch" stehen.
@@ -293,7 +293,7 @@ namespace GirAncora
                 if (!Register(i + 1, keys[i])) // 1 = öffnen, ab 2 = die Docks der Reihe nach
                     _tray.ShowBalloonTip(8000, L.T("HotkeyTakenTitle"), L.T("HotkeyTaken", keys[i].ToString()), ToolTipIcon.Warning);
             if (TaskStore.Allowed) RegisterExtra(TaskKey, DockAction.NewTask);
-            if (Features.On(Features.Helpers)) { RegisterExtra(AsideKey, DockAction.PutAside); RegisterExtra(PipKey, DockAction.PictureInPicture); }
+            if (Features.On(Features.Helpers)) { RegisterExtra(AsideKey, DockAction.PutAside); RegisterExtra(PipKey, DockAction.PictureInPicture); RegisterExtra(SnapKey, DockAction.Snapshot); }
             if (Screen.AllScreens.Length > 1) RegisterExtra(MoveKey, DockAction.NextMonitor);
             for (int i = 0; i < Layouts.Active.Count; i++)
                 if (!Register(LayoutKey + i, Layouts.Active[i].Shortcut))

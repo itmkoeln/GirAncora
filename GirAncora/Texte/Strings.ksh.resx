@@ -2004,4 +2004,47 @@
   <data name="NewYearShow" xml:space="preserve"><value>Silvester: Countdown en de letzte Stund, Füürwerk öm Meddernaach</value></data>
   <data name="NewYearTest" xml:space="preserve"><value>Füürwerk aanluere</value></data>
   <data name="NewYearWish" xml:space="preserve"><value>E joot neu Johr {0}!</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Beldscherm-Foto</value></data>
+  <data name="SnapFile" xml:space="preserve"><value>Foto</value></data>
+  <data name="SnapAreaHint" xml:space="preserve"><value>Trick e Stöck op, Esc brich av</value></data>
+  <data name="SnapLong" xml:space="preserve"><value>Lang Finster met Rolle</value></data>
+  <data name="SnapLongHint" xml:space="preserve"><value>GirAncora blädert et Finster durch un setz de Belder zosamme. Bes dohin nix bewäje, Esc hürt op. Klapp nit en jedem Projramm.</value></data>
+  <data name="SnapNow" xml:space="preserve"><value>Ohne Waade</value></data>
+  <data name="SnapDelay" xml:space="preserve"><value>En {0} Sekunde</value></data>
+  <data name="SnapDelayName" xml:space="preserve"><value>Waadezigg</value></data>
+  <data name="SnapTake" xml:space="preserve"><value>Opnemme</value></data>
+  <data name="SnapHint" xml:space="preserve"><value>{0} wählt tirek e Stöck us. Met Waadezigg blieve offe Menüs em Beld.</value></data>
+  <data name="SnapFailed" xml:space="preserve"><value>Dat leet sich nit opnemme</value></data>
+  <data name="SnapCopied" xml:space="preserve"><value>Litt en der Zwescheavlaach</value></data>
+  <data name="SnapNotCopied" xml:space="preserve"><value>De Zwescheavlaach es jrad belaat</value></data>
+  <data name="SnapEdit" xml:space="preserve"><value>Bearbeide</value></data>
+  <data name="SnapEditTitle" xml:space="preserve"><value>Beld bearbeide</value></data>
+  <data name="SnapSave" xml:space="preserve"><value>Speichere</value></data>
+  <data name="SnapPin" xml:space="preserve"><value>Aanhefte</value></data>
+  <data name="SnapPinHint" xml:space="preserve"><value>Aanjeheff Beld: trecke verschiev, Musrädche ändert de Jröße, Esc mäht zo</value></data>
+  <data name="SnapSaved" xml:space="preserve"><value>Jespeichert unger Belder: {0}</value></data>
+  <data name="SnapNotSaved" xml:space="preserve"><value>Dat Beld leet sich nit speichere</value></data>
+  <data name="SnapCopy" xml:space="preserve"><value>Kopeere</value></data>
+  <data name="SnapArrow" xml:space="preserve"><value>Piel</value></data>
+  <data name="SnapFrame" xml:space="preserve"><value>Rahme</value></data>
+  <data name="SnapPen" xml:space="preserve"><value>Steff</value></data>
+  <data name="SnapMarker" xml:space="preserve"><value>Marker</value></data>
+  <data name="SnapText" xml:space="preserve"><value>Tex</value></data>
+  <data name="SnapNumber" xml:space="preserve"><value>Nummer</value></data>
+  <data name="SnapPixel" xml:space="preserve"><value>Verpixele</value></data>
+  <data name="SnapBlack" xml:space="preserve"><value>Schwatz maache</value></data>
+  <data name="SnapCrop" xml:space="preserve"><value>Zoschnigge</value></data>
+  <data name="SnapColor" xml:space="preserve"><value>Färv</value></data>
+  <data name="SnapThinner" xml:space="preserve"><value>Dönner</value></data>
+  <data name="SnapThicker" xml:space="preserve"><value>Decker</value></data>
+  <data name="SnapUndo" xml:space="preserve"><value>Zoröck</value></data>
+  <data name="SnapChosen" xml:space="preserve"><value>usjewählt</value></data>
+  <data name="SnapEditHint" xml:space="preserve"><value>För Kennwööder leever schwatz maache wie verpixele. Beim Kopeere un Speichere weed alles fass enjerechnet.</value></data>
+  <data name="SnapDiscard" xml:space="preserve"><value>Änderunge fottschmieße?</value></data>
+  <data name="ReadQr" xml:space="preserve"><value>QR-Code vum Beldscherm</value></data>
+  <data name="ReadQrHint" xml:space="preserve"><value>Trick e Stöck öm der QR-Code, Esc brich av</value></data>
+  <data name="ReadQrNone" xml:space="preserve"><value>Keine QR-Code jefunge. Met jet Rand drömeröm udder jrößer klapp et besser.</value></data>
+  <data name="ReadQrLink" xml:space="preserve"><value>Föhrt noh: {0}</value></data>
+  <data name="ReadQrMore" xml:space="preserve"><value>{0} Codes em Stöck, jezeich weed dä eetste</value></data>
+  <data name="ReadQrOpen" xml:space="preserve"><value>Link opmaache</value></data>
 </root>

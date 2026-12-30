@@ -8,7 +8,7 @@ using System.Xml.Serialization;
 namespace GirAncora
 {
     /// <summary>Alles, was sich mit einer Tastenkombination auslösen lässt.</summary>
-    public enum DockAction { ToggleDock, RotateLeft, RotateRight, NextIcon, PreviousIcon, Start, StartAsAdmin, Back, EditItem, RemoveItem, OpenSettings, NextDock, PreviousDock, Search, NewTask, NextMonitor, PutAside, PictureInPicture }
+    public enum DockAction { ToggleDock, RotateLeft, RotateRight, NextIcon, PreviousIcon, Start, StartAsAdmin, Back, EditItem, RemoveItem, OpenSettings, NextDock, PreviousDock, Search, NewTask, NextMonitor, PutAside, PictureInPicture, Snapshot }
 
     /// <summary>Eine vom Standard abweichende Belegung in der Konfigurationsdatei.</summary>
     public class ShortcutBinding
@@ -112,6 +112,7 @@ namespace GirAncora
                 case DockAction.NextMonitor: return new Shortcut(Keys.Control | Keys.Alt | Keys.Shift | Keys.M);
                 case DockAction.PutAside: return new Shortcut(Keys.Control | Keys.Alt | Keys.Shift | Keys.B);
                 case DockAction.PictureInPicture: return new Shortcut(Keys.Control | Keys.Alt | Keys.Shift | Keys.P);
+                case DockAction.Snapshot: return new Shortcut(Keys.Control | Keys.Alt | Keys.Shift | Keys.S);
                 case DockAction.NewTask: return new Shortcut(Keys.Control | Keys.Alt | Keys.Shift | Keys.T);
                 case DockAction.Search: return new Shortcut(Keys.Control | Keys.Shift | Keys.F);
                 default: return new Shortcut(Keys.Control | Keys.Shift | Keys.Oemcomma);
@@ -119,7 +120,7 @@ namespace GirAncora
         }
 
         /// <summary>Gilt systemweit, nicht nur im Dock.</summary>
-        public static bool Global(DockAction action) { return action == DockAction.ToggleDock || action == DockAction.NewTask || action == DockAction.NextMonitor || action == DockAction.PutAside || action == DockAction.PictureInPicture; }
+        public static bool Global(DockAction action) { return action == DockAction.ToggleDock || action == DockAction.NewTask || action == DockAction.NextMonitor || action == DockAction.PutAside || action == DockAction.PictureInPicture || action == DockAction.Snapshot; }
 
         public DockAction? Find(Keys keys)
         {
@@ -155,6 +156,7 @@ namespace GirAncora
                 case DockAction.NewTask: return L.T("ActionNewTask");
                 case DockAction.PutAside: return L.T("ActionAside");
                 case DockAction.PictureInPicture: return L.T("ActionPip");
+                case DockAction.Snapshot: return L.T("Snapshot");
                 case DockAction.NextMonitor: return L.T("ActionNextMonitor");
                 default: return L.T("ActionSettings");
             }

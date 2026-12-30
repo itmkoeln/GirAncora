@@ -2004,4 +2004,47 @@
   <data name="NewYearShow" xml:space="preserve"><value>Nyårsafton: nedräkning sista timmen, fyrverkeri vid midnatt</value></data>
   <data name="NewYearTest" xml:space="preserve"><value>Visa fyrverkeriet</value></data>
   <data name="NewYearWish" xml:space="preserve"><value>Gott nytt år {0}!</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Skärmbild</value></data>
+  <data name="SnapFile" xml:space="preserve"><value>Skärmbild</value></data>
+  <data name="SnapAreaHint" xml:space="preserve"><value>Dra ett område, Esc avbryter</value></data>
+  <data name="SnapLong" xml:space="preserve"><value>Långt fönster med rullning</value></data>
+  <data name="SnapLongHint" xml:space="preserve"><value>GirAncora rullar genom fönstret och fogar ihop bilderna. Rör inget under tiden, Esc avslutar. Fungerar inte i alla program.</value></data>
+  <data name="SnapNow" xml:space="preserve"><value>Ingen fördröjning</value></data>
+  <data name="SnapDelay" xml:space="preserve"><value>Om {0} sekunder</value></data>
+  <data name="SnapDelayName" xml:space="preserve"><value>Fördröjning</value></data>
+  <data name="SnapTake" xml:space="preserve"><value>Ta bild</value></data>
+  <data name="SnapHint" xml:space="preserve"><value>{0} väljer ett område direkt. Med fördröjning syns öppna menyer i bilden.</value></data>
+  <data name="SnapFailed" xml:space="preserve"><value>Det gick inte att ta bilden</value></data>
+  <data name="SnapCopied" xml:space="preserve"><value>Finns i Urklipp</value></data>
+  <data name="SnapNotCopied" xml:space="preserve"><value>Urklipp är upptaget just nu</value></data>
+  <data name="SnapEdit" xml:space="preserve"><value>Redigera</value></data>
+  <data name="SnapEditTitle" xml:space="preserve"><value>Redigera bild</value></data>
+  <data name="SnapSave" xml:space="preserve"><value>Spara</value></data>
+  <data name="SnapPin" xml:space="preserve"><value>Fäst</value></data>
+  <data name="SnapPinHint" xml:space="preserve"><value>Fäst bild: dra för att flytta, mushjulet ändrar storlek, Esc stänger</value></data>
+  <data name="SnapSaved" xml:space="preserve"><value>Sparad i Bilder: {0}</value></data>
+  <data name="SnapNotSaved" xml:space="preserve"><value>Bilden kunde inte sparas</value></data>
+  <data name="SnapCopy" xml:space="preserve"><value>Kopiera</value></data>
+  <data name="SnapArrow" xml:space="preserve"><value>Pil</value></data>
+  <data name="SnapFrame" xml:space="preserve"><value>Ram</value></data>
+  <data name="SnapPen" xml:space="preserve"><value>Penna</value></data>
+  <data name="SnapMarker" xml:space="preserve"><value>Överstrykning</value></data>
+  <data name="SnapText" xml:space="preserve"><value>Text</value></data>
+  <data name="SnapNumber" xml:space="preserve"><value>Nummer</value></data>
+  <data name="SnapPixel" xml:space="preserve"><value>Pixla</value></data>
+  <data name="SnapBlack" xml:space="preserve"><value>Svärta</value></data>
+  <data name="SnapCrop" xml:space="preserve"><value>Beskär</value></data>
+  <data name="SnapColor" xml:space="preserve"><value>Färg</value></data>
+  <data name="SnapThinner" xml:space="preserve"><value>Tunnare</value></data>
+  <data name="SnapThicker" xml:space="preserve"><value>Tjockare</value></data>
+  <data name="SnapUndo" xml:space="preserve"><value>Ångra</value></data>
+  <data name="SnapChosen" xml:space="preserve"><value>vald</value></data>
+  <data name="SnapEditHint" xml:space="preserve"><value>Svärta lösenord hellre än att pixla dem. Vid kopiering och sparande blir allt permanent.</value></data>
+  <data name="SnapDiscard" xml:space="preserve"><value>Kasta ändringarna?</value></data>
+  <data name="ReadQr" xml:space="preserve"><value>QR-kod från skärmen</value></data>
+  <data name="ReadQrHint" xml:space="preserve"><value>Dra ett område runt QR-koden, Esc avbryter</value></data>
+  <data name="ReadQrNone" xml:space="preserve"><value>Ingen QR-kod hittades. Det går bättre med lite marginal eller i större format.</value></data>
+  <data name="ReadQrLink" xml:space="preserve"><value>Leder till: {0}</value></data>
+  <data name="ReadQrMore" xml:space="preserve"><value>{0} koder i området, den första visas</value></data>
+  <data name="ReadQrOpen" xml:space="preserve"><value>Öppna länk</value></data>
 </root>

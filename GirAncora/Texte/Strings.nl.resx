@@ -2004,4 +2004,47 @@
   <data name="NewYearShow" xml:space="preserve"><value>Oudejaarsavond: aftellen in het laatste uur, vuurwerk om middernacht</value></data>
   <data name="NewYearTest" xml:space="preserve"><value>Vuurwerk bekijken</value></data>
   <data name="NewYearWish" xml:space="preserve"><value>Gelukkig nieuwjaar {0}!</value></data>
+  <data name="Snapshot" xml:space="preserve"><value>Schermfoto</value></data>
+  <data name="SnapFile" xml:space="preserve"><value>Schermfoto</value></data>
+  <data name="SnapAreaHint" xml:space="preserve"><value>Sleep een gebied, Esc annuleert</value></data>
+  <data name="SnapLong" xml:space="preserve"><value>Lang venster met scrollen</value></data>
+  <data name="SnapLongHint" xml:space="preserve"><value>GirAncora scrolt door het venster en voegt de beelden samen. Beweeg intussen niets, Esc stopt. Werkt niet in elk programma.</value></data>
+  <data name="SnapNow" xml:space="preserve"><value>Zonder vertraging</value></data>
+  <data name="SnapDelay" xml:space="preserve"><value>Over {0} seconden</value></data>
+  <data name="SnapDelayName" xml:space="preserve"><value>Vertraging</value></data>
+  <data name="SnapTake" xml:space="preserve"><value>Vastleggen</value></data>
+  <data name="SnapHint" xml:space="preserve"><value>{0} kiest meteen een gebied. Met vertraging blijven open menu’s in beeld.</value></data>
+  <data name="SnapFailed" xml:space="preserve"><value>Vastleggen is niet gelukt</value></data>
+  <data name="SnapCopied" xml:space="preserve"><value>Staat op het klembord</value></data>
+  <data name="SnapNotCopied" xml:space="preserve"><value>Het klembord is nu bezet</value></data>
+  <data name="SnapEdit" xml:space="preserve"><value>Bewerken</value></data>
+  <data name="SnapEditTitle" xml:space="preserve"><value>Afbeelding bewerken</value></data>
+  <data name="SnapSave" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="SnapPin" xml:space="preserve"><value>Vastzetten</value></data>
+  <data name="SnapPinHint" xml:space="preserve"><value>Vastgezette afbeelding: slepen verplaatst, muiswiel wijzigt de grootte, Esc sluit</value></data>
+  <data name="SnapSaved" xml:space="preserve"><value>Opgeslagen in Afbeeldingen: {0}</value></data>
+  <data name="SnapNotSaved" xml:space="preserve"><value>De afbeelding kon niet worden opgeslagen</value></data>
+  <data name="SnapCopy" xml:space="preserve"><value>Kopiëren</value></data>
+  <data name="SnapArrow" xml:space="preserve"><value>Pijl</value></data>
+  <data name="SnapFrame" xml:space="preserve"><value>Kader</value></data>
+  <data name="SnapPen" xml:space="preserve"><value>Pen</value></data>
+  <data name="SnapMarker" xml:space="preserve"><value>Markeerstift</value></data>
+  <data name="SnapText" xml:space="preserve"><value>Tekst</value></data>
+  <data name="SnapNumber" xml:space="preserve"><value>Nummer</value></data>
+  <data name="SnapPixel" xml:space="preserve"><value>Vervagen</value></data>
+  <data name="SnapBlack" xml:space="preserve"><value>Zwart maken</value></data>
+  <data name="SnapCrop" xml:space="preserve"><value>Bijsnijden</value></data>
+  <data name="SnapColor" xml:space="preserve"><value>Kleur</value></data>
+  <data name="SnapThinner" xml:space="preserve"><value>Dunner</value></data>
+  <data name="SnapThicker" xml:space="preserve"><value>Dikker</value></data>
+  <data name="SnapUndo" xml:space="preserve"><value>Terug</value></data>
+  <data name="SnapChosen" xml:space="preserve"><value>gekozen</value></data>
+  <data name="SnapEditHint" xml:space="preserve"><value>Maak wachtwoorden liever zwart dan vaag. Bij kopiëren en opslaan wordt alles definitief.</value></data>
+  <data name="SnapDiscard" xml:space="preserve"><value>Wijzigingen weggooien?</value></data>
+  <data name="ReadQr" xml:space="preserve"><value>QR-code van het scherm</value></data>
+  <data name="ReadQrHint" xml:space="preserve"><value>Sleep een gebied rond de QR-code, Esc annuleert</value></data>
+  <data name="ReadQrNone" xml:space="preserve"><value>Geen QR-code gevonden. Met wat rand eromheen of groter weergegeven gaat het beter.</value></data>
+  <data name="ReadQrLink" xml:space="preserve"><value>Leidt naar: {0}</value></data>
+  <data name="ReadQrMore" xml:space="preserve"><value>{0} codes in het gebied, de eerste wordt getoond</value></data>
+  <data name="ReadQrOpen" xml:space="preserve"><value>Link openen</value></data>
 </root>
