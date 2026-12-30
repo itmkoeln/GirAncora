@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>Il ritaglio non è nella finestra.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Metti da parte la finestra (ovunque)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Finestra come immagine nell’immagine (ovunque)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Vassoio su tutti i PC</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>I file vengono copiati in una cartella che Nextcloud, OneDrive o un’unità di rete porta sugli altri PC. Scegli la stessa cartella su ogni PC.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Scegli la cartella sincronizzata per il vassoio</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Copia per tutti i PC …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Ricordato solo su questo PC.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>Insieme possono essere al massimo {0} MB.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>La copia viene eliminata su tutti i PC. L’originale resta dov’è.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>{0} copie vengono eliminate su tutti i PC. Gli originali restano dove sono.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>La ricerca di Windows è disattivata su questo PC, perciò non ci sono risultati dai file.</value></data>
 </root>

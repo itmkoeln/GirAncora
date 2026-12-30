@@ -52,6 +52,8 @@ Arama, uygulamaları ve Windows Ayarları sayfalarını bulur. Hesaplar (`12*7`,
 - **Emojiler:** “:gülmek” uygun işaretleri gösterir, bir tık kopyalar.
 - **Kişiler:** bilgisayarındaki bir vCard dosyasından. Bir tık e-postayı veya telefonu açar.
 
+**Dosyalarda arama:** Giriş `?` ile başlarsa, örneğin `?sözleşme`, uygulama ve komutların ardından bu sözcüğü içeren dosyalar da gelir. GirAncora bunun için Windows’un kendi araması için zaten tuttuğu dizine sorar; kendisi dosya okumaz ve internete bir şey göndermez. Yalnızca Windows’un dizine aldıkları bulunur.
+
 ## Dock'lar, diziler ve sistem işlemleri
 
 Ortaya sağ tıklayın: **Dock'lar** altında örneğin iş ve ev için yenilerini oluşturun. Her birinin kendi kısayolu olabilir veya kendiliğinden görünebilir: saat ve güne, etkin programa, ağa, monitör sayısına, Uzak Masaüstü'ne, pile veya var olan bir dosyaya göre, birleştirilerek de. **Ekle** altında ayrıca **Dizi** (sırayla, bekleyerek birden çok program) ve kilitleme, ses, ekran görüntüsü gibi **Sistem işlemleri** bulunur.
@@ -195,6 +197,8 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 **Uzantılar**: Diğer programlar veri klasöründeki `Extensions` klasörüne küçük JSON dosyaları koyar, halka bunları gösterir: `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. Yabancı kod çalışmaz; programlar ve dosyalar ancak onaydan sonra açılır.
 
 **Kendi kendine test** (Yardım) veri klasörünü, yedekleri, hedefleri ve kısayolları denetler, istersen 24 saat günlük yazar. **Programları al** (Ekle) görev çubuğundan, Başlat menüsünden, masaüstünden veya bir klasörden kısayolları kopyalar.
+
+**Raf tüm bilgisayarlarda:** Ayarlarda **Özellikler** altında **Raf tüm bilgisayarlarda** seçeneğini açarsan rafa bırakılan dosyalar Nextcloud, OneDrive veya bir ağ sürücüsünün eşitlediği bir klasöre kopyalanır. Her bilgisayarda aynı klasörü seç; kendi veri klasörün varsa GirAncora oradaki `Ablage` alt klasörünü kullanır. Kopyalar ayarlanan gün sayısından sonra kaybolur, başlangıçta yedi. Her seferinde toplam en fazla 500 MB olabilir. Silmek tüm bilgisayarlardaki kopyayı etkiler, aslını asla.
 
 ## Hava durumu ve takvim
 

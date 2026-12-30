@@ -52,6 +52,8 @@ Unter **Einstellungen > Bedienung** schaltest du mehr dazu, ab Werk ist es aus:
 - **Emojis:** „:lachen“ zeigt passende Zeichen, ein Klick kopiert.
 - **Kontakte:** Aus einer vCard-Datei auf deinem PC. Ein Klick öffnet Mail oder Telefon.
 
+**In Dateien suchen:** Beginnt die Eingabe mit `?`, etwa `?mietvertrag`, folgen hinter Apps und Befehlen auch Dateien, in denen das Wort steht. Dafür fragt GirAncora den Index, den Windows für die eigene Suche ohnehin führt; es liest selbst keine Datei und schickt nichts ins Internet. Gefunden wird nur, was Windows indiziert (**Windows-Einstellungen > Datenschutz und Sicherheit > Suche**).
+
 ## Docks, Abläufe und Systemaktionen
 
 Rechtsklick auf die Mitte: Unter **Docks** legst du weitere an, zum Beispiel für Arbeit und Privat. Jedes kann eine eigene Taste haben oder von selbst erscheinen: nach Uhrzeit und Wochentag, aktivem Programm, Netzwerk, Zahl der Monitore, Remotedesktop, Akkubetrieb oder einer vorhandenen Datei, auch kombiniert. Unter **Hinzufügen** findest du außerdem **Ablauf** (mehrere Programme nacheinander, mit Pausen) und **Systemaktionen** wie Sperren, Lautstärke oder Bildschirmfoto.
@@ -195,6 +197,8 @@ Im Ring **Schalter** gibt es dafür **Reisemodus (spart Strom)**, **Unter 20 % A
 **Erweiterungen**: Andere Programme legen kleine JSON-Dateien in den Ordner `Extensions` deines Datenordners, der Ring zeigt sie an: `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. Es läuft kein fremder Code; Programme und Dateien öffnen sich erst nach Rückfrage.
 
 **Selbsttest** (Hilfe) prüft Datenordner, Sicherungen, Ziele und Tasten und schreibt auf Wunsch 24 Stunden lang ein Protokoll. **Programme übernehmen** (Hinzufügen) kopiert Verknüpfungen aus Taskleiste, Startmenü, Desktop oder einem Ordner.
+
+**Ablagefach auf allen PCs:** Schaltest du **Ablagefach auf allen PCs** in den Einstellungen unter **Funktionen** ein, werden abgelegte Dateien in einen Ordner kopiert, den Nextcloud, OneDrive oder ein Netzlaufwerk abgleicht. Wähle auf jedem PC denselben Ordner; mit eigenem Datenordner nimmt GirAncora dort den Unterordner `Ablage`. Kopien verschwinden nach der eingestellten Zahl von Tagen, ab Werk sieben. Zusammen dürfen sie je Ablegen 500 MB groß sein. Löschen trifft die Kopie auf allen PCs, nie das Original.
 
 ## Wetter und Kalender
 

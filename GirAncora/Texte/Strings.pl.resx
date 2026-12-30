@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>Wycinek nie leży w oknie.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Odłóż okno na bok (wszędzie)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Okno jako obraz w obrazie (wszędzie)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Półka na wszystkich komputerach</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Pliki są kopiowane do folderu, który Nextcloud, OneDrive lub dysk sieciowy przenosi na inne komputery. Na każdym komputerze wybierz ten sam folder.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Wybierz synchronizowany folder dla półki</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Kopiowanie na wszystkie komputery …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Zapamiętano tylko na tym komputerze.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>Łącznie mogą mieć najwyżej {0} MB.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>Kopia zostanie usunięta na wszystkich komputerach. Oryginał pozostanie na miejscu.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>{0} kopii zostanie usuniętych na wszystkich komputerach. Oryginały pozostaną na miejscu.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>Wyszukiwanie systemu Windows jest wyłączone na tym komputerze, dlatego brak wyników z plików.</value></data>
 </root>

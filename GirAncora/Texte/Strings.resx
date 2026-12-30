@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>The section is not inside the window.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Put window aside (anywhere)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Window as picture-in-picture (anywhere)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Shelf on all PCs</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Files are then copied to a folder that Nextcloud, OneDrive or a network drive brings to your other PCs. Choose the same folder on every PC.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Choose the synced folder for the shelf</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Copying for all PCs …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Remembered on this PC only.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>Together they may be at most {0} MB.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>The copy is deleted on all PCs. The original stays where it is.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>{0} copies are deleted on all PCs. The originals stay where they are.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>Windows Search is off on this PC, so there are no hits from files.</value></data>
 </root>

@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>La zone n’est pas dans la fenêtre.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Mettre la fenêtre de côté (partout)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Fenêtre en image dans l’image (partout)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Bac sur tous les PC</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Les fichiers sont alors copiés dans un dossier que Nextcloud, OneDrive ou un lecteur réseau transmet à vos autres PC. Choisissez le même dossier sur chaque PC.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Choisir le dossier synchronisé pour le bac</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Copie pour tous les PC …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Retenu uniquement sur ce PC.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>L’ensemble ne doit pas dépasser {0} Mo.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>La copie est supprimée sur tous les PC. L’original reste en place.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>{0} copies sont supprimées sur tous les PC. Les originaux restent en place.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>La recherche Windows est désactivée sur ce PC, il n’y a donc pas de résultats dans les fichiers.</value></data>
 </root>

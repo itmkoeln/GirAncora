@@ -602,11 +602,32 @@ namespace GirAncora
                 Check(t, L.T("DeviceWarn"), Result.DeviceWarn, v => Result.DeviceWarn = v);
                 Number(t, L.T("DeviceWarnAt"), Result.DeviceWarnAt, 5, 50, v => Result.DeviceWarnAt = v);
             }
-            if (Features.On(Features.FileTools)) { Head(L.T("Shelf")); Number(t, L.T("ShelfDays"), Result.ShelfDays, 0, 365, v => Result.ShelfDays = v); }
+            if (Features.On(Features.FileTools)) { Head(L.T("Shelf")); Number(t, L.T("ShelfDays"), Result.ShelfDays, 0, 365, v => Result.ShelfDays = v); if (SharedShelf.Allowed) SharedShelfRow(t); }
             Advanced(t);
             Head(L.T("ExtrasInput"));
             Check(t, L.T("Gamepad"), Result.Gamepad, v => Result.Gamepad = v);
             Wide(t, new Label { Text = L.T("GamepadHint"), AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(20, 0, 3, 3) });
+        }
+
+        private void SharedShelfRow(TableLayoutPanel t)
+        {
+            var on = new Toggle { Text = L.T("ShelfShared"), AutoSize = true, Checked = !string.IsNullOrEmpty(LocalState.Current.SharedShelf) };
+            var where = new Label { AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(20, 0, 3, 3) };
+            void Say() { where.Text = string.IsNullOrEmpty(LocalState.Current.SharedShelf) ? L.T("ShelfSharedHint") : LocalState.Current.SharedShelf; }
+            on.Click += (s, e) =>
+            {
+                string folder = null;
+                if (on.Checked)
+                {
+                    folder = SharedShelf.Suggested;
+                    if (folder == null) using (var dialog = new FolderBrowserDialog { Description = L.T("ShelfSharedChoose"), UseDescriptionForTitle = true }) if (dialog.ShowDialog(this) == DialogResult.OK) folder = dialog.SelectedPath;
+                    on.Checked = folder != null;
+                }
+                SharedShelf.Use(folder);
+                Say();
+            };
+            Say();
+            Wide(t, on); Wide(t, where);
         }
 
         private readonly Dictionary<DockAction, ShortcutBox> _shortcuts = new Dictionary<DockAction, ShortcutBox>();

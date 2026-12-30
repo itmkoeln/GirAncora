@@ -52,6 +52,8 @@ In **Impostazioni > Controlli** puoi attivare altro; di fabbrica è spento:
 - **Emoji:** «:ridere» mostra i segni adatti, un clic copia.
 - **Contatti:** da un file vCard sul PC. Un clic apre posta o telefono.
 
+**Cercare nei file:** Se il testo inizia con `?`, per esempio `?contratto`, dopo app e comandi seguono anche i file che contengono la parola. GirAncora interroga l’indice che Windows tiene già per la propria ricerca; non legge alcun file e non invia nulla a Internet. Si trova solo ciò che Windows indicizza.
+
 ## Dock, sequenze e azioni di sistema
 
 Clic destro sul centro: in **Dock** ne crei altri, ad esempio per lavoro e casa. Ognuno può avere una scorciatoia propria o apparire da solo: per ora e giorno, programma attivo, rete, numero di monitor, Desktop remoto, batteria o file presente, anche combinati. In **Aggiungi** trovi anche **Sequenza** (più programmi in ordine, con pause) e **Azioni di sistema** come blocco, volume o schermata.
@@ -195,6 +197,8 @@ Nell’anello **Interruttori** ci sono **Modalità viaggio (risparmia energia)**
 **Estensioni**: altri programmi mettono piccoli file JSON nella cartella `Extensions` della cartella dati e l’anello li mostra: `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. Non viene eseguito codice estraneo; programmi e file si aprono solo dopo conferma.
 
 **Autotest** (Aiuto) controlla cartella dati, backup, destinazioni e scorciatoie e, se vuoi, scrive un registro per 24 ore. **Importa programmi** (Aggiungi) copia i collegamenti da barra applicazioni, menu Start, desktop o cartella.
+
+**Vassoio su tutti i PC:** Se attivi **Vassoio su tutti i PC** nelle impostazioni in **Funzioni**, i file messi nel vassoio vengono copiati in una cartella sincronizzata da Nextcloud, OneDrive o un’unità di rete. Scegli la stessa cartella su ogni PC; con una cartella dati propria GirAncora usa la sottocartella `Ablage`. Le copie spariscono dopo i giorni impostati, sette all’inizio. Ogni volta possono essere al massimo 500 MB. L’eliminazione riguarda la copia su tutti i PC, mai l’originale.
 
 ## Meteo e calendario
 

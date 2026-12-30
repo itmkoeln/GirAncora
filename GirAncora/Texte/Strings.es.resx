@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>El recorte no está dentro de la ventana.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Apartar la ventana (en cualquier lugar)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Ventana como imagen en imagen (en cualquier lugar)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Bandeja en todos los PC</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Los archivos se copian en una carpeta que Nextcloud, OneDrive o una unidad de red lleva a tus otros PC. Elige la misma carpeta en cada PC.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Elige la carpeta sincronizada para la bandeja</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Copiando para todos los PC …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Recordado solo en este PC.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>En total pueden ser como máximo {0} MB.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>La copia se elimina en todos los PC. El original se queda donde está.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>Se eliminan {0} copias en todos los PC. Los originales se quedan donde están.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>La búsqueda de Windows está desactivada en este PC, por eso no hay resultados de archivos.</value></data>
 </root>

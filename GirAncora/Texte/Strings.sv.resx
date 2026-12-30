@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>Utsnittet ligger inte i fönstret.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Lägg undan fönster (överallt)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Fönster som bild i bild (överallt)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Hyllan på alla datorer</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Filerna kopieras till en mapp som Nextcloud, OneDrive eller en nätverksenhet för över till dina andra datorer. Välj samma mapp på varje dator.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Välj den synkade mappen för hyllan</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Kopieras för alla datorer …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Sparat endast på den här datorn.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>Tillsammans får de vara högst {0} MB.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>Kopian tas bort på alla datorer. Originalet ligger kvar.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>{0} kopior tas bort på alla datorer. Originalen ligger kvar.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>Windows-sökning är avstängd på den här datorn, därför finns inga träffar från filer.</value></data>
 </root>

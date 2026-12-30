@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>Bölüm pencerenin içinde değil.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Pencereyi kenara koy (her yerde)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Pencereyi resim içinde resim yap (her yerde)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Raf tüm bilgisayarlarda</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Dosyalar, Nextcloud, OneDrive veya bir ağ sürücüsünün diğer bilgisayarlarına taşıdığı bir klasöre kopyalanır. Her bilgisayarda aynı klasörü seç.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Raf için eşitlenen klasörü seç</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Tüm bilgisayarlar için kopyalanıyor …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Yalnızca bu bilgisayarda hatırlandı.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>Toplam en fazla {0} MB olabilir.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>Kopya tüm bilgisayarlarda silinir. Aslı yerinde kalır.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>{0} kopya tüm bilgisayarlarda silinir. Asılları yerinde kalır.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>Bu bilgisayarda Windows Arama kapalı, bu yüzden dosyalardan sonuç yok.</value></data>
 </root>

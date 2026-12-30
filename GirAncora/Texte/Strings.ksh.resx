@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>Dä Usschnedd litt nit em Finster.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Finster op Sick läje (üvverall)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Finster als Beld em Beld (üvverall)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Avlag op alle PCs</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Dateie wääde dann en ene Ordner kopeet, dä Nextcloud, OneDrive ov e Netzlaufwerk op ding andere PCs brängk. Op jedem PC däselve Ordner wähle.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Afjejleschene Ordner för de Avlag wähle</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Weed för alle PCs kopeet …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Nor op däm PC jemerk.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>Zesamme dürfe et hüchstens {0} MB sin.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>De Kopie weed op alle PCs jelösch. Dat Orijinal bliev, wo et es.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>{0} Kopie wääde op alle PCs jelösch. De Orijinale blieve, wo se sin.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>De Windows-Sök es op däm PC us, dröm jitt et kein Treffer us Dateie.</value></data>
 </root>

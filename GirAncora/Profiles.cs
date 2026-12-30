@@ -233,7 +233,7 @@ namespace GirAncora
                     CopyTree(ConfigStore.DataDir, data);
                     CopyTree(LocalState.Folder, local);
                     string file = Path.Combine(local, "Local.xml");
-                    if (File.Exists(file)) LocalState.Rewrite(file, s => { s.DataFolder = null; s.OldExe = null; s.Alarms.Clear(); });
+                    if (File.Exists(file)) LocalState.Rewrite(file, s => { s.DataFolder = null; s.OldExe = null; s.Aside.Clear(); s.Alarms.Clear(); });
                 }
                 else
                 {
@@ -251,7 +251,7 @@ namespace GirAncora
             return p;
         }
 
-        private static readonly string[] NotCopied = { "Profiles", "Profiles.xml", "Profiles.xml.bak", "Cache.xml", "Fehler.log", "Protokoll.log", "Absturz.txt", "Verlauf", "Backup" };
+        private static readonly string[] NotCopied = { "Profiles", "Profiles.xml", "Profiles.xml.bak", "Cache.xml", "Fehler.log", "Protokoll.log", "Absturz.txt", "Verlauf", "Backup", "Ablage" };
 
         private static void CopyTree(string from, string to)
         {

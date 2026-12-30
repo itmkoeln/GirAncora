@@ -123,6 +123,7 @@ namespace GirAncora
             DriveWatch.Changed += DrivesChanged;
             DriveWatch.Arrived += DriveArrived;
             ServerWatch.Changed += ReachChanged;
+            SharedShelf.Changed += Redraw;
             DisplaysOn(true);
             Storms.Changed += AgendaChanged;
             ItemRules.Changed += ItemRulesChanged;
@@ -318,7 +319,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _dwell.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; DisplaysOn(false); Storms.Changed -= AgendaChanged; ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
+                _anim.Dispose(); _dwell.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; SharedShelf.Changed -= Redraw; DisplaysOn(false); Storms.Changed -= AgendaChanged; ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose(); _fadeFrom?.Dispose();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
@@ -2036,22 +2037,26 @@ namespace GirAncora
         private List<DockItem> FindMatches()
         {
             AppCatalog.Refresh(Post, () => { if (Searching && Visible) SetSearch(_search); });
+            bool inside = ContentSearch.Is(_search);
+            string text = ContentSearch.Text(_search);
             int Rank(DockItem item)
             {
                 string target = item.Target ?? "";
                 bool noFile = target.StartsWith("shell:", StringComparison.OrdinalIgnoreCase) || item.Kind == ItemKind.System;
-                return SearchRank.Of(item.Name, noFile ? null : target.Substring(target.LastIndexOfAny(new[] { '\\', '/' }) + 1), _search);
+                return SearchRank.Of(item.Name, noFile ? null : target.Substring(target.LastIndexOfAny(new[] { '\\', '/' }) + 1), text);
             }
             List<DockItem> mine = Everything.Except(_config.VisibleRoots.SelectMany(AllItems).Where(Locks.Closed).SelectMany(AllItems)).ToList();
             var names = new HashSet<string>(mine.Select(i => i.Name ?? ""), StringComparer.CurrentCultureIgnoreCase);
             IEnumerable<DockItem> others = Layouts.Active.Select(Layouts.Item).Concat(AppCatalog.Known).Concat(WindowsSettings.All()).Where(a => !names.Contains(a.Name ?? ""));
             // Bei gleichem Rang zählt, was oft gewählt wird, dann was schon im Dock liegt.
             DockItem answer = FindAnswer();
-            List<DockItem> actions = Commands.For(_search, S).Take(12).ToList();
-            if (S.SearchEmoji && _search.TrimStart().StartsWith(":", StringComparison.Ordinal) && actions.Count > 0) return actions;
-            return (answer == null ? Enumerable.Empty<DockItem>() : new[] { answer }).Concat(actions).Concat(
+            List<DockItem> actions = Commands.For(text, S).Take(12).ToList();
+            if (S.SearchEmoji && text.TrimStart().StartsWith(":", StringComparison.Ordinal) && actions.Count > 0) return actions;
+            List<DockItem> hits = (answer == null ? Enumerable.Empty<DockItem>() : new[] { answer }).Concat(actions).Concat(
                 mine.Select(i => new { Item = i, Rank = Rank(i), Foreign = 0 }).Concat(others.Select(i => new { Item = i, Rank = Rank(i), Foreign = 1 })).Where(x => x.Rank >= 0)
-                .OrderBy(x => x.Rank).ThenByDescending(x => SearchRank.Habit(x.Item)).ThenBy(x => x.Foreign).ThenBy(x => (x.Item.Name ?? "").Length).Take(Math.Max(4, 12 - actions.Count)).Select(x => x.Item)).ToList();
+                .OrderBy(x => x.Rank).ThenByDescending(x => SearchRank.Habit(x.Item)).ThenBy(x => x.Foreign).ThenBy(x => (x.Item.Name ?? "").Length).Take(inside ? 4 : Math.Max(4, 12 - actions.Count)).Select(x => x.Item)).ToList();
+            if (inside && text.Trim().Length > 0) hits.AddRange(FileHits(text.Trim()).Where(f => !hits.Any(h => string.Equals(h.Target, f.Target, StringComparison.OrdinalIgnoreCase))).Take(12));
+            return hits;
         }
 
         /// <summary>Vollständiger Name des gewählten Treffers, wenn er mit der Eingabe beginnt.</summary>
@@ -3295,6 +3300,7 @@ namespace GirAncora
         private void SetSearch(string text)
         {
             _search = text;
+            if (text.Length == 0) { _foundFor = null; _found = null; }
             _searchTime = DateTime.UtcNow;
             _rotation = _targetRotation = _turnSpeed = 0;
             Rebuild();

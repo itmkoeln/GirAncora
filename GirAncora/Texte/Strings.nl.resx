@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>De uitsnede ligt niet in het venster.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Venster opzijleggen (overal)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Venster als beeld-in-beeld (overal)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Plank op alle pc’s</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Bestanden worden dan gekopieerd naar een map die Nextcloud, OneDrive of een netwerkschijf naar je andere pc’s brengt. Kies op elke pc dezelfde map.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Kies de gesynchroniseerde map voor de plank</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Kopiëren voor alle pc’s …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Alleen op deze pc onthouden.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>Samen mogen ze hoogstens {0} MB zijn.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>De kopie wordt op alle pc’s verwijderd. Het origineel blijft waar het is.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>{0} kopieën worden op alle pc’s verwijderd. De originelen blijven waar ze zijn.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>Windows Zoeken staat op deze pc uit, daarom zijn er geen treffers uit bestanden.</value></data>
 </root>

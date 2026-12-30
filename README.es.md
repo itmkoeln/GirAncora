@@ -52,6 +52,8 @@ En **Configuración > Control** puedes activar más; de fábrica está desactiva
 - **Emojis:** «:reír» muestra los signos, un clic copia.
 - **Contactos:** desde un archivo vCard de tu PC. Un clic abre el correo o el teléfono.
 
+**Buscar en archivos:** Si la entrada empieza por `?`, por ejemplo `?contrato`, detrás de aplicaciones y órdenes aparecen también archivos que contienen la palabra. GirAncora consulta el índice que Windows ya mantiene para su propia búsqueda; no lee ningún archivo ni envía nada a internet. Solo se encuentra lo que Windows indexa.
+
 ## Docks, secuencias y acciones del sistema
 
 Clic derecho en el centro: en **Docks** puedes crear más, por ejemplo para trabajo y casa. Cada uno puede tener su propio atajo o aparecer solo: según hora y día, programa activo, red, número de monitores, Escritorio remoto, batería o un archivo existente, también combinados. En **Añadir** están además **Secuencia** (varios programas en orden, con pausas) y **Acciones del sistema** como bloquear, volumen o captura.
@@ -195,6 +197,8 @@ En el anillo **Interruptores** están **Modo viaje (ahorra energía)**, **Ahorra
 **Extensiones**: otros programas dejan pequeños archivos JSON en la carpeta `Extensions` de tu carpeta de datos y el anillo los muestra: `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. No se ejecuta código ajeno; programas y archivos solo se abren tras confirmar.
 
 **Autodiagnóstico** (Ayuda) comprueba carpeta de datos, copias, destinos y atajos y, si quieres, escribe un registro durante 24 horas. **Importar programas** (Añadir) copia accesos directos de la barra de tareas, el menú Inicio, el escritorio o una carpeta.
+
+**Bandeja en todos los PC:** Si activas **Bandeja en todos los PC** en los ajustes, en **Funciones**, los archivos que dejes en la bandeja se copian en una carpeta que sincroniza Nextcloud, OneDrive o una unidad de red. Elige la misma carpeta en cada PC; con carpeta de datos propia, GirAncora usa su subcarpeta `Ablage`. Las copias desaparecen tras los días indicados, siete de fábrica. Cada vez pueden sumar hasta 500 MB. Al borrar se elimina la copia en todos los PC, nunca el original.
 
 ## Tiempo y calendario
 

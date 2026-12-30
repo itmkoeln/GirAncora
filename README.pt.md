@@ -52,6 +52,8 @@ Em **Definições > Controlos** pode ligar mais; de origem está desligado:
 - **Emojis:** «:rir» mostra os sinais, um clique copia.
 - **Contactos:** de um ficheiro vCard no PC. Um clique abre o e-mail ou o telefone.
 
+**Procurar em ficheiros:** Se o texto começar por `?`, por exemplo `?contrato`, a seguir a aplicações e comandos aparecem também ficheiros que contêm a palavra. O GirAncora consulta o índice que o Windows já mantém para a sua própria pesquisa; não lê nenhum ficheiro nem envia nada para a internet. Só se encontra o que o Windows indexa.
+
 ## Docks, sequências e ações do sistema
 
 Clique com o botão direito no centro: em **Docks** cria mais, por exemplo para trabalho e casa. Cada um pode ter um atalho próprio ou aparecer sozinho: por hora e dia, programa ativo, rede, número de monitores, Ambiente de Trabalho Remoto, bateria ou ficheiro existente, também combinados. Em **Adicionar** encontra ainda **Sequência** (vários programas por ordem, com pausas) e **Ações do sistema** como bloquear, volume ou captura.
@@ -195,6 +197,8 @@ No anel **Interruptores** há **Modo de viagem (poupa energia)**, **Poupar abaix
 **Extensões**: outros programas colocam pequenos ficheiros JSON na pasta `Extensions` da pasta de dados e o anel mostra-os: `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. Não corre código alheio; programas e ficheiros só abrem após confirmação.
 
 **Autodiagnóstico** (Ajuda) verifica pasta de dados, cópias, destinos e atalhos e, se quiser, escreve um registo durante 24 horas. **Importar programas** (Adicionar) copia atalhos da barra de tarefas, do menu Iniciar, do ambiente de trabalho ou de uma pasta.
+
+**Tabuleiro em todos os PCs:** Se ativar **Tabuleiro em todos os PCs** nas definições em **Funcionalidades**, os ficheiros colocados no tabuleiro são copiados para uma pasta sincronizada pelo Nextcloud, OneDrive ou uma unidade de rede. Escolha a mesma pasta em cada PC; com pasta de dados própria, o GirAncora usa a subpasta `Ablage`. As cópias desaparecem após os dias definidos, sete de origem. De cada vez podem ter até 500 MB. Eliminar afeta a cópia em todos os PCs, nunca o original.
 
 ## Tempo e calendário
 

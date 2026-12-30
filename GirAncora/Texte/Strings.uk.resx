@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>Фрагмент не в межах вікна.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Відкласти вікно (будь-де)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Вікно як картинка в картинці (будь-де)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Полиця на всіх ПК</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Файли копіюються до папки, яку Nextcloud, OneDrive або мережевий диск передає на інші ваші ПК. На кожному ПК виберіть ту саму папку.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Виберіть синхронізовану папку для полиці</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Копіювання для всіх ПК …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Запам’ятовано лише на цьому ПК.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>Разом вони можуть мати щонайбільше {0} МБ.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>Копію буде видалено на всіх ПК. Оригінал залишиться на місці.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>{0} копій буде видалено на всіх ПК. Оригінали залишаться на місці.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>Пошук Windows вимкнено на цьому ПК, тому немає результатів із файлів.</value></data>
 </root>

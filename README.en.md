@@ -52,6 +52,8 @@ Under **Settings > Controls** you can turn on more; it is off by default:
 - **Emojis:** “:laugh” shows matching characters, a click copies.
 - **Contacts:** from a vCard file on your PC. A click opens mail or phone.
 
+**Searching in files:** If the input starts with `?`, for example `?lease`, files containing the word follow after apps and commands. GirAncora asks the index that Windows keeps for its own search anyway; it reads no file itself and sends nothing to the internet. Only what Windows indexes is found (**Windows Settings > Privacy & security > Search**).
+
 ## Docks, sequences and system actions
 
 Right-click the center: under **Docks** you can create more, for example for work and private use. Each can have its own shortcut or appear by itself: by time and weekday, active program, network, number of monitors, Remote Desktop, battery or an existing file, also combined. Under **Add** you will also find **Sequence** (several programs in order, with pauses) and **System actions** such as lock, volume or screenshot.
@@ -195,6 +197,8 @@ The **Switches** ring has **Travel mode (saves power)**, **Save below 20% batter
 **Extensions**: Other programs put small JSON files into the `Extensions` folder of your data folder and the ring shows them: `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. No foreign code runs; programs and files only open after you confirm.
 
 **Self-test** (Help) checks data folder, backups, targets and shortcuts and, if you like, writes a log for 24 hours. **Take over programs** (Add) copies shortcuts from the taskbar, Start menu, desktop or a folder.
+
+**Shelf on all PCs:** If you turn on **Shelf on all PCs** in the settings under **Features**, files you put on the shelf are copied to a folder that Nextcloud, OneDrive or a network drive syncs. Choose the same folder on every PC; with your own data folder GirAncora uses its subfolder `Ablage`. Copies disappear after the number of days set, seven by default. Each drop may be up to 500 MB in total. Deleting affects the copy on all PCs, never the original.
 
 ## Weather and calendar
 

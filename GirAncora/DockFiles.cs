@@ -17,6 +17,16 @@ namespace GirAncora
 
         private void OpenShelf()
         {
+            if (SharedShelf.Folder == null) { ShowShelf(); return; }
+            DockItem here = Current;
+            bool shown = false;
+            void Once() { if (shown || IsDisposed || !Visible || Current != here) return; shown = true; ShowShelf(); }
+            SharedShelf.Refresh(true, Once);
+            Task.Delay(1500).ContinueWith(_ => Post(Once)); // ein schlafendes Netzlaufwerk soll das Fach nicht aufhalten
+        }
+
+        private void ShowShelf()
+        {
             List<DockItem> items = Shelf.Files().Select(Shelf.Item).ToList();
             if (items.Count == 0) { ShowHint(L.T("ShelfEmpty"), 4); return; }
             ShowRing(items, L.T("Shelf"), ShelfList);
@@ -67,6 +77,16 @@ namespace GirAncora
             if (taker.Kind != ItemKind.System) return false;
             if (taker.Target == Shelf.Action)
             {
+                if (SharedShelf.Folder != null)
+                {
+                    ShowHint(L.T("ShelfCopying"), 3);
+                    SharedShelf.Add(files, wrong =>
+                    {
+                        if (wrong != null) { Shelf.Add(files); Quiet.Notice(L.T("Shelf"), L.T("ShelfOnlyHere") + " " + wrong, null, true); }
+                        else if (!IsDisposed) ShowHint(files.Length == 1 ? L.T("ShelfTookOne", Path.GetFileName(files[0].TrimEnd('\\'))) : L.T("ShelfTook", files.Length), 2.5);
+                    });
+                    return true;
+                }
                 Shelf.Add(files);
                 ShowHint(files.Length == 1 ? L.T("ShelfTookOne", Path.GetFileName(files[0].TrimEnd('\\'))) : L.T("ShelfTook", files.Length), 2.5);
                 return true;
@@ -82,7 +102,7 @@ namespace GirAncora
         {
             if (InShelf)
             {
-                AddEntry(L.T("ShelfRemove"), () => { Shelf.Remove(item.Target); Current.Children.Remove(item); if (Current.Children.Count == 0) GoBack(); else { Rebuild(); StartAnimation(); } });
+                AddEntry(L.T("ShelfRemove"), () => { if (SharedShelf.Has(item.Target) && !SureShared(1)) return; Shelf.Remove(item.Target); Current.Children.Remove(item); if (Current.Children.Count == 0) GoBack(); else { Rebuild(); StartAnimation(); } });
                 AddEntry(L.T("ShelfCopyAll"), CopyShelf);
                 AddEntry(L.T("ShelfClear"), ClearShelf);
             }
@@ -107,7 +127,15 @@ namespace GirAncora
             catch (System.Runtime.InteropServices.ExternalException) { }
         }
 
-        private void ClearShelf() { Shelf.Clear(); if (InShelf) GoBack(); else Render(); }
+        /// <summary>In der gemeinsamen Ablage liegen Kopien; ihr Löschen trifft alle PCs.</summary>
+        private bool SureShared(int count)
+        {
+            int answer = -1;
+            RunDialog(() => answer = ChoiceForm.Ask(Visible ? this : null, L.T("Shelf"), count == 1 ? L.T("ShelfSureOne") : L.T("ShelfSure", count), L.T("Remove"), L.T("Cancel")));
+            return answer == 0;
+        }
+
+        private void ClearShelf() { if (SharedShelf.Known.Count > 0 && !SureShared(SharedShelf.Known.Count)) return; Shelf.Clear(); if (InShelf) GoBack(); else Render(); }
 
         /// <summary>Dateien aus Ablagefach, Downloads und Ordnern lassen sich in andere Programme ziehen.</summary>
         private string FileOf(DockItem item)

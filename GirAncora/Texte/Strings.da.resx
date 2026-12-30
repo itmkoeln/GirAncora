@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>Udsnittet ligger ikke i vinduet.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Læg vindue til side (overalt)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Vindue som billede i billede (overalt)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Hylden på alle pc’er</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Filerne kopieres til en mappe, som Nextcloud, OneDrive eller et netværksdrev bringer til dine andre pc’er. Vælg samme mappe på hver pc.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Vælg den synkroniserede mappe til hylden</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Kopieres til alle pc’er …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Kun husket på denne pc.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>Tilsammen må de højst være {0} MB.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>Kopien slettes på alle pc’er. Originalen bliver, hvor den er.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>{0} kopier slettes på alle pc’er. Originalerne bliver, hvor de er.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>Windows-søgning er slået fra på denne pc, derfor er der ingen resultater fra filer.</value></data>
 </root>

@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>Der Ausschnitt liegt nicht im Fenster.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Fenster beiseitelegen (überall)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Fenster als Bild im Bild (überall)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Ablagefach auf allen PCs</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Dateien werden dann in einen Ordner kopiert, den Nextcloud, OneDrive oder ein Netzlaufwerk auf deine anderen PCs bringt. Auf jedem PC denselben Ordner wählen.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Abgeglichenen Ordner für die Ablage wählen</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Wird für alle PCs kopiert …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Nur auf diesem PC gemerkt.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>Zusammen dürfen es höchstens {0} MB sein.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>Die Kopie wird auf allen PCs gelöscht. Das Original bleibt, wo es ist.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>{0} Kopien werden auf allen PCs gelöscht. Die Originale bleiben, wo sie sind.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>Die Windows-Suche ist auf diesem PC aus, deshalb gibt es keine Treffer aus Dateien.</value></data>
 </root>

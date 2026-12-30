@@ -30,10 +30,11 @@ namespace GirAncora
             int days = Features.Settings().ShelfDays;
             int gone = List.RemoveAll(e => days > 0 && DateTime.UtcNow - e.Added > TimeSpan.FromDays(days) || !Paths.ExistsOrNetwork(e.Path));
             if (gone > 0) LocalState.Current.Save();
-            return List.Select(e => e.Path).ToList();
+            SharedShelf.Refresh();
+            return SharedShelf.Known.Concat(List.Select(e => e.Path)).ToList();
         }
 
-        public static int Count => List.Count;
+        public static int Count => List.Count + SharedShelf.Known.Count;
 
         public static void Add(IEnumerable<string> files)
         {
@@ -46,8 +47,8 @@ namespace GirAncora
             LocalState.Current.Save();
         }
 
-        public static void Remove(string file) { List.RemoveAll(e => e.Path.Equals(file, StringComparison.OrdinalIgnoreCase)); LocalState.Current.Save(); }
-        public static void Clear() { List.Clear(); LocalState.Current.Save(); }
+        public static void Remove(string file) { if (SharedShelf.Has(file)) { SharedShelf.Remove(new[] { file }); return; } List.RemoveAll(e => e.Path.Equals(file, StringComparison.OrdinalIgnoreCase)); LocalState.Current.Save(); }
+        public static void Clear() { SharedShelf.Remove(SharedShelf.Known); List.Clear(); LocalState.Current.Save(); }
 
         public static DockItem Item(string path)
         {

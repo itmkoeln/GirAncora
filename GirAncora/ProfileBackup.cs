@@ -87,7 +87,7 @@ namespace GirAncora
                 {
                     ZipFile.ExtractToDirectory(zip, folder); // prüft selbst, dass nichts daneben landet
                     string local = Path.Combine(folder, "Local", "Local.xml");
-                    if (File.Exists(local)) LocalState.Rewrite(local, s => { s.DataFolder = null; s.BackupFolder = null; s.OldExe = null; });
+                    if (File.Exists(local)) LocalState.Rewrite(local, s => { s.DataFolder = null; s.BackupFolder = null; s.SharedShelf = null; s.OldExe = null; s.Aside.Clear(); });
                     Vault.Mark(p.Id);
                     Profiles.List.Items.Add(p);
                     if (!Profiles.Save()) throw new IOException(L.T("ProfPassNotSaved"));

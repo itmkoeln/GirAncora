@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.64.0 (2026-12-30, intern)
+
+- Neu: Ablagefach auf allen PCs über Nextcloud, OneDrive oder ein Netzlaufwerk (anfangs aus) / New: shelf on all PCs via Nextcloud, OneDrive or a network drive (off at first)
+- Neu: Suche in Dateiinhalten mit „?“ davor, über den Index von Windows / New: search inside files with “?” in front, using the Windows index
+
 ## 1.63.0 (2026-12-30, intern)
 
 - Neu: Fenster beiseitelegen und aus dem Ring „Beiseitegelegt“ zurückholen / New: put windows aside and bring them back from the ring “Put aside”

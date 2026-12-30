@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>Utsnittet ligger ikke i vinduet.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Legg vindu til side (overalt)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Vindu som bilde i bilde (overalt)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Hyllen på alle PC-er</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Filene kopieres til en mappe som Nextcloud, OneDrive eller en nettverksstasjon bringer til de andre PC-ene dine. Velg samme mappe på hver PC.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Velg den synkroniserte mappen for hyllen</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>Kopieres til alle PC-er …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Bare husket på denne PC-en.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>Til sammen kan de være høyst {0} MB.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>Kopien slettes på alle PC-er. Originalen blir der den er.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>{0} kopier slettes på alle PC-er. Originalene blir der de er.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>Windows-søk er av på denne PC-en, derfor er det ingen treff fra filer.</value></data>
 </root>

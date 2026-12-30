@@ -1469,6 +1469,19 @@ if (-not $cw) { Write-Host '::warning::Die Zeichentabelle ist nicht aufgegangen.
 }
 Beenden; Get-Process charmap -ErrorAction Ignore | Stop-Process -Force; Lokal ''
 
+# Ablage auf allen PCs: kopieren, Alter, Löschen nur der Kopie; Suche in Dateiinhalten
+$gem = 'C:\gemeinsam'; Remove-Item $gem -Recurse -Force -ErrorAction Ignore; New-Item -ItemType Directory -Force "$gem\20200101-120000 ALTPC", "$gem\$((Get-Date).ToUniversalTime().ToString('yyyyMMdd-HHmmss')) ANDERER", "$gem\Eigenes" | Out-Null
+Set-Content "$gem\20200101-120000 ALTPC\uralt.txt" 'x'; Set-Content "$gem\Eigenes\bleibt.txt" 'x'; Get-ChildItem $gem -Filter '*ANDERER' | ForEach-Object { Set-Content (Join-Path $_.FullName 'vom-anderen.txt') 'x' }
+Set-Content 'C:\ablegen.txt' 'Original'; Lokal "<SharedShelf>$gem</SharedShelf>"
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Name="Ablegen"><Target>C:\ablegen.txt</Target></DockItem><DockItem Kind="System" Name="Fach"><Target>Shelf</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Start-Sleep 3; Hier | Out-Null; Druecken 'Fach'; Start-Sleep 2; Zu; Start-Sleep 3; Hier | Out-Null; Druecken 'Fach'; Start-Sleep 1; $n = Hier; Bild 'ablage-1'; InsLog 'ablage-1'
+if ($n -notcontains 'vom-anderen.txt' -or $n -contains 'uralt.txt') { Mangel "Die Ablage auf allen PCs zeigt das Falsche: $($n -join ' | ')" } else { Write-Host 'OK: Ablage vom anderen PC' }
+if ((Test-Path "$gem\20200101-120000 ALTPC") -or -not (Test-Path "$gem\Eigenes\bleibt.txt")) { Mangel 'Die Ablage räumt falsch auf.' }
+Beenden; Remove-Item $gem -Recurse -Force -ErrorAction Ignore
+Start-Service WSearch -ErrorAction Ignore; $ws = Get-Service WSearch -ErrorAction Ignore; Write-Host "Windows-Suche: $($ws.Status)"
+Lokal ''; Starten; DockNachVorn; Tippen '?charmap'; Start-Sleep 9; $n = Hier; Bild 'inhalt-1'; InsLog 'inhalt-1'; Write-Host "Inhaltssuche: $($n -join ' | ')"
+if ($n.Count -eq 0) { Mangel 'Die Suche mit ? zeigt auch keine Apps mehr.' }; Zu; Beenden
+
 # Ringe: Meistbenutzt, Projekte, Lesezeichen (Vivaldi als JSON, Firefox als echte SQLite-Datei)
 Add-Type -Namespace Test -Name Lite -MemberDefinition @'
 [DllImport("winsqlite3.dll")] static extern int sqlite3_open(byte[] file, out IntPtr db);

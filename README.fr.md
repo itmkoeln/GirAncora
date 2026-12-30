@@ -52,6 +52,8 @@ Sous **Paramètres > Utilisation**, vous pouvez activer davantage ; tout est dé
 - **Émojis :** « :rire » affiche les signes, un clic les copie.
 - **Contacts :** depuis un fichier vCard de votre PC. Un clic ouvre la messagerie ou le téléphone.
 
+**Chercher dans les fichiers :** Si la saisie commence par `?`, par exemple `?contrat`, des fichiers contenant le mot suivent après les applications et commandes. GirAncora interroge l’index que Windows tient déjà pour sa propre recherche ; il ne lit aucun fichier et n’envoie rien sur Internet. Seul ce que Windows indexe est trouvé.
+
 ## Docks, séquences et actions système
 
 Clic droit au centre : sous **Docks**, vous en créez d’autres, par exemple pour le travail et la maison. Chacun peut avoir son propre raccourci ou apparaître de lui-même : selon l’heure et le jour, le programme actif, le réseau, le nombre d’écrans, le Bureau à distance, la batterie ou un fichier existant, aussi combinés. Sous **Ajouter**, vous trouvez aussi **Séquence** (plusieurs programmes dans l’ordre, avec pauses) et **Actions système** comme verrouiller, volume ou capture d’écran.
@@ -193,6 +195,8 @@ L’anneau **Interrupteurs** contient **Mode voyage (économise l’énergie)**,
 **Extensions** : d’autres programmes déposent de petits fichiers JSON dans le dossier `Extensions` de votre dossier de données et l’anneau les affiche : `{"entries":[{"name":"Solar","value":"12,4 kWh","sign":"☀","open":"https://…"}]}`. Aucun code étranger ne s’exécute ; programmes et fichiers ne s’ouvrent qu’après confirmation.
 
 **Autotest** (Aide) vérifie dossier de données, sauvegardes, cibles et raccourcis et écrit, si vous le voulez, un journal pendant 24 heures. **Reprendre des programmes** (Ajouter) copie les raccourcis de la barre des tâches, du menu Démarrer, du bureau ou d’un dossier.
+
+**Bac sur tous les PC :** Si vous activez **Bac sur tous les PC** dans les réglages sous **Fonctions**, les fichiers déposés dans le bac sont copiés dans un dossier synchronisé par Nextcloud, OneDrive ou un lecteur réseau. Choisissez le même dossier sur chaque PC ; avec votre propre dossier de données, GirAncora utilise son sous-dossier `Ablage`. Les copies disparaissent après le nombre de jours réglé, sept par défaut. Chaque dépôt peut atteindre 500 Mo au total. La suppression touche la copie sur tous les PC, jamais l’original.
 
 ## Météo et calendrier
 

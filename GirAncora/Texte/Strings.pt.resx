@@ -1920,4 +1920,13 @@
   <data name="PipCropOutside" xml:space="preserve"><value>O recorte não está dentro da janela.</value></data>
   <data name="ActionAside" xml:space="preserve"><value>Pôr a janela de lado (em qualquer lugar)</value></data>
   <data name="ActionPip" xml:space="preserve"><value>Janela como imagem na imagem (em qualquer lugar)</value></data>
+  <data name="ShelfShared" xml:space="preserve"><value>Tabuleiro em todos os PCs</value></data>
+  <data name="ShelfSharedHint" xml:space="preserve"><value>Os ficheiros são copiados para uma pasta que o Nextcloud, o OneDrive ou uma unidade de rede leva aos outros PCs. Escolha a mesma pasta em cada PC.</value></data>
+  <data name="ShelfSharedChoose" xml:space="preserve"><value>Escolha a pasta sincronizada para o tabuleiro</value></data>
+  <data name="ShelfCopying" xml:space="preserve"><value>A copiar para todos os PCs …</value></data>
+  <data name="ShelfOnlyHere" xml:space="preserve"><value>Memorizado só neste PC.</value></data>
+  <data name="ShelfTooBig" xml:space="preserve"><value>No total podem ser no máximo {0} MB.</value></data>
+  <data name="ShelfSureOne" xml:space="preserve"><value>A cópia é eliminada em todos os PCs. O original fica onde está.</value></data>
+  <data name="ShelfSure" xml:space="preserve"><value>São eliminadas {0} cópias em todos os PCs. Os originais ficam onde estão.</value></data>
+  <data name="ContentOff" xml:space="preserve"><value>A pesquisa do Windows está desligada neste PC, por isso não há resultados de ficheiros.</value></data>
 </root>

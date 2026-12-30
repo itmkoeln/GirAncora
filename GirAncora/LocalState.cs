@@ -37,6 +37,8 @@ namespace GirAncora
         public System.Collections.Generic.List<SearchUse> SearchUses { get; set; } = new System.Collections.Generic.List<SearchUse>();
         /// <summary>Starts über GirAncora für den Ring "Meistbenutzt".</summary>
         public System.Collections.Generic.List<ItemUse> ItemUses { get; set; } = new System.Collections.Generic.List<ItemUse>();
+        /// <summary>Ordner der Ablage auf allen PCs; null = nur hier.</summary>
+        public string SharedShelf { get; set; }
         /// <summary>Beiseitegelegte Fenster.</summary>
         public System.Collections.Generic.List<AsideWindow> Aside { get; set; } = new System.Collections.Generic.List<AsideWindow>();
         /// <summary>Starts samt Umständen für den Ring "Jetzt passend".</summary>
