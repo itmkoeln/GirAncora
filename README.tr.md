@@ -210,6 +210,8 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Ekrandan QR kodu**: bir alan çizin, içerik görünür. Bağlantılar yalnızca tıkladığınızda açılır.
 
+**Zaman takibi**: simgeye tıklayınca projeleriniz halkada görünür, bir projeye tıklayınca süre başlar, bir kez daha tıklayınca durur. Çalışan süre, müşteri adı olmadan ortada görünür. Moladan sonra GirAncora bunun sayılıp sayılmayacağını sorar. **Genel bakış** altında süre ekler, gün, hafta ve ayı görür ve isterseniz logo, tutar ve imza alanlarıyla PDF çizelge oluşturursunuz. Hiçbir şey kendiliğinden kaydedilmez. Her şey bu bilgisayarda kalır; birden çok bilgisayar için ortak bir klasör seçersiniz.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

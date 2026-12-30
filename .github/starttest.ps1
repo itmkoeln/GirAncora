@@ -1216,6 +1216,17 @@ $b = [Windows.Forms.Clipboard]::GetImage(); if (-not $b) { Mangel 'Das Bildschir
 $k = Ueberall (Text 'de' 'SnapEdit'); if (-not $k) { Mangel 'Die Vorschau bietet kein Bearbeiten an.' } else { Klick $k; Start-Sleep 2; Bild 'foto-2-editor'; InsLog 'foto-2-editor'; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SnapEditTitle')) -eq [IntPtr]::Zero) { Mangel 'Der Editor geht nicht auf.' } }
 Beenden
 
+# Zeiterfassung: starten, stoppen, Stundenzettel als PDF
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Zeit"><Target>TimeTracking</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+$monat = (Get-Date).ToString('yyyy-MM')
+Set-Content "$lokal\Times.xml" "<TimeBook><Clients><TimeClient Id=`"k1`" Changed=`"2026-01-01T00:00:00Z`"><Name>Probe GmbH</Name><Address>Köln</Address><Rate>80</Rate></TimeClient></Clients><Projects><TimeProject Id=`"p1`" Client=`"k1`" Changed=`"2026-01-01T00:00:00Z`"><Client>k1</Client><Name>Wartung</Name><Rate>-1</Rate><Match></Match></TimeProject></Projects><Entries><TimeEntry Id=`"e1`" Changed=`"2026-01-01T00:00:00Z`" Project=`"p1`" Start=`"$monat-05T08:00:00Z`" End=`"$monat-05T09:20:00Z`"><Note>Prüfung ąß</Note></TimeEntry></Entries></TimeBook>" -Encoding utf8
+Set-Content "$lokal\Times.run" "p1`n$((Get-Date).ToUniversalTime().AddMinutes(-3).Ticks)`nTest" -NoNewline -Encoding ascii
+Starten; Hier | Out-Null; Bild 'zeit-1-mitte'; InsLog 'zeit-1-mitte'
+[Test.Maus]::SetCursorPos($mitteX, $mitteY - 100) | Out-Null; Start-Sleep 1; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2; Bild 'zeit-2-ring'; InsLog 'zeit-2-ring'
+[Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2
+if ((Get-Content "$lokal\Times.xml" -Raw) -notmatch '<Note>Test</Note>' -or (Test-Path "$lokal\Times.run")) { Mangel 'Die laufende Zeit wurde beim Stoppen nicht gebucht.' } else { Write-Host 'OK: Zeit gebucht' }
+Beenden; Remove-Item "$lokal\Times.*" -ErrorAction SilentlyContinue
+
 # Einstellungen: Übersicht und Vorschau am Dock
 Form '<Design>Flat</Design><IconSize>70</IconSize>'; Menue 5; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'SettingsTitle')))
 Klick (Knopf $w (Text 'de' 'PageOverview')); Start-Sleep 1; Pruefen 'uebersicht-1'; InsLog 'uebersicht-1'

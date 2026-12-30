@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.71.0 (2026-12-30, intern)
+
+- Neu: Zeiterfassung nach Kunde und Projekt, mit einem Klick gestartet, mit Pausenerkennung und Vorschlägen nach Programm oder Ordner; gebucht wird nichts von selbst / New: time tracking by client and project, started with one click, with break detection and suggestions by program or folder; nothing is recorded by itself
+- Neu: Stundenzettel als PDF oder auf Papier, mit Logo, Stundensatz, Rundung und Feldern für Unterschriften / New: timesheets as a PDF or on paper, with logo, hourly rate, rounding and signature fields
+- Neu: Zeiten auf allen PCs über einen gemeinsamen Ordner (anfangs aus) / New: times on all PCs via a shared folder (off at first)
+
 ## 1.70.0 (2026-12-30, intern)
 
 - Neu: Bildschirmfoto von Bereich, Fenster, Monitor oder langem Fenster mit Bildlauf, mit Verzögerung und eigener Taste (Strg+Alt+Umschalt+S) / New: screen capture of an area, window, monitor or long scrolling window, with a delay and its own key (Ctrl+Alt+Shift+S)

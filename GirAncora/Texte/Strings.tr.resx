@@ -2047,4 +2047,78 @@
   <data name="ReadQrLink" xml:space="preserve"><value>Gideceği yer: {0}</value></data>
   <data name="ReadQrMore" xml:space="preserve"><value>Alanda {0} kod var, ilki gösteriliyor</value></data>
   <data name="ReadQrOpen" xml:space="preserve"><value>Bağlantıyı aç</value></data>
+  <data name="TimeTracking" xml:space="preserve"><value>Zaman takibi</value></data>
+  <data name="TimeProject" xml:space="preserve"><value>Proje</value></data>
+  <data name="TimeClient" xml:space="preserve"><value>Müşteri</value></data>
+  <data name="TimeClients" xml:space="preserve"><value>Müşteriler ve projeler…</value></data>
+  <data name="TimeClientsHint" xml:space="preserve"><value>Müşterinin saat ücreti tüm projeleri için geçerlidir; bir projenin kendi ücreti olabilir. Kaldırılanlar seçimden çıkar, kaydedilen süreler kalır.</value></data>
+  <data name="TimeNote" xml:space="preserve"><value>Not</value></data>
+  <data name="TimeStart" xml:space="preserve"><value>Başlat</value></data>
+  <data name="TimeStopShort" xml:space="preserve"><value>Durdur</value></data>
+  <data name="TimeSwitch" xml:space="preserve"><value>Değiştir</value></data>
+  <data name="TimeTooShort" xml:space="preserve"><value>Yarım dakikadan az, kaydedilmedi</value></data>
+  <data name="TimeBooked" xml:space="preserve"><value>Kaydedildi: {0}</value></data>
+  <data name="TimeStarted" xml:space="preserve"><value>Çalışıyor: {0}</value></data>
+  <data name="TimeOverview" xml:space="preserve"><value>Genel bakış</value></data>
+  <data name="TimeDay" xml:space="preserve"><value>Gün</value></data>
+  <data name="TimeWeek" xml:space="preserve"><value>Hafta</value></data>
+  <data name="TimeMonth" xml:space="preserve"><value>Ay</value></data>
+  <data name="TimeSpan" xml:space="preserve"><value>Başlangıç–bitiş</value></data>
+  <data name="TimeLength" xml:space="preserve"><value>Süre</value></data>
+  <data name="TimeAdd" xml:space="preserve"><value>Süre ekle…</value></data>
+  <data name="TimeEntry" xml:space="preserve"><value>Süreyi düzenle</value></data>
+  <data name="TimeWrong" xml:space="preserve"><value>Bir proje seçin ve farklı başlangıç ve bitiş girin.</value></data>
+  <data name="TimeSum" xml:space="preserve"><value>Toplam: {0}</value></data>
+  <data name="TimeSumRounded" xml:space="preserve"><value>yuvarlanmış {0}</value></data>
+  <data name="TimeNone" xml:space="preserve"><value>Bu dönemde süre yok</value></data>
+  <data name="TimeMost" xml:space="preserve"><value>en uzun gün: {0}</value></data>
+  <data name="TimeRemoveAsk" xml:space="preserve"><value>Bu süre silinsin mi?</value></data>
+  <data name="TimeRemoveClient" xml:space="preserve"><value>Seçimden kaldırılsın mı? Kaydedilen süreler korunur.</value></data>
+  <data name="TimeNewClient" xml:space="preserve"><value>Yeni müşteri…</value></data>
+  <data name="TimeNewProject" xml:space="preserve"><value>Yeni proje…</value></data>
+  <data name="TimeFirstProject" xml:space="preserve"><value>Genel</value></data>
+  <data name="TimeAddress" xml:space="preserve"><value>Adres</value></data>
+  <data name="TimeRate" xml:space="preserve"><value>Saat ücreti</value></data>
+  <data name="TimeNeedName" xml:space="preserve"><value>Lütfen bir ad girin.</value></data>
+  <data name="TimeBadRate" xml:space="preserve"><value>Saat ücreti geçerli bir sayı değil.</value></data>
+  <data name="TimeMatch" xml:space="preserve"><value>Şunlarda öner</value></data>
+  <data name="TimeMatchHint" xml:space="preserve"><value>Her satıra bir program (örneğin excel.exe), bir klasör ya da pencere başlığından bir sözcük. GirAncora sorar; hiçbir şey kendiliğinden kaydedilmez.</value></data>
+  <data name="TimeSuggest" xml:space="preserve"><value>{0} için süre tutulsun mu?</value></data>
+  <data name="TimeSuggestText" xml:space="preserve"><value>Süreyi başlatmak için tıklayın.</value></data>
+  <data name="TimeAway" xml:space="preserve"><value>Uzakta geçen süre</value></data>
+  <data name="TimeAwayText" xml:space="preserve"><value>{0} ile {1} arasında bilgisayarı kimse kullanmadı ({2}). Bu süre sayılsın mı?</value></data>
+  <data name="TimeAwayCounts" xml:space="preserve"><value>Sayılsın</value></data>
+  <data name="TimeAwayPause" xml:space="preserve"><value>Molaydı, şimdi devam</value></data>
+  <data name="TimeAwayStop" xml:space="preserve"><value>{0} anında durdur</value></data>
+  <data name="TimeSettings" xml:space="preserve"><value>Ayarla…</value></data>
+  <data name="TimeSheet" xml:space="preserve"><value>Çalışma çizelgesi…</value></data>
+  <data name="TimeLogo" xml:space="preserve"><value>Logo</value></data>
+  <data name="TimeLogoPick" xml:space="preserve"><value>Resim seç…</value></data>
+  <data name="TimeLogoGone" xml:space="preserve"><value>Logoyu kaldır</value></data>
+  <data name="TimeLogoBad" xml:space="preserve"><value>Bu resim kullanılamaz.</value></data>
+  <data name="TimeCurrency" xml:space="preserve"><value>Para birimi</value></data>
+  <data name="TimeRound" xml:space="preserve"><value>Kayıt başına yuvarlama</value></data>
+  <data name="TimeRoundNone" xml:space="preserve"><value>Dakikaya</value></data>
+  <data name="TimeRoundTo" xml:space="preserve"><value>Başlanan her {0} dakika</value></data>
+  <data name="TimeRoundedNote" xml:space="preserve"><value>Her kayıt {0} dakikaya yukarı yuvarlandı</value></data>
+  <data name="TimeIdle" xml:space="preserve"><value>Molaları algıla</value></data>
+  <data name="TimeIdleNever" xml:space="preserve"><value>Hiç sorma</value></data>
+  <data name="TimeIdleAfter" xml:space="preserve"><value>{0} dakika işlem olmazsa</value></data>
+  <data name="TimeShare" xml:space="preserve"><value>Tüm bilgisayarlarda</value></data>
+  <data name="TimeShareOff" xml:space="preserve"><value>Kapalı, klasör seç…</value></data>
+  <data name="TimeShareHint" xml:space="preserve"><value>Tüm bilgisayarlarınızın gördüğü bir klasör, örneğin Nextcloud veya OneDrive’da</value></data>
+  <data name="TimeShareText" xml:space="preserve"><value>Müşteriler, projeler ve süreler bu klasörde okunabilir durur. Yalnızca sizin açtığınız bir klasör seçin.</value></data>
+  <data name="TimeShowMoney" xml:space="preserve"><value>Tutarları göster</value></data>
+  <data name="TimeSign" xml:space="preserve"><value>İmza alanları</value></data>
+  <data name="TimeSignMe" xml:space="preserve"><value>Tarih, imza</value></data>
+  <data name="TimeSignClient" xml:space="preserve"><value>Tarih, müşteri imzası</value></data>
+  <data name="TimeAmount" xml:space="preserve"><value>Tutar</value></data>
+  <data name="TimeTotal" xml:space="preserve"><value>Toplam</value></data>
+  <data name="PaperPdf" xml:space="preserve"><value>PDF olarak…</value></data>
+  <data name="PaperPrint" xml:space="preserve"><value>Yazdır…</value></data>
+  <data name="PaperPage" xml:space="preserve"><value>Sayfa</value></data>
+  <data name="PaperPageOf" xml:space="preserve"><value>Sayfa {0} / {1}</value></data>
+  <data name="PaperSaved" xml:space="preserve"><value>PDF kaydedildi: {0}</value></data>
+  <data name="PaperNoPdf" xml:space="preserve"><value>Bu bilgisayarda “Microsoft Print to PDF” yazıcısı yok. Windows Özellikleri’nden açılabilir; yazdırma onsuz da çalışır.</value></data>
+  <data name="TimeStopNow" xml:space="preserve"><value>Durdur ({0})</value></data>
 </root>

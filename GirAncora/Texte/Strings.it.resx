@@ -2047,4 +2047,78 @@
   <data name="ReadQrLink" xml:space="preserve"><value>Porta a: {0}</value></data>
   <data name="ReadQrMore" xml:space="preserve"><value>{0} codici nell’area, viene mostrato il primo</value></data>
   <data name="ReadQrOpen" xml:space="preserve"><value>Apri link</value></data>
+  <data name="TimeTracking" xml:space="preserve"><value>Rilevamento ore</value></data>
+  <data name="TimeProject" xml:space="preserve"><value>Progetto</value></data>
+  <data name="TimeClient" xml:space="preserve"><value>Cliente</value></data>
+  <data name="TimeClients" xml:space="preserve"><value>Clienti e progetti…</value></data>
+  <data name="TimeClientsHint" xml:space="preserve"><value>La tariffa oraria del cliente vale per tutti i suoi progetti; un progetto può averne una propria. Ciò che rimuovi sparisce dalla scelta, le ore registrate restano.</value></data>
+  <data name="TimeNote" xml:space="preserve"><value>Nota</value></data>
+  <data name="TimeStart" xml:space="preserve"><value>Avvia</value></data>
+  <data name="TimeStopShort" xml:space="preserve"><value>Ferma</value></data>
+  <data name="TimeSwitch" xml:space="preserve"><value>Cambia</value></data>
+  <data name="TimeTooShort" xml:space="preserve"><value>Meno di mezzo minuto, nulla registrato</value></data>
+  <data name="TimeBooked" xml:space="preserve"><value>Registrato: {0}</value></data>
+  <data name="TimeStarted" xml:space="preserve"><value>In corso: {0}</value></data>
+  <data name="TimeOverview" xml:space="preserve"><value>Riepilogo</value></data>
+  <data name="TimeDay" xml:space="preserve"><value>Giorno</value></data>
+  <data name="TimeWeek" xml:space="preserve"><value>Settimana</value></data>
+  <data name="TimeMonth" xml:space="preserve"><value>Mese</value></data>
+  <data name="TimeSpan" xml:space="preserve"><value>Dalle–alle</value></data>
+  <data name="TimeLength" xml:space="preserve"><value>Durata</value></data>
+  <data name="TimeAdd" xml:space="preserve"><value>Aggiungi ore…</value></data>
+  <data name="TimeEntry" xml:space="preserve"><value>Modifica ore</value></data>
+  <data name="TimeWrong" xml:space="preserve"><value>Scegli un progetto e indica un inizio e una fine diversi.</value></data>
+  <data name="TimeSum" xml:space="preserve"><value>Totale: {0}</value></data>
+  <data name="TimeSumRounded" xml:space="preserve"><value>arrotondato {0}</value></data>
+  <data name="TimeNone" xml:space="preserve"><value>Nessuna ora in questo periodo</value></data>
+  <data name="TimeMost" xml:space="preserve"><value>giorno più lungo: {0}</value></data>
+  <data name="TimeRemoveAsk" xml:space="preserve"><value>Eliminare queste ore?</value></data>
+  <data name="TimeRemoveClient" xml:space="preserve"><value>Rimuovere dalla scelta? Le ore registrate restano.</value></data>
+  <data name="TimeNewClient" xml:space="preserve"><value>Nuovo cliente…</value></data>
+  <data name="TimeNewProject" xml:space="preserve"><value>Nuovo progetto…</value></data>
+  <data name="TimeFirstProject" xml:space="preserve"><value>Generale</value></data>
+  <data name="TimeAddress" xml:space="preserve"><value>Indirizzo</value></data>
+  <data name="TimeRate" xml:space="preserve"><value>Tariffa oraria</value></data>
+  <data name="TimeNeedName" xml:space="preserve"><value>Inserisci un nome.</value></data>
+  <data name="TimeBadRate" xml:space="preserve"><value>La tariffa oraria non è un numero valido.</value></data>
+  <data name="TimeMatch" xml:space="preserve"><value>Suggerisci per</value></data>
+  <data name="TimeMatchHint" xml:space="preserve"><value>Per riga un programma (ad esempio excel.exe), una cartella o una parola del titolo della finestra. GirAncora chiede; nulla viene registrato da solo.</value></data>
+  <data name="TimeSuggest" xml:space="preserve"><value>Registrare le ore per {0}?</value></data>
+  <data name="TimeSuggestText" xml:space="preserve"><value>Clic per avviare il tempo.</value></data>
+  <data name="TimeAway" xml:space="preserve"><value>Assenza</value></data>
+  <data name="TimeAwayText" xml:space="preserve"><value>Dalle {0} alle {1} nessuno ha usato il PC ({2}). Questo tempo conta?</value></data>
+  <data name="TimeAwayCounts" xml:space="preserve"><value>Conta</value></data>
+  <data name="TimeAwayPause" xml:space="preserve"><value>Era pausa, ora continua</value></data>
+  <data name="TimeAwayStop" xml:space="preserve"><value>Ferma alle {0}</value></data>
+  <data name="TimeSettings" xml:space="preserve"><value>Configura…</value></data>
+  <data name="TimeSheet" xml:space="preserve"><value>Foglio ore…</value></data>
+  <data name="TimeLogo" xml:space="preserve"><value>Logo</value></data>
+  <data name="TimeLogoPick" xml:space="preserve"><value>Scegli immagine…</value></data>
+  <data name="TimeLogoGone" xml:space="preserve"><value>Rimuovi logo</value></data>
+  <data name="TimeLogoBad" xml:space="preserve"><value>Questa immagine non è utilizzabile.</value></data>
+  <data name="TimeCurrency" xml:space="preserve"><value>Valuta</value></data>
+  <data name="TimeRound" xml:space="preserve"><value>Arrotondamento per voce</value></data>
+  <data name="TimeRoundNone" xml:space="preserve"><value>Al minuto</value></data>
+  <data name="TimeRoundTo" xml:space="preserve"><value>Ogni {0} minuti iniziati</value></data>
+  <data name="TimeRoundedNote" xml:space="preserve"><value>Ogni voce arrotondata per eccesso a {0} minuti</value></data>
+  <data name="TimeIdle" xml:space="preserve"><value>Rileva pause</value></data>
+  <data name="TimeIdleNever" xml:space="preserve"><value>Non chiedere mai</value></data>
+  <data name="TimeIdleAfter" xml:space="preserve"><value>Dopo {0} minuti senza attività</value></data>
+  <data name="TimeShare" xml:space="preserve"><value>Su tutti i PC</value></data>
+  <data name="TimeShareOff" xml:space="preserve"><value>Disattivato, scegli cartella…</value></data>
+  <data name="TimeShareHint" xml:space="preserve"><value>Una cartella visibile a tutti i tuoi PC, ad esempio in Nextcloud o OneDrive</value></data>
+  <data name="TimeShareText" xml:space="preserve"><value>Clienti, progetti e ore saranno leggibili in questa cartella. Scegline una che apri solo tu.</value></data>
+  <data name="TimeShowMoney" xml:space="preserve"><value>Mostra importi</value></data>
+  <data name="TimeSign" xml:space="preserve"><value>Campi per le firme</value></data>
+  <data name="TimeSignMe" xml:space="preserve"><value>Data, firma</value></data>
+  <data name="TimeSignClient" xml:space="preserve"><value>Data, firma del cliente</value></data>
+  <data name="TimeAmount" xml:space="preserve"><value>Importo</value></data>
+  <data name="TimeTotal" xml:space="preserve"><value>Totale</value></data>
+  <data name="PaperPdf" xml:space="preserve"><value>Come PDF…</value></data>
+  <data name="PaperPrint" xml:space="preserve"><value>Stampa…</value></data>
+  <data name="PaperPage" xml:space="preserve"><value>Pagina</value></data>
+  <data name="PaperPageOf" xml:space="preserve"><value>Pagina {0} di {1}</value></data>
+  <data name="PaperSaved" xml:space="preserve"><value>PDF salvato: {0}</value></data>
+  <data name="PaperNoPdf" xml:space="preserve"><value>Su questo PC manca la stampante “Microsoft Print to PDF”. Si può attivare nelle Funzionalità di Windows; stampare funziona anche senza.</value></data>
+  <data name="TimeStopNow" xml:space="preserve"><value>Ferma ({0})</value></data>
 </root>

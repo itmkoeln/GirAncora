@@ -2047,4 +2047,78 @@
   <data name="ReadQrLink" xml:space="preserve"><value>Föhrt noh: {0}</value></data>
   <data name="ReadQrMore" xml:space="preserve"><value>{0} Codes em Stöck, jezeich weed dä eetste</value></data>
   <data name="ReadQrOpen" xml:space="preserve"><value>Link opmaache</value></data>
+  <data name="TimeTracking" xml:space="preserve"><value>Ziggerfassung</value></data>
+  <data name="TimeProject" xml:space="preserve"><value>Projek</value></data>
+  <data name="TimeClient" xml:space="preserve"><value>Kunde</value></data>
+  <data name="TimeClients" xml:space="preserve"><value>Kunde un Projekte…</value></data>
+  <data name="TimeClientsHint" xml:space="preserve"><value>Dä Stundesatz vum Kunde jilt för all sing Projekte, e Projek kann ene eijene han. Wat fott es, es us der Uswahl, de Zigge blieve.</value></data>
+  <data name="TimeNote" xml:space="preserve"><value>Notiz</value></data>
+  <data name="TimeStart" xml:space="preserve"><value>Loss</value></data>
+  <data name="TimeStopShort" xml:space="preserve"><value>Stopp</value></data>
+  <data name="TimeSwitch" xml:space="preserve"><value>Wähßele</value></data>
+  <data name="TimeTooShort" xml:space="preserve"><value>Unger en halve Minutt, nix jebooch</value></data>
+  <data name="TimeBooked" xml:space="preserve"><value>Jebooch: {0}</value></data>
+  <data name="TimeStarted" xml:space="preserve"><value>Läuf: {0}</value></data>
+  <data name="TimeOverview" xml:space="preserve"><value>Üvverseech</value></data>
+  <data name="TimeDay" xml:space="preserve"><value>Dach</value></data>
+  <data name="TimeWeek" xml:space="preserve"><value>Woch</value></data>
+  <data name="TimeMonth" xml:space="preserve"><value>Mond</value></data>
+  <data name="TimeSpan" xml:space="preserve"><value>Vun–bes</value></data>
+  <data name="TimeLength" xml:space="preserve"><value>Duur</value></data>
+  <data name="TimeAdd" xml:space="preserve"><value>Nohdrare…</value></data>
+  <data name="TimeEntry" xml:space="preserve"><value>Zigg ändere</value></data>
+  <data name="TimeWrong" xml:space="preserve"><value>Bes esu jot un nemm e Projek, Aanfang un Engk mösse verscheede sin.</value></data>
+  <data name="TimeSum" xml:space="preserve"><value>Zosamme: {0}</value></data>
+  <data name="TimeSumRounded" xml:space="preserve"><value>jerundt {0}</value></data>
+  <data name="TimeNone" xml:space="preserve"><value>Kein Zigge en dä Zigg</value></data>
+  <data name="TimeMost" xml:space="preserve"><value>längste Dach: {0}</value></data>
+  <data name="TimeRemoveAsk" xml:space="preserve"><value>Die Zigg fottdonn?</value></data>
+  <data name="TimeRemoveClient" xml:space="preserve"><value>Us der Uswahl nemme? De Zigge blieve.</value></data>
+  <data name="TimeNewClient" xml:space="preserve"><value>Neue Kunde…</value></data>
+  <data name="TimeNewProject" xml:space="preserve"><value>Neu Projek…</value></data>
+  <data name="TimeFirstProject" xml:space="preserve"><value>Alljemein</value></data>
+  <data name="TimeAddress" xml:space="preserve"><value>Aanschreff</value></data>
+  <data name="TimeRate" xml:space="preserve"><value>Stundesatz</value></data>
+  <data name="TimeNeedName" xml:space="preserve"><value>Bes esu jot un jevv ene Name en.</value></data>
+  <data name="TimeBadRate" xml:space="preserve"><value>Dä Stundesatz es kein jöltije Zahl.</value></data>
+  <data name="TimeMatch" xml:space="preserve"><value>Vörschlage bei</value></data>
+  <data name="TimeMatchHint" xml:space="preserve"><value>Je Zeil e Projramm (esu wie excel.exe), ene Ordner udder e Wood us em Finstertitel. GirAncora froch noh, vun selvs weed nix jebooch.</value></data>
+  <data name="TimeSuggest" xml:space="preserve"><value>Zigg för {0} opschrieve?</value></data>
+  <data name="TimeSuggestText" xml:space="preserve"><value>Klicke mäht de Zigg aan.</value></data>
+  <data name="TimeAway" xml:space="preserve"><value>Fottjewäs</value></data>
+  <data name="TimeAwayText" xml:space="preserve"><value>Vun {0} bes {1} wor keiner am PC ({2}). Zällt die Zigg?</value></data>
+  <data name="TimeAwayCounts" xml:space="preserve"><value>Zällt met</value></data>
+  <data name="TimeAwayPause" xml:space="preserve"><value>Wor Paus, jetz wigger</value></data>
+  <data name="TimeAwayStop" xml:space="preserve"><value>Öm {0} stoppe</value></data>
+  <data name="TimeSettings" xml:space="preserve"><value>Enrichte…</value></data>
+  <data name="TimeSheet" xml:space="preserve"><value>Stundezeddel…</value></data>
+  <data name="TimeLogo" xml:space="preserve"><value>Logo</value></data>
+  <data name="TimeLogoPick" xml:space="preserve"><value>Beld ussöke…</value></data>
+  <data name="TimeLogoGone" xml:space="preserve"><value>Logo fottnemme</value></data>
+  <data name="TimeLogoBad" xml:space="preserve"><value>Dat Beld lööt sich nit bruche.</value></data>
+  <data name="TimeCurrency" xml:space="preserve"><value>Währung</value></data>
+  <data name="TimeRound" xml:space="preserve"><value>Rundung je Endrach</value></data>
+  <data name="TimeRoundNone" xml:space="preserve"><value>Op de Minutt</value></data>
+  <data name="TimeRoundTo" xml:space="preserve"><value>Aanjefange {0} Minutte</value></data>
+  <data name="TimeRoundedNote" xml:space="preserve"><value>Jede Endrach op aanjefange {0} Minutte oprundet</value></data>
+  <data name="TimeIdle" xml:space="preserve"><value>Pause erkenne</value></data>
+  <data name="TimeIdleNever" xml:space="preserve"><value>Nie froge</value></data>
+  <data name="TimeIdleAfter" xml:space="preserve"><value>Noh {0} Minutte ohne Enjaav</value></data>
+  <data name="TimeShare" xml:space="preserve"><value>Op alle PCs</value></data>
+  <data name="TimeShareOff" xml:space="preserve"><value>Us, Ordner ussöke…</value></data>
+  <data name="TimeShareHint" xml:space="preserve"><value>Ene Ordner, dä all ding PCs sinn, esu wie en Nextcloud udder OneDrive</value></data>
+  <data name="TimeShareText" xml:space="preserve"><value>Kunde, Projekte un Zigge lijje dann lesbar en däm Ordner. Nemm bloß eine, dä keiner usser dir opmäht.</value></data>
+  <data name="TimeShowMoney" xml:space="preserve"><value>Beträch zeije</value></data>
+  <data name="TimeSign" xml:space="preserve"><value>Felder för Ungerschreffte</value></data>
+  <data name="TimeSignMe" xml:space="preserve"><value>Dattum, Ungerschreff</value></data>
+  <data name="TimeSignClient" xml:space="preserve"><value>Dattum, Ungerschreff Kunde</value></data>
+  <data name="TimeAmount" xml:space="preserve"><value>Betrach</value></data>
+  <data name="TimeTotal" xml:space="preserve"><value>Zosamme</value></data>
+  <data name="PaperPdf" xml:space="preserve"><value>Als PDF…</value></data>
+  <data name="PaperPrint" xml:space="preserve"><value>Drucke…</value></data>
+  <data name="PaperPage" xml:space="preserve"><value>Sigg</value></data>
+  <data name="PaperPageOf" xml:space="preserve"><value>Sigg {0} vun {1}</value></data>
+  <data name="PaperSaved" xml:space="preserve"><value>PDF jespeichert: {0}</value></data>
+  <data name="PaperNoPdf" xml:space="preserve"><value>Dä Drucker „Microsoft Print to PDF“ fählt op däm PC. Mer kann en en de Windows-Features aanmaache; Drucke jeiht och ohne.</value></data>
+  <data name="TimeStopNow" xml:space="preserve"><value>Stopp ({0})</value></data>
 </root>

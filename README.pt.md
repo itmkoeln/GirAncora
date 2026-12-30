@@ -210,6 +210,8 @@ No anel **Interruptores** há **Modo de viagem (poupa energia)**, **Poupar abaix
 
 **Código QR do ecrã**: arraste uma área e o conteúdo aparece. As ligações só abrem depois do seu clique.
 
+**Registo de horas**: um clique no ícone mostra os seus projetos no anel, um clique num projeto inicia o tempo e outro para-o. O tempo a decorrer aparece no centro, sem o nome do cliente. Depois de uma pausa, o GirAncora pergunta se conta. Em **Resumo** acrescenta horas, vê dia, semana e mês e faz uma folha de horas em PDF, se quiser com logótipo, valores e campos para assinaturas. Nada é registado sozinho. Tudo fica neste PC; para vários PCs escolhe uma pasta comum.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.

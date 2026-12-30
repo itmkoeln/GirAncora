@@ -2047,4 +2047,78 @@
   <data name="ReadQrLink" xml:space="preserve"><value>Fører til: {0}</value></data>
   <data name="ReadQrMore" xml:space="preserve"><value>{0} koder i området, den første vises</value></data>
   <data name="ReadQrOpen" xml:space="preserve"><value>Åpne lenke</value></data>
+  <data name="TimeTracking" xml:space="preserve"><value>Timeføring</value></data>
+  <data name="TimeProject" xml:space="preserve"><value>Prosjekt</value></data>
+  <data name="TimeClient" xml:space="preserve"><value>Kunde</value></data>
+  <data name="TimeClients" xml:space="preserve"><value>Kunder og prosjekter…</value></data>
+  <data name="TimeClientsHint" xml:space="preserve"><value>Kundens timepris gjelder for alle prosjektene; et prosjekt kan ha sin egen. Det du fjerner forsvinner fra lista, registrert tid blir.</value></data>
+  <data name="TimeNote" xml:space="preserve"><value>Notat</value></data>
+  <data name="TimeStart" xml:space="preserve"><value>Start</value></data>
+  <data name="TimeStopShort" xml:space="preserve"><value>Stopp</value></data>
+  <data name="TimeSwitch" xml:space="preserve"><value>Bytt</value></data>
+  <data name="TimeTooShort" xml:space="preserve"><value>Under et halvt minutt, ingenting registrert</value></data>
+  <data name="TimeBooked" xml:space="preserve"><value>Registrert: {0}</value></data>
+  <data name="TimeStarted" xml:space="preserve"><value>Går: {0}</value></data>
+  <data name="TimeOverview" xml:space="preserve"><value>Oversikt</value></data>
+  <data name="TimeDay" xml:space="preserve"><value>Dag</value></data>
+  <data name="TimeWeek" xml:space="preserve"><value>Uke</value></data>
+  <data name="TimeMonth" xml:space="preserve"><value>Måned</value></data>
+  <data name="TimeSpan" xml:space="preserve"><value>Fra–til</value></data>
+  <data name="TimeLength" xml:space="preserve"><value>Varighet</value></data>
+  <data name="TimeAdd" xml:space="preserve"><value>Legg til tid…</value></data>
+  <data name="TimeEntry" xml:space="preserve"><value>Rediger tid</value></data>
+  <data name="TimeWrong" xml:space="preserve"><value>Velg et prosjekt og oppgi ulik start og slutt.</value></data>
+  <data name="TimeSum" xml:space="preserve"><value>Sum: {0}</value></data>
+  <data name="TimeSumRounded" xml:space="preserve"><value>avrundet {0}</value></data>
+  <data name="TimeNone" xml:space="preserve"><value>Ingen tid i perioden</value></data>
+  <data name="TimeMost" xml:space="preserve"><value>lengste dag: {0}</value></data>
+  <data name="TimeRemoveAsk" xml:space="preserve"><value>Slette denne tiden?</value></data>
+  <data name="TimeRemoveClient" xml:space="preserve"><value>Fjerne fra lista? Registrert tid beholdes.</value></data>
+  <data name="TimeNewClient" xml:space="preserve"><value>Ny kunde…</value></data>
+  <data name="TimeNewProject" xml:space="preserve"><value>Nytt prosjekt…</value></data>
+  <data name="TimeFirstProject" xml:space="preserve"><value>Generelt</value></data>
+  <data name="TimeAddress" xml:space="preserve"><value>Adresse</value></data>
+  <data name="TimeRate" xml:space="preserve"><value>Timepris</value></data>
+  <data name="TimeNeedName" xml:space="preserve"><value>Oppgi et navn.</value></data>
+  <data name="TimeBadRate" xml:space="preserve"><value>Timeprisen er ikke et gyldig tall.</value></data>
+  <data name="TimeMatch" xml:space="preserve"><value>Foreslå ved</value></data>
+  <data name="TimeMatchHint" xml:space="preserve"><value>Per linje et program (f.eks. excel.exe), en mappe eller et ord fra vindustittelen. GirAncora spør; ingenting registreres av seg selv.</value></data>
+  <data name="TimeSuggest" xml:space="preserve"><value>Registrere tid for {0}?</value></data>
+  <data name="TimeSuggestText" xml:space="preserve"><value>Klikk for å starte tiden.</value></data>
+  <data name="TimeAway" xml:space="preserve"><value>Fravær</value></data>
+  <data name="TimeAwayText" xml:space="preserve"><value>Fra {0} til {1} brukte ingen PC-en ({2}). Teller tiden?</value></data>
+  <data name="TimeAwayCounts" xml:space="preserve"><value>Teller med</value></data>
+  <data name="TimeAwayPause" xml:space="preserve"><value>Det var pause, fortsett nå</value></data>
+  <data name="TimeAwayStop" xml:space="preserve"><value>Stopp kl. {0}</value></data>
+  <data name="TimeSettings" xml:space="preserve"><value>Sett opp…</value></data>
+  <data name="TimeSheet" xml:space="preserve"><value>Timeliste…</value></data>
+  <data name="TimeLogo" xml:space="preserve"><value>Logo</value></data>
+  <data name="TimeLogoPick" xml:space="preserve"><value>Velg bilde…</value></data>
+  <data name="TimeLogoGone" xml:space="preserve"><value>Fjern logo</value></data>
+  <data name="TimeLogoBad" xml:space="preserve"><value>Bildet kan ikke brukes.</value></data>
+  <data name="TimeCurrency" xml:space="preserve"><value>Valuta</value></data>
+  <data name="TimeRound" xml:space="preserve"><value>Avrunding per post</value></data>
+  <data name="TimeRoundNone" xml:space="preserve"><value>Til minuttet</value></data>
+  <data name="TimeRoundTo" xml:space="preserve"><value>Påbegynte {0} minutter</value></data>
+  <data name="TimeRoundedNote" xml:space="preserve"><value>Hver post rundet opp til {0} minutter</value></data>
+  <data name="TimeIdle" xml:space="preserve"><value>Oppdag pauser</value></data>
+  <data name="TimeIdleNever" xml:space="preserve"><value>Spør aldri</value></data>
+  <data name="TimeIdleAfter" xml:space="preserve"><value>Etter {0} minutter uten aktivitet</value></data>
+  <data name="TimeShare" xml:space="preserve"><value>På alle PC-er</value></data>
+  <data name="TimeShareOff" xml:space="preserve"><value>Av, velg mappe…</value></data>
+  <data name="TimeShareHint" xml:space="preserve"><value>En mappe alle PC-ene dine ser, for eksempel i Nextcloud eller OneDrive</value></data>
+  <data name="TimeShareText" xml:space="preserve"><value>Kunder, prosjekter og tider ligger da lesbart i mappen. Velg en bare du åpner.</value></data>
+  <data name="TimeShowMoney" xml:space="preserve"><value>Vis beløp</value></data>
+  <data name="TimeSign" xml:space="preserve"><value>Felt for underskrifter</value></data>
+  <data name="TimeSignMe" xml:space="preserve"><value>Dato, underskrift</value></data>
+  <data name="TimeSignClient" xml:space="preserve"><value>Dato, kundens underskrift</value></data>
+  <data name="TimeAmount" xml:space="preserve"><value>Beløp</value></data>
+  <data name="TimeTotal" xml:space="preserve"><value>Totalt</value></data>
+  <data name="PaperPdf" xml:space="preserve"><value>Som PDF…</value></data>
+  <data name="PaperPrint" xml:space="preserve"><value>Skriv ut…</value></data>
+  <data name="PaperPage" xml:space="preserve"><value>Side</value></data>
+  <data name="PaperPageOf" xml:space="preserve"><value>Side {0} av {1}</value></data>
+  <data name="PaperSaved" xml:space="preserve"><value>PDF lagret: {0}</value></data>
+  <data name="PaperNoPdf" xml:space="preserve"><value>Skriveren «Microsoft Print to PDF» mangler på PC-en. Den kan slås på i Windows-funksjoner; utskrift virker uten.</value></data>
+  <data name="TimeStopNow" xml:space="preserve"><value>Stopp ({0})</value></data>
 </root>

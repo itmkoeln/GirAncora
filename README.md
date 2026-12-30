@@ -210,6 +210,8 @@ Im Ring **Schalter** gibt es dafür **Reisemodus (spart Strom)**, **Unter 20 % A
 
 **QR-Code vom Bildschirm**: Bereich aufziehen, und der Inhalt steht da. Links öffnen sich erst nach deinem Klick.
 
+**Zeiterfassung**: Ein Klick auf das Symbol zeigt deine Projekte im Ring, ein Klick auf ein Projekt startet die Zeit, noch einer stoppt sie. Die laufende Zeit steht in der Mitte, ohne den Namen des Kunden. Nach einer Pause fragt GirAncora, ob sie zählt. Unter **Übersicht** trägst du nach, siehst Tag, Woche und Monat und machst daraus einen Stundenzettel als PDF, auf Wunsch mit Logo, Beträgen und Feldern für Unterschriften. Gebucht wird nie etwas von selbst. Alles liegt auf diesem PC; für mehrere PCs wählst du einen gemeinsamen Ordner.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

@@ -51,8 +51,13 @@ namespace GirAncora
 
         private static GraphicsPath GlossRound() { var p = new GraphicsPath(); p.AddEllipse(18, 7, 64, 42); return p; }
 
+        /// <summary>Buchstaben statt eines Zeichens: "Letter:AB|Schlüssel"; der Schlüssel bestimmt die Farbe.</summary>
+        public const string Letter = "Letter:";
+        private static readonly int[] LetterColors = { 0x2B6CC4, 0x8A3FC0, 0x1E7B90, 0xB2456E, 0x3A6E5A, 0xB05A1E, 0x5B50C0, 0x2F7F46, 0x9C2F3B, 0x4A627A };
+
         internal static Color Base(string action)
         {
+            if (action != null && action.StartsWith(Letter, StringComparison.Ordinal)) { int sum = 0; foreach (char c in action.Substring(action.IndexOf('|') + 1)) sum = sum * 31 + c & 0xFFFFFF; return Color.FromArgb(255, Color.FromArgb(LetterColors[sum % LetterColors.Length])); }
             if (Gadgets.Of(action) is Gadget gadget) return Color.FromArgb(255, Color.FromArgb(gadget.Rgb));
             switch (action ?? "")
             {
@@ -188,6 +193,18 @@ namespace GirAncora
                 PointF P(float x, float y) => new PointF(x, y);
                 void Speaker() { Shape(P(-27, -8), P(-17, -8), P(-4, -20), P(-4, 20), P(-17, 8), P(-27, 8)); }
                 if (Gadgets.Of(action) is Gadget gadget) { gadget.Draw(g, pen, brush); return; }
+                if (action != null && action.StartsWith(Letter, StringComparison.Ordinal))
+                {
+                    using (var path = new GraphicsPath()) using (FontFamily family = SystemFonts.MessageBoxFont.FontFamily)
+                    {
+                        path.AddString(action.Substring(Letter.Length).Split('|')[0], family, (int)FontStyle.Bold, 60, PointF.Empty, StringFormat.GenericTypographic);
+                        RectangleF b = path.GetBounds(); if (b.Width <= 0) return;
+                        float k = Math.Min(1, 58 / Math.Max(b.Width, b.Height));
+                        using (var m = new Matrix(k, 0, 0, k, -(b.X + b.Width / 2) * k, -(b.Y + b.Height / 2) * k)) path.Transform(m);
+                        g.FillPath(brush, path);
+                    }
+                    return;
+                }
                 switch (action)
                 {
                     case "Plus": g.DrawLine(pen, -22, 0, 22, 0); g.DrawLine(pen, 0, -22, 0, 22); break;

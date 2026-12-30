@@ -121,6 +121,8 @@ namespace GirAncora
         {
             if (Pomodoro.Now != Pomodoro.Phase.Off)
                 row(0.27f, (y, h) => DrawLine(g, (Pomodoro.Now == Pomodoro.Phase.Work ? "● " : "○ ") + Pomodoro.Remaining, new RectangleF(-r, y - h * 0.66f, r * 2, h * 1.32f), h * 0.84f, color, true, Chord(r, Math.Abs(y) + h * 0.34f) * 0.88f));
+            if (Times.Now != null)
+                row(0.27f, (y, h) => DrawLine(g, "● " + DayTools.Hours(Times.Elapsed), new RectangleF(-r, y - h * 0.66f, r * 2, h * 1.32f), h * 0.84f, color, true, Chord(r, Math.Abs(y) + h * 0.34f) * 0.92f)); // ohne Kunden, das Dock sehen auch andere
             if (HubDevice)
             {
                 DeviceBattery b = Batteries.LowestDevice;

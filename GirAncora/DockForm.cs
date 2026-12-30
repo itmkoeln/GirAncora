@@ -123,7 +123,7 @@ namespace GirAncora
             DriveWatch.Changed += DrivesChanged;
             DriveWatch.Arrived += DriveArrived;
             ServerWatch.Changed += ReachChanged;
-            SharedShelf.Changed += Redraw;
+            SharedShelf.Changed += Redraw; Times.Changed += Redraw;
             DisplaysOn(true);
             Storms.Changed += AgendaChanged;
             ItemRules.Changed += ItemRulesChanged;
@@ -319,7 +319,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _fan.Dispose(); _liveTimer.Dispose(); _dwell.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; SharedShelf.Changed -= Redraw; DisplaysOn(false); Storms.Changed -= AgendaChanged; ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
+                _anim.Dispose(); _fan.Dispose(); _liveTimer.Dispose(); _dwell.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; SharedShelf.Changed -= Redraw; Times.Changed -= Redraw; DisplaysOn(false); Storms.Changed -= AgendaChanged; ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose(); _fadeFrom?.Dispose(); DropLeaf();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
@@ -1489,7 +1489,7 @@ namespace GirAncora
         private bool _scanning;
         private DateTime _wantAt;
         private int _minute = -1;
-        private bool HubInfo => Pomodoro.Now != Pomodoro.Phase.Off || HubDevice || S.HubClock || S.HubDate || S.HubTask && !Presenting.On && !GuestMode.On && NextTask() != null || S.HubBattery || S.HubNetwork || S.HubVolume || S.HubWeather && Weather.Now != null || S.HubEvent && !GuestMode.On && Agenda.Next() != null;
+        private bool HubInfo => Pomodoro.Now != Pomodoro.Phase.Off || Times.Now != null || HubDevice || S.HubClock || S.HubDate || S.HubTask && !Presenting.On && !GuestMode.On && NextTask() != null || S.HubBattery || S.HubNetwork || S.HubVolume || S.HubWeather && Weather.Now != null || S.HubEvent && !GuestMode.On && Agenda.Next() != null;
 
         /// <summary>Alle paar Sekunden im Hintergrund nachsehen; gezeichnet wird nur bei Änderungen.</summary>
         private void RefreshInfo()
@@ -2964,7 +2964,7 @@ namespace GirAncora
             }
         }
 
-        private static GraphicsPath RoundRect(RectangleF r, float radius)
+        internal static GraphicsPath RoundRect(RectangleF r, float radius)
         {
             float d = Math.Min(radius * 2, Math.Min(r.Width, r.Height));
             var p = new GraphicsPath();

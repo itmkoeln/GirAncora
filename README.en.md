@@ -210,6 +210,8 @@ The **Switches** ring has **Travel mode (saves power)**, **Save below 20% batter
 
 **QR code from the screen**: drag an area and the content is shown. Links only open after your click.
 
+**Time tracking**: a click on the icon shows your projects in the ring, a click on a project starts the clock, another one stops it. The running time is shown in the center, without the client’s name. After a break GirAncora asks whether it counts. Under **Overview** you add times later, see day, week and month and turn them into a timesheet as a PDF, with logo, amounts and signature fields if you like. Nothing is ever recorded by itself. Everything stays on this PC; for several PCs you choose a shared folder.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.
