@@ -212,6 +212,8 @@ Im Ring **Schalter** gibt es dafür **Reisemodus (spart Strom)**, **Unter 20 % A
 
 **Zeiterfassung**: Ein Klick auf das Symbol zeigt deine Projekte im Ring, ein Klick auf ein Projekt startet die Zeit, noch einer stoppt sie. Die laufende Zeit steht in der Mitte, ohne den Namen des Kunden. Nach einer Pause fragt GirAncora, ob sie zählt. Unter **Übersicht** trägst du nach, siehst Tag, Woche und Monat und machst daraus einen Stundenzettel als PDF, auf Wunsch mit Logo, Beträgen und Feldern für Unterschriften. Gebucht wird nie etwas von selbst. Alles liegt auf diesem PC; für mehrere PCs wählst du einen gemeinsamen Ordner.
 
+**Scannen** holt Seiten vom Scanner, auch mehrere aus dem Einzug, richtet sie gerade, schneidet dunkle Ränder ab und speichert ein PDF mit durchsuchbarem Text in deinen Ordner. **PDF ausfüllen** setzt Text, Haken, Kreuze und deine Unterschrift auf ein PDF und speichert es als neue Datei; es ist keine digitale Signatur. **Druckaufträge** zeigt die Warteschlangen aller Drucker und bricht hängende Aufträge ab. **Dock drucken** macht aus deinen Docks ein Poster mit Symbolen und Tastenkürzeln. Alles bleibt auf deinem PC.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

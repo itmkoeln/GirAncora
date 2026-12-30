@@ -210,6 +210,8 @@ L’anneau **Interrupteurs** contient **Mode voyage (économise l’énergie)**,
 
 **Suivi du temps** : un clic sur l’icône montre vos projets dans l’anneau, un clic sur un projet lance le temps, un autre l’arrête. Le temps en cours s’affiche au centre, sans le nom du client. Après une pause, GirAncora demande si elle compte. Sous **Aperçu**, vous ajoutez du temps, voyez jour, semaine et mois et en faites un relevé d’heures en PDF, avec logo, montants et champs de signature si vous le souhaitez. Rien n’est jamais enregistré tout seul. Tout reste sur ce PC ; pour plusieurs PC, vous choisissez un dossier commun.
 
+**Numériser** récupère des pages du scanner, plusieurs depuis le chargeur aussi, les redresse, coupe les bords sombres et enregistre dans votre dossier un PDF au texte consultable. **Remplir un PDF** place du texte, des coches, des croix et votre signature sur un PDF et l’enregistre dans un nouveau fichier ; ce n’est pas une signature numérique. **Travaux d’impression** montre les files de toutes les imprimantes et annule les travaux bloqués. **Imprimer le dock** fait de vos docks une affiche avec icônes et raccourcis. Tout reste sur votre PC.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

@@ -212,6 +212,8 @@ Nell’anello **Interruttori** ci sono **Modalità viaggio (risparmia energia)**
 
 **Rilevamento ore**: un clic sull’icona mostra i tuoi progetti nell’anello, un clic su un progetto avvia il tempo, un altro lo ferma. Il tempo in corso è al centro, senza il nome del cliente. Dopo una pausa GirAncora chiede se conta. In **Riepilogo** aggiungi ore, vedi giorno, settimana e mese e ne fai un foglio ore in PDF, se vuoi con logo, importi e campi per le firme. Nulla viene mai registrato da solo. Tutto resta su questo PC; per più PC scegli una cartella comune.
 
+**Scansiona** acquisisce pagine dallo scanner, anche più d’una dall’alimentatore, le raddrizza, taglia i bordi scuri e salva un PDF con testo ricercabile nella tua cartella. **Compila PDF** mette testo, spunte, croci e la tua firma su un PDF e lo salva come nuovo file; non è una firma digitale. **Processi di stampa** mostra le code di tutte le stampanti e annulla i processi bloccati. **Stampa il dock** trasforma i tuoi dock in un poster con icone e scorciatoie. Tutto resta sul tuo PC.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

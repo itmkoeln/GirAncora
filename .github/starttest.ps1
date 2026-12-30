@@ -1236,6 +1236,18 @@ foreach ($p in @(0, -100, 'MonthView'), @(100, 0, 'Vacation'), @(0, 100, 'Meetin
 }
 Beenden
 
+# Papier: PDF ausfüllen, Druckaufträge, Scanner, Poster
+$pdf = Join-Path $env:TEMP 'probe.pdf'; [IO.File]::WriteAllText($pdf, "%PDF-1.4`n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj`n2 0 obj<</Type/Pages/Count 1/Kids[3 0 R]>>endobj`n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj`n4 0 obj<</Length 58>>stream`nBT /F1 28 Tf 80 700 Td (Probeseite von GirAncora) Tj ET    `nendstream endobj`n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj`ntrailer<</Root 1 0 R/Size 6>>`n%%EOF")
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="PDF"><Target>PdfFill</Target></DockItem><DockItem Kind="System" Name="Druck"><Target>PrintJobs</Target></DockItem><DockItem Kind="System" Name="Scan"><Target>Scan</Target></DockItem><DockItem Kind="System" Name="Poster"><Target>DockPrint</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Hier | Out-Null
+function Dockklick($x, $y) { [Test.Maus]::SetCursorPos($mitteX + $x, $mitteY + $y) | Out-Null; Start-Sleep 1; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 3 }
+Dockklick 100 0; Bild 'papier-1-druck'; InsLog 'papier-1-druck'; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'PrintJobs')) -eq [IntPtr]::Zero) { Mangel 'Die Druckaufträge gehen nicht auf.' }; Zu
+Dockklick 0 100; Start-Sleep 3; Bild 'papier-2-scan'; InsLog 'papier-2-scan'; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'Scan')) -eq [IntPtr]::Zero) { Mangel 'Das Scanfenster geht nicht auf.' }; Zu
+Dockklick -100 0; Start-Sleep 3; Bild 'papier-3-poster'; InsLog 'papier-3-poster'; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'DockPrint')) -eq [IntPtr]::Zero) { Mangel 'Das Poster geht nicht auf.' }; Zu
+Dockklick 0 -100; [System.Windows.Forms.SendKeys]::SendWait($pdf); Start-Sleep 1; [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 7; Bild 'papier-4-pdf'; InsLog 'papier-4-pdf'
+if ([Test.Maus]::FindWindow([NullString]::Value, ((Text 'de' 'PdfFill') + ': probe.pdf')) -eq [IntPtr]::Zero) { Mangel 'Das PDF geht zum Ausfüllen nicht auf.' } elseif (Ueberall (Text 'de' 'FillNoView')) { Mangel 'Windows zeigt die PDF-Seite nicht an.' } else { Write-Host 'OK: PDF ausfüllen' }
+Beenden
+
 # Einstellungen: Übersicht und Vorschau am Dock
 Form '<Design>Flat</Design><IconSize>70</IconSize>'; Menue 5; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'SettingsTitle')))
 Klick (Knopf $w (Text 'de' 'PageOverview')); Start-Sleep 1; Pruefen 'uebersicht-1'; InsLog 'uebersicht-1'

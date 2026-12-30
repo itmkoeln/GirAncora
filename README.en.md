@@ -212,6 +212,8 @@ The **Switches** ring has **Travel mode (saves power)**, **Save below 20% batter
 
 **Time tracking**: a click on the icon shows your projects in the ring, a click on a project starts the clock, another one stops it. The running time is shown in the center, without the client’s name. After a break GirAncora asks whether it counts. Under **Overview** you add times later, see day, week and month and turn them into a timesheet as a PDF, with logo, amounts and signature fields if you like. Nothing is ever recorded by itself. Everything stays on this PC; for several PCs you choose a shared folder.
 
+**Scan** fetches pages from the scanner, several from the feeder too, straightens them, cuts off dark edges and saves a PDF with searchable text to your folder. **Fill in PDF** places text, check marks, crosses and your signature on a PDF and saves it as a new file; it is not a digital signature. **Print jobs** shows the queues of all printers and cancels stuck jobs. **Print dock** turns your docks into a poster with icons and keyboard shortcuts. Everything stays on your PC.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

@@ -212,6 +212,8 @@ No anel **Interruptores** há **Modo de viagem (poupa energia)**, **Poupar abaix
 
 **Registo de horas**: um clique no ícone mostra os seus projetos no anel, um clique num projeto inicia o tempo e outro para-o. O tempo a decorrer aparece no centro, sem o nome do cliente. Depois de uma pausa, o GirAncora pergunta se conta. Em **Resumo** acrescenta horas, vê dia, semana e mês e faz uma folha de horas em PDF, se quiser com logótipo, valores e campos para assinaturas. Nada é registado sozinho. Tudo fica neste PC; para vários PCs escolhe uma pasta comum.
 
+**Digitalizar** obtém páginas do digitalizador, também várias do alimentador, endireita-as, corta margens escuras e guarda na sua pasta um PDF com texto pesquisável. **Preencher PDF** coloca texto, vistos, cruzes e a sua assinatura num PDF e guarda-o como novo ficheiro; não é uma assinatura digital. **Trabalhos de impressão** mostra as filas de todas as impressoras e cancela trabalhos presos. **Imprimir o dock** faz das suas docks um cartaz com ícones e atalhos. Tudo fica no seu PC.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.

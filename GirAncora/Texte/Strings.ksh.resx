@@ -2162,4 +2162,76 @@
   <data name="MeetingCopy" xml:space="preserve"><value>Zigge kopeere</value></data>
   <data name="SequenceTimed" xml:space="preserve"><value>Zo ener Uhrzigg vörschlage…</value></data>
   <data name="MeetingNoHour" xml:space="preserve"><value>Kein Stund pass för all</value></data>
+  <data name="Scan" xml:space="preserve"><value>Scanne</value></data>
+  <data name="ScanDevice" xml:space="preserve"><value>Scanner</value></data>
+  <data name="ScanQuality" xml:space="preserve"><value>Oplüsung</value></data>
+  <data name="ScanColor" xml:space="preserve"><value>Färv</value></data>
+  <data name="ScanGray" xml:space="preserve"><value>Jrau</value></data>
+  <data name="ScanText" xml:space="preserve"><value>Tex (schwatzwieß)</value></data>
+  <data name="ScanFeeder" xml:space="preserve"><value>Der Enzoch bruche, bes hä leddich es</value></data>
+  <data name="ScanClean" xml:space="preserve"><value>Jrad maache un Ränder schnigge</value></data>
+  <data name="ScanSearch" xml:space="preserve"><value>Tex erkenne, PDF zom Söke</value></data>
+  <data name="ScanName" xml:space="preserve"><value>Dateiname</value></data>
+  <data name="ScanFile" xml:space="preserve"><value>Scan</value></data>
+  <data name="ScanPages" xml:space="preserve"><value>Jescannte Sigge</value></data>
+  <data name="ScanGo" xml:space="preserve"><value>Scanne</value></data>
+  <data name="ScanNext" xml:space="preserve"><value>Nächste Sigg</value></data>
+  <data name="ScanStop" xml:space="preserve"><value>Ophüre</value></data>
+  <data name="ScanTurn" xml:space="preserve"><value>Drihe</value></data>
+  <data name="ScanSave" xml:space="preserve"><value>PDF speichere</value></data>
+  <data name="ScanFolder" xml:space="preserve"><value>Ordner för Scans</value></data>
+  <data name="ScanLooking" xml:space="preserve"><value>Scanner wääde jesook…</value></data>
+  <data name="ScanRunning" xml:space="preserve"><value>Et weed jescannt…</value></data>
+  <data name="ScanReading" xml:space="preserve"><value>Tex weed erkannt…</value></data>
+  <data name="ScanWriting" xml:space="preserve"><value>PDF weed jeschrevve…</value></data>
+  <data name="ScanSaved" xml:space="preserve"><value>Jespeichert: {0}</value></data>
+  <data name="ScanNoText" xml:space="preserve"><value>Dä Tex leet sich nit erkenne; doför bruch Windows e Sprochpaket met Texerkennung.</value></data>
+  <data name="ScanNoWia" xml:space="preserve"><value>Windows hät he kein Scannerdeenste.</value></data>
+  <data name="ScanNone" xml:space="preserve"><value>Keine Scanner jefunge. Es hä aan un en Windows enjerich?</value></data>
+  <data name="ScanGone" xml:space="preserve"><value>Dä Scanner antwoot nit.</value></data>
+  <data name="ScanBusy" xml:space="preserve"><value>Dä Scanner es am werke.</value></data>
+  <data name="ScanEmpty" xml:space="preserve"><value>Em Enzoch litt kei Papier.</value></data>
+  <data name="ScanJam" xml:space="preserve"><value>Em Scanner klemmp Papier.</value></data>
+  <data name="ScanDiscard" xml:space="preserve"><value>De jescannte Sigge sin noch nit jespeichert. Fottschmieße?</value></data>
+  <data name="PdfFill" xml:space="preserve"><value>PDF usfölle</value></data>
+  <data name="PdfSign" xml:space="preserve"><value>Ungerschreff</value></data>
+  <data name="SignHint" xml:space="preserve"><value>Met Muus, Finger udder Steff schrieve udder e Foto vun dinger Ungerschreff op wießem Papier nemme. Dat es kein dijitale Signatur.</value></data>
+  <data name="SignKeep" xml:space="preserve"><value>Op däm PC verschlösselt merke</value></data>
+  <data name="SignClear" xml:space="preserve"><value>Neu aanfange</value></data>
+  <data name="SignPicture" xml:space="preserve"><value>Foto ussöke…</value></data>
+  <data name="FillCheck" xml:space="preserve"><value>Höckche setze</value></data>
+  <data name="FillCross" xml:space="preserve"><value>Krütz setze</value></data>
+  <data name="FillMove" xml:space="preserve"><value>Verschiebe</value></data>
+  <data name="FillBlack" xml:space="preserve"><value>Schwatz</value></data>
+  <data name="FillBlue" xml:space="preserve"><value>Blau</value></data>
+  <data name="FillSmaller" xml:space="preserve"><value>Kleiner</value></data>
+  <data name="FillLarger" xml:space="preserve"><value>Jrößer</value></data>
+  <data name="FillHint" xml:space="preserve"><value>Klick setz Tex udder Zeiche do hin. Wat do litt, kannste trecke un met Entf fottdonn. Et Orijinal bliev, wie et es.</value></data>
+  <data name="FillSigned" xml:space="preserve"><value>Die Datei es dijital signiert. De Signatur jilt nor em Orijinal, en der neue Datei nit mih.</value></data>
+  <data name="FillNoView" xml:space="preserve"><value>Windows kann de Sigge nit zeije. Usfölle jeiht trotzdäm, nor ohne Vörschau.</value></data>
+  <data name="FillDone" xml:space="preserve"><value>usjeföllt</value></data>
+  <data name="PrintJobs" xml:space="preserve"><value>Druckopdräch</value></data>
+  <data name="JobDocument" xml:space="preserve"><value>Dokument</value></data>
+  <data name="JobPrinter" xml:space="preserve"><value>Drucker</value></data>
+  <data name="JobState" xml:space="preserve"><value>Zostand</value></data>
+  <data name="JobPages" xml:space="preserve"><value>Sigge</value></data>
+  <data name="JobSince" xml:space="preserve"><value>Zigg</value></data>
+  <data name="JobCancel" xml:space="preserve"><value>Avbreche</value></data>
+  <data name="JobHold" xml:space="preserve"><value>Aanhalde</value></data>
+  <data name="JobResume" xml:space="preserve"><value>Wiggermaache</value></data>
+  <data name="JobService" xml:space="preserve"><value>Druckdeens neu starte…</value></data>
+  <data name="JobServiceAsk" xml:space="preserve"><value>Hilf, wann ene Opdrach fasshängk. Wat jrad druck, fängk noher neu aan, un Windows froch noh Adminrääch. Wigger?</value></data>
+  <data name="JobHint" xml:space="preserve"><value>Opdräch vun andere kann nor ene Administrator ändere.</value></data>
+  <data name="JobNone" xml:space="preserve"><value>Kein Druckopdräch</value></data>
+  <data name="JobCount" xml:space="preserve"><value>{0} en der Waadeschlang</value></data>
+  <data name="JobPick" xml:space="preserve"><value>Bes esu jot un nemm eets ene Opdrach.</value></data>
+  <data name="JobDeleting" xml:space="preserve"><value>weed fottjedonn</value></data>
+  <data name="JobPaper" xml:space="preserve"><value>kei Papier</value></data>
+  <data name="JobOffline" xml:space="preserve"><value>Drucker nit ze krijje</value></data>
+  <data name="JobError" xml:space="preserve"><value>Fähler</value></data>
+  <data name="JobPaused" xml:space="preserve"><value>aanjehalde</value></data>
+  <data name="JobPrinting" xml:space="preserve"><value>druck</value></data>
+  <data name="JobDone" xml:space="preserve"><value>jedruck</value></data>
+  <data name="JobWaiting" xml:space="preserve"><value>waadt</value></data>
+  <data name="PosterKeys" xml:space="preserve"><value>Tastekürzel</value></data>
 </root>

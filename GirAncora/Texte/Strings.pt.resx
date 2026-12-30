@@ -2162,4 +2162,76 @@
   <data name="MeetingCopy" xml:space="preserve"><value>Copiar horas</value></data>
   <data name="SequenceTimed" xml:space="preserve"><value>Sugerir a uma hora…</value></data>
   <data name="MeetingNoHour" xml:space="preserve"><value>Nenhuma hora serve a todos</value></data>
+  <data name="Scan" xml:space="preserve"><value>Digitalizar</value></data>
+  <data name="ScanDevice" xml:space="preserve"><value>Digitalizador</value></data>
+  <data name="ScanQuality" xml:space="preserve"><value>Resolução</value></data>
+  <data name="ScanColor" xml:space="preserve"><value>A cores</value></data>
+  <data name="ScanGray" xml:space="preserve"><value>Tons de cinzento</value></data>
+  <data name="ScanText" xml:space="preserve"><value>Texto (preto e branco)</value></data>
+  <data name="ScanFeeder" xml:space="preserve"><value>Usar o alimentador até ficar vazio</value></data>
+  <data name="ScanClean" xml:space="preserve"><value>Endireitar e cortar margens</value></data>
+  <data name="ScanSearch" xml:space="preserve"><value>Reconhecer texto, PDF pesquisável</value></data>
+  <data name="ScanName" xml:space="preserve"><value>Nome do ficheiro</value></data>
+  <data name="ScanFile" xml:space="preserve"><value>Digitalização</value></data>
+  <data name="ScanPages" xml:space="preserve"><value>Páginas digitalizadas</value></data>
+  <data name="ScanGo" xml:space="preserve"><value>Digitalizar</value></data>
+  <data name="ScanNext" xml:space="preserve"><value>Página seguinte</value></data>
+  <data name="ScanStop" xml:space="preserve"><value>Parar</value></data>
+  <data name="ScanTurn" xml:space="preserve"><value>Rodar</value></data>
+  <data name="ScanSave" xml:space="preserve"><value>Guardar PDF</value></data>
+  <data name="ScanFolder" xml:space="preserve"><value>Pasta para digitalizações</value></data>
+  <data name="ScanLooking" xml:space="preserve"><value>A procurar digitalizadores…</value></data>
+  <data name="ScanRunning" xml:space="preserve"><value>A digitalizar…</value></data>
+  <data name="ScanReading" xml:space="preserve"><value>A reconhecer texto…</value></data>
+  <data name="ScanWriting" xml:space="preserve"><value>A criar PDF…</value></data>
+  <data name="ScanSaved" xml:space="preserve"><value>Guardado: {0}</value></data>
+  <data name="ScanNoText" xml:space="preserve"><value>O texto não foi reconhecido; o Windows precisa de um pacote de idioma com reconhecimento de texto.</value></data>
+  <data name="ScanNoWia" xml:space="preserve"><value>O Windows não tem aqui serviços de digitalização.</value></data>
+  <data name="ScanNone" xml:space="preserve"><value>Nenhum digitalizador encontrado. Está ligado e configurado no Windows?</value></data>
+  <data name="ScanGone" xml:space="preserve"><value>O digitalizador não responde.</value></data>
+  <data name="ScanBusy" xml:space="preserve"><value>O digitalizador está ocupado.</value></data>
+  <data name="ScanEmpty" xml:space="preserve"><value>Não há papel no alimentador.</value></data>
+  <data name="ScanJam" xml:space="preserve"><value>Há papel encravado no digitalizador.</value></data>
+  <data name="ScanDiscard" xml:space="preserve"><value>As páginas digitalizadas ainda não foram guardadas. Rejeitar?</value></data>
+  <data name="PdfFill" xml:space="preserve"><value>Preencher PDF</value></data>
+  <data name="PdfSign" xml:space="preserve"><value>Assinatura</value></data>
+  <data name="SignHint" xml:space="preserve"><value>Escreva com rato, dedo ou caneta, ou escolha uma foto da sua assinatura em papel branco. Não é uma assinatura digital.</value></data>
+  <data name="SignKeep" xml:space="preserve"><value>Memorizar neste PC, cifrada</value></data>
+  <data name="SignClear" xml:space="preserve"><value>Recomeçar</value></data>
+  <data name="SignPicture" xml:space="preserve"><value>Escolher foto…</value></data>
+  <data name="FillCheck" xml:space="preserve"><value>Colocar um visto</value></data>
+  <data name="FillCross" xml:space="preserve"><value>Colocar uma cruz</value></data>
+  <data name="FillMove" xml:space="preserve"><value>Mover</value></data>
+  <data name="FillBlack" xml:space="preserve"><value>Preto</value></data>
+  <data name="FillBlue" xml:space="preserve"><value>Azul</value></data>
+  <data name="FillSmaller" xml:space="preserve"><value>Mais pequeno</value></data>
+  <data name="FillLarger" xml:space="preserve"><value>Maior</value></data>
+  <data name="FillHint" xml:space="preserve"><value>Clique para colocar texto ou uma marca. O que colocou pode ser arrastado e apagado com Del. O original não muda.</value></data>
+  <data name="FillSigned" xml:space="preserve"><value>Este ficheiro tem assinatura digital. A assinatura só vale no original, não no novo ficheiro.</value></data>
+  <data name="FillNoView" xml:space="preserve"><value>O Windows não consegue mostrar as páginas. Pode preencher na mesma, mas sem pré-visualização.</value></data>
+  <data name="FillDone" xml:space="preserve"><value>preenchido</value></data>
+  <data name="PrintJobs" xml:space="preserve"><value>Trabalhos de impressão</value></data>
+  <data name="JobDocument" xml:space="preserve"><value>Documento</value></data>
+  <data name="JobPrinter" xml:space="preserve"><value>Impressora</value></data>
+  <data name="JobState" xml:space="preserve"><value>Estado</value></data>
+  <data name="JobPages" xml:space="preserve"><value>Páginas</value></data>
+  <data name="JobSince" xml:space="preserve"><value>Desde</value></data>
+  <data name="JobCancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="JobHold" xml:space="preserve"><value>Pausar</value></data>
+  <data name="JobResume" xml:space="preserve"><value>Retomar</value></data>
+  <data name="JobService" xml:space="preserve"><value>Reiniciar serviço de impressão…</value></data>
+  <data name="JobServiceAsk" xml:space="preserve"><value>Ajuda quando um trabalho está preso. As impressões em curso recomeçam e o Windows pede direitos de administrador. Continuar?</value></data>
+  <data name="JobHint" xml:space="preserve"><value>Só um administrador pode alterar trabalhos de outros utilizadores.</value></data>
+  <data name="JobNone" xml:space="preserve"><value>Sem trabalhos de impressão</value></data>
+  <data name="JobCount" xml:space="preserve"><value>{0} na fila</value></data>
+  <data name="JobPick" xml:space="preserve"><value>Escolha primeiro um trabalho.</value></data>
+  <data name="JobDeleting" xml:space="preserve"><value>a eliminar</value></data>
+  <data name="JobPaper" xml:space="preserve"><value>sem papel</value></data>
+  <data name="JobOffline" xml:space="preserve"><value>impressora offline</value></data>
+  <data name="JobError" xml:space="preserve"><value>erro</value></data>
+  <data name="JobPaused" xml:space="preserve"><value>em pausa</value></data>
+  <data name="JobPrinting" xml:space="preserve"><value>a imprimir</value></data>
+  <data name="JobDone" xml:space="preserve"><value>impresso</value></data>
+  <data name="JobWaiting" xml:space="preserve"><value>em espera</value></data>
+  <data name="PosterKeys" xml:space="preserve"><value>Atalhos de teclado</value></data>
 </root>

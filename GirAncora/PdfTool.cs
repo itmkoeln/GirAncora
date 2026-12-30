@@ -25,6 +25,66 @@ namespace GirAncora
         public static byte[] Merge(IEnumerable<byte[]> files) { return Build(files.Select(f => { var p = new PdfTool(f); return (p, p.Pages()); }).ToList()); }
         /// <summary>pages: Nummern ab 1.</summary>
         public static byte[] Take(byte[] file, IEnumerable<int> pages) { var p = new PdfTool(file); List<int> all = p.Pages(); return Build(new List<(PdfTool, List<int>)> { (p, pages.Where(n => n >= 1 && n <= all.Count).Select(n => all[n - 1]).ToList()) }); }
+        /// <summary>Legt Ausgefülltes fest über die Seiten; marks: Seite ab 1. Verschlüsselte Dateien wie sonst nicht.</summary>
+        public static byte[] Stamp(byte[] file, Dictionary<int, PdfOverlay> marks)
+        {
+            var p = new PdfTool(file); List<int> all = p.Pages();
+            foreach (KeyValuePair<int, PdfOverlay> m in marks) if (m.Key >= 1 && m.Key <= all.Count && m.Value.Commands.Length > 0) p.Cover(all[m.Key - 1], m.Value);
+            return Build(new List<(PdfTool, List<int>)> { (p, all) });
+        }
+
+        /// <summary>Maße einer Seite, wie sie zu sehen ist, in Punkt.</summary>
+        public static List<(double Width, double Height)> Sizes(byte[] file)
+        {
+            var p = new PdfTool(file);
+            return p.Pages().Select(n => { (double[] b, int r) = p.Shape(n); double w = b[2] - b[0], h = b[3] - b[1]; return r % 180 == 0 ? (w, h) : (h, w); }).ToList();
+        }
+
+        private string Follow(string value) { for (int i = 0; i < 8 && Ref(value) is int n && n > 0; i++) value = _objects.TryGetValue(n, out var o) ? o.Head.Trim() : null; return value; }
+        /// <summary>Eigener oder geerbter Eintrag einer Seite.</summary>
+        private string Of(int page, string key) { return Follow(Value(_objects[page].Head, key) ?? (_extra.TryGetValue(page, out string more) ? Value("<<" + more + ">>", key) : null)); }
+
+        private (double[] Box, int Turn) Shape(int page)
+        {
+            double[] Box(string key)
+            {
+                string v = Of(page, key); if (v == null) return null;
+                var all = new List<double>(); for (int i = v.IndexOf('[') + 1; i > 0 && i < v.Length && v[i] != ']';) { if (White(v[i])) { i++; continue; } int e = Whole(v, i); string one = Follow(v.Substring(i, e - i)); all.Add(double.Parse(one, NumberStyles.Float, CultureInfo.InvariantCulture)); i = e; }
+                return all.Count < 4 ? null : new[] { Math.Min(all[0], all[2]), Math.Min(all[1], all[3]), Math.Max(all[0], all[2]), Math.Max(all[1], all[3]) };
+            }
+            double[] media = Box("MediaBox") ?? new double[] { 0, 0, 612, 792 }, crop = Box("CropBox");
+            if (crop != null) { crop = new[] { Math.Max(media[0], crop[0]), Math.Max(media[1], crop[1]), Math.Min(media[2], crop[2]), Math.Min(media[3], crop[3]) }; if (crop[2] - crop[0] > 1 && crop[3] - crop[1] > 1) media = crop; }
+            int.TryParse(Of(page, "Rotate"), out int turn);
+            return (media, (turn % 360 + 360) % 360 / 90 * 90);
+        }
+
+        private int Store(string head, byte[] stream) { int n = _objects.Keys.Max() + 1; _objects[n] = (head, stream); return n; }
+
+        private void Cover(int page, PdfOverlay over)
+        {
+            (double[] b, int turn) = Shape(page);
+            string N(double v) => PdfPages.N(v);
+            string matrix = turn == 90 ? "0 1 -1 0 " + N(b[2]) + " " + N(b[1]) : turn == 180 ? "-1 0 0 -1 " + N(b[2]) + " " + N(b[3]) : turn == 270 ? "0 -1 1 0 " + N(b[0]) + " " + N(b[3]) : "1 0 0 1 " + N(b[0]) + " " + N(b[1]);
+            int before = Store(" << >> ", Raw.GetBytes("q\n")), after = Store(" << /Filter /FlateDecode >> ", PdfPages.Deflate(Raw.GetBytes("\nQ\nq " + matrix + " cm\n" + over.Commands + "Q\n")));
+            string head = _objects[page].Head, old = Value(head, "Contents");
+            if (old != null && Ref(old) is int far && far > 0 && _objects.TryGetValue(far, out var list) && list.Stream == null) old = list.Head.Trim(); // Verweis auf eine Liste
+            string middle = old == null ? "" : old.StartsWith('[') ? old.Trim('[', ']', ' ') : old;
+            string resources = Of(page, "Resources") ?? "<< >>", pictures = Follow(Value(resources, "XObject")) ?? "<< >>";
+            var add = new StringBuilder();
+            for (int i = 0; i < over.Pictures.Count; i++)
+            {
+                PdfOverlay.Picture p = over.Pictures[i];
+                string size = "/Type /XObject /Subtype /Image /Width " + p.Width + " /Height " + p.Height + " /BitsPerComponent 8 /Filter /FlateDecode ";
+                int mask = p.Alpha == null ? 0 : Store(" << " + size + "/ColorSpace /DeviceGray >> ", PdfPages.Deflate(p.Alpha));
+                add.Append(" /GirIm" + i + " " + Store(" << " + size + "/ColorSpace /DeviceRGB " + (mask > 0 ? "/SMask " + mask + " 0 R " : "") + ">> ", PdfPages.Deflate(p.Rgb)) + " 0 R");
+            }
+            pictures = pictures.Substring(0, pictures.LastIndexOf(">>", StringComparison.Ordinal)) + add + " >>";
+            resources = Without(" " + resources + " ", "XObject"); resources = resources.Substring(0, resources.LastIndexOf(">>", StringComparison.Ordinal)) + " /XObject " + pictures + " >>";
+            head = Without(head, "Contents", "Resources");
+            _objects[page] = (head.Substring(0, head.LastIndexOf(">>", StringComparison.Ordinal)) + " /Contents [" + before + " 0 R " + middle + " " + after + " 0 R] /Resources " + resources + " >>", null);
+            if (_extra.TryGetValue(page, out string more)) _extra[page] = Without("<<" + more + ">>", "Resources").Trim().Trim('<', '>'); // sonst stünde es doppelt da
+        }
+
         public static int Count(byte[] file) { return new PdfTool(file).Pages().Count; }
 
         private PdfTool(byte[] data)

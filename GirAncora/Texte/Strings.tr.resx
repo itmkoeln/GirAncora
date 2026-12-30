@@ -2162,4 +2162,76 @@
   <data name="MeetingCopy" xml:space="preserve"><value>Saatleri kopyala</value></data>
   <data name="SequenceTimed" xml:space="preserve"><value>Bir saatte öner…</value></data>
   <data name="MeetingNoHour" xml:space="preserve"><value>Herkese uyan saat yok</value></data>
+  <data name="Scan" xml:space="preserve"><value>Tara</value></data>
+  <data name="ScanDevice" xml:space="preserve"><value>Tarayıcı</value></data>
+  <data name="ScanQuality" xml:space="preserve"><value>Çözünürlük</value></data>
+  <data name="ScanColor" xml:space="preserve"><value>Renkli</value></data>
+  <data name="ScanGray" xml:space="preserve"><value>Gri tonlama</value></data>
+  <data name="ScanText" xml:space="preserve"><value>Metin (siyah beyaz)</value></data>
+  <data name="ScanFeeder" xml:space="preserve"><value>Besleyiciyi boşalana kadar kullan</value></data>
+  <data name="ScanClean" xml:space="preserve"><value>Düzelt ve kenarları kırp</value></data>
+  <data name="ScanSearch" xml:space="preserve"><value>Metni tanı, PDF’te arama yapılabilsin</value></data>
+  <data name="ScanName" xml:space="preserve"><value>Dosya adı</value></data>
+  <data name="ScanFile" xml:space="preserve"><value>Tarama</value></data>
+  <data name="ScanPages" xml:space="preserve"><value>Taranan sayfalar</value></data>
+  <data name="ScanGo" xml:space="preserve"><value>Tara</value></data>
+  <data name="ScanNext" xml:space="preserve"><value>Sonraki sayfa</value></data>
+  <data name="ScanStop" xml:space="preserve"><value>Durdur</value></data>
+  <data name="ScanTurn" xml:space="preserve"><value>Döndür</value></data>
+  <data name="ScanSave" xml:space="preserve"><value>PDF kaydet</value></data>
+  <data name="ScanFolder" xml:space="preserve"><value>Tarama klasörü</value></data>
+  <data name="ScanLooking" xml:space="preserve"><value>Tarayıcılar aranıyor…</value></data>
+  <data name="ScanRunning" xml:space="preserve"><value>Taranıyor…</value></data>
+  <data name="ScanReading" xml:space="preserve"><value>Metin tanınıyor…</value></data>
+  <data name="ScanWriting" xml:space="preserve"><value>PDF yazılıyor…</value></data>
+  <data name="ScanSaved" xml:space="preserve"><value>Kaydedildi: {0}</value></data>
+  <data name="ScanNoText" xml:space="preserve"><value>Metin tanınamadı; bunun için Windows’ta metin tanımalı bir dil paketi gerekir.</value></data>
+  <data name="ScanNoWia" xml:space="preserve"><value>Windows’ta burada tarayıcı hizmeti yok.</value></data>
+  <data name="ScanNone" xml:space="preserve"><value>Tarayıcı bulunamadı. Açık ve Windows’ta kurulu mu?</value></data>
+  <data name="ScanGone" xml:space="preserve"><value>Tarayıcı yanıt vermiyor.</value></data>
+  <data name="ScanBusy" xml:space="preserve"><value>Tarayıcı meşgul.</value></data>
+  <data name="ScanEmpty" xml:space="preserve"><value>Besleyicide kâğıt yok.</value></data>
+  <data name="ScanJam" xml:space="preserve"><value>Tarayıcıda kâğıt sıkışmış.</value></data>
+  <data name="ScanDiscard" xml:space="preserve"><value>Taranan sayfalar henüz kaydedilmedi. Atılsın mı?</value></data>
+  <data name="PdfFill" xml:space="preserve"><value>PDF doldur</value></data>
+  <data name="PdfSign" xml:space="preserve"><value>İmza</value></data>
+  <data name="SignHint" xml:space="preserve"><value>Fare, parmak veya kalemle yazın ya da beyaz kâğıttaki imzanızın fotoğrafını seçin. Bu dijital imza değildir.</value></data>
+  <data name="SignKeep" xml:space="preserve"><value>Bu bilgisayarda şifreli olarak hatırla</value></data>
+  <data name="SignClear" xml:space="preserve"><value>Baştan başla</value></data>
+  <data name="SignPicture" xml:space="preserve"><value>Fotoğraf seç…</value></data>
+  <data name="FillCheck" xml:space="preserve"><value>Onay işareti koy</value></data>
+  <data name="FillCross" xml:space="preserve"><value>Çarpı koy</value></data>
+  <data name="FillMove" xml:space="preserve"><value>Taşı</value></data>
+  <data name="FillBlack" xml:space="preserve"><value>Siyah</value></data>
+  <data name="FillBlue" xml:space="preserve"><value>Mavi</value></data>
+  <data name="FillSmaller" xml:space="preserve"><value>Daha küçük</value></data>
+  <data name="FillLarger" xml:space="preserve"><value>Daha büyük</value></data>
+  <data name="FillHint" xml:space="preserve"><value>Metin veya işaret koymak için tıklayın. Koyduğunuz şey sürüklenebilir, Del ile silinir. Özgün dosya değişmez.</value></data>
+  <data name="FillSigned" xml:space="preserve"><value>Bu dosya dijital olarak imzalı. İmza yalnızca özgün dosyada geçerlidir, yeni dosyada değil.</value></data>
+  <data name="FillNoView" xml:space="preserve"><value>Windows sayfaları gösteremiyor. Yine de doldurabilirsiniz, ama önizleme olmadan.</value></data>
+  <data name="FillDone" xml:space="preserve"><value>dolduruldu</value></data>
+  <data name="PrintJobs" xml:space="preserve"><value>Yazdırma işleri</value></data>
+  <data name="JobDocument" xml:space="preserve"><value>Belge</value></data>
+  <data name="JobPrinter" xml:space="preserve"><value>Yazıcı</value></data>
+  <data name="JobState" xml:space="preserve"><value>Durum</value></data>
+  <data name="JobPages" xml:space="preserve"><value>Sayfa</value></data>
+  <data name="JobSince" xml:space="preserve"><value>Başlangıç</value></data>
+  <data name="JobCancel" xml:space="preserve"><value>İptal et</value></data>
+  <data name="JobHold" xml:space="preserve"><value>Duraklat</value></data>
+  <data name="JobResume" xml:space="preserve"><value>Sürdür</value></data>
+  <data name="JobService" xml:space="preserve"><value>Yazdırma hizmetini yeniden başlat…</value></data>
+  <data name="JobServiceAsk" xml:space="preserve"><value>Bir iş takıldığında yardımcı olur. Süren baskılar yeniden başlar ve Windows yönetici izni ister. Devam edilsin mi?</value></data>
+  <data name="JobHint" xml:space="preserve"><value>Diğer kullanıcıların işlerini yalnızca yönetici değiştirebilir.</value></data>
+  <data name="JobNone" xml:space="preserve"><value>Yazdırma işi yok</value></data>
+  <data name="JobCount" xml:space="preserve"><value>Kuyrukta {0}</value></data>
+  <data name="JobPick" xml:space="preserve"><value>Önce bir iş seçin.</value></data>
+  <data name="JobDeleting" xml:space="preserve"><value>siliniyor</value></data>
+  <data name="JobPaper" xml:space="preserve"><value>kâğıt yok</value></data>
+  <data name="JobOffline" xml:space="preserve"><value>yazıcı çevrimdışı</value></data>
+  <data name="JobError" xml:space="preserve"><value>hata</value></data>
+  <data name="JobPaused" xml:space="preserve"><value>duraklatıldı</value></data>
+  <data name="JobPrinting" xml:space="preserve"><value>yazdırılıyor</value></data>
+  <data name="JobDone" xml:space="preserve"><value>yazdırıldı</value></data>
+  <data name="JobWaiting" xml:space="preserve"><value>bekliyor</value></data>
+  <data name="PosterKeys" xml:space="preserve"><value>Klavye kısayolları</value></data>
 </root>

@@ -2162,4 +2162,76 @@
   <data name="MeetingCopy" xml:space="preserve"><value>Kopiér tider</value></data>
   <data name="SequenceTimed" xml:space="preserve"><value>Foreslå på et tidspunkt…</value></data>
   <data name="MeetingNoHour" xml:space="preserve"><value>Ingen time passer alle</value></data>
+  <data name="Scan" xml:space="preserve"><value>Scan</value></data>
+  <data name="ScanDevice" xml:space="preserve"><value>Scanner</value></data>
+  <data name="ScanQuality" xml:space="preserve"><value>Opløsning</value></data>
+  <data name="ScanColor" xml:space="preserve"><value>Farve</value></data>
+  <data name="ScanGray" xml:space="preserve"><value>Gråtoner</value></data>
+  <data name="ScanText" xml:space="preserve"><value>Tekst (sort-hvid)</value></data>
+  <data name="ScanFeeder" xml:space="preserve"><value>Brug arkføderen, til den er tom</value></data>
+  <data name="ScanClean" xml:space="preserve"><value>Ret op og beskær kanter</value></data>
+  <data name="ScanSearch" xml:space="preserve"><value>Genkend tekst, gør PDF søgbar</value></data>
+  <data name="ScanName" xml:space="preserve"><value>Filnavn</value></data>
+  <data name="ScanFile" xml:space="preserve"><value>Scanning</value></data>
+  <data name="ScanPages" xml:space="preserve"><value>Scannede sider</value></data>
+  <data name="ScanGo" xml:space="preserve"><value>Scan</value></data>
+  <data name="ScanNext" xml:space="preserve"><value>Næste side</value></data>
+  <data name="ScanStop" xml:space="preserve"><value>Stop</value></data>
+  <data name="ScanTurn" xml:space="preserve"><value>Rotér</value></data>
+  <data name="ScanSave" xml:space="preserve"><value>Gem PDF</value></data>
+  <data name="ScanFolder" xml:space="preserve"><value>Mappe til scanninger</value></data>
+  <data name="ScanLooking" xml:space="preserve"><value>Søger efter scannere…</value></data>
+  <data name="ScanRunning" xml:space="preserve"><value>Scanner…</value></data>
+  <data name="ScanReading" xml:space="preserve"><value>Genkender tekst…</value></data>
+  <data name="ScanWriting" xml:space="preserve"><value>Skriver PDF…</value></data>
+  <data name="ScanSaved" xml:space="preserve"><value>Gemt: {0}</value></data>
+  <data name="ScanNoText" xml:space="preserve"><value>Teksten kunne ikke genkendes; Windows skal bruge en sprogpakke med tekstgenkendelse.</value></data>
+  <data name="ScanNoWia" xml:space="preserve"><value>Windows har ingen scannertjenester her.</value></data>
+  <data name="ScanNone" xml:space="preserve"><value>Ingen scanner fundet. Er den tændt og sat op i Windows?</value></data>
+  <data name="ScanGone" xml:space="preserve"><value>Scanneren svarer ikke.</value></data>
+  <data name="ScanBusy" xml:space="preserve"><value>Scanneren er optaget.</value></data>
+  <data name="ScanEmpty" xml:space="preserve"><value>Der er intet papir i arkføderen.</value></data>
+  <data name="ScanJam" xml:space="preserve"><value>Der sidder papir fast i scanneren.</value></data>
+  <data name="ScanDiscard" xml:space="preserve"><value>De scannede sider er ikke gemt endnu. Kassér dem?</value></data>
+  <data name="PdfFill" xml:space="preserve"><value>Udfyld PDF</value></data>
+  <data name="PdfSign" xml:space="preserve"><value>Underskrift</value></data>
+  <data name="SignHint" xml:space="preserve"><value>Skriv med mus, finger eller pen, eller vælg et foto af din underskrift på hvidt papir. Det er ikke en digital signatur.</value></data>
+  <data name="SignKeep" xml:space="preserve"><value>Husk på denne pc, krypteret</value></data>
+  <data name="SignClear" xml:space="preserve"><value>Begynd forfra</value></data>
+  <data name="SignPicture" xml:space="preserve"><value>Vælg foto…</value></data>
+  <data name="FillCheck" xml:space="preserve"><value>Sæt et flueben</value></data>
+  <data name="FillCross" xml:space="preserve"><value>Sæt et kryds</value></data>
+  <data name="FillMove" xml:space="preserve"><value>Flyt</value></data>
+  <data name="FillBlack" xml:space="preserve"><value>Sort</value></data>
+  <data name="FillBlue" xml:space="preserve"><value>Blå</value></data>
+  <data name="FillSmaller" xml:space="preserve"><value>Mindre</value></data>
+  <data name="FillLarger" xml:space="preserve"><value>Større</value></data>
+  <data name="FillHint" xml:space="preserve"><value>Klik for at placere tekst eller tegn. Det placerede kan trækkes og slettes med Del. Originalen ændres ikke.</value></data>
+  <data name="FillSigned" xml:space="preserve"><value>Filen er digitalt signeret. Signaturen gælder kun i originalen, ikke i den nye fil.</value></data>
+  <data name="FillNoView" xml:space="preserve"><value>Windows kan ikke vise siderne. Du kan stadig udfylde, blot uden visning.</value></data>
+  <data name="FillDone" xml:space="preserve"><value>udfyldt</value></data>
+  <data name="PrintJobs" xml:space="preserve"><value>Udskriftsjob</value></data>
+  <data name="JobDocument" xml:space="preserve"><value>Dokument</value></data>
+  <data name="JobPrinter" xml:space="preserve"><value>Printer</value></data>
+  <data name="JobState" xml:space="preserve"><value>Status</value></data>
+  <data name="JobPages" xml:space="preserve"><value>Sider</value></data>
+  <data name="JobSince" xml:space="preserve"><value>Siden</value></data>
+  <data name="JobCancel" xml:space="preserve"><value>Annullér</value></data>
+  <data name="JobHold" xml:space="preserve"><value>Pause</value></data>
+  <data name="JobResume" xml:space="preserve"><value>Genoptag</value></data>
+  <data name="JobService" xml:space="preserve"><value>Genstart udskriftstjenesten…</value></data>
+  <data name="JobServiceAsk" xml:space="preserve"><value>Hjælper, når et job sidder fast. Igangværende udskrifter starter forfra, og Windows beder om administratorrettigheder. Fortsæt?</value></data>
+  <data name="JobHint" xml:space="preserve"><value>Kun en administrator kan ændre andre brugeres job.</value></data>
+  <data name="JobNone" xml:space="preserve"><value>Ingen udskriftsjob</value></data>
+  <data name="JobCount" xml:space="preserve"><value>{0} i køen</value></data>
+  <data name="JobPick" xml:space="preserve"><value>Vælg først et job.</value></data>
+  <data name="JobDeleting" xml:space="preserve"><value>slettes</value></data>
+  <data name="JobPaper" xml:space="preserve"><value>mangler papir</value></data>
+  <data name="JobOffline" xml:space="preserve"><value>printer offline</value></data>
+  <data name="JobError" xml:space="preserve"><value>fejl</value></data>
+  <data name="JobPaused" xml:space="preserve"><value>sat på pause</value></data>
+  <data name="JobPrinting" xml:space="preserve"><value>udskriver</value></data>
+  <data name="JobDone" xml:space="preserve"><value>udskrevet</value></data>
+  <data name="JobWaiting" xml:space="preserve"><value>venter</value></data>
+  <data name="PosterKeys" xml:space="preserve"><value>Genvejstaster</value></data>
 </root>

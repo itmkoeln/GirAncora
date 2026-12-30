@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.73.0 (2026-12-30, intern)
+
+- Neu: Scannen aus dem Dock, mehrere Seiten, gerade gerichtet und beschnitten, als durchsuchbares PDF / New: scan from the dock, several pages, straightened and trimmed, as a searchable PDF
+- Neu: PDF ausfüllen mit Text, Haken, Kreuz und Unterschrift; das Original bleibt unverändert / New: fill in PDFs with text, check marks, crosses and a signature; the original stays unchanged
+- Neu: Druckaufträge aller Drucker sehen, anhalten und abbrechen / New: see, pause and cancel the print jobs of all printers
+- „Dock drucken“ macht jetzt ein Poster aller Docks mit Symbolen und Tasten, auch als PDF / “Print dock” now makes a poster of all docks with icons and shortcuts, also as a PDF
+
 ## 1.72.0 (2026-12-30, intern)
 
 - Neu: Monatskalender mit Kalenderwochen, Feiertagen, Terminen und Urlaub, einklappbar auf eine Woche / New: month calendar with week numbers, public holidays, events and vacation, can be collapsed to one week

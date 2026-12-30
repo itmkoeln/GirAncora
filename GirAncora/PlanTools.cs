@@ -176,15 +176,26 @@ namespace GirAncora
     /// <summary>Vorschau mit "Als PDF" und "Drucken" für alles, was auf eine Seite passt.</summary>
     internal sealed class PaperForm : Form
     {
-        public PaperForm(string title, bool wide, PaperPages.Page draw)
+        public PaperForm(string title, bool wide, PaperPages.Page draw, int pages = 1)
         {
+            int page = 0; Canvas view = PaperPages.Preview(wide ? 720 : 440, wide, title, draw, () => page);
             Dialogs.Setup(this, title);
             SuspendLayout();
             TableLayoutPanel t = Dialogs.Table(1);
-            t.Controls.Add(PaperPages.Preview(wide ? 720 : 440, wide, title, draw, () => 0));
+            t.Controls.Add(view);
             var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
             void B(string text, System.Action go) { var b = new Button { Text = text, AutoSize = true, MinimumSize = new Size(110, 30), Margin = new Padding(3, 6, 3, 3) }; b.Click += (s, e) => go(); row.Controls.Add(b); }
             B(L.T("PaperPdf"), () => PaperPages.SavePdf(this, title, wide, draw)); B(L.T("PaperPrint"), () => PaperPages.Print(this, title, wide, draw));
+            if (pages > 1)
+            {
+                var where = new Label { AutoSize = true, Margin = new Padding(8, 13, 8, 3), Text = L.T("PaperPageOf", 1, pages) };
+                void Go(int by) { if (page + by < 0 || page + by >= pages) return; page += by; where.Text = L.T("PaperPageOf", page + 1, pages); view.Invalidate(); }
+                void Small(string text, int by, string name) { var b = new Button { Text = text, AccessibleName = name, AutoSize = true, MinimumSize = new Size(36, 30), Margin = new Padding(3, 6, 3, 3) }; b.Click += (s, e) => Go(by); row.Controls.Add(b); }
+                Small("‹", -1, L.T("MonthBack")); row.Controls.Add(where); Small("›", 1, L.T("MonthOn"));
+                var fresh = new Timer { Interval = 700 }; int left = 6; // Symbole, die noch geladen werden
+                fresh.Tick += (s, e) => { view.Invalidate(); if (--left <= 0) fresh.Stop(); };
+                fresh.Start(); FormClosed += (s, e) => fresh.Dispose();
+            }
             t.Controls.Add(row);
             Controls.Add(t);
             AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink;

@@ -32,7 +32,7 @@ namespace GirAncora
             New(Traffic, () => L.T("NetLog"), 0x4A6A8A, 4, () => MiniForm.Open<NetLogForm>(), (g, pen, brush) => { g.DrawLine(pen, -14, -24, -14, 24); g.DrawLines(pen, new[] { P(-24, -13), P(-14, -24), P(-4, -13) }); g.DrawLine(pen, 14, -24, 14, 24); g.DrawLines(pen, new[] { P(4, 13), P(14, 24), P(24, 13) }); }),
             New(Usage, () => L.T("UsageStats"), 0x6B6F3A, 3, () => MiniForm.Open<UsageForm>(), (g, pen, brush) => { g.DrawLines(pen, new[] { P(-26, -24), P(-26, 24), P(26, 24) }); g.FillRectangle(brush, -17, 4, 9, 14); g.FillRectangle(brush, -3, -10, 9, 28); g.FillRectangle(brush, 11, -20, 9, 38); }),
             New(Picture, () => L.T("DockPicture"), 0x3D6F9E, 2, () => { using (Bitmap b = Dock?.Invoke()?.Portrait()) if (b != null) try { Clipboard.SetImage(b); Helpers.Say(L.T("DockPictureDone"), 3); } catch (ExternalException) { } }, (g, pen, brush) => { g.DrawRectangle(pen, -27, -22, 54, 44); g.DrawEllipse(pen, -15, -15, 30, 30); g.FillEllipse(brush, -5, -5, 10, 10); }),
-            New(Print, () => L.T("DockPrint"), 0x5A5F66, 2, Paper.Print, (g, pen, brush) => { g.DrawRectangle(pen, -27, -8, 54, 22); g.DrawRectangle(pen, -16, -27, 32, 19); g.DrawRectangle(pen, -16, 6, 32, 20); g.FillEllipse(brush, 15, -4, 6, 6); })
+            New(Print, () => L.T("DockPrint"), 0x5A5F66, 2, PosterSheet.Open, (g, pen, brush) => { g.DrawRectangle(pen, -27, -8, 54, 22); g.DrawRectangle(pen, -16, -27, 32, 19); g.DrawRectangle(pen, -16, 6, 32, 20); g.FillEllipse(brush, 15, -4, 6, 6); })
         };
     }
 
@@ -181,33 +181,6 @@ namespace GirAncora
             T.Controls.Add(DisplayTools.Source(L.T("UsageHint")));
             T.Controls.Add(Btn(L.T("ScreenTimeClear"), () => { MostUsed.Clear(); Close(); }));
             Finish();
-        }
-    }
-
-    // ---------------------------------------------------------------------- Papier
-
-    internal static class Paper
-    {
-        /// <summary>Bild des Docks und darunter, was darin liegt.</summary>
-        public static void Print()
-        {
-            DockForm dock = SafeTools.Dock?.Invoke();
-            if (dock == null) return;
-            List<string> lines = dock.Contents();
-            Bitmap picture = dock.Portrait();
-            int at = 0;
-            using (picture) using (var document = new PrintDocument { DocumentName = "GirAncora" }) using (var dialog = new PrintDialog { Document = document, UseEXDialog = true })
-            {
-                document.PrintPage += (s, e) =>
-                {
-                    float y = e.MarginBounds.Top;
-                    if (at == 0 && picture != null) { float side = Math.Min(e.MarginBounds.Width, e.MarginBounds.Height * .5f), k = side / Math.Max(picture.Width, picture.Height); e.Graphics.DrawImage(picture, e.MarginBounds.Left + (e.MarginBounds.Width - picture.Width * k) / 2, y, picture.Width * k, picture.Height * k); y += picture.Height * k + 20; }
-                    using (var font = new Font("Segoe UI", 10)) while (at < lines.Count && y + font.GetHeight(e.Graphics) < e.MarginBounds.Bottom) { e.Graphics.DrawString(lines[at++], font, Brushes.Black, e.MarginBounds.Left, y); y += font.GetHeight(e.Graphics); }
-                    e.HasMorePages = at < lines.Count;
-                };
-                if (dialog.ShowDialog() != DialogResult.OK) return;
-                try { document.Print(); } catch (InvalidPrinterException ex) { Dialogs.Error(null, ex.Message); } catch (System.ComponentModel.Win32Exception ex) { Dialogs.Error(null, ex.Message); }
-            }
         }
     }
 

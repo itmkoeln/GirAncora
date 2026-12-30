@@ -46,8 +46,19 @@ namespace GirAncora
             finally { WindowsDeleteString(s); }
         }
 
+        /// <summary>Wartet auf ein IAsyncAction und gibt es frei.</summary>
+        public static void Finish(IntPtr action, int ms = 2000) { Await(action, ms, false); }
+
+        /// <summary>Neues Objekt mit der gewünschten Schnittstelle.</summary>
+        public static IntPtr Make(string type, Guid iid)
+        {
+            IntPtr name = IntPtr.Zero, made = IntPtr.Zero;
+            try { Check(WindowsCreateString(type, type.Length, out name)); Check(RoActivateInstance(name, out made)); Check(Marshal.QueryInterface(made, in iid, out IntPtr right)); return right; }
+            finally { WindowsDeleteString(name); Release(ref made); }
+        }
+
         /// <summary>Wartet auf ein IAsyncOperation und gibt es frei.</summary>
-        public static IntPtr Await(IntPtr operation, int ms = 2000)
+        public static IntPtr Await(IntPtr operation, int ms = 2000, bool result = true)
         {
             if (operation == IntPtr.Zero) throw new InvalidOperationException();
             IntPtr info = IntPtr.Zero;
@@ -59,7 +70,7 @@ namespace GirAncora
                 {
                     int status = 0;
                     Check(((delegate* unmanaged[Stdcall]<IntPtr, int*, int>)Slot(info, 7))(info, &status));
-                    if (status == 1) return Call(operation, 8); // GetResults
+                    if (status == 1) return result ? Call(operation, 8) : IntPtr.Zero; // GetResults
                     if (status != 0) throw new InvalidOperationException("Status " + status);
                     Thread.Sleep(5);
                 }
@@ -74,6 +85,7 @@ namespace GirAncora
         [DllImport("combase.dll", CharSet = CharSet.Unicode)] private static extern int WindowsCreateString(string text, int length, out IntPtr result);
         [DllImport("combase.dll")] private static extern int WindowsDeleteString(IntPtr s);
         [DllImport("combase.dll")] private static extern IntPtr WindowsGetStringRawBuffer(IntPtr s, out int length);
+        [DllImport("combase.dll")] private static extern int RoActivateInstance(IntPtr name, out IntPtr made);
         [DllImport("combase.dll")] private static extern int RoGetActivationFactory(IntPtr name, ref Guid iid, out IntPtr factory);
     }
 }

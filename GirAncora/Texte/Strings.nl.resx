@@ -2162,4 +2162,76 @@
   <data name="MeetingCopy" xml:space="preserve"><value>Tijden kopiëren</value></data>
   <data name="SequenceTimed" xml:space="preserve"><value>Op een tijd voorstellen…</value></data>
   <data name="MeetingNoHour" xml:space="preserve"><value>Geen uur past iedereen</value></data>
+  <data name="Scan" xml:space="preserve"><value>Scannen</value></data>
+  <data name="ScanDevice" xml:space="preserve"><value>Scanner</value></data>
+  <data name="ScanQuality" xml:space="preserve"><value>Resolutie</value></data>
+  <data name="ScanColor" xml:space="preserve"><value>Kleur</value></data>
+  <data name="ScanGray" xml:space="preserve"><value>Grijswaarden</value></data>
+  <data name="ScanText" xml:space="preserve"><value>Tekst (zwart-wit)</value></data>
+  <data name="ScanFeeder" xml:space="preserve"><value>Invoer gebruiken tot hij leeg is</value></data>
+  <data name="ScanClean" xml:space="preserve"><value>Rechtzetten en randen bijsnijden</value></data>
+  <data name="ScanSearch" xml:space="preserve"><value>Tekst herkennen, pdf doorzoekbaar maken</value></data>
+  <data name="ScanName" xml:space="preserve"><value>Bestandsnaam</value></data>
+  <data name="ScanFile" xml:space="preserve"><value>Scan</value></data>
+  <data name="ScanPages" xml:space="preserve"><value>Gescande pagina’s</value></data>
+  <data name="ScanGo" xml:space="preserve"><value>Scannen</value></data>
+  <data name="ScanNext" xml:space="preserve"><value>Volgende pagina</value></data>
+  <data name="ScanStop" xml:space="preserve"><value>Stoppen</value></data>
+  <data name="ScanTurn" xml:space="preserve"><value>Draaien</value></data>
+  <data name="ScanSave" xml:space="preserve"><value>Pdf opslaan</value></data>
+  <data name="ScanFolder" xml:space="preserve"><value>Map voor scans</value></data>
+  <data name="ScanLooking" xml:space="preserve"><value>Scanners zoeken…</value></data>
+  <data name="ScanRunning" xml:space="preserve"><value>Bezig met scannen…</value></data>
+  <data name="ScanReading" xml:space="preserve"><value>Tekst herkennen…</value></data>
+  <data name="ScanWriting" xml:space="preserve"><value>Pdf maken…</value></data>
+  <data name="ScanSaved" xml:space="preserve"><value>Opgeslagen: {0}</value></data>
+  <data name="ScanNoText" xml:space="preserve"><value>De tekst kon niet worden herkend; Windows heeft daarvoor een taalpakket met tekstherkenning nodig.</value></data>
+  <data name="ScanNoWia" xml:space="preserve"><value>Windows heeft hier geen scannerdiensten.</value></data>
+  <data name="ScanNone" xml:space="preserve"><value>Geen scanner gevonden. Staat hij aan en is hij in Windows ingesteld?</value></data>
+  <data name="ScanGone" xml:space="preserve"><value>De scanner reageert niet.</value></data>
+  <data name="ScanBusy" xml:space="preserve"><value>De scanner is bezig.</value></data>
+  <data name="ScanEmpty" xml:space="preserve"><value>Er ligt geen papier in de invoer.</value></data>
+  <data name="ScanJam" xml:space="preserve"><value>Er zit papier vast in de scanner.</value></data>
+  <data name="ScanDiscard" xml:space="preserve"><value>De gescande pagina’s zijn nog niet opgeslagen. Weggooien?</value></data>
+  <data name="PdfFill" xml:space="preserve"><value>Pdf invullen</value></data>
+  <data name="PdfSign" xml:space="preserve"><value>Handtekening</value></data>
+  <data name="SignHint" xml:space="preserve"><value>Schrijf met muis, vinger of pen, of kies een foto van je handtekening op wit papier. Dit is geen digitale handtekening.</value></data>
+  <data name="SignKeep" xml:space="preserve"><value>Versleuteld onthouden op deze pc</value></data>
+  <data name="SignClear" xml:space="preserve"><value>Opnieuw beginnen</value></data>
+  <data name="SignPicture" xml:space="preserve"><value>Foto kiezen…</value></data>
+  <data name="FillCheck" xml:space="preserve"><value>Vinkje plaatsen</value></data>
+  <data name="FillCross" xml:space="preserve"><value>Kruisje plaatsen</value></data>
+  <data name="FillMove" xml:space="preserve"><value>Verplaatsen</value></data>
+  <data name="FillBlack" xml:space="preserve"><value>Zwart</value></data>
+  <data name="FillBlue" xml:space="preserve"><value>Blauw</value></data>
+  <data name="FillSmaller" xml:space="preserve"><value>Kleiner</value></data>
+  <data name="FillLarger" xml:space="preserve"><value>Groter</value></data>
+  <data name="FillHint" xml:space="preserve"><value>Klik om tekst of een teken te plaatsen. Geplaatste dingen kun je slepen en met Del wissen. Het origineel blijft ongewijzigd.</value></data>
+  <data name="FillSigned" xml:space="preserve"><value>Dit bestand is digitaal ondertekend. De handtekening geldt alleen in het origineel, niet in het nieuwe bestand.</value></data>
+  <data name="FillNoView" xml:space="preserve"><value>Windows kan de pagina’s niet tonen. Invullen kan wel, maar zonder voorbeeld.</value></data>
+  <data name="FillDone" xml:space="preserve"><value>ingevuld</value></data>
+  <data name="PrintJobs" xml:space="preserve"><value>Afdruktaken</value></data>
+  <data name="JobDocument" xml:space="preserve"><value>Document</value></data>
+  <data name="JobPrinter" xml:space="preserve"><value>Printer</value></data>
+  <data name="JobState" xml:space="preserve"><value>Status</value></data>
+  <data name="JobPages" xml:space="preserve"><value>Pagina’s</value></data>
+  <data name="JobSince" xml:space="preserve"><value>Sinds</value></data>
+  <data name="JobCancel" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="JobHold" xml:space="preserve"><value>Pauzeren</value></data>
+  <data name="JobResume" xml:space="preserve"><value>Hervatten</value></data>
+  <data name="JobService" xml:space="preserve"><value>Afdrukservice herstarten…</value></data>
+  <data name="JobServiceAsk" xml:space="preserve"><value>Helpt als een taak vastzit. Lopende afdrukken beginnen opnieuw en Windows vraagt om beheerdersrechten. Doorgaan?</value></data>
+  <data name="JobHint" xml:space="preserve"><value>Alleen een beheerder kan taken van andere gebruikers wijzigen.</value></data>
+  <data name="JobNone" xml:space="preserve"><value>Geen afdruktaken</value></data>
+  <data name="JobCount" xml:space="preserve"><value>{0} in de wachtrij</value></data>
+  <data name="JobPick" xml:space="preserve"><value>Kies eerst een taak.</value></data>
+  <data name="JobDeleting" xml:space="preserve"><value>wordt verwijderd</value></data>
+  <data name="JobPaper" xml:space="preserve"><value>geen papier</value></data>
+  <data name="JobOffline" xml:space="preserve"><value>printer offline</value></data>
+  <data name="JobError" xml:space="preserve"><value>fout</value></data>
+  <data name="JobPaused" xml:space="preserve"><value>gepauzeerd</value></data>
+  <data name="JobPrinting" xml:space="preserve"><value>drukt af</value></data>
+  <data name="JobDone" xml:space="preserve"><value>afgedrukt</value></data>
+  <data name="JobWaiting" xml:space="preserve"><value>wacht</value></data>
+  <data name="PosterKeys" xml:space="preserve"><value>Sneltoetsen</value></data>
 </root>

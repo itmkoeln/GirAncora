@@ -126,10 +126,12 @@ namespace GirAncora
             }, null));
         }
 
-        internal static string Recognize(Bitmap source)
+        internal static string Recognize(Bitmap source) { return Recognize(source, null); }
+        /// <summary>words: bekommt jedes Wort mit seinem Platz in Bildpunkten von source.</summary>
+        internal static string Recognize(Bitmap source, List<PdfPages.Word> words)
         {
             // Kleine Schrift erkennt Windows doppelt so groß deutlich besser.
-            int most = 2600, k = Math.Max(source.Width, source.Height) * 2 <= most ? 2 : 1;
+            int most = words == null ? 2600 : 4000, k = Math.Max(source.Width, source.Height) * 2 <= most ? 2 : 1;
             float fit = Math.Min(k, most / (float)Math.Max(source.Width, source.Height));
             int w = Math.Max(40, (int)(source.Width * fit)), h = Math.Max(40, (int)(source.Height * fit));
             IntPtr engines = IntPtr.Zero, engine = IntPtr.Zero, buffer = IntPtr.Zero, soft = IntPtr.Zero, result = IntPtr.Zero, lines = IntPtr.Zero;
@@ -155,11 +157,27 @@ namespace GirAncora
                 for (uint i = 0; i < count; i++)
                 {
                     IntPtr line; WinRt.Check(((delegate* unmanaged[Stdcall]<IntPtr, uint, IntPtr*, int>)WinRt.Slot(lines, 6))(lines, i, &line));
-                    try { if (text.Length > 0) text.Append("\r\n"); text.Append(WinRt.Text(line, 7)); } finally { WinRt.Release(ref line); }
+                    try { if (text.Length > 0) text.Append("\r\n"); text.Append(WinRt.Text(line, 7)); if (words != null) Words(line, words, fit); } finally { WinRt.Release(ref line); }
                 }
                 return text.ToString();
             }
             finally { WinRt.Release(ref lines); WinRt.Release(ref result); WinRt.Release(ref soft); WinRt.Release(ref buffer); WinRt.Release(ref engine); WinRt.Release(ref engines); }
+        }
+
+        private static void Words(IntPtr line, List<PdfPages.Word> to, float fit)
+        {
+            IntPtr all = WinRt.Call(line, 6);
+            try
+            {
+                uint count = 0; WinRt.Check(((delegate* unmanaged[Stdcall]<IntPtr, uint*, int>)WinRt.Slot(all, 7))(all, &count));
+                for (uint i = 0; i < count; i++)
+                {
+                    IntPtr word; WinRt.Check(((delegate* unmanaged[Stdcall]<IntPtr, uint, IntPtr*, int>)WinRt.Slot(all, 6))(all, i, &word));
+                    try { RectangleF r = default; WinRt.Check(((delegate* unmanaged[Stdcall]<IntPtr, RectangleF*, int>)WinRt.Slot(word, 6))(word, &r)); to.Add(new PdfPages.Word { Text = WinRt.Text(word, 7), X = r.X / fit, Y = r.Y / fit, Width = r.Width / fit, Height = r.Height / fit }); }
+                    finally { WinRt.Release(ref word); }
+                }
+            }
+            finally { WinRt.Release(ref all); }
         }
 
         /// <summary>Windows.Storage.Streams.Buffer mit den Bildpunkten.</summary>

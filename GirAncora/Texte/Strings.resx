@@ -2162,4 +2162,76 @@
   <data name="MeetingCopy" xml:space="preserve"><value>Copy times</value></data>
   <data name="SequenceTimed" xml:space="preserve"><value>Suggest at a time…</value></data>
   <data name="MeetingNoHour" xml:space="preserve"><value>No hour suits everyone</value></data>
+  <data name="Scan" xml:space="preserve"><value>Scan</value></data>
+  <data name="ScanDevice" xml:space="preserve"><value>Scanner</value></data>
+  <data name="ScanQuality" xml:space="preserve"><value>Resolution</value></data>
+  <data name="ScanColor" xml:space="preserve"><value>Color</value></data>
+  <data name="ScanGray" xml:space="preserve"><value>Grayscale</value></data>
+  <data name="ScanText" xml:space="preserve"><value>Text (black and white)</value></data>
+  <data name="ScanFeeder" xml:space="preserve"><value>Use the feeder until it is empty</value></data>
+  <data name="ScanClean" xml:space="preserve"><value>Straighten and trim edges</value></data>
+  <data name="ScanSearch" xml:space="preserve"><value>Recognize text, make the PDF searchable</value></data>
+  <data name="ScanName" xml:space="preserve"><value>File name</value></data>
+  <data name="ScanFile" xml:space="preserve"><value>Scan</value></data>
+  <data name="ScanPages" xml:space="preserve"><value>Scanned pages</value></data>
+  <data name="ScanGo" xml:space="preserve"><value>Scan</value></data>
+  <data name="ScanNext" xml:space="preserve"><value>Next page</value></data>
+  <data name="ScanStop" xml:space="preserve"><value>Stop</value></data>
+  <data name="ScanTurn" xml:space="preserve"><value>Rotate</value></data>
+  <data name="ScanSave" xml:space="preserve"><value>Save PDF</value></data>
+  <data name="ScanFolder" xml:space="preserve"><value>Folder for scans</value></data>
+  <data name="ScanLooking" xml:space="preserve"><value>Looking for scanners…</value></data>
+  <data name="ScanRunning" xml:space="preserve"><value>Scanning…</value></data>
+  <data name="ScanReading" xml:space="preserve"><value>Recognizing text…</value></data>
+  <data name="ScanWriting" xml:space="preserve"><value>Writing PDF…</value></data>
+  <data name="ScanSaved" xml:space="preserve"><value>Saved: {0}</value></data>
+  <data name="ScanNoText" xml:space="preserve"><value>The text could not be recognized; Windows needs a language pack with text recognition for this.</value></data>
+  <data name="ScanNoWia" xml:space="preserve"><value>Windows has no scanner services here.</value></data>
+  <data name="ScanNone" xml:space="preserve"><value>No scanner found. Is it on and set up in Windows?</value></data>
+  <data name="ScanGone" xml:space="preserve"><value>The scanner does not respond.</value></data>
+  <data name="ScanBusy" xml:space="preserve"><value>The scanner is busy.</value></data>
+  <data name="ScanEmpty" xml:space="preserve"><value>There is no paper in the feeder.</value></data>
+  <data name="ScanJam" xml:space="preserve"><value>Paper is jammed in the scanner.</value></data>
+  <data name="ScanDiscard" xml:space="preserve"><value>The scanned pages are not saved yet. Discard them?</value></data>
+  <data name="PdfFill" xml:space="preserve"><value>Fill in PDF</value></data>
+  <data name="PdfSign" xml:space="preserve"><value>Signature</value></data>
+  <data name="SignHint" xml:space="preserve"><value>Write with mouse, finger or pen, or choose a photo of your signature on white paper. This is not a digital signature.</value></data>
+  <data name="SignKeep" xml:space="preserve"><value>Remember on this PC, encrypted</value></data>
+  <data name="SignClear" xml:space="preserve"><value>Start over</value></data>
+  <data name="SignPicture" xml:space="preserve"><value>Choose photo…</value></data>
+  <data name="FillCheck" xml:space="preserve"><value>Place a check mark</value></data>
+  <data name="FillCross" xml:space="preserve"><value>Place a cross</value></data>
+  <data name="FillMove" xml:space="preserve"><value>Move</value></data>
+  <data name="FillBlack" xml:space="preserve"><value>Black</value></data>
+  <data name="FillBlue" xml:space="preserve"><value>Blue</value></data>
+  <data name="FillSmaller" xml:space="preserve"><value>Smaller</value></data>
+  <data name="FillLarger" xml:space="preserve"><value>Larger</value></data>
+  <data name="FillHint" xml:space="preserve"><value>Click to place text or a mark there. Click what you placed to drag it, Del removes it. The original stays unchanged.</value></data>
+  <data name="FillSigned" xml:space="preserve"><value>This file is digitally signed. The signature is only valid in the original, not in the new file.</value></data>
+  <data name="FillNoView" xml:space="preserve"><value>Windows cannot show the pages. You can still fill in, just without a preview.</value></data>
+  <data name="FillDone" xml:space="preserve"><value>filled in</value></data>
+  <data name="PrintJobs" xml:space="preserve"><value>Print jobs</value></data>
+  <data name="JobDocument" xml:space="preserve"><value>Document</value></data>
+  <data name="JobPrinter" xml:space="preserve"><value>Printer</value></data>
+  <data name="JobState" xml:space="preserve"><value>Status</value></data>
+  <data name="JobPages" xml:space="preserve"><value>Pages</value></data>
+  <data name="JobSince" xml:space="preserve"><value>Since</value></data>
+  <data name="JobCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="JobHold" xml:space="preserve"><value>Pause</value></data>
+  <data name="JobResume" xml:space="preserve"><value>Resume</value></data>
+  <data name="JobService" xml:space="preserve"><value>Restart print service…</value></data>
+  <data name="JobServiceAsk" xml:space="preserve"><value>Helps when a job is stuck. Running prints start over afterwards, and Windows asks for administrator rights. Continue?</value></data>
+  <data name="JobHint" xml:space="preserve"><value>Only an administrator can change other users’ jobs.</value></data>
+  <data name="JobNone" xml:space="preserve"><value>No print jobs</value></data>
+  <data name="JobCount" xml:space="preserve"><value>{0} in the queue</value></data>
+  <data name="JobPick" xml:space="preserve"><value>Please choose a job first.</value></data>
+  <data name="JobDeleting" xml:space="preserve"><value>deleting</value></data>
+  <data name="JobPaper" xml:space="preserve"><value>out of paper</value></data>
+  <data name="JobOffline" xml:space="preserve"><value>printer offline</value></data>
+  <data name="JobError" xml:space="preserve"><value>error</value></data>
+  <data name="JobPaused" xml:space="preserve"><value>paused</value></data>
+  <data name="JobPrinting" xml:space="preserve"><value>printing</value></data>
+  <data name="JobDone" xml:space="preserve"><value>printed</value></data>
+  <data name="JobWaiting" xml:space="preserve"><value>waiting</value></data>
+  <data name="PosterKeys" xml:space="preserve"><value>Keyboard shortcuts</value></data>
 </root>

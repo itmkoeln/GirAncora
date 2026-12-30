@@ -2162,4 +2162,76 @@
   <data name="MeetingCopy" xml:space="preserve"><value>Kopiuj godziny</value></data>
   <data name="SequenceTimed" xml:space="preserve"><value>Proponuj o godzinie…</value></data>
   <data name="MeetingNoHour" xml:space="preserve"><value>Żadna godzina nie pasuje wszystkim</value></data>
+  <data name="Scan" xml:space="preserve"><value>Skanuj</value></data>
+  <data name="ScanDevice" xml:space="preserve"><value>Skaner</value></data>
+  <data name="ScanQuality" xml:space="preserve"><value>Rozdzielczość</value></data>
+  <data name="ScanColor" xml:space="preserve"><value>Kolor</value></data>
+  <data name="ScanGray" xml:space="preserve"><value>Odcienie szarości</value></data>
+  <data name="ScanText" xml:space="preserve"><value>Tekst (czarno-biały)</value></data>
+  <data name="ScanFeeder" xml:space="preserve"><value>Używaj podajnika, aż będzie pusty</value></data>
+  <data name="ScanClean" xml:space="preserve"><value>Wyprostuj i przytnij krawędzie</value></data>
+  <data name="ScanSearch" xml:space="preserve"><value>Rozpoznaj tekst, PDF z wyszukiwaniem</value></data>
+  <data name="ScanName" xml:space="preserve"><value>Nazwa pliku</value></data>
+  <data name="ScanFile" xml:space="preserve"><value>Skan</value></data>
+  <data name="ScanPages" xml:space="preserve"><value>Zeskanowane strony</value></data>
+  <data name="ScanGo" xml:space="preserve"><value>Skanuj</value></data>
+  <data name="ScanNext" xml:space="preserve"><value>Następna strona</value></data>
+  <data name="ScanStop" xml:space="preserve"><value>Przerwij</value></data>
+  <data name="ScanTurn" xml:space="preserve"><value>Obróć</value></data>
+  <data name="ScanSave" xml:space="preserve"><value>Zapisz PDF</value></data>
+  <data name="ScanFolder" xml:space="preserve"><value>Folder na skany</value></data>
+  <data name="ScanLooking" xml:space="preserve"><value>Szukanie skanerów…</value></data>
+  <data name="ScanRunning" xml:space="preserve"><value>Skanowanie…</value></data>
+  <data name="ScanReading" xml:space="preserve"><value>Rozpoznawanie tekstu…</value></data>
+  <data name="ScanWriting" xml:space="preserve"><value>Tworzenie PDF…</value></data>
+  <data name="ScanSaved" xml:space="preserve"><value>Zapisano: {0}</value></data>
+  <data name="ScanNoText" xml:space="preserve"><value>Nie rozpoznano tekstu; Windows potrzebuje pakietu językowego z rozpoznawaniem tekstu.</value></data>
+  <data name="ScanNoWia" xml:space="preserve"><value>Windows nie ma tu usług skanera.</value></data>
+  <data name="ScanNone" xml:space="preserve"><value>Nie znaleziono skanera. Czy jest włączony i skonfigurowany w Windows?</value></data>
+  <data name="ScanGone" xml:space="preserve"><value>Skaner nie odpowiada.</value></data>
+  <data name="ScanBusy" xml:space="preserve"><value>Skaner jest zajęty.</value></data>
+  <data name="ScanEmpty" xml:space="preserve"><value>W podajniku nie ma papieru.</value></data>
+  <data name="ScanJam" xml:space="preserve"><value>Papier zaciął się w skanerze.</value></data>
+  <data name="ScanDiscard" xml:space="preserve"><value>Zeskanowane strony nie są jeszcze zapisane. Odrzucić?</value></data>
+  <data name="PdfFill" xml:space="preserve"><value>Wypełnij PDF</value></data>
+  <data name="PdfSign" xml:space="preserve"><value>Podpis</value></data>
+  <data name="SignHint" xml:space="preserve"><value>Pisz myszą, palcem lub piórem albo wybierz zdjęcie podpisu na białym papierze. To nie jest podpis cyfrowy.</value></data>
+  <data name="SignKeep" xml:space="preserve"><value>Zapamiętaj na tym PC, zaszyfrowany</value></data>
+  <data name="SignClear" xml:space="preserve"><value>Zacznij od nowa</value></data>
+  <data name="SignPicture" xml:space="preserve"><value>Wybierz zdjęcie…</value></data>
+  <data name="FillCheck" xml:space="preserve"><value>Wstaw ptaszka</value></data>
+  <data name="FillCross" xml:space="preserve"><value>Wstaw krzyżyk</value></data>
+  <data name="FillMove" xml:space="preserve"><value>Przesuń</value></data>
+  <data name="FillBlack" xml:space="preserve"><value>Czarny</value></data>
+  <data name="FillBlue" xml:space="preserve"><value>Niebieski</value></data>
+  <data name="FillSmaller" xml:space="preserve"><value>Mniejszy</value></data>
+  <data name="FillLarger" xml:space="preserve"><value>Większy</value></data>
+  <data name="FillHint" xml:space="preserve"><value>Kliknij, aby wstawić tekst lub znak. Wstawione można przeciągać i usuwać klawiszem Del. Oryginał się nie zmienia.</value></data>
+  <data name="FillSigned" xml:space="preserve"><value>Ten plik jest podpisany cyfrowo. Podpis jest ważny tylko w oryginale, nie w nowym pliku.</value></data>
+  <data name="FillNoView" xml:space="preserve"><value>Windows nie może wyświetlić stron. Wypełnianie działa, ale bez podglądu.</value></data>
+  <data name="FillDone" xml:space="preserve"><value>wypełniony</value></data>
+  <data name="PrintJobs" xml:space="preserve"><value>Zadania drukowania</value></data>
+  <data name="JobDocument" xml:space="preserve"><value>Dokument</value></data>
+  <data name="JobPrinter" xml:space="preserve"><value>Drukarka</value></data>
+  <data name="JobState" xml:space="preserve"><value>Stan</value></data>
+  <data name="JobPages" xml:space="preserve"><value>Strony</value></data>
+  <data name="JobSince" xml:space="preserve"><value>Od</value></data>
+  <data name="JobCancel" xml:space="preserve"><value>Anuluj</value></data>
+  <data name="JobHold" xml:space="preserve"><value>Wstrzymaj</value></data>
+  <data name="JobResume" xml:space="preserve"><value>Wznów</value></data>
+  <data name="JobService" xml:space="preserve"><value>Uruchom ponownie usługę drukowania…</value></data>
+  <data name="JobServiceAsk" xml:space="preserve"><value>Pomaga, gdy zadanie utknęło. Trwające wydruki zaczną się od nowa, a Windows poprosi o uprawnienia administratora. Kontynuować?</value></data>
+  <data name="JobHint" xml:space="preserve"><value>Zadania innych użytkowników może zmieniać tylko administrator.</value></data>
+  <data name="JobNone" xml:space="preserve"><value>Brak zadań drukowania</value></data>
+  <data name="JobCount" xml:space="preserve"><value>W kolejce: {0}</value></data>
+  <data name="JobPick" xml:space="preserve"><value>Najpierw wybierz zadanie.</value></data>
+  <data name="JobDeleting" xml:space="preserve"><value>usuwanie</value></data>
+  <data name="JobPaper" xml:space="preserve"><value>brak papieru</value></data>
+  <data name="JobOffline" xml:space="preserve"><value>drukarka offline</value></data>
+  <data name="JobError" xml:space="preserve"><value>błąd</value></data>
+  <data name="JobPaused" xml:space="preserve"><value>wstrzymane</value></data>
+  <data name="JobPrinting" xml:space="preserve"><value>drukowanie</value></data>
+  <data name="JobDone" xml:space="preserve"><value>wydrukowane</value></data>
+  <data name="JobWaiting" xml:space="preserve"><value>czeka</value></data>
+  <data name="PosterKeys" xml:space="preserve"><value>Skróty klawiszowe</value></data>
 </root>

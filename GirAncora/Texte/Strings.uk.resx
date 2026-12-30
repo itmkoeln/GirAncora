@@ -2162,4 +2162,76 @@
   <data name="MeetingCopy" xml:space="preserve"><value>Копіювати час</value></data>
   <data name="SequenceTimed" xml:space="preserve"><value>Пропонувати о певній годині…</value></data>
   <data name="MeetingNoHour" xml:space="preserve"><value>Жодна година не підходить усім</value></data>
+  <data name="Scan" xml:space="preserve"><value>Сканувати</value></data>
+  <data name="ScanDevice" xml:space="preserve"><value>Сканер</value></data>
+  <data name="ScanQuality" xml:space="preserve"><value>Роздільність</value></data>
+  <data name="ScanColor" xml:space="preserve"><value>Колір</value></data>
+  <data name="ScanGray" xml:space="preserve"><value>Відтінки сірого</value></data>
+  <data name="ScanText" xml:space="preserve"><value>Текст (чорно-білий)</value></data>
+  <data name="ScanFeeder" xml:space="preserve"><value>Використовувати подавач, доки не спорожніє</value></data>
+  <data name="ScanClean" xml:space="preserve"><value>Вирівняти й обрізати краї</value></data>
+  <data name="ScanSearch" xml:space="preserve"><value>Розпізнати текст, PDF із пошуком</value></data>
+  <data name="ScanName" xml:space="preserve"><value>Ім’я файлу</value></data>
+  <data name="ScanFile" xml:space="preserve"><value>Скан</value></data>
+  <data name="ScanPages" xml:space="preserve"><value>Скановані сторінки</value></data>
+  <data name="ScanGo" xml:space="preserve"><value>Сканувати</value></data>
+  <data name="ScanNext" xml:space="preserve"><value>Наступна сторінка</value></data>
+  <data name="ScanStop" xml:space="preserve"><value>Зупинити</value></data>
+  <data name="ScanTurn" xml:space="preserve"><value>Повернути</value></data>
+  <data name="ScanSave" xml:space="preserve"><value>Зберегти PDF</value></data>
+  <data name="ScanFolder" xml:space="preserve"><value>Папка для сканів</value></data>
+  <data name="ScanLooking" xml:space="preserve"><value>Пошук сканерів…</value></data>
+  <data name="ScanRunning" xml:space="preserve"><value>Сканування…</value></data>
+  <data name="ScanReading" xml:space="preserve"><value>Розпізнавання тексту…</value></data>
+  <data name="ScanWriting" xml:space="preserve"><value>Створення PDF…</value></data>
+  <data name="ScanSaved" xml:space="preserve"><value>Збережено: {0}</value></data>
+  <data name="ScanNoText" xml:space="preserve"><value>Текст не розпізнано; Windows потрібен мовний пакет із розпізнаванням тексту.</value></data>
+  <data name="ScanNoWia" xml:space="preserve"><value>Windows не має тут служб сканування.</value></data>
+  <data name="ScanNone" xml:space="preserve"><value>Сканер не знайдено. Чи він увімкнений і налаштований у Windows?</value></data>
+  <data name="ScanGone" xml:space="preserve"><value>Сканер не відповідає.</value></data>
+  <data name="ScanBusy" xml:space="preserve"><value>Сканер зайнятий.</value></data>
+  <data name="ScanEmpty" xml:space="preserve"><value>У подавачі немає паперу.</value></data>
+  <data name="ScanJam" xml:space="preserve"><value>У сканері зім’явся папір.</value></data>
+  <data name="ScanDiscard" xml:space="preserve"><value>Скановані сторінки ще не збережено. Відкинути?</value></data>
+  <data name="PdfFill" xml:space="preserve"><value>Заповнити PDF</value></data>
+  <data name="PdfSign" xml:space="preserve"><value>Підпис</value></data>
+  <data name="SignHint" xml:space="preserve"><value>Пишіть мишею, пальцем чи пером або виберіть фото підпису на білому папері. Це не цифровий підпис.</value></data>
+  <data name="SignKeep" xml:space="preserve"><value>Запам’ятати на цьому ПК, зашифровано</value></data>
+  <data name="SignClear" xml:space="preserve"><value>Почати знову</value></data>
+  <data name="SignPicture" xml:space="preserve"><value>Вибрати фото…</value></data>
+  <data name="FillCheck" xml:space="preserve"><value>Поставити галочку</value></data>
+  <data name="FillCross" xml:space="preserve"><value>Поставити хрестик</value></data>
+  <data name="FillMove" xml:space="preserve"><value>Перемістити</value></data>
+  <data name="FillBlack" xml:space="preserve"><value>Чорний</value></data>
+  <data name="FillBlue" xml:space="preserve"><value>Синій</value></data>
+  <data name="FillSmaller" xml:space="preserve"><value>Менше</value></data>
+  <data name="FillLarger" xml:space="preserve"><value>Більше</value></data>
+  <data name="FillHint" xml:space="preserve"><value>Клацніть, щоб поставити текст або знак. Поставлене можна перетягувати й видаляти клавішею Del. Оригінал не змінюється.</value></data>
+  <data name="FillSigned" xml:space="preserve"><value>Цей файл має цифровий підпис. Він дійсний лише в оригіналі, а не в новому файлі.</value></data>
+  <data name="FillNoView" xml:space="preserve"><value>Windows не може показати сторінки. Заповнювати можна, але без перегляду.</value></data>
+  <data name="FillDone" xml:space="preserve"><value>заповнено</value></data>
+  <data name="PrintJobs" xml:space="preserve"><value>Завдання друку</value></data>
+  <data name="JobDocument" xml:space="preserve"><value>Документ</value></data>
+  <data name="JobPrinter" xml:space="preserve"><value>Принтер</value></data>
+  <data name="JobState" xml:space="preserve"><value>Стан</value></data>
+  <data name="JobPages" xml:space="preserve"><value>Сторінки</value></data>
+  <data name="JobSince" xml:space="preserve"><value>Від</value></data>
+  <data name="JobCancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="JobHold" xml:space="preserve"><value>Призупинити</value></data>
+  <data name="JobResume" xml:space="preserve"><value>Продовжити</value></data>
+  <data name="JobService" xml:space="preserve"><value>Перезапустити службу друку…</value></data>
+  <data name="JobServiceAsk" xml:space="preserve"><value>Допомагає, коли завдання зависло. Поточний друк почнеться знову, а Windows запитає права адміністратора. Продовжити?</value></data>
+  <data name="JobHint" xml:space="preserve"><value>Завдання інших користувачів може змінювати лише адміністратор.</value></data>
+  <data name="JobNone" xml:space="preserve"><value>Немає завдань друку</value></data>
+  <data name="JobCount" xml:space="preserve"><value>У черзі: {0}</value></data>
+  <data name="JobPick" xml:space="preserve"><value>Спочатку виберіть завдання.</value></data>
+  <data name="JobDeleting" xml:space="preserve"><value>видаляється</value></data>
+  <data name="JobPaper" xml:space="preserve"><value>немає паперу</value></data>
+  <data name="JobOffline" xml:space="preserve"><value>принтер недоступний</value></data>
+  <data name="JobError" xml:space="preserve"><value>помилка</value></data>
+  <data name="JobPaused" xml:space="preserve"><value>призупинено</value></data>
+  <data name="JobPrinting" xml:space="preserve"><value>друкується</value></data>
+  <data name="JobDone" xml:space="preserve"><value>надруковано</value></data>
+  <data name="JobWaiting" xml:space="preserve"><value>очікує</value></data>
+  <data name="PosterKeys" xml:space="preserve"><value>Комбінації клавіш</value></data>
 </root>
