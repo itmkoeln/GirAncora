@@ -119,8 +119,8 @@ Filename: "{app}\GirAncora.exe"; Flags: nowait runasoriginaluser; Check: IstUpda
 
 [UninstallRun]
 Filename: "{app}\GirAncora.exe"; Parameters: "--quit"; RunOnceId: "Beenden"; Flags: waituntilterminated
-; Nur wenn das Prüfen der Festplatten benutzt wurde: Aufgabe und smartctl entfernen (fragt dann nach Administratorrechten)
-Filename: "{app}\GirAncora.exe"; Parameters: "--disks-uninstall"; RunOnceId: "Festplatten"; Flags: waituntilterminated; Check: DirExists(ExpandConstant('{commonpf}\GirAncora-smartctl'))
+; Aufgabe und smartctl entfernen, falls das Prüfen der Festplatten benutzt wurde; ob es etwas gibt, prüft GirAncora beim Entfernen selbst
+Filename: "{app}\GirAncora.exe"; Parameters: "--disks-uninstall"; RunOnceId: "Festplatten"; Flags: waituntilterminated
 
 [Code]
 function IstUpdate: Boolean;

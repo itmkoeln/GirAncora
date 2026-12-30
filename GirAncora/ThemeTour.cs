@@ -18,7 +18,7 @@ namespace GirAncora
             public string OnText;
             public bool On, Add, Extra;
             /// <summary>Seit der vorigen Auswahl dazugekommen.</summary>
-            public bool Fresh;
+            public int Fresh; // 1 seit 1.57, 2 seit 1.69
             public Func<bool> Read;
             public Action<bool> Write;
         }
@@ -41,7 +41,9 @@ namespace GirAncora
             Settings s = config.Settings;
             bool mayAdd = Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems);
             _steps = Steps(s).Where(x => x.Feature == null || Features.Offered(x.Feature)).ToList();
-            if (!first && (LocalState.Current.FeaturesSeen == "1.55" || LocalState.Current.FeaturesSeen == "1.60")) _steps.RemoveAll(x => !x.Fresh); // der Rest ist bekannt
+            if (!first && (LocalState.Current.FeaturesSeen == "1.55" || LocalState.Current.FeaturesSeen == "1.60")) _steps.RemoveAll(x => x.Fresh == 0); // der Rest ist bekannt
+            if (!first && LocalState.Current.FeaturesSeen == "1.67") _steps.RemoveAll(x => x.Fresh < 2 && x.Feature != Features.Play);
+            foreach (Step x in _steps.Where(x => x.Feature == null)) x.Icons = x.Icons.Where(a => !Policy.Current.IsOff(Policy.SystemPrefix + a) && (Features.Of(SystemActions.Item(a)) is not string f || Features.Offered(f))).ToArray();
             foreach (Step x in _steps)
             {
                 x.On = x.Read == null ? x.Feature != null && !Features.IsOff(s, x.Feature) : x.Read();
@@ -97,12 +99,18 @@ namespace GirAncora
                 New(Features.Safety, L.T("TopicSafety"), L.T("TopicSafetyText")),
                 New(Features.Places, L.T("TopicPlaces"), L.T("TopicPlacesText")),
                 New(Features.Play, L.T("TopicPlay"), L.T("TopicPlayText")),
-                new Step { Fresh = true, Title = L.T("TopicMini"), Text = L.T("TopicMiniText"), Icons = new[] { Helpers.Timer, Helpers.Notes, Helpers.Tasks, "QrCode" }, OnText = L.T("TopicMiniOn"), Read = () => MiniDock.Wanted, Write = on => MiniDock.Turn(s, on ? EdgeMode.Right : EdgeMode.Off) },
-                new Step { Fresh = true, Title = L.T("TopicFlow"), Text = L.T("TopicFlowText") },
-                Profiles.Offered ? new Step { Fresh = true, Title = L.T("TopicProfiles"), Text = L.T("TopicProfilesText") } : null,
-                new Step { Fresh = true, Title = L.T("TopicFan"), Text = L.T("TopicFanText"), OnText = L.T("TopicOn"), Read = () => s.HoverFan, Write = on => s.HoverFan = on },
-                new Step { Fresh = true, Title = L.T("TopicWindows"), Text = L.T("TopicWindowsText", new ShortcutMap(s.Shortcuts)[DockAction.PutAside], new ShortcutMap(s.Shortcuts)[DockAction.PictureInPicture]) },
-                new Step { Fresh = true, Title = L.T("TopicCapture"), Text = L.T("TopicCaptureText") },
+                new Step { Fresh = 2, Title = L.T("TopicShot"), Text = L.T("TopicShotText", new ShortcutMap(s.Shortcuts)[DockAction.Snapshot]), Icons = new[] { Snapshot.Action, Snapshot.ReadQr } },
+                new Step { Fresh = 2, Title = L.T("TopicWork"), Text = L.T("TopicWorkText"), Icons = new[] { Times.Action, PlanTools.Vacation, PlanTools.Month, PlanTools.Meeting } },
+                new Step { Fresh = 2, Title = L.T("TopicPaper"), Text = L.T("TopicPaperText"), Icons = new[] { PaperTools.Scan, PaperTools.Fill, PaperTools.Jobs } },
+                new Step { Fresh = 2, Title = L.T("TopicWatch"), Text = L.T("TopicWatchText"), Icons = new[] { Disks.Action, TechTools.NetProbe, NewsTools.News, NewsTools.River, NewsTools.Nina } },
+                new Step { Fresh = 2, Title = L.T("TopicCare"), Text = L.T("TopicCareText"), Icons = new[] { CareTools.Talk, CareTools.Wall, CareTools.Eyes, CareTools.Test, CareTools.Clean } },
+                new Step { Fresh = 2, Title = L.T("TopicMotion"), Text = L.T("TopicMotionText") },
+                new Step { Fresh = 1, Title = L.T("TopicMini"), Text = L.T("TopicMiniText"), Icons = new[] { Helpers.Timer, Helpers.Notes, Helpers.Tasks, "QrCode" }, OnText = L.T("TopicMiniOn"), Read = () => MiniDock.Wanted, Write = on => MiniDock.Turn(s, on ? EdgeMode.Right : EdgeMode.Off) },
+                new Step { Fresh = 1, Title = L.T("TopicFlow"), Text = L.T("TopicFlowText") },
+                Profiles.Offered ? new Step { Fresh = 1, Title = L.T("TopicProfiles"), Text = L.T("TopicProfilesText") } : null,
+                new Step { Fresh = 1, Title = L.T("TopicFan"), Text = L.T("TopicFanText"), OnText = L.T("TopicOn"), Read = () => s.HoverFan, Write = on => s.HoverFan = on },
+                new Step { Fresh = 1, Title = L.T("TopicWindows"), Text = L.T("TopicWindowsText", new ShortcutMap(s.Shortcuts)[DockAction.PutAside], new ShortcutMap(s.Shortcuts)[DockAction.PictureInPicture]) },
+                new Step { Fresh = 1, Title = L.T("TopicCapture"), Text = L.T("TopicCaptureText") },
                 new Step { Title = L.T("TopicLinks"), Text = L.T("TopicLinksText"), OnText = L.T("OpenLinks"), Read = () => s.OpenLinks, Write = on => s.OpenLinks = on }
             }.Where(x => x != null).ToList();
         }

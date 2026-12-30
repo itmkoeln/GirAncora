@@ -2414,4 +2414,16 @@
   <data name="WheelStart" xml:space="preserve"><value>Ja,Nee,Misschien,Nog eens draaien</value></data>
   <data name="WheelSpin" xml:space="preserve"><value>Draaien</value></data>
   <data name="WheelDrop" xml:space="preserve"><value>Winnaar uit de lijst halen</value></data>
+  <data name="TopicShot" xml:space="preserve"><value>Schermafbeelding</value></data>
+  <data name="TopicShotText" xml:space="preserve"><value>{0} legt een gebied, venster, monitor of lang venster vast, met alles wat je pas na scrollen ziet. Daarna markeren, pixelen of vastzetten. GirAncora leest ook QR-codes op het scherm.</value></data>
+  <data name="TopicWork" xml:space="preserve"><value>Tijd en vakantie</value></data>
+  <data name="TopicWorkText" xml:space="preserve"><value>Tijd per klant en project bijhouden en als urenstaat afdrukken. Plus een vakantieplanner met resterende dagen en brugdagen, een maandkalender, een afwezigheidstekst en vergadertijden in meerdere landen.</value></data>
+  <data name="TopicPaper" xml:space="preserve"><value>Papier</value></data>
+  <data name="TopicPaperText" xml:space="preserve"><value>Scan naar een doorzoekbare PDF, vul PDF’s in en onderteken ze, annuleer vastgelopen afdruktaken en druk het dock af als poster. Alles blijft op je pc.</value></data>
+  <data name="TopicWatch" xml:space="preserve"><value>In beeld</value></data>
+  <data name="TopicWatchText" xml:space="preserve"><value>Nieuw: schijfstatus als stoplicht, DNS en ping, nieuws uit RSS-feeds, waterstanden en officiële waarschuwingen voor je plaats in Duitsland. Webpagina’s kunnen als eigen venster openen.</value></data>
+  <data name="TopicCare" xml:space="preserve"><value>Podium en ogen</value></data>
+  <data name="TopicCareText" xml:space="preserve"><value>Een presentatieklok die alleen jij ziet, een grote klok voor een monitor, nachtlicht en oogpauzes, een test voor luidsprekers en camera en een slot om het toetsenbord schoon te maken.</value></data>
+  <data name="TopicMotion" xml:space="preserve"><value>Beweging in het dock</value></data>
+  <data name="TopicMotionText" xml:space="preserve"><value>Het dock opent als spiraal, diafragma of kaartenwaaier, of passend bij het ontwerp; klikken en dockwissels hebben eigen bewegingen (instellingen, uiterlijk). Op oudejaarsavond telt het af.</value></data>
 </root>

@@ -2414,4 +2414,16 @@
   <data name="WheelStart" xml:space="preserve"><value>Evet,Hayır,Belki,Bir daha çevir</value></data>
   <data name="WheelSpin" xml:space="preserve"><value>Çevir</value></data>
   <data name="WheelDrop" xml:space="preserve"><value>Kazananı listeden çıkar</value></data>
+  <data name="TopicShot" xml:space="preserve"><value>Ekran görüntüsü</value></data>
+  <data name="TopicShotText" xml:space="preserve"><value>{0} bir alanı, pencereyi, monitörü ya da kaydırınca görünen her şeyiyle uzun bir pencereyi çeker. Sonra işaretleyin, pikselleştirin, sabitleyin. GirAncora ekrandaki QR kodlarını da okur.</value></data>
+  <data name="TopicWork" xml:space="preserve"><value>Zaman ve izin</value></data>
+  <data name="TopicWorkText" xml:space="preserve"><value>Müşteri ve proje başına süre tutun, zaman çizelgesi olarak yazdırın. Ayrıca kalan günler ve köprü günlerle izin planı, aylık takvim, yokluk metni ve ülkeler arası toplantı saatleri.</value></data>
+  <data name="TopicPaper" xml:space="preserve"><value>Kâğıt</value></data>
+  <data name="TopicPaperText" xml:space="preserve"><value>Aranabilir PDF’e tarayın, PDF doldurup imzalayın, takılan yazdırma işlerini iptal edin ve dock’u poster olarak yazdırın. Her şey bilgisayarınızda kalır.</value></data>
+  <data name="TopicWatch" xml:space="preserve"><value>Göz önünde</value></data>
+  <data name="TopicWatchText" xml:space="preserve"><value>Yenilikler: trafik ışığıyla disk durumu, DNS ve ping, RSS haberleri, su seviyeleri ve Almanya’daki yeriniz için resmî uyarılar. Web sayfaları ayrı pencerede açılabilir.</value></data>
+  <data name="TopicCare" xml:space="preserve"><value>Sahne ve gözler</value></data>
+  <data name="TopicCareText" xml:space="preserve"><value>Yalnızca sizin gördüğünüz sunum saati, monitör için büyük saat, gece ışığı ve göz molaları, hoparlör ve kamera testi, klavye temizliği için kilit.</value></data>
+  <data name="TopicMotion" xml:space="preserve"><value>Dock’ta hareket</value></data>
+  <data name="TopicMotionText" xml:space="preserve"><value>Dock sarmal, diyafram ya da kart yelpazesi gibi veya tasarıma uygun açılır; tıklamaların ve dock değişiminin kendi hareketleri vardır (ayarlar, görünüm). Yılbaşında geri sayar.</value></data>
 </root>

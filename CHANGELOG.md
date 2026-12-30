@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.77.1 (2026-12-31)
+
+- Neu seit 1.68.0: Bildschirmfoto mit Editor, Zeiterfassung, Urlaubsplaner, Scannen und PDF ausfüllen, Zustand der Festplatten, DNS und Ping, Nachrichten, amtliche Warnungen, Uhren, Nachtlicht, Spiele und neue Animationen / New since 1.68.0: screenshots with an editor, time tracking, vacation planner, scanning and filling in PDFs, disk health, DNS and ping, news, official warnings, clocks, night light, games and new animations
+- Audit aller neuen Teile vor der Veröffentlichung / Audit of all new parts before release
+- Der Rundgang nach dem Update zeigt die neuen Themen / The tour after the update shows the new topics
+- smartctl (smartmontools, GPLv2) ist als eigenes Programm enthalten; der Quelltext liegt dem Release bei / smartctl (smartmontools, GPLv2) is included as a separate program; its source code is attached to the release
+
 ## 1.77.0 (2026-12-31, intern)
 
 - Neu: Spiele für die Pause: Schlange im Kreis, Minenfeld, Paare finden mit deinen Dock-Symbolen, Solitär / New: games for a break: snake in a circle, minefield, finding pairs with your dock icons, solitaire

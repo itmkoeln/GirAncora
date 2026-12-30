@@ -2414,4 +2414,16 @@
   <data name="WheelStart" xml:space="preserve"><value>Ja,Nein,Vielleicht,Noch einmal drehen</value></data>
   <data name="WheelSpin" xml:space="preserve"><value>Drehen</value></data>
   <data name="WheelDrop" xml:space="preserve"><value>Gewinner aus der Liste nehmen</value></data>
+  <data name="TopicShot" xml:space="preserve"><value>Bildschirmfoto</value></data>
+  <data name="TopicShotText" xml:space="preserve"><value>{0} fotografiert einen Bereich, ein Fenster, einen Monitor oder ein langes Fenster samt allem, was man erst nach dem Rollen sieht. Danach markieren, verpixeln, anheften. QR-Codes auf dem Bildschirm liest GirAncora auch.</value></data>
+  <data name="TopicWork" xml:space="preserve"><value>Zeit und Urlaub</value></data>
+  <data name="TopicWorkText" xml:space="preserve"><value>Zeit je Kunde und Projekt erfassen und als Stundenzettel drucken. Dazu Urlaubsplaner mit Resttagen und Brückentagen, Monatskalender, Abwesenheitstext und Uhrzeiten für Treffen in mehreren Ländern.</value></data>
+  <data name="TopicPaper" xml:space="preserve"><value>Papier</value></data>
+  <data name="TopicPaperText" xml:space="preserve"><value>Scannen mit durchsuchbarem PDF, PDFs ausfüllen und unterschreiben, hängende Druckaufträge abbrechen und das Dock als Poster drucken. Alles bleibt auf deinem PC.</value></data>
+  <data name="TopicWatch" xml:space="preserve"><value>Im Blick</value></data>
+  <data name="TopicWatchText" xml:space="preserve"><value>Neu sind der Zustand der Festplatten als Ampel, DNS und Ping, Nachrichten aus RSS-Feeds, Wasserstände und amtliche Warnungen für deinen Ort in Deutschland. Webseiten öffnen sich auf Wunsch als eigenes Fenster.</value></data>
+  <data name="TopicCare" xml:space="preserve"><value>Bühne und Augen</value></data>
+  <data name="TopicCareText" xml:space="preserve"><value>Eine Uhr für Vorträge, die nur du siehst, eine große Uhr für einen Monitor, Nachtlicht und Augenpausen, ein Test für Lautsprecher und Kamera und eine Sperre zum Putzen der Tastatur.</value></data>
+  <data name="TopicMotion" xml:space="preserve"><value>Bewegung im Dock</value></data>
+  <data name="TopicMotionText" xml:space="preserve"><value>Das Dock öffnet sich als Spirale, Blende oder Kartenfächer oder passend zum Design; Klicks und Dockwechsel haben eigene Bewegungen (Einstellungen, Aussehen). Zu Silvester zählt es herunter.</value></data>
 </root>

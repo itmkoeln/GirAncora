@@ -2414,4 +2414,16 @@
   <data name="WheelStart" xml:space="preserve"><value>Ja,Nej,Kanske,Snurra igen</value></data>
   <data name="WheelSpin" xml:space="preserve"><value>Snurra</value></data>
   <data name="WheelDrop" xml:space="preserve"><value>Ta bort vinnaren från listan</value></data>
+  <data name="TopicShot" xml:space="preserve"><value>Skärmbild</value></data>
+  <data name="TopicShotText" xml:space="preserve"><value>{0} fångar ett område, ett fönster, en skärm eller ett långt fönster med allt som syns först när man rullar. Sedan kan du markera, pixla eller nåla fast. GirAncora läser även QR-koder på skärmen.</value></data>
+  <data name="TopicWork" xml:space="preserve"><value>Tid och semester</value></data>
+  <data name="TopicWorkText" xml:space="preserve"><value>Registrera tid per kund och projekt och skriv ut som tidrapport. Dessutom semesterplanerare med kvarvarande dagar och klämdagar, månadskalender, frånvarotext och mötestider mellan länder.</value></data>
+  <data name="TopicPaper" xml:space="preserve"><value>Papper</value></data>
+  <data name="TopicPaperText" xml:space="preserve"><value>Skanna till sökbar PDF, fyll i och signera PDF:er, avbryt utskrifter som fastnat och skriv ut dockan som affisch. Allt stannar på din dator.</value></data>
+  <data name="TopicWatch" xml:space="preserve"><value>På ett ögonblick</value></data>
+  <data name="TopicWatchText" xml:space="preserve"><value>Nytt: diskhälsa som trafikljus, DNS och ping, nyheter från RSS-flöden, vattenstånd och officiella varningar för din ort i Tyskland. Webbsidor kan öppnas i eget fönster.</value></data>
+  <data name="TopicCare" xml:space="preserve"><value>Scen och ögon</value></data>
+  <data name="TopicCareText" xml:space="preserve"><value>En föredragsklocka som bara du ser, en stor klocka för en skärm, nattljus och ögonpauser, ett test för högtalare och kamera och ett lås för att rengöra tangentbordet.</value></data>
+  <data name="TopicMotion" xml:space="preserve"><value>Rörelse i dockan</value></data>
+  <data name="TopicMotionText" xml:space="preserve"><value>Dockan öppnas som spiral, bländare eller kortsolfjäder, eller efter designen; klick och dockbyten har egna rörelser (inställningar, utseende). På nyårsafton räknar den ner.</value></data>
 </root>

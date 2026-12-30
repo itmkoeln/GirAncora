@@ -493,6 +493,7 @@ namespace GirAncora
                 void Edge(double x, double y) { if (y > lat != py > lat && lon < (px - x) * (lat - y) / (py - y) + x) inside = !inside; }
                 foreach (JsonElement p in ring.EnumerateArray())
                 {
+                    if (p.ValueKind != JsonValueKind.Array || p.GetArrayLength() < 2) continue;
                     double x = p[0].GetDouble(), y = p[1].GetDouble();
                     if (first) { sx = x; sy = y; first = false; } else Edge(x, y);
                     px = x; py = y;

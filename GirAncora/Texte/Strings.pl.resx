@@ -2414,4 +2414,16 @@
   <data name="WheelStart" xml:space="preserve"><value>Tak,Nie,Może,Zakręć jeszcze raz</value></data>
   <data name="WheelSpin" xml:space="preserve"><value>Zakręć</value></data>
   <data name="WheelDrop" xml:space="preserve"><value>Usuń zwycięzcę z listy</value></data>
+  <data name="TopicShot" xml:space="preserve"><value>Zrzut ekranu</value></data>
+  <data name="TopicShotText" xml:space="preserve"><value>{0} chwyta obszar, okno, monitor lub długie okno ze wszystkim, co widać dopiero po przewinięciu. Potem możesz zaznaczyć, rozpikselować lub przypiąć. GirAncora czyta też kody QR na ekranie.</value></data>
+  <data name="TopicWork" xml:space="preserve"><value>Czas i urlop</value></data>
+  <data name="TopicWorkText" xml:space="preserve"><value>Mierz czas dla klientów i projektów i drukuj jako kartę godzin. Do tego plan urlopu z pozostałymi dniami i mostkami, kalendarz miesiąca, tekst nieobecności i godziny spotkań w różnych krajach.</value></data>
+  <data name="TopicPaper" xml:space="preserve"><value>Papier</value></data>
+  <data name="TopicPaperText" xml:space="preserve"><value>Skanuj do PDF z wyszukiwaniem, wypełniaj i podpisuj pliki PDF, anuluj zablokowane wydruki i wydrukuj dock jako plakat. Wszystko zostaje na twoim komputerze.</value></data>
+  <data name="TopicWatch" xml:space="preserve"><value>Pod ręką</value></data>
+  <data name="TopicWatchText" xml:space="preserve"><value>Nowości: stan dysków jako sygnalizator, DNS i ping, wiadomości z kanałów RSS, stany wód i ostrzeżenia urzędowe dla twojej miejscowości w Niemczech. Strony WWW mogą otwierać się w osobnym oknie.</value></data>
+  <data name="TopicCare" xml:space="preserve"><value>Scena i oczy</value></data>
+  <data name="TopicCareText" xml:space="preserve"><value>Zegar prezentacji widoczny tylko dla ciebie, duży zegar na monitor, światło nocne i przerwy dla oczu, test głośników i kamery oraz blokada do czyszczenia klawiatury.</value></data>
+  <data name="TopicMotion" xml:space="preserve"><value>Ruch w docku</value></data>
+  <data name="TopicMotionText" xml:space="preserve"><value>Dock otwiera się spiralą, przysłoną lub wachlarzem kart albo zgodnie ze stylem; kliknięcia i zmiany docka mają własny ruch (ustawienia, wygląd). W sylwestra odlicza.</value></data>
 </root>

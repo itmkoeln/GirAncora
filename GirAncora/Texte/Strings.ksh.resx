@@ -2414,4 +2414,16 @@
   <data name="WheelStart" xml:space="preserve"><value>Jo,Nä,Vielleich,Noch ens drihe</value></data>
   <data name="WheelSpin" xml:space="preserve"><value>Drihe</value></data>
   <data name="WheelDrop" xml:space="preserve"><value>Jewenner us dä Less nemme</value></data>
+  <data name="TopicShot" xml:space="preserve"><value>Beldschermfoto</value></data>
+  <data name="TopicShotText" xml:space="preserve"><value>{0} määt e Foto vun enem Stöck, enem Finster, enem Monitor udder enem lange Finster met allem, wat mer eets nohm Rolle süht. Dohnoh aanstriche, verpixele, aanpinne. QR-Codes om Beldscherm liss GirAncora och.</value></data>
+  <data name="TopicWork" xml:space="preserve"><value>Zick un Urlaub</value></data>
+  <data name="TopicWorkText" xml:space="preserve"><value>Zick je Kunde un Projek opschrieve un als Stundezeddel drocke. Dozo ne Urlaubsplaner met Ressdäch un Bröckedäch, Monatskalender, Text för wann do nit do bes un Ohrzigge för Treffe en mieh Länder.</value></data>
+  <data name="TopicPaper" xml:space="preserve"><value>Papeer</value></data>
+  <data name="TopicPaperText" xml:space="preserve"><value>Scanne met PDF zom Dorchsöke, PDFs usfölle un ungerschrieve, hängende Drockopdräch avbreche un et Dock als Poster drocke. Alles bliev op dingem PC.</value></data>
+  <data name="TopicWatch" xml:space="preserve"><value>Em Bleck</value></data>
+  <data name="TopicWatchText" xml:space="preserve"><value>Neu sin dä Zostand vun de Fessplatte als Ampel, DNS un Ping, Nohreechte us RSS-Feeds, Wasserständ un amtliche Warnunge för dinge Oot en Dütschland. Websigge jon op Wunsch als eije Finster op.</value></data>
+  <data name="TopicCare" xml:space="preserve"><value>Bühn un Auge</value></data>
+  <data name="TopicCareText" xml:space="preserve"><value>En Ohr för Vördräch, die bloß do sühs, en jroße Ohr för ene Monitor, Naachleech un Augepause, ene Tess för Lautsprecher un Kamera un en Sperr för de Tastatur ze putze.</value></data>
+  <data name="TopicMotion" xml:space="preserve"><value>Bewejung em Dock</value></data>
+  <data name="TopicMotionText" xml:space="preserve"><value>Et Dock jeiht op als Spiral, Blend udder Kaatefächer udder passend zom Design; Klicks un Dockwähßel han eije Bewejunge (Enstellunge, Ussinn). Zo Silvester zällt et erav.</value></data>
 </root>

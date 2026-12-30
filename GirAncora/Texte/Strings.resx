@@ -2414,4 +2414,16 @@
   <data name="WheelStart" xml:space="preserve"><value>Yes,No,Maybe,Spin again</value></data>
   <data name="WheelSpin" xml:space="preserve"><value>Spin</value></data>
   <data name="WheelDrop" xml:space="preserve"><value>Remove winner from the list</value></data>
+  <data name="TopicShot" xml:space="preserve"><value>Screenshot</value></data>
+  <data name="TopicShotText" xml:space="preserve"><value>{0} captures an area, a window, a monitor or a long window including everything you only see after scrolling. Then mark, pixelate or pin it. GirAncora also reads QR codes on the screen.</value></data>
+  <data name="TopicWork" xml:space="preserve"><value>Time and vacation</value></data>
+  <data name="TopicWorkText" xml:space="preserve"><value>Track time per client and project and print it as a timesheet. Plus a vacation planner with days left and bridge days, a month calendar, an out-of-office text and meeting times across countries.</value></data>
+  <data name="TopicPaper" xml:space="preserve"><value>Paper</value></data>
+  <data name="TopicPaperText" xml:space="preserve"><value>Scan to a searchable PDF, fill in and sign PDFs, cancel stuck print jobs and print the dock as a poster. Everything stays on your PC.</value></data>
+  <data name="TopicWatch" xml:space="preserve"><value>At a glance</value></data>
+  <data name="TopicWatchText" xml:space="preserve"><value>New are disk health as a traffic light, DNS and ping, news from RSS feeds, water levels and official warnings for your place in Germany. Web pages can open as their own window.</value></data>
+  <data name="TopicCare" xml:space="preserve"><value>Stage and eyes</value></data>
+  <data name="TopicCareText" xml:space="preserve"><value>A presentation clock only you can see, a big clock for a monitor, night light and eye breaks, a test for speakers and camera and a lock for cleaning the keyboard.</value></data>
+  <data name="TopicMotion" xml:space="preserve"><value>Motion in the dock</value></data>
+  <data name="TopicMotionText" xml:space="preserve"><value>The dock opens as a spiral, an iris or a fan of cards, or to match the design; clicks and dock changes have their own motion (settings, appearance). On New Year’s Eve it counts down.</value></data>
 </root>

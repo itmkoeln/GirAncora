@@ -2414,4 +2414,16 @@
   <data name="WheelStart" xml:space="preserve"><value>Oui,Non,Peut-être,Tourner encore</value></data>
   <data name="WheelSpin" xml:space="preserve"><value>Tourner</value></data>
   <data name="WheelDrop" xml:space="preserve"><value>Retirer le gagnant de la liste</value></data>
+  <data name="TopicShot" xml:space="preserve"><value>Capture d’écran</value></data>
+  <data name="TopicShotText" xml:space="preserve"><value>{0} capture une zone, une fenêtre, un écran ou une longue fenêtre avec tout ce qui n’apparaît qu’en défilant. Ensuite, annotez, pixelisez ou épinglez. GirAncora lit aussi les codes QR à l’écran.</value></data>
+  <data name="TopicWork" xml:space="preserve"><value>Temps et congés</value></data>
+  <data name="TopicWorkText" xml:space="preserve"><value>Suivez le temps par client et projet et imprimez une feuille d’heures. Avec aussi un planning de congés avec jours restants et ponts, un calendrier mensuel, un message d’absence et les heures de réunion entre pays.</value></data>
+  <data name="TopicPaper" xml:space="preserve"><value>Papier</value></data>
+  <data name="TopicPaperText" xml:space="preserve"><value>Numérisez en PDF consultable, remplissez et signez des PDF, annulez les impressions bloquées et imprimez le dock en affiche. Tout reste sur votre PC.</value></data>
+  <data name="TopicWatch" xml:space="preserve"><value>En un coup d’œil</value></data>
+  <data name="TopicWatchText" xml:space="preserve"><value>Nouveau : état des disques avec un feu tricolore, DNS et ping, actualités de flux RSS, niveaux d’eau et alertes officielles pour votre localité en Allemagne. Les pages web peuvent s’ouvrir dans leur propre fenêtre.</value></data>
+  <data name="TopicCare" xml:space="preserve"><value>Scène et yeux</value></data>
+  <data name="TopicCareText" xml:space="preserve"><value>Une horloge de présentation que vous seul voyez, une grande horloge pour un écran, un éclairage nocturne et des pauses pour les yeux, un test des haut-parleurs et de la caméra et un verrou pour nettoyer le clavier.</value></data>
+  <data name="TopicMotion" xml:space="preserve"><value>Mouvement dans le dock</value></data>
+  <data name="TopicMotionText" xml:space="preserve"><value>Le dock s’ouvre en spirale, en diaphragme ou en éventail, ou selon le design ; les clics et les changements de dock ont leur propre mouvement (paramètres, apparence). À la Saint-Sylvestre, il fait le compte à rebours.</value></data>
 </root>

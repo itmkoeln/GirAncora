@@ -2414,4 +2414,16 @@
   <data name="WheelStart" xml:space="preserve"><value>Так,Ні,Можливо,Крутити ще</value></data>
   <data name="WheelSpin" xml:space="preserve"><value>Крутити</value></data>
   <data name="WheelDrop" xml:space="preserve"><value>Прибрати переможця зі списку</value></data>
+  <data name="TopicShot" xml:space="preserve"><value>Знімок екрана</value></data>
+  <data name="TopicShotText" xml:space="preserve"><value>{0} знімає ділянку, вікно, монітор або довге вікно з усім, що видно лише після прокручування. Потім позначайте, пікселізуйте, закріплюйте. GirAncora також читає QR-коди на екрані.</value></data>
+  <data name="TopicWork" xml:space="preserve"><value>Час і відпустка</value></data>
+  <data name="TopicWorkText" xml:space="preserve"><value>Обліковуйте час за клієнтами й проєктами та друкуйте табель. А ще план відпустки із залишком днів і «мостами», місячний календар, текст про відсутність і час зустрічей у різних країнах.</value></data>
+  <data name="TopicPaper" xml:space="preserve"><value>Папір</value></data>
+  <data name="TopicPaperText" xml:space="preserve"><value>Скануйте в PDF із пошуком, заповнюйте й підписуйте PDF, скасовуйте завислий друк і друкуйте док як плакат. Усе лишається на вашому ПК.</value></data>
+  <data name="TopicWatch" xml:space="preserve"><value>Під рукою</value></data>
+  <data name="TopicWatchText" xml:space="preserve"><value>Нове: стан дисків як світлофор, DNS і ping, новини зі стрічок RSS, рівні води та офіційні попередження для вашого місця в Німеччині. Вебсторінки можуть відкриватися окремим вікном.</value></data>
+  <data name="TopicCare" xml:space="preserve"><value>Сцена й очі</value></data>
+  <data name="TopicCareText" xml:space="preserve"><value>Годинник доповідача, який бачите лише ви, великий годинник для монітора, нічне світло й перерви для очей, перевірка динаміків і камери та блокування для чищення клавіатури.</value></data>
+  <data name="TopicMotion" xml:space="preserve"><value>Рух у доку</value></data>
+  <data name="TopicMotionText" xml:space="preserve"><value>Док відкривається спіраллю, діафрагмою чи віялом карт або відповідно до дизайну; клацання й зміна дока мають власний рух (налаштування, вигляд). У новорічну ніч він веде відлік.</value></data>
 </root>

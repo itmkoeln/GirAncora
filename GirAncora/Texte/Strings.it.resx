@@ -2414,4 +2414,16 @@
   <data name="WheelStart" xml:space="preserve"><value>Sì,No,Forse,Gira ancora</value></data>
   <data name="WheelSpin" xml:space="preserve"><value>Gira</value></data>
   <data name="WheelDrop" xml:space="preserve"><value>Togli il vincitore dalla lista</value></data>
+  <data name="TopicShot" xml:space="preserve"><value>Schermata</value></data>
+  <data name="TopicShotText" xml:space="preserve"><value>{0} cattura un’area, una finestra, un monitor o una finestra lunga con tutto ciò che si vede solo scorrendo. Poi puoi evidenziare, sfocare o fissare. GirAncora legge anche i codici QR sullo schermo.</value></data>
+  <data name="TopicWork" xml:space="preserve"><value>Tempo e ferie</value></data>
+  <data name="TopicWorkText" xml:space="preserve"><value>Registra il tempo per cliente e progetto e stampalo come foglio ore. In più piano ferie con giorni residui e ponti, calendario mensile, testo di assenza e orari per riunioni in più paesi.</value></data>
+  <data name="TopicPaper" xml:space="preserve"><value>Carta</value></data>
+  <data name="TopicPaperText" xml:space="preserve"><value>Scansiona in un PDF ricercabile, compila e firma i PDF, annulla le stampe bloccate e stampa il dock come poster. Tutto resta sul tuo PC.</value></data>
+  <data name="TopicWatch" xml:space="preserve"><value>Sott’occhio</value></data>
+  <data name="TopicWatchText" xml:space="preserve"><value>Novità: stato dei dischi con un semaforo, DNS e ping, notizie da feed RSS, livelli dell’acqua e allerte ufficiali per il tuo luogo in Germania. Le pagine web possono aprirsi in una finestra propria.</value></data>
+  <data name="TopicCare" xml:space="preserve"><value>Palco e occhi</value></data>
+  <data name="TopicCareText" xml:space="preserve"><value>Un orologio per presentazioni che vedi solo tu, un orologio grande per un monitor, luce notturna e pause per gli occhi, un test per altoparlanti e fotocamera e un blocco per pulire la tastiera.</value></data>
+  <data name="TopicMotion" xml:space="preserve"><value>Movimento nel dock</value></data>
+  <data name="TopicMotionText" xml:space="preserve"><value>Il dock si apre a spirale, a diaframma o a ventaglio, o in tono con lo stile; clic e cambi di dock hanno movimenti propri (impostazioni, aspetto). A Capodanno fa il conto alla rovescia.</value></data>
 </root>

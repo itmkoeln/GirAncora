@@ -2414,4 +2414,16 @@
   <data name="WheelStart" xml:space="preserve"><value>Ja,Nei,Kanskje,Snurr igjen</value></data>
   <data name="WheelSpin" xml:space="preserve"><value>Snurr</value></data>
   <data name="WheelDrop" xml:space="preserve"><value>Fjern vinneren fra listen</value></data>
+  <data name="TopicShot" xml:space="preserve"><value>Skjermbilde</value></data>
+  <data name="TopicShotText" xml:space="preserve"><value>{0} tar et område, et vindu, en skjerm eller et langt vindu med alt man først ser ved å rulle. Etterpå kan du markere, piksle eller feste. GirAncora leser også QR-koder på skjermen.</value></data>
+  <data name="TopicWork" xml:space="preserve"><value>Tid og ferie</value></data>
+  <data name="TopicWorkText" xml:space="preserve"><value>Registrer tid per kunde og prosjekt, og skriv den ut som timeliste. I tillegg ferieplanlegger med restdager og inneklemte dager, månedskalender, fraværstekst og møtetider på tvers av land.</value></data>
+  <data name="TopicPaper" xml:space="preserve"><value>Papir</value></data>
+  <data name="TopicPaperText" xml:space="preserve"><value>Skann til søkbar PDF, fyll ut og signer PDF-er, avbryt utskrifter som henger, og skriv ut docken som plakat. Alt blir på PC-en din.</value></data>
+  <data name="TopicWatch" xml:space="preserve"><value>Med ett blikk</value></data>
+  <data name="TopicWatchText" xml:space="preserve"><value>Nytt: disktilstand som trafikklys, DNS og ping, nyheter fra RSS-strømmer, vannstand og offisielle varsler for ditt sted i Tyskland. Nettsider kan åpnes i eget vindu.</value></data>
+  <data name="TopicCare" xml:space="preserve"><value>Scene og øyne</value></data>
+  <data name="TopicCareText" xml:space="preserve"><value>En foredragsklokke bare du ser, en stor klokke for en skjerm, nattlys og øyepauser, en test av høyttalere og kamera og en lås for rengjøring av tastaturet.</value></data>
+  <data name="TopicMotion" xml:space="preserve"><value>Bevegelse i docken</value></data>
+  <data name="TopicMotionText" xml:space="preserve"><value>Docken åpnes som spiral, blender eller kortvifte, eller etter designet; klikk og dockbytte har egne bevegelser (innstillinger, utseende). Nyttårsaften teller den ned.</value></data>
 </root>
