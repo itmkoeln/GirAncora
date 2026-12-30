@@ -200,6 +200,8 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Raf tüm bilgisayarlarda:** Ayarlarda **Özellikler** altında **Raf tüm bilgisayarlarda** seçeneğini açarsan rafa bırakılan dosyalar Nextcloud, OneDrive veya bir ağ sürücüsünün eşitlediği bir klasöre kopyalanır. Her bilgisayarda aynı klasörü seç; kendi veri klasörün varsa GirAncora oradaki `Ablage` alt klasörünü kullanır. Kopyalar ayarlanan gün sayısından sonra kaybolur, başlangıçta yedi. Her seferinde toplam en fazla 500 MB olabilir. Silmek tüm bilgisayarlardaki kopyayı etkiler, aslını asla.
 
+**Ekran kaydı** (**Medya** öğesi): çizilen bir alanı, bir monitörü veya bir pencereyi video (MP4) ya da en fazla 60 saniyelik GIF olarak kaydeder. **Bilgisayarın sesini kaydet** hoparlörden çıkan sesi ekler; mikrofon asla kaydedilmez. Pencereyi taşırsan kayıt onu izler. **Bitti** düğmesine ya da simgeye yeniden tıklamak kaydı bitirir. Windows 10 sürüm 2004’ten itibaren çubuk ve çerçeve videoda görünmez. Her şey bu bilgisayarda Windows’un araçlarıyla işlenir; Windows Server’da ve N sürümlerinde **Media Foundation** gerekir, GIF onsuz da çalışır.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

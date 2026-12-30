@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.65.0 (2026-12-30, intern)
+
+- Neu: Bildschirmaufnahme als MP4 oder GIF, ganzer Monitor, Fenster oder Bereich, auf Wunsch mit dem Ton des PCs / New: screen recording as MP4 or GIF, whole monitor, window or area, optionally with the PC’s sound
+- Fehler behoben: Das Fenster zum Entsperren eines Profils erschien nach dem Beenden in der Sprache von Windows statt in der eingestellten / Fixed: after quitting, the window for unlocking a profile appeared in the language of Windows instead of the one set
+
 ## 1.64.0 (2026-12-30, intern)
 
 - Neu: Ablagefach auf allen PCs über Nextcloud, OneDrive oder ein Netzlaufwerk (anfangs aus) / New: shelf on all PCs via Nextcloud, OneDrive or a network drive (off at first)

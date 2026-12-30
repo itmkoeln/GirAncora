@@ -200,6 +200,8 @@ Nell’anello **Interruttori** ci sono **Modalità viaggio (risparmia energia)**
 
 **Vassoio su tutti i PC:** Se attivi **Vassoio su tutti i PC** nelle impostazioni in **Funzioni**, i file messi nel vassoio vengono copiati in una cartella sincronizzata da Nextcloud, OneDrive o un’unità di rete. Scegli la stessa cartella su ogni PC; con una cartella dati propria GirAncora usa la sottocartella `Ablage`. Le copie spariscono dopo i giorni impostati, sette all’inizio. Ogni volta possono essere al massimo 500 MB. L’eliminazione riguarda la copia su tutti i PC, mai l’originale.
 
+**Registrazione schermo** (elemento **Multimedia**): registra un’area selezionata, un monitor o una finestra, come video (MP4) o come GIF fino a 60 secondi. **Registra l’audio del PC** aggiunge ciò che esce dagli altoparlanti; il microfono non viene mai registrato. Se sposti la finestra, la registrazione la segue. Un clic su **Fatto** o di nuovo sull’icona la termina. Da Windows 10 versione 2004 barra e cornice non si vedono nel video. Tutto viene elaborato su questo PC con gli strumenti di Windows; su Windows Server e nelle edizioni N serve **Media Foundation**, la GIF funziona anche senza.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

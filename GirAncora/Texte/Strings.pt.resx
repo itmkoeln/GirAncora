@@ -1929,4 +1929,21 @@
   <data name="ShelfSureOne" xml:space="preserve"><value>A cópia é eliminada em todos os PCs. O original fica onde está.</value></data>
   <data name="ShelfSure" xml:space="preserve"><value>São eliminadas {0} cópias em todos os PCs. Os originais ficam onde estão.</value></data>
   <data name="ContentOff" xml:space="preserve"><value>A pesquisa do Windows está desligada neste PC, por isso não há resultados de ficheiros.</value></data>
+  <data name="ScreenRecord" xml:space="preserve"><value>Gravação do ecrã</value></data>
+  <data name="CaptureFormat" xml:space="preserve"><value>Formato</value></data>
+  <data name="CaptureMp4" xml:space="preserve"><value>Vídeo (MP4)</value></data>
+  <data name="CaptureGif" xml:space="preserve"><value>GIF, no máximo {0} s, sem som</value></data>
+  <data name="CaptureSound" xml:space="preserve"><value>Gravar o som do PC</value></data>
+  <data name="CapturePointer" xml:space="preserve"><value>Mostrar o ponteiro</value></data>
+  <data name="CaptureArea" xml:space="preserve"><value>Marcar uma área…</value></data>
+  <data name="CaptureAreaHint" xml:space="preserve"><value>Marque a área a gravar. Esc cancela.</value></data>
+  <data name="CaptureScreen" xml:space="preserve"><value>Este monitor</value></data>
+  <data name="CaptureWindow" xml:space="preserve"><value>Esta janela</value></data>
+  <data name="CaptureHint" xml:space="preserve"><value>Começa após três segundos. O ficheiro vai para “Vídeos &gt; GirAncora”. O microfone nunca é gravado.</value></data>
+  <data name="CaptureDone" xml:space="preserve"><value>Concluir</value></data>
+  <data name="CaptureDrop" xml:space="preserve"><value>Descartar</value></data>
+  <data name="CaptureSaving" xml:space="preserve"><value>A guardar …</value></data>
+  <data name="CaptureSaved" xml:space="preserve"><value>Guardado: {0}. Clique para mostrar o ficheiro.</value></data>
+  <data name="CaptureNoSound" xml:space="preserve"><value>Não foi possível gravar o som.</value></data>
+  <data name="CaptureFailed" xml:space="preserve"><value>A gravação não funcionou.</value></data>
 </root>

@@ -1929,4 +1929,21 @@
   <data name="ShelfSureOne" xml:space="preserve"><value>La copie est supprimée sur tous les PC. L’original reste en place.</value></data>
   <data name="ShelfSure" xml:space="preserve"><value>{0} copies sont supprimées sur tous les PC. Les originaux restent en place.</value></data>
   <data name="ContentOff" xml:space="preserve"><value>La recherche Windows est désactivée sur ce PC, il n’y a donc pas de résultats dans les fichiers.</value></data>
+  <data name="ScreenRecord" xml:space="preserve"><value>Enregistrement d’écran</value></data>
+  <data name="CaptureFormat" xml:space="preserve"><value>Format</value></data>
+  <data name="CaptureMp4" xml:space="preserve"><value>Vidéo (MP4)</value></data>
+  <data name="CaptureGif" xml:space="preserve"><value>GIF, {0} s maximum, sans son</value></data>
+  <data name="CaptureSound" xml:space="preserve"><value>Enregistrer le son du PC</value></data>
+  <data name="CapturePointer" xml:space="preserve"><value>Afficher le pointeur</value></data>
+  <data name="CaptureArea" xml:space="preserve"><value>Tracer une zone…</value></data>
+  <data name="CaptureAreaHint" xml:space="preserve"><value>Tracez la zone à enregistrer. Échap annule.</value></data>
+  <data name="CaptureScreen" xml:space="preserve"><value>Cet écran</value></data>
+  <data name="CaptureWindow" xml:space="preserve"><value>Cette fenêtre</value></data>
+  <data name="CaptureHint" xml:space="preserve"><value>Cela démarre après trois secondes. Le fichier va dans « Vidéos &gt; GirAncora ». Le microphone n’est jamais enregistré.</value></data>
+  <data name="CaptureDone" xml:space="preserve"><value>Terminer</value></data>
+  <data name="CaptureDrop" xml:space="preserve"><value>Abandonner</value></data>
+  <data name="CaptureSaving" xml:space="preserve"><value>Enregistrement …</value></data>
+  <data name="CaptureSaved" xml:space="preserve"><value>Enregistré : {0}. Cliquez pour afficher le fichier.</value></data>
+  <data name="CaptureNoSound" xml:space="preserve"><value>Le son n’a pas pu être enregistré.</value></data>
+  <data name="CaptureFailed" xml:space="preserve"><value>L’enregistrement a échoué.</value></data>
 </root>

@@ -1929,4 +1929,21 @@
   <data name="ShelfSureOne" xml:space="preserve"><value>Копію буде видалено на всіх ПК. Оригінал залишиться на місці.</value></data>
   <data name="ShelfSure" xml:space="preserve"><value>{0} копій буде видалено на всіх ПК. Оригінали залишаться на місці.</value></data>
   <data name="ContentOff" xml:space="preserve"><value>Пошук Windows вимкнено на цьому ПК, тому немає результатів із файлів.</value></data>
+  <data name="ScreenRecord" xml:space="preserve"><value>Запис екрана</value></data>
+  <data name="CaptureFormat" xml:space="preserve"><value>Формат</value></data>
+  <data name="CaptureMp4" xml:space="preserve"><value>Відео (MP4)</value></data>
+  <data name="CaptureGif" xml:space="preserve"><value>GIF, щонайбільше {0} с, без звуку</value></data>
+  <data name="CaptureSound" xml:space="preserve"><value>Записувати звук ПК</value></data>
+  <data name="CapturePointer" xml:space="preserve"><value>Показувати вказівник</value></data>
+  <data name="CaptureArea" xml:space="preserve"><value>Виділити область…</value></data>
+  <data name="CaptureAreaHint" xml:space="preserve"><value>Виділіть область запису. Esc скасовує.</value></data>
+  <data name="CaptureScreen" xml:space="preserve"><value>Цей монітор</value></data>
+  <data name="CaptureWindow" xml:space="preserve"><value>Це вікно</value></data>
+  <data name="CaptureHint" xml:space="preserve"><value>Початок через три секунди. Файл потрапить до «Відео &gt; GirAncora». Мікрофон ніколи не записується.</value></data>
+  <data name="CaptureDone" xml:space="preserve"><value>Готово</value></data>
+  <data name="CaptureDrop" xml:space="preserve"><value>Відкинути</value></data>
+  <data name="CaptureSaving" xml:space="preserve"><value>Збереження …</value></data>
+  <data name="CaptureSaved" xml:space="preserve"><value>Збережено: {0}. Клацніть, щоб показати файл.</value></data>
+  <data name="CaptureNoSound" xml:space="preserve"><value>Не вдалося записати звук.</value></data>
+  <data name="CaptureFailed" xml:space="preserve"><value>Запис не вдався.</value></data>
 </root>

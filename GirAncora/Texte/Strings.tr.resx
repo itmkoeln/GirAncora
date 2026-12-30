@@ -1929,4 +1929,21 @@
   <data name="ShelfSureOne" xml:space="preserve"><value>Kopya tüm bilgisayarlarda silinir. Aslı yerinde kalır.</value></data>
   <data name="ShelfSure" xml:space="preserve"><value>{0} kopya tüm bilgisayarlarda silinir. Asılları yerinde kalır.</value></data>
   <data name="ContentOff" xml:space="preserve"><value>Bu bilgisayarda Windows Arama kapalı, bu yüzden dosyalardan sonuç yok.</value></data>
+  <data name="ScreenRecord" xml:space="preserve"><value>Ekran kaydı</value></data>
+  <data name="CaptureFormat" xml:space="preserve"><value>Biçim</value></data>
+  <data name="CaptureMp4" xml:space="preserve"><value>Video (MP4)</value></data>
+  <data name="CaptureGif" xml:space="preserve"><value>GIF, en fazla {0} sn, sessiz</value></data>
+  <data name="CaptureSound" xml:space="preserve"><value>Bilgisayarın sesini kaydet</value></data>
+  <data name="CapturePointer" xml:space="preserve"><value>Fare işaretçisini göster</value></data>
+  <data name="CaptureArea" xml:space="preserve"><value>Alan çiz…</value></data>
+  <data name="CaptureAreaHint" xml:space="preserve"><value>Kaydedilecek alanı çiz. Esc iptal eder.</value></data>
+  <data name="CaptureScreen" xml:space="preserve"><value>Bu monitör</value></data>
+  <data name="CaptureWindow" xml:space="preserve"><value>Bu pencere</value></data>
+  <data name="CaptureHint" xml:space="preserve"><value>Üç saniye sonra başlar. Dosya “Videolar &gt; GirAncora” klasörüne gider. Mikrofon asla kaydedilmez.</value></data>
+  <data name="CaptureDone" xml:space="preserve"><value>Bitti</value></data>
+  <data name="CaptureDrop" xml:space="preserve"><value>At</value></data>
+  <data name="CaptureSaving" xml:space="preserve"><value>Kaydediliyor …</value></data>
+  <data name="CaptureSaved" xml:space="preserve"><value>Kaydedildi: {0}. Dosyayı göstermek için tıkla.</value></data>
+  <data name="CaptureNoSound" xml:space="preserve"><value>Ses kaydedilemedi.</value></data>
+  <data name="CaptureFailed" xml:space="preserve"><value>Kayıt başarısız oldu.</value></data>
 </root>

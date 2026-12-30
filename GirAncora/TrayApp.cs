@@ -51,6 +51,7 @@ namespace GirAncora
             Policy.Current.ApplyTo(_config.Settings, firstRun);
             Policy.Current.ApplyToMachine(LocalState.Current, firstRun);
             L.Apply(_config.Settings.Language);
+            Profiles.Speak(_config.Settings.Language);
             Features.Settings = () => _config.Settings;
             Suited.Wanted = () => Features.IsIn(_config, Suited.Action);
             MostUsed.Wanted = () => Features.IsIn(_config, MostUsed.Action);
@@ -306,6 +307,7 @@ namespace GirAncora
         private void ApplyAll()
         {
             L.Apply(_config.Settings.Language);
+            Profiles.Speak(_config.Settings.Language);
             ContextMenuStrip oldMenu = _tray.ContextMenuStrip;
             _tray.ContextMenuStrip = BuildMenu();
             oldMenu?.Dispose();
@@ -408,6 +410,7 @@ namespace GirAncora
             SystemEvents.DisplaySettingsChanged -= OnScreensChanged;
             SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
             GlassWindows.RestoreAll();
+            Recorder.StopNow();
             Aside.BackAll();
             Pip.CloseAll();
             StudyClock.Stop(); // laufende Lernzeit nicht verlieren

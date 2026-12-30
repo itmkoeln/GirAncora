@@ -200,6 +200,8 @@ En el anillo **Interruptores** están **Modo viaje (ahorra energía)**, **Ahorra
 
 **Bandeja en todos los PC:** Si activas **Bandeja en todos los PC** en los ajustes, en **Funciones**, los archivos que dejes en la bandeja se copian en una carpeta que sincroniza Nextcloud, OneDrive o una unidad de red. Elige la misma carpeta en cada PC; con carpeta de datos propia, GirAncora usa su subcarpeta `Ablage`. Las copias desaparecen tras los días indicados, siete de fábrica. Cada vez pueden sumar hasta 500 MB. Al borrar se elimina la copia en todos los PC, nunca el original.
 
+**Grabación de pantalla** (elemento **Multimedia**): graba una zona marcada, un monitor o una ventana, como vídeo (MP4) o como GIF de hasta 60 segundos. **Grabar el sonido del PC** añade lo que suena por los altavoces; el micrófono nunca se graba. Si mueves la ventana, la grabación la sigue. Un clic en **Listo** o de nuevo en el icono la termina. Desde Windows 10 versión 2004, la barra y el marco no se ven en el vídeo. Todo se procesa en este PC con las herramientas de Windows; en Windows Server y las ediciones N hace falta **Media Foundation**, el GIF funciona sin ella.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.

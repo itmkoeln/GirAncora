@@ -1929,4 +1929,21 @@
   <data name="ShelfSureOne" xml:space="preserve"><value>La copia se elimina en todos los PC. El original se queda donde está.</value></data>
   <data name="ShelfSure" xml:space="preserve"><value>Se eliminan {0} copias en todos los PC. Los originales se quedan donde están.</value></data>
   <data name="ContentOff" xml:space="preserve"><value>La búsqueda de Windows está desactivada en este PC, por eso no hay resultados de archivos.</value></data>
+  <data name="ScreenRecord" xml:space="preserve"><value>Grabación de pantalla</value></data>
+  <data name="CaptureFormat" xml:space="preserve"><value>Formato</value></data>
+  <data name="CaptureMp4" xml:space="preserve"><value>Vídeo (MP4)</value></data>
+  <data name="CaptureGif" xml:space="preserve"><value>GIF, máximo {0} s, sin sonido</value></data>
+  <data name="CaptureSound" xml:space="preserve"><value>Grabar el sonido del PC</value></data>
+  <data name="CapturePointer" xml:space="preserve"><value>Mostrar el puntero</value></data>
+  <data name="CaptureArea" xml:space="preserve"><value>Marcar una zona…</value></data>
+  <data name="CaptureAreaHint" xml:space="preserve"><value>Marca la zona que se grabará. Esc cancela.</value></data>
+  <data name="CaptureScreen" xml:space="preserve"><value>Este monitor</value></data>
+  <data name="CaptureWindow" xml:space="preserve"><value>Esta ventana</value></data>
+  <data name="CaptureHint" xml:space="preserve"><value>Empieza tras tres segundos. El archivo se guarda en «Vídeos &gt; GirAncora». El micrófono nunca se graba.</value></data>
+  <data name="CaptureDone" xml:space="preserve"><value>Listo</value></data>
+  <data name="CaptureDrop" xml:space="preserve"><value>Descartar</value></data>
+  <data name="CaptureSaving" xml:space="preserve"><value>Guardando …</value></data>
+  <data name="CaptureSaved" xml:space="preserve"><value>Guardado: {0}. Haz clic para mostrar el archivo.</value></data>
+  <data name="CaptureNoSound" xml:space="preserve"><value>No se pudo grabar el sonido.</value></data>
+  <data name="CaptureFailed" xml:space="preserve"><value>La grabación no ha funcionado.</value></data>
 </root>

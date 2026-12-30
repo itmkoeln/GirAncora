@@ -164,6 +164,14 @@ namespace GirAncora
             return true;
         }
 
+        /// <summary>Sprache für das Fenster zum Entsperren; dann sind die Einstellungen noch verschlossen.</summary>
+        public static void Speak(string language)
+        {
+            if (Current.Secret == null || Locked || List.Language == language) return;
+            List.Language = language;
+            Save();
+        }
+
         private static void CarryTimers()
         {
             List.Language = Features.Settings().Language;

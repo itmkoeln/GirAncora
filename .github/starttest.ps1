@@ -509,8 +509,8 @@ Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 Lokal '<AutoRules><AutoRule Name="Regeltest" Do="Sequence" What="abl1"><When Kind="FileExists" Value="C:\gibtsnicht" /><When Kind="FileExists" Value="C:\Windows" Join="Or" /></AutoRule><AutoRule Name="Nie" Do="Sequence" What="abl1"><When Kind="FileExists" Value="C:\Windows" /><When Kind="FileExists" Value="C:\gibtsnicht" Join="And" /></AutoRule></AutoRules>'
 $misch = (Seite 'nein' 'Nein' '' '<DockRule Kind="FileExists" Value="C:\Windows" /><DockRule Kind="FileExists" Value="C:\gibtsnicht" Join="And" />' $notiz) + (Seite 'ja' 'Ja' '' '<DockRule Kind="FileExists" Value="C:\gibtsnicht" /><DockRule Kind="FileExists" Value="C:\Windows" Join="And" /><DockRule Kind="Monitors" Value="1" Join="Or" />' $notiz)
 Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language><OwnNotices>true</OwnNotices></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$($ablauf.Replace('Name="Ablauftest"', 'Name="Ablauftest" Uid="abl1"'))</Children></Root><Docks>$misch</Docks></GirAncora>" -Encoding utf8
-Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 8; DockIst 'ja' 'Bedingungen mit und/oder'
-$toast = [IntPtr]::Zero; foreach ($i in 1..10) { $toast = [Test.Maus]::FindWindow([NullString]::Value, 'Regeltest'); if ($toast -ne [IntPtr]::Zero) { break }; Start-Sleep 1 }
+Starten; [Test.Maus]::SetCursorPos(5, 5) | Out-Null
+$toast = [IntPtr]::Zero; foreach ($i in 1..20) { $toast = [Test.Maus]::FindWindow([NullString]::Value, 'Regeltest'); if ($toast -ne [IntPtr]::Zero) { break }; Start-Sleep 1 }
 Bild 'regel-1-vorschlag'; InsLog 'regel-1-vorschlag'
 if ($toast -eq [IntPtr]::Zero) { Mangel 'Die Regel schlägt den Ablauf nicht vor.' } else {
     if (@(Get-Process charmap -ErrorAction Ignore).Count -ne 0) { Mangel 'Die Regel startet den Ablauf ungefragt.' }
@@ -519,6 +519,7 @@ if ($toast -eq [IntPtr]::Zero) { Mangel 'Die Regel schlägt den Ablauf nicht vor
     if (@(Get-Process charmap -ErrorAction Ignore).Count -ne 1) { Mangel 'Der Klick auf den Vorschlag startet den Ablauf nicht.' } else { Write-Host 'OK: Regel mit Vorschlag' }
 }
 if ([Test.Maus]::FindWindow([NullString]::Value, 'Nie') -ne [IntPtr]::Zero) { Mangel 'Eine Regel mit unerfüllter Bedingung meldet sich.' }
+[Test.Maus]::SetCursorPos(5, 5) | Out-Null; Start-Sleep 8; DockIst 'ja' 'Bedingungen mit und/oder'
 Get-Process charmap, msinfo32 -ErrorAction Ignore | Stop-Process -Force; Beenden; Lokal ''; Start-Sleep 2
 
 # Profile: eigener Ordner, Wechsel von selbst und zurück, Timer zieht mit um
@@ -1391,7 +1392,7 @@ public static bool Tap(int x, int y) { bool ok = Send(x, y, 0x10006); System.Thr
 $finger = [Test.Finger]::InitializeTouchInjection(1, 1)
 Lokal '<Grip>Right</Grip><GripAt>0.4</GripAt>'; Remove-Item (Join-Path $lokal 'Notes.xml*') -ErrorAction Ignore
 Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><HideOnFocusLoss>true</HideOnFocusLoss><HideAfterLaunch>true</HideAfterLaunch><TouchPercent>150</TouchPercent></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Zettel"><Target>Notes</Target></DockItem><DockItem Kind="System" Name="Uhr"><Target>Timer</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
-function Breite { $h = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'); $r = [Windows.Automation.AutomationElement]::FromHandle($h).Current; if ($r.IsOffscreen -or $r.BoundingRectangle.IsEmpty) { 0 } else { $r.BoundingRectangle.Width } }
+function Breite { $h = [Test.Maus]::FindWindow([NullString]::Value, 'GirAncora'); $r = [Windows.Automation.AutomationElement]::FromHandle($h).Current; if (-not [Test.Maus]::IsWindowVisible($h) -or $r.IsOffscreen -or $r.BoundingRectangle.IsEmpty) { 0 } else { $r.BoundingRectangle.Width } }
 $sicht = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $gx = $sicht.Right - 8; $gy = $sicht.Top + [int]($sicht.Height * 0.4)
 Starten; Hier | Out-Null; $normal = Breite; Pruefen 'finger-1-griff'; InsLog 'finger-1-griff'
 $g = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'Grip')); if ($g -eq [IntPtr]::Zero) { Mangel 'Der Griff am Rand fehlt.' }
@@ -1414,11 +1415,11 @@ Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Lan
 Starten; $m = [Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'MiniDock'))
 if ($m -eq [IntPtr]::Zero) { Mangel 'Das Mini-Dock fehlt.' } else {
     function MiniLage { [Windows.Automation.AutomationElement]::FromHandle([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'MiniDock'))).Current.BoundingRectangle }
-    function MiniKlick($dy) { $r = MiniLage; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2 + $dy * $r.Height)) | Out-Null; Start-Sleep -Milliseconds 400; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 150; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2 }
+    function MiniKlick([double]$dy) { $r = MiniLage; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2 + $dy * $r.Height)) | Out-Null; Start-Sleep -Milliseconds 400; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 150; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2 }
     if ((Breite) -gt 0) { MiniKlick 0 }; Bild 'mini-1-allein'; InsLog 'mini-1-allein'
     if ((Breite) -gt 0) { Mangel 'Ein Klick auf die Mitte des Mini-Docks schließt das große Dock nicht.' }
     MiniKlick 0; Bild 'mini-2-offen'; InsLog 'mini-2-offen'; if ((Breite) -eq 0) { Mangel 'Die Mitte des Mini-Docks öffnet das große Dock nicht.' }
-    MiniKlick 0; MiniKlick -0.33; $n = Hier; Bild 'mini-3-gruppe'; if ($n -notcontains 'Uhr') { Mangel "Die Gruppe im Mini-Dock geht nicht auf: $($n -join ', ')" } else { Write-Host 'OK: Mini-Dock' }
+    MiniKlick 0; MiniKlick (-0.33); $n = Hier; Bild 'mini-3-gruppe'; if ($n -notcontains 'Uhr') { Mangel "Die Gruppe im Mini-Dock geht nicht auf: $($n -join ', ')" } else { Write-Host 'OK: Mini-Dock' }
     $vor = MiniLage; [Test.Maus]::SetCursorPos([int]($vor.X + $vor.Width / 2), [int]($vor.Y + $vor.Height / 2)) | Out-Null; [Test.Maus]::mouse_event(2, 0, 0, 0, 0)
     foreach ($s in 1..12) { [Test.Maus]::SetCursorPos([int]($vor.X - ($vor.X - 40) * $s / 12), [int]($vor.Y + $vor.Height / 2 + 5 * $s)) | Out-Null; Start-Sleep -Milliseconds 40 }; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2
     Bild 'mini-4-links'; if ((Get-Content (Join-Path $lokal 'Local.xml') -Raw) -notmatch '<Mini>Left</Mini>' -or (MiniLage).X -gt 60) { Mangel 'Das Mini-Dock lässt sich nicht an den linken Rand ziehen.' } else { Write-Host 'OK: Mini-Dock gezogen' }
@@ -1481,6 +1482,20 @@ Beenden; Remove-Item $gem -Recurse -Force -ErrorAction Ignore
 Start-Service WSearch -ErrorAction Ignore; $ws = Get-Service WSearch -ErrorAction Ignore; Write-Host "Windows-Suche: $($ws.Status)"
 Lokal ''; Starten; DockNachVorn; Tippen '?charmap'; Start-Sleep 9; $n = Hier; Bild 'inhalt-1'; InsLog 'inhalt-1'; Write-Host "Inhaltssuche: $($n -join ' | ')"
 if ($n.Count -eq 0) { Mangel 'Die Suche mit ? zeigt auch keine Apps mehr.' }; Zu; Beenden
+
+# Bildschirmaufnahme: GIF und MP4 des Monitors
+$videos = Join-Path ([Environment]::GetFolderPath('MyVideos')) 'GirAncora'; Remove-Item $videos -Recurse -Force -ErrorAction Ignore
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Aufnahme"><Target>ScreenRecord</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+foreach ($art in 'gif', 'mp4') {
+    Lokal "<GadgetNotes><GadgetNote Key=`"ScreenRecord`">$(if ($art -eq 'gif') { '1' } else { '0' })|1|1</GadgetNote></GadgetNotes>"; Starten; Hier | Out-Null; Druecken 'Aufnahme'; Start-Sleep 2; Bild "aufnahme-1-$art"; InsLog "aufnahme-1-$art"
+    $k = Ueberall (Text 'de' 'CaptureScreen'); if (-not $k) { Mangel 'Das Fenster für die Aufnahme fehlt.'; Beenden; continue }
+    Drauf $k; Start-Sleep 3; $n = Start-Process notepad.exe -PassThru; foreach ($s in 1..30) { [Test.Maus]::SetCursorPos(200 + 15 * $s, 200 + 8 * $s) | Out-Null; Start-Sleep -Milliseconds 100 }; Bild "aufnahme-2-$art"; InsLog "aufnahme-2-$art"
+    $k = Ueberall (Text 'de' 'CaptureDone'); if ($k) { Drauf $k }; Start-Sleep 5; $da = @(Get-ChildItem $videos -Filter "*.$art" -ErrorAction Ignore)
+    if ($da.Count -ne 1 -or $da[0].Length -lt 5000 -or $da[0].Name -like '~*') { Bild "aufnahme-3-$art"; InsLog "aufnahme-3-$art"; Mangel "Die Aufnahme als $art fehlt: $((Get-ChildItem $videos -ErrorAction Ignore).Name -join ', ')"; Get-Content (Join-Path $lokal 'Fehler.log') -ErrorAction Ignore | Select-Object -Last 12 }
+    else { Write-Host "OK: Aufnahme $($da[0].Name) $($da[0].Length)"; if ($da[0].Length -lt 1500000) { $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes($da[0].FullName)); for ($i = 0; $i -lt $b.Length; $i += 4000) { Write-Host "BILD film-$art $($b.Substring($i, [math]::Min(4000, $b.Length - $i)))" } } }
+    Get-Process notepad -ErrorAction Ignore | Stop-Process -Force; Beenden
+}
+Lokal ''
 
 # Ringe: Meistbenutzt, Projekte, Lesezeichen (Vivaldi als JSON, Firefox als echte SQLite-Datei)
 Add-Type -Namespace Test -Name Lite -MemberDefinition @'

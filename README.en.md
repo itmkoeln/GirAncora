@@ -200,6 +200,8 @@ The **Switches** ring has **Travel mode (saves power)**, **Save below 20% batter
 
 **Shelf on all PCs:** If you turn on **Shelf on all PCs** in the settings under **Features**, files you put on the shelf are copied to a folder that Nextcloud, OneDrive or a network drive syncs. Choose the same folder on every PC; with your own data folder GirAncora uses its subfolder `Ablage`. Copies disappear after the number of days set, seven by default. Each drop may be up to 500 MB in total. Deleting affects the copy on all PCs, never the original.
 
+**Screen recording** (element **Media**): records a dragged area, a monitor or a window, as video (MP4) or as a GIF of up to 60 seconds. **Record the PC’s sound** adds whatever is coming out of the speakers; the microphone is never recorded. If you move a recorded window, the recording follows it. Click **Done** or the icon again to finish. From Windows 10 version 2004 the bar and frame are not visible in the video. Everything is processed on this PC with the tools of Windows; on Windows Server and the N editions this needs **Media Foundation** or the Media Feature Pack, GIF works without.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

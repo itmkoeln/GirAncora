@@ -1929,4 +1929,21 @@
   <data name="ShelfSureOne" xml:space="preserve"><value>De kopie wordt op alle pc’s verwijderd. Het origineel blijft waar het is.</value></data>
   <data name="ShelfSure" xml:space="preserve"><value>{0} kopieën worden op alle pc’s verwijderd. De originelen blijven waar ze zijn.</value></data>
   <data name="ContentOff" xml:space="preserve"><value>Windows Zoeken staat op deze pc uit, daarom zijn er geen treffers uit bestanden.</value></data>
+  <data name="ScreenRecord" xml:space="preserve"><value>Schermopname</value></data>
+  <data name="CaptureFormat" xml:space="preserve"><value>Formaat</value></data>
+  <data name="CaptureMp4" xml:space="preserve"><value>Video (MP4)</value></data>
+  <data name="CaptureGif" xml:space="preserve"><value>GIF, hoogstens {0} s, zonder geluid</value></data>
+  <data name="CaptureSound" xml:space="preserve"><value>Geluid van de pc opnemen</value></data>
+  <data name="CapturePointer" xml:space="preserve"><value>Muisaanwijzer tonen</value></data>
+  <data name="CaptureArea" xml:space="preserve"><value>Gebied slepen…</value></data>
+  <data name="CaptureAreaHint" xml:space="preserve"><value>Sleep het op te nemen gebied. Esc annuleert.</value></data>
+  <data name="CaptureScreen" xml:space="preserve"><value>Deze monitor</value></data>
+  <data name="CaptureWindow" xml:space="preserve"><value>Dit venster</value></data>
+  <data name="CaptureHint" xml:space="preserve"><value>Na drie seconden begint het. Het bestand komt in “Video’s &gt; GirAncora”. De microfoon wordt nooit opgenomen.</value></data>
+  <data name="CaptureDone" xml:space="preserve"><value>Klaar</value></data>
+  <data name="CaptureDrop" xml:space="preserve"><value>Weggooien</value></data>
+  <data name="CaptureSaving" xml:space="preserve"><value>Opslaan …</value></data>
+  <data name="CaptureSaved" xml:space="preserve"><value>Opgeslagen: {0}. Klik om het bestand te tonen.</value></data>
+  <data name="CaptureNoSound" xml:space="preserve"><value>Het geluid kon niet worden opgenomen.</value></data>
+  <data name="CaptureFailed" xml:space="preserve"><value>De opname is mislukt.</value></data>
 </root>

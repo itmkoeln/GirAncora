@@ -198,6 +198,8 @@ L’anneau **Interrupteurs** contient **Mode voyage (économise l’énergie)**,
 
 **Bac sur tous les PC :** Si vous activez **Bac sur tous les PC** dans les réglages sous **Fonctions**, les fichiers déposés dans le bac sont copiés dans un dossier synchronisé par Nextcloud, OneDrive ou un lecteur réseau. Choisissez le même dossier sur chaque PC ; avec votre propre dossier de données, GirAncora utilise son sous-dossier `Ablage`. Les copies disparaissent après le nombre de jours réglé, sept par défaut. Chaque dépôt peut atteindre 500 Mo au total. La suppression touche la copie sur tous les PC, jamais l’original.
 
+**Enregistrement d’écran** (élément **Médias**) : enregistre une zone tracée, un écran ou une fenêtre, en vidéo (MP4) ou en GIF de 60 secondes maximum. **Enregistrer le son du PC** ajoute ce qui sort des haut-parleurs ; le microphone n’est jamais enregistré. Si vous déplacez la fenêtre, l’enregistrement la suit. Un clic sur **Terminer** ou de nouveau sur l’icône l’arrête. À partir de Windows 10 version 2004, la barre et le cadre ne se voient pas dans la vidéo. Tout est traité sur ce PC avec les outils de Windows ; sous Windows Server et dans les éditions N, **Media Foundation** est nécessaire, le GIF fonctionne sans.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

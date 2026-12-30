@@ -1929,4 +1929,21 @@
   <data name="ShelfSureOne" xml:space="preserve"><value>Kopien slettes på alle pc’er. Originalen bliver, hvor den er.</value></data>
   <data name="ShelfSure" xml:space="preserve"><value>{0} kopier slettes på alle pc’er. Originalerne bliver, hvor de er.</value></data>
   <data name="ContentOff" xml:space="preserve"><value>Windows-søgning er slået fra på denne pc, derfor er der ingen resultater fra filer.</value></data>
+  <data name="ScreenRecord" xml:space="preserve"><value>Skærmoptagelse</value></data>
+  <data name="CaptureFormat" xml:space="preserve"><value>Format</value></data>
+  <data name="CaptureMp4" xml:space="preserve"><value>Video (MP4)</value></data>
+  <data name="CaptureGif" xml:space="preserve"><value>GIF, højst {0} s, uden lyd</value></data>
+  <data name="CaptureSound" xml:space="preserve"><value>Optag pc’ens lyd</value></data>
+  <data name="CapturePointer" xml:space="preserve"><value>Vis musemarkøren</value></data>
+  <data name="CaptureArea" xml:space="preserve"><value>Træk et område…</value></data>
+  <data name="CaptureAreaHint" xml:space="preserve"><value>Træk området, der skal optages. Esc annullerer.</value></data>
+  <data name="CaptureScreen" xml:space="preserve"><value>Denne skærm</value></data>
+  <data name="CaptureWindow" xml:space="preserve"><value>Dette vindue</value></data>
+  <data name="CaptureHint" xml:space="preserve"><value>Det går i gang efter tre sekunder. Filen havner i “Videoer &gt; GirAncora”. Mikrofonen optages aldrig.</value></data>
+  <data name="CaptureDone" xml:space="preserve"><value>Færdig</value></data>
+  <data name="CaptureDrop" xml:space="preserve"><value>Kassér</value></data>
+  <data name="CaptureSaving" xml:space="preserve"><value>Gemmer …</value></data>
+  <data name="CaptureSaved" xml:space="preserve"><value>Gemt: {0}. Klik for at vise filen.</value></data>
+  <data name="CaptureNoSound" xml:space="preserve"><value>Lyden kunne ikke optages.</value></data>
+  <data name="CaptureFailed" xml:space="preserve"><value>Optagelsen mislykkedes.</value></data>
 </root>

@@ -1929,4 +1929,21 @@
   <data name="ShelfSureOne" xml:space="preserve"><value>Kopien slettes på alle PC-er. Originalen blir der den er.</value></data>
   <data name="ShelfSure" xml:space="preserve"><value>{0} kopier slettes på alle PC-er. Originalene blir der de er.</value></data>
   <data name="ContentOff" xml:space="preserve"><value>Windows-søk er av på denne PC-en, derfor er det ingen treff fra filer.</value></data>
+  <data name="ScreenRecord" xml:space="preserve"><value>Skjermopptak</value></data>
+  <data name="CaptureFormat" xml:space="preserve"><value>Format</value></data>
+  <data name="CaptureMp4" xml:space="preserve"><value>Video (MP4)</value></data>
+  <data name="CaptureGif" xml:space="preserve"><value>GIF, høyst {0} s, uten lyd</value></data>
+  <data name="CaptureSound" xml:space="preserve"><value>Ta opp lyden fra PC-en</value></data>
+  <data name="CapturePointer" xml:space="preserve"><value>Vis musepekeren</value></data>
+  <data name="CaptureArea" xml:space="preserve"><value>Dra et område…</value></data>
+  <data name="CaptureAreaHint" xml:space="preserve"><value>Dra området som skal tas opp. Esc avbryter.</value></data>
+  <data name="CaptureScreen" xml:space="preserve"><value>Denne skjermen</value></data>
+  <data name="CaptureWindow" xml:space="preserve"><value>Dette vinduet</value></data>
+  <data name="CaptureHint" xml:space="preserve"><value>Det starter etter tre sekunder. Filen havner i «Videoer &gt; GirAncora». Mikrofonen tas aldri opp.</value></data>
+  <data name="CaptureDone" xml:space="preserve"><value>Ferdig</value></data>
+  <data name="CaptureDrop" xml:space="preserve"><value>Forkast</value></data>
+  <data name="CaptureSaving" xml:space="preserve"><value>Lagrer …</value></data>
+  <data name="CaptureSaved" xml:space="preserve"><value>Lagret: {0}. Klikk for å vise filen.</value></data>
+  <data name="CaptureNoSound" xml:space="preserve"><value>Lyden kunne ikke tas opp.</value></data>
+  <data name="CaptureFailed" xml:space="preserve"><value>Opptaket mislyktes.</value></data>
 </root>
