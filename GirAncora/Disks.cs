@@ -252,7 +252,7 @@ namespace GirAncora
         private static void Unpack()
         {
             Directory.CreateDirectory(Folder);
-            Write("smartctl.exe", Smartctl); Write("COPYING.txt", Path.Combine(Folder, "COPYING.txt"));
+            Write("smartctl.exe", Smartctl); Write("Lizenzen/5-smartctl (smartmontools) - GPLv2", Path.Combine(Folder, "COPYING.txt"));
             File.WriteAllText(Path.Combine(Folder, "LIESMICH.txt"), "smartctl " + "(smartmontools), GNU General Public License v2 or later, see COPYING.txt.\r\nSource code: https://github.com/itmkoeln/GirAncora-Releases/releases and https://www.smartmontools.org\r\n\r\nGirAncora: " + L.T("DiskHealth") + "\r\n");
             File.WriteAllText(Path.Combine(Folder, ScriptName), Script, new UTF8Encoding(false));
 

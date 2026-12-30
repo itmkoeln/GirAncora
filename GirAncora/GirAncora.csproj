@@ -49,7 +49,6 @@
     <EmbeddedResource Include="Emojis.txt.gz" LogicalName="Emojis.txt.gz" />
     <!-- smartctl holt der Release-Bau mit geprüfter Prüfsumme (.github/smartctl.ps1); ohne die Datei fehlt nur das Prüfen der Festplatten -->
     <EmbeddedResource Include="..\smartctl\smartctl.exe" LogicalName="smartctl.exe" Condition="Exists('..\smartctl\smartctl.exe')" />
-    <EmbeddedResource Include="..\smartctl\COPYING" LogicalName="COPYING.txt" Condition="Exists('..\smartctl\COPYING')" />
     <EmbeddedResource Include="..\smartctl\COPYING" LogicalName="Lizenzen/5-smartctl (smartmontools) - GPLv2" Condition="Exists('..\smartctl\COPYING')" />
     <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::UtcNow.ToString(`yyyy.MM.dd`))" />
     <EmbeddedResource Update="Texte\Strings*.resx" LogicalName="GirAncora.%(Filename).resources" />
