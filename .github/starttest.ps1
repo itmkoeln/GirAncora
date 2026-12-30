@@ -1294,7 +1294,7 @@ foreach ($h in $werk) {
     if ($h -eq 'RainRadar') {
         $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'RainRadar'))); $uhr = [Diagnostics.Stopwatch]::StartNew()
         do { Start-Sleep 2; $texte = @($w.FindAll('Descendants', [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name }) } while ($texte -contains '…' -and $uhr.Elapsed.TotalSeconds -lt 70)
-        Write-Host "Regenradar nach $([int]$uhr.Elapsed.TotalSeconds) s: $($texte -join ' | ')"; if ($texte -contains '…' -or $texte -contains (Text 'de' 'GitHubOffline')) { Mangel 'Das Regenradar lädt kein Bild.' }
+        Write-Host "Regenradar nach $([int]$uhr.Elapsed.TotalSeconds) s: $($texte -join ' | ')"; if ($texte -contains (Text 'de' 'GitHubOffline')) { Write-Host '::warning::Der Dienst für das Regenradar antwortet nicht; das Fenster meldet es richtig.' } elseif ($texte -contains '…') { Mangel 'Das Regenradar lädt kein Bild.' }
     }
     Pruefen "anzeige-$h"; InsLog "anzeige-$h"; if ($h -eq 'WeatherPlaces') { $n = Hier; Write-Host "Orte: $($n -join ' | ')"; if (-not ($n -match '°')) { Mangel 'Das Wetter anderer Orte fehlt.' } }; Beenden
 }
