@@ -2,7 +2,7 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
-## 1.68.0 (2026-12-30, intern)
+## 1.68.0 (2026-12-30)
 
 - Eigene Rechtsklick-Menüs: Einträge ordnen und Seltenes unter „Mehr“ ablegen, in den Einstellungen oder per Rechtsklick auf einen Eintrag / Your own right-click menus: reorder entries and move rarely used ones to “More”, in the settings or by right-clicking an entry
 - „Was kann GirAncora?“: alle Funktionen nach Themen mit Bild, zum Ausprobieren und mit einem Klick im Dock; auch über die Suche / “What can GirAncora do?”: all functions by topic with a picture, to try out and to add to the dock with one click; also via the search
