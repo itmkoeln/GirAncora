@@ -10,6 +10,7 @@ Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum
 - Behoben: War die Profilliste beschädigt und kam aus der älteren Sicherung, konnte der Schlüssel eines eben geschützten Profils verloren gehen / Fixed: if the profile list was damaged and came from the older backup, the key of a newly protected profile could be lost
 - Behoben: Bricht eine Bildschirmaufnahme ab, etwa weil die Platte voll ist, bleibt das bis dahin Aufgenommene erhalten / Fixed: if a screen recording stops, for example because the disk is full, what was recorded so far is kept
 - Behoben: Bild im Bild blieb beim Vergrößern und nach einem Ausschnitt nicht ganz auf dem Bildschirm / Fixed: picture-in-picture did not stay fully on screen when enlarged or after choosing a section
+- Behoben: Baute sich das offene Dock gerade neu auf, konnten ein Klick, das Klicken durch Verweilen und der Fächer ausbleiben / Fixed: while the open dock was rebuilding itself, a click, the dwell click and the fan could fail to happen
 - Im Gästemodus sind die Tasten fürs Beiseitelegen und für Bild im Bild aus / In guest mode the keys for putting aside and picture-in-picture are off
 
 ## 1.67.0 (2026-12-30, intern)

@@ -240,22 +240,22 @@ namespace GirAncora
     internal sealed partial class DockForm
     {
         private readonly System.Windows.Forms.Timer _fan = new System.Windows.Forms.Timer { Interval = 550 };
-        private Cell _fanFor;
+        private DockItem _fanFor; // nicht der Platz: Den legt jeder Neuaufbau des Docks neu an
 
         private void WatchFan(Cell hot)
         {
             _fan.Stop();
             _fanFor = null;
             if (!S.HoverFan || hot == null || hot.Item.Kind != ItemKind.Shortcut || hot.Item.IsUrl || hot.Item.OpenWith != null || Control.MouseButtons != MouseButtons.None || GuestMode.On || Presenting.On || _menuOpen || DialogOpen || Current.Kind == ItemKind.WindowList || Touch.Finger) return;
-            _fanFor = hot;
+            _fanFor = hot.Item;
             _fan.Start();
         }
 
         private void OpenFan()
         {
             _fan.Stop();
-            Cell cell = _fanFor;
-            if (cell == null || cell != _hot || !Visible || _dragging || _menuOpen) return;
+            Cell cell = _hot;
+            if (cell == null || cell.Item != _fanFor || !Visible || _dragging || _menuOpen) return;
             DockItem item = cell.Item;
             float half = _layout.Icon * 0.6f;
             var icon = new Rectangle((int)(_center.X + cell.Home.X - half), (int)(_center.Y + cell.Home.Y - half), (int)(half * 2), (int)(half * 2));
@@ -275,7 +275,7 @@ namespace GirAncora
                 catch (Exception ex) { Debug.WriteLine(ex.Message); }
                 Post(() =>
                 {
-                    if (_hot != cell || !Visible || _dragging || _menuOpen || DialogOpen) return;
+                    if (_hot?.Item != item || !Visible || _dragging || _menuOpen || DialogOpen) return;
                     var rows = new List<FanForm.Row>();
                     void Part(string head, IEnumerable<FanForm.Row> more) { List<FanForm.Row> list = more.ToList(); if (list.Count == 0) return; rows.Add(new FanForm.Row { Head = true, Text = head }); rows.AddRange(list); }
                     Part(L.T("FanWindows"), windows.Take(6).Select(w => new FanForm.Row { Text = w.Title.Length > 0 ? w.Title : item.Name, Icon = item.Target, Go = () => { AppWindows.Activate(w.Handle); AfterLaunch(null); } }));

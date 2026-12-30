@@ -1067,6 +1067,7 @@ namespace GirAncora
             _hot = null; _dropTarget = null;
             IEnumerable<DockItem> items = Searching ? FindMatches() : InLiveFolder ? LiveItems(Current) : VisibleChildren();
             foreach (DockItem item in items) _cells.Add(new Cell { Item = item });
+            if (_pressed != null) _pressed = _cells.Find(c => c.Item == _pressed.Item) ?? _pressed; // sonst ginge ein Klick verloren, während sich das Dock neu aufbaut
             _scanAt = DateTime.MinValue; // laufende Programme gleich nachsehen
             AccessibilityChanged();
 
@@ -2990,7 +2991,7 @@ namespace GirAncora
 
         private bool _flick;
         private readonly System.Windows.Forms.Timer _dwell = new System.Windows.Forms.Timer();
-        private Cell _dwellOn;
+        private DockItem _dwellOn;
 
         /// <summary>Symbol in Richtung der gezogenen rechten Maustaste; null, solange der Weg zu kurz ist.</summary>
         private Cell FlickTarget()
@@ -3006,9 +3007,9 @@ namespace GirAncora
         {
             _dwell.Stop();
             bool group = S.GroupHover && hot != null && (hot.Item.Kind == ItemKind.Group || hot.Item.Kind == ItemKind.LiveFolder) && !hot.Item.AsList && !Locks.Closed(hot.Item);
-            if (S.DwellClick <= 0 && !group || hot == null || hot == _dwellOn) return;
-            _dwellOn = hot;
-            if (_dwell.Tag == null) { _dwell.Tag = true; _dwell.Tick += (s, e) => { _dwell.Stop(); if (Visible && _hot != null && _hot == _dwellOn && !_menuOpen && !DialogOpen && MouseButtons == MouseButtons.None) ClickCell(_hot); }; }
+            if (S.DwellClick <= 0 && !group || hot == null || hot.Item == _dwellOn) return;
+            _dwellOn = hot.Item;
+            if (_dwell.Tag == null) { _dwell.Tag = true; _dwell.Tick += (s, e) => { _dwell.Stop(); if (Visible && _hot != null && _hot.Item == _dwellOn && !_menuOpen && !DialogOpen && MouseButtons == MouseButtons.None) ClickCell(_hot); }; }
             _dwell.Interval = (group ? Math.Min(6, S.DwellClick <= 0 ? 6 : Math.Max(3, S.DwellClick)) : Math.Max(3, S.DwellClick)) * 100;
             _dwell.Start();
         }
@@ -3185,7 +3186,7 @@ namespace GirAncora
         private Cell FindGroupAt(PointF p, Cell except)
         {
             Cell c = HitTest(p, 0.5f);
-            return c != null && c != except && c.Item.Kind == ItemKind.Group ? c : null;
+            return c != null && c.Item != except?.Item && c.Item.Kind == ItemKind.Group ? c : null;
         }
 
         private void FinishDrag(Cell cell, PointF p)
