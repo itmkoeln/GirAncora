@@ -201,6 +201,7 @@ namespace GirAncora
                 {
                     bool there = Features.IsIn(_dock.Config, x.Action);
                     x.Add.Text = there ? L.T("WhatThere") : L.T("WhatAdd");
+                    x.Add.AccessibleName = x.Add.Text + ": " + x.Title;
                     x.Add.Enabled = may && !there;
                 }
             }

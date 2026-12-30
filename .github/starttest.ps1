@@ -1499,7 +1499,7 @@ foreach ($art in 'gif', 'mp4') {
 Lokal ''
 
 # Eigene Rechtsklick-Menüs und "Was kann GirAncora?"
-Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><FeaturesOff>Tools</FeaturesOff><DockMenu>SettingsMenu,-DocksMenu,-DataMenu</DockMenu></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Uhr"><Target>Timer</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language><FeaturesOff>Tools</FeaturesOff><DockMenu>SettingsMenu,AddMenu,-DocksMenu,-DataMenu</DockMenu></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Uhr"><Target>Timer</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
 Starten; Hier | Out-Null; Menue
 function Oben($name) { $k = Ueberall $name; if ($k) { $k.Current.BoundingRectangle.Y } else { 99999 } }
 if ((Oben (Text 'de' 'SettingsMenu')) -gt (Oben (Text 'de' 'AddMenu')) -or -not (Ueberall (Text 'de' 'MenuMore'))) { Mangel 'Das eigene Menü steht nicht in der gewählten Reihenfolge.' }
