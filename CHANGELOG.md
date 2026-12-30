@@ -2,6 +2,14 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.67.0 (2026-12-30, intern)
+
+- Tempo: Die installierte Version startet etwa 40 % schneller und braucht nur noch rund 30 MB Speicher statt 80; auch die EXE zum Mitnehmen startet mit weniger Rechenzeit / Speed: the installed version starts about 40% faster and needs only about 30 MB of memory instead of 80; the portable EXE also starts with less processor time
+- Beim Start mit Windows lässt GirAncora anderen Programmen den Vortritt und holt Wetter, Termine und Updates erst nach einer kurzen Weile / When starting with Windows, GirAncora gives way to other programs and fetches weather, appointments and updates only after a short while
+- Nach dem Schließen des Docks geht nicht mehr gebrauchter Speicher an Windows zurück; der Fehlerbericht nennt die Startzeiten / After closing the dock, unused memory goes back to Windows; the error report lists the start times
+- Sicherheit: Windows-Bibliotheken werden nur noch aus dem Systemordner geladen / Security: Windows libraries are only loaded from the system folder
+- Tour nach dem Update zeigt die neuen Funktionen seit 1.55 / The tour after the update shows the new features since 1.55
+
 ## 1.66.0 (2026-12-30, intern)
 
 - Neu: Eigenes Design aus der Galerie für die Webseite vorschlagen / New: suggest your own design for the website from the gallery

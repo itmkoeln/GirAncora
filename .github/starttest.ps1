@@ -177,7 +177,7 @@ function InsLog($name) {
 function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
 function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2; [Test.Maus]::Kuerzel([byte[]](0x11, 0x10, 0x46)); Start-Sleep 1 } # holen und Suche öffnen
 function Tippen($text) { [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
-function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.60</FeaturesSeen>$inhalt</LocalState>" -Encoding utf8 }
+function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.67</FeaturesSeen>$inhalt</LocalState>" -Encoding utf8 }
 
 # 1. Erststart mit Standardeinträgen in der Sprache von Windows
 Remove-Item $daten, $lokal -Recurse -Force -ErrorAction Ignore
@@ -189,10 +189,10 @@ Pruefen 'start-0-einrichtung'
 Fenster (Text $windows 'SetupTitle') | Out-Null
 if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostart ist schon vor der Antwort eingeschaltet.' }
 Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'start-0-tour'; InsLog 'start-0-tour'; Fenster (Text $windows 'TourTitle') | Out-Null; Tippen '{ENTER}{ENTER}{ENTER}{ENTER}'; Bild 'start-0-tour-ende'; Tippen '{ENTER}'
-Pruefen 'start-0-funktionen'; InsLog 'start-0-funktionen'; Fenster (Text $windows 'TopicFirst') | Out-Null; 1..16 | ForEach-Object { [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep -Milliseconds 700 }; Start-Sleep 2
+Pruefen 'start-0-funktionen'; InsLog 'start-0-funktionen'; Fenster (Text $windows 'TopicFirst') | Out-Null; 1..19 | ForEach-Object { [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep -Milliseconds 700 }; Start-Sleep 2
 if ((Get-Content (Join-Path $daten 'GirAncora.xml') -Raw) -notmatch '<FeaturesOff>[^<]*Safety') { Mangel 'Das Dock startet beim ersten Mal nicht schlank.' }
 $antworten = Get-Content (Join-Path $lokal 'Local.xml') -Raw
-if ($antworten -notmatch '<FeaturesSeen>1.60' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
+if ($antworten -notmatch '<FeaturesSeen>1.67' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
 $sicherung = [regex]::Match($antworten, '<BackupFolder>(.+?)</BackupFolder>').Groups[1].Value
 if (-not (Get-ChildItem $sicherung -Filter '*.girancora' -ErrorAction Ignore)) { throw "Keine Sicherung in '$sicherung'." }
 Write-Host "Einrichtung geprüft, Sicherung in $sicherung"
@@ -525,7 +525,7 @@ Get-Process charmap, msinfo32 -ErrorAction Ignore | Stop-Process -Force; Beenden
 # Profile: eigener Ordner, Wechsel von selbst und zurück, Timer zieht mit um
 $pdaten = Join-Path $lokal 'Profiles'; Remove-Item $merker, $pdaten, (Join-Path $lokal 'Profiles.xml*') -Recurse -Force -ErrorAction Ignore
 New-Item -ItemType Directory -Force (Join-Path $pdaten 'privat1\Local'), (Join-Path $pdaten 'privat1\Data') | Out-Null
-$fertig = '<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.60</FeaturesSeen></LocalState>'
+$fertig = '<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.67</FeaturesSeen></LocalState>'
 Set-Content (Join-Path $pdaten 'privat1\Local\Local.xml') $fertig -Encoding utf8
 Set-Content (Join-Path $pdaten 'privat1\Data\GirAncora.xml') '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Nur privat"><Target>Notes</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
 Set-Content (Join-Path $lokal 'Profiles.xml') "<Profiles Active=`"`"><Profile Id=`"`" Name=`"Arbeit`" /><Profile Id=`"privat1`" Name=`"Privat`"><When Kind=`"FileExists`" Value=`"$merker`" /></Profile></Profiles>" -Encoding utf8
@@ -973,6 +973,7 @@ function Messen($name, $programm, $umgebung) {
 }
 $jetzt = Messen 'diese Version' $Exe @{}
 $protokoll = Get-Content (Join-Path $lokal 'Fehler.log') -Raw -ErrorAction Ignore; if ($protokoll) { Mangel "Im Fehlerprotokoll steht etwas: $protokoll" }
+$inst = Join-Path $PWD 'publish/Installiert-x64/GirAncora.exe'; if (Test-Path $inst) { $env:GIRANCORA_STARTLOG = Join-Path $env:TEMP 'startzeiten.txt'; $m = Messen 'im Installer' $inst @{}; Write-Host "Startzeiten: $(Get-Content $env:GIRANCORA_STARTLOG -Raw -ErrorAction Ignore)"; $env:GIRANCORA_STARTLOG = $null; if ($m.Speicher -gt 60) { Mangel ('Die installierte Fassung braucht {0:N0} MB.' -f $m.Speicher) } }
 if ($jetzt.Leerlauf -gt 3 -or $jetzt.Gdi -gt 60) { Mangel 'Zu viel Last im Leerlauf oder GDI-Objekte bleiben liegen.' }
 if ($env:MESSREIHE) {
 try {
@@ -1353,7 +1354,7 @@ Hier | Out-Null; Druecken 'Extensions'; Start-Sleep 2; $n = Hier; Write-Host "Er
 Beenden; Remove-Item $ext -Recurse -Force
 
 # Tour nach dem Update: Themen, Gruppe ins Dock legen
-Lokal ''; (Get-Content (Join-Path $lokal 'Local.xml') -Raw).Replace('<FeaturesSeen>1.60', '<FeaturesSeen>1.35') | Set-Content (Join-Path $lokal 'Local.xml') -Encoding utf8
+Lokal ''; (Get-Content (Join-Path $lokal 'Local.xml') -Raw).Replace('<FeaturesSeen>1.67', '<FeaturesSeen>1.35') | Set-Content (Join-Path $lokal 'Local.xml') -Encoding utf8
 Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Name="Zeichen"><Target>charmap.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
 Starten; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'TopicTour'))); Bild 'themen-1'; InsLog 'themen-1'
 foreach ($i in 1..3) { Klick (Knopf $w (Text 'de' 'TourNext')); Start-Sleep 1 }
@@ -1434,8 +1435,8 @@ Start-Process explorer.exe $ziel; Start-Sleep 6; $w = [Test.Maus]::FindWindow('C
 Starten; Hier | Out-Null
 function Ziehen($name, $zuX, $zuY) { $r = (Eintrag $name).Current.BoundingRectangle; $vonX = $r.X + $r.Width / 2; $vonY = $r.Y + $r.Height / 2; [Test.Maus]::SetCursorPos([int]$vonX, [int]$vonY) | Out-Null; Start-Sleep -Milliseconds 300; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); foreach ($s in 1..25) { [Test.Maus]::SetCursorPos([int]($vonX + ($zuX - $vonX) * $s / 25), [int]($vonY + ($zuY - $vonY) * $s / 25)) | Out-Null; [Test.Maus]::mouse_event(1, 0, 0, 0, 0); Start-Sleep -Milliseconds 40 }; Start-Sleep 1 }
 if ($w -eq [IntPtr]::Zero) { Write-Host '::warning::Das Explorer-Fenster ist nicht da.' } else {
-    $e = [Test.Maus+RECT]::new(); [Test.Maus]::GetWindowRect($w, [ref]$e) | Out-Null; Write-Host "Explorer: $($e.Left),$($e.Top),$($e.Right),$($e.Bottom)"; $breit = $e.Right - $e.Left
-    $x = if ([math]::Abs($e.Right - 60 - $mitteX) -gt 260) { $e.Right - 60 } else { $e.Left + [int]($breit * 0.45) }; Ziehen 'Zieh mich' $x ($e.Bottom - 90); Bild 'zieh-1-hinaus'; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 3
+    $e = [Test.Maus+RECT]::new(); [Test.Maus]::GetWindowRect($w, [ref]$e) | Out-Null; Write-Host "Explorer: $($e.L),$($e.T),$($e.R),$($e.B)"; $breit = $e.R - $e.L
+    $x = if ([math]::Abs($e.R - 60 - $mitteX) -gt 260) { $e.R - 60 } else { $e.L + [int]($breit * 0.45) }; Ziehen 'Zieh mich' $x ($e.B - 90); Bild 'zieh-1-hinaus'; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 3
     if (-not (Test-Path (Join-Path $ziel 'ziehquelle.txt'))) { InsLog 'zieh-1-hinaus'; Mangel 'Die Datei kommt beim Hinausziehen nicht im Ordner an.' } else { Write-Host 'OK: Datei hinausgezogen' }
     if (-not (Test-Path $quelle)) { Mangel 'Das Original ist beim Hinausziehen verschwunden.' }
 }
@@ -1465,7 +1466,7 @@ if (-not $cw) { Write-Host '::warning::Die Zeichentabelle ist nicht aufgegangen.
         $r = $pip.Current.BoundingRectangle; Write-Host "OK: Bild im Bild $($r.Width)x$($r.Height)"; [Test.Maus]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep -Milliseconds 500; [Test.Maus]::mouse_event(0x800, 0, 0, 120, 0); [Test.Maus]::mouse_event(0x800, 0, 0, 120, 0); Start-Sleep 1; Bild 'pip-2-groesser'
         [Test.Maus]::mouse_event(8, 0, 0, 0, 0); [Test.Maus]::mouse_event(16, 0, 0, 0, 0); Start-Sleep 1; Bild 'pip-3-menue'; InsLog 'pip-3-menue'; $m = Ueberall (Text 'de' 'PipCrop')
         if (-not $m) { Mangel 'Das Menü von Bild im Bild fehlt.' } else { Drauf $m; Start-Sleep 2; $e = [Test.Maus+RECT]::new(); [Test.Maus]::GetWindowRect($cw, [ref]$e) | Out-Null
-            [Test.Maus]::SetCursorPos($e.Left + 60, $e.Top + 120) | Out-Null; Start-Sleep -Milliseconds 300; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); foreach ($s in 1..10) { [Test.Maus]::SetCursorPos($e.Left + 60 + 18 * $s, $e.Top + 120 + 9 * $s) | Out-Null; Start-Sleep -Milliseconds 40 }; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2; Bild 'pip-4-ausschnitt'; InsLog 'pip-4-ausschnitt' }
+            [Test.Maus]::SetCursorPos($e.L + 60, $e.T + 120) | Out-Null; Start-Sleep -Milliseconds 300; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); foreach ($s in 1..10) { [Test.Maus]::SetCursorPos($e.L + 60 + 18 * $s, $e.T + 120 + 9 * $s) | Out-Null; Start-Sleep -Milliseconds 40 }; [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2; Bild 'pip-4-ausschnitt'; InsLog 'pip-4-ausschnitt' }
     }
 }
 Beenden; Get-Process charmap -ErrorAction Ignore | Stop-Process -Force; Lokal ''
@@ -1479,8 +1480,8 @@ Starten; Start-Sleep 3; Hier | Out-Null; Druecken 'Fach'; Start-Sleep 2; Zu; Sta
 if ($n -notcontains 'vom-anderen.txt' -or $n -contains 'uralt.txt') { Mangel "Die Ablage auf allen PCs zeigt das Falsche: $($n -join ' | ')" } else { Write-Host 'OK: Ablage vom anderen PC' }
 if ((Test-Path "$gem\20200101-120000 ALTPC") -or -not (Test-Path "$gem\Eigenes\bleibt.txt")) { Mangel 'Die Ablage räumt falsch auf.' }
 Beenden; Remove-Item $gem -Recurse -Force -ErrorAction Ignore
-Start-Service WSearch -ErrorAction Ignore; $ws = Get-Service WSearch -ErrorAction Ignore; Write-Host "Windows-Suche: $($ws.Status)"
-Lokal ''; Starten; DockNachVorn; Tippen '?charmap'; Start-Sleep 9; $n = Hier; Bild 'inhalt-1'; InsLog 'inhalt-1'; Write-Host "Inhaltssuche: $($n -join ' | ')"
+Set-Content (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Inhalt.txt') 'Hier steht Zwetschgenkuchen im Text.'; try { Set-Service WSearch -StartupType Manual; Start-Service WSearch } catch { Write-Host "WSearch: $_" }; $ws = Get-Service WSearch -ErrorAction Ignore; Write-Host "Windows-Suche: $($ws.Status)"
+Lokal ''; Starten; DockNachVorn; Start-Sleep 40; Tippen '?zwetschgenkuchen'; Start-Sleep 6; $n = Hier; Bild 'inhalt-1'; InsLog 'inhalt-1'; Write-Host "Inhaltssuche: $($n -join ' | ')"; if ($ws.Status -eq 'Running' -and $n -notcontains 'Inhalt.txt') { Write-Host '::warning::Der Windows-Index kennt die neue Datei (noch) nicht.' }
 if ($n.Count -eq 0) { Mangel 'Die Suche mit ? zeigt auch keine Apps mehr.' }; Zu; Beenden
 
 # Bildschirmaufnahme: GIF und MP4 des Monitors

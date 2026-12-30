@@ -1957,4 +1957,10 @@
   <data name="UploadOffline" xml:space="preserve"><value>Le site est actuellement inaccessible. Rien n’a été envoyé ; vous pouvez enregistrer le design dans un fichier et le partager.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Beaucoup de designs viennent d’arriver d’ici. Réessayez dans une heure.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Ce design exact s’y trouve déjà.</value></data>
+  <data name="TopicFan" xml:space="preserve"><value>Éventail et glissement</value></data>
+  <data name="TopicFanText" xml:space="preserve"><value>Quand le pointeur s’arrête sur un programme, un éventail montre ses fenêtres, fichiers récents et tâches. Les fichiers se glissent hors du cercle ; le centre devient une corbeille. Nouveau aussi : l’anneau « Adapté au moment ».</value></data>
+  <data name="TopicWindows" xml:space="preserve"><value>Fenêtres de côté et en petit</value></data>
+  <data name="TopicWindowsText" xml:space="preserve"><value>{0} met la fenêtre active de côté : hors de l’écran et de la barre, on la reprend depuis le dock. {1} l’affiche en petite image vivante toujours au premier plan. Les deux sont aussi parmi les mini-assistants.</value></data>
+  <data name="TopicCapture" xml:space="preserve"><value>Enregistrer, déposer, trouver</value></data>
+  <data name="TopicCaptureText" xml:space="preserve"><value>L’enregistrement d’écran crée un MP4 ou un GIF. Le bac peut être partagé sur tous vos PC (réglages, fonctions). Et un « ? » devant la recherche trouve des mots dans les fichiers.</value></data>
 </root>

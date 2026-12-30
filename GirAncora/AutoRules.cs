@@ -267,7 +267,6 @@ namespace GirAncora
         private readonly ListBox _list = new ListBox { Width = 330, Height = 130, IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle, AccessibleName = L.T("RecordTitle") };
         private readonly System.Windows.Forms.Timer _look = new System.Windows.Forms.Timer { Interval = 700 };
         private readonly Button _done;
-        private readonly DateTime _start = DateTime.UtcNow;
         private bool _missed;
 
         public static void Begin(DockForm dock) { _for = dock; Open<RecorderForm>(); }

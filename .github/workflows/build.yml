@@ -59,6 +59,12 @@ jobs:
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
             Copy-Item "publish/$($ziel.Profil)/GirAncora.exe" "ausgabe/GirAncora-$env:VERSION-$($ziel.Name).exe"
           }
+          # Für den Installer dieselbe EXE vorübersetzt und unkomprimiert: startet schneller und braucht ein Drittel des Speichers.
+          # Als Download wäre sie mehr als doppelt so groß; im Installer steckt sie ohnehin gepackt.
+          foreach ($arch in 'x64', 'ARM64') {
+            dotnet publish GirAncora/GirAncora.csproj -c Release -f net10.0-windows -r "win-$($arch.ToLower())" "-p:PublishProfile=Eigenstaendig-$arch" -p:PublishReadyToRun=true -p:EnableCompressionInSingleFile=false "-p:Version=$env:VERSION" -o "publish/Installiert-$arch"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
           # Lizenzhinweise der tatsächlich enthaltenen .NET-Pakete, aus der fertigen EXE gelesen
           $hinweise = "$PWD/ausgabe/THIRD-PARTY-NOTICES.txt"
           Start-Process "ausgabe/GirAncora-$env:VERSION-x64.exe" -ArgumentList '--licenses', "`"$hinweise`"" -Wait
@@ -81,7 +87,7 @@ jobs:
           $inno = "$env:RUNNER_TEMP\inno"
           Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/CURRENTUSER', "/DIR=`"$inno`"" -Wait
           foreach ($arch in 'x64', 'ARM64') {
-            & "$inno\ISCC.exe" /Qp Installer\GirAncora.iss "/DArch=$arch" "/DVersion=$env:VERSION" "/DInno=$env:INNO_VERSION" "/DExe=$PWD\ausgabe\GirAncora-$env:VERSION-$arch.exe" "/DNotices=$PWD\ausgabe\THIRD-PARTY-NOTICES.txt" "/O$PWD\ausgabe"
+            & "$inno\ISCC.exe" /Qp Installer\GirAncora.iss "/DArch=$arch" "/DVersion=$env:VERSION" "/DInno=$env:INNO_VERSION" "/DExe=$PWD\publish\Installiert-$arch\GirAncora.exe" "/DNotices=$PWD\ausgabe\THIRD-PARTY-NOTICES.txt" "/O$PWD\ausgabe"
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
           # Die Installer enthalten Teile von Inno Setup: Lizenz auch in die Hinweise des Releases

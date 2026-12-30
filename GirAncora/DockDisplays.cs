@@ -9,7 +9,6 @@ namespace GirAncora
     /// <summary>Symbole, die etwas anzeigen: Auslastung, Akkus, Weltuhr, Nicht stören und Pomodoro.</summary>
     internal sealed partial class DockForm
     {
-        private static readonly string[] LiveIcons = { SysLoad.Action, Batteries.Action, WorldClock.Action, Quiet.Action, Pomodoro.Action };
         private string _live = "";
 
         private bool Shows(string action) { return _cells.Any(c => c.Item.Kind == ItemKind.System && c.Item.Target == action); }

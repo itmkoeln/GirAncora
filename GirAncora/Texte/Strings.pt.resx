@@ -1957,4 +1957,10 @@
   <data name="UploadOffline" xml:space="preserve"><value>O site não está acessível neste momento. Nada foi enviado; pode guardar o design como ficheiro e partilhá-lo.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Acabaram de chegar muitos designs daqui. Tente de novo daqui a uma hora.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Exatamente este design já lá está.</value></data>
+  <data name="TopicFan" xml:space="preserve"><value>Leque e arrastar</value></data>
+  <data name="TopicFanText" xml:space="preserve"><value>Quando o ponteiro para num programa, um leque mostra janelas, ficheiros recentes e tarefas. Os ficheiros podem ser arrastados para fora; o centro torna-se caixote do lixo. Também novo: o anel “Adequado agora”.</value></data>
+  <data name="TopicWindows" xml:space="preserve"><value>Janelas de lado e pequenas</value></data>
+  <data name="TopicWindowsText" xml:space="preserve"><value>{0} põe a janela ativa de lado: fora do ecrã e da barra, recupera-se no dock. {1} mostra-a como pequena imagem ao vivo que fica à frente. Ambos estão também nos miniajudantes.</value></data>
+  <data name="TopicCapture" xml:space="preserve"><value>Gravar, guardar, encontrar</value></data>
+  <data name="TopicCaptureText" xml:space="preserve"><value>A gravação do ecrã cria MP4 ou GIF. O tabuleiro pode estar em todos os PCs (definições, funcionalidades). E um “?” antes da pesquisa encontra palavras em ficheiros.</value></data>
 </root>

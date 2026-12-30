@@ -1957,4 +1957,10 @@
   <data name="UploadOffline" xml:space="preserve"><value>De website is nu niet bereikbaar. Er is niets ingestuurd; je kunt het ontwerp als bestand opslaan en delen.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Er kwamen hier net veel ontwerpen vandaan. Probeer het over een uur opnieuw.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Precies dit ontwerp staat er al.</value></data>
+  <data name="TopicFan" xml:space="preserve"><value>Waaier en slepen</value></data>
+  <data name="TopicFanText" xml:space="preserve"><value>Blijft de aanwijzer op een programma staan, dan toont een waaier vensters, recente bestanden en taken. Bestanden kun je uit de cirkel slepen; het midden wordt een prullenbak. Ook nieuw: de ring “Nu passend”.</value></data>
+  <data name="TopicWindows" xml:space="preserve"><value>Vensters opzij en klein</value></data>
+  <data name="TopicWindowsText" xml:space="preserve"><value>{0} legt het actieve venster opzij: weg van scherm en taakbalk, terug te halen in het dock. {1} toont het als klein levend beeld dat vooraan blijft. Beide staan ook bij de minihulpjes.</value></data>
+  <data name="TopicCapture" xml:space="preserve"><value>Opnemen, bewaren, vinden</value></data>
+  <data name="TopicCaptureText" xml:space="preserve"><value>De schermopname maakt MP4 of GIF. De plank kan op al je pc’s staan (instellingen, functies). En een “?” voor de zoekopdracht vindt woorden in bestanden.</value></data>
 </root>

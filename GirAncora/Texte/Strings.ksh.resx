@@ -1957,4 +1957,10 @@
   <data name="UploadOffline" xml:space="preserve"><value>De Websigg es jrad nit ze erreiche. Et wood nix enjereich; do kanns dat Design als Datei spichere un wiggerjevve.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Vun he kome jrad vill Designs. Versök et en ener Stund noch ens.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Jenau dat Design litt ald do.</value></data>
+  <data name="TopicFan" xml:space="preserve"><value>Fächer un Trecke</value></data>
+  <data name="TopicFanText" xml:space="preserve"><value>Bliev dä Zeijer op enem Projramm ston, zeich ene Fächer sing Finstere, letzte Dateie un Opjave. Dateie kann mer us em Kreis erustrecke; de Medde weed dann zom Papierkorv. Neu es och dä Ring „Jetz passend“.</value></data>
+  <data name="TopicWindows" xml:space="preserve"><value>Finstere op Sick un klein</value></data>
+  <data name="TopicWindowsText" xml:space="preserve"><value>{0} läht dat aktive Finster op Sick: fott vum Beldschirm un dä Taskleist, em Dock widder ze holle. {1} zeich et als klein lebendich Beld, dat vürre bliev. Beids steiht och unger Mini-Helfer.</value></data>
+  <data name="TopicCapture" xml:space="preserve"><value>Opnemme, avläje, finge</value></data>
+  <data name="TopicCaptureText" xml:space="preserve"><value>De Beldschirmopnahm mäht MP4 ov GIF. De Avlag jitt et op Wunsch op alle PCs (Enstellunge, Funktione). Un e „?“ vür dä Sök fingk Wööd en Dateie.</value></data>
 </root>

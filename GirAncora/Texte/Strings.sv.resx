@@ -1957,4 +1957,10 @@
   <data name="UploadOffline" xml:space="preserve"><value>Webbplatsen kan inte nås just nu. Inget skickades in; du kan spara designen som fil och dela den.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Många designer kom härifrån nyss. Försök igen om en timme.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Exakt den här designen finns redan där.</value></data>
+  <data name="TopicFan" xml:space="preserve"><value>Solfjäder och dra</value></data>
+  <data name="TopicFanText" xml:space="preserve"><value>När pekaren vilar på ett program visar en solfjäder dess fönster, senaste filer och uppgifter. Filer kan dras ut ur cirkeln; mitten blir en papperskorg. Nytt är också ringen ”Passar nu”.</value></data>
+  <data name="TopicWindows" xml:space="preserve"><value>Fönster undan och små</value></data>
+  <data name="TopicWindowsText" xml:space="preserve"><value>{0} lägger undan det aktiva fönstret: bort från skärm och aktivitetsfält, tillbaka via dockan. {1} visar det som en liten levande bild som ligger överst. Båda finns även bland minihjälparna.</value></data>
+  <data name="TopicCapture" xml:space="preserve"><value>Spela in, lägga, hitta</value></data>
+  <data name="TopicCaptureText" xml:space="preserve"><value>Skärminspelningen gör MP4 eller GIF. Hyllan kan finnas på alla dina datorer (inställningar, funktioner). Och ett ”?” före sökningen hittar ord i filer.</value></data>
 </root>

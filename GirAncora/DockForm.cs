@@ -319,7 +319,7 @@ namespace GirAncora
         {
             if (disposing)
             {
-                _anim.Dispose(); _dwell.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; SharedShelf.Changed -= Redraw; DisplaysOn(false); Storms.Changed -= AgendaChanged; ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
+                _anim.Dispose(); _fan.Dispose(); _liveTimer.Dispose(); _dwell.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; SharedShelf.Changed -= Redraw; DisplaysOn(false); Storms.Changed -= AgendaChanged; ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
                 _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose(); _fadeFrom?.Dispose();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
@@ -585,7 +585,7 @@ namespace GirAncora
             PlayClosing();
             FanForm.Shut();
             _suspended = false;
-            if (Visible) HiddenAt = DateTime.UtcNow;
+            if (Visible) { HiddenAt = DateTime.UtcNow; StartClock.Rest(30000); }
             CancelDrag();
             _hint = null;
             Hide();

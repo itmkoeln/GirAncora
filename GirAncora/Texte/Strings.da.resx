@@ -1957,4 +1957,10 @@
   <data name="UploadOffline" xml:space="preserve"><value>Hjemmesiden kan ikke nås lige nu. Intet blev indsendt; du kan gemme designet som fil og dele det.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Der kom lige mange designs herfra. Prøv igen om en time.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Præcis dette design ligger der allerede.</value></data>
+  <data name="TopicFan" xml:space="preserve"><value>Vifte og træk</value></data>
+  <data name="TopicFanText" xml:space="preserve"><value>Når markøren hviler på et program, viser en vifte dets vinduer, seneste filer og opgaver. Filer kan trækkes ud af cirklen; midten bliver til en papirkurv. Også nyt: ringen “Passer nu”.</value></data>
+  <data name="TopicWindows" xml:space="preserve"><value>Vinduer til side og små</value></data>
+  <data name="TopicWindowsText" xml:space="preserve"><value>{0} lægger det aktive vindue til side: væk fra skærm og proceslinje, tilbage via docken. {1} viser det som et lille levende billede, der bliver forrest. Begge findes også under minihjælperne.</value></data>
+  <data name="TopicCapture" xml:space="preserve"><value>Optag, læg, find</value></data>
+  <data name="TopicCaptureText" xml:space="preserve"><value>Skærmoptagelsen laver MP4 eller GIF. Hylden kan være på alle dine pc’er (indstillinger, funktioner). Og et “?” før søgningen finder ord i filer.</value></data>
 </root>

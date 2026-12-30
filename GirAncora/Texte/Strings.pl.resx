@@ -1957,4 +1957,10 @@
   <data name="UploadOffline" xml:space="preserve"><value>Strona jest teraz nieosiągalna. Nic nie wysłano; możesz zapisać motyw jako plik i udostępnić go.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Właśnie nadeszło stąd wiele motywów. Spróbuj ponownie za godzinę.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Dokładnie ten motyw już tam jest.</value></data>
+  <data name="TopicFan" xml:space="preserve"><value>Wachlarz i przeciąganie</value></data>
+  <data name="TopicFanText" xml:space="preserve"><value>Gdy wskaźnik zatrzyma się na programie, wachlarz pokazuje jego okna, ostatnie pliki i zadania. Pliki można przeciągać poza okrąg; środek staje się koszem. Nowy jest też pierścień „Teraz pasuje”.</value></data>
+  <data name="TopicWindows" xml:space="preserve"><value>Okna na bok i w miniaturze</value></data>
+  <data name="TopicWindowsText" xml:space="preserve"><value>{0} odkłada aktywne okno na bok: znika z ekranu i paska zadań, wraca z docka. {1} pokazuje je jako mały żywy obraz na wierzchu. Oba są też wśród minipomocników.</value></data>
+  <data name="TopicCapture" xml:space="preserve"><value>Nagrywaj, odkładaj, znajduj</value></data>
+  <data name="TopicCaptureText" xml:space="preserve"><value>Nagranie ekranu tworzy MP4 lub GIF. Półka może być na wszystkich komputerach (ustawienia, funkcje). A „?” przed wyszukiwaniem znajduje słowa w plikach.</value></data>
 </root>

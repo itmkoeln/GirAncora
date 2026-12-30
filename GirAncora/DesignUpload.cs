@@ -16,7 +16,7 @@ namespace GirAncora
     /// </summary>
     internal sealed class DesignUploadForm : Form
     {
-        public const string Site = "https://girancora.itm.ovh";
+        public new const string Site = "https://girancora.itm.ovh";
         private readonly OwnDesign _design;
         private readonly Bitmap _picture;
         private readonly TextBox _by = new TextBox { Width = 240, MaxLength = 40 };

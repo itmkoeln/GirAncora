@@ -230,7 +230,7 @@ namespace GirAncora
         public static Rectangle Area { get; private set; }
 
         /// <summary>Arbeitsfläche ohne den Streifen, in dem das Mini-Dock liegt. Sonst träfe ein zweiter Klick schon ein Symbol des großen Docks.</summary>
-        public static Rectangle Leave(Rectangle area, Rectangle mini)
+        public static new Rectangle Leave(Rectangle area, Rectangle mini)
         {
             if (mini.IsEmpty || !area.IntersectsWith(mini)) return area;
             switch (Local.Mini)

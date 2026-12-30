@@ -100,9 +100,15 @@ namespace GirAncora
                 // Ohne die Schlüsselangaben wäre ein verschlossenes Profil verloren, deshalb gibt es sie doppelt.
                 if (Directory.Exists(all))
                     foreach (string key in Directory.GetFiles(all, "*.key"))
-                        if (!list.Items.Any(p => p.Id == Path.GetFileNameWithoutExtension(key)))
-                            try { using (var reader = new StreamReader(key, Encoding.UTF8)) if (Xml.Load<Profile>(reader) is Profile p && p.Id == Path.GetFileNameWithoutExtension(key)) list.Items.Add(p); }
-                            catch (InvalidOperationException) { }
+                        try
+                        {
+                            Profile p;
+                            using (var reader = new StreamReader(key, Encoding.UTF8)) p = Xml.Load<Profile>(reader);
+                            if (p?.Secret == null || p.Id != Path.GetFileNameWithoutExtension(key)) continue;
+                            // Die Schlüsseldatei wird zuerst geschrieben. Stammt die Liste aus der älteren Sicherung, kennt sie das Kennwort noch nicht oder nur das vorige.
+                            if (list.Items.Find(x => x.Id == p.Id) is Profile known) known.Secret = p.Secret; else list.Items.Add(p);
+                        }
+                        catch (InvalidOperationException) { }
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
             return list;
@@ -115,6 +121,7 @@ namespace GirAncora
         {
             try
             {
+                if (!Locked && Features.Settings?.Invoke() is Settings now) List.Language = now.Language; // fürs Fenster zum Entsperren
                 Directory.CreateDirectory(Base);
                 string temp = FilePath + ".tmp";
                 using (FileStream stream = File.Create(temp))

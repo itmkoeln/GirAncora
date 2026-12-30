@@ -41,7 +41,7 @@ namespace GirAncora
             Settings s = config.Settings;
             bool mayAdd = Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems);
             _steps = Steps(s).Where(x => x.Feature == null || Features.Offered(x.Feature)).ToList();
-            if (!first && LocalState.Current.FeaturesSeen == "1.55") _steps.RemoveAll(x => !x.Fresh); // der Rest ist bekannt
+            if (!first && (LocalState.Current.FeaturesSeen == "1.55" || LocalState.Current.FeaturesSeen == "1.60")) _steps.RemoveAll(x => !x.Fresh); // der Rest ist bekannt
             foreach (Step x in _steps)
             {
                 x.On = x.Read == null ? x.Feature != null && !Features.IsOff(s, x.Feature) : x.Read();
@@ -99,6 +99,9 @@ namespace GirAncora
                 new Step { Fresh = true, Title = L.T("TopicMini"), Text = L.T("TopicMiniText"), Icons = new[] { Helpers.Timer, Helpers.Notes, Helpers.Tasks, "QrCode" }, OnText = L.T("TopicMiniOn"), Read = () => MiniDock.Wanted, Write = on => MiniDock.Turn(s, on ? EdgeMode.Right : EdgeMode.Off) },
                 new Step { Fresh = true, Title = L.T("TopicFlow"), Text = L.T("TopicFlowText") },
                 Profiles.Offered ? new Step { Fresh = true, Title = L.T("TopicProfiles"), Text = L.T("TopicProfilesText") } : null,
+                new Step { Fresh = true, Title = L.T("TopicFan"), Text = L.T("TopicFanText"), OnText = L.T("TopicOn"), Read = () => s.HoverFan, Write = on => s.HoverFan = on },
+                new Step { Fresh = true, Title = L.T("TopicWindows"), Text = L.T("TopicWindowsText", new ShortcutMap(s.Shortcuts)[DockAction.PutAside], new ShortcutMap(s.Shortcuts)[DockAction.PictureInPicture]) },
+                new Step { Fresh = true, Title = L.T("TopicCapture"), Text = L.T("TopicCaptureText") },
                 new Step { Title = L.T("TopicLinks"), Text = L.T("TopicLinksText"), OnText = L.T("OpenLinks"), Read = () => s.OpenLinks, Write = on => s.OpenLinks = on }
             }.Where(x => x != null).ToList();
         }

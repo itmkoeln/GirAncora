@@ -10,7 +10,7 @@
     <ApplicationIcon>GirAncora.ico</ApplicationIcon>
     <AssemblyName>GirAncora</AssemblyName>
     <RootNamespace>GirAncora</RootNamespace>
-    <Version>1.66.0</Version>
+    <Version>1.67.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>GirAncora</Product>
@@ -22,6 +22,9 @@
     <!-- Sprachen der App (Englisch steckt in Strings.resx); pt-BR liefert die Texte von Windows Forms. -->
     <SatelliteResourceLanguages>da;de;es;fr;it;ksh;nl;no;pl;pt;pt-BR;sv;tr;uk</SatelliteResourceLanguages>
     <DebugType>embedded</DebugType>
+    <!-- Gemessen in 1.67: weniger Rechenzeit beim Start und kein zweiter Thread für die Speicherbereinigung; das Dock legt kaum Speicher an. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
   </PropertyGroup>
 
   <ItemGroup>

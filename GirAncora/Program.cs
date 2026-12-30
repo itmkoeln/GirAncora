@@ -3,6 +3,9 @@ using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
 
+// Windows-Bibliotheken nur aus dem Systemordner: Neben einer heruntergeladenen EXE könnte sonst eine untergeschobene liegen.
+[assembly: System.Runtime.InteropServices.DefaultDllImportSearchPaths(System.Runtime.InteropServices.DllImportSearchPath.System32)]
+
 namespace GirAncora
 {
     internal static class Program
@@ -33,6 +36,7 @@ namespace GirAncora
                 return;
             }
 
+            StartClock.Mark("Main");
             string order = Door.FromArguments(args);
             using (var mutex = new Mutex(true, MutexName, out bool isFirst))
             using (var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName))
@@ -45,6 +49,7 @@ namespace GirAncora
                     return;
                 }
 
+                StartClock.WarmUp();
                 Profiles.Begin(args); // erst jetzt: Eine zweite Instanz darf ein offenes Profil nicht verschließen
                 Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
                 Application.EnableVisualStyles();
@@ -69,10 +74,12 @@ namespace GirAncora
                 }
                 else
                 {
+                    StartClock.Mark("Profil");
                     NetLog.Start();
                     Journal.Load();
                     Journal.Write("Start " + typeof(Program).Assembly.GetName().Version);
                     bool startHidden = args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
+                    if (startHidden) StartClock.Gentle();
                     using (var app = new TrayApp(showEvent, quitEvent, startHidden, order))
                         Application.Run(app);
                     Profiles.End();

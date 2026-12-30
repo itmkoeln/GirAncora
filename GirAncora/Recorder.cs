@@ -46,6 +46,7 @@ namespace GirAncora
         {
             string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "GirAncora");
             Directory.CreateDirectory(folder);
+            foreach (string rest in Directory.GetFiles(folder, "~" + L.T("ScreenRecord") + " *")) try { File.Delete(rest); } catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { } // Rest eines Absturzes, nicht abspielbar
             return Path.Combine(folder, L.T("ScreenRecord") + " " + DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss", CultureInfo.InvariantCulture) + extension);
         }
     }
@@ -374,24 +375,32 @@ namespace GirAncora
                 using (_movie = new MovieWriter(_temp, size, 30, ear == null ? 0 : Rate))
                 {
                     HasSound = ear != null;
-                    _clock.Restart();
-                    if (ear != null) { _tone = new Thread(() => Tone(ear)) { IsBackground = true, Name = "PC-Ton", Priority = ThreadPriority.AboveNormal }; _tone.SetApartmentState(ApartmentState.MTA); _tone.Start(); }
-                    long last = -1;
-                    for (long n = 0; ; n++)
+                    try
                     {
-                        Follow();
-                        shot.Take(_area);
-                        long at = Math.Max(last + 1000, _clock.Elapsed.Ticks);
-                        _movie.Picture(shot.Bits, at, 333333);
-                        last = at;
-                        long due = (n + 1) * 333333 - _clock.Elapsed.Ticks;
-                        if (due < 0) n = _clock.Elapsed.Ticks / 333333; // Rechner kommt nicht mit: lieber Bilder auslassen als hinterherhinken
-                        if (_stop.WaitOne(due > 0 ? (int)(due / 10000) : 0) || Broken != null) break;
+                        _clock.Restart();
+                        if (ear != null) { _tone = new Thread(() => Tone(ear)) { IsBackground = true, Name = "PC-Ton", Priority = ThreadPriority.AboveNormal }; _tone.SetApartmentState(ApartmentState.MTA); _tone.Start(); }
+                        long last = -1;
+                        for (long n = 0; ; n++)
+                        {
+                            Follow();
+                            shot.Take(_area);
+                            long at = Math.Max(last + 1000, _clock.Elapsed.Ticks);
+                            try { _movie.Picture(shot.Bits, at, 333333); }
+                            catch (COMException ex) when (n > 30) { ErrorLog.Write(ex); Gone = true; break; } // etwa Platte voll: behalten, was schon da ist
+                            last = at;
+                            long due = (n + 1) * 333333 - _clock.Elapsed.Ticks;
+                            if (due < 0) n = _clock.Elapsed.Ticks / 333333; // Rechner kommt nicht mit: lieber Bilder auslassen als hinterherhinken
+                            if (_stop.WaitOne(due > 0 ? (int)(due / 10000) : 0) || Broken != null) break;
+                        }
                     }
-                    _clock.Stop();
-                    _stop.Set();
-                    _tone?.Join();
-                    ear?.Dispose();
+                    finally
+                    {
+                        // Erst wenn der Ton-Thread fertig ist, darf der Schreiber weg, auch nach einem Fehler.
+                        _clock.Stop();
+                        _stop.Set();
+                        _tone?.Join();
+                        ear?.Dispose();
+                    }
                     _movie.Finish();
                 }
             }

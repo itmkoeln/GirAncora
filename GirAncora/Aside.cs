@@ -196,6 +196,13 @@ namespace GirAncora
         private Size Part => _crop.IsEmpty ? _whole : _crop.Size;
         private Size Fit(int width) { Size p = Part; float ratio = p.Width < 1 || p.Height < 1 ? 0.6f : p.Height / (float)p.Width; return new Size(Math.Max(80, width), Math.Max(45, (int)(Math.Max(80, width) * ratio))); }
 
+        /// <summary>Nach dem Ändern der Größe wieder ganz auf den Bildschirm, soweit es passt.</summary>
+        private void Inside()
+        {
+            Rectangle area = Screen.FromControl(this).WorkingArea;
+            Location = new Point(Math.Max(area.Left, Math.Min(area.Right - Width, Left)), Math.Max(area.Top, Math.Min(area.Bottom - Height, Top)));
+        }
+
         private void Arrange()
         {
             if (_thumb == IntPtr.Zero) return;
@@ -254,6 +261,7 @@ namespace GirAncora
             var middle = new Point(Left + Width / 2, Top + Height / 2);
             Size = Fit((int)Math.Min(Screen.FromControl(this).Bounds.Width, Width * (e.Delta > 0 ? 1.1f : 1 / 1.1f)));
             Location = new Point(middle.X - Width / 2, middle.Y - Height / 2);
+            Inside();
             Arrange();
         }
 
@@ -294,6 +302,7 @@ namespace GirAncora
                     if (area.Width < 20 || area.Height < 20) { Quiet.Notice(L.T("Pip"), L.T("PipCropOutside"), null, true); return; }
                     _crop = area;
                     Size = Fit(Width);
+                    Inside();
                     Arrange();
                 });
             };

@@ -1957,4 +1957,10 @@
   <data name="UploadOffline" xml:space="preserve"><value>La web no está disponible ahora. No se ha enviado nada; puedes guardar el diseño como archivo y compartirlo.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Acaban de llegar muchos diseños desde aquí. Inténtalo de nuevo en una hora.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Exactamente este diseño ya está allí.</value></data>
+  <data name="TopicFan" xml:space="preserve"><value>Abanico y arrastrar</value></data>
+  <data name="TopicFanText" xml:space="preserve"><value>Si el puntero se detiene en un programa, un abanico muestra sus ventanas, archivos recientes y tareas. Los archivos se pueden sacar del círculo; el centro se convierte en papelera. También es nuevo el anillo «Adecuado ahora».</value></data>
+  <data name="TopicWindows" xml:space="preserve"><value>Ventanas apartadas y pequeñas</value></data>
+  <data name="TopicWindowsText" xml:space="preserve"><value>{0} aparta la ventana activa: fuera de la pantalla y de la barra, se recupera desde el dock. {1} la muestra como una pequeña imagen en vivo que queda delante. Ambos están también entre los miniayudantes.</value></data>
+  <data name="TopicCapture" xml:space="preserve"><value>Grabar, guardar, encontrar</value></data>
+  <data name="TopicCaptureText" xml:space="preserve"><value>La grabación de pantalla crea MP4 o GIF. La bandeja puede estar en todos los PC (ajustes, funciones). Y un «?» delante de la búsqueda encuentra palabras en archivos.</value></data>
 </root>

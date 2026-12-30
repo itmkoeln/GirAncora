@@ -1957,4 +1957,10 @@
   <data name="UploadOffline" xml:space="preserve"><value>The website cannot be reached right now. Nothing was submitted; with “Save…” you can pass the design on as a file.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Many designs came from here just now. Please try again in an hour.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Exactly this design is already there.</value></data>
+  <data name="TopicFan" xml:space="preserve"><value>Fan and dragging</value></data>
+  <data name="TopicFanText" xml:space="preserve"><value>When the pointer rests on a program, a fan shows its windows, recent files and tasks. Files can be dragged out of the circle; the middle then turns into a bin. Also new: the ring “Right for now”.</value></data>
+  <data name="TopicWindows" xml:space="preserve"><value>Windows aside and small</value></data>
+  <data name="TopicWindowsText" xml:space="preserve"><value>{0} puts the active window aside: off the screen and taskbar, back again from the dock. {1} shows it as a small live picture that stays in front. Both are also among the mini helpers.</value></data>
+  <data name="TopicCapture" xml:space="preserve"><value>Record, store, find</value></data>
+  <data name="TopicCaptureText" xml:space="preserve"><value>The screen recorder makes MP4 or GIF. The shelf can be shared across all your PCs (settings, features). And a “?” before the search finds words inside files.</value></data>
 </root>

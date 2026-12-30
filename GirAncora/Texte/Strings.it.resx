@@ -1957,4 +1957,10 @@
   <data name="UploadOffline" xml:space="preserve"><value>Il sito non è raggiungibile al momento. Non è stato inviato nulla; puoi salvare il design come file e condividerlo.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Da qui sono appena arrivati molti design. Riprova tra un’ora.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Questo stesso design è già presente.</value></data>
+  <data name="TopicFan" xml:space="preserve"><value>Ventaglio e trascinamento</value></data>
+  <data name="TopicFanText" xml:space="preserve"><value>Quando il puntatore si ferma su un programma, un ventaglio mostra finestre, file recenti e attività. I file si trascinano fuori dal cerchio; il centro diventa un cestino. Nuovo anche l’anello “Adatto adesso”.</value></data>
+  <data name="TopicWindows" xml:space="preserve"><value>Finestre da parte e in piccolo</value></data>
+  <data name="TopicWindowsText" xml:space="preserve"><value>{0} mette da parte la finestra attiva: via da schermo e barra, si riprende dal dock. {1} la mostra come piccola immagine dal vivo sempre in primo piano. Entrambi sono anche tra i mini aiutanti.</value></data>
+  <data name="TopicCapture" xml:space="preserve"><value>Registrare, riporre, trovare</value></data>
+  <data name="TopicCaptureText" xml:space="preserve"><value>La registrazione schermo crea MP4 o GIF. Il vassoio può essere su tutti i PC (impostazioni, funzioni). E un “?” davanti alla ricerca trova parole nei file.</value></data>
 </root>

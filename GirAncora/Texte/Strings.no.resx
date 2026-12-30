@@ -1957,4 +1957,10 @@
   <data name="UploadOffline" xml:space="preserve"><value>Nettstedet er ikke tilgjengelig nå. Ingenting ble sendt inn; du kan lagre designet som fil og dele det.</value></data>
   <data name="UploadTooMany" xml:space="preserve"><value>Det kom nettopp mange design herfra. Prøv igjen om en time.</value></data>
   <data name="UploadTwice" xml:space="preserve"><value>Akkurat dette designet ligger der allerede.</value></data>
+  <data name="TopicFan" xml:space="preserve"><value>Vifte og dra</value></data>
+  <data name="TopicFanText" xml:space="preserve"><value>Når pekeren hviler på et program, viser en vifte vinduer, siste filer og oppgaver. Filer kan dras ut av sirkelen; midten blir en papirkurv. Også nytt: ringen «Passer nå».</value></data>
+  <data name="TopicWindows" xml:space="preserve"><value>Vinduer til side og små</value></data>
+  <data name="TopicWindowsText" xml:space="preserve"><value>{0} legger det aktive vinduet til side: bort fra skjerm og oppgavelinje, tilbake via docken. {1} viser det som et lite levende bilde som blir liggende øverst. Begge finnes også blant minihjelperne.</value></data>
+  <data name="TopicCapture" xml:space="preserve"><value>Ta opp, legge, finne</value></data>
+  <data name="TopicCaptureText" xml:space="preserve"><value>Skjermopptaket lager MP4 eller GIF. Hyllen kan være på alle PC-ene dine (innstillinger, funksjoner). Og et «?» foran søket finner ord i filer.</value></data>
 </root>
