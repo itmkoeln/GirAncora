@@ -272,6 +272,10 @@ In the gallery, **New design** lets you create your own: take an existing one as
 
 Under **Settings > Appearance > Mood** the dock changes its design at night (after sunset, at fixed times or together with Windows), and if you like the wallpaper of each monitor too. You can also turn on quiet sounds and decorations for seasons and occasions such as carnival, Easter, Halloween or Christmas. All of it is off by default.
 
+On the **Animations** page you choose how the dock opens (**Spiral**, **Fan of cards**, **Camera iris** or **Matching the design**), how it closes, what happens on a click and how one dock changes to the next. If animations are turned off in Windows, everything stays still.
+
+On New Year’s Eve the center counts down during the last hour, and at midnight there is a short firework, never over a full-screen movie or game. To turn it off: **Mood** > **Seasons and occasions**.
+
 ## Languages
 
 German, English, Italian, Spanish, Portuguese, Turkish, French, Dutch, Polish, Ukrainian, Danish, Swedish, Norwegian and Kölsch. The last seven are new and not yet checked by native speakers; the manual appears in English there, for Kölsch in German. GirAncora follows the Windows language; you can change it under **Settings > Appearance**. All other languages fall back to English.

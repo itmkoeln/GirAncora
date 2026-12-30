@@ -1201,6 +1201,10 @@ Form '<Design>Win95</Design><PlainWindows>true</PlainWindows>'; Menue 5; Start-S
 Form '<Design>Steampunk</Design><Splash>true</Splash><StartSound>true</StartSound><DesignFade>true</DesignFade><HoverMotion>Turn</HoverMotion>'; Start-Sleep 3; Hier | Out-Null; Pruefen 'start-1-nach-bild'; InsLog 'start-1-nach-bild'
 [Test.Maus]::SetCursorPos($mitteX, $mitteY - 100) | Out-Null; Start-Sleep -Milliseconds 250; Pruefen 'start-2-bewegung'; InsLog 'start-2-bewegung'; Beenden
 
+# Neue Animationen: öffnen, klicken, Dock wechseln, schließen
+foreach ($a in 'Spiral', 'Cards', 'Iris') { Form "<Opening>$a</Opening><Closing>Vortex</Closing><ClickStyle>Sparks</ClickStyle><DockTurn>Cube</DockTurn>"; Hier | Out-Null; Start-Sleep 1; Pruefen "oeffnen-$a"; InsLog "oeffnen-$a"; Beenden }
+Form '<Design>Tube</Design><Opening>Design</Opening><Closing>Fall</Closing><ClickStyle>Snap</ClickStyle><DockTurn>Flip</DockTurn>'; Hier | Out-Null; Pruefen 'oeffnen-roehre'; InsLog 'oeffnen-roehre'; Beenden
+
 # Einstellungen: Übersicht und Vorschau am Dock
 Form '<Design>Flat</Design><IconSize>70</IconSize>'; Menue 5; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'SettingsTitle')))
 Klick (Knopf $w (Text 'de' 'PageOverview')); Start-Sleep 1; Pruefen 'uebersicht-1'; InsLog 'uebersicht-1'

@@ -143,7 +143,8 @@ namespace GirAncora
                 foreach (DeviceBattery b in Batteries.TakeWarnings(_config.Settings.DeviceWarnAt)) Quiet.Notice(L.T("BatteryLow", b.Name), L.T("BatteryLowText", b.Percent));
             };
             Mood.Changed += () => { _docks.Each(d => d.SettingsChanged()); _mini?.Renew(); };
-            _minute.Tick += (s, e) => Mood.Check();
+            _minute.Tick += (s, e) => { Mood.Check(); NewYear.Watch(); };
+            NewYear.Start(() => _docks.Each(d => d.YearTick()), () => _docks.AtMouse.Celebrate());
             _ui.Post(_ => Mood.Check(true), null);
             AutoRules.Offer = rule => _ui.Post(_ => { if (!_dock.IsDisposed) _docks.AtMouse.OfferRule(rule); }, null);
             ItemRules.Refresh = () => _switcher.Now();

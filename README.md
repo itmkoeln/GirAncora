@@ -272,6 +272,10 @@ In der Galerie gestaltest du mit **Neues Design** ein eigenes: ein vorhandenes a
 
 Unter **Einstellungen > Aussehen > Stimmung** wechselt das Dock nachts sein Design (nach Sonnenuntergang, zu festen Zeiten oder mit Windows), auf Wunsch samt Hintergrundbild je Monitor. Dort schaltest du auch leise Klänge und den Schmuck für Jahreszeiten und Anlässe wie Karneval, Ostern, Halloween oder Weihnachten ein. Ab Werk ist alles davon aus.
 
+Auf der Seite **Animationen** wählst du, wie das Dock aufgeht (**Spirale**, **Kartenfächer**, **Kamerablende** oder **Passend zum Design**), wie es zugeht, was beim Klick passiert und wie ein Dock zum nächsten wechselt. Sind Animationen in Windows abgeschaltet, bleibt alles ruhig.
+
+An Silvester zählt die Mitte in der letzten Stunde herunter, um Mitternacht gibt es ein kurzes Feuerwerk, nie über einem Film oder Spiel im Vollbild. Abschalten: **Stimmung** > **Jahreszeiten und Anlässe**.
+
 ## Sprachen
 
 Deutsch, Englisch, Italienisch, Spanisch, Portugiesisch, Türkisch, Französisch, Niederländisch, Polnisch, Ukrainisch, Dänisch, Schwedisch, Norwegisch und Kölsch. Die letzten sieben sind neu und noch nicht von Muttersprachlern geprüft; Handbuch und Anleitung erscheinen dort auf Englisch, bei Kölsch auf Deutsch. GirAncora folgt der Sprache von Windows; umstellen lässt sie sich unter **Einstellungen > Aussehen**. Für alle anderen Sprachen erscheint Englisch.

@@ -272,6 +272,10 @@ Galeride **Yeni tasarım** ile kendi tasarımını oluşturursun: var olan birin
 
 **Ayarlar > Görünüm > Ortam** altında dock geceleri tasarımını değiştirir (gün batımından sonra, sabit saatlerde veya Windows ile birlikte), istersen her monitörün duvar kâğıdını da. Hafif sesleri ve karnaval, Paskalya, Cadılar Bayramı veya Noel gibi günler için süsleri de orada açarsın. Başlangıçta hepsi kapalıdır.
 
+**Animasyonlar** sayfasında dock’un nasıl açılacağını (**Sarmal**, **Kart yelpazesi**, **Kamera diyaframı** ya da **Tasarıma uygun**), nasıl kapanacağını, tıklayınca ne olacağını ve bir dock’tan diğerine nasıl geçileceğini seçersiniz. Windows’ta animasyonlar kapalıysa her şey sabit kalır.
+
+Yılbaşı gecesi orta kısım son bir saatte geri sayar, gece yarısı kısa bir havai fişek gösterisi olur; tam ekran film veya oyunun üstüne asla gelmez. Kapatmak için: **Ortam** > **Mevsimler ve özel günler**.
+
 ## Diller
 
 Almanca, İngilizce, İtalyanca, İspanyolca, Portekizce, Türkçe, Fransızca, Felemenkçe, Lehçe, Ukraynaca, Danca, İsveççe, Norveççe ve Kölsch. Son yedisi yeni ve henüz anadili konuşanlarca denetlenmedi; kılavuz orada İngilizce, Kölsch için Almanca görünür. GirAncora Windows dilini kullanır; **Ayarlar > Görünüm** bölümünden değiştirebilirsiniz. Diğer tüm dillerde İngilizce gösterilir.

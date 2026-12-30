@@ -1985,4 +1985,23 @@
   <data name="WhatFanOn" xml:space="preserve"><value>Yelpaze açık. İmleci kısa süre bir programın üzerinde bekletin.</value></data>
   <data name="WhatMiniOn" xml:space="preserve"><value>Mini dock zaten ekranın kenarında.</value></data>
   <data name="MenuReset" xml:space="preserve"><value>Varsayılana dön</value></data>
+  <data name="OpeningSpiral" xml:space="preserve"><value>Sarmal</value></data>
+  <data name="OpeningCards" xml:space="preserve"><value>Kart yelpazesi</value></data>
+  <data name="OpeningIris" xml:space="preserve"><value>Kamera diyaframı</value></data>
+  <data name="Closing" xml:space="preserve"><value>Kapanış</value></data>
+  <data name="ClosingQuick" xml:space="preserve"><value>Hızlı solma</value></data>
+  <data name="ClosingReverse" xml:space="preserve"><value>Açılıştaki gibi</value></data>
+  <data name="ClosingVortex" xml:space="preserve"><value>Girdap</value></data>
+  <data name="ClosingFall" xml:space="preserve"><value>Çökme</value></data>
+  <data name="ClickStyle" xml:space="preserve"><value>Tıklayınca</value></data>
+  <data name="ClickWave" xml:space="preserve"><value>Dalga</value></data>
+  <data name="ClickSparks" xml:space="preserve"><value>Kıvılcım</value></data>
+  <data name="ClickSnap" xml:space="preserve"><value>Yerine oturma</value></data>
+  <data name="DockTurn" xml:space="preserve"><value>Dock değişimi</value></data>
+  <data name="TurnSlide" xml:space="preserve"><value>Kaydırma</value></data>
+  <data name="TurnFlip" xml:space="preserve"><value>Çevirme</value></data>
+  <data name="TurnCube" xml:space="preserve"><value>Küp</value></data>
+  <data name="NewYearShow" xml:space="preserve"><value>Yılbaşı gecesi: son saatte geri sayım, gece yarısı havai fişek</value></data>
+  <data name="NewYearTest" xml:space="preserve"><value>Havai fişeği göster</value></data>
+  <data name="NewYearWish" xml:space="preserve"><value>Mutlu yıllar {0}!</value></data>
 </root>

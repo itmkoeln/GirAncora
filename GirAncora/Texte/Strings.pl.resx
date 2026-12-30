@@ -1985,4 +1985,23 @@
   <data name="WhatFanOn" xml:space="preserve"><value>Wachlarz jest włączony. Zatrzymaj wskaźnik na chwilę na programie.</value></data>
   <data name="WhatMiniOn" xml:space="preserve"><value>Mini dock już jest przy krawędzi ekranu.</value></data>
   <data name="MenuReset" xml:space="preserve"><value>Domyślnie</value></data>
+  <data name="OpeningSpiral" xml:space="preserve"><value>Spirala</value></data>
+  <data name="OpeningCards" xml:space="preserve"><value>Wachlarz kart</value></data>
+  <data name="OpeningIris" xml:space="preserve"><value>Przysłona</value></data>
+  <data name="Closing" xml:space="preserve"><value>Zamykanie</value></data>
+  <data name="ClosingQuick" xml:space="preserve"><value>Szybkie zanikanie</value></data>
+  <data name="ClosingReverse" xml:space="preserve"><value>Jak przy otwieraniu</value></data>
+  <data name="ClosingVortex" xml:space="preserve"><value>Wir</value></data>
+  <data name="ClosingFall" xml:space="preserve"><value>Zapadanie</value></data>
+  <data name="ClickStyle" xml:space="preserve"><value>Po kliknięciu</value></data>
+  <data name="ClickWave" xml:space="preserve"><value>Fala</value></data>
+  <data name="ClickSparks" xml:space="preserve"><value>Iskry</value></data>
+  <data name="ClickSnap" xml:space="preserve"><value>Zatrzask</value></data>
+  <data name="DockTurn" xml:space="preserve"><value>Zmiana docka</value></data>
+  <data name="TurnSlide" xml:space="preserve"><value>Przesunięcie</value></data>
+  <data name="TurnFlip" xml:space="preserve"><value>Odwracanie</value></data>
+  <data name="TurnCube" xml:space="preserve"><value>Sześcian</value></data>
+  <data name="NewYearShow" xml:space="preserve"><value>Sylwester: odliczanie w ostatniej godzinie, fajerwerki o północy</value></data>
+  <data name="NewYearTest" xml:space="preserve"><value>Pokaż fajerwerki</value></data>
+  <data name="NewYearWish" xml:space="preserve"><value>Szczęśliwego Nowego Roku {0}!</value></data>
 </root>

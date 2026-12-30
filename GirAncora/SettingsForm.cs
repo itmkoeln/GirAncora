@@ -492,7 +492,13 @@ namespace GirAncora
         {
             Check(t, L.T("Animations"), Result.Animations, v => Result.Animations = v);
             Combo(t, L.T("Opening"), Result.Opening, v => Result.Opening = (OpenStyle)v,
-                new[] { new Choice { Value = OpenStyle.Grow, Text = L.T("OpeningGrow") }, new Choice { Value = OpenStyle.Fan, Text = L.T("OpeningFan") }, new Choice { Value = OpenStyle.Design, Text = L.T("OpeningDesign") } });
+                new[] { new Choice { Value = OpenStyle.Grow, Text = L.T("OpeningGrow") }, new Choice { Value = OpenStyle.Fan, Text = L.T("OpeningFan") }, new Choice { Value = OpenStyle.Spiral, Text = L.T("OpeningSpiral") }, new Choice { Value = OpenStyle.Cards, Text = L.T("OpeningCards") }, new Choice { Value = OpenStyle.Iris, Text = L.T("OpeningIris") }, new Choice { Value = OpenStyle.Design, Text = L.T("OpeningDesign") } });
+            Combo(t, L.T("Closing"), Result.Closing, v => Result.Closing = (CloseStyle)v,
+                new[] { new Choice { Value = CloseStyle.Quick, Text = L.T("ClosingQuick") }, new Choice { Value = CloseStyle.Reverse, Text = L.T("ClosingReverse") }, new Choice { Value = CloseStyle.Vortex, Text = L.T("ClosingVortex") }, new Choice { Value = CloseStyle.Fall, Text = L.T("ClosingFall") } });
+            Combo(t, L.T("ClickStyle"), Result.ClickStyle, v => Result.ClickStyle = (ClickStyle)v,
+                new[] { new Choice { Value = ClickStyle.Wave, Text = L.T("ClickWave") }, new Choice { Value = ClickStyle.Sparks, Text = L.T("ClickSparks") }, new Choice { Value = ClickStyle.Snap, Text = L.T("ClickSnap") }, new Choice { Value = ClickStyle.None, Text = L.T("MotionNone") } });
+            Combo(t, L.T("DockTurn"), Result.DockTurn, v => Result.DockTurn = (DockTurn)v,
+                new[] { new Choice { Value = DockTurn.Grow, Text = L.T("OpeningGrow") }, new Choice { Value = DockTurn.Slide, Text = L.T("TurnSlide") }, new Choice { Value = DockTurn.Flip, Text = L.T("TurnFlip") }, new Choice { Value = DockTurn.Cube, Text = L.T("TurnCube") } });
             Combo(t, L.T("AnimationLevel"), Result.AnimationLevel, v => Result.AnimationLevel = (AnimationLevel)v,
                 new[] { new Choice { Value = AnimationLevel.Subtle, Text = L.T("LevelSubtle") }, new Choice { Value = AnimationLevel.Normal, Text = L.T("LevelNormal") }, new Choice { Value = AnimationLevel.Lively, Text = L.T("LevelLively") } });
             Advanced(t);

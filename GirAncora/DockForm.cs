@@ -320,7 +320,7 @@ namespace GirAncora
             if (disposing)
             {
                 _anim.Dispose(); _fan.Dispose(); _liveTimer.Dispose(); _dwell.Dispose(); _watch.Dispose(); _longPress.Dispose(); _menu.Dispose(); _attention.Dispose(); _media.Changed -= Redraw; ServerWatch.Changed -= ReachChanged; SharedShelf.Changed -= Redraw; DisplaysOn(false); Storms.Changed -= AgendaChanged; ItemRules.Changed -= ItemRulesChanged; DriveWatch.Changed -= DrivesChanged; DriveWatch.Arrived -= DriveArrived; _icons.Loaded -= Redraw; Alarms.Tick -= TimerTick; Weather.Changed -= AgendaChanged; Agenda.Changed -= AgendaChanged; TaskStore.Changed -= AgendaChanged;
-                _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose(); _fadeFrom?.Dispose();
+                _surface?.Dispose(); _background?.Dispose(); _backdrop?.Dispose(); _fadeFrom?.Dispose(); DropLeaf();
                 foreach (Bitmap glow in _glows.Values) glow.Dispose();
             }
             base.Dispose(disposing);
@@ -765,6 +765,9 @@ namespace GirAncora
             if (!_config.DockIds().Contains(id)) id = _config.DefaultId;
             if (Slot != null && keep) Slot.Dock = id;
             if (id == _dockId) { if (Slot != null && keep) Local.Save(); return; }
+            List<string> order = _config.DockIds();
+            int way = order.IndexOf(id) - order.IndexOf(_dockId);
+            StartLeaf(order.Count > 2 && Math.Abs(way) == order.Count - 1 ? -way : way); // vom letzten zum ersten geht es vorwärts
             _dockId = id;
             if (Slot == null) Local.ActiveDock = id;
             Local.Save();
@@ -1095,6 +1098,8 @@ namespace GirAncora
                 _center.X = (int)Math.Max(area.Left + Room(-body.Left), Math.Min(area.Right - Room(body.Right), _center.X));
                 _center.Y = (int)Math.Max(area.Top + Room(-body.Top), Math.Min(area.Bottom - Room(body.Bottom), _center.Y));
             }
+            _fitSize = size;
+            if (_leafFrom != null) size = LeafRoom(size);
             if (_surface == null || _surface.Size != size)
             {
                 _surface?.Dispose();
@@ -1527,6 +1532,9 @@ namespace GirAncora
 
         private static MediaWatcher _media; // einer für alle Docks, lebt bis zum Programmende
         private void Redraw() { if (Visible) Render(); }
+        public void YearTick() { if (Visible && !_anim.Enabled) Render(); }
+        /// <summary>Feuerwerk auf dem Monitor des Docks; year nur zum Ansehen.</summary>
+        public void Celebrate(int year = 0) { NewYear.Celebrate(Screen.FromPoint(_center), UseAnimation, year); }
 
         /// <summary>Kommt aus einem Hintergrund-Thread.</summary>
         private void ReachChanged()
@@ -2077,10 +2085,10 @@ namespace GirAncora
         private float ZoomMax => S.HoverShrinks ? -0.10f * Strength : Designs.Zoom(Design) * Strength;
 
         // Öffnen und Schließen: t läuft von 0 nach 1, beim Schließen zurück.
-        private struct Pose { public float Spread, X, Y, Turn, Alpha, Rise; public bool Fan; }
+        private struct Pose { public float Spread, X, Y, Turn, Alpha, Rise; public bool Fan, Swirl; public float SX, SY; }
         private OpenStyle Opening => S.Opening;
         private bool Fans => Opening == OpenStyle.Fan || Opening == OpenStyle.Design && Basis == DockDesign.Aqua;
-        private float OpenSeconds => (Fans ? 0.46f : Opening != OpenStyle.Design ? 0.22f : Basis == DockDesign.Liquid || Basis == DockDesign.LiquidPhone ? 0.5f : Basis == DockDesign.Glow || Basis == DockDesign.Aero || Designs.IsXp(Basis) ? 0.34f : 0.22f) * (S.AnimationLevel == AnimationLevel.Subtle ? 0.8f : 1);
+        private float OpenSeconds => (Swirls ? 0.62f : Opening == OpenStyle.Iris ? 0.4f : Fans ? 0.46f : Opening != OpenStyle.Design ? 0.22f : Basis == DockDesign.Liquid || Basis == DockDesign.LiquidPhone ? 0.5f : Basis == DockDesign.Glow || Basis == DockDesign.Aero || Aperture || Basis == DockDesign.Tube || Basis == DockDesign.Teletext || Basis == DockDesign.DosText || Basis == DockDesign.TubeRadio || Basis == DockDesign.SciFi || Basis == DockDesign.PixelArt || Basis == DockDesign.Arcade || Designs.IsXp(Basis) ? 0.34f : 0.22f) * (S.AnimationLevel == AnimationLevel.Subtle ? 0.8f : 1);
 
         private static float Ease(float t) { t = 1 - Math.Max(0, Math.Min(1, t)); return 1 - t * t * t; }
         /// <summary>Schießt ein wenig über das Ziel hinaus.</summary>
@@ -2089,6 +2097,9 @@ namespace GirAncora
         private Pose PoseAt(float t)
         {
             float e = Ease(t);
+            if (ClosingPose(t) is Pose going) return going;
+            if (Swirls) { float quick = Ease(t * 1.8f); return new Pose { Spread = 1, X = 0.55f + 0.45f * quick, Y = 0.55f + 0.45f * quick, Alpha = quick, Swirl = t < 1 }; }
+            if (Opening == OpenStyle.Iris || Aperture) return new Pose { Spread = 1, X = 1, Y = 1, Alpha = Ease(t * 3), Turn = -(1 - e) * 0.25f };
             if (Fans) { float quick = Ease(t * 1.8f); return new Pose { Spread = 1, X = 0.5f + 0.5f * quick, Y = 0.5f + 0.5f * quick, Alpha = quick, Fan = t < 1 }; }
             var p = new Pose { Spread = 0.6f + 0.4f * e, Turn = -(1 - e) * 0.5f, Alpha = e };
             if (Opening == OpenStyle.Design)
@@ -2100,6 +2111,11 @@ namespace GirAncora
                     case DockDesign.Win31: case DockDesign.Win95: case DockDesign.Win2000: case DockDesign.Platinum: case DockDesign.BeOS: case DockDesign.NextStep: case DockDesign.Amiga: case DockDesign.Win1: case DockDesign.System7: case DockDesign.Rhapsody: case DockDesign.OS2:
                     case DockDesign.Flat: p.Spread = 1; p.Turn = 0; break; // blendet nur ein
                     case DockDesign.Win8: case DockDesign.Win10: case DockDesign.Phone7: case DockDesign.Phone8: p.Spread = 0.9f + 0.1f * e; p.Turn = (1 - e) * 0.35f * Strength; break; // schwenkt herein wie die Kacheln
+                    case DockDesign.Tube: case DockDesign.Teletext: case DockDesign.DosText: case DockDesign.TubeRadio: case DockDesign.SciFi: // wie eine Bildröhre: erst ein Strich, dann das Bild
+                        p.Spread = p.X = p.Y = 1; p.Turn = 0; p.Alpha = Ease(t * 3); p.SX = 0.25f + 0.75f * Ease(t * 2.4f); p.SY = 0.02f + 0.98f * Ease((t - 0.35f) / 0.65f); return p;
+                    case DockDesign.PixelArt: case DockDesign.Arcade: // in groben Stufen
+                        p.Spread = 0.4f + 0.6f * (float)Math.Ceiling(t * 5) / 5; p.Turn = 0; p.Alpha = 1; break;
+                    case DockDesign.Vinyl: case DockDesign.Compass: case DockDesign.Roulette: case DockDesign.Clockwork: case DockDesign.Rotary: case DockDesign.Disco:
                     case DockDesign.Synthwave:
                     case DockDesign.Glow: p.Spread = 0.7f + 0.3f * e; p.Turn = -(1 - e) * 1.8f * Strength; break; // wirbelt herein
                     case DockDesign.Liquid: case DockDesign.LiquidPhone: // Tropfen, der nachschwingt
@@ -2119,8 +2135,12 @@ namespace GirAncora
         {
             if (!Visible || !UseAnimation || _suspended || _open < 1 || _surface == null) return;
             _hot = null; _hubHot = false; _labelFor = null;
-            float seconds = Fans || Opening == OpenStyle.Design ? 0.17f : 0.12f;
+            DropLeaf();
+            float seconds = ClosingSeconds;
+            _closing = true;
             long start = _clock.ElapsedMilliseconds;
+            try
+            {
             while (true)
             {
                 float t = 1 - (_clock.ElapsedMilliseconds - start) / 1000f / seconds;
@@ -2130,7 +2150,10 @@ namespace GirAncora
                 try { if (Native.DwmFlush() != 0) System.Threading.Thread.Sleep(8); }
                 catch (Exception ex) when (ex is DllNotFoundException || ex is EntryPointNotFoundException) { System.Threading.Thread.Sleep(8); }
             }
+            }
+            finally { _closing = false; }
         }
+        private bool _closing;
 
         private void StartAnimation()
         {
@@ -2177,12 +2200,13 @@ namespace GirAncora
             }
             if (_clock.ElapsedMilliseconds - _attentionSince < PulseMs && _cells.Any(c => c.Item.Kind == ItemKind.Group ? AllItems(c.Item).Any(Flashes) : Flashes(c.Item))) busy = true;
             if (_hideWhenDone && !_cells.Any(c => c.Clicked >= 0 && now - c.Clicked < ClickMs * 0.6f)) { HideDock(); return; }
-            if (Arriving || _fadeFrom != null) busy = true;
+            if (Arriving || _fadeFrom != null || _leafFrom != null) busy = true;
             if (_seasonFor > 0) { _seasonFor -= dt; _seasonTime += dt * Math.Min(1, _seasonFor); if (Seasons.Today() != Occasion.None) busy = true; else _seasonFor = 0; }
             if (!busy) _anim.Stop();
             // Unter dem ruhenden Zeiger steht nach dem Blättern ein anderes Cover.
             if (IsFlow && !_keyboardFocus && !_dragging && !_spinning && !_menuOpen && Bounds.Contains(Cursor.Position)) UpdateHot(PointToDock(Cursor.Position), false);
             Render();
+            if (_leafFrom == null && _surface != null && _fitSize.Width > 0 && _surface.Size != _fitSize) { _surface.Dispose(); _surface = new LayeredSurface(_fitSize); Render(); } // nach dem Wechsel wieder so klein wie nötig
         }
 
         /// <summary>1 für das gewählte Symbol; bei den macOS-Designs wachsen auch die Nachbarn mit.</summary>
@@ -2239,12 +2263,16 @@ namespace GirAncora
 
             Pose pose = PoseAt(_open);
             float ease = pose.Alpha;
+            if (pose.SX > 0) g.ScaleTransform(pose.SX, pose.SY);
             if (pose.Rise > 0) g.TranslateTransform(0, Math.Min(pose.Rise, 30 * _scale));
             float enter = 1 - (1 - _enter) * (1 - _enter) * (1 - _enter);
             // Die Fläche gleitet von der alten zur neuen Größe, höchstens so weit, wie das Fenster reicht.
             float Size0(float from, float to, float room) => from <= 0 || _enter >= 1 ? 1 : Math.Min(room / to, 1 + (from / to - 1) * (1 - enter));
             float bx, by;
             (bx, by) = (Math.Min(rx / _layout.Extent.Width, pose.X * Size0(_fromExtent.Width, _layout.Extent.Width, rx)), Math.Min(ry / _layout.Extent.Height, pose.Y * Size0(_fromExtent.Height, _layout.Extent.Height, ry)));
+            GraphicsPath blades = Aperture && _open < 1 && !(_closing && S.Closing > CloseStyle.Reverse) ? Blades(Ease(_open), Math.Max(_layout.Extent.Width + Math.Abs(_layout.Shift.X), _layout.Extent.Height + Math.Abs(_layout.Shift.Y))) : null;
+            GraphicsState whole = null;
+            if (blades != null) { whole = g.Save(); g.SetClip(blades); }
             DrawBackground(g, bx, by);
             DrawLive(g, bx, by);
 
@@ -2258,8 +2286,8 @@ namespace GirAncora
             for (int i = 0; i < _cells.Count; i++)
             {
                 float out1 = pose.Fan ? Back(FanAt(i), 1.6f * Strength) : 1;
-                _cells[i].Home = new PointF(positions[i].X * out1, positions[i].Y * out1);
-                _cells[i].Appear = pose.Fan ? Ease(FanAt(i)) : 1;
+                _cells[i].Home = pose.Swirl ? Swirl(positions, i) : new PointF(positions[i].X * out1, positions[i].Y * out1);
+                _cells[i].Appear = pose.Fan ? Ease(FanAt(i)) : pose.Swirl ? Ease(SwirlAt(i) * 1.6f) : 1;
             }
             MakeRoom();
             if (IsFlow) DrawFlow(g);
@@ -2276,7 +2304,13 @@ namespace GirAncora
             if (_hot != null && Labels != LabelMode.Never && !_dragging && !IsFlow) DrawLabel(g, _hot, true);
             if (_dragging && _pressed != null) DrawIcon(g, _pressed.Item, _ghost, _layout.Icon * 1.05f, false, 0.85f);
 
+            if (blades != null)
+            {
+                g.Restore(whole);
+                using (blades) using (var edge = new Pen(Accent((int)(210 * (1 - _open))), Math.Max(2, 2.2f * _scale)) { LineJoin = LineJoin.Round }) InsideDisc(g, () => g.DrawPath(edge, blades));
+            }
             DrawFade(g);
+            DrawLeaf(g);
             _surface.Present(Handle, new Point(_center.X - _surface.Size.Width / 2, _center.Y - _surface.Size.Height / 2), (byte)(255 * ease));
             double ms = (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency;
             FrameTime = FrameTime == 0 ? ms : FrameTime * 0.95 + ms * 0.05;
@@ -2485,11 +2519,7 @@ namespace GirAncora
             if (c.Clicked >= 0 && !_dragging)
             {
                 float t = Math.Min(1, (_clock.ElapsedMilliseconds - c.Clicked) / ClickMs);
-                // Ring in Akzentfarbe läuft nach außen und verblasst ...
-                float r = _layout.Icon * (0.55f + 0.42f * (1 - (1 - t) * (1 - t)));
-                using (var pen = new Pen(Accent((int)(230 * (1 - t) * (1 - t))), 3.2f * _scale * (1 - t) + 0.5f)) InsideDisc(g, () => g.DrawEllipse(pen, c.Pos.X - r, c.Pos.Y - r, r * 2, r * 2));
-                // ... und das Symbol federt nach.
-                size *= 1 + 0.24f * (float)(Math.Exp(-5.2 * t) * Math.Sin(t * 15));
+                DrawClick(g, c, t, ref size);
             }
             if (c.Moved >= 0 && !_dragging && UseAnimation) DrawMoving(g, c, size, opacity);
             else DrawIcon(g, c.Item, c.Pos, size, still && c.Zoom <= 0.01f && c.Press <= 0.01f && c.Clicked < 0, opacity);
@@ -2772,6 +2802,7 @@ namespace GirAncora
             else if (Searching) { DrawSearchText(g, r, text2); return; }
             else if (_searchMode) { DrawFittedText(g, L.T("TypeToSearch"), new RectangleF(-r * 0.86f, -r * 0.5f, r * 1.72f, r), 13 * _scale, Color.FromArgb(170, text2)); return; }
             else if (_offer != null) text = L.T("PinOffer", _offer.Name);
+            else if (!deep && !_dragging && !_hubHot && NewYear.Left is string left) { DrawNewYear(g, r, left, text2); if (ManyDocks) DrawDockDots(g, r, text2); return; }
             else if (_dragging && deep) text = L.T("OneLevelUp");
             else if (trash) { DrawTrash(g, r, text2); return; }
             else if (deep) text = Current.Name;

@@ -71,6 +71,10 @@ namespace GirAncora
 
             Head(t, L.T("Seasons"));
             Check(t, L.T("SeasonsOn"), Result.Seasons, v => Result.Seasons = v);
+            Check(t, L.T("NewYearShow"), Result.NewYearShow, v => Result.NewYearShow = v);
+            var look = new Button { Text = L.T("NewYearTest"), AutoSize = true, MinimumSize = new Size(110, 28) };
+            look.Click += (s, e) => NewYear.Celebrate(Screen.FromControl(this), Result.Animations, DateTime.Today.AddMonths(6).Year);
+            Row(t, "", look);
             Combo(t, L.T("SeasonStrength"), Result.SeasonStrength, v => Result.SeasonStrength = (int)v, new[] { new Choice { Value = 1, Text = L.T("StrengthLow") }, new Choice { Value = 2, Text = L.T("StrengthNormal") }, new Choice { Value = 3, Text = L.T("StrengthHigh") } });
             Advanced(t);
             var off = new HashSet<string>((Result.SeasonsOff ?? "").Split(';'));

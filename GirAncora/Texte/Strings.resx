@@ -1985,4 +1985,23 @@
   <data name="WhatFanOn" xml:space="preserve"><value>The fan is on. Rest the pointer on a program for a moment.</value></data>
   <data name="WhatMiniOn" xml:space="preserve"><value>The mini dock is already there, at the edge of the screen.</value></data>
   <data name="MenuReset" xml:space="preserve"><value>Restore default</value></data>
+  <data name="OpeningSpiral" xml:space="preserve"><value>Spiral</value></data>
+  <data name="OpeningCards" xml:space="preserve"><value>Fan of cards</value></data>
+  <data name="OpeningIris" xml:space="preserve"><value>Camera iris</value></data>
+  <data name="Closing" xml:space="preserve"><value>Closing</value></data>
+  <data name="ClosingQuick" xml:space="preserve"><value>Quick fade</value></data>
+  <data name="ClosingReverse" xml:space="preserve"><value>Same as opening</value></data>
+  <data name="ClosingVortex" xml:space="preserve"><value>Whirl</value></data>
+  <data name="ClosingFall" xml:space="preserve"><value>Collapse</value></data>
+  <data name="ClickStyle" xml:space="preserve"><value>On click</value></data>
+  <data name="ClickWave" xml:space="preserve"><value>Wave</value></data>
+  <data name="ClickSparks" xml:space="preserve"><value>Sparks</value></data>
+  <data name="ClickSnap" xml:space="preserve"><value>Snap</value></data>
+  <data name="DockTurn" xml:space="preserve"><value>Switching docks</value></data>
+  <data name="TurnSlide" xml:space="preserve"><value>Slide</value></data>
+  <data name="TurnFlip" xml:space="preserve"><value>Flip</value></data>
+  <data name="TurnCube" xml:space="preserve"><value>Cube</value></data>
+  <data name="NewYearShow" xml:space="preserve"><value>New Year’s Eve: countdown in the last hour, fireworks at midnight</value></data>
+  <data name="NewYearTest" xml:space="preserve"><value>Preview fireworks</value></data>
+  <data name="NewYearWish" xml:space="preserve"><value>Happy New Year {0}!</value></data>
 </root>

@@ -272,6 +272,10 @@ Na galeria, com **Novo design** cria o seu: use um existente como modelo e alter
 
 Em **Definições > Aspeto > Ambiente**, a dock muda de design à noite (após o pôr do sol, a horas fixas ou com o Windows) e, se quiser, também a imagem de fundo de cada monitor. Aí ativa ainda sons discretos e enfeites para estações e ocasiões como Carnaval, Páscoa, Halloween ou Natal. De origem está tudo desativado.
 
+Na página **Animações** escolhe como a dock abre (**Espiral**, **Leque de cartas**, **Diafragma** ou **De acordo com o design**), como fecha, o que acontece ao clicar e como se passa de uma dock para a seguinte. Se as animações estiverem desligadas no Windows, tudo fica parado.
+
+Na passagem de ano o centro faz a contagem decrescente na última hora e à meia-noite há um breve fogo de artifício, nunca sobre um filme ou jogo em ecrã inteiro. Para desligar: **Ambiente** > **Estações e ocasiões**.
+
 ## Idiomas
 
 Alemão, inglês, italiano, espanhol, português, turco, francês, neerlandês, polaco, ucraniano, dinamarquês, sueco, norueguês e kölsch. Os últimos sete são novos e ainda não foram revistos por falantes nativos; aí o manual aparece em inglês, e em alemão para o kölsch. O GirAncora segue o idioma do Windows; pode alterá-lo em **Definições > Aspeto**. Nos restantes idiomas aparece em inglês.

@@ -27,7 +27,13 @@ namespace GirAncora
     public enum DockLayer { Front, Desktop }
     public enum OpenPosition { Last, Mouse, Center }
     /// <summary>Wie das Dock auf- und zugeht.</summary>
-    public enum OpenStyle { Grow, Fan, Design }
+    public enum OpenStyle { Grow, Fan, Design, Spiral, Iris, Cards }
+    /// <summary>Quick: kurz ausblenden. Reverse: wie beim Öffnen, rückwärts.</summary>
+    public enum CloseStyle { Quick, Reverse, Vortex, Fall }
+    /// <summary>Was das Symbol beim Klick tut.</summary>
+    public enum ClickStyle { Wave, Sparks, Snap, None }
+    /// <summary>Bewegung beim Wechsel zu einem anderen Dock.</summary>
+    public enum DockTurn { Grow, Slide, Flip, Cube }
     public enum AnimationLevel { Subtle, Normal, Lively }
     /// <summary>Kleine Bewegung des Symbols, wenn der Zeiger darauf kommt.</summary>
     public enum HoverMotion { None, Wiggle, Bounce, Turn }
@@ -329,6 +335,11 @@ namespace GirAncora
         public bool KeepOnScreen { get; set; } = true;
         public bool Animations { get; set; } = true;
         public OpenStyle Opening { get; set; } = OpenStyle.Grow;
+        public CloseStyle Closing { get; set; } = CloseStyle.Quick;
+        public ClickStyle ClickStyle { get; set; } = ClickStyle.Wave;
+        public DockTurn DockTurn { get; set; } = DockTurn.Grow;
+        /// <summary>In der letzten Stunde des Jahres zählt die Mitte herunter, um Mitternacht gibt es ein kurzes Feuerwerk.</summary>
+        public bool NewYearShow { get; set; } = true;
         public AnimationLevel AnimationLevel { get; set; } = AnimationLevel.Normal;
         /// <summary>Drehen mit Schwung und Nachfedern.</summary>
         public bool AnimateTurn { get; set; } = true;

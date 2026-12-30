@@ -1985,4 +1985,23 @@
   <data name="WhatFanOn" xml:space="preserve"><value>L’éventail est activé. Laissez le pointeur un instant sur un programme.</value></data>
   <data name="WhatMiniOn" xml:space="preserve"><value>Le mini-dock est déjà là, au bord de l’écran.</value></data>
   <data name="MenuReset" xml:space="preserve"><value>Par défaut</value></data>
+  <data name="OpeningSpiral" xml:space="preserve"><value>Spirale</value></data>
+  <data name="OpeningCards" xml:space="preserve"><value>Éventail de cartes</value></data>
+  <data name="OpeningIris" xml:space="preserve"><value>Diaphragme</value></data>
+  <data name="Closing" xml:space="preserve"><value>Fermeture</value></data>
+  <data name="ClosingQuick" xml:space="preserve"><value>Fondu rapide</value></data>
+  <data name="ClosingReverse" xml:space="preserve"><value>Comme à l’ouverture</value></data>
+  <data name="ClosingVortex" xml:space="preserve"><value>Tourbillon</value></data>
+  <data name="ClosingFall" xml:space="preserve"><value>Effondrement</value></data>
+  <data name="ClickStyle" xml:space="preserve"><value>Au clic</value></data>
+  <data name="ClickWave" xml:space="preserve"><value>Onde</value></data>
+  <data name="ClickSparks" xml:space="preserve"><value>Étincelles</value></data>
+  <data name="ClickSnap" xml:space="preserve"><value>Enclenchement</value></data>
+  <data name="DockTurn" xml:space="preserve"><value>Changement de dock</value></data>
+  <data name="TurnSlide" xml:space="preserve"><value>Glissement</value></data>
+  <data name="TurnFlip" xml:space="preserve"><value>Retournement</value></data>
+  <data name="TurnCube" xml:space="preserve"><value>Cube</value></data>
+  <data name="NewYearShow" xml:space="preserve"><value>Saint-Sylvestre : compte à rebours pendant la dernière heure, feu d’artifice à minuit</value></data>
+  <data name="NewYearTest" xml:space="preserve"><value>Voir le feu d’artifice</value></data>
+  <data name="NewYearWish" xml:space="preserve"><value>Bonne année {0} !</value></data>
 </root>

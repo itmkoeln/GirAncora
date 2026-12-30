@@ -2,6 +2,13 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.69.0 (2026-12-30, intern)
+
+- Neue Animationen: Das Dock öffnet sich auf Wunsch als Spirale, Kartenfächer oder Kamerablende, „Passend zum Design“ kennt mehr Designs, etwa die Bildröhre; dazu vier Arten zu schließen / New animations: the dock can open as a spiral, a fan of cards or a camera iris, “Matching the design” knows more designs, such as the picture tube; plus four ways to close
+- Beim Klick wahlweise Welle, Funken oder Einrasten; Docks wechseln mit Schieben, Umblättern oder als Würfel / On a click choose wave, sparks or snap; docks change by sliding, flipping or as a cube
+- Silvester: Countdown in der Mitte in der letzten Stunde und ein kurzes Feuerwerk um Mitternacht, abschaltbar / New Year’s Eve: countdown in the center during the last hour and a short firework at midnight, can be turned off
+- Wichtig bei gemeinsamem Datenordner: bitte alle PCs aktualisieren, ältere Versionen kennen die neuen Animationen nicht / Important with a shared data folder: please update all PCs, older versions do not know the new animations
+
 ## 1.68.0 (2026-12-30)
 
 - Eigene Rechtsklick-Menüs: Einträge ordnen und Seltenes unter „Mehr“ ablegen, in den Einstellungen oder per Rechtsklick auf einen Eintrag / Your own right-click menus: reorder entries and move rarely used ones to “More”, in the settings or by right-clicking an entry

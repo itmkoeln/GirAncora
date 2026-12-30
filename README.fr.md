@@ -268,6 +268,10 @@ Dans la galerie, **Nouveau style** vous permet de créer le vôtre : prenez un s
 
 Sous **Paramètres > Apparence > Ambiance**, le dock change de style la nuit (après le coucher du soleil, à heures fixes ou avec Windows) et, si vous voulez, le papier peint de chaque écran aussi. Vous y activez également des sons discrets et des décorations pour les saisons et les occasions comme le carnaval, Pâques, Halloween ou Noël. Tout est désactivé par défaut.
 
+Sur la page **Animations**, vous choisissez comment le dock s’ouvre (**Spirale**, **Éventail de cartes**, **Diaphragme** ou **Selon le style**), comment il se ferme, ce qui se passe au clic et comment on passe d’un dock à l’autre. Si les animations sont désactivées dans Windows, tout reste immobile.
+
+À la Saint-Sylvestre, le centre égrène la dernière heure et, à minuit, un court feu d’artifice apparaît, jamais par-dessus un film ou un jeu en plein écran. Pour le désactiver : **Ambiance** > **Saisons et occasions**.
+
 ## Langues
 
 L’allemand, l’anglais, l’espagnol, le français, l’italien, le portugais, le turc, le néerlandais, le polonais, l’ukrainien, le danois, le suédois, le norvégien et le kölsch. Les sept dernières sont nouvelles et n’ont pas encore été relues par des locuteurs natifs ; le manuel y est en anglais, en allemand pour le kölsch. GirAncora suit la langue de Windows ; vous pouvez la changer sous **Paramètres > Apparence**. Toutes les autres langues passent à l’anglais.
