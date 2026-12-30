@@ -42,6 +42,7 @@ namespace GirAncora
             bool mayAdd = Policy.Current.OwnDocks && !Policy.Current.IsOff(Policy.CustomItems);
             _steps = Steps(s).Where(x => x.Feature == null || Features.Offered(x.Feature)).ToList();
             if (!first && (LocalState.Current.FeaturesSeen == "1.55" || LocalState.Current.FeaturesSeen == "1.60")) _steps.RemoveAll(x => x.Fresh == 0); // der Rest ist bekannt
+            if (first) _steps.RemoveAll(x => x.Fresh == 2); // beim ersten Start genügt, was sich einschalten lässt; der Rest steht unter „Was kann GirAncora?“
             if (!first && LocalState.Current.FeaturesSeen == "1.67") _steps.RemoveAll(x => x.Fresh < 2 && x.Feature != Features.Play);
             foreach (Step x in _steps.Where(x => x.Feature == null)) x.Icons = x.Icons.Where(a => !Policy.Current.IsOff(Policy.SystemPrefix + a) && (Features.Of(SystemActions.Item(a)) is not string f || Features.Offered(f))).ToArray();
             foreach (Step x in _steps)

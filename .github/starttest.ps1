@@ -189,7 +189,7 @@ Pruefen 'start-0-einrichtung'
 Fenster (Text $windows 'SetupTitle') | Out-Null
 if ((Get-ItemProperty $run -ErrorAction Ignore).GirAncora) { throw 'Der Autostart ist schon vor der Antwort eingeschaltet.' }
 Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'start-0-tour'; InsLog 'start-0-tour'; Fenster (Text $windows 'TourTitle') | Out-Null; Tippen '{ENTER}{ENTER}{ENTER}{ENTER}'; Bild 'start-0-tour-ende'; Tippen '{ENTER}'
-Pruefen 'start-0-funktionen'; InsLog 'start-0-funktionen'; Fenster (Text $windows 'TopicFirst') | Out-Null; 1..19 | ForEach-Object { [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep -Milliseconds 700 }; Start-Sleep 2
+Pruefen 'start-0-funktionen'; InsLog 'start-0-funktionen'; Fenster (Text $windows 'TopicFirst') | Out-Null; 1..20 | ForEach-Object { [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep -Milliseconds 700 }; Start-Sleep 2
 if ((Get-Content (Join-Path $daten 'GirAncora.xml') -Raw) -notmatch '<FeaturesOff>[^<]*Safety') { Mangel 'Das Dock startet beim ersten Mal nicht schlank.' }
 $antworten = Get-Content (Join-Path $lokal 'Local.xml') -Raw
 if ($antworten -notmatch '<FeaturesSeen>1.77' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
