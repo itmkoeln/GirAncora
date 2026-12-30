@@ -297,7 +297,7 @@ namespace GirAncora
             string client = p?.Client ?? (Chosen as TimeClient)?.Id ?? (Chosen as TimeProject)?.Client;
             var choose = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 320, AccessibleName = L.T("TimeClient") };
             choose.Items.AddRange(clients.Select(c => c.Name).ToArray()); choose.SelectedIndex = Math.Max(0, clients.FindIndex(c => c.Id == client));
-            using (var f = new FieldsForm(p == null ? L.T("TimeNewProject").TrimEnd('…') : p.Name, (L.T("TimeClient"), choose), (L.T("Name"), p?.Name, 1), (L.T("TimeRate"), p == null || p.Rate < 0 ? "" : p.Rate.ToString("N2", L.Culture), 1), (L.T("TimeMatch"), p?.Match, 3)) { Note = L.T("TimeMatchHint") })
+            using (var f = new FieldsForm(p == null ? L.T("TimeNewProject").TrimEnd('…') : p.Name, (L.T("TimeClient"), choose), (L.T("Name"), p?.Name, 1), (L.T("TimeRate"), p == null || p.Rate < 0 ? "" : p.Rate.ToString("N2", L.Culture), 1), (L.T("TimeMatch"), p?.Match, 3)).WithNote(L.T("TimeMatchHint")))
             {
                 f.Check = v => v[0].Length == 0 ? L.T("TimeNeedName") : Rate(v[1], -1) == null ? L.T("TimeBadRate") : null;
                 if (f.ShowDialog(this) != DialogResult.OK) return;
@@ -331,7 +331,7 @@ namespace GirAncora
         private readonly Label _note = new Label { AutoSize = true, Tag = "hinweis", MaximumSize = new Size(440, 0), Margin = new Padding(3, 4, 3, 4), Visible = false };
         public string[] Values => _boxes.Select(b => b.Text.Replace("\r", "").Trim()).ToArray();
         public Func<string[], string> Check;
-        public string Note { set { _note.Text = value; _note.Visible = true; } }
+        public FieldsForm WithNote(string text) { _note.Text = text; _note.Visible = true; return this; }
 
         public FieldsForm(string title, (string Name, Control Control)? extra, params (string Name, string Value, int Lines)[] fields)
         {

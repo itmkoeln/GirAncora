@@ -302,6 +302,7 @@ namespace GirAncora
         public event System.Action Picked;
         public bool Small;
         public DateTime Month { get; private set; } = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public DateTime Chosen { get => _chosen; set { _chosen = value.Date; Month = new DateTime(value.Year, value.Month, 1); AccessibleDescription = _chosen.ToString("D", L.Culture); Invalidate(); Picked?.Invoke(); } }
         /// <summary>Erster gezeigter Tag; klein nur die Woche des gewählten.</summary>
         public DateTime First => DayTools.WeekStart(Small ? _chosen : Month);
