@@ -1294,7 +1294,8 @@ Beenden
 
 # Spiele, Würfel, Glücksrad
 foreach ($satz in @(@('Snake', 'Mines', 'Pairs', 'Solitaire'), @('Dice', 'LuckyWheel', 'TalkClock', 'Subnet'))) {
-  Lokal ''; Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$(($satz | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join '')</Children></Root></GirAncora>" -Encoding utf8
+  $eintraege = ($satz | ForEach-Object { '<DockItem Kind="System" Name="' + $_ + '"><Target>' + $_ + '</Target></DockItem>' }) -join ''
+  Lokal ''; Set-Content $datei ('<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children>' + $eintraege + '</Children></Root></GirAncora>') -Encoding utf8
   Starten; Hier | Out-Null
   $orte = @(@(0, -100), @(100, 0), @(0, 100), @(-100, 0))
   for ($i = 0; $i -lt 4; $i++) {
