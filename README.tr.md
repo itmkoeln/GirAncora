@@ -220,6 +220,8 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Sunum saati** sunum yaparken kalan süreyi küçük gösterir, sarı ve kırmızı olur; ekran paylaşırken onu yalnızca siz görürsünüz. **Büyük saat** bir monitörü saat, tarih ve sıradaki randevuyla doldurur. **Hoparlör ve kamerayı dene** solda ve sağda ses çalar, kamera görüntüsünü gösterir. **Gözleri koru** şiddeti ayarlanabilen bir gece ışığı getirir ve isterseniz her 20 dakikada göz molası hatırlatır. **Klavye ve fareyi temizle** ekranı karartır ve girişi 30 saniyeden iki dakikaya kadar kilitler.
 
+Mola için: **Çemberde yılan**, **Mayın tarlası**, dock simgelerinizle **Eşleri bul** ve **Solitaire**. **Zar** 4 ile 100 yüzlü en çok altı zar atar, **Şans çarkı** önerileriniz arasında eşit şansla karar verir. Rekorlar bilgisayarınızda kalır. Şirketler bu alanı ilkeyle kapatabilir.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

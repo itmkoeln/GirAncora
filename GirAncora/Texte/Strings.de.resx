@@ -2379,4 +2379,39 @@
   <data name="CleanHint" xml:space="preserve"><value>Der Bildschirm wird schwarz, Tasten und Maus bleiben so lange ohne Wirkung. Danach geht alles von selbst weiter; Strg+Alt+Entf geht immer.</value></data>
   <data name="CleanWait" xml:space="preserve"><value>Jetzt putzen. Tasten und Maus sind gesperrt, Strg+Alt+Entf geht immer.</value></data>
   <data name="CleanFailed" xml:space="preserve"><value>Windows lässt das Sperren der Eingabe nicht zu.</value></data>
+  <data name="FeaturePlay" xml:space="preserve"><value>Spiele, Würfel und Glücksrad</value></data>
+  <data name="TopicPlay" xml:space="preserve"><value>Spiele</value></data>
+  <data name="TopicPlayText" xml:space="preserve"><value>Schlange im Kreis, Minenfeld, Paare finden mit deinen Dock-Symbolen und Solitär für die Pause. Dazu Würfel und ein Glücksrad für schnelle Entscheidungen. Alles ohne Internet und ohne Werbung.</value></data>
+  <data name="Snake" xml:space="preserve"><value>Schlange im Kreis</value></data>
+  <data name="SnakeHint" xml:space="preserve"><value>Pfeiltasten oder WASD, mit Maus und Finger wischen. Leertaste hält an.</value></data>
+  <data name="Mines" xml:space="preserve"><value>Minenfeld</value></data>
+  <data name="MinesHint" xml:space="preserve"><value>Klick deckt auf, Rechtsklick setzt eine Fahne. Klick auf eine Zahl öffnet den Rest, wenn die Fahnen stimmen. Tasten: Pfeile, Leertaste, F.</value></data>
+  <data name="MinesLeft" xml:space="preserve"><value>{0} Minen übrig</value></data>
+  <data name="Pairs" xml:space="preserve"><value>Paare finden</value></data>
+  <data name="PairsHint" xml:space="preserve"><value>Decke zwei gleiche Symbole auf. Die Bilder stammen aus deinem Dock.</value></data>
+  <data name="PairsTries" xml:space="preserve"><value>{0} Versuche</value></data>
+  <data name="Solitaire" xml:space="preserve"><value>Solitär</value></data>
+  <data name="SolitaireHint" xml:space="preserve"><value>Karten ziehen; Doppelklick legt eine Karte ab. Leertaste oder Klick auf den Stapel deckt die nächste auf.</value></data>
+  <data name="SolitaireMoves" xml:space="preserve"><value>{0} Züge</value></data>
+  <data name="PlayStart" xml:space="preserve"><value>Klick oder Pfeiltaste startet</value></data>
+  <data name="PlayOver" xml:space="preserve"><value>Vorbei. Noch einmal?</value></data>
+  <data name="PlayWon" xml:space="preserve"><value>Geschafft!</value></data>
+  <data name="PlayRecord" xml:space="preserve"><value>Neuer Bestwert: {0}</value></data>
+  <data name="PlayBest" xml:space="preserve"><value>Bestwert {0}</value></data>
+  <data name="PlayPoints" xml:space="preserve"><value>{0} Punkte   ·   Bestwert {1}</value></data>
+  <data name="PlayNew" xml:space="preserve"><value>Neues Spiel</value></data>
+  <data name="PlayUndo" xml:space="preserve"><value>Zurücknehmen</value></data>
+  <data name="PlayEasy" xml:space="preserve"><value>Leicht</value></data>
+  <data name="PlayMedium" xml:space="preserve"><value>Mittel</value></data>
+  <data name="PlayHard" xml:space="preserve"><value>Schwer</value></data>
+  <data name="Dice" xml:space="preserve"><value>Würfel</value></data>
+  <data name="DiceCount" xml:space="preserve"><value>Anzahl der Würfel</value></data>
+  <data name="DiceSides" xml:space="preserve"><value>{0} Seiten</value></data>
+  <data name="DiceRoll" xml:space="preserve"><value>Würfeln</value></data>
+  <data name="LuckyWheel" xml:space="preserve"><value>Glücksrad</value></data>
+  <data name="WheelHint" xml:space="preserve"><value>Ein Name oder eine Möglichkeit je Zeile. Jede Zeile hat dieselbe Aussicht.</value></data>
+  <data name="WheelNames" xml:space="preserve"><value>Einträge</value></data>
+  <data name="WheelStart" xml:space="preserve"><value>Ja,Nein,Vielleicht,Noch einmal drehen</value></data>
+  <data name="WheelSpin" xml:space="preserve"><value>Drehen</value></data>
+  <data name="WheelDrop" xml:space="preserve"><value>Gewinner aus der Liste nehmen</value></data>
 </root>

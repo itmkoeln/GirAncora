@@ -2379,4 +2379,39 @@
   <data name="CleanHint" xml:space="preserve"><value>The screen turns black, and keys and mouse do nothing for that time. Then everything continues by itself; Ctrl+Alt+Del always works.</value></data>
   <data name="CleanWait" xml:space="preserve"><value>Clean now. Keys and mouse are locked, Ctrl+Alt+Del always works.</value></data>
   <data name="CleanFailed" xml:space="preserve"><value>Windows does not allow locking the input.</value></data>
+  <data name="FeaturePlay" xml:space="preserve"><value>Games, dice and lucky wheel</value></data>
+  <data name="TopicPlay" xml:space="preserve"><value>Games</value></data>
+  <data name="TopicPlayText" xml:space="preserve"><value>Snake in a circle, minefield, finding pairs with your dock icons and solitaire for a break. Plus dice and a lucky wheel for quick decisions. All without internet and without ads.</value></data>
+  <data name="Snake" xml:space="preserve"><value>Snake in a circle</value></data>
+  <data name="SnakeHint" xml:space="preserve"><value>Arrow keys or WASD, swipe with mouse or finger. Space pauses.</value></data>
+  <data name="Mines" xml:space="preserve"><value>Minefield</value></data>
+  <data name="MinesHint" xml:space="preserve"><value>Click uncovers, right-click sets a flag. Clicking a number opens the rest if the flags match. Keys: arrows, Space, F.</value></data>
+  <data name="MinesLeft" xml:space="preserve"><value>{0} mines left</value></data>
+  <data name="Pairs" xml:space="preserve"><value>Find pairs</value></data>
+  <data name="PairsHint" xml:space="preserve"><value>Uncover two matching icons. The pictures come from your dock.</value></data>
+  <data name="PairsTries" xml:space="preserve"><value>{0} tries</value></data>
+  <data name="Solitaire" xml:space="preserve"><value>Solitaire</value></data>
+  <data name="SolitaireHint" xml:space="preserve"><value>Drag cards; double-click puts a card away. Space or a click on the stack turns the next one.</value></data>
+  <data name="SolitaireMoves" xml:space="preserve"><value>{0} moves</value></data>
+  <data name="PlayStart" xml:space="preserve"><value>Click or arrow key starts</value></data>
+  <data name="PlayOver" xml:space="preserve"><value>Game over. Again?</value></data>
+  <data name="PlayWon" xml:space="preserve"><value>Well done!</value></data>
+  <data name="PlayRecord" xml:space="preserve"><value>New best: {0}</value></data>
+  <data name="PlayBest" xml:space="preserve"><value>Best {0}</value></data>
+  <data name="PlayPoints" xml:space="preserve"><value>{0} points   ·   best {1}</value></data>
+  <data name="PlayNew" xml:space="preserve"><value>New game</value></data>
+  <data name="PlayUndo" xml:space="preserve"><value>Undo</value></data>
+  <data name="PlayEasy" xml:space="preserve"><value>Easy</value></data>
+  <data name="PlayMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="PlayHard" xml:space="preserve"><value>Hard</value></data>
+  <data name="Dice" xml:space="preserve"><value>Dice</value></data>
+  <data name="DiceCount" xml:space="preserve"><value>Number of dice</value></data>
+  <data name="DiceSides" xml:space="preserve"><value>{0} sides</value></data>
+  <data name="DiceRoll" xml:space="preserve"><value>Roll</value></data>
+  <data name="LuckyWheel" xml:space="preserve"><value>Lucky wheel</value></data>
+  <data name="WheelHint" xml:space="preserve"><value>One name or option per line. Every line has the same chance.</value></data>
+  <data name="WheelNames" xml:space="preserve"><value>Entries</value></data>
+  <data name="WheelStart" xml:space="preserve"><value>Yes,No,Maybe,Spin again</value></data>
+  <data name="WheelSpin" xml:space="preserve"><value>Spin</value></data>
+  <data name="WheelDrop" xml:space="preserve"><value>Remove winner from the list</value></data>
 </root>

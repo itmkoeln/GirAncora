@@ -220,6 +220,8 @@ No anel **Interruptores** há **Modo de viagem (poupa energia)**, **Poupar abaix
 
 **Relógio para apresentações** mostra em pequeno o tempo restante ao apresentar e fica amarelo e vermelho; ao partilhar o ecrã só você o vê. **Relógio grande** preenche um monitor com hora, data e próximo compromisso. **Testar colunas e câmara** toca à esquerda e à direita e mostra a imagem da câmara. **Poupar os olhos** traz uma luz noturna regulável e, se quiser, lembra uma pausa para os olhos a cada 20 minutos. **Limpar teclado e rato** deixa o ecrã preto e bloqueia a entrada de 30 segundos a dois minutos.
 
+Para a pausa: **Cobra no círculo**, **Campo minado**, **Encontrar pares** com os ícones da sua dock e **Solitário**. **Dados** lança até seis dados de 4 a 100 faces, **Roda da sorte** decide entre as suas sugestões, todas com a mesma probabilidade. Os recordes ficam no seu PC. As empresas podem desligar a área por política.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.

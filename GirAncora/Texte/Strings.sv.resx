@@ -2379,4 +2379,39 @@
   <data name="CleanHint" xml:space="preserve"><value>Skärmen blir svart och tangenter och mus gör inget under tiden. Sedan fortsätter allt av sig självt; Ctrl+Alt+Del fungerar alltid.</value></data>
   <data name="CleanWait" xml:space="preserve"><value>Rengör nu. Tangenter och mus är låsta, Ctrl+Alt+Del fungerar alltid.</value></data>
   <data name="CleanFailed" xml:space="preserve"><value>Windows tillåter inte att inmatningen låses.</value></data>
+  <data name="FeaturePlay" xml:space="preserve"><value>Spel, tärningar och lyckohjul</value></data>
+  <data name="TopicPlay" xml:space="preserve"><value>Spel</value></data>
+  <data name="TopicPlayText" xml:space="preserve"><value>Ormen i cirkeln, minfält, hitta par med dina docksymboler och patiens för pausen. Dessutom tärningar och ett lyckohjul för snabba beslut. Allt utan internet och reklam.</value></data>
+  <data name="Snake" xml:space="preserve"><value>Orm i cirkel</value></data>
+  <data name="SnakeHint" xml:space="preserve"><value>Piltangenter eller WASD, svep med mus eller finger. Mellanslag pausar.</value></data>
+  <data name="Mines" xml:space="preserve"><value>Minfält</value></data>
+  <data name="MinesHint" xml:space="preserve"><value>Klick öppnar, högerklick sätter en flagga. Klick på en siffra öppnar resten om flaggorna stämmer. Tangenter: pilar, mellanslag, F.</value></data>
+  <data name="MinesLeft" xml:space="preserve"><value>{0} minor kvar</value></data>
+  <data name="Pairs" xml:space="preserve"><value>Hitta par</value></data>
+  <data name="PairsHint" xml:space="preserve"><value>Vänd två lika symboler. Bilderna kommer från din docka.</value></data>
+  <data name="PairsTries" xml:space="preserve"><value>{0} försök</value></data>
+  <data name="Solitaire" xml:space="preserve"><value>Patiens</value></data>
+  <data name="SolitaireHint" xml:space="preserve"><value>Dra kort; dubbelklick lägger undan ett kort. Mellanslag eller klick på högen vänder nästa.</value></data>
+  <data name="SolitaireMoves" xml:space="preserve"><value>{0} drag</value></data>
+  <data name="PlayStart" xml:space="preserve"><value>Klick eller piltangent startar</value></data>
+  <data name="PlayOver" xml:space="preserve"><value>Slut. En gång till?</value></data>
+  <data name="PlayWon" xml:space="preserve"><value>Klart!</value></data>
+  <data name="PlayRecord" xml:space="preserve"><value>Nytt rekord: {0}</value></data>
+  <data name="PlayBest" xml:space="preserve"><value>Bästa {0}</value></data>
+  <data name="PlayPoints" xml:space="preserve"><value>{0} poäng   ·   bästa {1}</value></data>
+  <data name="PlayNew" xml:space="preserve"><value>Nytt spel</value></data>
+  <data name="PlayUndo" xml:space="preserve"><value>Ångra</value></data>
+  <data name="PlayEasy" xml:space="preserve"><value>Lätt</value></data>
+  <data name="PlayMedium" xml:space="preserve"><value>Medel</value></data>
+  <data name="PlayHard" xml:space="preserve"><value>Svår</value></data>
+  <data name="Dice" xml:space="preserve"><value>Tärningar</value></data>
+  <data name="DiceCount" xml:space="preserve"><value>Antal tärningar</value></data>
+  <data name="DiceSides" xml:space="preserve"><value>{0} sidor</value></data>
+  <data name="DiceRoll" xml:space="preserve"><value>Kasta</value></data>
+  <data name="LuckyWheel" xml:space="preserve"><value>Lyckohjul</value></data>
+  <data name="WheelHint" xml:space="preserve"><value>Ett namn eller alternativ per rad. Varje rad har samma chans.</value></data>
+  <data name="WheelNames" xml:space="preserve"><value>Poster</value></data>
+  <data name="WheelStart" xml:space="preserve"><value>Ja,Nej,Kanske,Snurra igen</value></data>
+  <data name="WheelSpin" xml:space="preserve"><value>Snurra</value></data>
+  <data name="WheelDrop" xml:space="preserve"><value>Ta bort vinnaren från listan</value></data>
 </root>

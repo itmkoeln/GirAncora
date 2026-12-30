@@ -220,6 +220,8 @@ En el anillo **Interruptores** están **Modo viaje (ahorra energía)**, **Ahorra
 
 **Reloj para presentaciones** muestra en pequeño el tiempo restante al presentar y se pone amarillo y rojo; al compartir pantalla solo lo ves tú. **Reloj grande** llena un monitor con hora, fecha y próxima cita. **Probar altavoces y cámara** suena a izquierda y derecha y muestra la imagen de la cámara. **Cuidar la vista** ofrece una luz nocturna regulable y, si quieres, recuerda una pausa visual cada 20 minutos. **Limpiar teclado y ratón** pone la pantalla en negro y bloquea la entrada de 30 segundos a dos minutos.
 
+Para la pausa: **Serpiente en círculo**, **Buscaminas**, **Buscar parejas** con los iconos de tu dock y **Solitario**. **Dados** lanza hasta seis dados de 4 a 100 caras, **Ruleta** decide entre tus propuestas, todas con la misma probabilidad. Los récords se quedan en tu PC. Las empresas pueden desactivar el área por directiva.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.

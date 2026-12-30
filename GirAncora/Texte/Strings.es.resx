@@ -2379,4 +2379,39 @@
   <data name="CleanHint" xml:space="preserve"><value>La pantalla se pone negra y teclas y ratón no hacen nada durante ese tiempo. Después todo sigue solo; Ctrl+Alt+Supr funciona siempre.</value></data>
   <data name="CleanWait" xml:space="preserve"><value>Limpia ahora. Teclas y ratón bloqueados, Ctrl+Alt+Supr funciona siempre.</value></data>
   <data name="CleanFailed" xml:space="preserve"><value>Windows no permite bloquear la entrada.</value></data>
+  <data name="FeaturePlay" xml:space="preserve"><value>Juegos, dados y ruleta</value></data>
+  <data name="TopicPlay" xml:space="preserve"><value>Juegos</value></data>
+  <data name="TopicPlayText" xml:space="preserve"><value>Serpiente en círculo, buscaminas, parejas con los iconos de tu dock y solitario para la pausa. Además dados y una ruleta para decidir rápido. Todo sin internet y sin anuncios.</value></data>
+  <data name="Snake" xml:space="preserve"><value>Serpiente en círculo</value></data>
+  <data name="SnakeHint" xml:space="preserve"><value>Flechas o WASD, desliza con ratón o dedo. La barra espaciadora pausa.</value></data>
+  <data name="Mines" xml:space="preserve"><value>Buscaminas</value></data>
+  <data name="MinesHint" xml:space="preserve"><value>Clic descubre, clic derecho pone una bandera. Clic en un número abre el resto si las banderas cuadran. Teclas: flechas, espacio, F.</value></data>
+  <data name="MinesLeft" xml:space="preserve"><value>Quedan {0} minas</value></data>
+  <data name="Pairs" xml:space="preserve"><value>Buscar parejas</value></data>
+  <data name="PairsHint" xml:space="preserve"><value>Descubre dos iconos iguales. Las imágenes vienen de tu dock.</value></data>
+  <data name="PairsTries" xml:space="preserve"><value>{0} intentos</value></data>
+  <data name="Solitaire" xml:space="preserve"><value>Solitario</value></data>
+  <data name="SolitaireHint" xml:space="preserve"><value>Arrastra las cartas; doble clic guarda una. Espacio o clic en el mazo descubre la siguiente.</value></data>
+  <data name="SolitaireMoves" xml:space="preserve"><value>{0} movimientos</value></data>
+  <data name="PlayStart" xml:space="preserve"><value>Clic o flecha para empezar</value></data>
+  <data name="PlayOver" xml:space="preserve"><value>Se acabó. ¿Otra vez?</value></data>
+  <data name="PlayWon" xml:space="preserve"><value>¡Conseguido!</value></data>
+  <data name="PlayRecord" xml:space="preserve"><value>Nuevo récord: {0}</value></data>
+  <data name="PlayBest" xml:space="preserve"><value>Récord {0}</value></data>
+  <data name="PlayPoints" xml:space="preserve"><value>{0} puntos   ·   récord {1}</value></data>
+  <data name="PlayNew" xml:space="preserve"><value>Nueva partida</value></data>
+  <data name="PlayUndo" xml:space="preserve"><value>Deshacer</value></data>
+  <data name="PlayEasy" xml:space="preserve"><value>Fácil</value></data>
+  <data name="PlayMedium" xml:space="preserve"><value>Medio</value></data>
+  <data name="PlayHard" xml:space="preserve"><value>Difícil</value></data>
+  <data name="Dice" xml:space="preserve"><value>Dados</value></data>
+  <data name="DiceCount" xml:space="preserve"><value>Número de dados</value></data>
+  <data name="DiceSides" xml:space="preserve"><value>{0} caras</value></data>
+  <data name="DiceRoll" xml:space="preserve"><value>Lanzar</value></data>
+  <data name="LuckyWheel" xml:space="preserve"><value>Ruleta</value></data>
+  <data name="WheelHint" xml:space="preserve"><value>Un nombre u opción por línea. Cada línea tiene la misma probabilidad.</value></data>
+  <data name="WheelNames" xml:space="preserve"><value>Entradas</value></data>
+  <data name="WheelStart" xml:space="preserve"><value>Sí,No,Quizá,Girar otra vez</value></data>
+  <data name="WheelSpin" xml:space="preserve"><value>Girar</value></data>
+  <data name="WheelDrop" xml:space="preserve"><value>Quitar al ganador de la lista</value></data>
 </root>

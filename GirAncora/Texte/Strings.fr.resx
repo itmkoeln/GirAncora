@@ -2379,4 +2379,39 @@
   <data name="CleanHint" xml:space="preserve"><value>L’écran devient noir, touches et souris restent sans effet pendant ce temps. Ensuite tout reprend seul ; Ctrl+Alt+Suppr fonctionne toujours.</value></data>
   <data name="CleanWait" xml:space="preserve"><value>Nettoyez maintenant. Touches et souris verrouillées, Ctrl+Alt+Suppr fonctionne toujours.</value></data>
   <data name="CleanFailed" xml:space="preserve"><value>Windows ne permet pas de verrouiller la saisie.</value></data>
+  <data name="FeaturePlay" xml:space="preserve"><value>Jeux, dés et roue de la fortune</value></data>
+  <data name="TopicPlay" xml:space="preserve"><value>Jeux</value></data>
+  <data name="TopicPlayText" xml:space="preserve"><value>Le serpent dans le cercle, le démineur, les paires avec les icônes de votre dock et le solitaire pour la pause. Et aussi des dés et une roue pour décider vite. Le tout sans internet et sans publicité.</value></data>
+  <data name="Snake" xml:space="preserve"><value>Serpent dans le cercle</value></data>
+  <data name="SnakeHint" xml:space="preserve"><value>Flèches ou WASD, glissez à la souris ou au doigt. Espace met en pause.</value></data>
+  <data name="Mines" xml:space="preserve"><value>Démineur</value></data>
+  <data name="MinesHint" xml:space="preserve"><value>Un clic découvre, un clic droit pose un drapeau. Cliquer sur un chiffre ouvre le reste si les drapeaux sont bons. Touches : flèches, Espace, F.</value></data>
+  <data name="MinesLeft" xml:space="preserve"><value>{0} mines restantes</value></data>
+  <data name="Pairs" xml:space="preserve"><value>Trouver les paires</value></data>
+  <data name="PairsHint" xml:space="preserve"><value>Découvrez deux icônes identiques. Les images viennent de votre dock.</value></data>
+  <data name="PairsTries" xml:space="preserve"><value>{0} essais</value></data>
+  <data name="Solitaire" xml:space="preserve"><value>Solitaire</value></data>
+  <data name="SolitaireHint" xml:space="preserve"><value>Faites glisser les cartes ; un double-clic en range une. Espace ou un clic sur la pioche retourne la suivante.</value></data>
+  <data name="SolitaireMoves" xml:space="preserve"><value>{0} coups</value></data>
+  <data name="PlayStart" xml:space="preserve"><value>Un clic ou une flèche pour commencer</value></data>
+  <data name="PlayOver" xml:space="preserve"><value>Terminé. Encore une fois ?</value></data>
+  <data name="PlayWon" xml:space="preserve"><value>Gagné !</value></data>
+  <data name="PlayRecord" xml:space="preserve"><value>Nouveau record : {0}</value></data>
+  <data name="PlayBest" xml:space="preserve"><value>Record {0}</value></data>
+  <data name="PlayPoints" xml:space="preserve"><value>{0} points   ·   record {1}</value></data>
+  <data name="PlayNew" xml:space="preserve"><value>Nouvelle partie</value></data>
+  <data name="PlayUndo" xml:space="preserve"><value>Annuler le coup</value></data>
+  <data name="PlayEasy" xml:space="preserve"><value>Facile</value></data>
+  <data name="PlayMedium" xml:space="preserve"><value>Moyen</value></data>
+  <data name="PlayHard" xml:space="preserve"><value>Difficile</value></data>
+  <data name="Dice" xml:space="preserve"><value>Dés</value></data>
+  <data name="DiceCount" xml:space="preserve"><value>Nombre de dés</value></data>
+  <data name="DiceSides" xml:space="preserve"><value>{0} faces</value></data>
+  <data name="DiceRoll" xml:space="preserve"><value>Lancer</value></data>
+  <data name="LuckyWheel" xml:space="preserve"><value>Roue de la fortune</value></data>
+  <data name="WheelHint" xml:space="preserve"><value>Un nom ou une possibilité par ligne. Chaque ligne a la même chance.</value></data>
+  <data name="WheelNames" xml:space="preserve"><value>Entrées</value></data>
+  <data name="WheelStart" xml:space="preserve"><value>Oui,Non,Peut-être,Tourner encore</value></data>
+  <data name="WheelSpin" xml:space="preserve"><value>Tourner</value></data>
+  <data name="WheelDrop" xml:space="preserve"><value>Retirer le gagnant de la liste</value></data>
 </root>

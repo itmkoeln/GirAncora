@@ -177,7 +177,7 @@ function InsLog($name) {
 function Beenden { if (-not $prozess.HasExited) { Stop-Process $prozess; $prozess.WaitForExit() } }
 function DockNachVorn { [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 1; [Test.Maus]::Kuerzel([byte[]](0x11, 0x12, 0x20)); Start-Sleep 2; [Test.Maus]::Kuerzel([byte[]](0x11, 0x10, 0x46)); Start-Sleep 1 } # holen und Suche öffnen
 function Tippen($text) { [System.Windows.Forms.SendKeys]::SendWait($text); Start-Sleep 2 }
-function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.67</FeaturesSeen>$inhalt</LocalState>" -Encoding utf8 }
+function Lokal($inhalt) { New-Item -ItemType Directory -Force $lokal | Out-Null; Set-Content (Join-Path $lokal 'Local.xml') "<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.77</FeaturesSeen>$inhalt</LocalState>" -Encoding utf8 }
 
 # 1. Erststart mit Standardeinträgen in der Sprache von Windows
 Remove-Item $daten, $lokal -Recurse -Force -ErrorAction Ignore
@@ -192,7 +192,7 @@ Tippen '{ENTER}'; Start-Sleep 2; Pruefen 'start-0-tour'; InsLog 'start-0-tour'; 
 Pruefen 'start-0-funktionen'; InsLog 'start-0-funktionen'; Fenster (Text $windows 'TopicFirst') | Out-Null; 1..19 | ForEach-Object { [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep -Milliseconds 700 }; Start-Sleep 2
 if ((Get-Content (Join-Path $daten 'GirAncora.xml') -Raw) -notmatch '<FeaturesOff>[^<]*Safety') { Mangel 'Das Dock startet beim ersten Mal nicht schlank.' }
 $antworten = Get-Content (Join-Path $lokal 'Local.xml') -Raw
-if ($antworten -notmatch '<FeaturesSeen>1.67' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
+if ($antworten -notmatch '<FeaturesSeen>1.77' -or $antworten -notmatch '<TourSeen>1.12' -or $antworten -notmatch '<SetupDone>true' -or $antworten -notmatch '<CheckUpdates>false') { throw "Einrichtung nicht wie erwartet gespeichert: $antworten" }
 $sicherung = [regex]::Match($antworten, '<BackupFolder>(.+?)</BackupFolder>').Groups[1].Value
 if (-not (Get-ChildItem $sicherung -Filter '*.girancora' -ErrorAction Ignore)) { throw "Keine Sicherung in '$sicherung'." }
 Write-Host "Einrichtung geprüft, Sicherung in $sicherung"
@@ -525,7 +525,7 @@ Get-Process charmap, msinfo32 -ErrorAction Ignore | Stop-Process -Force; Beenden
 # Profile: eigener Ordner, Wechsel von selbst und zurück, Timer zieht mit um
 $pdaten = Join-Path $lokal 'Profiles'; Remove-Item $merker, $pdaten, (Join-Path $lokal 'Profiles.xml*') -Recurse -Force -ErrorAction Ignore
 New-Item -ItemType Directory -Force (Join-Path $pdaten 'privat1\Local'), (Join-Path $pdaten 'privat1\Data') | Out-Null
-$fertig = '<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.67</FeaturesSeen></LocalState>'
+$fertig = '<LocalState><SetupDone>true</SetupDone><TourSeen>1.12</TourSeen><FeaturesSeen>1.77</FeaturesSeen></LocalState>'
 Set-Content (Join-Path $pdaten 'privat1\Local\Local.xml') $fertig -Encoding utf8
 Set-Content (Join-Path $pdaten 'privat1\Data\GirAncora.xml') '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Nur privat"><Target>Notes</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
 Set-Content (Join-Path $lokal 'Profiles.xml') "<Profiles Active=`"`"><Profile Id=`"`" Name=`"Arbeit`" /><Profile Id=`"privat1`" Name=`"Privat`"><When Kind=`"FileExists`" Value=`"$merker`" /></Profile></Profiles>" -Encoding utf8
@@ -1292,6 +1292,18 @@ Dockklick -100 0; Start-Sleep 2; Bild 'pflege-2-augen'; InsLog 'pflege-2-augen';
 Dockklick 0 -100; [System.Windows.Forms.SendKeys]::SendWait('{TAB}{TAB} '); Start-Sleep 3; Bild 'pflege-3-uhr'; [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 2; Bild 'pflege-4-danach'
 Beenden
 
+# Spiele, Würfel, Glücksrad
+foreach ($satz in @(@('Snake', 'Mines', 'Pairs', 'Solitaire'), @('Dice', 'LuckyWheel', 'TalkClock', 'Subnet'))) {
+  Lokal ''; Set-Content $datei "<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind=`"Group`" Name=`"Dock`"><Children>$(($satz | ForEach-Object { "<DockItem Kind=`"System`" Name=`"$_`"><Target>$_</Target></DockItem>" }) -join '')</Children></Root></GirAncora>" -Encoding utf8
+  Starten; Hier | Out-Null
+  $orte = @(@(0, -100), @(100, 0), @(0, 100), @(-100, 0))
+  for ($i = 0; $i -lt 4; $i++) {
+    Dockklick $orte[$i][0] $orte[$i][1]; if ($satz[$i] -eq 'Snake') { [System.Windows.Forms.SendKeys]::SendWait('{UP}'); Start-Sleep -Milliseconds 700 }
+    Bild "spiel-$($satz[$i])"; InsLog "spiel-$($satz[$i])"; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' $satz[$i])) -eq [IntPtr]::Zero) { Mangel "$($satz[$i]) geht nicht auf." }; Zu
+  }
+  Beenden
+}
+
 # Einstellungen: Übersicht und Vorschau am Dock
 Form '<Design>Flat</Design><IconSize>70</IconSize>'; Menue 5; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'SettingsTitle')))
 Klick (Knopf $w (Text 'de' 'PageOverview')); Start-Sleep 1; Pruefen 'uebersicht-1'; InsLog 'uebersicht-1'
@@ -1445,7 +1457,7 @@ Hier | Out-Null; Druecken 'Extensions'; Start-Sleep 2; $n = Hier; Write-Host "Er
 Beenden; Remove-Item $ext -Recurse -Force
 
 # Tour nach dem Update: Themen, Gruppe ins Dock legen
-Lokal ''; (Get-Content (Join-Path $lokal 'Local.xml') -Raw).Replace('<FeaturesSeen>1.67', '<FeaturesSeen>1.35') | Set-Content (Join-Path $lokal 'Local.xml') -Encoding utf8
+Lokal ''; (Get-Content (Join-Path $lokal 'Local.xml') -Raw).Replace('<FeaturesSeen>1.77', '<FeaturesSeen>1.35') | Set-Content (Join-Path $lokal 'Local.xml') -Encoding utf8
 Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Name="Zeichen"><Target>charmap.exe</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
 Starten; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'TopicTour'))); Bild 'themen-1'; InsLog 'themen-1'
 foreach ($i in 1..3) { Klick (Knopf $w (Text 'de' 'TourNext')); Start-Sleep 1 }

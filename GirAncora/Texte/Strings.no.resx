@@ -2379,4 +2379,39 @@
   <data name="CleanHint" xml:space="preserve"><value>Skjermen blir svart, og taster og mus virker ikke så lenge. Deretter fortsetter alt av seg selv; Ctrl+Alt+Del virker alltid.</value></data>
   <data name="CleanWait" xml:space="preserve"><value>Rengjør nå. Taster og mus er låst, Ctrl+Alt+Del virker alltid.</value></data>
   <data name="CleanFailed" xml:space="preserve"><value>Windows tillater ikke å låse inndata.</value></data>
+  <data name="FeaturePlay" xml:space="preserve"><value>Spill, terninger og lykkehjul</value></data>
+  <data name="TopicPlay" xml:space="preserve"><value>Spill</value></data>
+  <data name="TopicPlayText" xml:space="preserve"><value>Slange i sirkelen, minefelt, finn par med dockikonene dine og kabal til pausen. I tillegg terninger og et lykkehjul for raske valg. Alt uten internett og reklame.</value></data>
+  <data name="Snake" xml:space="preserve"><value>Slange i sirkel</value></data>
+  <data name="SnakeHint" xml:space="preserve"><value>Piltaster eller WASD, sveip med mus eller finger. Mellomrom pauser.</value></data>
+  <data name="Mines" xml:space="preserve"><value>Minefelt</value></data>
+  <data name="MinesHint" xml:space="preserve"><value>Klikk åpner, høyreklikk setter et flagg. Klikk på et tall åpner resten hvis flaggene stemmer. Taster: piler, mellomrom, F.</value></data>
+  <data name="MinesLeft" xml:space="preserve"><value>{0} miner igjen</value></data>
+  <data name="Pairs" xml:space="preserve"><value>Finn par</value></data>
+  <data name="PairsHint" xml:space="preserve"><value>Snu to like ikoner. Bildene kommer fra docken din.</value></data>
+  <data name="PairsTries" xml:space="preserve"><value>{0} forsøk</value></data>
+  <data name="Solitaire" xml:space="preserve"><value>Kabal</value></data>
+  <data name="SolitaireHint" xml:space="preserve"><value>Dra kort; dobbeltklikk legger bort et kort. Mellomrom eller klikk på bunken snur neste.</value></data>
+  <data name="SolitaireMoves" xml:space="preserve"><value>{0} trekk</value></data>
+  <data name="PlayStart" xml:space="preserve"><value>Klikk eller piltast starter</value></data>
+  <data name="PlayOver" xml:space="preserve"><value>Over. En gang til?</value></data>
+  <data name="PlayWon" xml:space="preserve"><value>Klart det!</value></data>
+  <data name="PlayRecord" xml:space="preserve"><value>Ny rekord: {0}</value></data>
+  <data name="PlayBest" xml:space="preserve"><value>Beste {0}</value></data>
+  <data name="PlayPoints" xml:space="preserve"><value>{0} poeng   ·   beste {1}</value></data>
+  <data name="PlayNew" xml:space="preserve"><value>Nytt spill</value></data>
+  <data name="PlayUndo" xml:space="preserve"><value>Angre</value></data>
+  <data name="PlayEasy" xml:space="preserve"><value>Lett</value></data>
+  <data name="PlayMedium" xml:space="preserve"><value>Middels</value></data>
+  <data name="PlayHard" xml:space="preserve"><value>Vanskelig</value></data>
+  <data name="Dice" xml:space="preserve"><value>Terninger</value></data>
+  <data name="DiceCount" xml:space="preserve"><value>Antall terninger</value></data>
+  <data name="DiceSides" xml:space="preserve"><value>{0} sider</value></data>
+  <data name="DiceRoll" xml:space="preserve"><value>Kast</value></data>
+  <data name="LuckyWheel" xml:space="preserve"><value>Lykkehjul</value></data>
+  <data name="WheelHint" xml:space="preserve"><value>Ett navn eller alternativ per linje. Hver linje har samme sjanse.</value></data>
+  <data name="WheelNames" xml:space="preserve"><value>Oppføringer</value></data>
+  <data name="WheelStart" xml:space="preserve"><value>Ja,Nei,Kanskje,Snurr igjen</value></data>
+  <data name="WheelSpin" xml:space="preserve"><value>Snurr</value></data>
+  <data name="WheelDrop" xml:space="preserve"><value>Fjern vinneren fra listen</value></data>
 </root>

@@ -2379,4 +2379,39 @@
   <data name="CleanHint" xml:space="preserve"><value>Екран стає чорним, клавіші й миша цей час не діють. Потім усе триває саме; Ctrl+Alt+Del працює завжди.</value></data>
   <data name="CleanWait" xml:space="preserve"><value>Чистьте зараз. Клавіші й мишу заблоковано, Ctrl+Alt+Del працює завжди.</value></data>
   <data name="CleanFailed" xml:space="preserve"><value>Windows не дозволяє заблокувати введення.</value></data>
+  <data name="FeaturePlay" xml:space="preserve"><value>Ігри, кубики й колесо фортуни</value></data>
+  <data name="TopicPlay" xml:space="preserve"><value>Ігри</value></data>
+  <data name="TopicPlayText" xml:space="preserve"><value>Змійка в колі, сапер, пошук пар зі значками вашого дока та пасьянс для перерви. А ще кубики й колесо фортуни для швидких рішень. Усе без інтернету й реклами.</value></data>
+  <data name="Snake" xml:space="preserve"><value>Змійка в колі</value></data>
+  <data name="SnakeHint" xml:space="preserve"><value>Стрілки або WASD, гортайте мишею чи пальцем. Пробіл — пауза.</value></data>
+  <data name="Mines" xml:space="preserve"><value>Сапер</value></data>
+  <data name="MinesHint" xml:space="preserve"><value>Клацання відкриває, правою кнопкою — прапорець. Клацання по числу відкриває решту, якщо прапорці правильні. Клавіші: стрілки, пробіл, F.</value></data>
+  <data name="MinesLeft" xml:space="preserve"><value>Лишилося мін: {0}</value></data>
+  <data name="Pairs" xml:space="preserve"><value>Знайди пару</value></data>
+  <data name="PairsHint" xml:space="preserve"><value>Відкрийте два однакові значки. Зображення з вашого дока.</value></data>
+  <data name="PairsTries" xml:space="preserve"><value>Спроб: {0}</value></data>
+  <data name="Solitaire" xml:space="preserve"><value>Пасьянс</value></data>
+  <data name="SolitaireHint" xml:space="preserve"><value>Перетягуйте карти; подвійне клацання відкладає карту. Пробіл або клацання по колоді відкриває наступну.</value></data>
+  <data name="SolitaireMoves" xml:space="preserve"><value>Ходів: {0}</value></data>
+  <data name="PlayStart" xml:space="preserve"><value>Клацніть або натисніть стрілку</value></data>
+  <data name="PlayOver" xml:space="preserve"><value>Кінець. Ще раз?</value></data>
+  <data name="PlayWon" xml:space="preserve"><value>Вийшло!</value></data>
+  <data name="PlayRecord" xml:space="preserve"><value>Новий рекорд: {0}</value></data>
+  <data name="PlayBest" xml:space="preserve"><value>Рекорд {0}</value></data>
+  <data name="PlayPoints" xml:space="preserve"><value>Очки: {0}   ·   рекорд {1}</value></data>
+  <data name="PlayNew" xml:space="preserve"><value>Нова гра</value></data>
+  <data name="PlayUndo" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="PlayEasy" xml:space="preserve"><value>Легко</value></data>
+  <data name="PlayMedium" xml:space="preserve"><value>Середньо</value></data>
+  <data name="PlayHard" xml:space="preserve"><value>Складно</value></data>
+  <data name="Dice" xml:space="preserve"><value>Кубики</value></data>
+  <data name="DiceCount" xml:space="preserve"><value>Кількість кубиків</value></data>
+  <data name="DiceSides" xml:space="preserve"><value>{0} граней</value></data>
+  <data name="DiceRoll" xml:space="preserve"><value>Кинути</value></data>
+  <data name="LuckyWheel" xml:space="preserve"><value>Колесо фортуни</value></data>
+  <data name="WheelHint" xml:space="preserve"><value>Одне ім’я або варіант у рядку. Кожен рядок має однаковий шанс.</value></data>
+  <data name="WheelNames" xml:space="preserve"><value>Записи</value></data>
+  <data name="WheelStart" xml:space="preserve"><value>Так,Ні,Можливо,Крутити ще</value></data>
+  <data name="WheelSpin" xml:space="preserve"><value>Крутити</value></data>
+  <data name="WheelDrop" xml:space="preserve"><value>Прибрати переможця зі списку</value></data>
 </root>

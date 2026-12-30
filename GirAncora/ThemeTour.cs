@@ -96,6 +96,7 @@ namespace GirAncora
                 New(Features.Tech, L.T("TopicTech"), L.T("TopicTechText")),
                 New(Features.Safety, L.T("TopicSafety"), L.T("TopicSafetyText")),
                 New(Features.Places, L.T("TopicPlaces"), L.T("TopicPlacesText")),
+                New(Features.Play, L.T("TopicPlay"), L.T("TopicPlayText")),
                 new Step { Fresh = true, Title = L.T("TopicMini"), Text = L.T("TopicMiniText"), Icons = new[] { Helpers.Timer, Helpers.Notes, Helpers.Tasks, "QrCode" }, OnText = L.T("TopicMiniOn"), Read = () => MiniDock.Wanted, Write = on => MiniDock.Turn(s, on ? EdgeMode.Right : EdgeMode.Off) },
                 new Step { Fresh = true, Title = L.T("TopicFlow"), Text = L.T("TopicFlowText") },
                 Profiles.Offered ? new Step { Fresh = true, Title = L.T("TopicProfiles"), Text = L.T("TopicProfilesText") } : null,

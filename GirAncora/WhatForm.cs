@@ -112,7 +112,7 @@ namespace GirAncora
                 [Features.Tools] = New(Features.Tools, L.T("TopicTools"), L.T("TopicToolsText")), [Features.Sound] = New(Features.Sound, L.T("TopicSound"), L.T("TopicSoundText")), [Features.Day] = New(Features.Day, L.T("TopicDay"), L.T("TopicDayText")),
                 [Features.Rings] = New(Features.Rings, L.T("TopicRings"), L.T("TopicRingsText")), [Features.Media] = New(Features.Media, L.T("TopicMedia"), L.T("TopicMediaText")), [Features.Desk] = New(Features.Desk, L.T("TopicDesk"), L.T("TopicDeskText")),
                 [Features.Present] = New(Features.Present, L.T("TopicPresent"), L.T("TopicPresentText")), [Features.Tech] = New(Features.Tech, L.T("TopicTech"), L.T("TopicTechText")), [Features.Safety] = New(Features.Safety, L.T("TopicSafety"), L.T("TopicSafetyText")),
-                [Features.Places] = New(Features.Places, L.T("TopicPlaces"), L.T("TopicPlacesText"))
+                [Features.Places] = New(Features.Places, L.T("TopicPlaces"), L.T("TopicPlacesText")), [Features.Play] = New(Features.Play, L.T("TopicPlay"), L.T("TopicPlayText"))
             };
             by[Features.Desktops] = by[Features.Sound];
             Topic system = New(null, L.T("SystemTitle"), null);

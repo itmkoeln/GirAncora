@@ -220,6 +220,8 @@ The **Switches** ring has **Travel mode (saves power)**, **Save below 20% batter
 
 **Presentation clock** shows the remaining time small while you present and turns yellow and red; when sharing the screen only you see it. **Big clock** fills a monitor with the time, date and next appointment. **Test speakers and camera** plays a tone left and right and shows the camera picture. **Easy on the eyes** brings a night light with its own strength and, if you like, reminds you of an eye break every 20 minutes. **Clean keyboard and mouse** turns the screen black and locks the input for 30 seconds to two minutes.
 
+For a break: **Snake in a circle**, **Minefield**, **Find pairs** with the icons from your dock and **Solitaire**. **Dice** rolls up to six dice with 4 to 100 sides, **Lucky wheel** decides between your suggestions, each with the same chance. Best results stay on your PC. Companies can turn the area off by policy.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

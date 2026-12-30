@@ -2379,4 +2379,39 @@
   <data name="CleanHint" xml:space="preserve"><value>Het scherm wordt zwart en toetsen en muis doen zolang niets. Daarna gaat alles vanzelf verder; Ctrl+Alt+Del werkt altijd.</value></data>
   <data name="CleanWait" xml:space="preserve"><value>Nu schoonmaken. Toetsen en muis zijn vergrendeld, Ctrl+Alt+Del werkt altijd.</value></data>
   <data name="CleanFailed" xml:space="preserve"><value>Windows staat het vergrendelen van de invoer niet toe.</value></data>
+  <data name="FeaturePlay" xml:space="preserve"><value>Spelletjes, dobbelstenen en rad</value></data>
+  <data name="TopicPlay" xml:space="preserve"><value>Spelletjes</value></data>
+  <data name="TopicPlayText" xml:space="preserve"><value>Slang in een cirkel, mijnenveld, paren zoeken met je dockpictogrammen en patience voor de pauze. Plus dobbelstenen en een rad voor snelle beslissingen. Alles zonder internet en reclame.</value></data>
+  <data name="Snake" xml:space="preserve"><value>Slang in de cirkel</value></data>
+  <data name="SnakeHint" xml:space="preserve"><value>Pijltoetsen of WASD, vegen met muis of vinger. Spatie pauzeert.</value></data>
+  <data name="Mines" xml:space="preserve"><value>Mijnenveld</value></data>
+  <data name="MinesHint" xml:space="preserve"><value>Klik opent, rechtsklik zet een vlag. Klik op een getal opent de rest als de vlaggen kloppen. Toetsen: pijlen, spatie, F.</value></data>
+  <data name="MinesLeft" xml:space="preserve"><value>Nog {0} mijnen</value></data>
+  <data name="Pairs" xml:space="preserve"><value>Paren zoeken</value></data>
+  <data name="PairsHint" xml:space="preserve"><value>Draai twee gelijke pictogrammen om. De plaatjes komen uit je dock.</value></data>
+  <data name="PairsTries" xml:space="preserve"><value>{0} pogingen</value></data>
+  <data name="Solitaire" xml:space="preserve"><value>Patience</value></data>
+  <data name="SolitaireHint" xml:space="preserve"><value>Sleep kaarten; dubbelklik legt een kaart weg. Spatie of klik op de stapel draait de volgende om.</value></data>
+  <data name="SolitaireMoves" xml:space="preserve"><value>{0} zetten</value></data>
+  <data name="PlayStart" xml:space="preserve"><value>Klik of pijltoets start</value></data>
+  <data name="PlayOver" xml:space="preserve"><value>Voorbij. Nog een keer?</value></data>
+  <data name="PlayWon" xml:space="preserve"><value>Gelukt!</value></data>
+  <data name="PlayRecord" xml:space="preserve"><value>Nieuw record: {0}</value></data>
+  <data name="PlayBest" xml:space="preserve"><value>Record {0}</value></data>
+  <data name="PlayPoints" xml:space="preserve"><value>{0} punten   ·   record {1}</value></data>
+  <data name="PlayNew" xml:space="preserve"><value>Nieuw spel</value></data>
+  <data name="PlayUndo" xml:space="preserve"><value>Terugnemen</value></data>
+  <data name="PlayEasy" xml:space="preserve"><value>Makkelijk</value></data>
+  <data name="PlayMedium" xml:space="preserve"><value>Gemiddeld</value></data>
+  <data name="PlayHard" xml:space="preserve"><value>Moeilijk</value></data>
+  <data name="Dice" xml:space="preserve"><value>Dobbelstenen</value></data>
+  <data name="DiceCount" xml:space="preserve"><value>Aantal dobbelstenen</value></data>
+  <data name="DiceSides" xml:space="preserve"><value>{0} kanten</value></data>
+  <data name="DiceRoll" xml:space="preserve"><value>Gooien</value></data>
+  <data name="LuckyWheel" xml:space="preserve"><value>Rad van fortuin</value></data>
+  <data name="WheelHint" xml:space="preserve"><value>Eén naam of mogelijkheid per regel. Elke regel heeft dezelfde kans.</value></data>
+  <data name="WheelNames" xml:space="preserve"><value>Items</value></data>
+  <data name="WheelStart" xml:space="preserve"><value>Ja,Nee,Misschien,Nog eens draaien</value></data>
+  <data name="WheelSpin" xml:space="preserve"><value>Draaien</value></data>
+  <data name="WheelDrop" xml:space="preserve"><value>Winnaar uit de lijst halen</value></data>
 </root>

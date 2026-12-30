@@ -220,6 +220,8 @@ Nell’anello **Interruttori** ci sono **Modalità viaggio (risparmia energia)**
 
 **Orologio per presentazioni** mostra in piccolo il tempo rimasto mentre presenti e diventa giallo e rosso; condividendo lo schermo lo vedi solo tu. **Orologio grande** riempie un monitor con ora, data e prossimo appuntamento. **Prova altoparlanti e fotocamera** suona a sinistra e a destra e mostra l’immagine della fotocamera. **Riposa gli occhi** offre una luce notturna regolabile e, se vuoi, ricorda una pausa per gli occhi ogni 20 minuti. **Pulisci tastiera e mouse** rende nero lo schermo e blocca l’input da 30 secondi a due minuti.
 
+Per la pausa: **Serpente nel cerchio**, **Campo minato**, **Trova le coppie** con le icone del tuo dock e **Solitario**. **Dadi** lancia fino a sei dadi da 4 a 100 facce, **Ruota della fortuna** decide tra le tue proposte, tutte con la stessa probabilità. I record restano sul tuo PC. Le aziende possono disattivare l’area con un criterio.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

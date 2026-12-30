@@ -2379,4 +2379,39 @@
   <data name="CleanHint" xml:space="preserve"><value>Ekran kararır, bu sürede tuşlar ve fare etkisizdir. Sonra her şey kendiliğinden sürer; Ctrl+Alt+Del her zaman çalışır.</value></data>
   <data name="CleanWait" xml:space="preserve"><value>Şimdi temizleyin. Tuşlar ve fare kilitli, Ctrl+Alt+Del her zaman çalışır.</value></data>
   <data name="CleanFailed" xml:space="preserve"><value>Windows girişin kilitlenmesine izin vermiyor.</value></data>
+  <data name="FeaturePlay" xml:space="preserve"><value>Oyunlar, zar ve çark</value></data>
+  <data name="TopicPlay" xml:space="preserve"><value>Oyunlar</value></data>
+  <data name="TopicPlayText" xml:space="preserve"><value>Çemberde yılan, mayın tarlası, dock simgelerinizle eş bulma ve molada solitaire. Ayrıca hızlı kararlar için zar ve çark. Hepsi internetsiz ve reklamsız.</value></data>
+  <data name="Snake" xml:space="preserve"><value>Çemberde yılan</value></data>
+  <data name="SnakeHint" xml:space="preserve"><value>Ok tuşları ya da WASD, fare ya da parmakla kaydırın. Boşluk duraklatır.</value></data>
+  <data name="Mines" xml:space="preserve"><value>Mayın tarlası</value></data>
+  <data name="MinesHint" xml:space="preserve"><value>Tıklama açar, sağ tık bayrak koyar. Bayraklar tamamsa sayıya tıklamak kalanı açar. Tuşlar: oklar, boşluk, F.</value></data>
+  <data name="MinesLeft" xml:space="preserve"><value>{0} mayın kaldı</value></data>
+  <data name="Pairs" xml:space="preserve"><value>Eşleri bul</value></data>
+  <data name="PairsHint" xml:space="preserve"><value>Aynı iki simgeyi açın. Resimler dock’unuzdan gelir.</value></data>
+  <data name="PairsTries" xml:space="preserve"><value>{0} deneme</value></data>
+  <data name="Solitaire" xml:space="preserve"><value>Solitaire</value></data>
+  <data name="SolitaireHint" xml:space="preserve"><value>Kartları sürükleyin; çift tıklama kartı kaldırır. Boşluk ya da desteye tıklama sıradakini açar.</value></data>
+  <data name="SolitaireMoves" xml:space="preserve"><value>{0} hamle</value></data>
+  <data name="PlayStart" xml:space="preserve"><value>Başlamak için tıkla ya da ok tuşu</value></data>
+  <data name="PlayOver" xml:space="preserve"><value>Bitti. Bir daha?</value></data>
+  <data name="PlayWon" xml:space="preserve"><value>Başardın!</value></data>
+  <data name="PlayRecord" xml:space="preserve"><value>Yeni rekor: {0}</value></data>
+  <data name="PlayBest" xml:space="preserve"><value>Rekor {0}</value></data>
+  <data name="PlayPoints" xml:space="preserve"><value>{0} puan   ·   rekor {1}</value></data>
+  <data name="PlayNew" xml:space="preserve"><value>Yeni oyun</value></data>
+  <data name="PlayUndo" xml:space="preserve"><value>Geri al</value></data>
+  <data name="PlayEasy" xml:space="preserve"><value>Kolay</value></data>
+  <data name="PlayMedium" xml:space="preserve"><value>Orta</value></data>
+  <data name="PlayHard" xml:space="preserve"><value>Zor</value></data>
+  <data name="Dice" xml:space="preserve"><value>Zar</value></data>
+  <data name="DiceCount" xml:space="preserve"><value>Zar sayısı</value></data>
+  <data name="DiceSides" xml:space="preserve"><value>{0} yüzlü</value></data>
+  <data name="DiceRoll" xml:space="preserve"><value>At</value></data>
+  <data name="LuckyWheel" xml:space="preserve"><value>Şans çarkı</value></data>
+  <data name="WheelHint" xml:space="preserve"><value>Her satıra bir ad ya da seçenek. Her satırın şansı eşittir.</value></data>
+  <data name="WheelNames" xml:space="preserve"><value>Girdiler</value></data>
+  <data name="WheelStart" xml:space="preserve"><value>Evet,Hayır,Belki,Bir daha çevir</value></data>
+  <data name="WheelSpin" xml:space="preserve"><value>Çevir</value></data>
+  <data name="WheelDrop" xml:space="preserve"><value>Kazananı listeden çıkar</value></data>
 </root>

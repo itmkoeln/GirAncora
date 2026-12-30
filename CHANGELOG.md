@@ -2,6 +2,11 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.77.0 (2026-12-31, intern)
+
+- Neu: Spiele für die Pause: Schlange im Kreis, Minenfeld, Paare finden mit deinen Dock-Symbolen, Solitär / New: games for a break: snake in a circle, minefield, finding pairs with your dock icons, solitaire
+- Neu: Würfel und Glücksrad / New: dice and lucky wheel
+
 ## 1.76.0 (2026-12-31, intern)
 
 - Neu: Uhr für Vorträge, die nur du siehst / New: presentation clock that only you see

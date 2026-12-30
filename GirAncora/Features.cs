@@ -10,12 +10,12 @@ namespace GirAncora
     internal static class Features
     {
         /// <summary>Erhöhen, wenn etwas dazukommt, nach dem gefragt werden soll.</summary>
-        public const string Edition = "1.67";
-        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Rings = "Rings", Sound = "Sound", Desktops = "VirtualDesktops", Tech = "Tech", Tools = "Tools", Day = "Day", Present = "Present", Media = "Media", Safety = "Safety", Places = "Places", Desk = "Desk", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood", FileTools = "FileTools";
-        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, FileTools, Rings, Sound, Desktops, Tech, Tools, Day, Present, Media, Safety, Places, Desk, Recent };
+        public const string Edition = "1.77";
+        public const string Drives = Policy.Drives, Servers = "Servers", Layouts = "Layouts", Weather = Policy.Weather, Calendar = Policy.Calendar, Tasks = Policy.Tasks, Helpers = "Helpers", Recent = "RecentFiles", Rings = "Rings", Sound = "Sound", Desktops = "VirtualDesktops", Tech = "Tech", Tools = "Tools", Day = "Day", Present = "Present", Media = "Media", Play = "Play", Safety = "Safety", Places = "Places", Desk = "Desk", Displays = "Displays", Focus = "Focus", Monitors = "MonitorTools", Mood = "Mood", FileTools = "FileTools";
+        public static readonly string[] All = { Drives, Servers, Layouts, Weather, Calendar, Tasks, Helpers, Displays, Focus, Monitors, Mood, FileTools, Rings, Sound, Desktops, Tech, Tools, Day, Present, Media, Safety, Places, Desk, Play, Recent };
 
         /// <summary>Beim ersten Start aus und in der Tour nach Themen einzeln einschaltbar.</summary>
-        public static readonly string[] Optional = { Sound, Desktops, Tools, Day, Rings, Media, Desk, Present, Tech, Safety, Places };
+        public static readonly string[] Optional = { Sound, Desktops, Tools, Day, Rings, Media, Desk, Present, Tech, Safety, Places, Play };
 
         private static readonly Settings None = new Settings();
         /// <summary>Gesetzt von TrayApp.</summary>
@@ -53,6 +53,7 @@ namespace GirAncora
                 case Desk: return L.T("FeatureDesk");
                 case Places: return L.T("FeaturePlaces");
                 case Safety: return L.T("FeatureSafety");
+                case Play: return L.T("FeaturePlay");
                 case Media: return L.T("FeatureMedia");
                 case Present: return L.T("FeaturePresent");
                 case Day: return L.T("FeatureDay");

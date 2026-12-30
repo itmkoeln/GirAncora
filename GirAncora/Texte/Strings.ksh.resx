@@ -2379,4 +2379,39 @@
   <data name="CleanHint" xml:space="preserve"><value>Dä Beldscherm weed schwatz, Taste un Muus dun esu lang nix. Dohnoh jeiht alles vun allein wigger; Strg+Alt+Entf jeiht immer.</value></data>
   <data name="CleanWait" xml:space="preserve"><value>Jetz putze. Taste un Muus sin jesperrt, Strg+Alt+Entf jeiht immer.</value></data>
   <data name="CleanFailed" xml:space="preserve"><value>Windows lööt dat Sperre nit zo.</value></data>
+  <data name="FeaturePlay" xml:space="preserve"><value>Spillcher, Wörfele un Jlöcksradd</value></data>
+  <data name="TopicPlay" xml:space="preserve"><value>Spillcher</value></data>
+  <data name="TopicPlayText" xml:space="preserve"><value>De Schlang em Kreis, Minefeld, Pärcher finge met dinge Dock-Zeiche un Solitär för de Paus. Dozo Wörfele un e Jlöcksradd för flöcke Entscheidunge. Alles ohne Internet un ohne Reklame.</value></data>
+  <data name="Snake" xml:space="preserve"><value>Schlang em Kreis</value></data>
+  <data name="SnakeHint" xml:space="preserve"><value>Pieltaste udder WASD, met Muus un Finger wische. De Leertast hält aan.</value></data>
+  <data name="Mines" xml:space="preserve"><value>Minefeld</value></data>
+  <data name="MinesHint" xml:space="preserve"><value>Klick deck op, Räächsklick setz en Fahn. Klick op en Zahl määt dä Ress op, wann de Fahne stemme. Taste: Piele, Leertast, F.</value></data>
+  <data name="MinesLeft" xml:space="preserve"><value>{0} Mine üvverich</value></data>
+  <data name="Pairs" xml:space="preserve"><value>Pärcher finge</value></data>
+  <data name="PairsHint" xml:space="preserve"><value>Deck zwei jliche Zeiche op. De Belder kumme us dingem Dock.</value></data>
+  <data name="PairsTries" xml:space="preserve"><value>{0} Versöke</value></data>
+  <data name="Solitaire" xml:space="preserve"><value>Solitär</value></data>
+  <data name="SolitaireHint" xml:space="preserve"><value>Kaate trecke; Doppelklick läät en Kaat av. Leertast udder Klick op dä Stapel deck de nöchste op.</value></data>
+  <data name="SolitaireMoves" xml:space="preserve"><value>{0} Zöch</value></data>
+  <data name="PlayStart" xml:space="preserve"><value>Klick udder Pieltast fängk aan</value></data>
+  <data name="PlayOver" xml:space="preserve"><value>Vörbei. Noch ens?</value></data>
+  <data name="PlayWon" xml:space="preserve"><value>Jeschaff!</value></data>
+  <data name="PlayRecord" xml:space="preserve"><value>Neue Bestwäät: {0}</value></data>
+  <data name="PlayBest" xml:space="preserve"><value>Bestwäät {0}</value></data>
+  <data name="PlayPoints" xml:space="preserve"><value>{0} Punkte   ·   Bestwäät {1}</value></data>
+  <data name="PlayNew" xml:space="preserve"><value>Neu Spill</value></data>
+  <data name="PlayUndo" xml:space="preserve"><value>Zoröcknemme</value></data>
+  <data name="PlayEasy" xml:space="preserve"><value>Leech</value></data>
+  <data name="PlayMedium" xml:space="preserve"><value>Meddel</value></data>
+  <data name="PlayHard" xml:space="preserve"><value>Schwer</value></data>
+  <data name="Dice" xml:space="preserve"><value>Wörfele</value></data>
+  <data name="DiceCount" xml:space="preserve"><value>Zahl vun de Wörfele</value></data>
+  <data name="DiceSides" xml:space="preserve"><value>{0} Sigge</value></data>
+  <data name="DiceRoll" xml:space="preserve"><value>Wörfele</value></data>
+  <data name="LuckyWheel" xml:space="preserve"><value>Jlöcksradd</value></data>
+  <data name="WheelHint" xml:space="preserve"><value>Ene Name udder en Müjjelichkeit je Reih. Jede Reih hät deselve Ussich.</value></data>
+  <data name="WheelNames" xml:space="preserve"><value>Endräch</value></data>
+  <data name="WheelStart" xml:space="preserve"><value>Jo,Nä,Vielleich,Noch ens drihe</value></data>
+  <data name="WheelSpin" xml:space="preserve"><value>Drihe</value></data>
+  <data name="WheelDrop" xml:space="preserve"><value>Jewenner us dä Less nemme</value></data>
 </root>
