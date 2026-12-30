@@ -264,7 +264,7 @@ Altri design mostrano luoghi (Colonia, Amburgo, Berlino, Monaco, Francoforte, Lo
 
 Nelle **Impostazioni** la pagina **Panoramica** sta in cima: i preferiti, le impostazioni cambiate per ultime e tutto ciò che è diverso dal predefinito. Con il clic destro aggiungi un’impostazione ai preferiti o ripristini solo quella. Con **Anteprima sul dock** confronti prima e dopo, prima di premere OK.
 
-Nella galleria, con **Nuovo design** crei il tuo: prendi un design esistente come modello e cambia colori, bordo, riflesso e forma delle icone (cerchio, arrotondata, quadrata). Il dock mostra subito ogni modifica. I design personali si condividono come file `.girdesign`, che contiene solo nome, numeri e colori.
+Nella galleria, con **Nuovo design** crei il tuo: prendi un design esistente come modello e cambia colori, bordo, riflesso e forma delle icone (cerchio, arrotondata, quadrata). Il dock mostra subito ogni modifica. I design personali si condividono come file `.girdesign`, che contiene solo nome, numeri e colori. Con **Proponi** proponi il tuo design per [girancora.itm.ovh](https://girancora.itm.ovh/en/designs); compare lì dopo l’approvazione e altri possono scaricarlo.
 
 In **Impostazioni > Aspetto > Atmosfera** il dock cambia design di notte (dopo il tramonto, a orari fissi o insieme a Windows) e, se vuoi, anche lo sfondo di ogni monitor. Lì attivi anche suoni discreti e decorazioni per stagioni e ricorrenze come Carnevale, Pasqua, Halloween o Natale. Di norma è tutto disattivato.
 
@@ -291,6 +291,8 @@ L’anello **GitHub** interroga solo i progetti che indichi e solo quando lo apr
 All’apertura **Velocità Internet** contatta GitHub, **Pollini (Germania)** e **Radar pioggia (Germania)** il servizio meteo tedesco, **Tassi di cambio** la Banca centrale europea e **Meteo di altri luoghi** MET Norway.
 
 La **radio Internet** carica la stazione scelta direttamente dal suo server; **FRITZ!Box**, **OBS Studio** e le **comunicazioni** vengono contattati solo all’indirizzo indicato. Pacchi, percorsi e ricerche web aprono solo una pagina nel browser. Le connessioni proprie mostrano ogni indirizzo contattato da GirAncora dall’avvio.
+
+**Proporre** un design personale invia, dopo il tuo clic, a girancora.itm.ovh: nome, colori e forme del design, una piccola immagine e, se lo inserisci, il tuo nome. Altrimenti GirAncora non contatta mai questo sito.
 
 ## Per le aziende
 

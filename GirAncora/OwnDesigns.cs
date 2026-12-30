@@ -95,7 +95,7 @@ namespace GirAncora
             return d;
         }
 
-        private static string Text(OwnDesign d) { using (var w = new StringWriter()) { Xml.Save<OwnDesign>(w, d); return w.ToString(); } }
+        internal static string Text(OwnDesign d) { using (var w = new StringWriter()) { Xml.Save<OwnDesign>(w, d); return w.ToString(); } }
         public static void Write(string file, OwnDesign d) { File.WriteAllText(file, Text(d), new UTF8Encoding(false)); }
 
         /// <summary>null, wenn es keine Design-Datei ist. Sie enthält nur Name, Zahlen und Farben, nichts Ausführbares.</summary>

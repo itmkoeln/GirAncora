@@ -1946,4 +1946,15 @@
   <data name="CaptureSaved" xml:space="preserve"><value>Gemt: {0}. Klik for at vise filen.</value></data>
   <data name="CaptureNoSound" xml:space="preserve"><value>Lyden kunne ikke optages.</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>Optagelsen mislykkedes.</value></data>
+  <data name="UploadButton" xml:space="preserve"><value>Indsend…</value></data>
+  <data name="UploadTitle" xml:space="preserve"><value>Foreslå et design på hjemmesiden</value></data>
+  <data name="UploadHint" xml:space="preserve"><value>Til girancora.itm.ovh sendes designets navn, farver og former, dette billede og navnet nedenfor. Dine ikoner, filer og indstillinger sendes ikke. Det vises først der efter godkendelse.</value></data>
+  <data name="UploadBy" xml:space="preserve"><value>Af (må være tomt, vises offentligt)</value></data>
+  <data name="UploadMine" xml:space="preserve"><value>Lavet af mig; det må offentliggøres og bruges af andre</value></data>
+  <data name="UploadSend" xml:space="preserve"><value>Indsend</value></data>
+  <data name="UploadSending" xml:space="preserve"><value>Sender …</value></data>
+  <data name="UploadDone" xml:space="preserve"><value>Tak! Designet er modtaget og bliver set igennem.</value></data>
+  <data name="UploadOffline" xml:space="preserve"><value>Hjemmesiden kan ikke nås lige nu. Intet blev indsendt; du kan gemme designet som fil og dele det.</value></data>
+  <data name="UploadTooMany" xml:space="preserve"><value>Der kom lige mange designs herfra. Prøv igen om en time.</value></data>
+  <data name="UploadTwice" xml:space="preserve"><value>Præcis dette design ligger der allerede.</value></data>
 </root>

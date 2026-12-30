@@ -1946,4 +1946,15 @@
   <data name="CaptureSaved" xml:space="preserve"><value>Saved: {0}. Click to show the file.</value></data>
   <data name="CaptureNoSound" xml:space="preserve"><value>The sound could not be recorded.</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>The recording did not work.</value></data>
+  <data name="UploadButton" xml:space="preserve"><value>Submit…</value></data>
+  <data name="UploadTitle" xml:space="preserve"><value>Suggest a design on the website</value></data>
+  <data name="UploadHint" xml:space="preserve"><value>The design’s name, its colours and shapes, this picture and the name below go to girancora.itm.ovh. Your icons, files and settings are not sent. It appears there only after approval.</value></data>
+  <data name="UploadBy" xml:space="preserve"><value>By (may stay empty, shown publicly)</value></data>
+  <data name="UploadMine" xml:space="preserve"><value>I made it; it may be published and used by others</value></data>
+  <data name="UploadSend" xml:space="preserve"><value>Submit</value></data>
+  <data name="UploadSending" xml:space="preserve"><value>Sending …</value></data>
+  <data name="UploadDone" xml:space="preserve"><value>Thank you! The design has arrived and will be reviewed.</value></data>
+  <data name="UploadOffline" xml:space="preserve"><value>The website cannot be reached right now. Nothing was submitted; with “Save…” you can pass the design on as a file.</value></data>
+  <data name="UploadTooMany" xml:space="preserve"><value>Many designs came from here just now. Please try again in an hour.</value></data>
+  <data name="UploadTwice" xml:space="preserve"><value>Exactly this design is already there.</value></data>
 </root>

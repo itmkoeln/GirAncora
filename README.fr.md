@@ -260,7 +260,7 @@ D’autres styles montrent des lieux (Cologne, Hambourg, Berlin, Munich, Francfo
 
 Dans les **Paramètres**, la page **Vue d’ensemble** se trouve tout en haut : vos favoris, les réglages modifiés en dernier et tout ce qui diffère de la valeur d’origine. Un clic droit ajoute un réglage aux favoris ou ne réinitialise que celui-ci. Avec **Voir sur le dock**, vous comparez avant et après, avant de cliquer sur OK.
 
-Dans la galerie, **Nouveau style** vous permet de créer le vôtre : prenez un style existant comme modèle et modifiez couleurs, bordure, reflet et forme des icônes (cercle, arrondi, carré). Le dock montre aussitôt chaque changement. Vos styles se partagent sous forme de fichier `.girdesign`, qui ne contient qu’un nom, des nombres et des couleurs.
+Dans la galerie, **Nouveau style** vous permet de créer le vôtre : prenez un style existant comme modèle et modifiez couleurs, bordure, reflet et forme des icônes (cercle, arrondi, carré). Le dock montre aussitôt chaque changement. Vos styles se partagent sous forme de fichier `.girdesign`, qui ne contient qu’un nom, des nombres et des couleurs. Avec **Proposer**, vous proposez votre style pour [girancora.itm.ovh](https://girancora.itm.ovh/en/designs) ; il y apparaît après validation et d’autres peuvent le télécharger.
 
 Sous **Paramètres > Apparence > Ambiance**, le dock change de style la nuit (après le coucher du soleil, à heures fixes ou avec Windows) et, si vous voulez, le papier peint de chaque écran aussi. Vous y activez également des sons discrets et des décorations pour les saisons et les occasions comme le carnaval, Pâques, Halloween ou Noël. Tout est désactivé par défaut.
 
@@ -287,6 +287,8 @@ L’anneau **GitHub** n’interroge que les projets indiqués, et seulement à l
 À l’ouverture, **Débit Internet** contacte GitHub, **Pollens (Allemagne)** et **Radar de pluie (Allemagne)** le service météo allemand, **Taux de change** la Banque centrale européenne et **Météo ailleurs** MET Norway.
 
 La **radio Internet** charge la station choisie directement depuis son serveur ; la **FRITZ!Box**, **OBS Studio** et les **annonces** ne sont contactés qu’à l’adresse indiquée. Colis, trajets et recherches web ouvrent seulement une page dans le navigateur. La liste des connexions propres montre chaque adresse contactée par GirAncora depuis son démarrage.
+
+**Proposer** un style envoie, après votre clic, à girancora.itm.ovh : le nom, les couleurs et les formes du style, une petite image et, si vous l’indiquez, votre nom. Sinon, GirAncora ne contacte jamais ce site.
 
 ## Pour les organisations
 

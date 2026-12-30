@@ -264,7 +264,7 @@ Galerideki **Zaman yolculuğu** bir sürgüyle 1981’ten bugüne götürür; do
 
 **Ayarlar** içinde **Genel bakış** sayfası en üsttedir: sık kullandıkların, son değiştirdiğin ayarlar ve varsayılandan farklı olan her şey. Bir ayara sağ tıklayarak onu sık kullanılanlara ekler veya yalnızca onu sıfırlarsın. **Dock üzerinde gör** ile Tamam’a basmadan önce öncesini ve sonrasını karşılaştırırsın.
 
-Galeride **Yeni tasarım** ile kendi tasarımını oluşturursun: var olan birini şablon alıp renkleri, kenarlığı, parlaklığı ve simgelerin şeklini (daire, yuvarlatılmış, kare) değiştir. Dock her değişikliği hemen gösterir. Kendi tasarımların `.girdesign` dosyası olarak paylaşılabilir; içinde yalnızca ad, sayılar ve renkler bulunur.
+Galeride **Yeni tasarım** ile kendi tasarımını oluşturursun: var olan birini şablon alıp renkleri, kenarlığı, parlaklığı ve simgelerin şeklini (daire, yuvarlatılmış, kare) değiştir. Dock her değişikliği hemen gösterir. Kendi tasarımların `.girdesign` dosyası olarak paylaşılabilir; içinde yalnızca ad, sayılar ve renkler bulunur. **Gönder** ile tasarımını [girancora.itm.ovh](https://girancora.itm.ovh/en/designs) için önerirsin; onaydan sonra orada görünür ve başkaları indirebilir.
 
 **Ayarlar > Görünüm > Ortam** altında dock geceleri tasarımını değiştirir (gün batımından sonra, sabit saatlerde veya Windows ile birlikte), istersen her monitörün duvar kâğıdını da. Hafif sesleri ve karnaval, Paskalya, Cadılar Bayramı veya Noel gibi günler için süsleri de orada açarsın. Başlangıçta hepsi kapalıdır.
 
@@ -291,6 +291,8 @@ Açarsan, şiddetli hava uyarıları için yaklaşık 1 km'ye yuvarlanmış konu
 Açıldığında **İnternet hızı** GitHub’a, **Polen (Almanya)** ve **Yağmur radarı (Almanya)** Alman meteoroloji servisine, **Döviz kurları** Avrupa Merkez Bankası’na, **Başka yerlerde hava** MET Norway’e bağlanır.
 
 **İnternet radyosu** seçilen istasyonu doğrudan sunucusundan yükler; **FRITZ!Box**, **OBS Studio** ve **duyurular** yalnızca orada girilen adreste sorgulanır. Kargolar, yollar ve web aramaları yalnızca tarayıcıda bir sayfa açar. Kendi bağlantılar listesi, GirAncora’nın başlangıçtan beri bağlandığı her adresi gösterir.
+
+Kendi tasarımını **göndermek**, tıklamandan sonra girancora.itm.ovh adresine şunları iletir: tasarımın adı, renkleri ve biçimleri, küçük bir resmi ve yazarsan adın. GirAncora bunun dışında bu siteyle hiç bağlantı kurmaz.
 
 ## Kuruluşlar için
 

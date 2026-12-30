@@ -71,7 +71,7 @@ namespace GirAncora
         private readonly Action<int> _pick;
         private readonly Panel _page = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
         private readonly List<DesignTile> _tiles = new List<DesignTile>();
-        private readonly Button _edit, _delete, _save;
+        private readonly Button _edit, _delete, _save, _upload;
         private int _selected;
         private int Shift => _none == null ? 0 : 1;
         private OwnDesign Own => _selected < Shift ? null : OwnDesigns.Of((DockDesign)(_selected - Shift));
@@ -95,6 +95,7 @@ namespace GirAncora
             _delete = Small(L.T("TaskDelete"), Delete);
             _save = Small(L.T("OwnDesignSave"), Save2);
             Small(L.T("OwnDesignLoad"), Load2);
+            if (!Policy.Current.IsOff(Policy.NoteSharing)) _upload = Small(L.T("UploadButton"), () => { using (var form = new DesignUploadForm(Own)) form.ShowDialog(this); });
             Small(L.T("TimeTravel") + "…", Travel);
             Fill();
             Controls.Add(_page);
@@ -145,7 +146,7 @@ namespace GirAncora
             Enable();
         }
 
-        private void Enable() { _edit.Enabled = _delete.Enabled = _save.Enabled = Own != null; }
+        private void Enable() { _edit.Enabled = _delete.Enabled = _save.Enabled = Own != null; if (_upload != null) _upload.Enabled = Own != null; }
 
         private void Renew(int select)
         {

@@ -1946,4 +1946,15 @@
   <data name="CaptureSaved" xml:space="preserve"><value>Zapisano: {0}. Kliknij, aby pokazać plik.</value></data>
   <data name="CaptureNoSound" xml:space="preserve"><value>Nie udało się nagrać dźwięku.</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>Nagranie się nie udało.</value></data>
+  <data name="UploadButton" xml:space="preserve"><value>Zgłoś…</value></data>
+  <data name="UploadTitle" xml:space="preserve"><value>Zaproponuj motyw na stronie</value></data>
+  <data name="UploadHint" xml:space="preserve"><value>Do girancora.itm.ovh trafiają nazwa motywu, kolory i kształty, ten obraz oraz nazwa poniżej. Ikony, pliki i ustawienia nie są wysyłane. Pojawi się tam dopiero po zatwierdzeniu.</value></data>
+  <data name="UploadBy" xml:space="preserve"><value>Autor (może być puste, widoczne publicznie)</value></data>
+  <data name="UploadMine" xml:space="preserve"><value>Mój projekt; może zostać opublikowany i używany przez innych</value></data>
+  <data name="UploadSend" xml:space="preserve"><value>Zgłoś</value></data>
+  <data name="UploadSending" xml:space="preserve"><value>Wysyłanie …</value></data>
+  <data name="UploadDone" xml:space="preserve"><value>Dziękujemy! Motyw dotarł i zostanie obejrzany.</value></data>
+  <data name="UploadOffline" xml:space="preserve"><value>Strona jest teraz nieosiągalna. Nic nie wysłano; możesz zapisać motyw jako plik i udostępnić go.</value></data>
+  <data name="UploadTooMany" xml:space="preserve"><value>Właśnie nadeszło stąd wiele motywów. Spróbuj ponownie za godzinę.</value></data>
+  <data name="UploadTwice" xml:space="preserve"><value>Dokładnie ten motyw już tam jest.</value></data>
 </root>

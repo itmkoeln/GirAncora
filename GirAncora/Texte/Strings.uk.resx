@@ -1946,4 +1946,15 @@
   <data name="CaptureSaved" xml:space="preserve"><value>Збережено: {0}. Клацніть, щоб показати файл.</value></data>
   <data name="CaptureNoSound" xml:space="preserve"><value>Не вдалося записати звук.</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>Запис не вдався.</value></data>
+  <data name="UploadButton" xml:space="preserve"><value>Надіслати…</value></data>
+  <data name="UploadTitle" xml:space="preserve"><value>Запропонувати дизайн на сайті</value></data>
+  <data name="UploadHint" xml:space="preserve"><value>На girancora.itm.ovh надсилаються назва дизайну, його кольори й форми, це зображення та ім’я нижче. Ваші значки, файли й налаштування не надсилаються. Там він з’явиться лише після схвалення.</value></data>
+  <data name="UploadBy" xml:space="preserve"><value>Автор (можна не вказувати, видно всім)</value></data>
+  <data name="UploadMine" xml:space="preserve"><value>Створено мною; його можна оприлюднити й використовувати іншим</value></data>
+  <data name="UploadSend" xml:space="preserve"><value>Надіслати</value></data>
+  <data name="UploadSending" xml:space="preserve"><value>Надсилання …</value></data>
+  <data name="UploadDone" xml:space="preserve"><value>Дякуємо! Дизайн надійшов, його буде переглянуто.</value></data>
+  <data name="UploadOffline" xml:space="preserve"><value>Сайт зараз недоступний. Нічого не надіслано; дизайн можна зберегти як файл і поділитися ним.</value></data>
+  <data name="UploadTooMany" xml:space="preserve"><value>Звідси щойно надійшло багато дизайнів. Спробуйте за годину.</value></data>
+  <data name="UploadTwice" xml:space="preserve"><value>Саме цей дизайн там уже є.</value></data>
 </root>

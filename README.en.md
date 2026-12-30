@@ -264,7 +264,7 @@ More designs show places (Cologne, Hamburg, Berlin, Munich, Frankfurt, London, P
 
 The page **Overview** sits at the top of the **Settings**: your favorites, the settings you changed last and everything that differs from the default. Right-click a setting to make it a favorite or reset just that one. With **Preview on the dock** you compare before and after, before you click OK.
 
-In the gallery, **New design** lets you create your own: take an existing one as a template and change colors, border, gloss and the shape of the icons (circle, rounded, square). The dock shows every change right away. You can share your designs as a `.girdesign` file; it only contains a name, numbers and colors.
+In the gallery, **New design** lets you create your own: take an existing one as a template and change colors, border, gloss and the shape of the icons (circle, rounded, square). The dock shows every change right away. You can share your designs as a `.girdesign` file; it only contains a name, numbers and colors. With **Submit** you suggest your design for [girancora.itm.ovh](https://girancora.itm.ovh/en/designs); it appears there after approval, and others can download it.
 
 Under **Settings > Appearance > Mood** the dock changes its design at night (after sunset, at fixed times or together with Windows), and if you like the wallpaper of each monitor too. You can also turn on quiet sounds and decorations for seasons and occasions such as carnival, Easter, Halloween or Christmas. All of it is off by default.
 
@@ -291,6 +291,8 @@ The **GitHub** ring only queries the projects you enter, and only when you open 
 When opened, **Internet speed** contacts GitHub, **Pollen (Germany)** and **Rain radar (Germany)** the German weather service, **Exchange rates** the European Central Bank and **Weather elsewhere** MET Norway.
 
 **Internet radio** loads the chosen station directly from its server; the **FRITZ!Box**, **OBS Studio** and **Announcements** are only contacted at the address entered there. Parcels, routes and web searches only open a page in the browser. **Own connections** shows every address GirAncora has contacted since it started.
+
+**Submitting** your own design sends, after your click, to girancora.itm.ovh: the design’s name, colors and shapes, a small picture of it and, if you enter it, your name. Otherwise GirAncora never contacts this website.
 
 ## For organizations
 

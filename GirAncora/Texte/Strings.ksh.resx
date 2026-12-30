@@ -1946,4 +1946,15 @@
   <data name="CaptureSaved" xml:space="preserve"><value>Jespeichert: {0}. Klicke zeich de Datei.</value></data>
   <data name="CaptureNoSound" xml:space="preserve"><value>Dä Ton leet sich nit opnemme.</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>De Opnahm hät nit jeflupp.</value></data>
+  <data name="UploadButton" xml:space="preserve"><value>Enreiche…</value></data>
+  <data name="UploadTitle" xml:space="preserve"><value>Design op de Websigg vürschlage</value></data>
+  <data name="UploadHint" xml:space="preserve"><value>Aan girancora.itm.ovh jonn dä Name vum Design, sing Färve un Forme, dat Beld un dä Name unge. Ding Symbole, Dateie un Enstellunge jonn nit met. Zo sinn es et do eets noh ener Freijav.</value></data>
+  <data name="UploadBy" xml:space="preserve"><value>Vun (darf leddich blieve, steiht öffentlich dobei)</value></data>
+  <data name="UploadMine" xml:space="preserve"><value>Vun mir jemaht; et darf veröffentlich un vun andere jebruch wääde</value></data>
+  <data name="UploadSend" xml:space="preserve"><value>Enreiche</value></data>
+  <data name="UploadSending" xml:space="preserve"><value>Weed jescheck …</value></data>
+  <data name="UploadDone" xml:space="preserve"><value>Merci! Dat Design es aanjekumme un weed aanjelort.</value></data>
+  <data name="UploadOffline" xml:space="preserve"><value>De Websigg es jrad nit ze erreiche. Et wood nix enjereich; do kanns dat Design als Datei spichere un wiggerjevve.</value></data>
+  <data name="UploadTooMany" xml:space="preserve"><value>Vun he kome jrad vill Designs. Versök et en ener Stund noch ens.</value></data>
+  <data name="UploadTwice" xml:space="preserve"><value>Jenau dat Design litt ald do.</value></data>
 </root>

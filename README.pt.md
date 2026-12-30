@@ -264,7 +264,7 @@ Outros designs mostram lugares (Colónia, Hamburgo, Berlim, Munique, Frankfurt, 
 
 Nas **Definições**, a página **Vista geral** está no topo: os favoritos, as definições alteradas por último e tudo o que difere do valor de origem. Com o clique direito marca uma definição como favorita ou repõe só essa. Com **Ver no dock** compara antes e depois, antes de clicar em OK.
 
-Na galeria, com **Novo design** cria o seu: use um existente como modelo e altere cores, contorno, brilho e a forma dos ícones (círculo, arredondado, quadrado). A dock mostra logo cada alteração. Os designs próprios partilham-se como ficheiro `.girdesign`, que só contém nome, números e cores.
+Na galeria, com **Novo design** cria o seu: use um existente como modelo e altere cores, contorno, brilho e a forma dos ícones (círculo, arredondado, quadrado). A dock mostra logo cada alteração. Os designs próprios partilham-se como ficheiro `.girdesign`, que só contém nome, números e cores. Com **Enviar** propõe o seu design para [girancora.itm.ovh](https://girancora.itm.ovh/en/designs); aparece lá depois de aprovado e outros podem descarregá-lo.
 
 Em **Definições > Aspeto > Ambiente**, a dock muda de design à noite (após o pôr do sol, a horas fixas ou com o Windows) e, se quiser, também a imagem de fundo de cada monitor. Aí ativa ainda sons discretos e enfeites para estações e ocasiões como Carnaval, Páscoa, Halloween ou Natal. De origem está tudo desativado.
 
@@ -291,6 +291,8 @@ O anel **GitHub** só consulta os projetos que indicar, e só quando o abre.
 Ao abrir, **Velocidade da Internet** contacta o GitHub, **Pólen (Alemanha)** e **Radar de chuva (Alemanha)** o serviço meteorológico alemão, **Taxas de câmbio** o Banco Central Europeu e **Tempo noutros locais** o MET Norway.
 
 A **rádio pela Internet** carrega a estação escolhida diretamente do servidor dela; **FRITZ!Box**, **OBS Studio** e os **comunicados** só são contactados no endereço indicado. Encomendas, percursos e pesquisas web apenas abrem uma página no navegador. As ligações próprias mostram cada endereço que o GirAncora contactou desde o início.
+
+**Enviar** um design próprio manda, após o seu clique, para girancora.itm.ovh: nome, cores e formas do design, uma pequena imagem e, se o indicar, o seu nome. De resto, o GirAncora nunca contacta este site.
 
 ## Para empresas
 

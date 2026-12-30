@@ -264,7 +264,7 @@ Otros diseños muestran lugares (Colonia, Hamburgo, Berlín, Múnich, Fráncfort
 
 En la **Configuración**, la página **Resumen** está arriba del todo: tus favoritos, los ajustes que cambiaste por última vez y todo lo que se aparta del valor de fábrica. Con el clic derecho guardas un ajuste como favorito o restableces solo ese. Con **Ver en el dock** comparas antes y después, antes de pulsar Aceptar.
 
-En la galería, con **Nuevo diseño** creas el tuyo: toma uno existente como plantilla y cambia colores, borde, brillo y la forma de los iconos (círculo, redondeado, cuadrado). El dock muestra cada cambio al instante. Los diseños propios se comparten como archivo `.girdesign`, que solo contiene nombre, números y colores.
+En la galería, con **Nuevo diseño** creas el tuyo: toma uno existente como plantilla y cambia colores, borde, brillo y la forma de los iconos (círculo, redondeado, cuadrado). El dock muestra cada cambio al instante. Los diseños propios se comparten como archivo `.girdesign`, que solo contiene nombre, números y colores. Con **Enviar** propones tu diseño para [girancora.itm.ovh](https://girancora.itm.ovh/en/designs); aparece allí tras aprobarse y otros pueden descargarlo.
 
 En **Configuración > Apariencia > Ambiente**, el dock cambia de diseño por la noche (tras la puesta de sol, a horas fijas o junto con Windows) y, si quieres, también el fondo de cada monitor. Allí activas además sonidos suaves y adornos para estaciones y ocasiones como carnaval, Pascua, Halloween o Navidad. De fábrica todo está desactivado.
 
@@ -291,6 +291,8 @@ El anillo **GitHub** solo consulta los proyectos que indiques, y solo al abrirlo
 Al abrirse, **Velocidad de Internet** consulta GitHub, **Polen (Alemania)** y **Radar de lluvia (Alemania)** el servicio meteorológico alemán, **Tipos de cambio** el Banco Central Europeo y **Tiempo en otros lugares** MET Norway.
 
 La **radio por Internet** carga la emisora elegida directamente de su servidor; **FRITZ!Box**, **OBS Studio** y los **comunicados** solo se consultan en la dirección indicada allí. Paquetes, rutas y búsquedas web solo abren una página en el navegador. Las conexiones propias muestran cada dirección que GirAncora ha contactado desde el inicio.
+
+**Enviar** un diseño propio manda, tras tu clic, a girancora.itm.ovh: nombre, colores y formas del diseño, una pequeña imagen y, si lo escribes, tu nombre. Por lo demás, GirAncora nunca se conecta a esa web.
 
 ## Para empresas
 

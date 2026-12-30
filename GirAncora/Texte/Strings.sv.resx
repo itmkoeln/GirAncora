@@ -1946,4 +1946,15 @@
   <data name="CaptureSaved" xml:space="preserve"><value>Sparat: {0}. Klicka för att visa filen.</value></data>
   <data name="CaptureNoSound" xml:space="preserve"><value>Ljudet kunde inte spelas in.</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>Inspelningen misslyckades.</value></data>
+  <data name="UploadButton" xml:space="preserve"><value>Skicka in…</value></data>
+  <data name="UploadTitle" xml:space="preserve"><value>Föreslå en design på webbplatsen</value></data>
+  <data name="UploadHint" xml:space="preserve"><value>Till girancora.itm.ovh skickas designens namn, färger och former, den här bilden och namnet nedan. Dina ikoner, filer och inställningar skickas inte. Den visas där först efter godkännande.</value></data>
+  <data name="UploadBy" xml:space="preserve"><value>Av (får lämnas tomt, visas offentligt)</value></data>
+  <data name="UploadMine" xml:space="preserve"><value>Gjord av mig; den får publiceras och användas av andra</value></data>
+  <data name="UploadSend" xml:space="preserve"><value>Skicka in</value></data>
+  <data name="UploadSending" xml:space="preserve"><value>Skickar …</value></data>
+  <data name="UploadDone" xml:space="preserve"><value>Tack! Designen har kommit fram och kommer att granskas.</value></data>
+  <data name="UploadOffline" xml:space="preserve"><value>Webbplatsen kan inte nås just nu. Inget skickades in; du kan spara designen som fil och dela den.</value></data>
+  <data name="UploadTooMany" xml:space="preserve"><value>Många designer kom härifrån nyss. Försök igen om en timme.</value></data>
+  <data name="UploadTwice" xml:space="preserve"><value>Exakt den här designen finns redan där.</value></data>
 </root>

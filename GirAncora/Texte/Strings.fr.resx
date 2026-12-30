@@ -1946,4 +1946,15 @@
   <data name="CaptureSaved" xml:space="preserve"><value>Enregistré : {0}. Cliquez pour afficher le fichier.</value></data>
   <data name="CaptureNoSound" xml:space="preserve"><value>Le son n’a pas pu être enregistré.</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>L’enregistrement a échoué.</value></data>
+  <data name="UploadButton" xml:space="preserve"><value>Proposer…</value></data>
+  <data name="UploadTitle" xml:space="preserve"><value>Proposer un design sur le site</value></data>
+  <data name="UploadHint" xml:space="preserve"><value>Le nom du design, ses couleurs et formes, cette image et le nom ci-dessous sont envoyés à girancora.itm.ovh. Vos icônes, fichiers et réglages ne sont pas envoyés. Il n’y apparaît qu’après validation.</value></data>
+  <data name="UploadBy" xml:space="preserve"><value>De (facultatif, affiché publiquement)</value></data>
+  <data name="UploadMine" xml:space="preserve"><value>Créé par moi ; il peut être publié et utilisé par d’autres</value></data>
+  <data name="UploadSend" xml:space="preserve"><value>Envoyer</value></data>
+  <data name="UploadSending" xml:space="preserve"><value>Envoi …</value></data>
+  <data name="UploadDone" xml:space="preserve"><value>Merci ! Le design est bien arrivé et sera examiné.</value></data>
+  <data name="UploadOffline" xml:space="preserve"><value>Le site est actuellement inaccessible. Rien n’a été envoyé ; vous pouvez enregistrer le design dans un fichier et le partager.</value></data>
+  <data name="UploadTooMany" xml:space="preserve"><value>Beaucoup de designs viennent d’arriver d’ici. Réessayez dans une heure.</value></data>
+  <data name="UploadTwice" xml:space="preserve"><value>Ce design exact s’y trouve déjà.</value></data>
 </root>

@@ -1946,4 +1946,15 @@
   <data name="CaptureSaved" xml:space="preserve"><value>Kaydedildi: {0}. Dosyayı göstermek için tıkla.</value></data>
   <data name="CaptureNoSound" xml:space="preserve"><value>Ses kaydedilemedi.</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>Kayıt başarısız oldu.</value></data>
+  <data name="UploadButton" xml:space="preserve"><value>Gönder…</value></data>
+  <data name="UploadTitle" xml:space="preserve"><value>Web sitesinde tasarım öner</value></data>
+  <data name="UploadHint" xml:space="preserve"><value>girancora.itm.ovh adresine tasarımın adı, renkleri ve biçimleri, bu resim ve aşağıdaki ad gider. Simgelerin, dosyaların ve ayarların gönderilmez. Orada ancak onaydan sonra görünür.</value></data>
+  <data name="UploadBy" xml:space="preserve"><value>Hazırlayan (boş kalabilir, herkese açık görünür)</value></data>
+  <data name="UploadMine" xml:space="preserve"><value>Ben hazırladım; yayımlanabilir ve başkaları kullanabilir</value></data>
+  <data name="UploadSend" xml:space="preserve"><value>Gönder</value></data>
+  <data name="UploadSending" xml:space="preserve"><value>Gönderiliyor …</value></data>
+  <data name="UploadDone" xml:space="preserve"><value>Teşekkürler! Tasarım ulaştı ve incelenecek.</value></data>
+  <data name="UploadOffline" xml:space="preserve"><value>Web sitesine şu an ulaşılamıyor. Hiçbir şey gönderilmedi; tasarımı dosya olarak kaydedip paylaşabilirsin.</value></data>
+  <data name="UploadTooMany" xml:space="preserve"><value>Buradan az önce çok sayıda tasarım geldi. Lütfen bir saat sonra yeniden dene.</value></data>
+  <data name="UploadTwice" xml:space="preserve"><value>Tam olarak bu tasarım orada zaten var.</value></data>
 </root>

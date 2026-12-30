@@ -1946,4 +1946,15 @@
   <data name="CaptureSaved" xml:space="preserve"><value>Opgeslagen: {0}. Klik om het bestand te tonen.</value></data>
   <data name="CaptureNoSound" xml:space="preserve"><value>Het geluid kon niet worden opgenomen.</value></data>
   <data name="CaptureFailed" xml:space="preserve"><value>De opname is mislukt.</value></data>
+  <data name="UploadButton" xml:space="preserve"><value>Insturen…</value></data>
+  <data name="UploadTitle" xml:space="preserve"><value>Ontwerp voorstellen op de website</value></data>
+  <data name="UploadHint" xml:space="preserve"><value>Naar girancora.itm.ovh gaan de naam van het ontwerp, de kleuren en vormen, deze afbeelding en de naam hieronder. Je pictogrammen, bestanden en instellingen gaan niet mee. Het verschijnt daar pas na goedkeuring.</value></data>
+  <data name="UploadBy" xml:space="preserve"><value>Door (mag leeg blijven, openbaar zichtbaar)</value></data>
+  <data name="UploadMine" xml:space="preserve"><value>Door mij gemaakt; het mag gepubliceerd en door anderen gebruikt worden</value></data>
+  <data name="UploadSend" xml:space="preserve"><value>Insturen</value></data>
+  <data name="UploadSending" xml:space="preserve"><value>Versturen …</value></data>
+  <data name="UploadDone" xml:space="preserve"><value>Bedankt! Het ontwerp is aangekomen en wordt bekeken.</value></data>
+  <data name="UploadOffline" xml:space="preserve"><value>De website is nu niet bereikbaar. Er is niets ingestuurd; je kunt het ontwerp als bestand opslaan en delen.</value></data>
+  <data name="UploadTooMany" xml:space="preserve"><value>Er kwamen hier net veel ontwerpen vandaan. Probeer het over een uur opnieuw.</value></data>
+  <data name="UploadTwice" xml:space="preserve"><value>Precies dit ontwerp staat er al.</value></data>
 </root>

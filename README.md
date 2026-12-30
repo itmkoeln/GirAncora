@@ -264,7 +264,7 @@ Weitere Designs zeigen Orte (Köln, Hamburg, Berlin, München, Frankfurt, London
 
 In den **Einstellungen** steht die Seite **Übersicht** ganz oben: deine Favoriten, die zuletzt geänderten Einstellungen und alles, was vom Standard abweicht. Ein Rechtsklick auf eine Einstellung merkt sie als Favorit oder setzt sie einzeln zurück. Mit **Am Dock ansehen** vergleichst du vorher und nachher, bevor du auf OK klickst.
 
-In der Galerie gestaltest du mit **Neues Design** ein eigenes: ein vorhandenes als Vorlage nehmen, Farben, Rand, Glanz und die Form der Symbole (Kreis, abgerundet, Quadrat) ändern. Das Dock zeigt jede Änderung sofort. Eigene Designs lassen sich als `.girdesign`-Datei weitergeben; sie enthält nur Name, Zahlen und Farben.
+In der Galerie gestaltest du mit **Neues Design** ein eigenes: ein vorhandenes als Vorlage nehmen, Farben, Rand, Glanz und die Form der Symbole (Kreis, abgerundet, Quadrat) ändern. Das Dock zeigt jede Änderung sofort. Eigene Designs lassen sich als `.girdesign`-Datei weitergeben; sie enthält nur Name, Zahlen und Farben. Mit **Einreichen** schlägst du ein eigenes Design für [girancora.itm.ovh](https://girancora.itm.ovh/designs) vor; dort erscheint es nach einer Freigabe, und andere können es herunterladen.
 
 Unter **Einstellungen > Aussehen > Stimmung** wechselt das Dock nachts sein Design (nach Sonnenuntergang, zu festen Zeiten oder mit Windows), auf Wunsch samt Hintergrundbild je Monitor. Dort schaltest du auch leise Klänge und den Schmuck für Jahreszeiten und Anlässe wie Karneval, Ostern, Halloween oder Weihnachten ein. Ab Werk ist alles davon aus.
 
@@ -291,6 +291,8 @@ Der Ring **GitHub** fragt nur die Projekte ab, die du einträgst, und nur, wenn 
 Beim Öffnen fragen **Internet-Tempo** GitHub, **Pollenflug (Deutschland)** und **Regenradar (Deutschland)** den Deutschen Wetterdienst, **Wechselkurse** die Europäische Zentralbank und **Wetter anderer Orte** MET Norway.
 
 Das **Internetradio** lädt den gewählten Sender direkt von dessen Server, die **FRITZ!Box**, **OBS Studio** und die **Meldungen** werden nur unter der Adresse angesprochen, die dort eingetragen ist. Pakete, Wege und Websuchen öffnen nur eine Seite im Browser. Unter **Eigene Verbindungen** siehst du jede Adresse, die GirAncora seit dem Start angesprochen hat.
+
+**Einreichen** eines eigenen Designs schickt nach deinem Klick an girancora.itm.ovh: Name, Farben und Formen des Designs, ein kleines Bild davon und, wenn du ihn einträgst, deinen Namen. Sonst spricht GirAncora diese Webseite nie an.
 
 ## Für Firmen
 
