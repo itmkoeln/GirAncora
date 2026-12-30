@@ -204,6 +204,10 @@ L’anneau **Interrupteurs** contient **Mode voyage (économise l’énergie)**,
 
 **Vos menus contextuels** : sous **Paramètres** > **Utilisation**, ou par un clic droit sur une entrée du menu, vous décidez de ce qui reste en haut et de ce qui passe sous **Plus**.
 
+**Capture d’écran** (Ctrl+Alt+Maj+S) capture une zone, une fenêtre, un écran ou, avec **Fenêtre longue avec défilement**, des contenus longs, avec un délai si vous le souhaitez. L’image est aussitôt dans le presse-papiers. Le petit aperçu mène à la retouche : **Flèche**, **Cadre**, **Surligneur**, **Texte**, **Numéro**, **Pixeliser**, **Noircir** et **Rogner**. **Épingler** garde l’image au premier plan dans une petite fenêtre. Tout reste sur votre PC.
+
+**Code QR à l’écran** : tracez une zone et le contenu s’affiche. Les liens ne s’ouvrent qu’après votre clic.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

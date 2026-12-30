@@ -2,6 +2,12 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.70.0 (2026-12-30, intern)
+
+- Neu: Bildschirmfoto von Bereich, Fenster, Monitor oder langem Fenster mit Bildlauf, mit Verzögerung und eigener Taste (Strg+Alt+Umschalt+S) / New: screen capture of an area, window, monitor or long scrolling window, with a delay and its own key (Ctrl+Alt+Shift+S)
+- Neu: Bilder bearbeiten mit Pfeil, Rahmen, Stift, Marker, Text, Nummern, Verpixeln, Schwärzen und Zuschneiden; auf dem Bildschirm anheften / New: edit pictures with arrow, frame, pen, highlighter, text, numbers, pixelate, black out and crop; pin them to the screen
+- Neu: QR-Code vom Bildschirm lesen, ohne Internet; Links öffnen sich erst nach einem Klick / New: read QR codes from the screen, without the Internet; links only open after a click
+
 ## 1.69.0 (2026-12-30, intern)
 
 - Neue Animationen: Das Dock öffnet sich auf Wunsch als Spirale, Kartenfächer oder Kamerablende, „Passend zum Design“ kennt mehr Designs, etwa die Bildröhre; dazu vier Arten zu schließen / New animations: the dock can open as a spiral, a fan of cards or a camera iris, “Matching the design” knows more designs, such as the picture tube; plus four ways to close

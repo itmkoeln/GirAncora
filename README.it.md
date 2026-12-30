@@ -206,6 +206,10 @@ Nell’anello **Interruttori** ci sono **Modalità viaggio (risparmia energia)**
 
 **Menu contestuali personali**: in **Impostazioni** > **Controlli**, o con un clic destro su una voce del menu, decidi cosa sta in alto e cosa finisce in **Altro**.
 
+**Cattura schermo** (Ctrl+Alt+Maiusc+S) cattura un’area, una finestra, un monitor o, con **Finestra lunga con scorrimento**, anche contenuti lunghi, se vuoi con ritardo. L’immagine è subito negli appunti. La piccola anteprima porta alla modifica: **Freccia**, **Cornice**, **Evidenziatore**, **Testo**, **Numero**, **Pixel**, **Annerisci** e **Ritaglia**. **Fissa** tiene l’immagine in primo piano in una piccola finestra. Tutto resta sul tuo PC.
+
+**Codice QR dallo schermo**: trascina un’area e compare il contenuto. I link si aprono solo dopo il tuo clic.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

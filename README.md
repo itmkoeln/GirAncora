@@ -206,6 +206,10 @@ Im Ring **Schalter** gibt es dafür **Reisemodus (spart Strom)**, **Unter 20 % A
 
 **Eigene Rechtsklick-Menüs**: Unter **Einstellungen** > **Bedienung** oder per Rechtsklick auf einen Eintrag im Menü legst du fest, was oben steht und was unter **Mehr** wandert.
 
+**Bildschirmfoto** (Strg+Alt+Umschalt+S) nimmt einen Bereich, ein Fenster, einen Monitor oder mit **Langes Fenster mit Bildlauf** auch lange Inhalte auf, auf Wunsch mit Verzögerung. Das Bild liegt sofort in der Zwischenablage. Die kleine Vorschau führt zum Bearbeiten: **Pfeil**, **Rahmen**, **Marker**, **Text**, **Nummer**, **Verpixeln**, **Schwärzen** und **Zuschneiden**. **Anheften** hält das Bild als kleines Fenster vorn. Alles bleibt auf deinem PC.
+
+**QR-Code vom Bildschirm**: Bereich aufziehen, und der Inhalt steht da. Links öffnen sich erst nach deinem Klick.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

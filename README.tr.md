@@ -206,6 +206,10 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Kendi sağ tık menüleriniz**: **Ayarlar** > **Kullanım** altında ya da menüdeki bir girdiye sağ tıklayarak nelerin üstte duracağını, nelerin **Daha fazla** altına gideceğini seçersiniz.
 
+**Ekran görüntüsü** (Ctrl+Alt+Shift+S) bir alanı, bir pencereyi, bir monitörü ya da **Kaydırmalı uzun pencere** ile uzun içerikleri yakalar, isterseniz gecikmeyle. Görüntü hemen panodadır. Küçük önizleme düzenlemeye götürür: **Ok**, **Çerçeve**, **Fosforlu kalem**, **Metin**, **Numara**, **Pikselle**, **Karart** ve **Kırp**. **Sabitle** resmi küçük bir pencere olarak önde tutar. Her şey bilgisayarınızda kalır.
+
+**Ekrandan QR kodu**: bir alan çizin, içerik görünür. Bağlantılar yalnızca tıkladığınızda açılır.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

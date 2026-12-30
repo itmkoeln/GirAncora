@@ -1205,6 +1205,17 @@ Form '<Design>Steampunk</Design><Splash>true</Splash><StartSound>true</StartSoun
 foreach ($a in 'Spiral', 'Cards', 'Iris') { Form "<Opening>$a</Opening><Closing>Vortex</Closing><ClickStyle>Sparks</ClickStyle><DockTurn>Cube</DockTurn>"; Hier | Out-Null; Start-Sleep 1; Pruefen "oeffnen-$a"; InsLog "oeffnen-$a"; Beenden }
 Form '<Design>Tube</Design><Opening>Design</Opening><Closing>Fall</Closing><ClickStyle>Snap</ClickStyle><DockTurn>Flip</DockTurn>'; Hier | Out-Null; Pruefen 'oeffnen-roehre'; InsLog 'oeffnen-roehre'; Beenden
 
+# Bildschirmfoto: Bereich, Vorschau, Editor
+Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Foto"><Target>Snapshot</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Hier | Out-Null
+[Windows.Forms.SendKeys]::SendWait('^%+s'); Start-Sleep 2
+[Test.Maus]::SetCursorPos(200, 200) | Out-Null; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 200
+foreach ($i in 1..6) { [Test.Maus]::SetCursorPos(200 + $i * 60, 200 + $i * 40) | Out-Null; Start-Sleep -Milliseconds 60 }
+[Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 2; Bild 'foto-1-vorschau'; InsLog 'foto-1-vorschau'
+$b = [Windows.Forms.Clipboard]::GetImage(); if (-not $b) { Mangel 'Das Bildschirmfoto liegt nicht in der Zwischenablage.' } elseif ([Math]::Abs($b.Width - 360) -gt 3 -or [Math]::Abs($b.Height - 240) -gt 3) { Mangel "Das Bildschirmfoto hat die falsche Größe: $($b.Width) x $($b.Height)" } else { Write-Host 'OK: Bildschirmfoto' }
+$k = Ueberall (Text 'de' 'SnapEdit'); if (-not $k) { Mangel 'Die Vorschau bietet kein Bearbeiten an.' } else { Klick $k; Start-Sleep 2; Bild 'foto-2-editor'; InsLog 'foto-2-editor'; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'SnapEditTitle')) -eq [IntPtr]::Zero) { Mangel 'Der Editor geht nicht auf.' } }
+Beenden
+
 # Einstellungen: Übersicht und Vorschau am Dock
 Form '<Design>Flat</Design><IconSize>70</IconSize>'; Menue 5; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'SettingsTitle')))
 Klick (Knopf $w (Text 'de' 'PageOverview')); Start-Sleep 1; Pruefen 'uebersicht-1'; InsLog 'uebersicht-1'

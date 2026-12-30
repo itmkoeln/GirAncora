@@ -206,6 +206,10 @@ The **Switches** ring has **Travel mode (saves power)**, **Save below 20% batter
 
 **Your own right-click menus**: Under **Settings** > **Controls**, or with a right-click on an entry in the menu, you decide what is at the top and what moves to **More**.
 
+**Screen capture** (Ctrl+Alt+Shift+S) captures an area, a window, a monitor or, with **Long window with scrolling**, long content too, with a delay if you like. The picture is on the clipboard right away. The small preview leads to editing: **Arrow**, **Frame**, **Highlighter**, **Text**, **Number**, **Pixelate**, **Black out** and **Crop**. **Pin** keeps the picture in front as a small window. Everything stays on your PC.
+
+**QR code from the screen**: drag an area and the content is shown. Links only open after your click.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

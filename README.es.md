@@ -206,6 +206,10 @@ En el anillo **Interruptores** están **Modo viaje (ahorra energía)**, **Ahorra
 
 **Menús contextuales propios**: en **Configuración** > **Control**, o con un clic derecho en una entrada del menú, decides qué queda arriba y qué pasa a **Más**.
 
+**Captura de pantalla** (Ctrl+Alt+Mayús+S) captura un área, una ventana, un monitor o, con **Ventana larga con desplazamiento**, también contenidos largos, con retardo si quieres. La imagen queda enseguida en el portapapeles. La pequeña vista previa lleva a la edición: **Flecha**, **Marco**, **Marcador**, **Texto**, **Número**, **Pixelar**, **Tachar** y **Recortar**. **Fijar** mantiene la imagen delante en una ventana pequeña. Todo se queda en tu PC.
+
+**Código QR de la pantalla**: arrastra un área y aparece el contenido. Los enlaces solo se abren tras tu clic.
+
 ## Tiempo y calendario
 
 Añade ambos en **Añadir > Mini herramientas** y configúralos en **Configuración > Tiempo, calendario**. El tiempo viene de [MET Norway](https://api.met.no) para todo el mundo. GirAncora lee citas de enlaces iCal (Google, Outlook.com, Nextcloud y otros) y del Outlook clásico mientras está abierto. Si quieres, te avisa antes y ofrece unirte en Teams, Zoom, Meet y Webex. Los títulos solo aparecen bajo el ratón.

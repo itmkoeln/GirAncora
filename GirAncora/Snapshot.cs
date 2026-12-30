@@ -353,7 +353,12 @@ namespace GirAncora
         /// <summary>Nur http und https gelten als Link.</summary>
         internal static bool IsLink(string text) { return text.Length < 2000 && !text.Any(char.IsWhiteSpace) && Uri.TryCreate(text, UriKind.Absolute, out Uri u) && (u.Scheme == Uri.UriSchemeHttp || u.Scheme == Uri.UriSchemeHttps) && u.UserInfo.Length == 0; }
 
-        private static void Show(string text, int count) { new QrFoundForm(text, count).Show(); }
+        private static void Show(string text, int count) 
+        {
+            var wait = new Timer { Interval = 450 }; // das Dock kommt nach der Auswahl erst wieder, das Fenster soll daneben stehen
+            wait.Tick += (s, e) => { wait.Dispose(); ToolBox.Show(new QrFoundForm(text, count)); };
+            wait.Start();
+        }
 
         private sealed class QrFoundForm : MiniForm
         {
@@ -367,7 +372,6 @@ namespace GirAncora
                 Button copy = Btn(L.T("SnapCopy"), () => { Copy(text); Close(); });
                 T.Controls.Add(link ? Row(copy, Btn(L.T("ReadQrOpen"), () => { string wrong = ToolBox.Start(new Uri(text).AbsoluteUri); if (wrong != null) Helpers.Say(wrong, 5); Close(); })) : copy);
                 Finish();
-                Helpers.Place(this);
                 AcceptButton = copy;
                 Shown += (s, e) => { box.Select(0, 0); copy.Select(); };
             }

@@ -46,7 +46,7 @@ namespace GirAncora
             _shot = shot;
             _width = Math.Max(3, Math.Min(shot.Width, 1600) / 260f);
             Dialogs.Setup(this, L.T("SnapEditTitle"));
-            FormBorderStyle = FormBorderStyle.Sizable; MaximizeBox = true; TopMost = false; ShowInTaskbar = true; StartPosition = FormStartPosition.Manual;
+            FormBorderStyle = FormBorderStyle.Sizable; MaximizeBox = true; ShowInTaskbar = true; StartPosition = FormStartPosition.Manual;
             SuspendLayout();
             var bar = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(8, 8, 8, 4) };
             Button B(string text, System.Action go, string tip = null)
@@ -166,14 +166,14 @@ namespace GirAncora
                         if (string.IsNullOrEmpty(m.Text)) break;
                         using (var path = new GraphicsPath())
                         {
-                            using (FontFamily family = SystemFonts.MessageBoxFont.FontFamily) path.AddString(m.Text, family, (int)FontStyle.Bold, m.Width * 5.2f, m.Points[0], StringFormat.GenericTypographic);
-                            using (var edge = new Pen(m.Color.GetBrightness() > 0.6f ? Color.FromArgb(200, 0, 0, 0) : Color.FromArgb(220, 255, 255, 255), m.Width * 0.7f) { LineJoin = LineJoin.Round }) g.DrawPath(edge, path); // auf jedem Grund lesbar
+                            using (FontFamily family = SystemFonts.MessageBoxFont.FontFamily) path.AddString(m.Text, family, (int)FontStyle.Bold, m.Width * 6.4f, m.Points[0], StringFormat.GenericTypographic);
+                            using (var edge = new Pen(Light(m.Color) ? Color.FromArgb(200, 0, 0, 0) : Color.FromArgb(220, 255, 255, 255), m.Width * 0.7f) { LineJoin = LineJoin.Round }) g.DrawPath(edge, path); // auf jedem Grund lesbar
                             using (var brush = new SolidBrush(m.Color)) g.FillPath(brush, path);
                         }
                         break;
                     case Tool.Number:
                         float r = m.Width * 3.4f; PointF c = m.Points[0];
-                        Color ink = m.Color.GetBrightness() > 0.6f ? Color.Black : Color.White;
+                        Color ink = Light(m.Color) ? Color.Black : Color.White;
                         using (var brush = new SolidBrush(m.Color)) g.FillEllipse(brush, c.X - r, c.Y - r, r * 2, r * 2);
                         using (var pen = new Pen(ink, Math.Max(1, m.Width * 0.35f))) g.DrawEllipse(pen, c.X - r, c.Y - r, r * 2, r * 2);
                         using (FontFamily family = SystemFonts.MessageBoxFont.FontFamily) using (var font = new Font(family, r * (m.Number > 99 ? 0.8f : 1.1f), FontStyle.Bold, GraphicsUnit.Pixel)) using (var brush = new SolidBrush(ink)) using (var f = new StringFormat(StringFormat.GenericTypographic) { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
@@ -185,6 +185,8 @@ namespace GirAncora
                 }
             }
         }
+
+        private static bool Light(Color c) { return c.R * 299 + c.G * 587 + c.B * 114 > 160000; }
 
         /// <summary>Grobe Kästchen, gemittelt aus dem Original. Für Kennwörter ist Schwärzen sicherer, das steht unten im Fenster.</summary>
         private static void Pixelate(Graphics g, Bitmap shot, Rectangle box)
@@ -293,7 +295,7 @@ namespace GirAncora
 
         private void Type(Mark m, Point at)
         {
-            _typing = new TextBox { Location = at, Width = Math.Max(140, Math.Min(360, _paper.Width - at.X)), Font = new Font(Font.FontFamily, Math.Clamp(m.Width * 5.2f * _zoom, 11, 60), FontStyle.Bold, GraphicsUnit.Pixel), MaxLength = 200, Tag = m, AccessibleName = L.T("SnapText") };
+            _typing = new TextBox { Location = at, Width = Math.Max(140, Math.Min(360, _paper.Width - at.X)), Font = new Font(Font.FontFamily, Math.Clamp(m.Width * 6.4f * _zoom, 11, 60), FontStyle.Bold, GraphicsUnit.Pixel), MaxLength = 200, Tag = m, AccessibleName = L.T("SnapText") };
             _typing.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Commit(); } else if (e.KeyCode == Keys.Escape) { e.SuppressKeyPress = true; e.Handled = true; _typing.Text = ""; Commit(); } };
             _paper.Controls.Add(_typing);
             _typing.Focus();
