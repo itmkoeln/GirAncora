@@ -70,6 +70,8 @@ namespace GirAncora
             Apply();
         }
 
+        /// <summary>Füllt ein fremdes Programm gerade einen ganzen Bildschirm?</summary>
+        public static bool Full => FullScreen() != null;
         private static Screen FullScreen()
         {
             IntPtr w = Native.GetForegroundWindow();

@@ -218,6 +218,8 @@ No anel **Interruptores** há **Modo de viagem (poupa energia)**, **Poupar abaix
 
 **Notícias** conta no ícone as novidades dos seus feeds RSS; um clique mostra a lista. **Nível da água** mostra no ícone a estação que escolher nas vias navegáveis alemãs, por exemplo Colónia no Reno. **Avisos oficiais (Alemanha)** avisa de perigos no seu local na Alemanha, os mesmos avisos da app NINA; o seu PC calcula quais o afetam e o local nunca sai dele. As páginas web podem abrir em janela própria: clique direito na ligação, mais propriedades.
 
+**Relógio para apresentações** mostra em pequeno o tempo restante ao apresentar e fica amarelo e vermelho; ao partilhar o ecrã só você o vê. **Relógio grande** preenche um monitor com hora, data e próximo compromisso. **Testar colunas e câmara** toca à esquerda e à direita e mostra a imagem da câmara. **Poupar os olhos** traz uma luz noturna regulável e, se quiser, lembra uma pausa para os olhos a cada 20 minutos. **Limpar teclado e rato** deixa o ecrã preto e bloqueia a entrada de 30 segundos a dois minutos.
+
 ## Tempo e calendário
 
 Adicione ambos em **Adicionar > Mini ferramentas** e configure-os em **Definições > Tempo, calendário**. O tempo vem do [MET Norway](https://api.met.no) para todo o mundo. O GirAncora lê eventos de ligações iCal (Google, Outlook.com, Nextcloud e outros) e do Outlook clássico enquanto está aberto. Se quiser, avisa antes e propõe participar no Teams, Zoom, Meet e Webex. Os títulos só aparecem sob o rato.

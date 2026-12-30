@@ -2334,4 +2334,49 @@
   <data name="NinaGermany" xml:space="preserve"><value>Les alertes n’existent que pour des lieux en Allemagne.</value></data>
   <data name="NinaNone" xml:space="preserve"><value>Aucune alerte pour votre localité. Mise à jour : {0}</value></data>
   <data name="Headlines" xml:space="preserve"><value>Actualités</value></data>
+  <data name="MonitorPick" xml:space="preserve"><value>Écran</value></data>
+  <data name="TalkClock" xml:space="preserve"><value>Horloge de présentation</value></data>
+  <data name="TalkLength" xml:space="preserve"><value>Durée en minutes</value></data>
+  <data name="TalkWarn" xml:space="preserve"><value>Jaune à partir de minutes avant la fin</value></data>
+  <data name="TalkHint" xml:space="preserve"><value>La petite horloge reste au premier plan et se déplace. Un clic la met en pause, un clic droit la ferme. En partage d’écran et dans les enregistrements, vous seul la voyez.</value></data>
+  <data name="TalkPause" xml:space="preserve"><value>Pause ou reprise</value></data>
+  <data name="TalkPaused" xml:space="preserve"><value>en pause</value></data>
+  <data name="TalkAgain" xml:space="preserve"><value>Recommencer</value></data>
+  <data name="WallClock" xml:space="preserve"><value>Grande horloge</value></data>
+  <data name="WallHands" xml:space="preserve"><value>À aiguilles</value></data>
+  <data name="WallDigits" xml:space="preserve"><value>À chiffres</value></data>
+  <data name="WallHint" xml:space="preserve"><value>Remplit un écran avec l’heure, la date et le prochain rendez-vous. Double-clic ou Échap pour fermer.</value></data>
+  <data name="DeviceTest" xml:space="preserve"><value>Tester haut-parleurs et caméra</value></data>
+  <data name="TestSpeakers" xml:space="preserve"><value>Haut-parleurs</value></data>
+  <data name="TestNoSpeakers" xml:space="preserve"><value>Aucune sortie audio trouvée.</value></data>
+  <data name="TestLeft" xml:space="preserve"><value>Gauche</value></data>
+  <data name="TestBoth" xml:space="preserve"><value>Les deux</value></data>
+  <data name="TestRight" xml:space="preserve"><value>Droite</value></data>
+  <data name="TestCamera" xml:space="preserve"><value>Caméra</value></data>
+  <data name="TestShow" xml:space="preserve"><value>Afficher l’image</value></data>
+  <data name="TestNoCamera" xml:space="preserve"><value>Aucune caméra trouvée.</value></data>
+  <data name="TestCameraGone" xml:space="preserve"><value>La caméra ne répond plus.</value></data>
+  <data name="TestCameraDenied" xml:space="preserve"><value>Windows n’autorise pas la caméra. Vérifiez dans les paramètres Windows, Confidentialité, Caméra.</value></data>
+  <data name="TestHint" xml:space="preserve"><value>L’image n’est ni enregistrée ni envoyée. La caméra s’éteint avec la fenêtre.</value></data>
+  <data name="EyeCare" xml:space="preserve"><value>Ménager les yeux</value></data>
+  <data name="NightLight" xml:space="preserve"><value>Éclairage nocturne</value></data>
+  <data name="NightOn" xml:space="preserve"><value>Éclairage nocturne activé</value></data>
+  <data name="NightOff" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="NightAlways" xml:space="preserve"><value>Activé maintenant</value></data>
+  <data name="NightSun" xml:space="preserve"><value>Du coucher au lever du soleil</value></data>
+  <data name="NightTimes" xml:space="preserve"><value>À heures fixes</value></data>
+  <data name="NightStrength" xml:space="preserve"><value>Intensité</value></data>
+  <data name="NightNoPlace" xml:space="preserve"><value>Sans lieu météo, les heures s’appliquent.</value></data>
+  <data name="NightFailed" xml:space="preserve"><value>Windows ne permet pas de changer les couleurs pour l’instant, par exemple en Bureau à distance.</value></data>
+  <data name="EyeBreak" xml:space="preserve"><value>Pause pour les yeux</value></data>
+  <data name="EyeEvery" xml:space="preserve"><value>Rappeler une courte pause pour les yeux toutes les 20 minutes</value></data>
+  <data name="EyeLook" xml:space="preserve"><value>Regardez au loin pendant 20 secondes.</value></data>
+  <data name="EyeSkip" xml:space="preserve"><value>Un clic pour passer</value></data>
+  <data name="EyeTry" xml:space="preserve"><value>Essayer la pause</value></data>
+  <data name="EyeHint" xml:space="preserve"><value>L’éclairage nocturne réchauffe tous les écrans et s’arrête avec GirAncora. Désactivez alors celui de Windows, sinon les deux agissent. La pause se tait en plein écran et avec « Ne pas déranger ».</value></data>
+  <data name="CleanMode" xml:space="preserve"><value>Nettoyer clavier et souris</value></data>
+  <data name="CleanSeconds" xml:space="preserve"><value>{0} secondes</value></data>
+  <data name="CleanHint" xml:space="preserve"><value>L’écran devient noir, touches et souris restent sans effet pendant ce temps. Ensuite tout reprend seul ; Ctrl+Alt+Suppr fonctionne toujours.</value></data>
+  <data name="CleanWait" xml:space="preserve"><value>Nettoyez maintenant. Touches et souris verrouillées, Ctrl+Alt+Suppr fonctionne toujours.</value></data>
+  <data name="CleanFailed" xml:space="preserve"><value>Windows ne permet pas de verrouiller la saisie.</value></data>
 </root>

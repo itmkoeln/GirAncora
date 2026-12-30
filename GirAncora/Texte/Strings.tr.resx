@@ -2334,4 +2334,49 @@
   <data name="NinaGermany" xml:space="preserve"><value>Uyarılar yalnızca Almanya’daki yerler içindir.</value></data>
   <data name="NinaNone" xml:space="preserve"><value>Yeriniz için uyarı yok. Güncelleme: {0}</value></data>
   <data name="Headlines" xml:space="preserve"><value>Haberler</value></data>
+  <data name="MonitorPick" xml:space="preserve"><value>Monitör</value></data>
+  <data name="TalkClock" xml:space="preserve"><value>Sunum saati</value></data>
+  <data name="TalkLength" xml:space="preserve"><value>Süre (dakika)</value></data>
+  <data name="TalkWarn" xml:space="preserve"><value>Bitişten önce sarı (dakika)</value></data>
+  <data name="TalkHint" xml:space="preserve"><value>Küçük saat üstte kalır ve sürüklenebilir. Tıklama duraklatır, sağ tık bitirir. Paylaşılan ekranda ve kayıtlarda onu yalnızca siz görürsünüz.</value></data>
+  <data name="TalkPause" xml:space="preserve"><value>Duraklat ya da sürdür</value></data>
+  <data name="TalkPaused" xml:space="preserve"><value>duraklatıldı</value></data>
+  <data name="TalkAgain" xml:space="preserve"><value>Baştan başla</value></data>
+  <data name="WallClock" xml:space="preserve"><value>Büyük saat</value></data>
+  <data name="WallHands" xml:space="preserve"><value>İbreli</value></data>
+  <data name="WallDigits" xml:space="preserve"><value>Rakamlı</value></data>
+  <data name="WallHint" xml:space="preserve"><value>Bir monitörü saat, tarih ve sıradaki randevuyla doldurur. Çift tıklama ya da Esc kapatır.</value></data>
+  <data name="DeviceTest" xml:space="preserve"><value>Hoparlör ve kamerayı dene</value></data>
+  <data name="TestSpeakers" xml:space="preserve"><value>Hoparlör</value></data>
+  <data name="TestNoSpeakers" xml:space="preserve"><value>Ses çıkışı bulunamadı.</value></data>
+  <data name="TestLeft" xml:space="preserve"><value>Sol</value></data>
+  <data name="TestBoth" xml:space="preserve"><value>Her ikisi</value></data>
+  <data name="TestRight" xml:space="preserve"><value>Sağ</value></data>
+  <data name="TestCamera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="TestShow" xml:space="preserve"><value>Görüntüyü göster</value></data>
+  <data name="TestNoCamera" xml:space="preserve"><value>Kamera bulunamadı.</value></data>
+  <data name="TestCameraGone" xml:space="preserve"><value>Kamera artık yanıt vermiyor.</value></data>
+  <data name="TestCameraDenied" xml:space="preserve"><value>Windows kameraya izin vermiyor. Windows ayarlarında Gizlilik, Kamera bölümüne bakın.</value></data>
+  <data name="TestHint" xml:space="preserve"><value>Görüntü kaydedilmez ve hiçbir yere gönderilmez. Pencere kapanınca kamera da kapanır.</value></data>
+  <data name="EyeCare" xml:space="preserve"><value>Gözleri koru</value></data>
+  <data name="NightLight" xml:space="preserve"><value>Gece ışığı</value></data>
+  <data name="NightOn" xml:space="preserve"><value>Gece ışığı açık</value></data>
+  <data name="NightOff" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="NightAlways" xml:space="preserve"><value>Şimdi açık</value></data>
+  <data name="NightSun" xml:space="preserve"><value>Gün batımından doğumuna</value></data>
+  <data name="NightTimes" xml:space="preserve"><value>Belirli saatlerde</value></data>
+  <data name="NightStrength" xml:space="preserve"><value>Şiddet</value></data>
+  <data name="NightNoPlace" xml:space="preserve"><value>Hava durumu yeri yoksa saatler geçerlidir.</value></data>
+  <data name="NightFailed" xml:space="preserve"><value>Windows şu anda renkleri değiştirmeye izin vermiyor, örneğin Uzak Masaüstü’nde.</value></data>
+  <data name="EyeBreak" xml:space="preserve"><value>Göz molası</value></data>
+  <data name="EyeEvery" xml:space="preserve"><value>Her 20 dakikada kısa bir göz molası hatırlat</value></data>
+  <data name="EyeLook" xml:space="preserve"><value>20 saniye uzağa bakın.</value></data>
+  <data name="EyeSkip" xml:space="preserve"><value>Atlamak için tıklayın</value></data>
+  <data name="EyeTry" xml:space="preserve"><value>Molayı dene</value></data>
+  <data name="EyeHint" xml:space="preserve"><value>Gece ışığı tüm monitörleri ısıtır ve GirAncora ile biter. O zaman Windows’unkini kapatın, yoksa ikisi birden etki eder. Göz molası tam ekranda ve “Rahatsız etmeyin” sırasında susar.</value></data>
+  <data name="CleanMode" xml:space="preserve"><value>Klavye ve fareyi temizle</value></data>
+  <data name="CleanSeconds" xml:space="preserve"><value>{0} saniye</value></data>
+  <data name="CleanHint" xml:space="preserve"><value>Ekran kararır, bu sürede tuşlar ve fare etkisizdir. Sonra her şey kendiliğinden sürer; Ctrl+Alt+Del her zaman çalışır.</value></data>
+  <data name="CleanWait" xml:space="preserve"><value>Şimdi temizleyin. Tuşlar ve fare kilitli, Ctrl+Alt+Del her zaman çalışır.</value></data>
+  <data name="CleanFailed" xml:space="preserve"><value>Windows girişin kilitlenmesine izin vermiyor.</value></data>
 </root>

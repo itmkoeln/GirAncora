@@ -218,6 +218,8 @@ The **Switches** ring has **Travel mode (saves power)**, **Save below 20% batter
 
 **News** counts new items from your RSS feeds on the icon; a click shows the list. **Water level** shows the gauge of your choice on German waterways, such as Cologne on the Rhine, right on the icon. **Official warnings (Germany)** reports dangers at your place in Germany, the same alerts as in the NINA app; your PC works out itself which ones affect you, your place never leaves it. Web pages can open as their own window: right-click the link, “More properties”.
 
+**Presentation clock** shows the remaining time small while you present and turns yellow and red; when sharing the screen only you see it. **Big clock** fills a monitor with the time, date and next appointment. **Test speakers and camera** plays a tone left and right and shows the camera picture. **Easy on the eyes** brings a night light with its own strength and, if you like, reminds you of an eye break every 20 minutes. **Clean keyboard and mouse** turns the screen black and locks the input for 30 seconds to two minutes.
+
 ## Weather and calendar
 
 Add both under **Add > Mini tools** and set them up under **Settings > Weather, calendar**. The weather comes from [MET Norway](https://api.met.no) for places worldwide. GirAncora reads events from iCal links (Google, Outlook.com, Nextcloud and others) and from classic Outlook while it is running. If you like, it reminds you beforehand and offers to join Teams, Zoom, Meet and Webex. Titles only appear under the mouse.

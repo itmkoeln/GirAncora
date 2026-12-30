@@ -2334,4 +2334,49 @@
   <data name="NinaGermany" xml:space="preserve"><value>Warnings are only available for places in Germany.</value></data>
   <data name="NinaNone" xml:space="preserve"><value>No warning for your place. As of {0}</value></data>
   <data name="Headlines" xml:space="preserve"><value>News</value></data>
+  <data name="MonitorPick" xml:space="preserve"><value>Monitor</value></data>
+  <data name="TalkClock" xml:space="preserve"><value>Presentation clock</value></data>
+  <data name="TalkLength" xml:space="preserve"><value>Speaking time in minutes</value></data>
+  <data name="TalkWarn" xml:space="preserve"><value>Yellow from minutes before the end</value></data>
+  <data name="TalkHint" xml:space="preserve"><value>The small clock stays on top and can be dragged. Click pauses, right-click ends. In shared screens and recordings only you can see it.</value></data>
+  <data name="TalkPause" xml:space="preserve"><value>Pause or resume</value></data>
+  <data name="TalkPaused" xml:space="preserve"><value>paused</value></data>
+  <data name="TalkAgain" xml:space="preserve"><value>Start over</value></data>
+  <data name="WallClock" xml:space="preserve"><value>Big clock</value></data>
+  <data name="WallHands" xml:space="preserve"><value>With hands</value></data>
+  <data name="WallDigits" xml:space="preserve"><value>With digits</value></data>
+  <data name="WallHint" xml:space="preserve"><value>Fills a monitor with the time, date and next appointment. Double-click or Esc closes it.</value></data>
+  <data name="DeviceTest" xml:space="preserve"><value>Test speakers and camera</value></data>
+  <data name="TestSpeakers" xml:space="preserve"><value>Speakers</value></data>
+  <data name="TestNoSpeakers" xml:space="preserve"><value>No sound output found.</value></data>
+  <data name="TestLeft" xml:space="preserve"><value>Left</value></data>
+  <data name="TestBoth" xml:space="preserve"><value>Both</value></data>
+  <data name="TestRight" xml:space="preserve"><value>Right</value></data>
+  <data name="TestCamera" xml:space="preserve"><value>Camera</value></data>
+  <data name="TestShow" xml:space="preserve"><value>Show picture</value></data>
+  <data name="TestNoCamera" xml:space="preserve"><value>No camera found.</value></data>
+  <data name="TestCameraGone" xml:space="preserve"><value>The camera no longer responds.</value></data>
+  <data name="TestCameraDenied" xml:space="preserve"><value>Windows does not allow the camera. Check Windows Settings, Privacy, Camera.</value></data>
+  <data name="TestHint" xml:space="preserve"><value>The picture is not saved or sent anywhere. Closing the window turns the camera off.</value></data>
+  <data name="EyeCare" xml:space="preserve"><value>Easy on the eyes</value></data>
+  <data name="NightLight" xml:space="preserve"><value>Night light</value></data>
+  <data name="NightOn" xml:space="preserve"><value>Night light is on</value></data>
+  <data name="NightOff" xml:space="preserve"><value>Off</value></data>
+  <data name="NightAlways" xml:space="preserve"><value>On now</value></data>
+  <data name="NightSun" xml:space="preserve"><value>From sunset to sunrise</value></data>
+  <data name="NightTimes" xml:space="preserve"><value>At fixed times</value></data>
+  <data name="NightStrength" xml:space="preserve"><value>Strength</value></data>
+  <data name="NightNoPlace" xml:space="preserve"><value>Without a weather place, the times apply.</value></data>
+  <data name="NightFailed" xml:space="preserve"><value>Windows does not allow changing the colors right now, for example over Remote Desktop.</value></data>
+  <data name="EyeBreak" xml:space="preserve"><value>Eye break</value></data>
+  <data name="EyeEvery" xml:space="preserve"><value>Remind me of a short eye break every 20 minutes</value></data>
+  <data name="EyeLook" xml:space="preserve"><value>Look into the distance for 20 seconds.</value></data>
+  <data name="EyeSkip" xml:space="preserve"><value>Click to skip</value></data>
+  <data name="EyeTry" xml:space="preserve"><value>Try the break</value></data>
+  <data name="EyeHint" xml:space="preserve"><value>The night light makes all monitors warmer and ends with GirAncora. Turn off the Windows night light then, otherwise both apply. The eye break stays silent in full screen and with “Do not disturb”.</value></data>
+  <data name="CleanMode" xml:space="preserve"><value>Clean keyboard and mouse</value></data>
+  <data name="CleanSeconds" xml:space="preserve"><value>{0} seconds</value></data>
+  <data name="CleanHint" xml:space="preserve"><value>The screen turns black, and keys and mouse do nothing for that time. Then everything continues by itself; Ctrl+Alt+Del always works.</value></data>
+  <data name="CleanWait" xml:space="preserve"><value>Clean now. Keys and mouse are locked, Ctrl+Alt+Del always works.</value></data>
+  <data name="CleanFailed" xml:space="preserve"><value>Windows does not allow locking the input.</value></data>
 </root>

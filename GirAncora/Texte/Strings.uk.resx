@@ -2334,4 +2334,49 @@
   <data name="NinaGermany" xml:space="preserve"><value>Попередження є лише для місць у Німеччині.</value></data>
   <data name="NinaNone" xml:space="preserve"><value>Немає попереджень для вашого місця. Станом на {0}</value></data>
   <data name="Headlines" xml:space="preserve"><value>Новини</value></data>
+  <data name="MonitorPick" xml:space="preserve"><value>Монітор</value></data>
+  <data name="TalkClock" xml:space="preserve"><value>Годинник доповідача</value></data>
+  <data name="TalkLength" xml:space="preserve"><value>Час у хвилинах</value></data>
+  <data name="TalkWarn" xml:space="preserve"><value>Жовтий за хвилин до кінця</value></data>
+  <data name="TalkHint" xml:space="preserve"><value>Маленький годинник лишається зверху, його можна перетягувати. Клацання призупиняє, правою кнопкою — завершити. На спільному екрані та в записах його бачите лише ви.</value></data>
+  <data name="TalkPause" xml:space="preserve"><value>Пауза або далі</value></data>
+  <data name="TalkPaused" xml:space="preserve"><value>пауза</value></data>
+  <data name="TalkAgain" xml:space="preserve"><value>Спочатку</value></data>
+  <data name="WallClock" xml:space="preserve"><value>Великий годинник</value></data>
+  <data name="WallHands" xml:space="preserve"><value>Зі стрілками</value></data>
+  <data name="WallDigits" xml:space="preserve"><value>З цифрами</value></data>
+  <data name="WallHint" xml:space="preserve"><value>Заповнює монітор часом, датою та наступною подією. Подвійне клацання або Esc закриває.</value></data>
+  <data name="DeviceTest" xml:space="preserve"><value>Перевірка динаміків і камери</value></data>
+  <data name="TestSpeakers" xml:space="preserve"><value>Динаміки</value></data>
+  <data name="TestNoSpeakers" xml:space="preserve"><value>Аудіовихід не знайдено.</value></data>
+  <data name="TestLeft" xml:space="preserve"><value>Лівий</value></data>
+  <data name="TestBoth" xml:space="preserve"><value>Обидва</value></data>
+  <data name="TestRight" xml:space="preserve"><value>Правий</value></data>
+  <data name="TestCamera" xml:space="preserve"><value>Камера</value></data>
+  <data name="TestShow" xml:space="preserve"><value>Показати зображення</value></data>
+  <data name="TestNoCamera" xml:space="preserve"><value>Камеру не знайдено.</value></data>
+  <data name="TestCameraGone" xml:space="preserve"><value>Камера більше не відповідає.</value></data>
+  <data name="TestCameraDenied" xml:space="preserve"><value>Windows не дозволяє камеру. Перевірте параметри Windows: Конфіденційність, Камера.</value></data>
+  <data name="TestHint" xml:space="preserve"><value>Зображення не зберігається й нікуди не надсилається. Із закриттям вікна камера вимикається.</value></data>
+  <data name="EyeCare" xml:space="preserve"><value>Берегти очі</value></data>
+  <data name="NightLight" xml:space="preserve"><value>Нічне світло</value></data>
+  <data name="NightOn" xml:space="preserve"><value>Нічне світло ввімкнено</value></data>
+  <data name="NightOff" xml:space="preserve"><value>Вимкнено</value></data>
+  <data name="NightAlways" xml:space="preserve"><value>Увімкнено зараз</value></data>
+  <data name="NightSun" xml:space="preserve"><value>Від заходу до сходу сонця</value></data>
+  <data name="NightTimes" xml:space="preserve"><value>У визначений час</value></data>
+  <data name="NightStrength" xml:space="preserve"><value>Сила</value></data>
+  <data name="NightNoPlace" xml:space="preserve"><value>Без місця погоди діють години.</value></data>
+  <data name="NightFailed" xml:space="preserve"><value>Windows зараз не дозволяє змінити кольори, наприклад через Віддалений робочий стіл.</value></data>
+  <data name="EyeBreak" xml:space="preserve"><value>Перерва для очей</value></data>
+  <data name="EyeEvery" xml:space="preserve"><value>Нагадувати про коротку перерву для очей кожні 20 хвилин</value></data>
+  <data name="EyeLook" xml:space="preserve"><value>Дивіться вдалину 20 секунд.</value></data>
+  <data name="EyeSkip" xml:space="preserve"><value>Клацніть, щоб пропустити</value></data>
+  <data name="EyeTry" xml:space="preserve"><value>Спробувати перерву</value></data>
+  <data name="EyeHint" xml:space="preserve"><value>Нічне світло робить усі монітори теплішими й закінчується разом із GirAncora. Тоді вимкніть нічне світло Windows, інакше діють обидва. Перерва мовчить у повноекранному режимі та за «Не турбувати».</value></data>
+  <data name="CleanMode" xml:space="preserve"><value>Почистити клавіатуру й мишу</value></data>
+  <data name="CleanSeconds" xml:space="preserve"><value>{0} секунд</value></data>
+  <data name="CleanHint" xml:space="preserve"><value>Екран стає чорним, клавіші й миша цей час не діють. Потім усе триває саме; Ctrl+Alt+Del працює завжди.</value></data>
+  <data name="CleanWait" xml:space="preserve"><value>Чистьте зараз. Клавіші й мишу заблоковано, Ctrl+Alt+Del працює завжди.</value></data>
+  <data name="CleanFailed" xml:space="preserve"><value>Windows не дозволяє заблокувати введення.</value></data>
 </root>

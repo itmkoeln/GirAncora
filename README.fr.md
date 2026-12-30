@@ -216,6 +216,8 @@ L’anneau **Interrupteurs** contient **Mode voyage (économise l’énergie)**,
 
 **Actualités** compte sur l’icône les nouveautés de vos flux RSS ; un clic montre la liste. **Niveau d’eau** montre sur l’icône la station de votre choix sur les voies navigables allemandes, par exemple Cologne sur le Rhin. **Alertes officielles (Allemagne)** signale les dangers dans votre localité en Allemagne, les mêmes alertes que l’application NINA ; votre PC détermine lui-même lesquelles vous concernent, votre lieu ne le quitte jamais. Les pages web peuvent s’ouvrir dans leur propre fenêtre : clic droit sur le lien, autres propriétés.
 
+**Horloge de présentation** montre en petit le temps restant pendant votre exposé et devient jaune puis rouge ; en partage d’écran, vous seul la voyez. **Grande horloge** remplit un écran avec l’heure, la date et le prochain rendez-vous. **Tester haut-parleurs et caméra** joue un son à gauche et à droite et montre l’image de la caméra. **Ménager les yeux** apporte un éclairage nocturne réglable et rappelle, si vous le souhaitez, une pause pour les yeux toutes les 20 minutes. **Nettoyer clavier et souris** rend l’écran noir et bloque la saisie de 30 secondes à deux minutes.
+
 ## Météo et calendrier
 
 Ajoutez les deux sous **Ajouter > Mini-outils** et configurez-les sous **Paramètres > Météo, calendrier**. La météo vient de [MET Norway](https://api.met.no) pour des lieux du monde entier. GirAncora lit les événements depuis des liens iCal (Google, Outlook.com, Nextcloud et autres) et depuis l’Outlook classique quand il est ouvert. Sur demande, il vous les rappelle et propose de rejoindre Teams, Zoom, Meet et Webex. Les titres n’apparaissent que sous la souris.

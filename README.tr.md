@@ -218,6 +218,8 @@ Dosyalar için **Raf** (dosya ve klasörleri üzerine sürükle, sonra başka ye
 
 **Haberler** RSS beslemelerinizdeki yeni haberleri simgede sayar; tıklama listeyi gösterir. **Su seviyesi** Alman su yollarında seçtiğiniz ölçüm noktasını, örneğin Ren üzerindeki Köln’ü, simgede gösterir. **Resmî uyarılar (Almanya)** Almanya’daki yerinizde tehlikeleri bildirir; NINA uygulamasındaki uyarıların aynısıdır. Hangisinin sizi ilgilendirdiğini bilgisayarınız kendisi hesaplar, yeriniz dışarı çıkmaz. Web sayfaları ayrı pencerede açılabilir: bağlantıya sağ tık, diğer özellikler.
 
+**Sunum saati** sunum yaparken kalan süreyi küçük gösterir, sarı ve kırmızı olur; ekran paylaşırken onu yalnızca siz görürsünüz. **Büyük saat** bir monitörü saat, tarih ve sıradaki randevuyla doldurur. **Hoparlör ve kamerayı dene** solda ve sağda ses çalar, kamera görüntüsünü gösterir. **Gözleri koru** şiddeti ayarlanabilen bir gece ışığı getirir ve isterseniz her 20 dakikada göz molası hatırlatır. **Klavye ve fareyi temizle** ekranı karartır ve girişi 30 saniyeden iki dakikaya kadar kilitler.
+
 ## Hava durumu ve takvim
 
 İkisini de **Ekle > Mini araçlar** altından ekleyip **Ayarlar > Hava, takvim** bölümünde ayarlayın. Hava durumu tüm dünya için [MET Norway](https://api.met.no) verisidir. GirAncora etkinlikleri iCal bağlantılarından (Google, Outlook.com, Nextcloud ve diğerleri) ve çalıştığı sürece klasik Outlook'tan okur. İsterseniz önceden anımsatır ve Teams, Zoom, Meet, Webex için katılma düğmesi sunar. Başlıklar yalnızca farenin altında görünür.

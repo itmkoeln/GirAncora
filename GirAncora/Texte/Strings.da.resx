@@ -2334,4 +2334,49 @@
   <data name="NinaGermany" xml:space="preserve"><value>Advarsler findes kun for steder i Tyskland.</value></data>
   <data name="NinaNone" xml:space="preserve"><value>Ingen advarsel for dit sted. Senest: {0}</value></data>
   <data name="Headlines" xml:space="preserve"><value>Nyheder</value></data>
+  <data name="MonitorPick" xml:space="preserve"><value>Skærm</value></data>
+  <data name="TalkClock" xml:space="preserve"><value>Foredragsur</value></data>
+  <data name="TalkLength" xml:space="preserve"><value>Taletid i minutter</value></data>
+  <data name="TalkWarn" xml:space="preserve"><value>Gul fra minutter før slut</value></data>
+  <data name="TalkHint" xml:space="preserve"><value>Det lille ur ligger øverst og kan trækkes. Klik holder pause, højreklik afslutter. I delte skærme og optagelser ser kun du det.</value></data>
+  <data name="TalkPause" xml:space="preserve"><value>Pause eller fortsæt</value></data>
+  <data name="TalkPaused" xml:space="preserve"><value>på pause</value></data>
+  <data name="TalkAgain" xml:space="preserve"><value>Forfra</value></data>
+  <data name="WallClock" xml:space="preserve"><value>Stort ur</value></data>
+  <data name="WallHands" xml:space="preserve"><value>Med visere</value></data>
+  <data name="WallDigits" xml:space="preserve"><value>Med cifre</value></data>
+  <data name="WallHint" xml:space="preserve"><value>Fylder en skærm med tid, dato og næste aftale. Dobbeltklik eller Esc lukker.</value></data>
+  <data name="DeviceTest" xml:space="preserve"><value>Test højttalere og kamera</value></data>
+  <data name="TestSpeakers" xml:space="preserve"><value>Højttalere</value></data>
+  <data name="TestNoSpeakers" xml:space="preserve"><value>Ingen lydudgang fundet.</value></data>
+  <data name="TestLeft" xml:space="preserve"><value>Venstre</value></data>
+  <data name="TestBoth" xml:space="preserve"><value>Begge</value></data>
+  <data name="TestRight" xml:space="preserve"><value>Højre</value></data>
+  <data name="TestCamera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="TestShow" xml:space="preserve"><value>Vis billede</value></data>
+  <data name="TestNoCamera" xml:space="preserve"><value>Intet kamera fundet.</value></data>
+  <data name="TestCameraGone" xml:space="preserve"><value>Kameraet svarer ikke mere.</value></data>
+  <data name="TestCameraDenied" xml:space="preserve"><value>Windows giver ikke adgang til kameraet. Se Windows-indstillinger, Privatliv, Kamera.</value></data>
+  <data name="TestHint" xml:space="preserve"><value>Billedet gemmes ikke og sendes ingen steder. Kameraet slukkes med vinduet.</value></data>
+  <data name="EyeCare" xml:space="preserve"><value>Skån øjnene</value></data>
+  <data name="NightLight" xml:space="preserve"><value>Natlys</value></data>
+  <data name="NightOn" xml:space="preserve"><value>Natlyset er tændt</value></data>
+  <data name="NightOff" xml:space="preserve"><value>Fra</value></data>
+  <data name="NightAlways" xml:space="preserve"><value>Tændt nu</value></data>
+  <data name="NightSun" xml:space="preserve"><value>Fra solnedgang til solopgang</value></data>
+  <data name="NightTimes" xml:space="preserve"><value>På faste tidspunkter</value></data>
+  <data name="NightStrength" xml:space="preserve"><value>Styrke</value></data>
+  <data name="NightNoPlace" xml:space="preserve"><value>Uden vejrsted gælder tiderne.</value></data>
+  <data name="NightFailed" xml:space="preserve"><value>Windows tillader ikke farveændring lige nu, for eksempel via Fjernskrivebord.</value></data>
+  <data name="EyeBreak" xml:space="preserve"><value>Øjenpause</value></data>
+  <data name="EyeEvery" xml:space="preserve"><value>Mind om en kort øjenpause hvert 20. minut</value></data>
+  <data name="EyeLook" xml:space="preserve"><value>Se ud i det fjerne i 20 sekunder.</value></data>
+  <data name="EyeSkip" xml:space="preserve"><value>Klik for at springe over</value></data>
+  <data name="EyeTry" xml:space="preserve"><value>Prøv pausen</value></data>
+  <data name="EyeHint" xml:space="preserve"><value>Natlyset gør alle skærme varmere og slutter med GirAncora. Slå så Windows’ eget natlys fra, ellers virker begge. Øjenpausen tier i fuld skærm og ved “Forstyr ikke”.</value></data>
+  <data name="CleanMode" xml:space="preserve"><value>Rengør tastatur og mus</value></data>
+  <data name="CleanSeconds" xml:space="preserve"><value>{0} sekunder</value></data>
+  <data name="CleanHint" xml:space="preserve"><value>Skærmen bliver sort, og taster og mus virker ikke imens. Derefter fortsætter alt af sig selv; Ctrl+Alt+Del virker altid.</value></data>
+  <data name="CleanWait" xml:space="preserve"><value>Rengør nu. Taster og mus er låst, Ctrl+Alt+Del virker altid.</value></data>
+  <data name="CleanFailed" xml:space="preserve"><value>Windows tillader ikke at låse input.</value></data>
 </root>

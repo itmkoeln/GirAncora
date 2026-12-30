@@ -218,6 +218,8 @@ Im Ring **Schalter** gibt es dafür **Reisemodus (spart Strom)**, **Unter 20 % A
 
 **Nachrichten** zählt neue Meldungen aus deinen RSS-Feeds am Symbol; ein Klick zeigt die Liste. **Wasserstand** zeigt den Pegel deiner Wahl, etwa Köln am Rhein, direkt am Symbol. **Amtliche Warnungen** meldet Gefahren an deinem Ort, dieselben Meldungen wie in der App NINA; welche dich betrifft, rechnet dein PC selbst aus, dein Ort verlässt ihn nicht. Webseiten öffnest du auf Wunsch als eigenes Fenster: Rechtsklick auf den Link, „Weitere Eigenschaften“.
 
+**Uhr für Vorträge** zeigt beim Vortragen klein die Restzeit und wird gelb und rot; beim Teilen des Bildschirms siehst nur du sie. **Große Uhr** füllt einen Monitor mit Uhrzeit, Datum und nächstem Termin. **Lautsprecher und Kamera testen** spielt links und rechts einen Ton und zeigt das Kamerabild. **Augen schonen** bringt ein Nachtlicht mit eigener Stärke und erinnert auf Wunsch alle 20 Minuten an eine Augenpause. **Tastatur und Maus putzen** macht den Bildschirm schwarz und sperrt die Eingabe für 30 Sekunden bis zwei Minuten.
+
 ## Wetter und Kalender
 
 Beides fügst du unter **Hinzufügen > Mini-Helfer** hinzu und richtest es unter **Einstellungen > Wetter, Kalender** ein. Das Wetter kommt weltweit von [MET Norway](https://api.met.no). Termine liest GirAncora aus iCal-Links (Google, Outlook.com, Nextcloud und andere) und aus dem klassischen Outlook, solange es läuft. Es erinnert auf Wunsch vorher und bietet bei Teams, Zoom, Meet und Webex das Beitreten an. Titel erscheinen nur unter der Maus.

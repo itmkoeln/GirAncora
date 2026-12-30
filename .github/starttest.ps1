@@ -1237,7 +1237,8 @@ foreach ($p in @(0, -100, 'MonthView'), @(100, 0, 'Vacation'), @(0, 100, 'Meetin
 Beenden
 
 # Papier: PDF ausfüllen, Druckaufträge, Scanner, Poster
-$pdf = Join-Path $env:TEMP 'probe.pdf'; [IO.File]::WriteAllText($pdf, "%PDF-1.4`n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj`n2 0 obj<</Type/Pages/Count 1/Kids[3 0 R]>>endobj`n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj`n4 0 obj<</Length 58>>stream`nBT /F1 28 Tf 80 700 Td (Probeseite von GirAncora) Tj ET    `nendstream endobj`n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj`ntrailer<</Root 1 0 R/Size 6>>`n%%EOF")
+$pdf = "$env:PUBLIC\probe.pdf"; # nicht unter TEMP: Die Tilde in RUNNER~1 wäre für SendKeys die Eingabetaste
+ [IO.File]::WriteAllText($pdf, "%PDF-1.4`n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj`n2 0 obj<</Type/Pages/Count 1/Kids[3 0 R]>>endobj`n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj`n4 0 obj<</Length 58>>stream`nBT /F1 28 Tf 80 700 Td (Probeseite von GirAncora) Tj ET    `nendstream endobj`n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj`ntrailer<</Root 1 0 R/Size 6>>`n%%EOF")
 Lokal ''; Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="PDF"><Target>PdfFill</Target></DockItem><DockItem Kind="System" Name="Druck"><Target>PrintJobs</Target></DockItem><DockItem Kind="System" Name="Scan"><Target>Scan</Target></DockItem><DockItem Kind="System" Name="Poster"><Target>DockPrint</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
 Starten; Hier | Out-Null
 function Dockklick($x, $y) { [Test.Maus]::SetCursorPos($mitteX + $x, $mitteY + $y) | Out-Null; Start-Sleep 1; [Test.Maus]::mouse_event(2, 0, 0, 0, 0); [Test.Maus]::mouse_event(4, 0, 0, 0, 0); Start-Sleep 3 }
@@ -1280,6 +1281,15 @@ Dockklick 100 0; Start-Sleep 4; Bild 'netz-2-pegel'; InsLog 'netz-2-pegel'; if (
 Dockklick 0 100; Start-Sleep 12; Bild 'netz-3-warnungen'; InsLog 'netz-3-warnungen'; Zu
 Dockklick -100 0; Start-Sleep 6; Bild 'netz-4-web'; $edge = Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object CommandLine -match '--app='; if ($edge) { Write-Host 'OK: Webseite als Fenster' } else { Mangel 'Die Webseite öffnet sich nicht als eigenes Fenster.' }
 Get-Process msedge -ErrorAction Ignore | Stop-Process -Force -ErrorAction Ignore
+Beenden
+
+# Uhren, Gerätetest, Augen schonen, Putzen
+Lokal '<GadgetNotes><GadgetNote Key="NightLight">1|60|1200|420</GadgetNote></GadgetNotes>'
+Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Language></Settings><Root Kind="Group" Name="Dock"><Children><DockItem Kind="System" Name="Uhr"><Target>WallClock</Target></DockItem><DockItem Kind="System" Name="Test"><Target>DeviceTest</Target></DockItem><DockItem Kind="System" Name="Putzen"><Target>CleanMode</Target></DockItem><DockItem Kind="System" Name="Augen"><Target>EyeCare</Target></DockItem></Children></Root></GirAncora>' -Encoding utf8
+Starten; Hier | Out-Null
+Dockklick 100 0; Bild 'pflege-1-test'; InsLog 'pflege-1-test'; if ([Test.Maus]::FindWindow([NullString]::Value, (Text 'de' 'DeviceTest')) -eq [IntPtr]::Zero) { Mangel 'Der Gerätetest geht nicht auf.' }; Zu
+Dockklick -100 0; Start-Sleep 2; Bild 'pflege-2-augen'; InsLog 'pflege-2-augen'; if (Ueberall (Text 'de' 'NightFailed')) { Write-Host '::warning::Nachtlicht geht auf diesem Rechner nicht.' } else { Write-Host 'OK: Nachtlicht' }; Zu
+Dockklick 0 -100; [System.Windows.Forms.SendKeys]::SendWait('{TAB}{TAB} '); Start-Sleep 3; Bild 'pflege-3-uhr'; [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 2; Bild 'pflege-4-danach'
 Beenden
 
 # Einstellungen: Übersicht und Vorschau am Dock

@@ -2334,4 +2334,49 @@
   <data name="NinaGermany" xml:space="preserve"><value>Varningar finns bara för orter i Tyskland.</value></data>
   <data name="NinaNone" xml:space="preserve"><value>Ingen varning för din ort. Senast: {0}</value></data>
   <data name="Headlines" xml:space="preserve"><value>Nyheter</value></data>
+  <data name="MonitorPick" xml:space="preserve"><value>Bildskärm</value></data>
+  <data name="TalkClock" xml:space="preserve"><value>Föredragsklocka</value></data>
+  <data name="TalkLength" xml:space="preserve"><value>Taltid i minuter</value></data>
+  <data name="TalkWarn" xml:space="preserve"><value>Gult från minuter före slutet</value></data>
+  <data name="TalkHint" xml:space="preserve"><value>Den lilla klockan ligger överst och kan dras. Klick pausar, högerklick avslutar. I delade skärmar och inspelningar ser bara du den.</value></data>
+  <data name="TalkPause" xml:space="preserve"><value>Pausa eller fortsätt</value></data>
+  <data name="TalkPaused" xml:space="preserve"><value>pausad</value></data>
+  <data name="TalkAgain" xml:space="preserve"><value>Börja om</value></data>
+  <data name="WallClock" xml:space="preserve"><value>Stor klocka</value></data>
+  <data name="WallHands" xml:space="preserve"><value>Med visare</value></data>
+  <data name="WallDigits" xml:space="preserve"><value>Med siffror</value></data>
+  <data name="WallHint" xml:space="preserve"><value>Fyller en skärm med tid, datum och nästa möte. Dubbelklick eller Esc stänger.</value></data>
+  <data name="DeviceTest" xml:space="preserve"><value>Testa högtalare och kamera</value></data>
+  <data name="TestSpeakers" xml:space="preserve"><value>Högtalare</value></data>
+  <data name="TestNoSpeakers" xml:space="preserve"><value>Ingen ljudutgång hittades.</value></data>
+  <data name="TestLeft" xml:space="preserve"><value>Vänster</value></data>
+  <data name="TestBoth" xml:space="preserve"><value>Båda</value></data>
+  <data name="TestRight" xml:space="preserve"><value>Höger</value></data>
+  <data name="TestCamera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="TestShow" xml:space="preserve"><value>Visa bild</value></data>
+  <data name="TestNoCamera" xml:space="preserve"><value>Ingen kamera hittades.</value></data>
+  <data name="TestCameraGone" xml:space="preserve"><value>Kameran svarar inte längre.</value></data>
+  <data name="TestCameraDenied" xml:space="preserve"><value>Windows släpper inte fram kameran. Se Windows-inställningarna, Sekretess, Kamera.</value></data>
+  <data name="TestHint" xml:space="preserve"><value>Bilden sparas inte och skickas ingenstans. Kameran stängs av med fönstret.</value></data>
+  <data name="EyeCare" xml:space="preserve"><value>Skona ögonen</value></data>
+  <data name="NightLight" xml:space="preserve"><value>Nattljus</value></data>
+  <data name="NightOn" xml:space="preserve"><value>Nattljuset är på</value></data>
+  <data name="NightOff" xml:space="preserve"><value>Av</value></data>
+  <data name="NightAlways" xml:space="preserve"><value>På nu</value></data>
+  <data name="NightSun" xml:space="preserve"><value>Från solnedgång till soluppgång</value></data>
+  <data name="NightTimes" xml:space="preserve"><value>På fasta tider</value></data>
+  <data name="NightStrength" xml:space="preserve"><value>Styrka</value></data>
+  <data name="NightNoPlace" xml:space="preserve"><value>Utan väderort gäller tiderna.</value></data>
+  <data name="NightFailed" xml:space="preserve"><value>Windows tillåter inte färgändring just nu, till exempel via Fjärrskrivbord.</value></data>
+  <data name="EyeBreak" xml:space="preserve"><value>Ögonpaus</value></data>
+  <data name="EyeEvery" xml:space="preserve"><value>Påminn om en kort ögonpaus var 20:e minut</value></data>
+  <data name="EyeLook" xml:space="preserve"><value>Titta i fjärran i 20 sekunder.</value></data>
+  <data name="EyeSkip" xml:space="preserve"><value>Klicka för att hoppa över</value></data>
+  <data name="EyeTry" xml:space="preserve"><value>Prova pausen</value></data>
+  <data name="EyeHint" xml:space="preserve"><value>Nattljuset gör alla skärmar varmare och slutar med GirAncora. Stäng då av Windows eget nattljus, annars verkar båda. Ögonpausen är tyst i helskärm och vid ”Stör ej”.</value></data>
+  <data name="CleanMode" xml:space="preserve"><value>Rengör tangentbord och mus</value></data>
+  <data name="CleanSeconds" xml:space="preserve"><value>{0} sekunder</value></data>
+  <data name="CleanHint" xml:space="preserve"><value>Skärmen blir svart och tangenter och mus gör inget under tiden. Sedan fortsätter allt av sig självt; Ctrl+Alt+Del fungerar alltid.</value></data>
+  <data name="CleanWait" xml:space="preserve"><value>Rengör nu. Tangenter och mus är låsta, Ctrl+Alt+Del fungerar alltid.</value></data>
+  <data name="CleanFailed" xml:space="preserve"><value>Windows tillåter inte att inmatningen låses.</value></data>
 </root>

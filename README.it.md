@@ -218,6 +218,8 @@ Nell’anello **Interruttori** ci sono **Modalità viaggio (risparmia energia)**
 
 **Notizie** conta sull’icona le novità dei tuoi feed RSS; un clic mostra l’elenco. **Livello dell’acqua** mostra sull’icona l’idrometro che scegli sulle vie navigabili tedesche, per esempio Colonia sul Reno. **Allerte ufficiali (Germania)** segnala i pericoli nel tuo luogo in Germania, gli stessi avvisi dell’app NINA; il tuo PC calcola da solo quali ti riguardano, il luogo non lo lascia mai. Le pagine web possono aprirsi in una finestra propria: clic destro sul link, altre proprietà.
 
+**Orologio per presentazioni** mostra in piccolo il tempo rimasto mentre presenti e diventa giallo e rosso; condividendo lo schermo lo vedi solo tu. **Orologio grande** riempie un monitor con ora, data e prossimo appuntamento. **Prova altoparlanti e fotocamera** suona a sinistra e a destra e mostra l’immagine della fotocamera. **Riposa gli occhi** offre una luce notturna regolabile e, se vuoi, ricorda una pausa per gli occhi ogni 20 minuti. **Pulisci tastiera e mouse** rende nero lo schermo e blocca l’input da 30 secondi a due minuti.
+
 ## Meteo e calendario
 
 Aggiungi entrambi in **Aggiungi > Mini strumenti** e configurali in **Impostazioni > Meteo, calendario**. Il meteo arriva da [MET Norway](https://api.met.no) per tutto il mondo. GirAncora legge gli eventi da link iCal (Google, Outlook.com, Nextcloud e altri) e da Outlook classico mentre è in esecuzione. Se vuoi, ti avvisa prima e propone di partecipare con Teams, Zoom, Meet e Webex. I titoli compaiono solo sotto il mouse.

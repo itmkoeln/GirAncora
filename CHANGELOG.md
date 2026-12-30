@@ -2,6 +2,14 @@
 
 Vor jedem Release oben einen Abschnitt `## x.y.z (Datum)` ergänzen. Er wird zum Text des Releases und erscheint im Programm unter „Info und Lizenzen“. Interne Builds ohne eigenes Release bekommen `(Datum, intern)`; ihre Punkte erscheinen im Text des nächsten Releases mit. Format je Zeile: `- Deutsch / English` (genau ein ` / `). Steht `[wichtig]` im Text eines Releases, meldet GirAncora es sofort, sonst höchstens einmal pro Woche.
 
+## 1.76.0 (2026-12-31, intern)
+
+- Neu: Uhr für Vorträge, die nur du siehst / New: presentation clock that only you see
+- Neu: Große Uhr für einen Monitor / New: big clock for a monitor
+- Neu: Lautsprecher und Kamera testen / New: test speakers and camera
+- Neu: Nachtlicht und Augenpause / New: night light and eye break
+- Neu: Tastatur und Maus zum Putzen sperren / New: lock keyboard and mouse for cleaning
+
 ## 1.75.0 (2026-12-31, intern)
 
 - Neu: Nachrichten aus eigenen RSS-Feeds, mit Zahl am Symbol / New: news from your own RSS feeds, with a number on the icon
