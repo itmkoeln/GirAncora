@@ -1359,7 +1359,7 @@ Set-Content $datei '<GirAncora><Settings><Revision>4</Revision><Language>de</Lan
 Starten; $w = [Windows.Automation.AutomationElement]::FromHandle((Fenster (Text 'de' 'TopicTour'))); Bild 'themen-1'; InsLog 'themen-1'
 foreach ($i in 1..3) { Klick (Knopf $w (Text 'de' 'TourNext')); Start-Sleep 1 }
 Klick (Knopf $w (Text 'de' 'TopicAdd')); Start-Sleep 1; Bild 'themen-4'; InsLog 'themen-4'
-foreach ($i in 5..16) { Klick (Knopf $w (Text 'de' 'TourNext')); Start-Sleep -Milliseconds 700 }; Bild 'themen-13'; InsLog 'themen-13'
+foreach ($i in 5..19) { Klick (Knopf $w (Text 'de' 'TourNext')); Start-Sleep -Milliseconds 700 }; Bild 'themen-13'; InsLog 'themen-13'
 Klick (Knopf $w (Text 'de' 'SetupDone')); Start-Sleep 3; Pruefen 'themen-ende'
 if ((Get-Content $datei -Raw) -notmatch [regex]::Escape((Text 'de' 'TopicTools'))) { Mangel 'Die Tour legt keine Gruppe ins Dock.' }
 Beenden
